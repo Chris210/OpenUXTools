@@ -1,0 +1,84 @@
+# Builds desktop installers for Windows, macOS and Linux, and attaches them to
+# a DRAFT GitHub release. Nothing is published until a person reviews the
+# draft and clicks "Publish release". See docs/github-setup.md.
+#
+# Start it from Actions → Desktop release → Run workflow, and enter a version
+# such as v0.1.0. Pushing a tag that starts with "v" also starts it.
+name: Desktop release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag for the draft release, e.g. v0.1.0'
+        required: true
+        type: string
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    name: ${{ matrix.tool }} · ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Add each new tool's folder name here.
+        tool: [starter]
+        include:
+          - label: macOS (Apple silicon)
+            os: macos-latest
+            args: --target aarch64-apple-darwin
+            rust-targets: aarch64-apple-darwin
+          - label: macOS (Intel)
+            os: macos-latest
+            args: --target x86_64-apple-darwin
+            rust-targets: x86_64-apple-darwin
+          - label: Linux
+            os: ubuntu-22.04
+            args: ''
+            rust-targets: ''
+          - label: Windows
+            os: windows-latest
+            args: ''
+            rust-targets: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: tools/${{ matrix.tool }}/src-tauri -> target
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: tools/${{ matrix.tool }}
+          tagName: ${{ inputs.version || github.ref_name }}
+          releaseName: Open UX Tools ${{ inputs.version || github.ref_name }}
+          releaseBody: |
+            Desktop installers for Open UX Tools. These installers are not yet code-signed, so macOS and Windows show a warning the first time you open them. Web versions: https://chris210.github.io/OpenUXTools/
+          releaseDraft: true
+          prerelease: false
+          uploadWorkflowArtifacts: true
+          args: ${{ matrix.args }}

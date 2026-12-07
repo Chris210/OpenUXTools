@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: CC-BY-4.0 */
+
+.site-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--oux-space-5);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-tool h3 {
+  margin-bottom: var(--oux-space-2);
+}
+
+.site-tool p:last-child {
+  margin-bottom: 0;
+}
+
+.site-tag {
+  color: var(--oux-color-text-muted);
+  font-size: var(--oux-font-size-sm);
+}

@@ -1,0 +1,17 @@
+/* Tool-specific styles. Use the shared tokens; do not hard-code values. */
+/* SPDX-License-Identifier: CC-BY-4.0 */
+
+.starter-checks {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--oux-space-2) var(--oux-space-5);
+  margin: 0;
+}
+
+.starter-checks dt {
+  font-weight: var(--oux-font-weight-bold);
+}
+
+.starter-checks dd {
+  margin: 0;
+}
