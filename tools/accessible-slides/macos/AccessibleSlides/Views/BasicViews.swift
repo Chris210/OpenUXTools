@@ -63,7 +63,7 @@ private struct BasicWorkingView: View {
             ProgressView(value: Double(step - 1), total: Double(stages.count)) {
                 Text("Stage \(step) of \(stages.count): \(detail)").ouxFont(.body, weight: .semibold)
             }
-            .frame(maxWidth: OUX.measure)
+            .frame(maxWidth: .infinity)
             Card {
                 ForEach(stages.indices, id: \.self) { index in
                     let number = index + 1
@@ -77,7 +77,7 @@ private struct BasicWorkingView: View {
                     if index < stages.count - 1 { Divider() }
                 }
             }
-            .frame(maxWidth: OUX.measure)
+            .frame(maxWidth: .infinity)
             Callout(text: String(localized: "Everything runs on this device. When it is finished, this screen shows your accessible copy."))
         }
     }
@@ -128,7 +128,7 @@ private struct BasicReadyView: View {
                     .disabled(model.isBusy)
             }
             }
-            .frame(maxWidth: OUX.measure)
+            .frame(maxWidth: .infinity)
         }
     }
 
