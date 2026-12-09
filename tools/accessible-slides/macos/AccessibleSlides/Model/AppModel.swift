@@ -216,18 +216,27 @@ final class AppModel {
 
     // MARK: Opening files
 
-    static let openableTypes: [UTType] = [
-        UTType(filenameExtension: "pptx") ?? .presentation,
-        UTType(filenameExtension: "odp") ?? .presentation,
-        UTType(filenameExtension: "key") ?? .presentation,
-        UTType(filenameExtension: "ppt") ?? .presentation,
-    ]
+    /// Types the Choose File panel lets you pick. PowerPoint (.pptx) is named
+    /// by its system identifier as well as by extension, and any presentation
+    /// can be picked so that the app can explain what to do with Keynote,
+    /// OpenDocument and old .ppt files rather than greying them out.
+    static let openableTypes: [UTType] = {
+        var types: [UTType] = [.presentation]
+        for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation"] {
+            if let type = UTType(identifier) { types.append(type) }
+        }
+        for ext in ["pptx", "ppt", "key", "odp"] {
+            if let type = UTType(filenameExtension: ext) { types.append(type) }
+        }
+        return types
+    }()
 
     func chooseFile() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = Self.openableTypes
         panel.allowsMultipleSelection = false
-        panel.message = "Choose a PowerPoint (.pptx) presentation"
+        panel.message = String(localized: "Choose a PowerPoint (.pptx) presentation")
+        panel.prompt = String(localized: "Open")
         if panel.runModal() == .OK, let url = panel.url { open(url) }
     }
 
@@ -242,7 +251,7 @@ final class AppModel {
             fail(String(localized: "\(name) is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here."))
             return
         case "ppt":
-            fail(String(localized: "\(name) uses the old PowerPoint format. In PowerPoint or Keynote, save it as .pptx, then choose the new file here."))
+            fail(String(localized: "\(name) uses the old PowerPoint format (.ppt). In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
             return
         case "pptx":
             break
@@ -250,8 +259,36 @@ final class AppModel {
             fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
             return
         }
-        guard let data = try? Data(contentsOf: url) else {
-            fail(String(localized: "\(name) could not be read. Check that it is not open in another app or stored only in the cloud."))
+        Task { await load(url) }
+    }
+
+    /// Reads the file, downloading it first if it is stored only in iCloud
+    /// Drive or OneDrive, then checks that it really is a .pptx file.
+    private func load(_ url: URL) async {
+        let name = url.lastPathComponent
+        isBusy = true
+        let read = await Task.detached(priority: .userInitiated) { () -> Data? in
+            var data: Data?
+            var coordinationError: NSError?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
+                data = try? Data(contentsOf: readable)
+            }
+            return data ?? (try? Data(contentsOf: url))
+        }.value
+        isBusy = false
+        guard let data = read else {
+            fail(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+            return
+        }
+        // Check the contents, not just the name: a .pptx file is a ZIP
+        // package; old .ppt and password-protected files are not.
+        let signature = [UInt8](data.prefix(4))
+        if signature == [0xD0, 0xCF, 0x11, 0xE0] {
+            fail(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
+            return
+        }
+        guard signature == [0x50, 0x4B, 0x03, 0x04] else {
+            fail(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
             return
         }
         resetFileState()

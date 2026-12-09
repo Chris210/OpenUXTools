@@ -2,10 +2,25 @@
 // Accessible Slides: checks PowerPoint decks against WCAG 2.2 AA and applies
 // neurodivergent-friendly changes. Part of Open UX Tools.
 
+import AppKit
 import SwiftUI
+
+/// Receives .pptx files opened from Finder (Open With) or dropped on the Dock icon.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var openFile: ((URL) -> Void)? {
+        didSet { if let openFile { pending.forEach(openFile); pending = [] } }
+    }
+    private var pending: [URL] = []
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let url = urls.first else { return }
+        if let openFile { openFile(url) } else { pending.append(url) }
+    }
+}
 
 @main
 struct AccessibleSlidesApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
 
     init() {
@@ -16,6 +31,7 @@ struct AccessibleSlidesApp: App {
         Window("Accessible Slides", id: "main") {
             RootView()
                 .environment(model)
+                .onAppear { appDelegate.openFile = { url in model.open(url) } }
         }
         .defaultSize(width: 1200, height: 860)
         .commands {
