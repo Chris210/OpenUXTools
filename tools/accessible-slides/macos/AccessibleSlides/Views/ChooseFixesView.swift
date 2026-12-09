@@ -163,9 +163,10 @@ private struct Aside: View {
                 DisclosureGroup(isExpanded: sourcesBinding) {
                     VStack(alignment: .leading, spacing: OUX.space3) {
                         ForEach(sources) { source in
-                            Link(destination: URL(string: source.url)!) {
-                                Text(source.citation).ouxFont(.small).multilineTextAlignment(.leading)
-                            }
+                            Text(source.reference)
+                                .ouxFont(.small)
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         if standard == .wcag {
                             Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")

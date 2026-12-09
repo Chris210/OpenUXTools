@@ -109,11 +109,13 @@ UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The M
 
 ## Sources
 
-- W3C (2023) *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. <https://www.w3.org/TR/WCAG22/>
-- W3C. *Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)*. <https://www.w3.org/TR/wcag2ict-22/> (accessed 9 December 2026)
-- British Dyslexia Association (2023) *Dyslexia Style Guide*. <https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide>
-- W3C (2021) *Making Content Usable for People with Cognitive and Learning Disabilities*. W3C Working Group Note. <https://www.w3.org/TR/coga-usable/>
-- Pun, K. (2016) 'Dos and don'ts on designing for accessibility', *Accessibility in government* (GOV.UK blog), 2 September. <https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/>
+Harvard style (Cite Them Right).
+
+- W3C (2023) *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. Available at: [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) (Accessed: 9 December 2026).
+- W3C (2025) *Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)*. W3C Group Note. Available at: [https://www.w3.org/TR/wcag2ict-22/](https://www.w3.org/TR/wcag2ict-22/) (Accessed: 9 December 2026).
+- British Dyslexia Association (2023) *Dyslexia Style Guide 2023*. Available at: [https://www.bdadyslexia.org.uk/resources](https://www.bdadyslexia.org.uk/resources) (Accessed: 9 December 2026).
+- Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’, *Accessibility in government*, 2 September. Available at: [https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/) (Accessed: 9 December 2026).
+- W3C (2021) *Making Content Usable for People with Cognitive and Learning Disabilities*. W3C Working Group Note. Available at: [https://www.w3.org/TR/coga-usable/](https://www.w3.org/TR/coga-usable/) (Accessed: 9 December 2026).
 
 ## Languages
 

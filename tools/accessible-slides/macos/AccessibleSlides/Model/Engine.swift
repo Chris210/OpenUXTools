@@ -33,6 +33,14 @@ struct Source: Codable, Hashable, Identifiable {
     let id: String
     let citation: String
     let url: String
+    /// Harvard reference in Markdown: *italic* title, [url](url) link.
+    let harvard: String?
+
+    /// The Harvard reference with an italic title and a working link.
+    var reference: AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: harvard ?? citation, options: options)) ?? AttributedString(citation)
+    }
 }
 
 struct EngineSettings: Codable, Equatable {

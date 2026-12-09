@@ -198,30 +198,37 @@ export const DEFAULT_SETTINGS: Settings = {
   language: 'en-GB',
 };
 
+/**
+ * Sources in Harvard style (Cite Them Right). `harvard` is Markdown: *italic*
+ * for the title or publication, and [url](url) for the link. `citation` is the
+ * same reference as plain text.
+ */
+const ACCESSED = '9 December 2026';
+const harvard = (parts: { lead: string; italic: string; rest?: string; url: string }) => ({
+  harvard: `${parts.lead} *${parts.italic}*${parts.rest ?? ''}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
+  citation: `${parts.lead} ${parts.italic}${parts.rest ?? ''}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
+  url: parts.url,
+});
+
 export const SOURCES = [
   {
     id: 'wcag22',
-    citation: 'W3C (2023) Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation.',
-    url: 'https://www.w3.org/TR/WCAG22/',
+    ...harvard({ lead: 'W3C (2023)', italic: 'Web Content Accessibility Guidelines (WCAG) 2.2', rest: '. W3C Recommendation', url: 'https://www.w3.org/TR/WCAG22/' }),
   },
   {
     id: 'wcag2ict',
-    citation: 'W3C. Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT). Accessed 9 December 2026.',
-    url: 'https://www.w3.org/TR/wcag2ict-22/',
+    ...harvard({ lead: 'W3C (2025)', italic: 'Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)', rest: '. W3C Group Note', url: 'https://www.w3.org/TR/wcag2ict-22/' }),
   },
   {
     id: 'bda',
-    citation: 'British Dyslexia Association (2023) Dyslexia Style Guide.',
-    url: 'https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide',
+    ...harvard({ lead: 'British Dyslexia Association (2023)', italic: 'Dyslexia Style Guide 2023', url: 'https://www.bdadyslexia.org.uk/resources' }),
   },
   {
     id: 'home-office',
-    citation: 'Pun, K. (2016) Dos and don’ts on designing for accessibility. Accessibility in government (GOV.UK blog), 2 September.',
-    url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/',
+    ...harvard({ lead: 'Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,', italic: 'Accessibility in government', rest: ', 2 September', url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/' }),
   },
   {
     id: 'coga',
-    citation: 'W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note.',
-    url: 'https://www.w3.org/TR/coga-usable/',
+    ...harvard({ lead: 'W3C (2021)', italic: 'Making Content Usable for People with Cognitive and Learning Disabilities', rest: '. W3C Working Group Note', url: 'https://www.w3.org/TR/coga-usable/' }),
   },
 ];

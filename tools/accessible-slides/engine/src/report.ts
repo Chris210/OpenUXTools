@@ -93,9 +93,16 @@ ${off.some((c) => c.standard === 'wcag') ? '<p><strong>WCAG 2.2 AA needs every a
 </ul>
 
 <h2>Sources</h2>
-<ul>${SOURCES.map((s) => `<li>${escape(s.citation)} <a href="${escape(s.url)}">${escape(s.url)}</a></li>`).join('')}</ul>
+<ul class="sources">${SOURCES.map((s) => `<li>${harvardHtml(s.harvard)}</li>`).join('')}</ul>
 </main>
 </body>
 </html>
 `;
+}
+
+/** Turns a Harvard reference written in Markdown (*italic*, [url](url)) into HTML. */
+function harvardHtml(markdown: string): string {
+  return escape(markdown)
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
