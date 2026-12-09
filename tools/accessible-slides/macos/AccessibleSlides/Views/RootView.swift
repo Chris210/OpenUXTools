@@ -91,7 +91,7 @@ struct Sidebar: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Accessible Slides").ouxFont(.body, weight: .bold)
-                    Text("Open UX Tools").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
             }
             .padding(.bottom, OUX.space5)

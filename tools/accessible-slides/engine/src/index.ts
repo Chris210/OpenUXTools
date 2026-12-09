@@ -17,6 +17,7 @@ import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { OpenError, Package } from './pptx.ts';
+import { NS, kids, path } from './xml.ts';
 import { buildReport } from './report.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
 import {
@@ -188,6 +189,28 @@ function wrap<T>(fn: () => T): string {
   }
 }
 
+/**
+ * Returns a copy of the deck that holds only slide `number` (1-based), for
+ * previews that show one slide at a time. The slide keeps its own number
+ * (firstSlideNum), so slide-number fields still read correctly. Other slide
+ * parts stay in the package but are no longer listed, so viewers skip them.
+ */
+export function singleSlide(bytes: Uint8Array, number: number): Uint8Array {
+  const pkg = new Package(bytes);
+  const pres = pkg.xml('ppt/presentation.xml')!;
+  const root = pres.documentElement!;
+  const list = path(root, NS.p, 'sldIdLst');
+  if (!list) return bytes;
+  const ids = kids(list, NS.p, 'sldId');
+  if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+  ids.forEach((el, i) => {
+    if (i !== number - 1) list.removeChild(el);
+  });
+  root.setAttribute('firstSlideNum', String(number));
+  pkg.touch('ppt/presentation.xml');
+  return pkg.save();
+}
+
 export const bridge = {
   version: VERSION,
   catalogue(): string {
@@ -201,6 +224,9 @@ export const bridge = {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
       return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts };
     });
+  },
+  slide(base64: string, number: number): string {
+    return wrap(() => encodeBase64(singleSlide(decodeBase64(base64), number)));
   },
   /** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
   media(base64: string, pathsJson: string): string {

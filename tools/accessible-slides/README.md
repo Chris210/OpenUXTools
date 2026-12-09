@@ -115,6 +115,12 @@ UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The M
 - W3C (2021) *Making Content Usable for People with Cognitive and Learning Disabilities*. W3C Working Group Note. <https://www.w3.org/TR/coga-usable/>
 - Pun, K. (2016) 'Dos and don'ts on designing for accessibility', *Accessibility in government* (GOV.UK blog), 2 September. <https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/>
 
+## Author and version
+
+Author and developer: Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org/0000-0002-3435-1883)).
+
+Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH. A version starting with 0 is a beta. Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
+
 ## Licence
 
 Code: [GPL 3.0 or later](LICENSE). Documentation and design assets: [CC BY 4.0](../../LICENSE-DOCS). The bundled font, Atkinson Hyperlegible Next, is under the [SIL Open Font License 1.1](macos/AccessibleSlides/Resources/Fonts/OFL.txt).

@@ -69,6 +69,12 @@ final class AppModel {
     var analysis: AnalysisResult?
     var preview: ApplyResult?
     var previewFile: URL?
+    /// The slide shown in the Before and After previews (1-based). Both panes
+    /// always show the same slide.
+    var previewSlide = 1
+    var beforeSlideURL: URL?
+    var afterSlideURL: URL?
+    private var beforeSlideCache: [Int: URL] = [:]
     var thumbnails: [String: NSImage] = [:]
 
     // MARK: Choices
@@ -227,6 +233,10 @@ final class AppModel {
         analysis = nil
         preview = nil
         previewFile = nil
+        previewSlide = 1
+        beforeSlideURL = nil
+        afterSlideURL = nil
+        beforeSlideCache = [:]
         thumbnails = [:]
         excluded = []
         reviewed = []
@@ -323,10 +333,46 @@ final class AppModel {
                 try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try data.write(to: url)
                 previewFile = url
+                await showSlide(previewSlide, announcing: false)
             }
         } catch {
             fail(error.localizedDescription)
         }
+    }
+
+    var slideCount: Int { analysis?.slideCount ?? 0 }
+
+    /// Shows the same slide in both preview panes. Quick Look cannot be told
+    /// which page to show, so each pane gets a one-slide copy of its deck.
+    func showSlide(_ number: Int, announcing: Bool = true) async {
+        guard let fileData, slideCount > 0 else { return }
+        let number = min(max(number, 1), slideCount)
+        previewSlide = number
+        do {
+            if let cached = beforeSlideCache[number] {
+                beforeSlideURL = cached
+            } else {
+                let data = try await Engine.shared.slide(fileData, number: number)
+                let url = try writeSlide(data, name: "before-\(number)-\(UUID().uuidString)")
+                beforeSlideCache[number] = url
+                beforeSlideURL = url
+            }
+            if let after = preview?.fileData {
+                let data = try await Engine.shared.slide(after, number: number)
+                afterSlideURL = try writeSlide(data, name: "after-\(number)-\(UUID().uuidString)")
+            }
+            if announcing { announce("Slide \(number) of \(slideCount)") }
+        } catch {
+            fail(error.localizedDescription)
+        }
+    }
+
+    private func writeSlide(_ data: Data, name: String) throws -> URL {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesSlides", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appendingPathComponent("\(name).pptx")
+        try data.write(to: url, options: .atomic)
+        return url
     }
 
     func toggleExcluded(_ itemId: String) {

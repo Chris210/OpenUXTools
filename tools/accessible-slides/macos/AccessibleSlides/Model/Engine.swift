@@ -218,6 +218,15 @@ actor Engine {
         return try call("apply", [file.base64EncodedString(), try json(options), try json(names)], as: ApplyResult.self)
     }
 
+    /// A copy of the deck that holds only one slide (1-based), for previews.
+    func slide(_ file: Data, number: Int) throws -> Data {
+        let encoded = try call("slide", [file.base64EncodedString(), number], as: String.self)
+        guard let data = Data(base64Encoded: encoded) else {
+            throw EngineError(code: "internal", message: "The slide preview could not be read.")
+        }
+        return data
+    }
+
     /// Image bytes by package path, for alt text suggestions and thumbnails.
     func media(_ file: Data, paths: [String]) throws -> [String: Data] {
         let encoded = try call("media", [file.base64EncodedString(), try json(paths)], as: [String: String].self)

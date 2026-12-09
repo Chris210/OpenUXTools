@@ -10614,6 +10614,26 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			});
 		}
 	}
+	/**
+	* Returns a copy of the deck that holds only slide `number` (1-based), for
+	* previews that show one slide at a time. The slide keeps its own number
+	* (firstSlideNum), so slide-number fields still read correctly. Other slide
+	* parts stay in the package but are no longer listed, so viewers skip them.
+	*/
+	function singleSlide(bytes, number) {
+		const pkg = new Package(bytes);
+		const root = pkg.xml("ppt/presentation.xml").documentElement;
+		const list = path(root, NS.p, "sldIdLst");
+		if (!list) return bytes;
+		const ids = kids(list, NS.p, "sldId");
+		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+		ids.forEach((el, i) => {
+			if (i !== number - 1) list.removeChild(el);
+		});
+		root.setAttribute("firstSlideNum", String(number));
+		pkg.touch("ppt/presentation.xml");
+		return pkg.save();
+	}
 	var bridge = {
 		version: VERSION,
 		catalogue() {
@@ -10638,6 +10658,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				};
 			});
 		},
+		slide(base64, number) {
+			return wrap(() => encodeBase64(singleSlide(decodeBase64(base64), number)));
+		},
 		/** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
 		media(base64, pathsJson) {
 			return wrap(() => {
@@ -10660,5 +10683,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	exports.apply = apply;
 	exports.bridge = bridge;
 	exports.media = media;
+	exports.singleSlide = singleSlide;
 	return exports;
 })({});

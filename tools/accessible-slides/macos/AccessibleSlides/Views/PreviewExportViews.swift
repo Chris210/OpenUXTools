@@ -29,35 +29,47 @@ struct QuickLookView: NSViewRepresentable {
 
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var layout = "side"
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space5) {
-            PageHeading(
-                stepLabel: "Step 4 of 5",
-                title: "Preview changes",
-                intro: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want."
-            )
-            Picker("Layout", selection: $layout) {
-                Text("Before").tag("before")
-                Text("After").tag("after")
-                Text("Side by Side").tag("side")
+        ScrollViewReader { proxy in
+            VStack(alignment: .leading, spacing: OUX.space5) {
+                PageHeading(
+                    stepLabel: "Step 4 of 5",
+                    title: "Preview changes",
+                    intro: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want."
+                )
+                HStack(spacing: OUX.space5) {
+                    Picker("Layout", selection: $layout) {
+                        Text("Before").tag("before")
+                        Text("After").tag("after")
+                        Text("Side by Side").tag("side")
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .fixedSize()
+                    Spacer()
+                    SlideNavigator()
+                }
+                .id("slides")
+
+                HStack(spacing: OUX.space4) {
+                    if layout != "after" { pane(title: "Before", subtitle: "Original file", url: model.beforeSlideURL) }
+                    if layout != "before" { pane(title: "After", subtitle: "With your chosen fixes", url: model.afterSlideURL) }
+                }
+                .frame(height: 420)
+
+                ReviewPanel(goTo: { slide in
+                    Task { await model.showSlide(slide) }
+                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
+                })
+                ChangesList()
+
+                StepActions(nextTitle: "Continue to Export", back: { model.back() }, next: { model.go(to: .export) })
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-
-            HStack(spacing: OUX.space4) {
-                if layout != "after" { pane(title: "Before", subtitle: "Original file", url: model.fileURL) }
-                if layout != "before" { pane(title: "After", subtitle: "With your chosen fixes", url: model.previewFile) }
-            }
-            .frame(height: 420)
-
-            ReviewPanel()
-            ChangesList()
-
-            StepActions(nextTitle: "Continue to Export", back: { model.back() }, next: { model.go(to: .export) })
         }
+        .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
     }
 
     private func pane(title: String, subtitle: String, url: URL?) -> some View {
@@ -69,14 +81,96 @@ struct PreviewView: View {
             QuickLookView(url: url)
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
-                .accessibilityLabel("\(title): \(subtitle)")
+                .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
         }
+    }
+}
+
+/// Previous and next buttons that move the Before and After previews together.
+private struct SlideNavigator: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            Button {
+                Task { await model.showSlide(model.previewSlide - 1) }
+            } label: {
+                Label("Previous Slide", systemImage: "chevron.left")
+            }
+            .keyboardShortcut("[", modifiers: .command)
+            .disabled(model.previewSlide <= 1)
+            .help("Previous slide (⌘[)")
+
+            Text("Slide \(model.previewSlide) of \(model.slideCount)")
+                .ouxFont(.body, weight: .semibold)
+                .monospacedDigit()
+                .frame(minWidth: 110)
+                .accessibilityAddTraits(.updatesFrequently)
+
+            Button {
+                Task { await model.showSlide(model.previewSlide + 1) }
+            } label: {
+                Label("Next Slide", systemImage: "chevron.right")
+                    .labelStyle(TrailingIconLabelStyle())
+            }
+            .keyboardShortcut("]", modifiers: .command)
+            .disabled(model.previewSlide >= model.slideCount)
+            .help("Next slide (⌘])")
+        }
+        .controlSize(.large)
+    }
+}
+
+/// Puts the icon after the text, so "Next Slide ›" reads in the direction it moves.
+private struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: OUX.space2) {
+            configuration.title
+            configuration.icon
+        }
+    }
+}
+
+/// A button that shows one slide in both previews and scrolls up to them.
+private struct GoToSlideButton: View {
+    let slide: Int
+    let goTo: (Int) -> Void
+
+    var body: some View {
+        Button {
+            goTo(slide)
+        } label: {
+            Label("Go to Slide \(slide)", systemImage: "arrow.up.forward.square")
+        }
+        .help("Show slide \(slide) in the previews above")
+    }
+}
+
+/// The "Checked" control. It is a toggle, so a second click takes the tick
+/// away again, and VoiceOver reads it as on or off.
+private struct CheckedToggle: View {
+    let isChecked: Bool
+    let canCheck: Bool
+    let what: String
+    let set: (Bool) -> Void
+
+    var body: some View {
+        Toggle(isOn: Binding(get: { isChecked }, set: set)) {
+            Label(isChecked ? "Checked" : "Mark as Checked", systemImage: isChecked ? "checkmark.circle.fill" : "circle")
+        }
+        .toggleStyle(.button)
+        .disabled(!isChecked && !canCheck)
+        // Visible label starts the accessible name (SC 2.5.3).
+        .accessibilityLabel("\(isChecked ? "Checked" : "Mark as Checked"), \(what)")
+        .accessibilityHint(isChecked ? "Click to mark it as not checked." : "")
+        .help(isChecked ? "Click again to mark as not checked" : "Mark as checked")
     }
 }
 
 /// Alt text, titles and other changes that a person must check.
 private struct ReviewPanel: View {
     @Environment(AppModel.self) private var model
+    let goTo: (Int) -> Void
 
     private var images: [ImageInfo] { model.analysis?.images.filter(\.needsAltText) ?? [] }
     private var titleSlides: [String] { model.titles.keys.sorted { Int($0) ?? 0 < Int($1) ?? 0 } }
@@ -88,13 +182,13 @@ private struct ReviewPanel: View {
                 Card {
                     if model.isOn("alt-text") {
                         ForEach(images) { image in
-                            AltTextEditor(image: image)
+                            AltTextEditor(image: image, goTo: goTo)
                             Divider()
                         }
                     }
                     if model.isOn("slide-titles") {
                         ForEach(titleSlides, id: \.self) { slide in
-                            TitleEditor(slide: slide)
+                            TitleEditor(slide: slide, goTo: goTo)
                             Divider()
                         }
                     }
@@ -107,6 +201,7 @@ private struct ReviewPanel: View {
 private struct AltTextEditor: View {
     @Environment(AppModel.self) private var model
     let image: ImageInfo
+    let goTo: (Int) -> Void
 
     private var decision: Binding<AltTextDecision> {
         Binding(
@@ -117,15 +212,19 @@ private struct AltTextEditor: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: OUX.space4) {
-            Group {
-                if let thumbnail = model.thumbnails[image.key] {
-                    Image(nsImage: thumbnail).resizable().scaledToFit()
-                } else {
-                    Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
+            VStack(spacing: OUX.space3) {
+                Group {
+                    if let thumbnail = model.thumbnails[image.key] {
+                        Image(nsImage: thumbnail).resizable().scaledToFit()
+                    } else {
+                        Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
+                    }
                 }
+                .frame(width: 120, height: 80)
+                .accessibilityHidden(true)
+                GoToSlideButton(slide: image.slide, goTo: goTo)
             }
-            .frame(width: 120, height: 80)
-            .accessibilityHidden(true)
+            .frame(minWidth: 140)
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Text("Slide \(image.slide): \(image.kind == "chart" ? "chart" : "image") “\(image.name)”").ouxFont(.body, weight: .semibold)
                 TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
@@ -138,12 +237,14 @@ private struct AltTextEditor: View {
                 HStack {
                     Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
                     Spacer()
-                    Button(decision.wrappedValue.reviewed ? "Checked" : "Mark as Checked") {
-                        model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = true; return d }()
+                    CheckedToggle(
+                        isChecked: decision.wrappedValue.reviewed,
+                        canCheck: decision.wrappedValue.decorative || !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                        what: "alt text on slide \(image.slide)"
+                    ) { checked in
+                        model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = checked; return d }()
                         Task { await model.buildPreview() }
                     }
-                    .disabled(decision.wrappedValue.reviewed || (!decision.wrappedValue.decorative && decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty))
-                    .accessibilityLabel("Mark alt text on slide \(image.slide) as checked")
                 }
             }
         }
@@ -154,6 +255,7 @@ private struct AltTextEditor: View {
 private struct TitleEditor: View {
     @Environment(AppModel.self) private var model
     let slide: String
+    let goTo: (Int) -> Void
 
     private var decision: Binding<TitleDecision> {
         Binding(get: { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }, set: { model.titles[slide] = $0 })
@@ -161,7 +263,11 @@ private struct TitleEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
+            HStack {
+                Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
+                Spacer()
+                if let number = Int(slide) { GoToSlideButton(slide: number, goTo: goTo) }
+            }
             TextField("Title for slide \(slide)", text: decision.text)
                 .textFieldStyle(.roundedBorder)
                 .onChange(of: decision.wrappedValue.text) { _, _ in model.titles[slide]?.reviewed = false }
@@ -170,12 +276,14 @@ private struct TitleEditor: View {
             HStack {
                 Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
                 Spacer()
-                Button(decision.wrappedValue.reviewed ? "Checked" : "Mark as Checked") {
-                    model.titles[slide]?.reviewed = true
+                CheckedToggle(
+                    isChecked: decision.wrappedValue.reviewed,
+                    canCheck: !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                    what: "title on slide \(slide)"
+                ) { checked in
+                    model.titles[slide]?.reviewed = checked
                     Task { await model.buildPreview() }
                 }
-                .disabled(decision.wrappedValue.reviewed || decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty)
-                .accessibilityLabel("Mark title on slide \(slide) as checked")
             }
         }
         .padding(OUX.space4)

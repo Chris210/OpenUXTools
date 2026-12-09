@@ -3,6 +3,7 @@
 // does, against a deck with known problems. Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { strFromU8, unzipSync } from 'fflate';
 import { fixture, loadEngine } from './harness.mjs';
 
 const { call } = loadEngine();
@@ -84,4 +85,17 @@ test('media returns image bytes for alt text suggestions', () => {
   const out = call('media', deck, JSON.stringify(['ppt/media/image1.png']));
   const png = Buffer.from(out['ppt/media/image1.png'], 'base64');
   assert.equal(png.subarray(1, 4).toString(), 'PNG');
+});
+
+test('single slide copies keep only that slide and its number', () => {
+  const full = call('analyse', deck, '{}');
+  const third = call('slide', deck, 3);
+  const result = call('analyse', third, '{}');
+  assert.equal(result.slideCount, 1);
+  assert.ok(full.slideCount >= 3);
+  const files = unzipSync(Buffer.from(third, 'base64'));
+  const pres = strFromU8(files['ppt/presentation.xml']);
+  assert.match(pres, /firstSlideNum="3"/);
+  assert.equal((pres.match(/<p:sldId /g) ?? []).length, 1);
+  assert.throws(() => call('slide', deck, 99), /no slide 99/);
 });

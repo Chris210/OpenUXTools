@@ -55,6 +55,15 @@ struct HelpView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: OUX.space5) {
                 Text("Help and sources").ouxFont(.title).accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: OUX.space2) {
+                    Text("About").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                    Text("Version \(AppInfo.version) (beta), build \(AppInfo.build)").ouxFont(.body)
+                    Text("\(AppInfo.authorRole): \(AppInfo.author)").ouxFont(.body)
+                    Link(destination: AppInfo.orcid) {
+                        Text("ORCID: \(AppInfo.orcid.absoluteString)").ouxFont(.body)
+                    }
+                    .accessibilityHint("Opens in your web browser.")
+                }
                 section("What this app does", "Accessible Slides checks a PowerPoint deck against WCAG 2.2 AA and applies changes that help dyslexic, autistic and other neurodivergent people. It saves a new copy next to the original and never changes the original file.")
                 section("Basic and Pro", "Basic applies every change for you. Pro lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice.")
                 section("What automatic checks cannot do", "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles written by the app are marked as unreviewed until you check them. Charts, video and links are listed for you to check.")

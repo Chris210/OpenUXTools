@@ -19,6 +19,9 @@ struct AccessibleSlidesApp: App {
         }
         .defaultSize(width: 1200, height: 860)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About Accessible Slides") { AppInfo.showAboutPanel() }
+            }
             CommandGroup(replacing: .newItem) {
                 Button("Open…") { model.chooseFile() }
                     .keyboardShortcut("o")
