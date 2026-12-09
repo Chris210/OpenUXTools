@@ -83,7 +83,18 @@ struct HelpView: View {
                 section(String(localized: "Basic and Pro"), String(localized: "Basic applies every change for you. Pro lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice."))
                 section(String(localized: "What automatic checks cannot do"), String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles written by the app are marked as unreviewed until you check them. Charts, video and links are listed for you to check."))
                 section(String(localized: "Keynote and OpenDocument"), String(localized: "This beta reads PowerPoint (.pptx) files. In Keynote, choose File > Export To > PowerPoint. In LibreOffice, choose File > Save As and pick PowerPoint."))
-                section(String(localized: "Privacy"), String(localized: "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet."))
+                VStack(alignment: .leading, spacing: OUX.space2) {
+                    Text("Saving as PDF or ODP").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                    Text("PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))")
+                        .ouxFont(.body).readableWidth()
+                    if !OfficeConverter.isAvailable {
+                        Link(destination: OfficeConverter.downloadPage) {
+                            Text("Get LibreOffice").ouxFont(.body)
+                        }
+                        .accessibilityHint("Opens in your web browser.")
+                    }
+                }
+                section(String(localized: "Privacy"), String(localized: "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet. LibreOffice, when used for PDF and ODP, also runs on this Mac."))
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Sources").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     ForEach(model.catalogue?.sources ?? []) { source in
