@@ -169,7 +169,9 @@ struct PageHeading: View {
                 Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(Color.accentColor)
             }
             Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
-            Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted).readableWidth()
+            Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.leading)
         }
     }
 }
