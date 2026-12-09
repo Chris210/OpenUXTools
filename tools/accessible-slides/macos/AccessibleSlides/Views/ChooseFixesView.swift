@@ -122,6 +122,8 @@ private struct Aside: View {
     @Environment(AppModel.self) private var model
     let checks: [CheckDefinition]
     let standard: Standard
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var showSources = false
 
     var body: some View {
         let on = checks.filter { model.isOn($0.id) }
@@ -141,6 +143,7 @@ private struct Aside: View {
                     .controlSize(.large)
                 }
                 .padding(OUX.space5)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
@@ -154,23 +157,54 @@ private struct Aside: View {
                         : "These changes go beyond WCAG. They follow published guidance, and each one can be turned off.")
                 }
                 .padding(OUX.space5)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             Card {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    Text("Sources").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                    ForEach(sources) { source in
-                        Link(destination: URL(string: source.url)!) {
-                            Text(source.citation).ouxFont(.small).multilineTextAlignment(.leading)
+                DisclosureGroup(isExpanded: sourcesBinding) {
+                    VStack(alignment: .leading, spacing: OUX.space3) {
+                        ForEach(sources) { source in
+                            Link(destination: URL(string: source.url)!) {
+                                Text(source.citation).ouxFont(.small).multilineTextAlignment(.leading)
+                            }
+                        }
+                        if standard == .wcag {
+                            Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
+                                .ouxFont(.small).foregroundStyle(OUX.textMuted)
                         }
                     }
-                    if standard == .wcag {
-                        Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
-                            .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .padding(.top, OUX.space3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } label: {
+                    // The whole heading toggles, not just the chevron, so the target is large.
+                    // Keyboard focus stays on the native disclosure triangle (one tab stop).
+                    Button(action: toggleSources) {
+                        Text("Sources").ouxFont(.heading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    .focusable(false)
+                    .accessibilityAddTraits(.isHeader)
                 }
                 .padding(OUX.space5)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Opens and closes the sources, without animation when Reduce Motion is on.
+    private var sourcesBinding: Binding<Bool> {
+        Binding(
+            get: { showSources },
+            set: { value in
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showSources = value }
+            }
+        )
+    }
+
+    private func toggleSources() {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showSources.toggle() }
     }
 
     private var sources: [Source] {
