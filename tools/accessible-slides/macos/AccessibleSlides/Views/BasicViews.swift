@@ -100,6 +100,9 @@ private struct BasicReadyView: View {
                 title: String(localized: "Your accessible copy is ready"),
                 intro: String(localized: "\(model.outputName). Your original file has not changed.")
             )
+            // The summary, the warning and the buttons share one column,
+            // so their edges line up.
+            VStack(alignment: .leading, spacing: OUX.space5) {
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides").ouxFont(.heading)
@@ -110,8 +113,8 @@ private struct BasicReadyView: View {
                     row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
                 }
                 .padding(OUX.space5)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: OUX.measure)
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro mode lets you approve each change."))
             HStack(spacing: OUX.space3) {
@@ -123,6 +126,7 @@ private struct BasicReadyView: View {
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.isBusy)
+            }
             }
             .frame(maxWidth: OUX.measure)
         }
