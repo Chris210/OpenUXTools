@@ -115,6 +115,11 @@ UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The M
 - W3C (2021) *Making Content Usable for People with Cognitive and Learning Disabilities*. W3C Working Group Note. <https://www.w3.org/TR/coga-usable/>
 - Pun, K. (2016) 'Dos and don'ts on designing for accessibility', *Accessibility in government* (GOV.UK blog), 2 September. <https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/>
 
+## Languages
+
+- **Interface:** the app follows the Mac's language. Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). This beta ships English only. Any machine translation added later must be marked as needing review in the catalogue and checked by a native speaker before release. Check names and descriptions come from the engine and are English for now.
+- **Presentations:** Settings › Presentation language offers every language macOS is translated into, plus Welsh and Irish. This sets the language screen readers use for the slides. It is separate from the interface language.
+
 ## Author and version
 
 Author and developer: Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org/0000-0002-3435-1883)).
