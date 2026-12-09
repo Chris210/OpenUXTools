@@ -277,14 +277,15 @@ var AccessibleSlidesEngine = (function(exports) {
 		language: "en-GB"
 	};
 	/**
-	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown: *italic*
-	* for the title or publication, and [url](url) for the link. `citation` is the
+	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
+	* [url](url) for the link. Titles are not set in italics: the BDA style guide
+	* advises against italics, and the BDA guidance wins over the referencing style. `citation` is the
 	* same reference as plain text.
 	*/
 	var ACCESSED = "9 December 2026";
 	var harvard = (parts) => ({
-		harvard: `${parts.lead} *${parts.italic}*${parts.rest ?? ""}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
-		citation: `${parts.lead} ${parts.italic}${parts.rest ?? ""}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
+		harvard: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
+		citation: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
 		url: parts.url
 	});
 	var SOURCES = [
@@ -292,7 +293,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "wcag22",
 			...harvard({
 				lead: "W3C (2023)",
-				italic: "Web Content Accessibility Guidelines (WCAG) 2.2",
+				title: "Web Content Accessibility Guidelines (WCAG) 2.2",
 				rest: ". W3C Recommendation",
 				url: "https://www.w3.org/TR/WCAG22/"
 			})
@@ -301,7 +302,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "wcag2ict",
 			...harvard({
 				lead: "W3C (2025)",
-				italic: "Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)",
+				title: "Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)",
 				rest: ". W3C Group Note",
 				url: "https://www.w3.org/TR/wcag2ict-22/"
 			})
@@ -310,7 +311,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "bda",
 			...harvard({
 				lead: "British Dyslexia Association (2023)",
-				italic: "Dyslexia Style Guide 2023",
+				title: "Dyslexia Style Guide 2023",
 				url: "https://www.bdadyslexia.org.uk/resources"
 			})
 		},
@@ -318,7 +319,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "home-office",
 			...harvard({
 				lead: "Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,",
-				italic: "Accessibility in government",
+				title: "Accessibility in government",
 				rest: ", 2 September",
 				url: "https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/"
 			})
@@ -327,7 +328,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "coga",
 			...harvard({
 				lead: "W3C (2021)",
-				italic: "Making Content Usable for People with Cognitive and Learning Disabilities",
+				title: "Making Content Usable for People with Cognitive and Learning Disabilities",
 				rest: ". W3C Working Group Note",
 				url: "https://www.w3.org/TR/coga-usable/"
 			})
@@ -9159,6 +9160,71 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function harvardHtml(markdown) {
 		return escape(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
 	}
+	// engine/src/slidecopy.ts
+	var relsPathOf = (part) => {
+		const slash = part.lastIndexOf("/");
+		return `${part.slice(0, slash + 1)}_rels/${part.slice(slash + 1)}.rels`;
+	};
+	var dirOf = (part) => part.slice(0, Math.max(0, part.lastIndexOf("/")));
+	function relationships(files, part) {
+		const rels = files[relsPathOf(part)];
+		if (!rels) return [];
+		return kids(parseXml(strFromU8(rels)).documentElement).map((el) => {
+			const external = el.getAttribute("TargetMode") === "External";
+			const target = el.getAttribute("Target") ?? "";
+			return {
+				id: el.getAttribute("Id") ?? "",
+				target: external ? target : resolvePath(dirOf(part), target),
+				external
+			};
+		});
+	}
+	function quickSingleSlide(bytes, number) {
+		const files = unzipSync(bytes);
+		const presPath = "ppt/presentation.xml";
+		const presBytes = files[presPath];
+		if (!presBytes) throw new Error("This file is not a PowerPoint (.pptx) presentation.");
+		const pres = parseXml(strFromU8(presBytes));
+		const root = pres.documentElement;
+		const list = path(root, NS.p, "sldIdLst");
+		if (!list) return bytes;
+		const ids = kids(list, NS.p, "sldId");
+		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+		const presRels = relationships(files, presPath);
+		const dropped = /* @__PURE__ */ new Set();
+		ids.forEach((el, i) => {
+			if (i === number - 1) return;
+			dropped.add(el.getAttributeNS(NS.r, "id") ?? "");
+			list.removeChild(el);
+		});
+		root.setAttribute("firstSlideNum", String(number));
+		const shows = path(root, NS.p, "custShowLst");
+		if (shows) remove(shows);
+		files[presPath] = strToU8(serializeXml(pres));
+		const presRelsPath = relsPathOf(presPath);
+		const relsDoc = parseXml(strFromU8(files[presRelsPath]));
+		for (const el of kids(relsDoc.documentElement)) if (dropped.has(el.getAttribute("Id") ?? "")) relsDoc.documentElement.removeChild(el);
+		files[presRelsPath] = strToU8(serializeXml(relsDoc));
+		const droppedTargets = new Set(presRels.filter((r) => dropped.has(r.id)).map((r) => r.target));
+		const keep = /* @__PURE__ */ new Set(["[Content_Types].xml", "_rels/.rels"]);
+		const queue = relationships(files, "").filter((r) => !r.external).map((r) => r.target);
+		while (queue.length) {
+			const part = queue.pop();
+			if (keep.has(part) || droppedTargets.has(part) || !files[part]) continue;
+			keep.add(part);
+			if (files[relsPathOf(part)]) keep.add(relsPathOf(part));
+			for (const rel of relationships(files, part)) if (!rel.external && !keep.has(rel.target)) queue.push(rel.target);
+		}
+		const typesDoc = parseXml(strFromU8(files["[Content_Types].xml"]));
+		for (const el of kids(typesDoc.documentElement)) {
+			const partName = el.getAttribute("PartName");
+			if (el.localName === "Override" && partName && !keep.has(partName.replace(/^\//, ""))) typesDoc.documentElement.removeChild(el);
+		}
+		files["[Content_Types].xml"] = strToU8(serializeXml(typesDoc));
+		const out = {};
+		for (const name of Object.keys(files)) if (keep.has(name)) out[name] = [files[name], { level: 0 }];
+		return zipSync(out);
+	}
 	// engine/src/base64.ts
 	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
@@ -9195,6 +9261,177 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (o < out.length) out[o++] = n & 255;
 		}
 		return out;
+	}
+	// engine/src/geometry.ts
+	var EMU_PER_POINT = 12700;
+	function xfrmOf(el) {
+		if (!el) return null;
+		const spPr = kid(el, NS.p, "spPr") ?? kid(el, NS.p, "grpSpPr");
+		return (spPr ? kid(spPr, NS.a, "xfrm") : kid(el, NS.p, "xfrm")) ?? null;
+	}
+	function boxOf(xfrm) {
+		const off = xfrm ? kid(xfrm, NS.a, "off") : null;
+		const ext = xfrm ? kid(xfrm, NS.a, "ext") : null;
+		if (!off || !ext) return null;
+		const box = {
+			x: Number(off.getAttribute("x") ?? 0),
+			y: Number(off.getAttribute("y") ?? 0),
+			cx: Number(ext.getAttribute("cx") ?? 0),
+			cy: Number(ext.getAttribute("cy") ?? 0)
+		};
+		return [
+			box.x,
+			box.y,
+			box.cx,
+			box.cy
+		].every(Number.isFinite) ? box : null;
+	}
+	/** True when the shape sits inside a group, whose coordinates are scaled. */
+	function inGroup(el) {
+		return el.parentNode?.localName === "grpSp";
+	}
+	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
+	function shapeBox(shape, slide) {
+		if (inGroup(shape.el)) return null;
+		const own = boxOf(xfrmOf(shape.el));
+		if (own) return own;
+		if (!shape.placeholder) return null;
+		const fromLayout = boxOf(xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el));
+		if (fromLayout) return fromLayout;
+		return boxOf(xfrmOf(findPlaceholder(slide.master, shape.placeholder)?.el));
+	}
+	function overlapShare(inner, outer) {
+		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
+		const h = Math.min(inner.y + inner.cy, outer.y + outer.cy) - Math.max(inner.y, outer.y);
+		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
+		return w * h / (inner.cx * inner.cy);
+	}
+	/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
+	function shapesBehind(shape, slide) {
+		const out = [];
+		const tree = spTree(slide.doc);
+		if (tree) {
+			const top = kids(tree, NS.p).filter((k) => [
+				"sp",
+				"pic",
+				"graphicFrame",
+				"cxnSp",
+				"grpSp"
+			].includes(k.localName ?? ""));
+			const index = top.indexOf(shape.el);
+			const below = index >= 0 ? top.slice(0, index) : [];
+			for (const el of below.reverse()) {
+				const info = shapeInfo(el);
+				out.push({
+					info,
+					box: shapeBox(info, slide)
+				});
+			}
+		}
+		const showMaster = (doc) => doc?.documentElement?.getAttribute("showMasterSp") !== "0";
+		const artwork = (doc) => {
+			const t = doc ? spTree(doc) : null;
+			if (!t) return;
+			const els = kids(t, NS.p).filter((k) => [
+				"sp",
+				"pic",
+				"graphicFrame",
+				"cxnSp",
+				"grpSp"
+			].includes(k.localName ?? ""));
+			for (const el of els.reverse()) {
+				const info = shapeInfo(el);
+				if (info.placeholder) continue;
+				out.push({
+					info,
+					box: boxOf(xfrmOf(el))
+				});
+			}
+		};
+		if (showMaster(slide.doc)) {
+			artwork(slide.layout);
+			if (showMaster(slide.layout)) artwork(slide.master);
+		}
+		return out;
+	}
+	function whatIsBehind(shape, slide, fillKind) {
+		const box = shapeBox(shape, slide);
+		if (!box) return { kind: "complex" };
+		for (const { info, box: other } of shapesBehind(shape, slide)) {
+			if (!other) {
+				if (info.kind === "pic" || info.kind === "graphicFrame") continue;
+				continue;
+			}
+			if (overlapShare(box, other) < .25) continue;
+			if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+			if (info.kind === "cxnSp") continue;
+			const kind = fillKind(info.el);
+			if (kind === "none") continue;
+			if (kind === "complex") return { kind: "complex" };
+			return {
+				kind: "solid",
+				el: info.el
+			};
+		}
+		return null;
+	}
+	/**
+	* A deliberately cautious estimate of the height the text needs. Average
+	* glyph width is taken as 0.6 em, which suits wide, legible fonts such as
+	* Atkinson Hyperlegible; lines are 1.2 em times the line spacing.
+	*/
+	function estimateText(txBody, width, sizeOf, spacingOf) {
+		const bodyPr = kid(txBody, NS.a, "bodyPr");
+		const wrap = bodyPr?.getAttribute("wrap") !== "none";
+		const lIns = Number(bodyPr?.getAttribute("lIns") ?? 91440);
+		const rIns = Number(bodyPr?.getAttribute("rIns") ?? 91440);
+		const tIns = Number(bodyPr?.getAttribute("tIns") ?? 45720);
+		const bIns = Number(bodyPr?.getAttribute("bIns") ?? 45720);
+		const usable = Math.max(1, width - lIns - rIns);
+		let height = tIns + bIns;
+		let widest = 0;
+		for (const paragraph of paragraphs(txBody)) {
+			const runs = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld");
+			const sizes = runs.map((r) => sizeOf(r, paragraph));
+			const endSize = Number(kid(paragraph, NS.a, "endParaRPr")?.getAttribute("sz") ?? 0) / 100;
+			const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
+			let textWidth = 0;
+			for (let i = 0; i < runs.length; i++) {
+				const t = kid(runs[i], NS.a, "t")?.textContent ?? "";
+				textWidth += t.length * .6 * sizes[i] * EMU_PER_POINT;
+			}
+			widest = Math.max(widest, textWidth + lIns + rIns);
+			const lines = wrap ? Math.max(1, Math.ceil(textWidth / usable)) : 1;
+			height += lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT;
+		}
+		return {
+			height,
+			widest
+		};
+	}
+	/** Gives the shape its own position (copied from its placeholder if inherited) and sets its height. */
+	function setShapeBox(shape, box) {
+		const spPr = kid(shape.el, NS.p, "spPr");
+		if (!spPr) return;
+		let xfrm = kid(spPr, NS.a, "xfrm");
+		if (!xfrm) {
+			xfrm = make(spPr.ownerDocument, NS.a, "a:xfrm");
+			insertOrdered(spPr, xfrm, SPPR_ORDER);
+		}
+		let off = kid(xfrm, NS.a, "off");
+		let ext = kid(xfrm, NS.a, "ext");
+		if (!off) {
+			off = make(xfrm.ownerDocument, NS.a, "a:off");
+			xfrm.insertBefore(off, xfrm.firstChild);
+		}
+		if (!ext) {
+			ext = make(xfrm.ownerDocument, NS.a, "a:ext");
+			xfrm.appendChild(ext);
+		}
+		off.setAttribute("x", String(Math.round(box.x)));
+		off.setAttribute("y", String(Math.round(box.y)));
+		ext.setAttribute("cx", String(Math.round(box.cx)));
+		ext.setAttribute("cy", String(Math.round(box.cy)));
 	}
 	// engine/src/style.ts
 	function hexToRgb(hex) {
@@ -9483,23 +9720,37 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			source: "default"
 		};
 	}
-	/** Fill behind a shape's text: its own fill, else the slide background. */
-	function shapeBackground(shape, slide) {
-		const own = fillOf(kid(shape.el, NS.p, "spPr"), slide);
-		if (own && own.kind !== "none") return own;
-		if (!own) {
-			const fillRef = path(shape.el, NS.p, "style", "fillRef");
-			if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
-				const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
-				return rgb ? {
-					kind: "solid",
-					rgb
-				} : {
-					kind: "complex",
-					type: "style"
-				};
-			}
+	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
+	function ownFill(el, slide) {
+		const own = fillOf(kid(el, NS.p, "spPr"), slide);
+		if (own) return own;
+		const fillRef = path(el, NS.p, "style", "fillRef");
+		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
+			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
+			return rgb ? {
+				kind: "solid",
+				rgb
+			} : {
+				kind: "complex",
+				type: "style"
+			};
 		}
+	}
+	/**
+	* Fill behind a shape's text: its own fill, else whatever is drawn under it
+	* (a coloured band, a photo), else the slide background. A photo, gradient or
+	* anything that cannot be measured comes back as 'complex', so contrast fixes
+	* leave that text alone rather than guess.
+	*/
+	function shapeBackground(shape, slide) {
+		const own = ownFill(shape.el, slide);
+		if (own && own.kind !== "none") return own;
+		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
+		if (behind?.kind === "complex") return {
+			kind: "complex",
+			type: "behind"
+		};
+		if (behind?.kind === "solid") return ownFill(behind.el, slide);
 		return slideBackground(slide).fill;
 	}
 	function levelStyle(container, level) {
@@ -10053,6 +10304,89 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
+	function measure(ctx, slide, shape, body, width) {
+		return estimateText(body, width, (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100, (paragraph) => {
+			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
+			return value ? Number(value) / 1e5 : 1;
+		});
+	}
+	function snapshotText(ctx) {
+		const out = /* @__PURE__ */ new Map();
+		for (const slide of ctx.pkg.slides) {
+			const list = [];
+			for (const { body, shape } of textBodies(slide.doc)) {
+				if (shape.kind !== "sp") continue;
+				const box = shapeBox(shape, slide);
+				if (!box) continue;
+				const sizes = /* @__PURE__ */ new Map();
+				const spacing = /* @__PURE__ */ new Map();
+				for (const paragraph of kids(body, NS.a, "p")) {
+					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
+					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
+					for (const run of runs(paragraph)) sizes.set(run, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
+				}
+				const needs = measure(ctx, slide, shape, body, box.cx);
+				list.push({
+					shape,
+					body,
+					needed: needs.height,
+					widest: needs.widest,
+					sizes,
+					spacing
+				});
+			}
+			out.set(slide, list);
+		}
+		return out;
+	}
+	function keepTextOnSlide(ctx, snapshots) {
+		if (ctx.mode !== "apply") return;
+		const { slideWidth, slideHeight } = ctx.pkg;
+		for (const slide of ctx.pkg.slides) {
+			let kept = false;
+			for (const snap of snapshots.get(slide) ?? []) {
+				const box = shapeBox(snap.shape, slide);
+				if (!box) continue;
+				const noWrap = path(snap.body, NS.a, "bodyPr")?.getAttribute("wrap") === "none";
+				const fits = (n) => n.height <= Math.max(box.cy, snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, slideWidth - box.x));
+				let now = measure(ctx, slide, snap.shape, snap.body, box.cx);
+				if (fits(now)) continue;
+				const room = slideHeight - box.y;
+				if (room > box.cy) {
+					box.cy = Math.min(now.height, room);
+					setShapeBox(snap.shape, box);
+					ctx.pkg.touch(slide.path);
+				}
+				while (!fits(now)) {
+					let stepped = false;
+					for (const [run, original] of snap.sizes) {
+						const current = (runStyle(run, run.parentNode, snap.shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
+						if (current <= original) continue;
+						ensureRunProps(run).setAttribute("sz", String(Math.round(Math.max(original, current - 2) * 100)));
+						stepped = true;
+					}
+					if (!stepped) break;
+					kept = true;
+					ctx.pkg.touch(slide.path);
+					now = measure(ctx, slide, snap.shape, snap.body, box.cx);
+				}
+				if (!fits(now)) {
+					for (const [paragraph, original] of snap.spacing) {
+						const pPr = kid(paragraph, NS.a, "pPr");
+						const current = pPr ? kid(pPr, NS.a, "lnSpc") : null;
+						if (current) remove(current);
+						if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
+					}
+					kept = true;
+					ctx.pkg.touch(slide.path);
+				}
+			}
+			if (kept) {
+				const item = ctx.items.find((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"));
+				if (item && !item.detail.includes("stays on the slide")) item.detail += " Some text was kept smaller or closer so that it stays on the slide.";
+			}
+		}
+	}
 	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.pkg.slides) {
@@ -10599,7 +10933,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}) {
 		const pkg = new Package(bytes);
 		const ctx = new Context(pkg, "apply", options);
+		const before = snapshotText(ctx);
 		for (const step of PIPELINE) step(ctx);
+		keepTextOnSlide(ctx, before);
 		const output = pkg.save();
 		const items = ctx.items;
 		const reportHtml = buildReport({
@@ -10655,19 +10991,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* parts stay in the package but are no longer listed, so viewers skip them.
 	*/
 	function singleSlide(bytes, number) {
-		const pkg = new Package(bytes);
-		const root = pkg.xml("ppt/presentation.xml").documentElement;
-		const list = path(root, NS.p, "sldIdLst");
-		if (!list) return bytes;
-		const ids = kids(list, NS.p, "sldId");
-		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
-		ids.forEach((el, i) => {
-			if (i !== number - 1) list.removeChild(el);
-		});
-		root.setAttribute("firstSlideNum", String(number));
-		pkg.touch("ppt/presentation.xml");
-		return pkg.save();
+		return quickSingleSlide(bytes, number);
 	}
+	var remembered = /* @__PURE__ */ new Map();
 	var bridge = {
 		version: VERSION,
 		catalogue() {
@@ -10694,6 +11020,27 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		},
 		slide(base64, number) {
 			return wrap(() => encodeBase64(singleSlide(decodeBase64(base64), number)));
+		},
+		/**
+		* Keeps a deck in memory under a slot ('before' or 'after') so that slide
+		* copies can be made without sending and decoding the whole file each time.
+		*/
+		remember(slot, version, base64) {
+			return wrap(() => {
+				remembered.set(slot, {
+					version,
+					bytes: decodeBase64(base64)
+				});
+				return true;
+			});
+		},
+		/** A one-slide copy of a remembered deck. */
+		rememberedSlide(slot, version, number) {
+			return wrap(() => {
+				const deck = remembered.get(slot);
+				if (!deck || deck.version !== version) throw new Error("The preview deck is out of date.");
+				return encodeBase64(singleSlide(deck.bytes, number));
+			});
 		},
 		/** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
 		media(base64, pathsJson) {

@@ -49,11 +49,11 @@ struct RootView: View {
         .frame(minWidth: 640, minHeight: 512)
         .confirmationDialog(
             "Switch to \(model.pendingMode?.label ?? "") mode?",
-            isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 { model.pendingMode = nil } }),
+            isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
             titleVisibility: .visible
         ) {
             Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
-            Button("Cancel", role: .cancel) { model.pendingMode = nil }
+            Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
         } message: {
             Text(model.pendingMode == .basic
                 ? "Basic mode applies every change without asking. Your file stays open and the original is not changed."
@@ -85,6 +85,9 @@ struct ModeSwitch: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            // The segmented control moves as soon as it is clicked. Rebuilding
+            // it after a cancelled switch puts it back on the real mode.
+            .id(model.modeControlVersion)
             .accessibilityLabel("Mode")
             .help("Basic applies every fix for you. Pro lets you check each change.")
         }
@@ -95,31 +98,42 @@ struct Sidebar: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
 
+    private var logo: some View {
+        HStack(spacing: OUX.space3) {
+            Text("Aa")
+                .ouxFont(.bodyLarge, weight: .bold)
+                .foregroundStyle(.white)
+                .frame(width: 36, height: 36)
+                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(Color.accentColor))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Accessible Slides").ouxFont(.body, weight: .bold)
+                Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Button(action: model.requestGoHome) {
-            HStack(spacing: OUX.space3) {
-                Text("Aa")
-                    .ouxFont(.bodyLarge, weight: .bold)
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(Color.accentColor))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Accessible Slides").ouxFont(.body, weight: .bold)
-                    Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                }
+            // On the start page the logo is just a heading: there is nowhere
+            // to go back to, so it neither presses nor reads as a button.
+            if model.fileURL == nil {
+                logo
+                    .padding(.bottom, OUX.space5)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Accessible Slides (beta)")
+            } else {
+                Button(action: model.requestGoHome) { logo }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, OUX.space5)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Accessible Slides (beta)")
+                    .accessibilityHint("Goes back to the start page.")
+                    .accessibilityAddTraits(.isButton)
+                    .help("Go back to the start page")
             }
-            .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
-            .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .padding(.bottom, OUX.space5)
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Accessible Slides (beta)")
-            .accessibilityHint("Goes back to the start page.")
-            .accessibilityAddTraits(.isButton)
-            .help("Go back to the start page")
 
             if model.mode == .pro {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)

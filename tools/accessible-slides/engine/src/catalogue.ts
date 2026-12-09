@@ -199,36 +199,37 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 /**
- * Sources in Harvard style (Cite Them Right). `harvard` is Markdown: *italic*
- * for the title or publication, and [url](url) for the link. `citation` is the
+ * Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
+ * [url](url) for the link. Titles are not set in italics: the BDA style guide
+ * advises against italics, and the BDA guidance wins over the referencing style. `citation` is the
  * same reference as plain text.
  */
 const ACCESSED = '9 December 2026';
-const harvard = (parts: { lead: string; italic: string; rest?: string; url: string }) => ({
-  harvard: `${parts.lead} *${parts.italic}*${parts.rest ?? ''}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
-  citation: `${parts.lead} ${parts.italic}${parts.rest ?? ''}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
+const harvard = (parts: { lead: string; title: string; rest?: string; url: string }) => ({
+  harvard: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
+  citation: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
   url: parts.url,
 });
 
 export const SOURCES = [
   {
     id: 'wcag22',
-    ...harvard({ lead: 'W3C (2023)', italic: 'Web Content Accessibility Guidelines (WCAG) 2.2', rest: '. W3C Recommendation', url: 'https://www.w3.org/TR/WCAG22/' }),
+    ...harvard({ lead: 'W3C (2023)', title: 'Web Content Accessibility Guidelines (WCAG) 2.2', rest: '. W3C Recommendation', url: 'https://www.w3.org/TR/WCAG22/' }),
   },
   {
     id: 'wcag2ict',
-    ...harvard({ lead: 'W3C (2025)', italic: 'Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)', rest: '. W3C Group Note', url: 'https://www.w3.org/TR/wcag2ict-22/' }),
+    ...harvard({ lead: 'W3C (2025)', title: 'Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)', rest: '. W3C Group Note', url: 'https://www.w3.org/TR/wcag2ict-22/' }),
   },
   {
     id: 'bda',
-    ...harvard({ lead: 'British Dyslexia Association (2023)', italic: 'Dyslexia Style Guide 2023', url: 'https://www.bdadyslexia.org.uk/resources' }),
+    ...harvard({ lead: 'British Dyslexia Association (2023)', title: 'Dyslexia Style Guide 2023', url: 'https://www.bdadyslexia.org.uk/resources' }),
   },
   {
     id: 'home-office',
-    ...harvard({ lead: 'Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,', italic: 'Accessibility in government', rest: ', 2 September', url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/' }),
+    ...harvard({ lead: 'Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,', title: 'Accessibility in government', rest: ', 2 September', url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/' }),
   },
   {
     id: 'coga',
-    ...harvard({ lead: 'W3C (2021)', italic: 'Making Content Usable for People with Cognitive and Learning Disabilities', rest: '. W3C Working Group Note', url: 'https://www.w3.org/TR/coga-usable/' }),
+    ...harvard({ lead: 'W3C (2021)', title: 'Making Content Usable for People with Cognitive and Learning Disabilities', rest: '. W3C Working Group Note', url: 'https://www.w3.org/TR/coga-usable/' }),
   },
 ];

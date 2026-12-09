@@ -61,6 +61,8 @@ final class AppModel {
     var furthestStep: ProStep = .importFile
     var basicStage: BasicStage = .upload
     var pendingMode: Mode?
+    /// Changes when a mode switch is cancelled, so the Mode control redraws on the current mode.
+    var modeControlVersion = 0
     /// True while asking whether to close the open file and go back to the start.
     var confirmingGoHome = false
 
@@ -76,7 +78,12 @@ final class AppModel {
     var previewSlide = 1
     var beforeSlideURL: URL?
     var afterSlideURL: URL?
-    private var beforeSlideCache: [Int: URL] = [:]
+    /// One-slide copies, made once and reused, keyed by deck version and slide.
+    private var slideCopies: [String: Task<URL, Error>] = [:]
+    private var beforeVersion = UUID().uuidString
+    private var afterVersion: String?
+    private var afterData: Data?
+    private var slideRequest = 0
     var thumbnails: [String: NSImage] = [:]
 
     // MARK: Choices
@@ -252,7 +259,10 @@ final class AppModel {
         previewSlide = 1
         beforeSlideURL = nil
         afterSlideURL = nil
-        beforeSlideCache = [:]
+        slideCopies = [:]
+        beforeVersion = UUID().uuidString
+        afterVersion = nil
+        afterData = nil
         thumbnails = [:]
         excluded = []
         reviewed = []
@@ -343,6 +353,8 @@ final class AppModel {
             let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: outputName, date: Self.today)
             preview = result
             if let data = result.fileData {
+                afterData = data
+                afterVersion = UUID().uuidString
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
                     .appendingPathComponent(outputName)
@@ -360,30 +372,63 @@ final class AppModel {
 
     /// Shows the same slide in both preview panes. Quick Look cannot be told
     /// which page to show, so each pane gets a one-slide copy of its deck.
+    /// Both copies are ready before either pane changes, so Before and After
+    /// always move together.
     func showSlide(_ number: Int, announcing: Bool = true) async {
         guard let fileData, slideCount > 0 else { return }
         let number = min(max(number, 1), slideCount)
         previewSlide = number
+        slideRequest += 1
+        let request = slideRequest
         do {
-            if let cached = beforeSlideCache[number] {
-                beforeSlideURL = cached
-            } else {
-                let data = try await Engine.shared.slide(fileData, number: number)
-                let url = try writeSlide(data, name: "before-\(number)-\(UUID().uuidString)")
-                beforeSlideCache[number] = url
-                beforeSlideURL = url
+            let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
+            var after: URL?
+            if let afterData, let afterVersion {
+                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: number)
             }
-            if let after = preview?.fileData {
-                let data = try await Engine.shared.slide(after, number: number)
-                afterSlideURL = try writeSlide(data, name: "after-\(number)-\(UUID().uuidString)")
-            }
+            // A quicker, later click wins; an older request never overwrites it.
+            guard request == slideRequest else { return }
+            beforeSlideURL = beforeURL
+            afterSlideURL = after
             if announcing { announce(String(localized: "Slide \(number) of \(slideCount)")) }
         } catch {
+            guard request == slideRequest else { return }
             fail(error.localizedDescription)
+        }
+        prefetchSlides(around: number)
+    }
+
+    /// Makes the neighbouring slides ready in the background, so Next and
+    /// Previous are instant.
+    private func prefetchSlides(around number: Int) {
+        guard let fileData else { return }
+        for neighbour in [number + 1, number - 1] where neighbour >= 1 && neighbour <= slideCount {
+            Task {
+                _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
+                if let afterData, let afterVersion {
+                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: neighbour)
+                }
+            }
         }
     }
 
-    private func writeSlide(_ data: Data, name: String) throws -> URL {
+    private func slideCopy(slot: String, version: String, data: Data, number: Int) async throws -> URL {
+        let key = "\(slot)-\(version)-\(number)"
+        if let task = slideCopies[key] { return try await task.value }
+        let task = Task { () throws -> URL in
+            let copy = try await Engine.shared.slide(data, number: number, slot: slot, version: version)
+            return try Self.writeSlide(copy, name: "\(slot)-\(number)-\(UUID().uuidString)")
+        }
+        slideCopies[key] = task
+        do {
+            return try await task.value
+        } catch {
+            slideCopies[key] = nil
+            throw error
+        }
+    }
+
+    private nonisolated static func writeSlide(_ data: Data, name: String) throws -> URL {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesSlides", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appendingPathComponent("\(name).pptx")
@@ -482,6 +527,11 @@ final class AppModel {
     func requestMode(_ newMode: Mode) {
         guard newMode != mode else { return }
         if fileURL != nil { pendingMode = newMode } else { mode = newMode }
+    }
+
+    func cancelModeSwitch() {
+        pendingMode = nil
+        modeControlVersion += 1
     }
 
     func confirmModeSwitch() {

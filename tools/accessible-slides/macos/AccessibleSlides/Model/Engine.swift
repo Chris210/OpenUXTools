@@ -226,9 +226,18 @@ actor Engine {
         return try call("apply", [file.base64EncodedString(), try json(options), try json(names)], as: ApplyResult.self)
     }
 
+    /// Which version of each preview deck the engine holds in memory.
+    private var rememberedVersions: [String: String] = [:]
+
     /// A copy of the deck that holds only one slide (1-based), for previews.
-    func slide(_ file: Data, number: Int) throws -> Data {
-        let encoded = try call("slide", [file.base64EncodedString(), number], as: String.self)
+    /// The deck is sent to the engine once per slot and version ('before' or
+    /// 'after'), so moving between slides only costs the one-slide copy.
+    func slide(_ file: Data, number: Int, slot: String, version: String) throws -> Data {
+        if rememberedVersions[slot] != version {
+            _ = try call("remember", [slot, version, file.base64EncodedString()], as: Bool.self)
+            rememberedVersions[slot] = version
+        }
+        let encoded = try call("rememberedSlide", [slot, version, number], as: String.self)
         guard let data = Data(base64Encoded: encoded) else {
             throw EngineError(code: "internal", message: "The slide preview could not be read.")
         }

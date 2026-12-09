@@ -3,7 +3,7 @@
 // does, against a deck with known problems. Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { strFromU8, unzipSync } from 'fflate';
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { fixture, loadEngine } from './harness.mjs';
 
 const { call } = loadEngine();
@@ -97,5 +97,43 @@ test('single slide copies keep only that slide and its number', () => {
   const pres = strFromU8(files['ppt/presentation.xml']);
   assert.match(pres, /firstSlideNum="3"/);
   assert.equal((pres.match(/<p:sldId /g) ?? []).length, 1);
+  // Parts only the other slides used are left out, so the copy stays small.
+  assert.ok(!files['ppt/slides/slide1.xml'] && !files['ppt/slides/slide2.xml']);
+  assert.ok(files['ppt/slides/slide3.xml']);
+  assert.ok(!strFromU8(files['[Content_Types].xml']).includes('/ppt/slides/slide1.xml'));
   assert.throws(() => call('slide', deck, 99), /no slide 99/);
+});
+
+/** The test deck with extra shapes added to the top of one slide. */
+function deckWith(slide, shapesXml) {
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const name = `ppt/slides/slide${slide}.xml`;
+  files[name] = strToU8(strFromU8(files[name]).replace('</p:spTree>', `${shapesXml}</p:spTree>`));
+  return Buffer.from(zipSync(files)).toString('base64');
+}
+const SLIDE_HEIGHT = 6858000;
+const xfrm = (x, y, cx, cy) => `<a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>`;
+
+test('text on a dark band is measured against the band, not the slide background', () => {
+  const band = `<p:sp><p:nvSpPr><p:cNvPr id="90" name="Band"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(0, 0, 12191695, 1500000)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="000000"/></a:solidFill></p:spPr></p:sp>`;
+  const text = `<p:sp><p:nvSpPr><p:cNvPr id="91" name="Heading on band"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(400000, 300000, 8000000, 900000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="3200"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>White text on black</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const input = deckWith(5, band + text);
+  const result = call('apply', input, '{}', names);
+  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  const run = slide.slice(slide.indexOf('Heading on band'));
+  assert.match(run, /<a:srgbClr val="FFFFFF"\/>/);
+  assert.ok(!result.items.some((i) => i.id === 'text-contrast:5'));
+});
+
+test('enlarged text never runs off the bottom of the slide', () => {
+  const y = SLIDE_HEIGHT - 400000;
+  const caption = `<p:sp><p:nvSpPr><p:cNvPr id="92" name="Caption"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="7"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, y, 4000000, 400000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>Source: survey, 2026</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, caption), '{}', names);
+  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  const shape = slide.slice(slide.indexOf('name="Caption"'));
+  const off = shape.match(/<a:off x="\d+" y="(\d+)"\/><a:ext cx="\d+" cy="(\d+)"\/>/);
+  assert.ok(off, 'caption keeps a position');
+  assert.ok(Number(off[1]) + Number(off[2]) <= SLIDE_HEIGHT, 'caption stays on the slide');
+  const size = Number(shape.match(/sz="(\d+)"/)[1]);
+  assert.ok(size < 2400, 'text is kept smaller so it fits');
 });

@@ -10,6 +10,7 @@ import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runSt
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
+import { estimateText, setShapeBox, shapeBox } from './geometry.ts';
 
 interface TextRun {
   run: Element;
@@ -372,3 +373,112 @@ export function checkTextContrast(ctx: Context): void {
   }
 }
 
+
+// --- Keep text on the slide -------------------------------------------------------
+// Larger text and wider line spacing need more room. These two steps make sure
+// that room comes from the slide, never from beyond its edge: the text box may
+// grow downwards as far as the bottom of the slide, and if the text still does
+// not fit, the enlarged sizes are stepped back, then the line spacing.
+
+interface TextSnapshot {
+  shape: ShapeInfo;
+  body: Element;
+  needed: number; // EMU of height the text needed before any fix
+  widest: number;
+  sizes: Map<Element, number>; // run -> effective size in points before any fix
+  spacing: Map<Element, Element | null>; // paragraph -> its own line spacing before any fix
+}
+
+function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number) {
+  return estimateText(
+    body,
+    width,
+    (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100,
+    (paragraph) => {
+      const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null);
+      return value ? Number(value) / 100000 : 1;
+    },
+  );
+}
+
+export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
+  const out = new Map<Slide, TextSnapshot[]>();
+  for (const slide of ctx.pkg.slides) {
+    const list: TextSnapshot[] = [];
+    for (const { body, shape } of textBodies(slide.doc)) {
+      if (shape.kind !== 'sp') continue;
+      const box = shapeBox(shape, slide);
+      if (!box) continue;
+      const sizes = new Map<Element, number>();
+      const spacing = new Map<Element, Element | null>();
+      for (const paragraph of kids(body, NS.a, 'p')) {
+        const lnSpc = path(paragraph, NS.a, 'pPr', 'lnSpc');
+        spacing.set(paragraph, lnSpc ? (lnSpc.cloneNode(true) as Element) : null);
+        for (const run of runs(paragraph)) sizes.set(run, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
+      }
+      const needs = measure(ctx, slide, shape, body, box.cx);
+      list.push({ shape, body, needed: needs.height, widest: needs.widest, sizes, spacing });
+    }
+    out.set(slide, list);
+  }
+  return out;
+}
+
+export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot[]>): void {
+  if (ctx.mode !== 'apply') return;
+  const { slideWidth, slideHeight } = ctx.pkg;
+  for (const slide of ctx.pkg.slides) {
+    let kept = false;
+    for (const snap of snapshots.get(slide) ?? []) {
+      const box = shapeBox(snap.shape, slide);
+      if (!box) continue;
+      const noWrap = path(snap.body, NS.a, 'bodyPr')?.getAttribute('wrap') === 'none';
+      // Only overflow that the fixes caused is corrected; text that already ran
+      // past its box keeps the room it had.
+      const fits = (n: { height: number; widest: number }) =>
+        n.height <= Math.max(box.cy, snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, slideWidth - box.x));
+      let now = measure(ctx, slide, snap.shape, snap.body, box.cx);
+      if (fits(now)) continue;
+
+      // 1. Let the box grow downwards, but never past the bottom of the slide.
+      const room = slideHeight - box.y;
+      if (room > box.cy) {
+        box.cy = Math.min(now.height, room);
+        setShapeBox(snap.shape, box);
+        ctx.pkg.touch(slide.path);
+      }
+
+      // 2. Step enlarged text back towards its original size, 2 pt at a time.
+      while (!fits(now)) {
+        let stepped = false;
+        for (const [run, original] of snap.sizes) {
+          const paragraph = run.parentNode as Element;
+          const current = (runStyle(run, paragraph, snap.shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
+          if (current <= original) continue;
+          ensureRunProps(run).setAttribute('sz', String(Math.round(Math.max(original, current - 2) * 100)));
+          stepped = true;
+        }
+        if (!stepped) break;
+        kept = true;
+        ctx.pkg.touch(slide.path);
+        now = measure(ctx, slide, snap.shape, snap.body, box.cx);
+      }
+
+      // 3. Put the original line spacing back.
+      if (!fits(now)) {
+        for (const [paragraph, original] of snap.spacing) {
+          const pPr = kid(paragraph, NS.a, 'pPr');
+          const current = pPr ? kid(pPr, NS.a, 'lnSpc') : null;
+          if (current) remove(current);
+          if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
+        }
+        kept = true;
+        ctx.pkg.touch(slide.path);
+      }
+    }
+    if (kept) {
+      const item = ctx.items.find((i) => i.slide === slide.number && (i.checkId === 'larger-text' || i.checkId === 'line-spacing'));
+      if (item && !item.detail.includes('stays on the slide')) item.detail += ' Some text was kept smaller or closer so that it stays on the slide.';
+    }
+  }
+}

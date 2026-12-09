@@ -17,8 +17,8 @@ import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { OpenError, Package } from './pptx.ts';
-import { NS, kids, path } from './xml.ts';
 import { buildReport } from './report.ts';
+import { quickSingleSlide } from './slidecopy.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
 import {
   checkAlignment,
@@ -30,6 +30,8 @@ import {
   checkTextContrast,
   checkTextSize,
   checkTypedBullets,
+  keepTextOnSlide,
+  snapshotText,
 } from './checks-text.ts';
 import {
   checkAltText,
@@ -144,7 +146,9 @@ export interface ApplyResult {
 export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { fileName: string; outputName: string; date: string } = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
   const pkg = new Package(bytes);
   const ctx = new Context(pkg, 'apply', options);
+  const before = snapshotText(ctx);
   for (const step of PIPELINE) step(ctx);
+  keepTextOnSlide(ctx, before);
   const output = pkg.save();
   const items = ctx.items;
   const reportHtml = buildReport({
@@ -196,20 +200,10 @@ function wrap<T>(fn: () => T): string {
  * parts stay in the package but are no longer listed, so viewers skip them.
  */
 export function singleSlide(bytes: Uint8Array, number: number): Uint8Array {
-  const pkg = new Package(bytes);
-  const pres = pkg.xml('ppt/presentation.xml')!;
-  const root = pres.documentElement!;
-  const list = path(root, NS.p, 'sldIdLst');
-  if (!list) return bytes;
-  const ids = kids(list, NS.p, 'sldId');
-  if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
-  ids.forEach((el, i) => {
-    if (i !== number - 1) list.removeChild(el);
-  });
-  root.setAttribute('firstSlideNum', String(number));
-  pkg.touch('ppt/presentation.xml');
-  return pkg.save();
+  return quickSingleSlide(bytes, number);
 }
+
+const remembered = new Map<string, { version: string; bytes: Uint8Array }>();
 
 export const bridge = {
   version: VERSION,
@@ -227,6 +221,24 @@ export const bridge = {
   },
   slide(base64: string, number: number): string {
     return wrap(() => encodeBase64(singleSlide(decodeBase64(base64), number)));
+  },
+  /**
+   * Keeps a deck in memory under a slot ('before' or 'after') so that slide
+   * copies can be made without sending and decoding the whole file each time.
+   */
+  remember(slot: string, version: string, base64: string): string {
+    return wrap(() => {
+      remembered.set(slot, { version, bytes: decodeBase64(base64) });
+      return true;
+    });
+  },
+  /** A one-slide copy of a remembered deck. */
+  rememberedSlide(slot: string, version: string, number: number): string {
+    return wrap(() => {
+      const deck = remembered.get(slot);
+      if (!deck || deck.version !== version) throw new Error('The preview deck is out of date.');
+      return encodeBase64(singleSlide(deck.bytes, number));
+    });
   },
   /** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
   media(base64: string, pathsJson: string): string {

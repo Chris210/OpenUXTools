@@ -8,6 +8,7 @@
 import { NS, FILL, kid, kids, parseXml, path } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import { findPlaceholder } from './pptx.ts';
+import { whatIsBehind } from './geometry.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 
 export type RGB = [number, number, number];
@@ -219,17 +220,30 @@ export function slideBackground(slide: Slide): { fill: Fill; source: 'slide' | '
   return { fill: lt1 ? { kind: 'solid', rgb: lt1 } : { kind: 'solid', rgb: [255, 255, 255] }, source: 'default' };
 }
 
-/** Fill behind a shape's text: its own fill, else the slide background. */
-export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
-  const own = fillOf(kid(shape.el, NS.p, 'spPr'), slide);
-  if (own && own.kind !== 'none') return own;
-  if (!own) {
-    const fillRef = path(shape.el, NS.p, 'style', 'fillRef');
-    if (fillRef && Number(fillRef.getAttribute('idx') ?? 0) > 0) {
-      const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
-      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'style' };
-    }
+/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
+function ownFill(el: Element, slide: Slide): Fill | undefined {
+  const own = fillOf(kid(el, NS.p, 'spPr'), slide);
+  if (own) return own;
+  const fillRef = path(el, NS.p, 'style', 'fillRef');
+  if (fillRef && Number(fillRef.getAttribute('idx') ?? 0) > 0) {
+    const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
+    return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'style' };
   }
+  return undefined;
+}
+
+/**
+ * Fill behind a shape's text: its own fill, else whatever is drawn under it
+ * (a coloured band, a photo), else the slide background. A photo, gradient or
+ * anything that cannot be measured comes back as 'complex', so contrast fixes
+ * leave that text alone rather than guess.
+ */
+export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
+  const own = ownFill(shape.el, slide);
+  if (own && own.kind !== 'none') return own;
+  const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? 'none');
+  if (behind?.kind === 'complex') return { kind: 'complex', type: 'behind' };
+  if (behind?.kind === 'solid') return ownFill(behind.el, slide)!;
   return slideBackground(slide).fill;
 }
 
