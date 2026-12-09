@@ -65,7 +65,7 @@ The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for t
 ## Known limits of this beta
 
 - Reads **PowerPoint (.pptx)** only. Keynote and OpenDocument files show a message explaining how to save as .pptx first.
-- Exports **.pptx** only. Tagged PDF and .odp export are shown as "coming later".
+- Exports **.pptx**, **tagged PDF (PDF/UA)** and **.odp**. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
 - Busy slides are flagged, not split.
 - Colours are worked out from the slide, layout, master and theme. Where a colour cannot be worked out with confidence (for example text over a picture), the text is left alone rather than guessed.
 - Text in tables is not enlarged, to avoid breaking table layouts.

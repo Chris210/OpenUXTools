@@ -398,11 +398,16 @@ struct ExportView: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Format"))
                 Card {
-                    formatRow(String(localized: "PowerPoint (.pptx)"), String(localized: "Editable. Keeps alt text, titles, reading order and language."), available: true)
-                    Divider()
-                    formatRow(String(localized: "PDF (tagged)"), String(localized: "Coming in a later version."), available: false)
-                    Divider()
-                    formatRow(String(localized: "OpenDocument (.odp)"), String(localized: "Coming in a later version."), available: false)
+                    ForEach(Array(ExportFormat.allCases.enumerated()), id: \.element) { index, format in
+                        if index > 0 { Divider() }
+                        formatRow(format)
+                    }
+                }
+                if !OfficeConverter.isAvailable {
+                    HStack(spacing: OUX.space2) {
+                        Text("PDF and ODP need LibreOffice, which is free.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        Link("Get LibreOffice", destination: OfficeConverter.downloadPage).ouxFont(.small)
+                    }
                 }
             }
             VStack(alignment: .leading, spacing: OUX.space3) {
@@ -421,21 +426,40 @@ struct ExportView: View {
         }
     }
 
-    private func formatRow(_ title: String, _ detail: String, available: Bool) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-            Image(systemName: available ? "largecircle.fill.circle" : "circle")
-                .foregroundStyle(available ? Color.accentColor : OUX.textMuted)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title).ouxFont(.body, weight: .semibold)
-                Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
-            }
-            Spacer()
+    private func detail(for format: ExportFormat) -> String {
+        switch format {
+        case .pptx: String(localized: "Editable. Keeps alt text, titles, reading order and language.")
+        case .pdf: String(localized: "For sharing and reading. Tagged for screen readers (PDF/UA). Made with LibreOffice.")
+        case .odp: String(localized: "Editable in LibreOffice and Keynote. Keeps alt text and titles. Made with LibreOffice.")
         }
-        .padding(OUX.space4)
+    }
+
+    /// One choice in the format list: a large radio-style row.
+    private func formatRow(_ format: ExportFormat) -> some View {
+        let available = !format.needsLibreOffice || OfficeConverter.isAvailable
+        let selected = model.exportFormat == format
+        return Button {
+            model.exportFormat = format
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                    .foregroundStyle(selected ? Color.accentColor : OUX.textMuted)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(format.label).ouxFont(.body, weight: .semibold)
+                    Text(available ? detail(for: format) : String(localized: "Needs LibreOffice, which is free. See the link below."))
+                        .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
+                Spacer()
+            }
+            .padding(OUX.space4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!available)
         .opacity(available ? 1 : 0.7)
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(available ? .isSelected : [])
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 
     private var summary: some View {
@@ -480,7 +504,9 @@ struct SavedSheet: View {
                 .foregroundStyle(OUX.success)
                 .accessibilityHidden(true)
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-            Text("\(saved.file.lastPathComponent)\(saved.report != nil ? " and its accessibility report are" : " is") next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item is" : "items are") listed in the report for you to check.")
+            Text(saved.report != nil
+                 ? "\(saved.file.lastPathComponent) and its accessibility report are next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item is" : "items are") listed in the report for you to check."
+                 : "\(saved.file.lastPathComponent) is next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item still needs" : "items still need") your review.")
                 .ouxFont(.body)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 440)

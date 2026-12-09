@@ -35,6 +35,22 @@ enum BasicStage: Equatable {
     case ready
 }
 
+/// File formats the accessible copy can be saved in.
+enum ExportFormat: String, CaseIterable, Identifiable, Codable {
+    case pptx, pdf, odp
+    var id: String { rawValue }
+    var fileExtension: String { rawValue }
+    var label: String {
+        switch self {
+        case .pptx: String(localized: "PowerPoint (.pptx)")
+        case .pdf: String(localized: "PDF (tagged)")
+        case .odp: String(localized: "OpenDocument (.odp)")
+        }
+    }
+    /// PDF and ODP are made from the fixed PowerPoint file by LibreOffice.
+    var needsLibreOffice: Bool { self != .pptx }
+}
+
 struct SavedCopy: Identifiable {
     let id = UUID()
     let file: URL
@@ -99,7 +115,23 @@ final class AppModel {
 
     // MARK: Export choices
 
-    var includeReport = true
+    /// Settings: the format Export starts with, and whether the HTML report is included.
+    var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+        didSet {
+            UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
+            exportFormat = defaultExportFormat
+        }
+    }
+    var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
+        didSet {
+            UserDefaults.standard.set(includeReportByDefault, forKey: "includeReportByDefault")
+            includeReport = includeReportByDefault
+        }
+    }
+    var exportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+        didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
+    }
+    var includeReport = UserDefaults.standard.bool(forKey: "includeReportByDefault")
     var includeProfile = false
     var outputName = ""
 
@@ -226,7 +258,9 @@ final class AppModel {
         basicActive = false
         fileURL = url
         fileData = data
-        outputName = Self.defaultOutputName(for: url)
+        exportFormat = defaultExportFormat
+        includeReport = includeReportByDefault
+        outputName = Self.defaultOutputName(for: url, format: exportFormat)
         switch mode {
         case .pro: Task { await analyse() }
         case .basic: Task { await runBasic() }
@@ -272,9 +306,21 @@ final class AppModel {
         saved = nil
     }
 
-    static func defaultOutputName(for url: URL) -> String {
-        url.deletingPathExtension().lastPathComponent + "-accessible.pptx"
+    static func defaultOutputName(for url: URL, format: ExportFormat = .pptx) -> String {
+        url.deletingPathExtension().lastPathComponent + "-accessible." + format.fileExtension
     }
+
+    /// The file name without a .pptx, .pdf or .odp extension.
+    static func baseName(_ name: String) -> String {
+        let lower = name.lowercased()
+        for format in ExportFormat.allCases where lower.hasSuffix("." + format.fileExtension) {
+            return String(name.dropLast(format.fileExtension.count + 1))
+        }
+        return name
+    }
+
+    /// The PowerPoint name, used for the preview and the report.
+    private var pptxName: String { Self.baseName(outputName) + ".pptx" }
 
     // MARK: Pro flow
 
@@ -352,14 +398,14 @@ final class AppModel {
         isBusy = true
         defer { isBusy = false }
         do {
-            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: outputName, date: Self.today)
+            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today)
             preview = result
             if let data = result.fileData {
                 afterData = data
                 afterVersion = UUID().uuidString
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
-                    .appendingPathComponent(outputName)
+                    .appendingPathComponent(pptxName)
                 try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try data.write(to: url)
                 previewFile = url
@@ -461,7 +507,7 @@ final class AppModel {
 
     var outputURL: URL? {
         guard let fileURL else { return nil }
-        let name = outputName.lowercased().hasSuffix(".pptx") ? outputName : outputName + ".pptx"
+        let name = Self.baseName(outputName) + "." + exportFormat.fileExtension
         return fileURL.deletingLastPathComponent().appendingPathComponent(name)
     }
 
@@ -474,7 +520,22 @@ final class AppModel {
                 return
             }
             destination = Self.unusedURL(destination)
-            try data.write(to: destination, options: .atomic)
+            if exportFormat.needsLibreOffice {
+                // LibreOffice converts the fixed PowerPoint file in a private
+                // temporary folder; only the finished file is moved next to the original.
+                let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
+                try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+                defer { try? FileManager.default.removeItem(at: work) }
+                let pptx = work.appendingPathComponent(pptxName)
+                try data.write(to: pptx, options: .atomic)
+                isBusy = true
+                defer { isBusy = false }
+                announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
+                let converted = try await OfficeConverter.convert(pptx, to: exportFormat)
+                try FileManager.default.moveItem(at: converted, to: destination)
+            } else {
+                try data.write(to: destination, options: .atomic)
+            }
             var reportURL: URL?
             if includeReport {
                 let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("report.html"))

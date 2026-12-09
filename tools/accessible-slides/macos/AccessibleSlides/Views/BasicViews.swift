@@ -100,7 +100,7 @@ private struct BasicReadyView: View {
             }
             .frame(maxWidth: OUX.measure)
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them in the report. Pro mode lets you approve each change."))
+                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro mode lets you approve each change."))
             HStack(spacing: OUX.space3) {
                 Spacer()
                 Button("Start Again") { model.closeFile() }
