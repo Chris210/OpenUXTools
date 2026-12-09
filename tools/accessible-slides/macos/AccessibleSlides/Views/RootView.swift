@@ -76,7 +76,7 @@ struct RootView: View {
             Button("Close File and Go to Start") { model.closeFile() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This closes \(model.fileURL?.lastPathComponent ?? "the file"). Your original file is not changed, and nothing you have not exported is saved.")
+            Text("This closes \(model.fileURL?.lastPathComponent ?? String(localized: "the file")). Your original file is not changed, and nothing you have not exported is saved.")
         }
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)

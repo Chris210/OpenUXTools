@@ -38,13 +38,26 @@ private struct BasicWorkingView: View {
     let step: Int
     let detail: String
 
-    private let stages = ["Checking slides", "Fixing contrast, fonts, spacing and layout", "Writing alt text", "Preparing your accessible copy"]
+    private let stages = [
+        String(localized: "Checking slides"),
+        String(localized: "Fixing contrast, fonts, spacing and layout"),
+        String(localized: "Writing alt text"),
+        String(localized: "Preparing your accessible copy"),
+    ]
+
+    private var basicIntro: String {
+        let name = model.fileURL?.lastPathComponent ?? String(localized: "Your file")
+        if let count = model.analysis?.slideCount {
+            return String(localized: "\(name) · \(count) slides. Your original file is not changed.")
+        }
+        return String(localized: "\(name). Your original file is not changed.")
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Making your presentation accessible"),
-                intro: String(localized: "\(model.fileURL?.lastPathComponent ?? "Your file")\(model.analysis.map { " · \($0.slideCount) slides" } ?? ""). Your original file is not changed.")
+                intro: basicIntro
             )
             // A determinate bar with text, never motion alone.
             ProgressView(value: Double(step - 1), total: Double(stages.count)) {

@@ -104,7 +104,7 @@ private struct SlideNavigator: View {
             Button {
                 Task { await model.showSlide(model.previewSlide - 1) }
             } label: {
-                Label("Previous Slide", systemImage: "chevron.left")
+                Label("Previous Slide", systemImage: "chevron.backward")
             }
             .keyboardShortcut("[", modifiers: .command)
             .disabled(model.previewSlide <= 1)
@@ -119,7 +119,7 @@ private struct SlideNavigator: View {
             Button {
                 Task { await model.showSlide(model.previewSlide + 1) }
             } label: {
-                Label("Next Slide", systemImage: "chevron.right")
+                Label("Next Slide", systemImage: "chevron.forward")
                     .labelStyle(TrailingIconLabelStyle())
             }
             .keyboardShortcut("]", modifiers: .command)
@@ -170,7 +170,7 @@ private struct CheckedToggle: View {
         .toggleStyle(.button)
         .disabled(!isChecked && !canCheck)
         // Visible label starts the accessible name (SC 2.5.3).
-        .accessibilityLabel("\(isChecked ? "Checked" : "Mark as Checked"), \(what)")
+        .accessibilityLabel("\(isChecked ? String(localized: "Checked") : String(localized: "Mark as Checked")), \(what)")
         .accessibilityHint(isChecked ? "Click to mark it as not checked." : "")
         .help(isChecked ? "Click again to mark as not checked" : "Mark as checked")
     }
@@ -235,7 +235,7 @@ private struct AltTextEditor: View {
             }
             .frame(minWidth: 140)
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Text("Slide \(image.slide): \(image.kind == "chart" ? "chart" : "image") “\(image.name)”").ouxFont(.body, weight: .semibold)
+                Text(image.kind == "chart" ? String(localized: "Slide \(image.slide): chart “\(image.name)”") : String(localized: "Slide \(image.slide): image “\(image.name)”")).ouxFont(.body, weight: .semibold)
                 TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
                     .lineLimit(2...4)
                     .textFieldStyle(.roundedBorder)
@@ -343,7 +343,7 @@ private struct ChangeRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text("\(item.slide == 0 ? "Whole deck" : "Slide \(item.slide)") · \(check?.title ?? item.checkId)").ouxFont(.body, weight: .semibold)
+                Text("\(item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)")) · \(check?.title ?? item.checkId)").ouxFont(.body, weight: .semibold)
                 Text(item.detail).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
             }
             Spacer()
@@ -497,6 +497,22 @@ struct SavedSheet: View {
     @Environment(\.dismiss) private var dismiss
     let saved: SavedCopy
 
+    /// Whole sentences, so each language can word them its own way.
+    private var savedMessage: String {
+        let name = saved.file.lastPathComponent
+        let count = saved.reviewCount
+        switch (saved.report != nil, count == 1) {
+        case (true, true):
+            return String(localized: "\(name) and its accessibility report are next to the original file. 1 item is listed in the report for you to check.")
+        case (true, false):
+            return String(localized: "\(name) and its accessibility report are next to the original file. \(count) items are listed in the report for you to check.")
+        case (false, true):
+            return String(localized: "\(name) is next to the original file. 1 item still needs your review.")
+        case (false, false):
+            return String(localized: "\(name) is next to the original file. \(count) items still need your review.")
+        }
+    }
+
     var body: some View {
         VStack(spacing: OUX.space4) {
             Image(systemName: "checkmark.circle.fill")
@@ -504,9 +520,7 @@ struct SavedSheet: View {
                 .foregroundStyle(OUX.success)
                 .accessibilityHidden(true)
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-            Text(saved.report != nil
-                 ? "\(saved.file.lastPathComponent) and its accessibility report are next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item is" : "items are") listed in the report for you to check."
-                 : "\(saved.file.lastPathComponent) is next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item still needs" : "items still need") your review.")
+            Text(savedMessage)
                 .ouxFont(.body)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 440)

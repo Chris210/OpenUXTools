@@ -119,7 +119,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Languages
 
-- **Interface:** the app follows the Mac's language. Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). This beta ships English only. Any machine translation added later must be marked as needing review in the catalogue and checked by a native speaker before release. Check names and descriptions come from the engine and are English for now.
+- **Interface:** the app follows the Mac's language. Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026) plus Traditional Chinese, because Apple publishes no figures on which languages Mac users choose. All translations are machine-written and marked “needs review” in the catalogue. Each must be checked by a native speaker before release. Check names and descriptions come from the engine and are English for now.
 - **Presentations:** Settings › Presentation language offers every language macOS is translated into, plus Welsh and Irish. This sets the language screen readers use for the slides. It is separate from the interface language.
 
 ## Author and version

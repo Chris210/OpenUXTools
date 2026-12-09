@@ -403,7 +403,7 @@ final class AppModel {
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             step = .review
             furthestStep = .review
-            announce(String(localized: "\(fileURL?.lastPathComponent ?? "File") has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
+            announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
             addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
             await loadImages(suggest: true)
         } catch {
@@ -619,7 +619,7 @@ final class AppModel {
             basicStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             let images = result.images.filter(\.needsAltText)
-            basicStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) \(images.count == 1 ? "image" : "images")"))
+            basicStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
             basicStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
             await buildPreview()

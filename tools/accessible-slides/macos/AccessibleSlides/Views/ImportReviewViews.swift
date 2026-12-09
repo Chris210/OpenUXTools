@@ -38,7 +38,9 @@ struct ImportView: View {
             Callout(
                 symbol: "slider.horizontal.3",
                 title: String(localized: "Fix profile: \(model.profile.label)"),
-                text: String(localized: "\(wcagOn == wcagTotal ? "All \(wcagTotal)" : "\(wcagOn) of \(wcagTotal)") WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                text: wcagOn == wcagTotal
+                    ? String(localized: "All \(wcagTotal) WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                    : String(localized: "\(wcagOn) of \(wcagTotal) WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
             )
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
@@ -55,7 +57,7 @@ struct ImportView: View {
                                         Text(recent.note).ouxFont(.small).foregroundStyle(OUX.textMuted)
                                     }
                                     Spacer()
-                                    Image(systemName: "chevron.right").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
+                                    Image(systemName: "chevron.forward").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
                                 }
                                 .padding(.horizontal, OUX.space4)
                                 .frame(minHeight: 56)
@@ -107,7 +109,7 @@ struct ReviewView: View {
                 PageHeading(
                     stepLabel: String(localized: "Step 2 of 5"),
                     title: String(localized: "Review issues"),
-                    intro: String(localized: "\(model.fileURL?.lastPathComponent ?? "This file") has \(analysis.slideCount) slides. We found \(groups.count) issues on \(analysis.summary.slidesWithIssues) of them. Nothing has been changed yet.")
+                    intro: String(localized: "\(model.fileURL?.lastPathComponent ?? String(localized: "This file")) has \(analysis.slideCount) slides. We found \(groups.count) issues on \(analysis.summary.slidesWithIssues) of them. Nothing has been changed yet.")
                 )
                 summaryCards(analysis.summary)
                 HStack(spacing: OUX.space3) {

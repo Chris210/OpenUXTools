@@ -90,6 +90,7 @@ struct DisclosureHeader: View {
     let isExpanded: Bool
     let action: () -> Void
     @State private var hovering = false
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         Button(action: action) {
@@ -107,10 +108,12 @@ struct DisclosureHeader: View {
                 Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
                     .ouxFont(.small)
                     .foregroundStyle(Color.accentColor)
-                Image(systemName: "chevron.right")
+                // chevron.forward mirrors in right-to-left languages, so it
+                // turns the other way to point down when expanded.
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.secondary)
-                    .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                    .rotationEffect(.degrees(isExpanded ? (layoutDirection == .rightToLeft ? -90 : 90) : 0))
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, OUX.space3)
