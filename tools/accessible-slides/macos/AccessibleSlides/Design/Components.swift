@@ -144,7 +144,10 @@ struct Callout: View {
                 if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
                 Text(text).ouxFont(.body)
             }
-            .readableWidth()
+            // Chris's choice: callout text reflows with the box, like a
+            // responsive layout, instead of stopping at the reading measure.
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
         }
         .foregroundStyle(OUX.text)
         .padding(OUX.space4)
