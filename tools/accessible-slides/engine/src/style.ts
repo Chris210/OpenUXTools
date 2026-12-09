@@ -1,0 +1,318 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Works out the colours, sizes and backgrounds that PowerPoint would show.
+// Office inherits formatting through several layers (run, shape, layout,
+// master, theme). Where a value cannot be resolved with confidence the
+// functions return null, and the checks leave that text alone rather than
+// guess.
+
+import { NS, FILL, kid, kids, parseXml, path } from './xml.ts';
+import type { Document, Element } from './xml.ts';
+import { findPlaceholder } from './pptx.ts';
+import type { ShapeInfo, Slide } from './pptx.ts';
+
+export type RGB = [number, number, number];
+
+export type Fill =
+  | { kind: 'solid'; rgb: RGB }
+  | { kind: 'none' }
+  | { kind: 'complex'; type: string }; // gradient, picture, pattern
+
+// --- colour maths (WCAG 2.2 definitions) ----------------------------------
+
+export function hexToRgb(hex: string): RGB | null {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return null;
+  const n = parseInt(m[1]!, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+export function rgbToHex([r, g, b]: RGB): string {
+  return [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function channel(v: number): number {
+  const s = v / 255;
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+export function luminance([r, g, b]: RGB): number {
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+export function contrast(a: RGB, b: RGB): number {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** Dark text from the shared design tokens, and white. */
+export const DARK_TEXT: RGB = [0x1d, 0x1f, 0x23];
+export const LIGHT_TEXT: RGB = [0xff, 0xff, 0xff];
+export const SOFT_BACKGROUND: RGB = [0xfa, 0xf8, 0xf3];
+
+export function bestTextColour(background: RGB): RGB {
+  return contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+}
+
+function rgbToHsl([r, g, b]: RGB): [number, number, number] {
+  const rr = r / 255, gg = g / 255, bb = b / 255;
+  const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = 0;
+  if (max === rr) h = (gg - bb) / d + (gg < bb ? 6 : 0);
+  else if (max === gg) h = (bb - rr) / d + 2;
+  else h = (rr - gg) / d + 4;
+  return [h / 6, s, l];
+}
+
+function hslToRgb([h, s, l]: [number, number, number]): RGB {
+  if (s === 0) return [l * 255, l * 255, l * 255];
+  const hue = (p: number, q: number, t: number) => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  return [hue(p, q, h + 1 / 3) * 255, hue(p, q, h) * 255, hue(p, q, h - 1 / 3) * 255];
+}
+
+function applyModifiers(rgb: RGB, colourEl: Element): RGB {
+  let out = rgb;
+  for (const mod of kids(colourEl, NS.a)) {
+    const val = Number(mod.getAttribute('val') ?? 0) / 100000;
+    switch (mod.localName) {
+      case 'lumMod': {
+        const [h, s, l] = rgbToHsl(out);
+        out = hslToRgb([h, s, Math.min(1, l * val)]);
+        break;
+      }
+      case 'lumOff': {
+        const [h, s, l] = rgbToHsl(out);
+        out = hslToRgb([h, s, Math.min(1, Math.max(0, l + val))]);
+        break;
+      }
+      case 'shade':
+        out = out.map((c) => c * val) as RGB;
+        break;
+      case 'tint':
+        out = out.map((c) => c + (255 - c) * (1 - val)) as RGB;
+        break;
+      default:
+        break; // alpha and others do not change the hue we test
+    }
+  }
+  return out.map((c) => Math.round(c)) as RGB;
+}
+
+// --- theme colours ----------------------------------------------------------
+
+const PRESET: Record<string, RGB> = { black: [0, 0, 0], white: [255, 255, 255], red: [255, 0, 0], blue: [0, 0, 255], green: [0, 128, 0], yellow: [255, 255, 0] };
+
+function colourMap(slide: Slide): Record<string, string> {
+  const map: Record<string, string> = { bg1: 'lt1', tx1: 'dk1', bg2: 'lt2', tx2: 'dk2' };
+  const masterMap = path(slide.master?.documentElement, NS.p, 'clrMap');
+  const apply = (el: Element | null) => {
+    if (!el) return;
+    for (let i = 0; i < el.attributes.length; i++) {
+      const attr = el.attributes.item(i);
+      if (attr) map[attr.localName ?? attr.name] = attr.value;
+    }
+  };
+  apply(masterMap);
+  for (const doc of [slide.layout, slide.doc]) {
+    apply(path(doc?.documentElement, NS.p, 'clrMapOvr')?.getElementsByTagNameNS(NS.a, 'overrideClrMapping').item(0) ?? null);
+  }
+  return map;
+}
+
+function themeColour(slide: Slide, name: string): RGB | null {
+  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, 'clrScheme').item(0);
+  if (!scheme) return null;
+  const mapped = colourMap(slide)[name] ?? name;
+  const el = kid(scheme, NS.a, mapped);
+  const choice = el ? kids(el, NS.a)[0] : null;
+  if (!choice) return null;
+  if (choice.localName === 'srgbClr') return hexToRgb(choice.getAttribute('val') ?? '');
+  if (choice.localName === 'sysClr') return hexToRgb(choice.getAttribute('lastClr') ?? '');
+  return null;
+}
+
+/** Resolves a colour choice element (a:srgbClr, a:schemeClr and so on). */
+export function resolveColour(el: Element | null | undefined, slide: Slide, placeholderColour?: RGB | null): RGB | null {
+  if (!el) return null;
+  let base: RGB | null = null;
+  switch (el.localName) {
+    case 'srgbClr':
+      base = hexToRgb(el.getAttribute('val') ?? '');
+      break;
+    case 'sysClr':
+      base = hexToRgb(el.getAttribute('lastClr') ?? '');
+      break;
+    case 'prstClr':
+      base = PRESET[el.getAttribute('val') ?? ''] ?? null;
+      break;
+    case 'schemeClr': {
+      const val = el.getAttribute('val') ?? '';
+      base = val === 'phClr' ? (placeholderColour ?? null) : themeColour(slide, val);
+      break;
+    }
+    default:
+      base = null;
+  }
+  return base ? applyModifiers(base, el) : null;
+}
+
+/** Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. */
+export function fillOf(parent: Element | null | undefined, slide: Slide): Fill | undefined {
+  if (!parent) return undefined;
+  for (const child of kids(parent, NS.a)) {
+    if (!FILL.includes(child.localName ?? '')) continue;
+    if (child.localName === 'noFill') return { kind: 'none' };
+    if (child.localName === 'solidFill') {
+      const rgb = resolveColour(kids(child, NS.a)[0], slide);
+      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'unresolved' };
+    }
+    if (child.localName === 'grpFill') return undefined;
+    return { kind: 'complex', type: child.localName ?? 'unknown' };
+  }
+  return undefined;
+}
+
+function backgroundOf(doc: Document | null, slide: Slide): Fill | undefined {
+  const bg = path(doc?.documentElement, NS.p, 'cSld', 'bg');
+  if (!bg) return undefined;
+  const bgPr = kid(bg, NS.p, 'bgPr');
+  if (bgPr) return fillOf(bgPr, slide);
+  const bgRef = kid(bg, NS.p, 'bgRef');
+  if (bgRef) {
+    const idx = Number(bgRef.getAttribute('idx') ?? 0);
+    const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
+    const list = slide.theme?.getElementsByTagNameNS(NS.a, 'bgFillStyleLst').item(0);
+    const style = list && idx > 1000 ? kids(list, NS.a)[idx - 1001] : null;
+    if (style?.localName === 'solidFill') {
+      const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
+      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'unresolved' };
+    }
+    return { kind: 'complex', type: style?.localName ?? 'bgRef' };
+  }
+  return undefined;
+}
+
+/** Where the effective background is defined, and what it is. */
+export function slideBackground(slide: Slide): { fill: Fill; source: 'slide' | 'layout' | 'master' | 'default' } {
+  for (const [doc, source] of [
+    [slide.doc, 'slide'],
+    [slide.layout, 'layout'],
+    [slide.master, 'master'],
+  ] as const) {
+    const fill = backgroundOf(doc, slide);
+    if (fill) return { fill, source };
+  }
+  const lt1 = themeColour(slide, 'bg1');
+  return { fill: lt1 ? { kind: 'solid', rgb: lt1 } : { kind: 'solid', rgb: [255, 255, 255] }, source: 'default' };
+}
+
+/** Fill behind a shape's text: its own fill, else the slide background. */
+export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
+  const own = fillOf(kid(shape.el, NS.p, 'spPr'), slide);
+  if (own && own.kind !== 'none') return own;
+  if (!own) {
+    const fillRef = path(shape.el, NS.p, 'style', 'fillRef');
+    if (fillRef && Number(fillRef.getAttribute('idx') ?? 0) > 0) {
+      const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
+      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'style' };
+    }
+  }
+  return slideBackground(slide).fill;
+}
+
+// --- text formatting inheritance -------------------------------------------
+
+function levelStyle(container: Element | null | undefined, level: number): Element | null {
+  return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
+}
+
+type Origin = 'run' | 'paragraph' | 'shape' | 'layout' | 'master' | 'txStyles' | 'presentation';
+
+/**
+ * The paragraph-level styles that apply to text in this shape, most specific
+ * first. Each entry is an a:lvlNpPr element and where it came from.
+ */
+export function levelChain(shape: ShapeInfo, slide: Slide, presentation: Document | null, level: number): { el: Element; origin: Origin }[] {
+  const chain: { el: Element | null; origin: Origin }[] = [];
+  chain.push({ el: levelStyle(path(shape.el, NS.p, 'txBody', 'lstStyle'), level), origin: 'shape' });
+  if (shape.placeholder) {
+    for (const [doc, origin] of [[slide.layout, 'layout'], [slide.master, 'master']] as const) {
+      const ph = findPlaceholder(doc, shape.placeholder);
+      chain.push({ el: levelStyle(ph ? path(ph.el, NS.p, 'txBody', 'lstStyle') : null, level), origin });
+    }
+    const styles = path(slide.master?.documentElement, NS.p, 'txStyles');
+    const which = shape.role === 'title' ? 'titleStyle' : shape.role === 'footer' ? 'otherStyle' : 'bodyStyle';
+    chain.push({ el: levelStyle(kid(styles, NS.p, which), level), origin: 'txStyles' });
+  } else {
+    chain.push({ el: levelStyle(path(presentation?.documentElement, NS.p, 'defaultTextStyle'), level), origin: 'presentation' });
+  }
+  return chain.filter((e): e is { el: Element; origin: Origin } => !!e.el);
+}
+
+export interface RunStyle {
+  sizeHundredths: number | null;
+  bold: boolean;
+  colour: RGB | null;
+}
+
+const DEFAULT_TEXT = parseXml(`<a:schemeClr xmlns:a="${NS.a}" val="tx1"/>`).documentElement!;
+
+export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, slide: Slide, presentation: Document | null): RunStyle {
+  const pPr = kid(paragraph, NS.a, 'pPr');
+  const level = Number(pPr?.getAttribute('lvl') ?? 0);
+  const rPr = run.localName === 'endParaRPr' ? run : kid(run, NS.a, 'rPr');
+  const props: { el: Element; origin: Origin }[] = [];
+  if (rPr) props.push({ el: rPr, origin: 'run' });
+  const pDef = kid(pPr, NS.a, 'defRPr');
+  if (pDef) props.push({ el: pDef, origin: 'paragraph' });
+  for (const entry of levelChain(shape, slide, presentation, level)) {
+    const def = kid(entry.el, NS.a, 'defRPr');
+    if (def) props.push({ el: def, origin: entry.origin });
+  }
+
+  let size: number | null = null;
+  let bold: boolean | null = null;
+  for (const { el } of props) {
+    if (size === null && el.getAttribute('sz')) size = Number(el.getAttribute('sz'));
+    if (bold === null && el.getAttribute('b')) bold = el.getAttribute('b') === '1' || el.getAttribute('b') === 'true';
+  }
+  const scale = path(shape.el, NS.p, 'txBody', 'bodyPr', 'normAutofit')?.getAttribute('fontScale');
+  if (size !== null && scale) size = Math.round((size * Number(scale)) / 100000);
+
+  const near = props.filter((p) => p.origin === 'run' || p.origin === 'paragraph' || p.origin === 'shape');
+  const far = props.filter((p) => !near.includes(p));
+  const fontRef = path(shape.el, NS.p, 'style', 'fontRef');
+  const fontRefColour = fontRef ? kids(fontRef, NS.a)[0] : undefined;
+  let colour: RGB | null | undefined;
+  for (const { el } of near) {
+    const fill = fillOf(el, slide);
+    if (fill) { colour = fill.kind === 'solid' ? fill.rgb : null; break; }
+  }
+  if (colour === undefined && fontRefColour) colour = resolveColour(fontRefColour, slide);
+  if (colour === undefined) {
+    for (const { el } of far) {
+      const fill = fillOf(el, slide);
+      if (fill) { colour = fill.kind === 'solid' ? fill.rgb : null; break; }
+    }
+  }
+  if (colour === undefined) colour = resolveColour(DEFAULT_TEXT, slide);
+  return { sizeHundredths: size, bold: bold ?? false, colour };
+}
+
+export function isLargeText(style: RunStyle): boolean {
+  const pt = (style.sizeHundredths ?? 1800) / 100;
+  return pt >= 18 || (style.bold && pt >= 14);
+}

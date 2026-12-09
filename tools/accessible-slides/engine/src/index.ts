@@ -1,0 +1,219 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Public interface of the Accessible Slides engine.
+//
+// Two ways in:
+//   - TypeScript callers (the future Tauri app, tests) import analyse() and
+//     apply(), which take and return bytes and objects.
+//   - The Mac app loads dist/engine.js into JavaScriptCore and calls the
+//     string versions on globalThis.AccessibleSlidesEngine, which take base64
+//     and JSON and return JSON. JavaScriptCore has no Web APIs, so the engine
+//     uses none.
+//
+// Nothing here reads or writes files or the network. The caller passes the
+// presentation in and decides where the result goes.
+
+import { CHECKS, DEFAULT_SETTINGS, GROUPS, SOURCES } from './catalogue.ts';
+import type { CheckId } from './catalogue.ts';
+import { Context } from './context.ts';
+import type { Item, RunOptions } from './context.ts';
+import { OpenError, Package } from './pptx.ts';
+import { buildReport } from './report.ts';
+import { decodeBase64, encodeBase64 } from './base64.ts';
+import {
+  checkAlignment,
+  checkCapitals,
+  checkEmphasis,
+  checkFont,
+  checkLanguage,
+  checkLineSpacing,
+  checkTextContrast,
+  checkTextSize,
+  checkTypedBullets,
+} from './checks-text.ts';
+import {
+  checkAltText,
+  checkBusySlides,
+  checkCharts,
+  checkLinkText,
+  checkMedia,
+  checkMotion,
+  checkNonTextContrast,
+  checkPlainBackgrounds,
+  checkReadingOrder,
+  checkSlideNumbers,
+  checkSoftBackground,
+  checkTiming,
+  checkTitles,
+  listImages,
+  suggestTitle,
+} from './checks-slide.ts';
+import type { ImageInfo } from './checks-slide.ts';
+
+export type { CheckId, Item, RunOptions, ImageInfo };
+export { CHECKS, GROUPS, SOURCES, DEFAULT_SETTINGS };
+
+export const VERSION = '0.1.0';
+
+/**
+ * Order matters: timing before motion (so 2.2.2 is reported even when motion
+ * is removed), backgrounds before contrast, and new text (titles, slide
+ * numbers) before language and contrast so that it is checked too.
+ */
+const PIPELINE: ((ctx: Context) => void)[] = [
+  checkTiming,
+  checkMotion,
+  checkPlainBackgrounds,
+  checkSoftBackground,
+  checkFont,
+  checkCapitals,
+  checkEmphasis,
+  checkAlignment,
+  checkTypedBullets,
+  checkLineSpacing,
+  checkTextSize,
+  checkTitles,
+  checkReadingOrder,
+  checkAltText,
+  checkLinkText,
+  checkCharts,
+  checkMedia,
+  checkBusySlides,
+  checkSlideNumbers,
+  checkLanguage,
+  checkTextContrast,
+  checkNonTextContrast,
+];
+
+export interface Summary {
+  wcagFail: number;
+  wcagReview: number;
+  neurodivergent: number;
+  autoFixable: number;
+  slidesWithIssues: number;
+}
+
+export interface AnalysisResult {
+  slideCount: number;
+  items: Item[];
+  images: ImageInfo[];
+  titles: { slide: number; current: string; suggestion: string }[];
+  summary: Summary;
+}
+
+function summarise(items: Item[]): Summary {
+  const wcag = items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.standard === 'wcag');
+  return {
+    wcagFail: new Set(wcag.filter((i) => i.severity === 'fail').map((i) => i.checkId)).size,
+    wcagReview: new Set(wcag.filter((i) => i.severity === 'review').map((i) => i.checkId)).size,
+    neurodivergent: new Set(items.filter((i) => !wcag.includes(i)).map((i) => i.checkId)).size,
+    autoFixable: new Set(items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.behaviour === 'auto').map((i) => i.checkId)).size,
+    slidesWithIssues: new Set(items.filter((i) => i.slide > 0).map((i) => i.slide)).size,
+  };
+}
+
+export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisResult {
+  const pkg = new Package(bytes);
+  // Analysis looks for everything, whatever is switched on.
+  const ctx = new Context(pkg, 'analyse', options);
+  for (const step of PIPELINE) step(ctx);
+  const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
+  const titles = ctx.items
+    .filter((i) => i.checkId === 'slide-titles')
+    .map((i) => {
+      const slide = pkg.slides.find((s) => s.number === i.slide)!;
+      return { slide: i.slide, current: '', suggestion: i.suggestion ?? suggestTitle(slide) };
+    });
+  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, summary: summarise(ctx.items) };
+}
+
+export interface ApplyResult {
+  bytes: Uint8Array;
+  items: Item[];
+  reportHtml: string;
+  counts: {
+    changesApplied: number;
+    altTextConfirmed: number;
+    titlesConfirmed: number;
+    needsReview: number;
+    turnedOff: number;
+    slidesChanged: number;
+  };
+}
+
+export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { fileName: string; outputName: string; date: string } = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
+  const pkg = new Package(bytes);
+  const ctx = new Context(pkg, 'apply', options);
+  for (const step of PIPELINE) step(ctx);
+  const output = pkg.save();
+  const items = ctx.items;
+  const reportHtml = buildReport({
+    fileName: names.fileName,
+    outputName: names.outputName,
+    slideCount: pkg.slides.length,
+    items,
+    enabled: (id) => ctx.enabled(id),
+    settings: ctx.settings,
+    date: names.date,
+  });
+  const altDecisions = Object.values(options.altText ?? {});
+  const titleDecisions = Object.values(options.titles ?? {});
+  return {
+    bytes: output,
+    items,
+    reportHtml,
+    counts: {
+      changesApplied: items.filter((i) => i.status === 'fixed' || i.status === 'needs-review').reduce((n, i) => n + i.count, 0),
+      altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
+      titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
+      needsReview: items.filter((i) => i.status === 'needs-review' || i.status === 'flag').length,
+      turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
+      slidesChanged: new Set(items.filter((i) => (i.status === 'fixed' || i.status === 'needs-review') && i.slide > 0).map((i) => i.slide)).size,
+    },
+  };
+}
+
+/** Returns the bytes of one part of the package, for example an image. */
+export function media(bytes: Uint8Array, partPath: string): Uint8Array | null {
+  return new Package(bytes).bytes(partPath) ?? null;
+}
+
+// --- String interface for JavaScriptCore -----------------------------------------
+
+function wrap<T>(fn: () => T): string {
+  try {
+    return JSON.stringify({ ok: true, value: fn() });
+  } catch (error) {
+    const code = error instanceof OpenError ? error.code : 'internal';
+    return JSON.stringify({ ok: false, error: { code, message: (error as Error).message } });
+  }
+}
+
+export const bridge = {
+  version: VERSION,
+  catalogue(): string {
+    return wrap(() => ({ checks: CHECKS, groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS }));
+  },
+  analyse(base64: string, optionsJson: string): string {
+    return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));
+  },
+  apply(base64: string, optionsJson: string, namesJson: string): string {
+    return wrap(() => {
+      const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts };
+    });
+  },
+  /** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
+  media(base64: string, pathsJson: string): string {
+    return wrap(() => {
+      const pkg = new Package(decodeBase64(base64));
+      const out: Record<string, string> = {};
+      for (const partPath of JSON.parse(pathsJson) as string[]) {
+        const data = pkg.bytes(partPath);
+        if (data) out[partPath] = encodeBase64(data);
+      }
+      return out;
+    });
+  },
+};
+// The IIFE build exposes every export as globalThis.AccessibleSlidesEngine,
+// so the Mac app calls AccessibleSlidesEngine.bridge.analyse(...).

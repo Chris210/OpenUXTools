@@ -1,0 +1,120 @@
+# Accessible Slides (beta)
+
+A Mac app that checks a PowerPoint deck against WCAG 2.2 AA, applies neurodivergent-friendly changes and saves an accessible copy. The original file is never changed. Everything runs on your Mac: no accounts, no tracking, no internet connection.
+
+**Status:** first beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
+
+## Open and run it in Xcode
+
+You need a Mac with **Xcode 16 or later** (free from the App Store) and **macOS 14 Sonoma or later**. You do not need Node.js or a developer account to run it.
+
+1. Get the code. In Terminal:
+   ```sh
+   git clone https://github.com/Chris210/OpenUXTools.git
+   cd OpenUXTools
+   git switch claude/project-thread-ctttp3   # until the pull request is merged
+   ```
+   Or, on GitHub, choose **Code > Download ZIP** and unzip it.
+2. In Finder, open `tools/accessible-slides/macos/` and double-click **AccessibleSlides.xcodeproj**. Xcode opens.
+3. At the top of the Xcode window, check that the scheme says **AccessibleSlides** and the destination says **My Mac**.
+4. Press **⌘R** (Product > Run). The first build takes a minute or two. The app window then opens.
+5. Drop a `.pptx` file on the window, or press **⌘O**.
+
+If Xcode says it cannot sign the app, select the blue **AccessibleSlides** project icon in the left sidebar, choose the **AccessibleSlides** target, open **Signing & Capabilities**, and set **Signing Certificate** to **Sign to Run Locally**. No Apple account is needed for that.
+
+To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
+
+## What it does
+
+Two modes, switched at the top right. The app remembers your last choice; Basic is the default the first time.
+
+- **Basic:** add a deck, every change is applied, then save the accessible copy. No decisions needed.
+- **Pro:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
+
+Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
+
+The export saves, next to the original:
+
+- `name-accessible.pptx`, the accessible copy;
+- `name-accessible.report.html`, an accessibility report listing what changed, what was skipped and what still needs checking;
+- optionally, `name-accessible.profile.json`, your fix profile.
+
+### WCAG 2.2 AA checks (12)
+
+| Check | Success criterion | What the app does |
+|---|---|---|
+| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
+| Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
+| Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac, using Apple's Vision framework) for you to check; marks decorative images |
+| Reading order | 1.3.2 | Puts the slide title first for screen readers |
+| Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
+| Captions for video | 1.2.2 | Lists videos for you to check |
+| Slide titles | 2.4.2 | Adds missing titles and makes duplicates unique, for you to check |
+| Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
+| Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
+| Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
+| Language | 3.1.1, 3.1.2 | Sets the language on text that has none; keeps text marked in other languages |
+
+### Neurodivergent-friendly changes (11)
+
+Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger text (default 24 pt), line spacing 1.5, left-aligned text, bold instead of italics and underlining, no continuous capitals, soft off-white background, plain backgrounds behind text, reduce motion, busy-slide flag (default 40 words, off by default) and "Slide 3 of 24" numbers (off by default).
+
+The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
+
+## Known limits of this beta
+
+- Reads **PowerPoint (.pptx)** only. Keynote and OpenDocument files show a message explaining how to save as .pptx first.
+- Exports **.pptx** only. Tagged PDF and .odp export are shown as "coming later".
+- Busy slides are flagged, not split.
+- Colours are worked out from the slide, layout, master and theme. Where a colour cannot be worked out with confidence (for example text over a picture), the text is left alone rather than guessed.
+- Text in tables is not enlarged, to avoid breaking table layouts.
+- Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute; choose Arial or Verdana if the deck will be shared widely.
+- Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
+
+## How it is built
+
+```
+tools/accessible-slides/
+├── engine/                 TypeScript: reads, checks and fixes .pptx files
+│   ├── src/                no browser or Node APIs, so it runs anywhere
+│   └── test/               tests and a sample deck with known problems
+└── macos/
+    ├── AccessibleSlides.xcodeproj
+    └── AccessibleSlides/   Swift and SwiftUI app
+        └── Resources/engine.js   built copy of the engine
+```
+
+The checks and fixes live in one TypeScript engine. The Mac app runs it inside JavaScriptCore, which is built into macOS. The Tauri version will import the same TypeScript directly, so the rules, wording and fixes stay identical across platforms.
+
+**Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. CI checks that.
+
+Dependencies (all MIT, compatible with GPL 3.0): [fflate](https://github.com/101arrowz/fflate) for ZIP files and [@xmldom/xmldom](https://github.com/xmldom/xmldom) for XML. The Mac app uses only Apple frameworks (SwiftUI, JavaScriptCore, Vision, Quick Look).
+
+### Changing the engine
+
+You need Node.js 22 or later. From the repository root:
+
+```sh
+npm install
+npm test -w @openuxtools/accessible-slides        # builds engine.js, copies it into Xcode, runs tests
+npm run typecheck -w @openuxtools/accessible-slides
+```
+
+To rebuild the sample deck: `pip install python-pptx pillow`, then `python3 engine/test/fixtures/make_fixture.py`.
+
+## Design
+
+UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The Mac app follows Apple's Human Interface Guidelines where they differ from the shared Open UX Tools style: the system accent colour is used for focus and primary buttons, and buttons use title case.
+
+## Sources
+
+- W3C (2023) *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. <https://www.w3.org/TR/WCAG22/>
+- W3C. *Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)*. <https://www.w3.org/TR/wcag2ict-22/> (accessed 9 December 2026)
+- British Dyslexia Association (2023) *Dyslexia Style Guide*. <https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide>
+- W3C (2021) *Making Content Usable for People with Cognitive and Learning Disabilities*. W3C Working Group Note. <https://www.w3.org/TR/coga-usable/>
+- Pun, K. (2016) 'Dos and don'ts on designing for accessibility', *Accessibility in government* (GOV.UK blog), 2 September. <https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/>
+
+## Licence
+
+Code: [GPL 3.0 or later](LICENSE). Documentation and design assets: [CC BY 4.0](../../LICENSE-DOCS). The bundled font, Atkinson Hyperlegible Next, is under the [SIL Open Font License 1.1](macos/AccessibleSlides/Resources/Fonts/OFL.txt).

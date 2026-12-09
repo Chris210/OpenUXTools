@@ -1,0 +1,459 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// App state. Pro mode is the five-step flow (Import, Review issues, Choose
+// fixes, Preview, Export). Basic mode applies every fix with no decisions.
+// The original file is never overwritten.
+
+import AppKit
+import Observation
+import SwiftUI
+import UniformTypeIdentifiers
+
+enum Mode: String, CaseIterable, Identifiable {
+    case basic, pro
+    var id: String { rawValue }
+    var label: String { self == .basic ? "Basic" : "Pro" }
+}
+
+enum ProStep: Int, CaseIterable, Identifiable, Comparable {
+    case importFile, review, chooseFixes, preview, export
+    var id: Int { rawValue }
+    static func < (a: ProStep, b: ProStep) -> Bool { a.rawValue < b.rawValue }
+    var title: String {
+        switch self {
+        case .importFile: "Import"
+        case .review: "Review issues"
+        case .chooseFixes: "Choose fixes"
+        case .preview: "Preview"
+        case .export: "Export"
+        }
+    }
+}
+
+enum BasicStage: Equatable {
+    case upload
+    case working(step: Int, detail: String) // step 1 to 4
+    case ready
+}
+
+struct SavedCopy: Identifiable {
+    let id = UUID()
+    let file: URL
+    let report: URL?
+    let reviewCount: Int
+}
+
+struct RecentFile: Codable, Identifiable, Hashable {
+    var id: String { path }
+    let path: String
+    let name: String
+    let note: String
+}
+
+@Observable
+@MainActor
+final class AppModel {
+    // MARK: Mode and navigation
+
+    var mode: Mode {
+        didSet { UserDefaults.standard.set(mode.rawValue, forKey: "mode") }
+    }
+    var step: ProStep = .importFile
+    var furthestStep: ProStep = .importFile
+    var basicStage: BasicStage = .upload
+    var pendingMode: Mode?
+
+    // MARK: The open file
+
+    var fileURL: URL?
+    var fileData: Data?
+    var analysis: AnalysisResult?
+    var preview: ApplyResult?
+    var previewFile: URL?
+    var thumbnails: [String: NSImage] = [:]
+
+    // MARK: Choices
+
+    var catalogue: Catalogue?
+    var enabled: [String: Bool] = [:] { didSet { saveProfile() } }
+    var settings: EngineSettings = .defaults { didSet { saveSettings() } }
+    var excluded: Set<String> = []
+    var reviewed: Set<String> = []
+    var altText: [String: AltTextDecision] = [:]
+    var titles: [String: TitleDecision] = [:]
+
+    // MARK: Export choices
+
+    var includeReport = true
+    var includeProfile = false
+    var outputName = ""
+
+    // MARK: Status
+
+    var isBusy = false
+    var errorMessage: String?
+    var saved: SavedCopy?
+    var recents: [RecentFile] = []
+
+    init() {
+        let stored = UserDefaults.standard.string(forKey: "mode")
+        mode = stored.flatMap(Mode.init(rawValue:)) ?? .basic // Basic is the first-run default
+        if let data = UserDefaults.standard.data(forKey: "settings"),
+           let value = try? JSONDecoder().decode(EngineSettings.self, from: data) {
+            settings = value
+        }
+        if let data = UserDefaults.standard.data(forKey: "recents"),
+           let value = try? JSONDecoder().decode([RecentFile].self, from: data) {
+            recents = value
+        }
+        Task { await loadCatalogue() }
+    }
+
+    var windowTitle: String { fileURL?.lastPathComponent ?? "Accessible Slides" }
+
+    func loadCatalogue() async {
+        do {
+            let catalogue = try await Engine.shared.catalogue()
+            self.catalogue = catalogue
+            let stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
+            var values: [String: Bool] = [:]
+            for check in catalogue.checks { values[check.id] = stored[check.id] ?? check.defaultOn }
+            enabled = values
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    // MARK: Profiles
+
+    enum Profile: String, CaseIterable, Identifiable {
+        case recommended = "Recommended", everything = "Everything on", custom = "Custom"
+        var id: String { rawValue }
+    }
+
+    var profile: Profile {
+        guard let catalogue else { return .recommended }
+        if catalogue.checks.allSatisfy({ enabled[$0.id] == $0.defaultOn }) { return .recommended }
+        if catalogue.checks.allSatisfy({ enabled[$0.id] == true }) { return .everything }
+        return .custom
+    }
+
+    func apply(profile: Profile) {
+        guard let catalogue, profile != .custom else { return }
+        var values: [String: Bool] = [:]
+        for check in catalogue.checks { values[check.id] = profile == .everything ? true : check.defaultOn }
+        enabled = values
+    }
+
+    private func saveProfile() {
+        UserDefaults.standard.set(enabled, forKey: "profile")
+    }
+
+    private func saveSettings() {
+        if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "settings") }
+    }
+
+    func isOn(_ id: String) -> Bool { enabled[id] ?? catalogue?.check(id)?.defaultOn ?? false }
+
+    func binding(for id: String) -> Binding<Bool> {
+        Binding(get: { self.isOn(id) }, set: { self.enabled[id] = $0 })
+    }
+
+    // MARK: Opening files
+
+    static let openableTypes: [UTType] = [
+        UTType(filenameExtension: "pptx") ?? .presentation,
+        UTType(filenameExtension: "odp") ?? .presentation,
+        UTType(filenameExtension: "key") ?? .presentation,
+        UTType(filenameExtension: "ppt") ?? .presentation,
+    ]
+
+    func chooseFile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = Self.openableTypes
+        panel.allowsMultipleSelection = false
+        panel.message = "Choose a PowerPoint (.pptx) presentation"
+        if panel.runModal() == .OK, let url = panel.url { open(url) }
+    }
+
+    func open(_ url: URL) {
+        errorMessage = nil
+        let name = url.lastPathComponent
+        switch url.pathExtension.lowercased() {
+        case "key":
+            fail("\(name) is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here.")
+            return
+        case "odp":
+            fail("\(name) is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here.")
+            return
+        case "ppt":
+            fail("\(name) uses the old PowerPoint format. In PowerPoint or Keynote, save it as .pptx, then choose the new file here.")
+            return
+        case "pptx":
+            break
+        default:
+            fail("\(name) is not a presentation. Choose a PowerPoint (.pptx) file.")
+            return
+        }
+        guard let data = try? Data(contentsOf: url) else {
+            fail("\(name) could not be read. Check that it is not open in another app or stored only in the cloud.")
+            return
+        }
+        resetFileState()
+        basicActive = false
+        fileURL = url
+        fileData = data
+        outputName = Self.defaultOutputName(for: url)
+        switch mode {
+        case .pro: Task { await analyse() }
+        case .basic: Task { await runBasic() }
+        }
+    }
+
+    private func fail(_ message: String) {
+        errorMessage = message
+        announce(message)
+    }
+
+    func closeFile() {
+        resetFileState()
+        fileURL = nil
+        fileData = nil
+        step = .importFile
+        furthestStep = .importFile
+        basicStage = .upload
+    }
+
+    private func resetFileState() {
+        analysis = nil
+        preview = nil
+        previewFile = nil
+        thumbnails = [:]
+        excluded = []
+        reviewed = []
+        altText = [:]
+        titles = [:]
+        saved = nil
+    }
+
+    static func defaultOutputName(for url: URL) -> String {
+        url.deletingPathExtension().lastPathComponent + "-accessible.pptx"
+    }
+
+    // MARK: Pro flow
+
+    func go(to step: ProStep) {
+        guard step.rawValue <= furthestStep.rawValue + 1 else { return }
+        self.step = step
+        furthestStep = max(furthestStep, step)
+        if step == .preview || step == .export { Task { await buildPreview() } }
+    }
+
+    func next() {
+        if let following = ProStep(rawValue: step.rawValue + 1) { go(to: following) }
+    }
+
+    func back() {
+        if let previous = ProStep(rawValue: step.rawValue - 1) { step = previous }
+    }
+
+    /// True while Basic mode is processing: every change is on.
+    var basicActive = false
+
+    var options: RunOptions {
+        var effective = enabled
+        if basicActive, let catalogue { for check in catalogue.checks { effective[check.id] = true } }
+        return RunOptions(
+            enabled: effective,
+            settings: settings,
+            excluded: Array(excluded),
+            reviewed: Array(reviewed),
+            altText: altText,
+            titles: titles
+        )
+    }
+
+    func analyse() async {
+        guard let fileData else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let result = try await Engine.shared.analyse(fileData, options: options)
+            analysis = result
+            for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            step = .review
+            furthestStep = .review
+            announce("\(fileURL?.lastPathComponent ?? "File") has \(result.slideCount) slides. Found \(issueCount(result)) issues.")
+            addRecent(note: "Checked \(Self.today) · \(result.items.count) items found")
+            await loadImages(suggest: true)
+        } catch {
+            fail(error.localizedDescription)
+        }
+    }
+
+    func issueCount(_ result: AnalysisResult) -> Int {
+        Set(result.items.map(\.checkId)).count
+    }
+
+    /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
+    func loadImages(suggest: Bool) async {
+        guard let fileData, let analysis else { return }
+        let paths = analysis.images.compactMap(\.mediaPath)
+        let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
+        for image in analysis.images {
+            if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
+                thumbnails[image.key] = picture
+            }
+            guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
+            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
+            if let text { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+        }
+    }
+
+    func buildPreview() async {
+        guard let fileData, let fileURL else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: outputName, date: Self.today)
+            preview = result
+            if let data = result.fileData {
+                let url = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
+                    .appendingPathComponent(outputName)
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try data.write(to: url)
+                previewFile = url
+            }
+        } catch {
+            fail(error.localizedDescription)
+        }
+    }
+
+    func toggleExcluded(_ itemId: String) {
+        if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
+        Task { await buildPreview() }
+    }
+
+    func confirm(_ itemId: String) {
+        reviewed.insert(itemId)
+        Task { await buildPreview() }
+    }
+
+    // MARK: Export
+
+    var outputURL: URL? {
+        guard let fileURL else { return nil }
+        let name = outputName.lowercased().hasSuffix(".pptx") ? outputName : outputName + ".pptx"
+        return fileURL.deletingLastPathComponent().appendingPathComponent(name)
+    }
+
+    func export() async {
+        await buildPreview()
+        guard let preview, let data = preview.fileData, var destination = outputURL, let fileURL else { return }
+        do {
+            if destination.standardizedFileURL == fileURL.standardizedFileURL {
+                fail("Choose a different file name. Accessible Slides never overwrites the original.")
+                return
+            }
+            destination = Self.unusedURL(destination)
+            try data.write(to: destination, options: .atomic)
+            var reportURL: URL?
+            if includeReport {
+                let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("report.html"))
+                try preview.reportHtml.write(to: url, atomically: true, encoding: .utf8)
+                reportURL = url
+            }
+            if includeProfile {
+                let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("profile.json"))
+                let profile = ["enabled": enabled.mapValues { $0 ? 1 : 0 }]
+                try JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]).write(to: url)
+            }
+            saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview)
+            announce("Accessible copy saved as \(destination.lastPathComponent).")
+            addRecent(note: "Exported \(Self.today) · \(preview.counts.changesApplied) changes")
+        } catch {
+            fail("The accessible copy could not be saved: \(error.localizedDescription)")
+        }
+    }
+
+    static func unusedURL(_ url: URL) -> URL {
+        var candidate = url
+        var n = 2
+        let base = url.deletingPathExtension().lastPathComponent
+        let ext = url.pathExtension
+        while FileManager.default.fileExists(atPath: candidate.path) {
+            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)").appendingPathExtension(ext)
+            n += 1
+        }
+        return candidate
+    }
+
+    // MARK: Basic flow
+
+    func runBasic() async {
+        guard let fileData else { return }
+        isBusy = true
+        defer { isBusy = false }
+        // Basic applies every change, including those Pro leaves off by default.
+        basicActive = true
+        do {
+            basicStage = .working(step: 1, detail: "Checking slides")
+            let result = try await Engine.shared.analyse(fileData, options: options)
+            analysis = result
+            basicStage = .working(step: 2, detail: "Fixing contrast, fonts, spacing and layout")
+            for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            let images = result.images.filter(\.needsAltText)
+            basicStage = .working(step: 3, detail: "Writing alt text for \(images.count) \(images.count == 1 ? "image" : "images")")
+            await loadImages(suggest: true)
+            basicStage = .working(step: 4, detail: "Preparing your accessible copy")
+            await buildPreview()
+            basicStage = .ready
+            announce("Your accessible copy is ready.")
+        } catch {
+            basicStage = .upload
+            fail(error.localizedDescription)
+        }
+    }
+
+    // MARK: Mode switching
+
+    func requestMode(_ newMode: Mode) {
+        guard newMode != mode else { return }
+        if fileURL != nil { pendingMode = newMode } else { mode = newMode }
+    }
+
+    func confirmModeSwitch() {
+        guard let newMode = pendingMode else { return }
+        pendingMode = nil
+        mode = newMode
+        guard fileURL != nil else { return }
+        if newMode == .pro {
+            basicActive = false
+            preview = nil
+            Task { await analyse() }
+        } else {
+            Task { await runBasic() }
+        }
+    }
+
+    // MARK: Helpers
+
+    static var today: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_GB")
+        formatter.dateFormat = "d MMMM yyyy"
+        return formatter.string(from: Date())
+    }
+
+    func announce(_ message: String) {
+        AccessibilityNotification.Announcement(message).post()
+    }
+
+    private func addRecent(note: String) {
+        guard let fileURL else { return }
+        recents.removeAll { $0.path == fileURL.path }
+        recents.insert(RecentFile(path: fileURL.path, name: fileURL.lastPathComponent, note: note), at: 0)
+        recents = Array(recents.prefix(5))
+        if let data = try? JSONEncoder().encode(recents) { UserDefaults.standard.set(data, forKey: "recents") }
+    }
+}

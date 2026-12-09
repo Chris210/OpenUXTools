@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Window layout: sidebar (app name, steps in Pro, privacy note, Settings,
+// Help) and the current screen. The Basic/Pro switch sits at the top right.
+
+import SwiftUI
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage("textScale") private var textScale = 1.0
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationSplitView {
+            Sidebar()
+                .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
+        } detail: {
+            ScrollView {
+                Group {
+                    switch model.mode {
+                    case .pro: ProScreens()
+                    case .basic: BasicScreens()
+                    }
+                }
+                .padding(.horizontal, OUX.space6)
+                .padding(.vertical, OUX.space5)
+                .frame(maxWidth: 1200, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .background(OUX.background)
+            .overlay(alignment: .top) {
+                if model.isBusy {
+                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                }
+            }
+        }
+        .navigationTitle(model.windowTitle)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                ModeSwitch()
+            }
+        }
+        .environment(\.ouxTextScale, textScale)
+        .frame(minWidth: 640, minHeight: 512)
+        .confirmationDialog(
+            "Switch to \(model.pendingMode?.label ?? "") mode?",
+            isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 { model.pendingMode = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
+            Button("Cancel", role: .cancel) { model.pendingMode = nil }
+        } message: {
+            Text(model.pendingMode == .basic
+                ? "Basic mode applies every change without asking. Your file stays open and the original is not changed."
+                : "Pro mode lets you check each change before you export. Your file stays open and the original is not changed.")
+        }
+        .sheet(item: $model.saved) { saved in
+            SavedSheet(saved: saved)
+        }
+    }
+}
+
+struct ModeSwitch: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: OUX.space2) {
+            Text("Mode").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
+            Picker("Mode", selection: Binding(get: { model.mode }, set: { model.requestMode($0) })) {
+                ForEach(Mode.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .accessibilityLabel("Mode")
+            .help("Basic applies every fix for you. Pro lets you check each change.")
+        }
+    }
+}
+
+struct Sidebar: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(spacing: OUX.space3) {
+                Text("Aa")
+                    .ouxFont(.bodyLarge, weight: .bold)
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(Color.accentColor))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Accessible Slides").ouxFont(.body, weight: .bold)
+                    Text("Open UX Tools").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .padding(.bottom, OUX.space5)
+            .accessibilityElement(children: .combine)
+
+            if model.mode == .pro {
+                Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(ProStep.allCases) { step in
+                    StepRow(step: step)
+                }
+            }
+
+            Spacer(minLength: OUX.space5)
+
+            Label("Works offline. Your files never leave this device.", systemImage: "lock")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .padding(OUX.space3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
+
+            SettingsLink {
+                Label("Settings…", systemImage: "slider.horizontal.3")
+                    .ouxFont(.body, weight: .semibold)
+                    .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            // Same place on every screen (WCAG 2.2 SC 3.2.6 Consistent Help).
+            Button {
+                openWindow(id: "help")
+            } label: {
+                Label("Help and Sources", systemImage: "questionmark.circle")
+                    .ouxFont(.body, weight: .semibold)
+                    .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(OUX.space3)
+    }
+}
+
+private struct StepRow: View {
+    @Environment(AppModel.self) private var model
+    let step: ProStep
+
+    private var state: (label: String, colour: Color) {
+        if step == model.step { return ("Current step", .accentColor) }
+        if step < model.furthestStep || (step < model.step) { return ("Done", OUX.success) }
+        return ("", OUX.textMuted)
+    }
+
+    private var reachable: Bool { model.fileURL != nil && step <= model.furthestStep }
+
+    var body: some View {
+        Button {
+            model.go(to: step)
+        } label: {
+            HStack(spacing: OUX.space3) {
+                ZStack {
+                    if step == model.step {
+                        Circle().fill(Color.accentColor)
+                    } else if state.label == "Done" {
+                        Circle().fill(OUX.success)
+                    } else {
+                        Circle().strokeBorder(OUX.border, lineWidth: 1.5)
+                    }
+                    Text("\(step.rawValue + 1)")
+                        .ouxFont(.small, weight: .bold)
+                        .foregroundStyle(step == model.step || state.label == "Done" ? Color.white : OUX.text)
+                }
+                .frame(width: 26, height: 26)
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(step.title).ouxFont(.body, weight: .semibold)
+                    if !state.label.isEmpty {
+                        Text(state.label).ouxFont(.small).foregroundStyle(state.colour)
+                    }
+                }
+                Spacer()
+            }
+            .padding(.horizontal, OUX.space2)
+            .frame(minHeight: OUX.targetMinimum)
+            .background(
+                RoundedRectangle(cornerRadius: OUX.radiusMedium)
+                    .fill(step == model.step ? Color.accentColor.opacity(0.12) : .clear)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!reachable)
+        .accessibilityLabel("Step \(step.rawValue + 1), \(step.title)")
+        .accessibilityValue(state.label)
+        .accessibilityAddTraits(step == model.step ? .isSelected : [])
+    }
+}

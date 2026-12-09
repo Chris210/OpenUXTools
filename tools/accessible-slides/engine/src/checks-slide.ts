@@ -1,0 +1,491 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Checks that look at whole slides: motion, timing, backgrounds, titles,
+// reading order, images, links, charts, media, busy slides, slide numbers
+// and non-text contrast.
+
+import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
+import type { Element } from './xml.ts';
+import { ADDED_SLIDE_NUMBER, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, wordCount } from './pptx.ts';
+import type { ShapeInfo, Slide } from './pptx.ts';
+import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, resolveColour, slideBackground } from './style.ts';
+import type { Fill, RGB } from './style.ts';
+import { isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
+import { Context, plural } from './context.ts';
+
+// --- Timing (WCAG 2.2.2) ------------------------------------------------------
+
+export function checkTiming(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const timed = desc(slide.doc, NS.p, 'transition').filter((t) => t.getAttribute('advTm'));
+    const looping = desc(slide.doc, NS.p, 'cTn').filter((c) => c.getAttribute('repeatCount') === 'indefinite' || c.getAttribute('repeatDur') === 'indefinite');
+    if (!timed.length && !looping.length) continue;
+    const seconds = timed[0] ? Number(timed[0].getAttribute('advTm')) / 1000 : 0;
+    const parts = [
+      timed.length ? `advances after ${seconds} seconds` : '',
+      looping.length ? `${plural(looping.length, 'animation')} repeat without end` : '',
+    ].filter(Boolean);
+    if (ctx.report('timing', slide.number, { count: timed.length + looping.length, severity: 'fail', detail: `Slide ${parts.join(' and ')}.` })) {
+      for (const t of timed) {
+        t.removeAttribute('advTm');
+        if (t.getAttribute('advClick') === '0') t.removeAttribute('advClick');
+      }
+      for (const c of looping) {
+        c.removeAttribute('repeatCount');
+        c.removeAttribute('repeatDur');
+      }
+      ctx.pkg.touch(slide.path);
+    }
+  }
+  const props = ctx.pkg.xml('ppt/presProps.xml');
+  const show = props ? desc(props, NS.p, 'showPr')[0] : undefined;
+  if (show && (show.getAttribute('loop') === '1' || show.getAttribute('loop') === 'true')) {
+    if (ctx.report('timing', 0, { count: 1, severity: 'fail', detail: 'The slide show is set to loop until someone presses Esc.' })) {
+      show.removeAttribute('loop');
+      ctx.pkg.touch('ppt/presProps.xml');
+    }
+  }
+}
+
+// --- Reduce motion ----------------------------------------------------------------
+
+const ANIMATION = ['anim', 'animEffect', 'animMotion', 'animRot', 'animScale', 'animClr'];
+
+export function checkMotion(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const root = slide.doc.documentElement!;
+    const transitions = [
+      ...kids(root, NS.p, 'transition').filter((t) => kids(t).some((k) => k.localName !== 'extLst' && k.localName !== 'sndAc')),
+      ...kids(root, NS.mc, 'AlternateContent').filter((alt) => desc(alt, NS.p, 'transition').length > 0),
+    ];
+    const timing = kid(root, NS.p, 'timing');
+    const animations = timing ? ANIMATION.reduce((n, name) => n + desc(timing, NS.p, name).length, 0) : 0;
+    if (!transitions.length && !animations) continue;
+    const parts = [transitions.length ? 'a slide transition' : '', animations ? plural(animations, 'animation effect') : ''].filter(Boolean);
+    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', detail: `Has ${parts.join(' and ')}.` })) {
+      for (const t of transitions) remove(t);
+      if (animations && timing) remove(timing);
+      ctx.pkg.touch(slide.path);
+    }
+  }
+}
+
+// --- Backgrounds ----------------------------------------------------------------------
+
+function isWhite(fill: Fill): boolean {
+  return fill.kind === 'solid' && fill.rgb.every((c) => c >= 0xfc);
+}
+
+/** Groups slides by where their background is defined, so each part is changed once. */
+function backgroundSources(ctx: Context) {
+  const groups = new Map<string, { path: string; slides: Slide[]; fill: Fill; source: string }>();
+  for (const slide of ctx.pkg.slides) {
+    const { fill, source } = slideBackground(slide);
+    const partPath = source === 'slide' ? slide.path : source === 'layout' ? slide.layoutPath! : slide.masterPath ?? slide.path;
+    const key = partPath;
+    const group = groups.get(key) ?? { path: partPath, slides: [], fill, source };
+    group.slides.push(slide);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+}
+
+function slideNumbers(slides: Slide[]): string {
+  const n = slides.map((s) => s.number);
+  return n.length === 1 ? `slide ${n[0]}` : `${n.length} slides`;
+}
+
+export function checkPlainBackgrounds(ctx: Context): void {
+  for (const group of backgroundSources(ctx)) {
+    if (group.fill.kind !== 'complex' || group.fill.type === 'unresolved') continue;
+    const kind = group.fill.type === 'blipFill' ? 'a picture' : group.fill.type === 'pattFill' ? 'a pattern' : 'a gradient';
+    const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
+    if (ctx.report('plain-backgrounds', slideId, {
+      count: group.slides.length,
+      severity: 'suggestion',
+      detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`,
+    })) {
+      const doc = ctx.pkg.xml(group.path);
+      if (!doc) continue;
+      setBackground(doc, ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]);
+      ctx.pkg.touch(group.path);
+    }
+  }
+}
+
+export function checkSoftBackground(ctx: Context): void {
+  for (const group of backgroundSources(ctx)) {
+    if (!isWhite(group.fill)) continue;
+    const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
+    if (ctx.report('soft-background', slideId, {
+      count: group.slides.length,
+      severity: 'suggestion',
+      detail: `Pure white background on ${slideNumbers(group.slides)}.`,
+    })) {
+      const doc = ctx.pkg.xml(group.path);
+      if (!doc) continue;
+      setBackground(doc, SOFT_BACKGROUND);
+      ctx.pkg.touch(group.path);
+    }
+  }
+}
+
+// --- Slide titles and reading order ---------------------------------------------------
+
+function titleShape(slide: Slide): ShapeInfo | undefined {
+  return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === 'title');
+}
+
+export function suggestTitle(slide: Slide): string {
+  for (const shape of shapes(slide.doc)) {
+    if (shape.role !== 'body' && shape.role !== 'subtitle') continue;
+    const body = kid(shape.el, NS.p, 'txBody');
+    if (!body) continue;
+    for (const p of kids(body, NS.a, 'p')) {
+      const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, '').trim();
+      if (!text) continue;
+      const words = text.split(/\s+/);
+      const short = words.slice(0, 8).join(' ').replace(/[.,;:!?]+$/, '');
+      return words.length > 8 ? `${short}…` : short;
+    }
+  }
+  return `Slide ${slide.number}`;
+}
+
+const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+
+export function checkTitles(ctx: Context): void {
+  const seen = new Map<string, number>();
+  for (const slide of ctx.pkg.slides) {
+    const shape = titleShape(slide);
+    const current = shape ? shapeText(shape.el).replace(/\n/g, ' ').trim() : '';
+    const decision = ctx.options.titles?.[String(slide.number)];
+    let problem: string | null = null;
+    let suggestion = '';
+    if (!current) {
+      problem = shape ? 'The title placeholder is empty.' : 'This slide has no title.';
+      suggestion = suggestTitle(slide);
+    } else {
+      const key = normalise(current);
+      const times = (seen.get(key) ?? 0) + 1;
+      seen.set(key, times);
+      if (times > 1) {
+        problem = `The title “${current}” is used on more than one slide.`;
+        suggestion = `${current} (${times})`;
+      }
+    }
+    if (!problem) continue;
+    const text = decision?.text?.trim() || suggestion;
+    const fix = ctx.report('slide-titles', slide.number, {
+      count: 1,
+      severity: 'fail',
+      detail: `${problem} Suggested title: “${text}”.`,
+      suggestion: text,
+      reviewed: decision?.reviewed ?? false,
+    });
+    if (!fix) continue;
+    if (shape) {
+      const body = kid(shape.el, NS.p, 'txBody');
+      if (body) setBodyText(body, text, ctx.settings.language);
+    } else {
+      insertHiddenTitle(ctx, slide, text);
+    }
+    ctx.pkg.touch(slide.path);
+  }
+}
+
+function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
+  const tree = spTree(slide.doc);
+  if (!tree) return;
+  const id = maxShapeId(slide.doc) + 1;
+  const height = 685800; // 0.75 inch, placed just above the slide so it is not seen in the show
+  const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+  const fragment = slide.doc.importNode(parseFragment(xml), true) as Element;
+  setBodyText(kid(fragment, NS.p, 'txBody')!, text, ctx.settings.language);
+  insertFirstShape(tree, fragment);
+}
+
+function parseFragment(xml: string): Element {
+  return parseXml(xml).documentElement!;
+}
+
+function insertFirstShape(tree: Element, shape: Element): void {
+  const after = kids(tree).filter((k) => k.localName === 'nvGrpSpPr' || k.localName === 'grpSpPr').pop();
+  tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
+}
+
+export function checkReadingOrder(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const tree = spTree(slide.doc);
+    if (!tree) continue;
+    const content = kids(tree, NS.p).filter((k) => !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
+    const titleIndex = content.findIndex((el) => shapeInfo(el).role === 'title');
+    if (titleIndex <= 0) continue;
+    if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', detail: `Screen readers reach the title after ${plural(titleIndex, 'other item')}.` })) {
+      insertFirstShape(tree, content[titleIndex]!);
+      ctx.pkg.touch(slide.path);
+    }
+  }
+}
+
+// --- Alternative text -------------------------------------------------------------------
+
+export interface ImageInfo {
+  key: string;
+  slide: number;
+  shapeId: number;
+  name: string;
+  kind: 'picture' | 'chart' | 'diagram' | 'video';
+  mediaPath: string | null;
+  altText: string;
+  decorative: boolean;
+  needsAltText: boolean;
+  chartTitle?: string;
+}
+
+const POOR_ALT = [/description automatically generated/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
+
+function graphicKind(el: Element): ImageInfo['kind'] | null {
+  if (el.localName === 'pic') return desc(el, NS.a, 'videoFile').length > 0 ? 'video' : 'picture';
+  if (el.localName === 'graphicFrame') {
+    const uri = desc(el, NS.a, 'graphicData')[0]?.getAttribute('uri') ?? '';
+    if (uri.endsWith('/chart') || uri.includes('chartex')) return 'chart';
+    if (uri.endsWith('/diagram')) return 'diagram';
+  }
+  return null;
+}
+
+function chartPart(slide: Slide, el: Element): string | null {
+  const chart = desc(el, NS.c, 'chart')[0];
+  const rid = chart?.getAttributeNS(NS.r, 'id');
+  return slide.rels.find((r) => r.id === rid)?.target ?? null;
+}
+
+export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
+  const out: ImageInfo[] = [];
+  for (const shape of shapes(slide.doc)) {
+    const kind = graphicKind(shape.el);
+    if (!kind || !shape.cNvPr) continue;
+    const blip = desc(shape.el, NS.a, 'blip')[0];
+    const rid = blip?.getAttributeNS(NS.r, 'embed');
+    const mediaPath = slide.rels.find((r) => r.id === rid)?.target ?? null;
+    const altText = (shape.cNvPr.getAttribute('descr') ?? '').trim();
+    const decorative = isDecorative(shape.cNvPr);
+    const info: ImageInfo = {
+      key: `s${slide.number}:${shape.id}`,
+      slide: slide.number,
+      shapeId: shape.id,
+      name: shape.name,
+      kind,
+      mediaPath,
+      altText,
+      decorative,
+      needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText))),
+    };
+    if (kind === 'chart') {
+      const part = chartPart(slide, shape.el);
+      const doc = part ? ctx.pkg.xml(part) : null;
+      const title = doc ? desc(doc, NS.c, 'title')[0] : undefined;
+      if (title) info.chartTitle = desc(title, NS.a, 't').map((t) => t.textContent ?? '').join('').trim();
+    }
+    out.push(info);
+  }
+  return out;
+}
+
+export function checkAltText(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const missing = listImages(ctx, slide).filter((i) => i.needsAltText);
+    if (!missing.length) continue;
+    const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
+    const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
+    const allReviewed = decisions.every((d) => d?.reviewed);
+    const fix = ctx.report('alt-text', slide.number, {
+      count: missing.length,
+      severity: 'fail',
+      detail:
+        `${plural(missing.length, 'image')} without useful alt text.` +
+        (ctx.mode === 'apply' ? ` ${answered.length} ${answered.length === 1 ? 'has' : 'have'} alt text now${allReviewed ? '' : '; automatic suggestions still need checking'}.` : ''),
+      reviewed: allReviewed && answered.length === missing.length,
+    });
+    if (!fix) continue;
+    for (const image of missing) {
+      const decision = ctx.options.altText?.[image.key];
+      if (!decision) continue;
+      const shape = shapes(slide.doc).find((s) => s.id === image.shapeId && s.cNvPr);
+      if (!shape?.cNvPr) continue;
+      if (decision.decorative) {
+        shape.cNvPr.setAttribute('descr', '');
+        setDecorative(shape.cNvPr, true);
+      } else if (decision.text.trim()) {
+        shape.cNvPr.setAttribute('descr', decision.text.trim());
+        setDecorative(shape.cNvPr, false);
+      }
+    }
+    ctx.pkg.touch(slide.path);
+  }
+}
+
+// --- Link text ----------------------------------------------------------------------------
+
+const VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
+
+export function checkLinkText(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const vague: string[] = [];
+    for (const link of desc(slide.doc, NS.a, 'hlinkClick')) {
+      const rPr = link.parentNode as Element;
+      if (rPr.localName !== 'rPr') continue;
+      const text = (kid(rPr.parentNode as Element, NS.a, 't')?.textContent ?? '').trim();
+      if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+    }
+    if (!vague.length) continue;
+    ctx.report('link-text', slide.number, {
+      count: vague.length,
+      severity: 'fail',
+      canFix: false,
+      detail: `Links that do not say where they go: ${vague.slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40)}…` : t}”`).join(', ')}.`,
+    });
+  }
+}
+
+// --- Colour-only charts, captions and flashing -------------------------------------------
+
+export function checkCharts(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    let unlabelled = 0;
+    for (const shape of shapes(slide.doc)) {
+      if (graphicKind(shape.el) !== 'chart') continue;
+      const part = chartPart(slide, shape.el);
+      const doc = part ? ctx.pkg.xml(part) : null;
+      if (!doc) continue;
+      const labelled = ['showVal', 'showCatName', 'showPercent', 'showSerName'].some((name) =>
+        desc(doc, NS.c, name).some((el) => el.getAttribute('val') === '1' || el.getAttribute('val') === 'true'),
+      );
+      if (!labelled) unlabelled++;
+    }
+    if (!unlabelled) continue;
+    ctx.report('colour-only', slide.number, {
+      count: unlabelled,
+      severity: 'review',
+      canFix: false,
+      detail: `${plural(unlabelled, 'chart')} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`,
+    });
+  }
+}
+
+export function checkMedia(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const images = listImages(ctx, slide);
+    const videos = images.filter((i) => i.kind === 'video');
+    if (videos.length) {
+      ctx.report('captions', slide.number, { count: videos.length, severity: 'review', canFix: false, detail: `${plural(videos.length, 'video')}. Check that each has captions.` });
+    }
+    const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
+    if (gifs.length || videos.length) {
+      const parts = [gifs.length ? plural(gifs.length, 'animated GIF') : '', videos.length ? plural(videos.length, 'video') : ''].filter(Boolean);
+      ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second.` });
+    }
+  }
+}
+
+export function isAnimatedGif(bytes: Uint8Array | undefined): boolean {
+  if (!bytes) return false;
+  let frames = 0;
+  for (let i = 0; i < bytes.length - 3; i++) {
+    // Graphic Control Extension: 0x21 0xF9 0x04
+    if (bytes[i] === 0x21 && bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
+      frames++;
+      if (frames > 1) return true;
+    }
+  }
+  return false;
+}
+
+// --- Busy slides ---------------------------------------------------------------------------
+
+export function checkBusySlides(ctx: Context): void {
+  const limit = ctx.settings.busySlideWords;
+  for (const slide of ctx.pkg.slides) {
+    let words = 0;
+    for (const shape of shapes(slide.doc)) {
+      if (shape.role === 'title' || shape.role === 'footer') continue;
+      if (shape.kind === 'sp') words += wordCount(shapeText(shape.el));
+      if (shape.kind === 'graphicFrame') words += wordCount(desc(shape.el, NS.a, 't').map((t) => t.textContent ?? '').join(' '));
+    }
+    if (words <= limit) continue;
+    ctx.report('busy-slides', slide.number, { count: 1, severity: 'suggestion', canFix: false, detail: `${words} words, more than ${limit}. Consider splitting this slide.` });
+  }
+}
+
+// --- Slide numbers ------------------------------------------------------------------------
+
+const NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
+
+export function checkSlideNumbers(ctx: Context): void {
+  const total = ctx.pkg.slides.length;
+  for (const slide of ctx.pkg.slides) {
+    if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME)) continue;
+    if (!ctx.report('slide-numbers', slide.number, { count: 1, severity: 'suggestion', detail: `Adds “Slide ${slide.number} of ${total}”.` })) continue;
+    const tree = spTree(slide.doc);
+    if (!tree) continue;
+    const bg = slideBackground(slide).fill;
+    const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb) : DARK_TEXT;
+    const inch = 914400;
+    const cx = Math.round(2.6 * inch);
+    const cy = Math.round(0.5 * inch);
+    const x = ctx.pkg.slideWidth - cx - Math.round(0.2 * inch);
+    const y = ctx.pkg.slideHeight - cy - Math.round(0.1 * inch);
+    const font = ctx.enabled('dyslexia-font') ? `<a:latin typeface="${ctx.settings.font}"/>` : '';
+    const xml =
+      `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
+      `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
+      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+    const el = slide.doc.importNode(parseFragment(xml), true) as Element;
+    const rPr = desc(el, NS.a, 'rPr')[0]!;
+    const fill = kid(rPr, NS.a, 'solidFill')!;
+    rPr.replaceChild(solidFill(slide.doc, colour), fill);
+    tree.appendChild(el); // last in reading order
+    ctx.pkg.touch(slide.path);
+  }
+}
+
+// --- Non-text contrast --------------------------------------------------------------------
+
+export function checkNonTextContrast(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const bg = slideBackground(slide).fill;
+    if (bg.kind !== 'solid') continue;
+    const weak: { spPr: Element; ln: Element | null }[] = [];
+    let lowest = 21;
+    for (const shape of shapes(slide.doc)) {
+      if (shape.kind !== 'sp' && shape.kind !== 'cxnSp') continue;
+      const spPr = kid(shape.el, NS.p, 'spPr');
+      if (!spPr) continue;
+      const ln = kid(spPr, NS.a, 'ln');
+      let lineColour: RGB | null = null;
+      const lineFill = ln ? fillOf(ln, slide) : undefined;
+      if (lineFill?.kind === 'solid') lineColour = lineFill.rgb;
+      else if (!lineFill) {
+        const lnRef = path(shape.el, NS.p, 'style', 'lnRef');
+        if (lnRef && Number(lnRef.getAttribute('idx') ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
+      }
+      if (!lineColour) continue;
+      const ownFill = fillOf(spPr, slide);
+      if (ownFill?.kind === 'solid' && contrast(ownFill.rgb, bg.rgb) >= 3) continue; // the fill marks the shape
+      if (ownFill?.kind === 'complex') continue;
+      if (!ownFill && shape.kind === 'sp' && Number(path(shape.el, NS.p, 'style', 'fillRef')?.getAttribute('idx') ?? 0) > 0) continue; // themed fill
+      const ratio = contrast(lineColour, bg.rgb);
+      if (ratio >= 3) continue;
+      lowest = Math.min(lowest, ratio);
+      weak.push({ spPr, ln });
+    }
+    if (!weak.length) continue;
+    if (ctx.report('non-text-contrast', slide.number, { count: weak.length, severity: 'fail', detail: `${plural(weak.length, 'line or outline', 'lines or outlines')} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.` })) {
+      const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
+      for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
+      ctx.pkg.touch(slide.path);
+    }
+  }
+}
+
+const LN_ORDER: (string | string[])[] = [['noFill', 'solidFill', 'gradFill', 'pattFill'], ['prstDash', 'custDash'], ['round', 'bevel', 'miter'], 'headEnd', 'tailEnd', 'extLst'];

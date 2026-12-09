@@ -1,0 +1,217 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pro mode, step 3: Choose fixes. Two tabs (WCAG 2.2 AA and
+// Neurodivergent-friendly), a switch per change, and a profile summary.
+
+import AppKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct ChooseFixesView: View {
+    @Environment(AppModel.self) private var model
+    @State private var tab: Standard = .wcag
+
+    var body: some View {
+        if let catalogue = model.catalogue {
+            let checks = catalogue.checks.filter { $0.standard == tab }
+            VStack(alignment: .leading, spacing: OUX.space5) {
+                PageHeading(
+                    stepLabel: "Step 3 of 5",
+                    title: "Choose fixes",
+                    intro: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export."
+                )
+                Picker("Standard", selection: $tab) {
+                    Text("WCAG 2.2 AA (\(catalogue.checks.filter { $0.standard == .wcag }.count))").tag(Standard.wcag)
+                    Text("Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))").tag(Standard.neurodivergent)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: OUX.space6) {
+                        settingsList(catalogue: catalogue).frame(minWidth: 460)
+                        Aside(checks: checks, standard: tab).frame(width: 320)
+                    }
+                    VStack(alignment: .leading, spacing: OUX.space6) {
+                        settingsList(catalogue: catalogue)
+                        Aside(checks: checks, standard: tab)
+                    }
+                }
+                StepActions(nextTitle: "Preview Changes", back: { model.back() }, next: { model.go(to: .preview) })
+            }
+        }
+    }
+
+    private func settingsList(catalogue: Catalogue) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space6) {
+            ForEach(catalogue.groups.filter { $0.standard == tab }, id: \.name) { group in
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    GroupHeading(title: group.name, note: group.standard == .neurodivergent ? group.note : "")
+                    Card {
+                        let rows = catalogue.checks.filter { $0.group == group.name }
+                        ForEach(rows) { check in
+                            SettingRow(check: check)
+                            if check.id != rows.last?.id { Divider() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct SettingRow: View {
+    @Environment(AppModel.self) private var model
+    let check: CheckDefinition
+
+    var body: some View {
+        HStack(alignment: .center, spacing: OUX.space5) {
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Text(check.title).ouxFont(.bodyLarge, weight: .semibold)
+                Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
+                HStack(spacing: OUX.space3) {
+                    Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
+                    Badge(kind: BadgeKind(check.behaviour))
+                }
+                .padding(.top, OUX.space1)
+                if model.isOn(check.id) { extraControl }
+            }
+            Spacer(minLength: 0)
+            Toggle(check.title, isOn: model.binding(for: check.id))
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .accessibilityLabel(check.title)
+                .accessibilityHint(check.description)
+        }
+        .padding(.horizontal, OUX.space5)
+        .padding(.vertical, OUX.space4)
+    }
+
+    private var description: String {
+        switch check.id {
+        case "larger-text": "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report."
+        case "busy-slides": "Flags slides with more than \(model.settings.busySlideWords) words so you can decide where to split them."
+        default: check.description
+        }
+    }
+
+    @ViewBuilder private var extraControl: some View {
+        @Bindable var model = model
+        switch check.id {
+        case "dyslexia-font":
+            Picker("Font", selection: $model.settings.font) {
+                ForEach(["Atkinson Hyperlegible Next", "Arial", "Verdana"], id: \.self) { Text($0).tag($0) }
+            }
+            .fixedSize()
+            .padding(.top, OUX.space2)
+        case "larger-text":
+            Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
+                .ouxFont(.body)
+                .padding(.top, OUX.space2)
+        case "busy-slides":
+            Stepper("Flag slides over \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
+                .ouxFont(.body)
+                .padding(.top, OUX.space2)
+        default:
+            EmptyView()
+        }
+    }
+}
+
+private struct Aside: View {
+    @Environment(AppModel.self) private var model
+    let checks: [CheckDefinition]
+    let standard: Standard
+
+    var body: some View {
+        let on = checks.filter { model.isOn($0.id) }
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            Card {
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    Text("Profile").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                    Picker("Fix profile", selection: Binding(get: { model.profile }, set: { model.apply(profile: $0) })) {
+                        ForEach(AppModel.Profile.allCases) { profile in
+                            Text(profile.rawValue).tag(profile).disabled(profile == .custom)
+                        }
+                    }
+                    HStack {
+                        Button("Load Profile…", action: loadProfile)
+                        Button("Save Profile…", action: saveProfile)
+                    }
+                    .controlSize(.large)
+                }
+                .padding(OUX.space5)
+            }
+            Card {
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    Text("Summary").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                    row(standard == .wcag ? "WCAG checks on" : "Changes on", "\(on.count) of \(checks.count)")
+                    row("Fix automatically", "\(on.filter { $0.behaviour == .auto }.count)")
+                    row("Need your review", "\(on.filter { $0.behaviour == .review }.count)")
+                    row("Flag only", "\(on.filter { $0.behaviour == .flag }.count)")
+                    Callout(text: standard == .wcag
+                        ? "WCAG 2.2 AA needs every applicable criterion. If you turn a check off, the export report says so."
+                        : "These changes go beyond WCAG. They follow published guidance, and each one can be turned off.")
+                }
+                .padding(OUX.space5)
+            }
+            Card {
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    Text("Sources").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                    ForEach(sources) { source in
+                        Link(destination: URL(string: source.url)!) {
+                            Text(source.citation).ouxFont(.small).multilineTextAlignment(.leading)
+                        }
+                    }
+                    if standard == .wcag {
+                        Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
+                            .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    }
+                }
+                .padding(OUX.space5)
+            }
+        }
+    }
+
+    private var sources: [Source] {
+        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "coga"]
+        return (model.catalogue?.sources ?? []).filter { ids.contains($0.id) }
+    }
+
+    private func row(_ label: String, _ value: String) -> some View {
+        HStack {
+            Text(label).ouxFont(.body)
+            Spacer()
+            Text(value).ouxFont(.body, weight: .bold)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func saveProfile() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "accessible-slides-profile.json"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords, "language": model.settings.language]]
+        if let data = try? JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]) {
+            try? data.write(to: url)
+        }
+    }
+
+    private func loadProfile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url,
+              let data = try? Data(contentsOf: url),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        else { return }
+        if let enabled = object["enabled"] as? [String: Bool] {
+            for (key, value) in enabled where model.catalogue?.check(key) != nil { model.enabled[key] = value }
+        }
+        if let settings = object["settings"] as? [String: Any],
+           let json = try? JSONSerialization.data(withJSONObject: settings),
+           let decoded = try? JSONDecoder().decode(EngineSettings.self, from: json) {
+            model.settings = decoded
+        }
+    }
+}

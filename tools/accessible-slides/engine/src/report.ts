@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Builds the accessibility report saved next to the accessible copy.
+// The report is itself written to meet WCAG 2.2 AA: real headings, lists,
+// language set, system colour scheme respected, no colour-only meaning.
+
+import { CHECK_BY_ID, CHECKS, SOURCES } from './catalogue.ts';
+import type { Settings } from './catalogue.ts';
+import type { Item } from './context.ts';
+
+const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+function where(item: Item): string {
+  return item.slide === 0 ? 'Whole deck' : `Slide ${item.slide}`;
+}
+
+function list(items: Item[], empty: string): string {
+  if (!items.length) return `<p>${escape(empty)}</p>`;
+  return `<ul>${items
+    .map((i) => {
+      const check = CHECK_BY_ID[i.checkId];
+      return `<li><strong>${escape(where(i))}: ${escape(check.title)}</strong> (${escape(check.reference)}). ${escape(i.detail)}</li>`;
+    })
+    .join('')}</ul>`;
+}
+
+export function buildReport(input: {
+  fileName: string;
+  outputName: string;
+  slideCount: number;
+  items: Item[];
+  enabled: (id: Item['checkId']) => boolean;
+  settings: Settings;
+  date: string;
+}): string {
+  const { items } = input;
+  const bySlide = (a: Item, b: Item) => a.slide - b.slide;
+  const fixed = items.filter((i) => i.status === 'fixed').sort(bySlide);
+  const review = items.filter((i) => i.status === 'needs-review' || i.status === 'flag').sort(bySlide);
+  const excluded = items.filter((i) => i.status === 'excluded').sort(bySlide);
+  const off = CHECKS.filter((c) => !input.enabled(c.id));
+  const offWithIssues = items.filter((i) => i.status === 'off').sort(bySlide);
+
+  return `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility report: ${escape(input.outputName)}</title>
+<style>
+  :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif; letter-spacing: 0.012em; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.375rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  p, li { max-width: 65ch; text-align: left; }
+  li { margin-bottom: 0.5rem; }
+  .meta { color: var(--muted); }
+  .note { background: var(--note); border-left: 4px solid currentColor; padding: 1rem 1.25rem; border-radius: 4px; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Accessibility report</h1>
+<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+
+<div class="note" role="note">
+<p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
+</div>
+
+<h2>Still needs your review (${review.length})</h2>
+<p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
+${list(review, 'Nothing is waiting for review.')}
+
+<h2>Changes applied (${fixed.length})</h2>
+${list(fixed, 'No changes were applied.')}
+
+<h2>Changes you undid (${excluded.length})</h2>
+${list(excluded, 'You kept every change.')}
+
+<h2>Checks turned off (${off.length})</h2>
+${off.length ? `<ul>${off.map((c) => `<li>${escape(c.title)} (${escape(c.reference)})</li>`).join('')}</ul>` : '<p>Every check was on.</p>'}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, '')}` : ''}
+${off.some((c) => c.standard === 'wcag') ? '<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>' : ''}
+
+<h2>Settings used</h2>
+<ul>
+<li>Font: ${escape(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
+<li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
+<li>Busy slide threshold: ${input.settings.busySlideWords} words (a default chosen for this tool, not a published threshold).</li>
+<li>Language: ${escape(input.settings.language)}.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>${SOURCES.map((s) => `<li>${escape(s.citation)} <a href="${escape(s.url)}">${escape(s.url)}</a></li>`).join('')}</ul>
+</main>
+</body>
+</html>
+`;
+}

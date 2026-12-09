@@ -1,0 +1,322 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Reads and writes the parts of a .pptx package (a ZIP of XML files).
+// Only parts that a fix changes are re-serialised; everything else is copied
+// byte for byte, so untouched content cannot be damaged.
+
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import type { Zippable } from 'fflate';
+import { NS, desc, kid, kids, parseXml, path, serializeXml } from './xml.ts';
+import type { Document, Element } from './xml.ts';
+
+export interface Relationship {
+  id: string;
+  type: string;
+  target: string; // resolved package path, or the raw URL for external targets
+  external: boolean;
+}
+
+export interface Slide {
+  number: number; // 1-based position in the deck
+  path: string;
+  doc: Document;
+  rels: Relationship[];
+  layout: Document | null;
+  layoutPath: string | null;
+  master: Document | null;
+  masterPath: string | null;
+  theme: Document | null;
+}
+
+export class OpenError extends Error {
+  constructor(
+    message: string,
+    readonly code: 'not-zip' | 'not-pptx' | 'encrypted' | 'damaged',
+  ) {
+    super(message);
+  }
+}
+
+const STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
+
+export class Package {
+  private readonly files: Record<string, Uint8Array>;
+  private readonly order: string[];
+  private readonly docs = new Map<string, Document>();
+  private readonly dirty = new Set<string>();
+  readonly slides: Slide[] = [];
+  readonly slideWidth: number;
+  readonly slideHeight: number;
+
+  constructor(bytes: Uint8Array) {
+    if (bytes.length > 8 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0) {
+      throw new OpenError('This file is password-protected or in the old .ppt format.', 'encrypted');
+    }
+    try {
+      this.files = unzipSync(bytes);
+    } catch {
+      throw new OpenError('This file is not a PowerPoint (.pptx) file.', 'not-zip');
+    }
+    this.order = Object.keys(this.files);
+    if (!this.files['ppt/presentation.xml']) {
+      throw new OpenError('This file is not a PowerPoint (.pptx) presentation.', 'not-pptx');
+    }
+    try {
+      const pres = this.xml('ppt/presentation.xml')!;
+      const size = desc(pres, NS.p, 'sldSz')[0];
+      this.slideWidth = Number(size?.getAttribute('cx') ?? 12192000);
+      this.slideHeight = Number(size?.getAttribute('cy') ?? 6858000);
+      this.loadSlides(pres);
+    } catch (error) {
+      if (error instanceof OpenError) throw error;
+      throw new OpenError(`This presentation looks damaged: ${(error as Error).message}`, 'damaged');
+    }
+  }
+
+  has(partPath: string): boolean {
+    return partPath in this.files;
+  }
+
+  bytes(partPath: string): Uint8Array | undefined {
+    return this.files[partPath];
+  }
+
+  partPaths(): string[] {
+    return [...this.order];
+  }
+
+  xml(partPath: string): Document | null {
+    const cached = this.docs.get(partPath);
+    if (cached) return cached;
+    const raw = this.files[partPath];
+    if (!raw) return null;
+    const doc = parseXml(strFromU8(raw));
+    this.docs.set(partPath, doc);
+    return doc;
+  }
+
+  touch(partPath: string): void {
+    this.dirty.add(partPath);
+  }
+
+  rels(partPath: string): Relationship[] {
+    const slash = partPath.lastIndexOf('/');
+    const dir = partPath.slice(0, slash);
+    const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+    const doc = this.xml(relsPath);
+    if (!doc?.documentElement) return [];
+    return kids(doc.documentElement, NS.rel, 'Relationship').map((rel) => {
+      const external = rel.getAttribute('TargetMode') === 'External';
+      const target = rel.getAttribute('Target') ?? '';
+      return {
+        id: rel.getAttribute('Id') ?? '',
+        type: rel.getAttribute('Type') ?? '',
+        target: external ? target : resolvePath(dir, target),
+        external,
+      };
+    });
+  }
+
+  private loadSlides(pres: Document): void {
+    const presRels = this.rels('ppt/presentation.xml');
+    const list = path(pres.documentElement, NS.p, 'sldIdLst');
+    const ids = list ? kids(list, NS.p, 'sldId') : [];
+    ids.forEach((sldId, i) => {
+      const rid = sldId.getAttributeNS(NS.r, 'id');
+      const rel = presRels.find((r) => r.id === rid);
+      if (!rel || !this.files[rel.target]) return;
+      const rels = this.rels(rel.target);
+      const layoutPath = rels.find((r) => r.type.endsWith('/slideLayout'))?.target ?? null;
+      const masterPath = layoutPath ? (this.rels(layoutPath).find((r) => r.type.endsWith('/slideMaster'))?.target ?? null) : null;
+      const themePath = masterPath ? (this.rels(masterPath).find((r) => r.type.endsWith('/theme'))?.target ?? null) : null;
+      this.slides.push({
+        number: i + 1,
+        path: rel.target,
+        doc: this.xml(rel.target)!,
+        rels,
+        layout: layoutPath ? this.xml(layoutPath) : null,
+        layoutPath,
+        master: masterPath ? this.xml(masterPath) : null,
+        masterPath,
+        theme: themePath ? this.xml(themePath) : null,
+      });
+    });
+  }
+
+  /** Every distinct layout, master and theme used by the deck. */
+  templateParts(): { path: string; doc: Document; kind: 'layout' | 'master' | 'theme' }[] {
+    const seen = new Map<string, { path: string; doc: Document; kind: 'layout' | 'master' | 'theme' }>();
+    for (const slide of this.slides) {
+      if (slide.layoutPath && slide.layout) seen.set(slide.layoutPath, { path: slide.layoutPath, doc: slide.layout, kind: 'layout' });
+      if (slide.masterPath && slide.master) seen.set(slide.masterPath, { path: slide.masterPath, doc: slide.master, kind: 'master' });
+    }
+    for (const part of [...seen.values()]) {
+      if (part.kind !== 'master') continue;
+      const theme = this.rels(part.path).find((r) => r.type.endsWith('/theme'));
+      const doc = theme ? this.xml(theme.target) : null;
+      if (theme && doc) seen.set(theme.target, { path: theme.target, doc, kind: 'theme' });
+    }
+    return [...seen.values()];
+  }
+
+  save(): Uint8Array {
+    const out: Zippable = {};
+    for (const name of this.order) {
+      const doc = this.dirty.has(name) ? this.docs.get(name) : undefined;
+      const data = doc ? strToU8(serializeXml(doc)) : this.files[name]!;
+      out[name] = [data, { level: STORE_EXTENSIONS.test(name) ? 0 : 6 }];
+    }
+    return zipSync(out);
+  }
+}
+
+export function resolvePath(baseDir: string, target: string): string {
+  if (target.startsWith('/')) return target.slice(1);
+  const parts = baseDir ? baseDir.split('/') : [];
+  for (const piece of target.split('/')) {
+    if (piece === '..') parts.pop();
+    else if (piece !== '.' && piece !== '') parts.push(piece);
+  }
+  return parts.join('/');
+}
+
+// ---------------------------------------------------------------------------
+// Shapes and text
+
+export const ADDED_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
+
+export type ShapeRole = 'title' | 'subtitle' | 'body' | 'footer' | 'other';
+
+export interface ShapeInfo {
+  el: Element; // p:sp, p:pic, p:graphicFrame, p:cxnSp or p:grpSp
+  kind: 'sp' | 'pic' | 'graphicFrame' | 'cxnSp' | 'grpSp';
+  id: number;
+  name: string;
+  cNvPr: Element | null;
+  placeholder: { type: string; idx: string } | null;
+  role: ShapeRole;
+}
+
+const SHAPE_KINDS = ['sp', 'pic', 'graphicFrame', 'cxnSp', 'grpSp'] as const;
+
+export function spTree(doc: Document): Element | null {
+  return path(doc.documentElement, NS.p, 'cSld', 'spTree');
+}
+
+function nvProps(el: Element): Element | null {
+  return kids(el).find((k) => k.localName?.startsWith('nv') && k.localName.endsWith('Pr')) ?? null;
+}
+
+export function shapeInfo(el: Element): ShapeInfo {
+  const kind = el.localName as ShapeInfo['kind'];
+  const nv = nvProps(el);
+  const cNvPr = nv ? kid(nv, NS.p, 'cNvPr') : null;
+  const ph = nv ? path(nv, NS.p, 'nvPr', 'ph') : null;
+  const placeholder = ph ? { type: ph.getAttribute('type') || 'obj', idx: ph.getAttribute('idx') || '0' } : null;
+  let role: ShapeRole = 'other';
+  if (placeholder) {
+    if (placeholder.type === 'title' || placeholder.type === 'ctrTitle') role = 'title';
+    else if (placeholder.type === 'subTitle') role = 'subtitle';
+    else if (['ftr', 'sldNum', 'dt', 'hdr'].includes(placeholder.type)) role = 'footer';
+    else role = 'body';
+  } else if (kind === 'sp' && kid(el, NS.p, 'txBody')) {
+    // The slide number this tool adds behaves like a footer.
+    role = cNvPr?.getAttribute('name') === ADDED_SLIDE_NUMBER ? 'footer' : 'body';
+  }
+  return {
+    el,
+    kind,
+    id: Number(cNvPr?.getAttribute('id') ?? 0),
+    name: cNvPr?.getAttribute('name') ?? '',
+    cNvPr,
+    placeholder,
+    role,
+  };
+}
+
+/** Shapes in reading order (document order), descending into groups. */
+export function shapes(doc: Document, options: { intoGroups?: boolean } = {}): ShapeInfo[] {
+  const tree = spTree(doc);
+  if (!tree) return [];
+  const out: ShapeInfo[] = [];
+  const walk = (parent: Element) => {
+    for (const child of kids(parent, NS.p)) {
+      if (!SHAPE_KINDS.includes(child.localName as (typeof SHAPE_KINDS)[number])) {
+        // mc:AlternateContent wraps some shapes; look inside its Choice.
+        continue;
+      }
+      out.push(shapeInfo(child));
+      if (child.localName === 'grpSp' && options.intoGroups !== false) walk(child);
+    }
+    for (const alt of kids(parent, NS.mc, 'AlternateContent')) {
+      const choice = kid(alt, NS.mc, 'Choice') ?? kid(alt, NS.mc, 'Fallback');
+      if (choice) walk(choice);
+    }
+  };
+  walk(tree);
+  return out;
+}
+
+export function findPlaceholder(doc: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
+  if (!doc) return null;
+  const all = shapes(doc).filter((s) => s.placeholder);
+  return (
+    all.find((s) => s.placeholder!.idx === ph.idx && ph.idx !== '0') ??
+    all.find((s) => s.placeholder!.type === ph.type) ??
+    (ph.type === 'ctrTitle' ? all.find((s) => s.placeholder!.type === 'title') : undefined) ??
+    (ph.type === 'title' ? all.find((s) => s.placeholder!.type === 'ctrTitle') : undefined) ??
+    null
+  );
+}
+
+export function paragraphs(txBody: Element): Element[] {
+  return kids(txBody, NS.a, 'p');
+}
+
+export function paragraphText(p: Element): string {
+  let text = '';
+  for (const child of kids(p, NS.a)) {
+    if (child.localName === 'r' || child.localName === 'fld') text += kid(child, NS.a, 't')?.textContent ?? '';
+    else if (child.localName === 'br') text += '\n';
+  }
+  return text;
+}
+
+export function shapeText(el: Element): string {
+  const body = kid(el, NS.p, 'txBody');
+  if (!body) return '';
+  return paragraphs(body)
+    .map(paragraphText)
+    .filter((t) => t.trim())
+    .join('\n');
+}
+
+export function wordCount(text: string): number {
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+/** Every text body on a slide, including table cells, with the owning shape. */
+export function textBodies(doc: Document): { body: Element; shape: ShapeInfo }[] {
+  const out: { body: Element; shape: ShapeInfo }[] = [];
+  for (const shape of shapes(doc)) {
+    if (shape.kind === 'sp') {
+      const body = kid(shape.el, NS.p, 'txBody');
+      if (body) out.push({ body, shape });
+    } else if (shape.kind === 'graphicFrame') {
+      for (const cell of desc(shape.el, NS.a, 'tc')) {
+        const body = kid(cell, NS.a, 'txBody');
+        if (body) out.push({ body, shape: { ...shape, role: 'body' } });
+      }
+    }
+  }
+  return out;
+}
+
+export function runs(p: Element): Element[] {
+  return kids(p, NS.a).filter((k) => k.localName === 'r' || k.localName === 'fld');
+}
+
+export function maxShapeId(doc: Document): number {
+  let max = 0;
+  for (const el of desc(doc, NS.p, 'cNvPr')) max = Math.max(max, Number(el.getAttribute('id') ?? 0));
+  return max;
+}

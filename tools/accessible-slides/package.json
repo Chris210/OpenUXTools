@@ -1,0 +1,24 @@
+{
+  "name": "@openuxtools/accessible-slides",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks PowerPoint decks against WCAG 2.2 AA and applies neurodivergent-friendly changes. Native macOS app (beta).",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "openuxtools": {
+    "name": "Accessible Slides",
+    "description": "Check a PowerPoint deck against WCAG 2.2 AA, apply neurodivergent-friendly changes and save an accessible copy. Mac app, in beta.",
+    "web": false,
+    "platforms": "macOS (beta)",
+    "link": "https://github.com/Chris210/OpenUXTools/tree/main/tools/accessible-slides"
+  },
+  "scripts": {
+    "build:engine": "vite build -c engine/vite.config.ts && node engine/scripts/copy-bundle.mjs",
+    "test": "npm run build:engine && node --test engine/test/*.test.mjs",
+    "typecheck": "tsc --noEmit -p engine"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.4"
+  }
+}

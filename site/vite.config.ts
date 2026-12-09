@@ -14,6 +14,8 @@ interface ToolEntry {
   name: string;
   description: string;
   placeholder: boolean;
+  href: string;
+  platforms: string;
 }
 
 const toolsDir = fileURLToPath(new URL('../tools/', import.meta.url));
@@ -31,6 +33,9 @@ function listTools(): ToolEntry[] {
         name: pkg.openuxtools?.name ?? id,
         description: pkg.openuxtools?.description ?? pkg.description ?? '',
         placeholder: Boolean(pkg.openuxtools?.placeholder),
+        // Native-only tools link to their folder on GitHub instead of a web page.
+        href: pkg.openuxtools?.web === false && pkg.openuxtools?.link ? pkg.openuxtools.link : `./${id}/`,
+        platforms: pkg.openuxtools?.platforms ?? '',
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
@@ -48,8 +53,9 @@ function toolListPlugin(): Plugin {
         .map(
           (tool) => `
           <li class="oux-card site-tool">
-            <h3><a href="./${escape(tool.id)}/">${escape(tool.name)}</a></h3>
+            <h3><a href="${escape(tool.href)}">${escape(tool.name)}</a></h3>
             <p>${escape(tool.description)}</p>
+            ${tool.platforms ? `<p class="site-tag">${escape(tool.platforms)}</p>` : ''}
             ${tool.placeholder ? '<p class="site-tag">Placeholder, not a real tool</p>' : ''}
           </li>`,
         )

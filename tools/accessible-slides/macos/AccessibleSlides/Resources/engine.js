@@ -1,0 +1,10664 @@
+var AccessibleSlidesEngine = (function(exports) {
+	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+	// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+	// engine/src/catalogue.ts
+	var GROUPS = [
+		{
+			standard: "wcag",
+			name: "Perceivable",
+			note: "WCAG 2.2 principle 1"
+		},
+		{
+			standard: "wcag",
+			name: "Operable",
+			note: "WCAG 2.2 principle 2"
+		},
+		{
+			standard: "wcag",
+			name: "Understandable",
+			note: "WCAG 2.2 principle 3"
+		},
+		{
+			standard: "neurodivergent",
+			name: "Text and type",
+			note: "Mainly supports dyslexic readers"
+		},
+		{
+			standard: "neurodivergent",
+			name: "Colour and backgrounds",
+			note: ""
+		},
+		{
+			standard: "neurodivergent",
+			name: "Focus and orientation",
+			note: "Supports attention and memory"
+		}
+	];
+	var BDA = "BDA Dyslexia Style Guide (2023)";
+	var COGA = "W3C Making Content Usable (2021)";
+	var CHECKS = [
+		{
+			id: "text-contrast",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Text contrast",
+			description: "Changes text or background colours so text reaches at least 4.5:1, or 3:1 for large text.",
+			reference: "SC 1.4.3 Contrast (Minimum) · AA",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "non-text-contrast",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Non-text contrast",
+			description: "Strengthens lines and shape borders to at least 3:1 against the background.",
+			reference: "SC 1.4.11 Non-text Contrast · AA",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "colour-only",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Colour is not the only cue",
+			description: "Finds charts without data labels, where colour alone may carry meaning, so you can add labels or patterns.",
+			reference: "SC 1.4.1 Use of Color · A",
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "alt-text",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Alternative text",
+			description: "Suggests alt text for each image for you to check, and marks decorative images so screen readers skip them.",
+			reference: "SC 1.1.1 Non-text Content · A",
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "reading-order",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Reading order",
+			description: "Sets the screen-reader order so the slide title is read first.",
+			reference: "SC 1.3.2 Meaningful Sequence · A",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "headings-lists",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Headings and lists",
+			description: "Turns bullets typed as characters (•, - or *) into real list formatting.",
+			reference: "SC 1.3.1 Info and Relationships · A",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "captions",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Captions for video",
+			description: "Flags embedded video so you can check it has captions.",
+			reference: "SC 1.2.2 Captions (Prerecorded) · A",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "slide-titles",
+			standard: "wcag",
+			group: "Operable",
+			title: "Slide titles",
+			description: "Gives every slide a unique title. Added titles sit just above the slide, so screen readers find them but the layout does not change.",
+			reference: "SC 2.4.2 Page Titled · A",
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "link-text",
+			standard: "wcag",
+			group: "Operable",
+			title: "Link text",
+			description: "Flags links such as “click here” or bare web addresses, so you can say where the link goes.",
+			reference: "SC 2.4.4 Link Purpose (In Context) · A",
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "timing",
+			standard: "wcag",
+			group: "Operable",
+			title: "Timing",
+			description: "Removes automatic slide advance, looping slide shows and endlessly repeating animation.",
+			reference: "SC 2.2.2 Pause, Stop, Hide · A",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "flashing",
+			standard: "wcag",
+			group: "Operable",
+			title: "Flashing content",
+			description: "Flags animated GIFs and video, which may flash more than three times a second.",
+			reference: "SC 2.3.1 Three Flashes or Below Threshold · A",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "language",
+			standard: "wcag",
+			group: "Understandable",
+			title: "Language",
+			description: "Sets the language on text that has none, so screen readers pronounce it correctly. Text already marked in another language is kept.",
+			reference: "SC 3.1.1 and 3.1.2 Language · A, AA",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "dyslexia-font",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "Dyslexia-friendly font",
+			description: "Replaces fonts with a clear sans-serif. Default: Atkinson Hyperlegible Next. Also offers Arial and Verdana.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "larger-text",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "Larger text",
+			description: "Raises body text to at least 24 pt. You can change the size. Slides that may now overflow are listed in the report.",
+			reference: "Adjustable · default 24 pt",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "line-spacing",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "Line spacing 1.5",
+			description: "Sets line spacing to 1.5 for body text.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "left-aligned",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "Left-aligned text",
+			description: "Removes justified alignment so word spacing stays even.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "bold-emphasis",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "Bold for emphasis",
+			description: "Replaces italics and underlining with bold. Links keep their underline.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "no-capitals",
+			standard: "neurodivergent",
+			group: "Text and type",
+			title: "No continuous capitals",
+			description: "Converts text set in capitals to sentence case.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "soft-background",
+			standard: "neurodivergent",
+			group: "Colour and backgrounds",
+			title: "Soft background",
+			description: "Replaces pure white slide backgrounds with off-white. Text contrast stays at 4.5:1 or more.",
+			reference: BDA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "plain-backgrounds",
+			standard: "neurodivergent",
+			group: "Colour and backgrounds",
+			title: "Plain backgrounds behind text",
+			description: "Replaces picture, pattern and gradient slide backgrounds with a plain colour.",
+			reference: BDA,
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "reduce-motion",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Reduce motion",
+			description: "Removes slide transitions and animation.",
+			reference: COGA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "busy-slides",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Busy slides",
+			description: "Flags slides with more than 40 words so you can decide where to split them.",
+			reference: `${COGA} · threshold adjustable`,
+			behaviour: "flag",
+			defaultOn: false
+		},
+		{
+			id: "slide-numbers",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Slide numbers",
+			description: "Adds “Slide 3 of 24” to every slide to help people keep their place.",
+			reference: COGA,
+			behaviour: "auto",
+			defaultOn: false
+		}
+	];
+	var CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c]));
+	var DEFAULT_SETTINGS = {
+		font: "Atkinson Hyperlegible Next",
+		minimumPointSize: 24,
+		busySlideWords: 40,
+		language: "en-GB"
+	};
+	var SOURCES = [
+		{
+			id: "wcag22",
+			citation: "W3C (2023) Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation.",
+			url: "https://www.w3.org/TR/WCAG22/"
+		},
+		{
+			id: "wcag2ict",
+			citation: "W3C. Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT). Accessed 9 December 2026.",
+			url: "https://www.w3.org/TR/wcag2ict-22/"
+		},
+		{
+			id: "bda",
+			citation: "British Dyslexia Association (2023) Dyslexia Style Guide.",
+			url: "https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide"
+		},
+		{
+			id: "home-office",
+			citation: "Pun, K. (2016) Dos and don’ts on designing for accessibility. Accessibility in government (GOV.UK blog), 2 September.",
+			url: "https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/"
+		},
+		{
+			id: "coga",
+			citation: "W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note.",
+			url: "https://www.w3.org/TR/coga-usable/"
+		}
+	];
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
+	function _typeof(o) {
+		"@babel/helpers - typeof";
+		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
+			return typeof o;
+		} : function(o) {
+			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+		}, _typeof(o);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
+	function toPrimitive(t, e) {
+		if ("object" != _typeof(t) || !t) return t;
+		var r;
+		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+			var i = r.call(t, e || "default");
+			if ("object" != _typeof(i)) return i;
+			throw new TypeError("@@toPrimitive must return a primitive value.");
+		}
+		return ("string" === e ? String : Number)(t);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
+	function toPropertyKey(t) {
+		var i = toPrimitive(t, "string");
+		return "symbol" == _typeof(i) ? i : i + "";
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
+	function _defineProperty(e, r, t) {
+		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+			value: t,
+			enumerable: !0,
+			configurable: !0,
+			writable: !0
+		}) : e[r] = t, e;
+	}
+	// engine/src/context.ts
+	var Context = class {
+		constructor(pkg, mode, options) {
+			_defineProperty(this, "pkg", void 0);
+			_defineProperty(this, "mode", void 0);
+			_defineProperty(this, "options", void 0);
+			_defineProperty(this, "items", []);
+			_defineProperty(this, "settings", void 0);
+			_defineProperty(this, "presentation", void 0);
+			this.pkg = pkg;
+			this.mode = mode;
+			this.options = options;
+			this.settings = {
+				...DEFAULT_SETTINGS,
+				...options.settings ?? {}
+			};
+			this.presentation = pkg.xml("ppt/presentation.xml");
+		}
+		enabled(checkId) {
+			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+		}
+		/**
+		* Records a finding and says whether the caller should change the file.
+		* `reviewed` overrides the default review state for checks whose changes
+		* need a person to confirm them.
+		*/
+		report(checkId, slide, finding) {
+			const id = `${checkId}:${slide}`;
+			const behaviour = CHECK_BY_ID[checkId].behaviour;
+			const canFix = finding.canFix ?? behaviour !== "flag";
+			let status;
+			let fix = false;
+			if (this.mode === "analyse") status = "found";
+			else if (!this.enabled(checkId)) status = "off";
+			else if (this.options.excluded?.includes(id)) status = "excluded";
+			else if (!canFix) status = "flag";
+			else {
+				fix = true;
+				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
+			}
+			const existing = this.items.find((i) => i.id === id);
+			if (existing) {
+				existing.count += finding.count;
+				existing.detail = finding.detail;
+			} else this.items.push({
+				id,
+				checkId,
+				slide,
+				count: finding.count,
+				severity: finding.severity,
+				detail: finding.detail,
+				status,
+				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
+			});
+			return fix;
+		}
+	};
+	function plural(n, one, many = `${one}s`) {
+		return `${n} ${n === 1 ? one : many}`;
+	}
+	// ../../node_modules/fflate/esm/browser.js
+	var u8 = Uint8Array;
+	var u16 = Uint16Array;
+	var i32 = Int32Array;
+	var fleb = new u8([
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		1,
+		1,
+		1,
+		1,
+		2,
+		2,
+		2,
+		2,
+		3,
+		3,
+		3,
+		3,
+		4,
+		4,
+		4,
+		4,
+		5,
+		5,
+		5,
+		5,
+		0,
+		0,
+		0,
+		0
+	]);
+	var fdeb = new u8([
+		0,
+		0,
+		0,
+		0,
+		1,
+		1,
+		2,
+		2,
+		3,
+		3,
+		4,
+		4,
+		5,
+		5,
+		6,
+		6,
+		7,
+		7,
+		8,
+		8,
+		9,
+		9,
+		10,
+		10,
+		11,
+		11,
+		12,
+		12,
+		13,
+		13,
+		0,
+		0
+	]);
+	var clim = new u8([
+		16,
+		17,
+		18,
+		0,
+		8,
+		7,
+		9,
+		6,
+		10,
+		5,
+		11,
+		4,
+		12,
+		3,
+		13,
+		2,
+		14,
+		1,
+		15
+	]);
+	var freb = function(eb, start) {
+		var b = new u16(31);
+		for (var i = 0; i < 31; ++i) b[i] = start += 1 << eb[i - 1];
+		var r = new i32(b[30]);
+		for (var i = 1; i < 30; ++i) for (var j = b[i]; j < b[i + 1]; ++j) r[j] = j - b[i] << 5 | i;
+		return {
+			b,
+			r
+		};
+	};
+	var _a = freb(fleb, 2);
+	var fl = _a.b;
+	var revfl = _a.r;
+	fl[28] = 258, revfl[258] = 28;
+	var _b = freb(fdeb, 0);
+	var fd = _b.b;
+	var revfd = _b.r;
+	var rev = new u16(32768);
+	for (var i = 0; i < 32768; ++i) {
+		var x = (i & 43690) >> 1 | (i & 21845) << 1;
+		x = (x & 52428) >> 2 | (x & 13107) << 2;
+		x = (x & 61680) >> 4 | (x & 3855) << 4;
+		rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
+	}
+	var hMap = (function(cd, mb, r) {
+		var s = cd.length;
+		var i = 0;
+		var l = new u16(mb);
+		for (; i < s; ++i) if (cd[i]) ++l[cd[i] - 1];
+		var le = new u16(mb);
+		for (i = 1; i < mb; ++i) le[i] = le[i - 1] + l[i - 1] << 1;
+		var co;
+		if (r) {
+			co = new u16(1 << mb);
+			var rvb = 15 - mb;
+			for (i = 0; i < s; ++i) if (cd[i]) {
+				var sv = i << 4 | cd[i];
+				var r_1 = mb - cd[i];
+				var v = le[cd[i] - 1]++ << r_1;
+				for (var m = v | (1 << r_1) - 1; v <= m; ++v) co[rev[v] >> rvb] = sv;
+			}
+		} else {
+			co = new u16(s);
+			for (i = 0; i < s; ++i) if (cd[i]) co[i] = rev[le[cd[i] - 1]++] >> 15 - cd[i];
+		}
+		return co;
+	});
+	var flt = new u8(288);
+	for (var i = 0; i < 144; ++i) flt[i] = 8;
+	for (var i = 144; i < 256; ++i) flt[i] = 9;
+	for (var i = 256; i < 280; ++i) flt[i] = 7;
+	for (var i = 280; i < 288; ++i) flt[i] = 8;
+	var fdt = new u8(32);
+	for (var i = 0; i < 32; ++i) fdt[i] = 5;
+	var flm = /*#__PURE__*/ hMap(flt, 9, 0);
+	var flrm = /*#__PURE__*/ hMap(flt, 9, 1);
+	var fdm = /*#__PURE__*/ hMap(fdt, 5, 0);
+	var fdrm = /*#__PURE__*/ hMap(fdt, 5, 1);
+	var max = function(a) {
+		var m = a[0];
+		for (var i = 1; i < a.length; ++i) if (a[i] > m) m = a[i];
+		return m;
+	};
+	var bits = function(d, p, m) {
+		var o = p / 8 | 0;
+		return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
+	};
+	var bits16 = function(d, p) {
+		var o = p / 8 | 0;
+		return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
+	};
+	var shft = function(p) {
+		return (p + 7) / 8 | 0;
+	};
+	var slc = function(v, s, e) {
+		if (s == null || s < 0) s = 0;
+		if (e == null || e > v.length) e = v.length;
+		return new u8(v.subarray(s, e));
+	};
+	var ec = [
+		"unexpected EOF",
+		"invalid block type",
+		"invalid length/literal",
+		"invalid distance",
+		"stream finished",
+		"no stream handler",
+		,
+		"no callback",
+		"invalid UTF-8 data",
+		"invalid extra field",
+		"date not in range 1980-2099",
+		"filename too long",
+		"stream finishing",
+		"invalid zip data",
+		"comment too long"
+	];
+	var err = function(ind, msg, nt) {
+		var e = new Error(msg || ec[ind]);
+		e.code = ind;
+		if (Error.captureStackTrace) Error.captureStackTrace(e, err);
+		if (!nt) throw e;
+		return e;
+	};
+	var inflt = function(dat, st, buf, dict) {
+		var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8;
+		var noBuf = !buf, fst = st.i;
+		var resize = noBuf || fst != 2;
+		var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
+		if (!sl || final && !lm) return noBuf ? new u8(0) : buf.subarray(0, st.b || 0);
+		if (noBuf) buf = new u8(sl * 3);
+		var cbuf = function(l) {
+			var bl = buf.length;
+			if (l > bl) {
+				var nbuf = new u8(Math.max(bl * 2, l));
+				nbuf.set(buf);
+				buf = nbuf;
+			}
+		};
+		do {
+			if (!lm) {
+				final = bits(dat, pos, 1);
+				var type = bits(dat, pos + 1, 3);
+				pos += 3;
+				if (!type) {
+					var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
+					if (t > sl) {
+						if (fst) err(0);
+						break;
+					}
+					if (resize) cbuf(bt + l);
+					buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt);
+					st.b = bt += l, st.p = pos = t * 8, st.f = final;
+					continue;
+				} else if (type == 1) lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
+				else if (type == 2) {
+					var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4;
+					var tl = hLit + bits(dat, pos + 5, 31) + 1;
+					pos += 14;
+					var ldt = new u8(tl);
+					var clt = new u8(19);
+					for (var i = 0; i < hcLen; ++i) clt[clim[i]] = bits(dat, pos + i * 3, 7);
+					pos += hcLen * 3;
+					var clb = max(clt), clbmsk = (1 << clb) - 1;
+					var clm = hMap(clt, clb, 1);
+					for (var i = 0; i < tl;) {
+						var r = clm[bits(dat, pos, clbmsk)];
+						pos += r & 15;
+						var s = r >> 4;
+						if (s < 16) ldt[i++] = s;
+						else {
+							var c = 0, n = 0;
+							if (s == 16) n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i - 1];
+							else if (s == 17) n = 3 + bits(dat, pos, 7), pos += 3;
+							else if (s == 18) n = 11 + bits(dat, pos, 127), pos += 7;
+							while (n--) ldt[i++] = c;
+						}
+					}
+					var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
+					lbt = max(lt);
+					dbt = max(dt);
+					lm = hMap(lt, lbt, 1);
+					dm = hMap(dt, dbt, 1);
+				} else err(1);
+				if (pos > tbts) {
+					if (fst) err(0);
+					break;
+				}
+			}
+			if (resize) cbuf(bt + 131072);
+			var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
+			var lpos = pos;
+			for (;; lpos = pos) {
+				var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
+				pos += c & 15;
+				if (pos > tbts) {
+					if (fst) err(0);
+					break;
+				}
+				if (!c) err(2);
+				if (sym < 256) buf[bt++] = sym;
+				else if (sym == 256) {
+					lpos = pos, lm = null;
+					break;
+				} else {
+					var add = sym - 254;
+					if (sym > 264) {
+						var i = sym - 257, b = fleb[i];
+						add = bits(dat, pos, (1 << b) - 1) + fl[i];
+						pos += b;
+					}
+					var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
+					if (!d) err(3);
+					pos += d & 15;
+					var dt = fd[dsym];
+					if (dsym > 3) {
+						var b = fdeb[dsym];
+						dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
+					}
+					if (pos > tbts) {
+						if (fst) err(0);
+						break;
+					}
+					if (resize) cbuf(bt + 131072);
+					var end = bt + add;
+					if (bt < dt) {
+						var shift = dl - dt, dend = Math.min(dt, end);
+						if (shift + bt < 0) err(3);
+						for (; bt < dend; ++bt) buf[bt] = dict[shift + bt];
+					}
+					for (; bt < end; ++bt) buf[bt] = buf[bt - dt];
+				}
+			}
+			st.l = lm, st.p = lpos, st.b = bt, st.f = final;
+			if (lm) final = 1, st.m = lbt, st.d = dm, st.n = dbt;
+		} while (!final && (resize || bt < buf.length));
+		return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
+	};
+	var wbits = function(d, p, v) {
+		v <<= p & 7;
+		var o = p / 8 | 0;
+		d[o] |= v;
+		d[o + 1] |= v >> 8;
+	};
+	var wbits16 = function(d, p, v) {
+		v <<= p & 7;
+		var o = p / 8 | 0;
+		d[o] |= v;
+		d[o + 1] |= v >> 8;
+		d[o + 2] |= v >> 16;
+	};
+	var hTree = function(d, mb) {
+		var t = [];
+		for (var i = 0; i < d.length; ++i) if (d[i]) t.push({
+			s: i,
+			f: d[i]
+		});
+		var s = t.length;
+		var t2 = t.slice();
+		if (s <= 1) {
+			var c = s && t[0].s;
+			var v = new u8(c + 1);
+			v[c] = 1;
+			return {
+				t: v,
+				l: 1
+			};
+		}
+		t.sort(function(a, b) {
+			return a.f - b.f;
+		});
+		t.push({
+			s: -1,
+			f: 25001
+		});
+		var l = t[0], r = t[1], i0 = 0, i1 = 1, i2 = 2;
+		t[0] = {
+			s: -1,
+			f: l.f + r.f,
+			l,
+			r
+		};
+		while (i1 != s - 1) {
+			l = t[t[i0].f < t[i2].f ? i0++ : i2++];
+			r = t[i0 != i1 && t[i0].f < t[i2].f ? i0++ : i2++];
+			t[i1++] = {
+				s: -1,
+				f: l.f + r.f,
+				l,
+				r
+			};
+		}
+		var maxSym = t2[0].s;
+		for (var i = 1; i < s; ++i) if (t2[i].s > maxSym) maxSym = t2[i].s;
+		var tr = new u16(maxSym + 1);
+		var mbt = ln(t[i1 - 1], tr, 0);
+		if (mbt > mb) {
+			var i = 0, dt = 0;
+			var lft = mbt - mb, cst = 1 << lft;
+			t2.sort(function(a, b) {
+				return tr[b.s] - tr[a.s] || a.f - b.f;
+			});
+			for (; i < s; ++i) {
+				var i2_1 = t2[i].s;
+				if (tr[i2_1] > mb) {
+					dt += cst - (1 << mbt - tr[i2_1]);
+					tr[i2_1] = mb;
+				} else break;
+			}
+			dt >>= lft;
+			while (dt > 0) {
+				var i2_2 = t2[i].s;
+				if (tr[i2_2] < mb) dt -= 1 << mb - tr[i2_2]++ - 1;
+				else ++i;
+			}
+			for (; i >= 0 && dt; --i) {
+				var i2_3 = t2[i].s;
+				if (tr[i2_3] == mb) {
+					--tr[i2_3];
+					++dt;
+				}
+			}
+			mbt = mb;
+		}
+		return {
+			t: new u8(tr),
+			l: mbt
+		};
+	};
+	var ln = function(n, l, d) {
+		return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
+	};
+	var lc = function(c) {
+		var s = c.length;
+		while (s && !c[--s]);
+		var cl = new u16(++s);
+		var cli = 0, cln = c[0], cls = 1;
+		var w = function(v) {
+			cl[cli++] = v;
+		};
+		for (var i = 1; i <= s; ++i) if (c[i] == cln && i != s) ++cls;
+		else {
+			if (!cln && cls > 2) {
+				for (; cls > 138; cls -= 138) w(32754);
+				if (cls > 2) {
+					w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
+					cls = 0;
+				}
+			} else if (cls > 3) {
+				w(cln), --cls;
+				for (; cls > 6; cls -= 6) w(8304);
+				if (cls > 2) w(cls - 3 << 5 | 8208), cls = 0;
+			}
+			while (cls--) w(cln);
+			cls = 1;
+			cln = c[i];
+		}
+		return {
+			c: cl.subarray(0, cli),
+			n: s
+		};
+	};
+	var clen = function(cf, cl) {
+		var l = 0;
+		for (var i = 0; i < cl.length; ++i) l += cf[i] * cl[i];
+		return l;
+	};
+	var wfblk = function(out, pos, dat) {
+		var s = dat.length;
+		var o = shft(pos + 2);
+		out[o] = s;
+		out[o + 1] = s >> 8;
+		out[o + 2] = out[o] ^ 255;
+		out[o + 3] = out[o + 1] ^ 255;
+		for (var i = 0; i < s; ++i) out[o + i + 4] = dat[i];
+		return (o + 4 + s) * 8;
+	};
+	var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
+		wbits(out, p++, final);
+		++lf[256];
+		var _a = hTree(lf, 15), dlt = _a.t, mlb = _a.l;
+		var _b = hTree(df, 15), ddt = _b.t, mdb = _b.l;
+		var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
+		var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
+		var lcfreq = new u16(19);
+		for (var i = 0; i < lclt.length; ++i) ++lcfreq[lclt[i] & 31];
+		for (var i = 0; i < lcdt.length; ++i) ++lcfreq[lcdt[i] & 31];
+		var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
+		var nlcc = 19;
+		for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc);
+		var flen = bl + 5 << 3;
+		var ftlen = clen(lf, flt) + clen(df, fdt) + eb;
+		var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
+		if (bs >= 0 && flen <= ftlen && flen <= dtlen) return wfblk(out, p, dat.subarray(bs, bs + bl));
+		var lm, ll, dm, dl;
+		wbits(out, p, 1 + (dtlen < ftlen)), p += 2;
+		if (dtlen < ftlen) {
+			lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
+			var llm = hMap(lct, mlcb, 0);
+			wbits(out, p, nlc - 257);
+			wbits(out, p + 5, ndc - 1);
+			wbits(out, p + 10, nlcc - 4);
+			p += 14;
+			for (var i = 0; i < nlcc; ++i) wbits(out, p + 3 * i, lct[clim[i]]);
+			p += 3 * nlcc;
+			var lcts = [lclt, lcdt];
+			for (var it = 0; it < 2; ++it) {
+				var clct = lcts[it];
+				for (var i = 0; i < clct.length; ++i) {
+					var len = clct[i] & 31;
+					wbits(out, p, llm[len]), p += lct[len];
+					if (len > 15) wbits(out, p, clct[i] >> 5 & 127), p += clct[i] >> 12;
+				}
+			}
+		} else lm = flm, ll = flt, dm = fdm, dl = fdt;
+		for (var i = 0; i < li; ++i) {
+			var sym = syms[i];
+			if (sym > 255) {
+				var len = sym >> 18 & 31;
+				wbits16(out, p, lm[len + 257]), p += ll[len + 257];
+				if (len > 7) wbits(out, p, sym >> 23 & 31), p += fleb[len];
+				var dst = sym & 31;
+				wbits16(out, p, dm[dst]), p += dl[dst];
+				if (dst > 3) wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst];
+			} else wbits16(out, p, lm[sym]), p += ll[sym];
+		}
+		wbits16(out, p, lm[256]);
+		return p + ll[256];
+	};
+	var deo = /*#__PURE__*/ new i32([
+		65540,
+		131080,
+		131088,
+		131104,
+		262176,
+		1048704,
+		1048832,
+		2114560,
+		2117632
+	]);
+	var et = /*#__PURE__*/ new u8(0);
+	var dflt = function(dat, lvl, plvl, pre, post, st) {
+		var s = st.z == null ? dat.length : st.z;
+		var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
+		var w = o.subarray(pre, o.length - post);
+		var lst = st.l;
+		var pos = (st.r || 0) & 7, wi = st.w || 0;
+		if (lvl) {
+			if (pos) w[0] = st.r >> 3;
+			var opt = deo[lvl - 1];
+			var n = opt >> 13, c = opt & 8191;
+			var msk_1 = (1 << plvl) - 1;
+			var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
+			var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
+			var hsh = function(i) {
+				return (dat[i] ^ dat[i + 1] << bs1_1 ^ dat[i + 2] << bs2_1) & msk_1;
+			};
+			var syms = new i32(25e3);
+			var lf = new u16(288), df = new u16(32);
+			var lc_1 = 0, eb = 0, i = st.i || 0, li = 0, bs = wi;
+			for (; i + 2 < s; ++i) {
+				var hv = hsh(i);
+				var imod = i & 32767, pimod = head[hv];
+				prev[imod] = pimod;
+				head[hv] = imod;
+				if (wi <= i) {
+					var rem = s - i;
+					if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
+						pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i - bs, pos);
+						li = lc_1 = eb = 0, bs = i;
+						for (var j = 0; j < 286; ++j) lf[j] = 0;
+						for (var j = 0; j < 30; ++j) df[j] = 0;
+					}
+					var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
+					if (rem > 2 && hv == hsh(i - dif)) {
+						var maxn = Math.min(n, rem) - 1;
+						var maxd = Math.min(32767, i);
+						var ml = Math.min(258, rem);
+						while (dif <= maxd && --ch_1 && imod != pimod) {
+							if (dat[i + l] == dat[i + l - dif]) {
+								var nl = 0;
+								for (; nl < ml && dat[i + nl] == dat[i + nl - dif]; ++nl);
+								if (nl > l) {
+									l = nl, d = dif;
+									if (nl > maxn) break;
+									var mmd = Math.min(dif, nl - 2);
+									var md = 0;
+									for (var j = 0; j < mmd; ++j) {
+										var ti = i - dif + j & 32767;
+										var cd = ti - prev[ti] & 32767;
+										if (cd > md) md = cd, pimod = ti;
+									}
+								}
+							}
+							imod = pimod, pimod = prev[imod];
+							dif += imod - pimod & 32767;
+						}
+					}
+					if (d) {
+						syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
+						var lin = revfl[l] & 31, din = revfd[d] & 31;
+						eb += fleb[lin] + fdeb[din];
+						++lf[257 + lin];
+						++df[din];
+						wi = i + l;
+						++lc_1;
+					} else {
+						syms[li++] = dat[i];
+						++lf[dat[i]];
+					}
+				}
+			}
+			for (i = Math.max(i, wi); i < s; ++i) {
+				syms[li++] = dat[i];
+				++lf[dat[i]];
+			}
+			pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i - bs, pos);
+			if (!lst) {
+				st.r = pos & 7 | w[pos / 8 | 0] << 3;
+				pos -= 7;
+				st.h = head, st.p = prev, st.i = i;
+			}
+		} else {
+			var z = Math.max(s, wi + lst);
+			for (var i = wi; i < z; i += 65535) {
+				var e = i + 65535;
+				if (e >= s) {
+					w[pos / 8 | 0] = lst;
+					e = s;
+				}
+				pos = wfblk(w, pos + 1, dat.subarray(i, e));
+			}
+			st.i = s;
+		}
+		return slc(o, 0, pre + shft(pos) + post);
+	};
+	var crct = /*#__PURE__*/ (function() {
+		var t = /* @__PURE__ */ new Int32Array(256);
+		for (var i = 0; i < 256; ++i) {
+			var c = i, k = 9;
+			while (--k) c = (c & 1 && -306674912) ^ c >>> 1;
+			t[i] = c;
+		}
+		return t;
+	})();
+	var crc = function() {
+		var c = -1;
+		return {
+			p: function(d) {
+				var cr = c;
+				for (var i = 0; i < d.length; ++i) cr = crct[cr & 255 ^ d[i]] ^ cr >>> 8;
+				c = cr;
+			},
+			d: function() {
+				return ~c;
+			}
+		};
+	};
+	var dopt = function(dat, opt, pre, post, st) {
+		if (!st) {
+			st = { l: 1 };
+			if (opt.dictionary) {
+				var dict = opt.dictionary.subarray(-32768);
+				var newDat = new u8(dict.length + dat.length);
+				newDat.set(dict);
+				newDat.set(dat, dict.length);
+				dat = newDat;
+				st.w = dict.length;
+			}
+		}
+		return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
+	};
+	var mrg = function(a, b) {
+		var o = {};
+		for (var k in a) o[k] = a[k];
+		for (var k in b) o[k] = b[k];
+		return o;
+	};
+	var b2 = function(d, b) {
+		return d[b] | d[b + 1] << 8;
+	};
+	var b4 = function(d, b) {
+		return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
+	};
+	var b8 = function(d, b) {
+		return b4(d, b) + b4(d, b + 4) * 4294967296;
+	};
+	var wbytes = function(d, b, v) {
+		for (; v; ++b) d[b] = v, v >>>= 8;
+	};
+	var wbytes8 = function(d, b, v) {
+		for (; v; ++b) v -= d[b] = v % 256, v /= 256;
+	};
+	/**
+	* Compresses data with DEFLATE without any wrapper
+	* @param data The data to compress
+	* @param opts The compression options
+	* @returns The deflated version of the data
+	*/
+	function deflateSync(data, opts) {
+		return dopt(data, opts || {}, 0, 0);
+	}
+	function inflateSync(data, opts) {
+		return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
+	}
+	var fltn = function(d, p, t, o) {
+		for (var k in d) {
+			var val = d[k], n = p + k, op = o;
+			if (Array.isArray(val)) op = mrg(o, val[1]), val = val[0];
+			if (ArrayBuffer.isView(val)) t[n] = [val, op];
+			else {
+				t[n += "/"] = [new u8(0), op];
+				fltn(val, n, t, o);
+			}
+		}
+	};
+	var te = typeof TextEncoder != "undefined" && /*#__PURE__*/ new TextEncoder();
+	var td = typeof TextDecoder != "undefined" && /*#__PURE__*/ new TextDecoder();
+	try {
+		td.decode(et, { stream: true });
+	} catch (e) {}
+	var dutf8 = function(d) {
+		for (var r = "", i = 0;;) {
+			var c = d[i++];
+			var eb = (c > 127) + (c > 223) + (c > 239);
+			if (i + eb > d.length) return {
+				s: r,
+				r: slc(d, i - 1)
+			};
+			if (!eb) r += String.fromCharCode(c);
+			else if (eb == 3) c = ((c & 15) << 18 | (d[i++] & 63) << 12 | (d[i++] & 63) << 6 | d[i++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
+			else if (eb & 1) r += String.fromCharCode((c & 31) << 6 | d[i++] & 63);
+			else r += String.fromCharCode((c & 15) << 12 | (d[i++] & 63) << 6 | d[i++] & 63);
+		}
+	};
+	/**
+	* Converts a string into a Uint8Array for use with compression/decompression methods
+	* @param str The string to encode
+	* @param latin1 Whether or not to interpret the data as Latin-1. This should
+	*               not need to be true unless decoding a binary string.
+	* @returns The string encoded in UTF-8/Latin-1 binary
+	*/
+	function strToU8(str, latin1) {
+		if (latin1) {
+			var ar_1 = new u8(str.length);
+			for (var i = 0; i < str.length; ++i) ar_1[i] = str.charCodeAt(i);
+			return ar_1;
+		}
+		if (te) return te.encode(str);
+		var l = str.length;
+		var ar = new u8(str.length + (str.length >> 1));
+		var ai = 0;
+		var w = function(v) {
+			ar[ai++] = v;
+		};
+		for (var i = 0; i < l; ++i) {
+			if (ai + 5 > ar.length) {
+				var n = new u8(ai + 8 + (l - i << 1));
+				n.set(ar);
+				ar = n;
+			}
+			var c = str.charCodeAt(i);
+			if (c < 128 || latin1) w(c);
+			else if (c < 2048) w(192 | c >> 6), w(128 | c & 63);
+			else if (c > 55295 && c < 57344) c = 65536 + ((c & 1023) << 10) | str.charCodeAt(++i) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+			else w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
+		}
+		return slc(ar, 0, ai);
+	}
+	/**
+	* Converts a Uint8Array to a string
+	* @param dat The data to decode to string
+	* @param latin1 Whether or not to interpret the data as Latin-1. This should
+	*               not need to be true unless encoding to binary string.
+	* @returns The original UTF-8/Latin-1 string
+	*/
+	function strFromU8(dat, latin1) {
+		if (latin1) {
+			var r = "";
+			for (var i = 0; i < dat.length; i += 16384) r += String.fromCharCode.apply(null, dat.subarray(i, i + 16384));
+			return r;
+		} else if (td) return td.decode(dat);
+		else {
+			var _a = dutf8(dat), s = _a.s, r = _a.r;
+			if (r.length) err(8);
+			return s;
+		}
+	}
+	var slzh = function(d, b) {
+		return b + 30 + b2(d, b + 26) + b2(d, b + 28);
+	};
+	var dzs = function(d, u, c) {
+		return u ? strFromU8(d) : c ? c(d) : strFromU8(d, true);
+	};
+	var rzd = function(e) {
+		return new Date((e >> 25) + 1980, (e >> 21 & 15) - 1, e >> 16 & 31, e >> 11 & 31, e >> 5 & 63, (e & 31) << 1);
+	};
+	var zh = function(d, b, c) {
+		var fnl = b2(d, b + 28), efl = b2(d, b + 30), fn = dzs(d.subarray(b + 46, b + 46 + fnl), b2(d, b + 8) & 2048, c), es = b + 46 + fnl;
+		var _a = z64hs(d, es, efl, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a[0], su = _a[1], off = _a[2];
+		return [
+			b2(d, b + 10),
+			rzd(b4(d, b + 12)),
+			sc,
+			su,
+			fn,
+			es + efl + b2(d, b + 32),
+			b4(d, b + 38),
+			off
+		];
+	};
+	var z64hs = function(d, b, l, sc, su, off) {
+		var nsc = sc == 0xffffffff, nsu = su == 0xffffffff, noff = off == 0xffffffff, e = b + l;
+		if (nsc + nsu + noff) {
+			for (; b + 4 < e; b += 4 + b2(d, b + 2)) if (b2(d, b) == 1) return [
+				nsc ? b8(d, b + 4 + 8 * nsu) : sc,
+				nsu ? b8(d, b + 4) : su,
+				noff ? b8(d, b + 4 + 8 * (nsu + nsc)) : off,
+				1
+			];
+		}
+		return [
+			sc,
+			su,
+			off,
+			0
+		];
+	};
+	var exfl = function(ex) {
+		var le = 0;
+		if (ex) for (var k in ex) {
+			var l = ex[k].length;
+			le += l + 4;
+		}
+		if (le > 65535) err(9);
+		return le;
+	};
+	var z64es = function(su, sc, lh) {
+		return Math.max(su, sc, lh) > 0xffffffff ? lh < 0 ? 20 : 28 : 0;
+	};
+	var wzh = function(d, b, f, fn, u, c, ce, co) {
+		var fl = fn.length, col = co && co.length;
+		var ex = f.extra, su = f.size;
+		if (ex && ex[1]) err(9);
+		wbytes(d, b, ce >= 0 ? 33639248 : 67324752), b += 4;
+		if (ce >= 0) d[b++] = 20, d[b++] = f.os;
+		d[b] = 20, b += 2;
+		d[b++] = f.flag << 1 | (c < 0 && 8), d[b++] = u && 8;
+		d[b++] = f.compression, d[b++] = f.compression >> 8;
+		var dt = new Date(f.mtime == null ? Date.now() : f.mtime), y = dt.getFullYear() - 1980;
+		if (y < 0 || y > 119) err(10);
+		wbytes(d, b, y << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b += 4;
+		if (c >= 0) {
+			var z64s = z64es(su, c, ce);
+			if (z64s) {
+				var z64e = new u8(z64s - 4);
+				ex = mrg(ex || {}, { 1: z64e });
+				wbytes8(z64e, 0, su);
+				wbytes8(z64e, 8, c);
+				if (ce >= 0) {
+					wbytes8(z64e, 16, ce);
+					ce = 0xffffffff;
+				}
+				su = c = 0xffffffff;
+			}
+			wbytes(d, b, f.crc);
+			wbytes(d, b + 4, c);
+			wbytes(d, b + 8, su);
+		}
+		wbytes(d, b + 12, fl);
+		wbytes(d, b + 14, exfl(ex)), b += 16;
+		if (ce >= 0) {
+			wbytes(d, b, col);
+			wbytes(d, b + 6, f.attrs);
+			wbytes(d, b + 10, ce), b += 14;
+		}
+		d.set(fn, b);
+		b += fl;
+		for (var k in ex) {
+			var exf = ex[k], l = exf.length;
+			wbytes(d, b, +k);
+			wbytes(d, b + 2, l);
+			d.set(exf, b + 4), b += 4 + l;
+		}
+		if (col) d.set(co, b), b += col;
+		return b;
+	};
+	var zfl = function(c, e) {
+		return c > 65535 || e > 0xffffffff ? 98 : 22;
+	};
+	var wzf = function(o, b, p, c, d, e) {
+		if (c > 65535 || e > 0xffffffff) {
+			wbytes(o, b, 0x6064b50);
+			o[b + 4] = 44;
+			o[b + 12] = o[b + 14] = 45;
+			wbytes8(o, b + 24, c);
+			wbytes8(o, b + 32, c);
+			wbytes8(o, b + 40, d);
+			wbytes8(o, b + 48, e);
+			wbytes(o, b + 56, 0x7064b50);
+			wbytes8(o, b + 64, b + p);
+			o[b + 72] = 1;
+			c = 65535, d = e = 0xffffffff, b += 76;
+		}
+		wbytes(o, b, 0x6054b50);
+		wbytes(o, b + 8, c);
+		wbytes(o, b + 10, c);
+		wbytes(o, b + 12, d);
+		wbytes(o, b + 16, e);
+	};
+	/**
+	* Synchronously creates a ZIP file. Prefer using `zip` for better performance
+	* with more than one file.
+	* @param data The directory structure for the ZIP archive
+	* @param opts The main options, merged with per-file options
+	* @returns The generated ZIP archive
+	*/
+	function zipSync(data, opts) {
+		if (!opts) opts = {};
+		var r = Object.create(null);
+		var files = [];
+		fltn(data, "", r, opts);
+		var o = 0;
+		var tot = 0;
+		for (var fn in r) {
+			var _a = r[fn], file = _a[0], p = _a[1];
+			var compression = p.level == 0 ? 0 : 8;
+			var f = strToU8(fn), s = f.length;
+			var com = p.comment, m = com && strToU8(com), ms = m ? m.length : 0;
+			var exl = exfl(p.extra);
+			if (s > 65535) err(11);
+			if (ms > 65535) err(15);
+			var d = compression ? deflateSync(file, p) : file, l = d.length;
+			var c = crc();
+			c.p(file);
+			files.push(mrg(p, {
+				size: file.length,
+				crc: c.d(),
+				c: d,
+				f,
+				m,
+				u: s != fn.length || m && com.length != ms,
+				o,
+				compression
+			}));
+			var linc = 30 + s + exl + z64es(file.length, l, -1) + l;
+			tot += linc + 46 + s + exl + z64es(file.length, l, o) + ms;
+			o += linc;
+		}
+		var out = new u8(tot + zfl(files.length, o)), oe = o, cdl = tot - o;
+		for (var i = 0; i < files.length; ++i) {
+			var f = files[i];
+			out.set(f.c, wzh(out, f.o, f, f.f, f.u, f.c.length, -1));
+			o = wzh(out, o, f, f.f, f.u, f.c.length, f.o, f.m);
+		}
+		wzf(out, o, 0, files.length, cdl, oe);
+		return out;
+	}
+	/**
+	* Synchronously decompresses a ZIP archive. Prefer using `unzip` for better
+	* performance with more than one file.
+	* @param data The raw compressed ZIP file
+	* @param opts The ZIP extraction options
+	* @returns The decompressed files
+	*/
+	function unzipSync(data, opts) {
+		var files = Object.create(null);
+		var l = data.length;
+		var e = l - 22;
+		for (; b4(data, e) != 0x6054b50; --e) if (e < 0 || l - e > 65558) err(13);
+		var c = b2(data, e + 8);
+		var o = b4(data, e + 16);
+		if (b4(data, e - 20) == 0x7064b50) {
+			var ze = b8(data, e - 12);
+			if (b4(data, ze) == 0x6064b50) {
+				c = b4(data, ze + 32);
+				o = b8(data, ze + 48);
+			}
+		}
+		if (!c) return files;
+		var fltr = opts && opts.filter;
+		var fnd = opts && opts.filenameDecoder;
+		for (var i = 0; i < c; ++i) {
+			var _a = zh(data, o, fnd), c_1 = _a[0], mtm = _a[1], sc = _a[2], su = _a[3], fn = _a[4], no = _a[5], ea = _a[6], b = slzh(data, _a[7]);
+			o = no;
+			if (o > l || b + sc > l || c_1 == 8 && su > sc * 1032) err(13);
+			if (!fltr || fltr({
+				name: fn,
+				compression: c_1,
+				mtime: mtm,
+				attrs: ea,
+				size: sc,
+				originalSize: su
+			})) {
+				if (!c_1) files[fn] = slc(data, b, b + sc);
+				else if (c_1 == 8) files[fn] = inflateSync(data.subarray(b, b + sc), { out: new u8(su) });
+				else err(14, "unknown compression type " + c_1);
+			}
+		}
+		return files;
+	}
+	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
+	var require_conventions = /* @__PURE__ */ __commonJSMin(((exports) => {
+		/**
+		* Ponyfill for `Array.prototype.find` which is only available in ES6 runtimes.
+		*
+		* Works with anything that has a `length` property and index access properties,
+		* including NodeList.
+		*
+		* @param {T[] | { length: number; [number]: T }} list
+		* @param {function (item: T, index: number, list:T[]):boolean} predicate
+		* @param {Partial<Pick<ArrayConstructor['prototype'], 'find'>>?} ac
+		* Allows injecting a custom implementation in tests (`Array.prototype` by default).
+		* @returns {T | undefined}
+		* @template {unknown} T
+		* @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+		* @see https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.find
+		*/
+		function find(list, predicate, ac) {
+			if (ac === void 0) ac = Array.prototype;
+			if (list && typeof ac.find === "function") return ac.find.call(list, predicate);
+			for (var i = 0; i < list.length; i++) if (hasOwn(list, i)) {
+				var item = list[i];
+				if (predicate.call(void 0, item, i, list)) return item;
+			}
+		}
+		/**
+		* "Shallow freezes" an object to render it immutable.
+		* Uses `Object.freeze` if available,
+		* otherwise the immutability is only in the type.
+		*
+		* Is used to create "enum like" objects.
+		*
+		* If `Object.getOwnPropertyDescriptors` is available,
+		* a new object with all properties of object but without any prototype is created and returned
+		* after freezing it.
+		*
+		* @param {T} object
+		* The object to freeze.
+		* @param {Pick<ObjectConstructor, 'create' | 'freeze' | 'getOwnPropertyDescriptors'>} [oc=Object]
+		* `Object` by default,
+		* allows to inject custom object constructor for tests.
+		* @returns {Readonly<T>}
+		* @template {Object} T
+		* @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze
+		* @prettierignore
+		*/
+		function freeze(object, oc) {
+			if (oc === void 0) oc = Object;
+			if (oc && typeof oc.getOwnPropertyDescriptors === "function") object = oc.create(null, oc.getOwnPropertyDescriptors(object));
+			return oc && typeof oc.freeze === "function" ? oc.freeze(object) : object;
+		}
+		/**
+		* Implementation for `Object.hasOwn` but ES5 compatible.
+		*
+		* @param {any} object
+		* @param {string | number} key
+		* @returns {boolean}
+		*/
+		function hasOwn(object, key) {
+			return Object.prototype.hasOwnProperty.call(object, key);
+		}
+		/**
+		* Since xmldom can not rely on `Object.assign`,
+		* it uses/provides a simplified version that is sufficient for its needs.
+		*
+		* @param {Object} target
+		* @param {Object | null | undefined} source
+		* @returns {Object}
+		* The target with the merged/overridden properties.
+		* @throws {TypeError}
+		* If target is not an object.
+		* @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign
+		* @see https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.assign
+		*/
+		function assign(target, source) {
+			if (target === null || typeof target !== "object") throw new TypeError("target is not an object");
+			for (var key in source) if (hasOwn(source, key)) target[key] = source[key];
+			return target;
+		}
+		/**
+		* A number of attributes are boolean attributes.
+		* The presence of a boolean attribute on an element represents the `true` value,
+		* and the absence of the attribute represents the `false` value.
+		*
+		* If the attribute is present, its value must either be the empty string, or a value that is
+		* an ASCII case-insensitive match for the attribute's canonical name,
+		* with no leading or trailing whitespace.
+		*
+		* Note: The values `"true"` and `"false"` are not allowed on boolean attributes.
+		* To represent a `false` value, the attribute has to be omitted altogether.
+		*
+		* @see https://html.spec.whatwg.org/#boolean-attributes
+		* @see https://html.spec.whatwg.org/#attributes-3
+		*/
+		var HTML_BOOLEAN_ATTRIBUTES = freeze({
+			allowfullscreen: true,
+			async: true,
+			autofocus: true,
+			autoplay: true,
+			checked: true,
+			controls: true,
+			default: true,
+			defer: true,
+			disabled: true,
+			formnovalidate: true,
+			hidden: true,
+			ismap: true,
+			itemscope: true,
+			loop: true,
+			multiple: true,
+			muted: true,
+			nomodule: true,
+			novalidate: true,
+			open: true,
+			playsinline: true,
+			readonly: true,
+			required: true,
+			reversed: true,
+			selected: true
+		});
+		/**
+		* Check if `name` is matching one of the HTML boolean attribute names.
+		* This method doesn't check if such attributes are allowed in the context of the current
+		* document/parsing.
+		*
+		* @param {string} name
+		* @returns {boolean}
+		* @see {@link HTML_BOOLEAN_ATTRIBUTES}
+		* @see https://html.spec.whatwg.org/#boolean-attributes
+		* @see https://html.spec.whatwg.org/#attributes-3
+		*/
+		function isHTMLBooleanAttribute(name) {
+			return hasOwn(HTML_BOOLEAN_ATTRIBUTES, name.toLowerCase());
+		}
+		/**
+		* Void elements only have a start tag; end tags must not be specified for void elements.
+		* These elements should be written as self-closing like this: `<area />`.
+		* This should not be confused with optional tags that HTML allows to omit the end tag for
+		* (like `li`, `tr` and others), which can have content after them,
+		* so they can not be written as self-closing.
+		* xmldom does not have any logic for optional end tags cases,
+		* and will report them as a warning.
+		* Content that would go into the unopened element,
+		* will instead be added as a sibling text node.
+		*
+		* @type {Readonly<{
+		* 	area: boolean;
+		* 	col: boolean;
+		* 	img: boolean;
+		* 	wbr: boolean;
+		* 	link: boolean;
+		* 	hr: boolean;
+		* 	source: boolean;
+		* 	br: boolean;
+		* 	input: boolean;
+		* 	param: boolean;
+		* 	meta: boolean;
+		* 	embed: boolean;
+		* 	track: boolean;
+		* 	base: boolean;
+		* }>}
+		* @see https://html.spec.whatwg.org/#void-elements
+		* @see https://html.spec.whatwg.org/#optional-tags
+		*/
+		var HTML_VOID_ELEMENTS = freeze({
+			area: true,
+			base: true,
+			br: true,
+			col: true,
+			embed: true,
+			hr: true,
+			img: true,
+			input: true,
+			link: true,
+			meta: true,
+			param: true,
+			source: true,
+			track: true,
+			wbr: true
+		});
+		/**
+		* Check if `tagName` is matching one of the HTML void element names.
+		* This method doesn't check if such tags are allowed in the context of the current
+		* document/parsing.
+		*
+		* @param {string} tagName
+		* @returns {boolean}
+		* @see {@link HTML_VOID_ELEMENTS}
+		* @see https://html.spec.whatwg.org/#void-elements
+		*/
+		function isHTMLVoidElement(tagName) {
+			return hasOwn(HTML_VOID_ELEMENTS, tagName.toLowerCase());
+		}
+		/**
+		* Tag names that are raw text elements according to HTML spec.
+		* The value denotes whether they are escapable or not.
+		*
+		* @see {@link isHTMLEscapableRawTextElement}
+		* @see {@link isHTMLRawTextElement}
+		* @see https://html.spec.whatwg.org/#raw-text-elements
+		* @see https://html.spec.whatwg.org/#escapable-raw-text-elements
+		*/
+		var HTML_RAW_TEXT_ELEMENTS = freeze({
+			script: false,
+			style: false,
+			textarea: true,
+			title: true
+		});
+		/**
+		* Check if `tagName` is matching one of the HTML raw text element names.
+		* This method doesn't check if such tags are allowed in the context of the current
+		* document/parsing.
+		*
+		* @param {string} tagName
+		* @returns {boolean}
+		* @see {@link isHTMLEscapableRawTextElement}
+		* @see {@link HTML_RAW_TEXT_ELEMENTS}
+		* @see https://html.spec.whatwg.org/#raw-text-elements
+		* @see https://html.spec.whatwg.org/#escapable-raw-text-elements
+		*/
+		function isHTMLRawTextElement(tagName) {
+			var key = tagName.toLowerCase();
+			return hasOwn(HTML_RAW_TEXT_ELEMENTS, key) && !HTML_RAW_TEXT_ELEMENTS[key];
+		}
+		/**
+		* Check if `tagName` is matching one of the HTML escapable raw text element names.
+		* This method doesn't check if such tags are allowed in the context of the current
+		* document/parsing.
+		*
+		* @param {string} tagName
+		* @returns {boolean}
+		* @see {@link isHTMLRawTextElement}
+		* @see {@link HTML_RAW_TEXT_ELEMENTS}
+		* @see https://html.spec.whatwg.org/#raw-text-elements
+		* @see https://html.spec.whatwg.org/#escapable-raw-text-elements
+		*/
+		function isHTMLEscapableRawTextElement(tagName) {
+			var key = tagName.toLowerCase();
+			return hasOwn(HTML_RAW_TEXT_ELEMENTS, key) && HTML_RAW_TEXT_ELEMENTS[key];
+		}
+		/**
+		* Only returns true if `value` matches MIME_TYPE.HTML, which indicates an HTML document.
+		*
+		* @param {string} mimeType
+		* @returns {mimeType is 'text/html'}
+		* @see https://www.iana.org/assignments/media-types/text/html
+		* @see https://en.wikipedia.org/wiki/HTML
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString
+		* @see https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-domparser-parsefromstring
+		*/
+		function isHTMLMimeType(mimeType) {
+			return mimeType === MIME_TYPE.HTML;
+		}
+		/**
+		* For both the `text/html` and the `application/xhtml+xml` namespace the spec defines that the
+		* HTML namespace is provided as the default.
+		*
+		* @param {string} mimeType
+		* @returns {boolean}
+		* @see https://dom.spec.whatwg.org/#dom-document-createelement
+		* @see https://dom.spec.whatwg.org/#dom-domimplementation-createdocument
+		* @see https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument
+		*/
+		function hasDefaultHTMLNamespace(mimeType) {
+			return isHTMLMimeType(mimeType) || mimeType === MIME_TYPE.XML_XHTML_APPLICATION;
+		}
+		/**
+		* All mime types that are allowed as input to `DOMParser.parseFromString`
+		*
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString#Argument02
+		*      MDN
+		* @see https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#domparsersupportedtype
+		*      WHATWG HTML Spec
+		* @see {@link DOMParser.prototype.parseFromString}
+		*/
+		var MIME_TYPE = freeze({
+			/**
+			* `text/html`, the only mime type that triggers treating an XML document as HTML.
+			*
+			* @see https://www.iana.org/assignments/media-types/text/html IANA MimeType registration
+			* @see https://en.wikipedia.org/wiki/HTML Wikipedia
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString MDN
+			* @see https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-domparser-parsefromstring
+			*      WHATWG HTML Spec
+			*/
+			HTML: "text/html",
+			/**
+			* `application/xml`, the standard mime type for XML documents.
+			*
+			* @see https://www.iana.org/assignments/media-types/application/xml IANA MimeType
+			*      registration
+			* @see https://tools.ietf.org/html/rfc7303#section-9.1 RFC 7303
+			* @see https://en.wikipedia.org/wiki/XML_and_MIME Wikipedia
+			*/
+			XML_APPLICATION: "application/xml",
+			/**
+			* `text/xml`, an alias for `application/xml`.
+			*
+			* @see https://tools.ietf.org/html/rfc7303#section-9.2 RFC 7303
+			* @see https://www.iana.org/assignments/media-types/text/xml IANA MimeType registration
+			* @see https://en.wikipedia.org/wiki/XML_and_MIME Wikipedia
+			*/
+			XML_TEXT: "text/xml",
+			/**
+			* `application/xhtml+xml`, indicates an XML document that has the default HTML namespace,
+			* but is parsed as an XML document.
+			*
+			* @see https://www.iana.org/assignments/media-types/application/xhtml+xml IANA MimeType
+			*      registration
+			* @see https://dom.spec.whatwg.org/#dom-domimplementation-createdocument WHATWG DOM Spec
+			* @see https://en.wikipedia.org/wiki/XHTML Wikipedia
+			*/
+			XML_XHTML_APPLICATION: "application/xhtml+xml",
+			/**
+			* `image/svg+xml`,
+			*
+			* @see https://www.iana.org/assignments/media-types/image/svg+xml IANA MimeType registration
+			* @see https://www.w3.org/TR/SVG11/ W3C SVG 1.1
+			* @see https://en.wikipedia.org/wiki/Scalable_Vector_Graphics Wikipedia
+			*/
+			XML_SVG_IMAGE: "image/svg+xml"
+		});
+		/**
+		* @typedef {'application/xhtml+xml' | 'application/xml' | 'image/svg+xml' | 'text/html' | 'text/xml'}
+		* MimeType
+		*/
+		/**
+		* @type {MimeType[]}
+		* @private
+		* Basically `Object.values`, which is not available in ES5.
+		*/
+		var _MIME_TYPES = Object.keys(MIME_TYPE).map(function(key) {
+			return MIME_TYPE[key];
+		});
+		/**
+		* Only returns true if `mimeType` is one of the allowed values for
+		* `DOMParser.parseFromString`.
+		*
+		* @param {string} mimeType
+		* @returns {mimeType is 'application/xhtml+xml' | 'application/xml' | 'image/svg+xml' |  'text/html' | 'text/xml'}
+		*
+		*/
+		function isValidMimeType(mimeType) {
+			return _MIME_TYPES.indexOf(mimeType) > -1;
+		}
+		/**
+		* Namespaces that are used in this code base.
+		*
+		* @see http://www.w3.org/TR/REC-xml-names
+		*/
+		var NAMESPACE = freeze({
+			/**
+			* The XHTML namespace.
+			*
+			* @see http://www.w3.org/1999/xhtml
+			*/
+			HTML: "http://www.w3.org/1999/xhtml",
+			/**
+			* The SVG namespace.
+			*
+			* @see http://www.w3.org/2000/svg
+			*/
+			SVG: "http://www.w3.org/2000/svg",
+			/**
+			* The `xml:` namespace.
+			*
+			* @see http://www.w3.org/XML/1998/namespace
+			*/
+			XML: "http://www.w3.org/XML/1998/namespace",
+			/**
+			* The `xmlns:` namespace.
+			*
+			* @see https://www.w3.org/2000/xmlns/
+			*/
+			XMLNS: "http://www.w3.org/2000/xmlns/"
+		});
+		exports.assign = assign;
+		exports.find = find;
+		exports.freeze = freeze;
+		exports.HTML_BOOLEAN_ATTRIBUTES = HTML_BOOLEAN_ATTRIBUTES;
+		exports.HTML_RAW_TEXT_ELEMENTS = HTML_RAW_TEXT_ELEMENTS;
+		exports.HTML_VOID_ELEMENTS = HTML_VOID_ELEMENTS;
+		exports.hasDefaultHTMLNamespace = hasDefaultHTMLNamespace;
+		exports.hasOwn = hasOwn;
+		exports.isHTMLBooleanAttribute = isHTMLBooleanAttribute;
+		exports.isHTMLRawTextElement = isHTMLRawTextElement;
+		exports.isHTMLEscapableRawTextElement = isHTMLEscapableRawTextElement;
+		exports.isHTMLMimeType = isHTMLMimeType;
+		exports.isHTMLVoidElement = isHTMLVoidElement;
+		exports.isValidMimeType = isValidMimeType;
+		exports.MIME_TYPE = MIME_TYPE;
+		exports.NAMESPACE = NAMESPACE;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/errors.js
+	var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var conventions = require_conventions();
+		function extendError(constructor, writableName) {
+			constructor.prototype = Object.create(Error.prototype, {
+				constructor: { value: constructor },
+				name: {
+					value: constructor.name,
+					enumerable: true,
+					writable: writableName
+				}
+			});
+		}
+		var DOMExceptionName = conventions.freeze({
+			/**
+			* the default value as defined by the spec
+			*/
+			Error: "Error",
+			/**
+			* @deprecated
+			* Use RangeError instead.
+			*/
+			IndexSizeError: "IndexSizeError",
+			/**
+			* @deprecated
+			* Just to match the related static code, not part of the spec.
+			*/
+			DomstringSizeError: "DomstringSizeError",
+			HierarchyRequestError: "HierarchyRequestError",
+			WrongDocumentError: "WrongDocumentError",
+			InvalidCharacterError: "InvalidCharacterError",
+			/**
+			* @deprecated
+			* Just to match the related static code, not part of the spec.
+			*/
+			NoDataAllowedError: "NoDataAllowedError",
+			NoModificationAllowedError: "NoModificationAllowedError",
+			NotFoundError: "NotFoundError",
+			NotSupportedError: "NotSupportedError",
+			InUseAttributeError: "InUseAttributeError",
+			InvalidStateError: "InvalidStateError",
+			SyntaxError: "SyntaxError",
+			InvalidModificationError: "InvalidModificationError",
+			NamespaceError: "NamespaceError",
+			/**
+			* @deprecated
+			* Use TypeError for invalid arguments,
+			* "NotSupportedError" DOMException for unsupported operations,
+			* and "NotAllowedError" DOMException for denied requests instead.
+			*/
+			InvalidAccessError: "InvalidAccessError",
+			/**
+			* @deprecated
+			* Just to match the related static code, not part of the spec.
+			*/
+			ValidationError: "ValidationError",
+			/**
+			* @deprecated
+			* Use TypeError instead.
+			*/
+			TypeMismatchError: "TypeMismatchError",
+			SecurityError: "SecurityError",
+			NetworkError: "NetworkError",
+			AbortError: "AbortError",
+			/**
+			* @deprecated
+			* Just to match the related static code, not part of the spec.
+			*/
+			URLMismatchError: "URLMismatchError",
+			QuotaExceededError: "QuotaExceededError",
+			TimeoutError: "TimeoutError",
+			InvalidNodeTypeError: "InvalidNodeTypeError",
+			DataCloneError: "DataCloneError",
+			EncodingError: "EncodingError",
+			NotReadableError: "NotReadableError",
+			UnknownError: "UnknownError",
+			ConstraintError: "ConstraintError",
+			DataError: "DataError",
+			TransactionInactiveError: "TransactionInactiveError",
+			ReadOnlyError: "ReadOnlyError",
+			VersionError: "VersionError",
+			OperationError: "OperationError",
+			NotAllowedError: "NotAllowedError",
+			OptOutError: "OptOutError"
+		});
+		var DOMExceptionNames = Object.keys(DOMExceptionName);
+		function isValidDomExceptionCode(value) {
+			return typeof value === "number" && value >= 1 && value <= 25;
+		}
+		function endsWithError(value) {
+			return typeof value === "string" && value.substring(value.length - DOMExceptionName.Error.length) === DOMExceptionName.Error;
+		}
+		/**
+		* DOM operations only raise exceptions in "exceptional" circumstances, i.e., when an operation
+		* is impossible to perform (either for logical reasons, because data is lost, or because the
+		* implementation has become unstable). In general, DOM methods return specific error values in
+		* ordinary processing situations, such as out-of-bound errors when using NodeList.
+		*
+		* Implementations should raise other exceptions under other circumstances. For example,
+		* implementations should raise an implementation-dependent exception if a null argument is
+		* passed when null was not expected.
+		*
+		* This implementation supports the following usages:
+		* 1. according to the living standard (both arguments are optional):
+		* ```
+		* new DOMException("message (can be empty)", DOMExceptionNames.HierarchyRequestError)
+		* ```
+		* 2. according to previous xmldom implementation (only the first argument is required):
+		* ```
+		* new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "optional message")
+		* ```
+		* both result in the proper name being set.
+		*
+		* @class DOMException
+		* @param {number | string} messageOrCode
+		* The reason why an operation is not acceptable.
+		* If it is a number, it is used to determine the `name`, see
+		* {@link https://www.w3.org/TR/DOM-Level-3-Core/core.html#ID-258A00AF ExceptionCode}
+		* @param {string | keyof typeof DOMExceptionName | Error} [nameOrMessage]
+		* The `name` to use for the error.
+		* If `messageOrCode` is a number, this arguments is used as the `message` instead.
+		* @augments Error
+		* @see https://webidl.spec.whatwg.org/#idl-DOMException
+		* @see https://webidl.spec.whatwg.org/#dfn-error-names-table
+		* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#ID-17189187
+		* @see http://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/ecma-script-binding.html
+		* @see http://www.w3.org/TR/REC-DOM-Level-1/ecma-script-language-binding.html
+		*/
+		function DOMException(messageOrCode, nameOrMessage) {
+			if (isValidDomExceptionCode(messageOrCode)) {
+				this.name = DOMExceptionNames[messageOrCode];
+				this.message = nameOrMessage || "";
+			} else {
+				this.message = messageOrCode;
+				this.name = endsWithError(nameOrMessage) ? nameOrMessage : DOMExceptionName.Error;
+			}
+			if (Error.captureStackTrace) Error.captureStackTrace(this, DOMException);
+		}
+		extendError(DOMException, true);
+		Object.defineProperties(DOMException.prototype, { code: {
+			enumerable: true,
+			get: function() {
+				var code = DOMExceptionNames.indexOf(this.name);
+				if (isValidDomExceptionCode(code)) return code;
+				return 0;
+			}
+		} });
+		var ExceptionCode = {
+			INDEX_SIZE_ERR: 1,
+			DOMSTRING_SIZE_ERR: 2,
+			HIERARCHY_REQUEST_ERR: 3,
+			WRONG_DOCUMENT_ERR: 4,
+			INVALID_CHARACTER_ERR: 5,
+			NO_DATA_ALLOWED_ERR: 6,
+			NO_MODIFICATION_ALLOWED_ERR: 7,
+			NOT_FOUND_ERR: 8,
+			NOT_SUPPORTED_ERR: 9,
+			INUSE_ATTRIBUTE_ERR: 10,
+			INVALID_STATE_ERR: 11,
+			SYNTAX_ERR: 12,
+			INVALID_MODIFICATION_ERR: 13,
+			NAMESPACE_ERR: 14,
+			INVALID_ACCESS_ERR: 15,
+			VALIDATION_ERR: 16,
+			TYPE_MISMATCH_ERR: 17,
+			SECURITY_ERR: 18,
+			NETWORK_ERR: 19,
+			ABORT_ERR: 20,
+			URL_MISMATCH_ERR: 21,
+			QUOTA_EXCEEDED_ERR: 22,
+			TIMEOUT_ERR: 23,
+			INVALID_NODE_TYPE_ERR: 24,
+			DATA_CLONE_ERR: 25
+		};
+		var entries = Object.entries(ExceptionCode);
+		for (var i = 0; i < entries.length; i++) {
+			var key = entries[i][0];
+			DOMException[key] = entries[i][1];
+		}
+		/**
+		* Creates an error that will not be caught by XMLReader aka the SAX parser.
+		*
+		* @class
+		* @param {string} message
+		* @param {any} [locator]
+		* @param {Error} [cause]
+		* The error that caused this one, e.g. a `DOMException` thrown while building the DOM.
+		*/
+		function ParseError(message, locator, cause) {
+			this.message = message;
+			this.locator = locator;
+			this.cause = cause;
+			if (Error.captureStackTrace) Error.captureStackTrace(this, ParseError);
+		}
+		extendError(ParseError);
+		exports.DOMException = DOMException;
+		exports.DOMExceptionName = DOMExceptionName;
+		exports.ExceptionCode = ExceptionCode;
+		exports.ParseError = ParseError;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/grammar.js
+	var require_grammar = /* @__PURE__ */ __commonJSMin(((exports) => {
+		/**
+		* Detects relevant unicode support for regular expressions in the runtime.
+		* Should the runtime not accepts the flag `u` or unicode ranges,
+		* character classes without unicode handling will be used.
+		*
+		* @param {typeof RegExp} [RegExpImpl=RegExp]
+		* For testing: the RegExp class.
+		* @returns {boolean}
+		* @see https://node.green/#ES2015-syntax-RegExp--y--and--u--flags
+		*/
+		function detectUnicodeSupport(RegExpImpl) {
+			try {
+				if (typeof RegExpImpl !== "function") RegExpImpl = RegExp;
+				var match = new RegExpImpl("𝌆", "u").exec("𝌆");
+				return !!match && match[0].length === 2;
+			} catch (error) {}
+			return false;
+		}
+		var UNICODE_SUPPORT = detectUnicodeSupport();
+		/**
+		* Removes `[`, `]` and any trailing quantifiers from the source of a RegExp.
+		*
+		* @param {RegExp} regexp
+		*/
+		function chars(regexp) {
+			if (regexp.source[0] !== "[") throw new Error(regexp + " can not be used with chars");
+			return regexp.source.slice(1, regexp.source.lastIndexOf("]"));
+		}
+		/**
+		* Creates a new character list regular expression,
+		* by removing `search` from the source of `regexp`.
+		*
+		* @param {RegExp} regexp
+		* @param {string} search
+		* The character(s) to remove.
+		* @returns {RegExp}
+		*/
+		function chars_without(regexp, search) {
+			if (regexp.source[0] !== "[") throw new Error("/" + regexp.source + "/ can not be used with chars_without");
+			if (!search || typeof search !== "string") throw new Error(JSON.stringify(search) + " is not a valid search");
+			if (regexp.source.indexOf(search) === -1) throw new Error("\"" + search + "\" is not is /" + regexp.source + "/");
+			if (search === "-" && regexp.source.indexOf(search) !== 1) throw new Error("\"" + search + "\" is not at the first postion of /" + regexp.source + "/");
+			return new RegExp(regexp.source.replace(search, ""), UNICODE_SUPPORT ? "u" : "");
+		}
+		/**
+		* Combines and Regular expressions correctly by using `RegExp.source`.
+		*
+		* @param {...(RegExp | string)[]} args
+		* @returns {RegExp}
+		*/
+		function reg(args) {
+			var self = this;
+			return new RegExp(Array.prototype.slice.call(arguments).map(function(part) {
+				var isStr = typeof part === "string";
+				if (isStr && self === void 0 && part === "|") throw new Error("use regg instead of reg to wrap expressions with `|`!");
+				return isStr ? part : part.source;
+			}).join(""), UNICODE_SUPPORT ? "u" : "");
+		}
+		/**
+		* Like `reg` but wraps the expression in `(?:`,`)` to create a non tracking group.
+		*
+		* @param {...(RegExp | string)[]} args
+		* @returns {RegExp}
+		*/
+		function regg(args) {
+			if (arguments.length === 0) throw new Error("no parameters provided");
+			return reg.apply(regg, ["(?:"].concat(Array.prototype.slice.call(arguments), [")"]));
+		}
+		/**
+		* A character usually appearing in wrongly converted strings.
+		*
+		* @type {string}
+		* @see https://en.wikipedia.org/wiki/Specials_(Unicode_block)#Replacement_character
+		* @see https://nodejs.dev/en/api/v18/buffer/#buffers-and-character-encodings
+		* @see https://www.unicode.org/faq/utf_bom.html#BOM
+		* @readonly
+		*/
+		var UNICODE_REPLACEMENT_CHARACTER = "�";
+		var Char = /[-\x09\x0A\x0D\x20-\x2C\x2E-\uD7FF\uE000-\uFFFD]/;
+		if (UNICODE_SUPPORT) Char = reg("[", chars(Char), "\\u{10000}-\\u{10FFFF}", "]");
+		var InvalidChar = new RegExp("[^" + chars(Char) + "]", UNICODE_SUPPORT ? "u" : "");
+		var _SChar = /[\x20\x09\x0D\x0A]/;
+		var SChar_s = chars(_SChar);
+		var S = reg(_SChar, "+");
+		var S_OPT = reg(_SChar, "*");
+		var NameStartChar = /[:_a-zA-Z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/;
+		if (UNICODE_SUPPORT) NameStartChar = reg("[", chars(NameStartChar), "\\u{10000}-\\u{10FFFF}", "]");
+		var NameChar = reg("[", chars(NameStartChar), chars(/[-.0-9\xB7]/), chars(/[\u0300-\u036F\u203F-\u2040]/), "]");
+		var Name = reg(NameStartChar, NameChar, "*");
+		var Name_exact = reg("^", Name, "$");
+		var Nmtoken = reg(NameChar, "+");
+		var Reference = regg(reg("&", Name, ";"), "|", regg(/&#[0-9]+;|&#x[0-9a-fA-F]+;/));
+		var PEReference = reg("%", Name, ";");
+		var EntityValue = regg(reg("\"", regg(/[^%&"]/, "|", PEReference, "|", Reference), "*", "\""), "|", reg("'", regg(/[^%&']/, "|", PEReference, "|", Reference), "*", "'"));
+		var AttValue = regg("\"", regg(/[^<&"]/, "|", Reference), "*", "\"", "|", "'", regg(/[^<&']/, "|", Reference), "*", "'");
+		var NCName = reg(chars_without(NameStartChar, ":"), chars_without(NameChar, ":"), "*");
+		var NCName_exact = reg("^", NCName, "$");
+		/**
+		https://www.w3.org/TR/xml-names/#ns-qualnames
+		
+		```
+		[7] QName ::= PrefixedName | UnprefixedName
+		=== (NCName ':' NCName) | NCName
+		=== NCName (':' NCName)?
+		[8] PrefixedName ::= Prefix ':' LocalPart
+		=== NCName ':' NCName
+		[9] UnprefixedName ::= LocalPart
+		=== NCName
+		[10] Prefix ::= NCName
+		[11] LocalPart ::= NCName
+		```
+		*/
+		var QName = reg(NCName, regg(":", NCName), "?");
+		var QName_exact = reg("^", QName, "$");
+		var QName_group = reg("(", QName, ")");
+		var SystemLiteral = regg(/"[^"]*"|'[^']*'/);
+		var PI = reg(/^<\?/, "(", Name, ")", regg(S, "(?!", _SChar, ")(", Char, "*?)"), "?", /\?>/);
+		var PubidChar = /[\x20\x0D\x0Aa-zA-Z0-9-'()+,./:=?;!*#@$_%]/;
+		var PubidLiteral = regg("\"", PubidChar, "*\"", "|", "'", chars_without(PubidChar, "'"), "*'");
+		var COMMENT_START = "<!--";
+		var COMMENT_END = "-->";
+		var Comment = reg(COMMENT_START, regg(chars_without(Char, "-"), "|", reg("-", chars_without(Char, "-"))), "*", COMMENT_END);
+		var PCDATA = "#PCDATA";
+		var contentspec = regg("EMPTY", "|", "ANY", "|", regg(reg(/\(/, S_OPT, PCDATA, regg(S_OPT, /\|/, S_OPT, QName), "*", S_OPT, /\)\*/), "|", reg(/\(/, S_OPT, PCDATA, S_OPT, /\)/)), "|", reg(/\([^>]+\)/, /[?*+]?/));
+		var elementdecl = reg("<!ELEMENT", S, regg(QName, "|", PEReference), S, regg(contentspec, "|", PEReference), S_OPT, ">");
+		var AttlistDecl = reg("<!ATTLIST", S, Name, regg(S, Name, S, regg(/CDATA|ID|IDREF|IDREFS|ENTITY|ENTITIES|NMTOKEN|NMTOKENS/, "|", regg(reg("NOTATION", S, /\(/, S_OPT, Name, regg(S_OPT, /\|/, S_OPT, Name), "*", S_OPT, /\)/), "|", reg(/\(/, S_OPT, Nmtoken, regg(S_OPT, /\|/, S_OPT, Nmtoken), "*", S_OPT, /\)/))), S, regg(/#REQUIRED|#IMPLIED/, "|", regg(regg("#FIXED", S), "?", AttValue))), "*", S_OPT, ">");
+		var ABOUT_LEGACY_COMPAT = "about:legacy-compat";
+		var ABOUT_LEGACY_COMPAT_SystemLiteral = regg("\"" + ABOUT_LEGACY_COMPAT + "\"", "|", "'" + ABOUT_LEGACY_COMPAT + "'");
+		var SYSTEM = "SYSTEM";
+		var PUBLIC = "PUBLIC";
+		var ExternalID = regg(regg(SYSTEM, S, SystemLiteral), "|", regg(PUBLIC, S, PubidLiteral, S, SystemLiteral));
+		var ExternalID_match = reg("^", regg(regg(SYSTEM, S, "(?<SystemLiteralOnly>", SystemLiteral, ")"), "|", regg(PUBLIC, S, "(?<PubidLiteral>", PubidLiteral, ")", S, "(?<SystemLiteral>", SystemLiteral, ")")));
+		var PubidLiteral_match = reg("^", PubidLiteral, "$");
+		var SystemLiteral_match = reg("^", SystemLiteral, "$");
+		var EntityDef = regg(EntityValue, "|", regg(ExternalID, regg(S, "NDATA", S, Name), "?"));
+		var ENTITY_DECL_START = "<!ENTITY";
+		var EntityDecl = regg(reg(ENTITY_DECL_START, S, Name, S, EntityDef, S_OPT, ">"), "|", reg(ENTITY_DECL_START, S, "%", S, Name, S, regg(EntityValue, "|", ExternalID), S_OPT, ">"));
+		var NotationDecl = reg("<!NOTATION", S, Name, S, regg(ExternalID, "|", reg(PUBLIC, S, PubidLiteral)), S_OPT, ">");
+		var Eq = reg(S_OPT, "=", S_OPT);
+		var VersionNum = /1[.]\d+/;
+		var VersionInfo = reg(S, "version", Eq, regg("'", VersionNum, "'", "|", "\"", VersionNum, "\""));
+		var EncName = /[A-Za-z][-A-Za-z0-9._]*/;
+		var XMLDecl = reg(/^<\?xml/, VersionInfo, regg(S, "encoding", Eq, regg("\"", EncName, "\"", "|", "'", EncName, "'")), "?", regg(S, "standalone", Eq, regg("'", regg("yes", "|", "no"), "'", "|", "\"", regg("yes", "|", "no"), "\"")), "?", S_OPT, /\?>/);
+		var DOCTYPE_DECL_START = "<!DOCTYPE";
+		var CDATA_START = "<![CDATA[";
+		var CDATA_END = "]]>";
+		var CDSect = reg(/<!\[CDATA\[/, reg(Char, "*?", /\]\]>/));
+		exports.chars = chars;
+		exports.chars_without = chars_without;
+		exports.detectUnicodeSupport = detectUnicodeSupport;
+		exports.reg = reg;
+		exports.regg = regg;
+		exports.ABOUT_LEGACY_COMPAT = ABOUT_LEGACY_COMPAT;
+		exports.ABOUT_LEGACY_COMPAT_SystemLiteral = ABOUT_LEGACY_COMPAT_SystemLiteral;
+		exports.AttlistDecl = AttlistDecl;
+		exports.CDATA_START = CDATA_START;
+		exports.CDATA_END = CDATA_END;
+		exports.CDSect = CDSect;
+		exports.Char = Char;
+		exports.Comment = Comment;
+		exports.COMMENT_START = COMMENT_START;
+		exports.COMMENT_END = COMMENT_END;
+		exports.DOCTYPE_DECL_START = DOCTYPE_DECL_START;
+		exports.elementdecl = elementdecl;
+		exports.EntityDecl = EntityDecl;
+		exports.EntityValue = EntityValue;
+		exports.ExternalID = ExternalID;
+		exports.ExternalID_match = ExternalID_match;
+		exports.Name = Name;
+		exports.Name_exact = Name_exact;
+		exports.NCName_exact = NCName_exact;
+		exports.NotationDecl = NotationDecl;
+		exports.Reference = Reference;
+		exports.PEReference = PEReference;
+		exports.PI = PI;
+		exports.PUBLIC = PUBLIC;
+		exports.PubidLiteral = PubidLiteral;
+		exports.PubidLiteral_match = PubidLiteral_match;
+		exports.QName = QName;
+		exports.QName_exact = QName_exact;
+		exports.QName_group = QName_group;
+		exports.S = S;
+		exports.SChar_s = SChar_s;
+		exports.S_OPT = S_OPT;
+		exports.SYSTEM = SYSTEM;
+		exports.SystemLiteral = SystemLiteral;
+		exports.SystemLiteral_match = SystemLiteral_match;
+		exports.InvalidChar = InvalidChar;
+		exports.UNICODE_REPLACEMENT_CHARACTER = UNICODE_REPLACEMENT_CHARACTER;
+		exports.UNICODE_SUPPORT = UNICODE_SUPPORT;
+		exports.XMLDecl = XMLDecl;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/dom.js
+	var require_dom = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var conventions = require_conventions();
+		var find = conventions.find;
+		var hasDefaultHTMLNamespace = conventions.hasDefaultHTMLNamespace;
+		var hasOwn = conventions.hasOwn;
+		var isHTMLMimeType = conventions.isHTMLMimeType;
+		var isHTMLRawTextElement = conventions.isHTMLRawTextElement;
+		var isHTMLVoidElement = conventions.isHTMLVoidElement;
+		var MIME_TYPE = conventions.MIME_TYPE;
+		var NAMESPACE = conventions.NAMESPACE;
+		/**
+		* Private DOM Constructor symbol
+		*
+		* Internal symbol used for construction of all classes whose constructors should be private.
+		* Currently used for checks in `Node`, `Document`, `Element`, `Attr`, `CharacterData`, `Text`, `Comment`,
+		* `CDATASection`, `DocumentType`, `Notation`, `Entity`, `EntityReference`, `DocumentFragment`, `ProcessingInstruction`
+		* so the constructor can't be used from outside the module.
+		*/
+		var PDC = Symbol();
+		var errors = require_errors();
+		var DOMException = errors.DOMException;
+		var DOMExceptionName = errors.DOMExceptionName;
+		var g = require_grammar();
+		/**
+		* Checks if the given symbol equals the Private DOM Constructor symbol (PDC)
+		* and throws an Illegal constructor exception when the symbols don't match.
+		* This ensures that the constructor remains private and can't be used outside this module.
+		*/
+		function checkSymbol(symbol) {
+			if (symbol !== PDC) throw new TypeError("Illegal constructor");
+		}
+		/**
+		* A prerequisite for `[].filter`, to drop elements that are empty.
+		*
+		* @param {string} input
+		* The string to be checked.
+		* @returns {boolean}
+		* Returns `true` if the input string is not empty, `false` otherwise.
+		*/
+		function notEmptyString(input) {
+			return input !== "";
+		}
+		/**
+		* Splits a string on ASCII whitespace characters (U+0009 TAB, U+000A LF, U+000C FF, U+000D CR,
+		* U+0020 SPACE).
+		* It follows the definition from the infra specification from WHATWG.
+		*
+		* @param {string} input
+		* The string to be split.
+		* @returns {string[]}
+		* An array of the split strings. The array can be empty if the input string is empty or only
+		* contains whitespace characters.
+		* @see {@link https://infra.spec.whatwg.org/#split-on-ascii-whitespace}
+		* @see {@link https://infra.spec.whatwg.org/#ascii-whitespace}
+		*/
+		function splitOnASCIIWhitespace(input) {
+			return input ? input.split(/[\t\n\f\r ]+/).filter(notEmptyString) : [];
+		}
+		/**
+		* Adds element as a key to current if it is not already present.
+		*
+		* @param {Record<string, boolean | undefined>} current
+		* The current record object to which the element will be added as a key.
+		* The object's keys are string types and values are either boolean or undefined.
+		* @param {string} element
+		* The string to be added as a key to the current record.
+		* @returns {Record<string, boolean | undefined>}
+		* The updated record object after the addition of the new element.
+		*/
+		function orderedSetReducer(current, element) {
+			if (!hasOwn(current, element)) current[element] = true;
+			return current;
+		}
+		/**
+		* Converts a string into an ordered set by splitting the input on ASCII whitespace and
+		* ensuring uniqueness of elements.
+		* This follows the definition of an ordered set from the infra specification by WHATWG.
+		*
+		* @param {string} input
+		* The input string to be transformed into an ordered set.
+		* @returns {string[]}
+		* An array of unique strings obtained from the input, preserving the original order.
+		* The array can be empty if the input string is empty or only contains whitespace characters.
+		* @see {@link https://infra.spec.whatwg.org/#ordered-set}
+		*/
+		function toOrderedSet(input) {
+			if (!input) return [];
+			var list = splitOnASCIIWhitespace(input);
+			return Object.keys(list.reduce(orderedSetReducer, {}));
+		}
+		/**
+		* Uses `list.indexOf` to implement a function that behaves like `Array.prototype.includes`.
+		* This function is used in environments where `Array.prototype.includes` may not be available.
+		*
+		* @param {any[]} list
+		* The array in which to search for the element.
+		* @returns {function(any): boolean}
+		* A function that accepts an element and returns a boolean indicating whether the element is
+		* included in the provided list.
+		*/
+		function arrayIncludes(list) {
+			return function(element) {
+				return list && list.indexOf(element) !== -1;
+			};
+		}
+		/**
+		* Validates a qualified name based on the criteria provided in the DOM specification by
+		* WHATWG.
+		*
+		* @param {string} qualifiedName
+		* The qualified name to be validated.
+		* @throws {DOMException}
+		* With code {@link DOMException.INVALID_CHARACTER_ERR} if the qualified name contains an
+		* invalid character.
+		* @see {@link https://dom.spec.whatwg.org/#validate}
+		*/
+		function validateQualifiedName(qualifiedName) {
+			if (!g.QName_exact.test(qualifiedName)) throw new DOMException(DOMException.INVALID_CHARACTER_ERR, "invalid character in qualified name \"" + qualifiedName + "\"");
+		}
+		/**
+		* Validates a qualified name and the namespace associated with it,
+		* based on the criteria provided in the DOM specification by WHATWG.
+		*
+		* @param {string | null} namespace
+		* The namespace to be validated. It can be a string or null.
+		* @param {string} qualifiedName
+		* The qualified name to be validated.
+		* @returns {[namespace: string | null, prefix: string | null, localName: string]}
+		* Returns a tuple with the namespace,
+		* prefix and local name of the qualified name.
+		* @throws {DOMException}
+		* Throws a DOMException if the qualified name or the namespace is not valid.
+		* @see {@link https://dom.spec.whatwg.org/#validate-and-extract}
+		*/
+		function validateAndExtract(namespace, qualifiedName) {
+			validateQualifiedName(qualifiedName);
+			namespace = namespace || null;
+			/**
+			* @type {string | null}
+			*/
+			var prefix = null;
+			var localName = qualifiedName;
+			if (qualifiedName.indexOf(":") >= 0) {
+				var splitResult = qualifiedName.split(":");
+				prefix = splitResult[0];
+				localName = splitResult[1];
+			}
+			if (prefix !== null && namespace === null) throw new DOMException(DOMException.NAMESPACE_ERR, "prefix is non-null and namespace is null");
+			if (prefix === "xml" && namespace !== conventions.NAMESPACE.XML) throw new DOMException(DOMException.NAMESPACE_ERR, "prefix is \"xml\" and namespace is not the XML namespace");
+			if ((prefix === "xmlns" || qualifiedName === "xmlns") && namespace !== conventions.NAMESPACE.XMLNS) throw new DOMException(DOMException.NAMESPACE_ERR, "either qualifiedName or prefix is \"xmlns\" and namespace is not the XMLNS namespace");
+			if (namespace === conventions.NAMESPACE.XMLNS && prefix !== "xmlns" && qualifiedName !== "xmlns") throw new DOMException(DOMException.NAMESPACE_ERR, "namespace is the XMLNS namespace and neither qualifiedName nor prefix is \"xmlns\"");
+			return [
+				namespace,
+				prefix,
+				localName
+			];
+		}
+		/**
+		* Copies properties from one object to another.
+		* It only copies the object's own (not inherited) properties.
+		*
+		* @param {Object} src
+		* The source object from which properties are copied.
+		* @param {Object} dest
+		* The destination object to which properties are copied.
+		*/
+		function copy(src, dest) {
+			for (var p in src) if (hasOwn(src, p)) dest[p] = src[p];
+		}
+		/**
+		* Extends a class with the properties and methods of a super class.
+		* It uses a form of prototypal inheritance, and establishes the `constructor` property
+		* correctly(?).
+		*
+		* It is not clear to the current maintainers if this implementation is making sense,
+		* since it creates an intermediate prototype function,
+		* which all properties of `Super` are copied onto using `_copy`.
+		*
+		* @param {Object} Class
+		* The class that is to be extended.
+		* @param {Object} Super
+		* The super class from which properties and methods are inherited.
+		* @private
+		*/
+		function _extends(Class, Super) {
+			var pt = Class.prototype;
+			if (!(pt instanceof Super)) {
+				function t() {}
+				t.prototype = Super.prototype;
+				t = new t();
+				copy(pt, t);
+				Class.prototype = pt = t;
+			}
+			if (pt.constructor != Class) {
+				if (typeof Class != "function") console.error("unknown Class:" + Class);
+				pt.constructor = Class;
+			}
+		}
+		var NodeType = {};
+		var ELEMENT_NODE = NodeType.ELEMENT_NODE = 1;
+		var ATTRIBUTE_NODE = NodeType.ATTRIBUTE_NODE = 2;
+		var TEXT_NODE = NodeType.TEXT_NODE = 3;
+		var CDATA_SECTION_NODE = NodeType.CDATA_SECTION_NODE = 4;
+		var ENTITY_REFERENCE_NODE = NodeType.ENTITY_REFERENCE_NODE = 5;
+		var ENTITY_NODE = NodeType.ENTITY_NODE = 6;
+		var PROCESSING_INSTRUCTION_NODE = NodeType.PROCESSING_INSTRUCTION_NODE = 7;
+		var COMMENT_NODE = NodeType.COMMENT_NODE = 8;
+		var DOCUMENT_NODE = NodeType.DOCUMENT_NODE = 9;
+		var DOCUMENT_TYPE_NODE = NodeType.DOCUMENT_TYPE_NODE = 10;
+		var DOCUMENT_FRAGMENT_NODE = NodeType.DOCUMENT_FRAGMENT_NODE = 11;
+		var NOTATION_NODE = NodeType.NOTATION_NODE = 12;
+		var DocumentPosition = conventions.freeze({
+			DOCUMENT_POSITION_DISCONNECTED: 1,
+			DOCUMENT_POSITION_PRECEDING: 2,
+			DOCUMENT_POSITION_FOLLOWING: 4,
+			DOCUMENT_POSITION_CONTAINS: 8,
+			DOCUMENT_POSITION_CONTAINED_BY: 16,
+			DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: 32
+		});
+		/**
+		* Finds the common ancestor in two parent chains.
+		*
+		* @param {Node[]} a
+		* The first parent chain.
+		* @param {Node[]} b
+		* The second parent chain.
+		* @returns {Node}
+		* The common ancestor node if it exists. If there is no common ancestor, the function will
+		* return `null`.
+		*/
+		function commonAncestor(a, b) {
+			if (b.length < a.length) return commonAncestor(b, a);
+			var c = null;
+			for (var n in a) {
+				if (a[n] !== b[n]) return c;
+				c = a[n];
+			}
+			return c;
+		}
+		/**
+		* Assigns a unique identifier to a document to ensure consistency while comparing unrelated
+		* nodes.
+		*
+		* @param {Document} doc
+		* The document to which a unique identifier is to be assigned.
+		* @returns {string}
+		* The unique identifier of the document. If the document already had a unique identifier, the
+		* function will return the existing one.
+		*/
+		function docGUID(doc) {
+			if (!doc.guid) doc.guid = Math.random();
+			return doc.guid;
+		}
+		/**
+		* The NodeList interface provides the abstraction of an ordered collection of nodes,
+		* without defining or constraining how this collection is implemented.
+		* NodeList objects in the DOM are live.
+		* The items in the NodeList are accessible via an integral index, starting from 0.
+		* You can also access the items of the NodeList with a `for...of` loop.
+		*
+		* @class NodeList
+		* @see http://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/core.html#ID-536297177
+		* @constructs NodeList
+		*/
+		function NodeList() {}
+		NodeList.prototype = {
+			/**
+			* The number of nodes in the list. The range of valid child node indices is 0 to length-1
+			* inclusive.
+			*
+			* @type {number}
+			*/
+			length: 0,
+			/**
+			* Returns the item at `index`. If index is greater than or equal to the number of nodes in
+			* the list, this returns null.
+			*
+			* @param index
+			* Unsigned long Index into the collection.
+			* @returns {Node | null}
+			* The node at position `index` in the NodeList,
+			* or null if that is not a valid index.
+			*/
+			item: function(index) {
+				return index >= 0 && index < this.length ? this[index] : null;
+			},
+			/**
+			* Returns a string representation of the NodeList.
+			*
+			* Accepts the same `options` object as `XMLSerializer.prototype.serializeToString`
+			* (`requireWellFormed`, `splitCDATASections`, `nodeFilter`). Passing a function is treated as
+			* a legacy `nodeFilter` for backward compatibility.
+			*
+			* @param {Object | function} [options]
+			* @param {boolean} [options.requireWellFormed=false]
+			* @param {boolean} [options.splitCDATASections=true]
+			* @param {function} [options.nodeFilter]
+			* @returns {string}
+			*/
+			toString: function(options) {
+				var opts;
+				if (typeof options === "function") opts = {
+					requireWellFormed: false,
+					splitCDATASections: true,
+					nodeFilter: options
+				};
+				else if (!!options) opts = {
+					requireWellFormed: !!options.requireWellFormed,
+					splitCDATASections: options.splitCDATASections !== false,
+					nodeFilter: options.nodeFilter || null
+				};
+				else opts = {
+					requireWellFormed: false,
+					splitCDATASections: true,
+					nodeFilter: null
+				};
+				for (var buf = [], i = 0; i < this.length; i++) serializeToString(this[i], buf, null, opts);
+				return buf.join("");
+			},
+			/**
+			* Filters the NodeList based on a predicate.
+			*
+			* @param {function(Node): boolean} predicate
+			* - A predicate function to filter the NodeList.
+			* @returns {Node[]}
+			* An array of nodes that satisfy the predicate.
+			* @private
+			*/
+			filter: function(predicate) {
+				return Array.prototype.filter.call(this, predicate);
+			},
+			/**
+			* Returns the first index at which a given node can be found in the NodeList, or -1 if it is
+			* not present.
+			*
+			* @param {Node} item
+			* - The Node item to locate in the NodeList.
+			* @returns {number}
+			* The first index of the node in the NodeList; -1 if not found.
+			* @private
+			*/
+			indexOf: function(item) {
+				return Array.prototype.indexOf.call(this, item);
+			}
+		};
+		NodeList.prototype[Symbol.iterator] = function() {
+			var me = this;
+			var index = 0;
+			return {
+				next: function() {
+					if (index < me.length) return {
+						value: me[index++],
+						done: false
+					};
+					else return { done: true };
+				},
+				return: function() {
+					return { done: true };
+				}
+			};
+		};
+		/**
+		* Represents a live collection of nodes that is automatically updated when its associated
+		* document changes.
+		*
+		* @class LiveNodeList
+		* @param {Node} node
+		* The associated node.
+		* @param {function} refresh
+		* The function to refresh the live node list.
+		* @augments NodeList
+		* @constructs LiveNodeList
+		*/
+		function LiveNodeList(node, refresh) {
+			this._node = node;
+			this._refresh = refresh;
+			_updateLiveList(this);
+		}
+		/**
+		* Updates the live node list.
+		*
+		* @param {LiveNodeList} list
+		* The live node list to update.
+		* @private
+		*/
+		function _updateLiveList(list) {
+			var inc = list._node._inc || list._node.ownerDocument._inc;
+			if (list._inc !== inc) {
+				var ls = list._refresh(list._node);
+				__set__(list, "length", ls.length);
+				if (!list.$$length || ls.length < list.$$length) {
+					for (var i = ls.length; i in list; i++) if (hasOwn(list, i)) delete list[i];
+				}
+				copy(ls, list);
+				list._inc = inc;
+			}
+		}
+		/**
+		* Returns the node at position `index` in the LiveNodeList, or null if that is not a valid
+		* index.
+		*
+		* @param {number} i
+		* Index into the collection.
+		* @returns {Node | null}
+		* The node at position `index` in the LiveNodeList, or null if that is not a valid index.
+		*/
+		LiveNodeList.prototype.item = function(i) {
+			_updateLiveList(this);
+			return this[i] || null;
+		};
+		_extends(LiveNodeList, NodeList);
+		/**
+		* Objects implementing the NamedNodeMap interface are used to represent collections of nodes
+		* that can be accessed by name.
+		* Note that NamedNodeMap does not inherit from NodeList;
+		* NamedNodeMaps are not maintained in any particular order.
+		* Objects contained in an object implementing NamedNodeMap may also be accessed by an ordinal
+		* index,
+		* but this is simply to allow convenient enumeration of the contents of a NamedNodeMap,
+		* and does not imply that the DOM specifies an order to these Nodes.
+		* NamedNodeMap objects in the DOM are live.
+		* used for attributes or DocumentType entities
+		*
+		* This implementation only supports property indices, but does not support named properties,
+		* as specified in the living standard.
+		*
+		* @class NamedNodeMap
+		* @see https://dom.spec.whatwg.org/#interface-namednodemap
+		* @see https://webidl.spec.whatwg.org/#dfn-supported-property-names
+		* @constructs NamedNodeMap
+		*/
+		/**
+		* A live collection of an element's attributes, keyed by name.
+		*
+		* The numbered entries and `length` are the sole authority for attribute order.
+		* A separate two-level null-prototype membership index (`namespaceURI` ->
+		* `localName` -> `Attr`, with the null/empty namespace held in its own bucket)
+		* lets the parse-time de-duplication in `setNamedItem` resolve an existing
+		* attribute in O(1) instead of scanning the list, so building an element with M
+		* attributes costs O(M) rather than O(M^2). The index never reorders attributes.
+		*/
+		function NamedNodeMap() {
+			this._nsIndex = Object.create(null);
+			this._noNsIndex = Object.create(null);
+		}
+		/**
+		* Returns the index of a node within the list.
+		*
+		* @param {Array} list
+		* The list of nodes.
+		* @param {Node} node
+		* The node to find.
+		* @returns {number}
+		* The index of the node within the list, or -1 if not found.
+		* @private
+		*/
+		function _findNodeIndex(list, node) {
+			var i = 0;
+			while (i < list.length) {
+				if (list[i] === node) return i;
+				i++;
+			}
+		}
+		/**
+		* Returns the second-level index bucket (`localName` -> `Attr`) for a namespace,
+		* replicating `getNamedItemNS`'s falsy-namespace normalization: `null`,
+		* `undefined` and `''` all resolve to the dedicated null-namespace bucket, kept separate from
+		* any real URI (so a namespace URI equal to the string `"null"`
+		* cannot collide with the null namespace). Both levels are null-prototype objects, so an
+		* attribute named `__proto__` or `constructor` is an ordinary key.
+		*
+		* @param {NamedNodeMap} map
+		* @param {string | null | undefined} namespaceURI
+		* @param {boolean} create
+		* Create the bucket if it does not exist yet.
+		* @returns {Object | undefined}
+		* @private
+		*/
+		function _nnmBucket(map, namespaceURI, create) {
+			if (!namespaceURI) return map._noNsIndex;
+			var bucket = map._nsIndex[namespaceURI];
+			if (!bucket && create) bucket = map._nsIndex[namespaceURI] = Object.create(null);
+			return bucket;
+		}
+		/**
+		* Looks up an attribute by namespace and local name through the membership index.
+		*
+		* @param {NamedNodeMap} map
+		* @param {string | null | undefined} namespaceURI
+		* @param {string} localName
+		* @returns {Attr | null}
+		* The matching attribute, or `null` when absent.
+		* @private
+		*/
+		function _nnmIndexFind(map, namespaceURI, localName) {
+			var bucket = _nnmBucket(map, namespaceURI, false);
+			var found = bucket && bucket[localName];
+			return found ? found : null;
+		}
+		/**
+		* Records `attr` in the membership index under its namespace and local name,
+		* replacing any previous attribute with the same key.
+		*
+		* @param {NamedNodeMap} map
+		* @param {Attr} attr
+		* @private
+		*/
+		function _nnmIndexAdd(map, attr) {
+			_nnmBucket(map, attr.namespaceURI, true)[attr.localName] = attr;
+		}
+		/**
+		* Removes `attr` from the membership index.
+		*
+		* @param {NamedNodeMap} map
+		* @param {Attr} attr
+		* @private
+		*/
+		function _nnmIndexRemove(map, attr) {
+			var bucket = _nnmBucket(map, attr.namespaceURI, false);
+			if (bucket) delete bucket[attr.localName];
+		}
+		/**
+		* Adds a new attribute to the list and updates the owner element of the attribute.
+		*
+		* @param {Element} el
+		* The element which will become the owner of the new attribute.
+		* @param {NamedNodeMap} list
+		* The list to which the new attribute will be added.
+		* @param {Attr} newAttr
+		* The new attribute to be added.
+		* @param {Attr} oldAttr
+		* The old attribute to be replaced, or null if no attribute is to be replaced.
+		* @returns {void}
+		* @private
+		*/
+		function _addNamedNode(el, list, newAttr, oldAttr) {
+			if (oldAttr) list[_findNodeIndex(list, oldAttr)] = newAttr;
+			else {
+				list[list.length] = newAttr;
+				list.length++;
+			}
+			_nnmIndexAdd(list, newAttr);
+			if (el) {
+				newAttr.ownerElement = el;
+				var doc = el.ownerDocument;
+				if (doc) {
+					oldAttr && _onRemoveAttribute(doc, el, oldAttr);
+					_onAddAttribute(doc, el, newAttr);
+				}
+			}
+		}
+		/**
+		* Removes an attribute from the list and updates the owner element of the attribute.
+		*
+		* @param {Element} el
+		* The element which is the current owner of the attribute.
+		* @param {NamedNodeMap} list
+		* The list from which the attribute will be removed.
+		* @param {Attr} attr
+		* The attribute to be removed.
+		* @returns {void}
+		* @private
+		*/
+		function _removeNamedNode(el, list, attr) {
+			var i = _findNodeIndex(list, attr);
+			if (i >= 0) {
+				var lastIndex = list.length - 1;
+				while (i <= lastIndex) list[i] = list[++i];
+				list.length = lastIndex;
+				_nnmIndexRemove(list, attr);
+				if (el) {
+					var doc = el.ownerDocument;
+					if (doc) _onRemoveAttribute(doc, el, attr);
+					attr.ownerElement = null;
+				}
+			}
+		}
+		NamedNodeMap.prototype = {
+			length: 0,
+			item: NodeList.prototype.item,
+			/**
+			* Get an attribute by name. Note: Name is in lower case in case of HTML namespace and
+			* document.
+			*
+			* @param {string} localName
+			* The local name of the attribute.
+			* @returns {Attr | null}
+			* The attribute with the given local name, or null if no such attribute exists.
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-get-by-name
+			*/
+			getNamedItem: function(localName) {
+				if (this._ownerElement && this._ownerElement._isInHTMLDocumentAndNamespace()) localName = localName.toLowerCase();
+				var i = 0;
+				while (i < this.length) {
+					var attr = this[i];
+					if (attr.nodeName === localName) return attr;
+					i++;
+				}
+				return null;
+			},
+			/**
+			* Set an attribute.
+			*
+			* @param {Attr} attr
+			* The attribute to set.
+			* @returns {Attr | null}
+			* The old attribute with the same local name and namespace URI as the new one, or null if no
+			* such attribute exists.
+			* @throws {DOMException}
+			* With code:
+			* - {@link INUSE_ATTRIBUTE_ERR} - If the attribute is already an attribute of another
+			* element.
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-set
+			*/
+			setNamedItem: function(attr) {
+				var el = attr.ownerElement;
+				if (el && el !== this._ownerElement) throw new DOMException(DOMException.INUSE_ATTRIBUTE_ERR);
+				var oldAttr = _nnmIndexFind(this, attr.namespaceURI, attr.localName);
+				if (oldAttr === attr) return attr;
+				_addNamedNode(this._ownerElement, this, attr, oldAttr);
+				return oldAttr;
+			},
+			/**
+			* Set an attribute, replacing an existing attribute with the same local name and namespace
+			* URI if one exists.
+			*
+			* @param {Attr} attr
+			* The attribute to set.
+			* @returns {Attr | null}
+			* The old attribute with the same local name and namespace URI as the new one, or null if no
+			* such attribute exists.
+			* @throws {DOMException}
+			* Throws a DOMException with the name "InUseAttributeError" if the attribute is already an
+			* attribute of another element.
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-set
+			*/
+			setNamedItemNS: function(attr) {
+				return this.setNamedItem(attr);
+			},
+			/**
+			* Removes an attribute specified by the local name.
+			*
+			* @param {string} localName
+			* The local name of the attribute to be removed.
+			* @returns {Attr}
+			* The attribute node that was removed.
+			* @throws {DOMException}
+			* With code:
+			* - {@link DOMException.NOT_FOUND_ERR} if no attribute with the given name is found.
+			* @see https://dom.spec.whatwg.org/#dom-namednodemap-removenameditem
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-remove-by-name
+			*/
+			removeNamedItem: function(localName) {
+				var attr = this.getNamedItem(localName);
+				if (!attr) throw new DOMException(DOMException.NOT_FOUND_ERR, localName);
+				_removeNamedNode(this._ownerElement, this, attr);
+				return attr;
+			},
+			/**
+			* Removes an attribute specified by the namespace and local name.
+			*
+			* @param {string | null} namespaceURI
+			* The namespace URI of the attribute to be removed.
+			* @param {string} localName
+			* The local name of the attribute to be removed.
+			* @returns {Attr}
+			* The attribute node that was removed.
+			* @throws {DOMException}
+			* With code:
+			* - {@link DOMException.NOT_FOUND_ERR} if no attribute with the given namespace URI and local
+			* name is found.
+			* @see https://dom.spec.whatwg.org/#dom-namednodemap-removenameditemns
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-remove-by-namespace
+			*/
+			removeNamedItemNS: function(namespaceURI, localName) {
+				var attr = this.getNamedItemNS(namespaceURI, localName);
+				if (!attr) throw new DOMException(DOMException.NOT_FOUND_ERR, namespaceURI ? namespaceURI + " : " + localName : localName);
+				_removeNamedNode(this._ownerElement, this, attr);
+				return attr;
+			},
+			/**
+			* Get an attribute by namespace and local name.
+			*
+			* @param {string | null} namespaceURI
+			* The namespace URI of the attribute.
+			* @param {string} localName
+			* The local name of the attribute.
+			* @returns {Attr | null}
+			* The attribute with the given namespace URI and local name, or null if no such attribute
+			* exists.
+			* @see https://dom.spec.whatwg.org/#concept-element-attributes-get-by-namespace
+			*/
+			getNamedItemNS: function(namespaceURI, localName) {
+				if (!namespaceURI) namespaceURI = null;
+				var i = 0;
+				while (i < this.length) {
+					var node = this[i];
+					if (node.localName === localName && node.namespaceURI === namespaceURI) return node;
+					i++;
+				}
+				return null;
+			}
+		};
+		NamedNodeMap.prototype[Symbol.iterator] = function() {
+			var me = this;
+			var index = 0;
+			return {
+				next: function() {
+					if (index < me.length) return {
+						value: me[index++],
+						done: false
+					};
+					else return { done: true };
+				},
+				return: function() {
+					return { done: true };
+				}
+			};
+		};
+		/**
+		* The DOMImplementation interface provides a number of methods for performing operations that
+		* are independent of any particular instance of the document object model.
+		*
+		* The DOMImplementation interface represents an object providing methods which are not
+		* dependent on any particular document.
+		* Such an object is returned by the `Document.implementation` property.
+		*
+		* **The individual methods describe the differences compared to the specs**.
+		*
+		* @class DOMImplementation
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMImplementation MDN
+		* @see https://www.w3.org/TR/REC-DOM-Level-1/level-one-core.html#ID-102161490 DOM Level 1 Core
+		*      (Initial)
+		* @see https://www.w3.org/TR/DOM-Level-2-Core/core.html#ID-102161490 DOM Level 2 Core
+		* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#ID-102161490 DOM Level 3 Core
+		* @see https://dom.spec.whatwg.org/#domimplementation DOM Living Standard
+		* @constructs DOMImplementation
+		*/
+		function DOMImplementation() {}
+		DOMImplementation.prototype = {
+			/**
+			* Test if the DOM implementation implements a specific feature and version, as specified in
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/core.html#DOMFeatures DOM Features}.
+			*
+			* The DOMImplementation.hasFeature() method returns a Boolean flag indicating if a given
+			* feature is supported. The different implementations fairly diverged in what kind of
+			* features were reported. The latest version of the spec settled to force this method to
+			* always return true, where the functionality was accurate and in use.
+			*
+			* @deprecated
+			* It is deprecated and modern browsers return true in all cases.
+			* @function DOMImplementation#hasFeature
+			* @param {string} feature
+			* The name of the feature to test.
+			* @param {string} [version]
+			* This is the version number of the feature to test.
+			* @returns {boolean}
+			* Always returns true.
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMImplementation/hasFeature MDN
+			* @see https://www.w3.org/TR/REC-DOM-Level-1/level-one-core.html#ID-5CED94D7 DOM Level 1 Core
+			* @see https://dom.spec.whatwg.org/#dom-domimplementation-hasfeature DOM Living Standard
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#ID-5CED94D7 DOM Level 3 Core
+			*/
+			hasFeature: function(feature, version) {
+				return true;
+			},
+			/**
+			* Creates a DOM Document object of the specified type with its document element. Note that
+			* based on the {@link DocumentType}
+			* given to create the document, the implementation may instantiate specialized
+			* {@link Document} objects that support additional features than the "Core", such as "HTML"
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#DOM2HTML DOM Level 2 HTML}.
+			* On the other hand, setting the {@link DocumentType} after the document was created makes
+			* this very unlikely to happen. Alternatively, specialized {@link Document} creation methods,
+			* such as createHTMLDocument
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#DOM2HTML DOM Level 2 HTML},
+			* can be used to obtain specific types of {@link Document} objects.
+			*
+			* __It behaves slightly different from the description in the living standard__:
+			* - There is no interface/class `XMLDocument`, it returns a `Document`
+			* instance (with it's `type` set to `'xml'`).
+			* - `encoding`, `mode`, `origin`, `url` fields are currently not declared.
+			*
+			* @function DOMImplementation.createDocument
+			* @param {string | null} namespaceURI
+			* The
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-namespaceURI namespace URI}
+			* of the document element to create or null.
+			* @param {string | null} qualifiedName
+			* The
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-qualifiedname qualified name}
+			* of the document element to be created or null.
+			* @param {DocumentType | null} [doctype=null]
+			* The type of document to be created or null. When doctype is not null, its
+			* {@link Node#ownerDocument} attribute is set to the document being created. Default is
+			* `null`
+			* @returns {Document}
+			* A new {@link Document} object with its document element. If the NamespaceURI,
+			* qualifiedName, and doctype are null, the returned {@link Document} is empty with no
+			* document element.
+			* @throws {DOMException}
+			* With code:
+			*
+			* - `INVALID_CHARACTER_ERR`: Raised if the specified qualified name is not an XML name
+			* according to {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#XML XML 1.0}.
+			* - `NAMESPACE_ERR`: Raised if the qualifiedName is malformed, if the qualifiedName has a
+			* prefix and the namespaceURI is null, or if the qualifiedName is null and the namespaceURI
+			* is different from null, or if the qualifiedName has a prefix that is "xml" and the
+			* namespaceURI is different from "{@link http://www.w3.org/XML/1998/namespace}"
+			* {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#Namespaces XML Namespaces},
+			* or if the DOM implementation does not support the "XML" feature but a non-null namespace
+			* URI was provided, since namespaces were defined by XML.
+			* - `WRONG_DOCUMENT_ERR`: Raised if doctype has already been used with a different document
+			* or was created from a different implementation.
+			* - `NOT_SUPPORTED_ERR`: May be raised if the implementation does not support the feature
+			* "XML" and the language exposed through the Document does not support XML Namespaces (such
+			* as {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#HTML40 HTML 4.01}).
+			* @since DOM Level 2.
+			* @see {@link #createHTMLDocument}
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMImplementation/createDocument MDN
+			* @see https://dom.spec.whatwg.org/#dom-domimplementation-createdocument DOM Living Standard
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#Level-2-Core-DOM-createDocument DOM
+			*      Level 3 Core
+			* @see https://www.w3.org/TR/DOM-Level-2-Core/core.html#Level-2-Core-DOM-createDocument DOM
+			*      Level 2 Core (initial)
+			*/
+			createDocument: function(namespaceURI, qualifiedName, doctype) {
+				var contentType = MIME_TYPE.XML_APPLICATION;
+				if (namespaceURI === NAMESPACE.HTML) contentType = MIME_TYPE.XML_XHTML_APPLICATION;
+				else if (namespaceURI === NAMESPACE.SVG) contentType = MIME_TYPE.XML_SVG_IMAGE;
+				var doc = new Document(PDC, { contentType });
+				doc.implementation = this;
+				doc.childNodes = new NodeList();
+				doc.doctype = doctype || null;
+				if (doctype) doc.appendChild(doctype);
+				if (qualifiedName) {
+					var root = doc.createElementNS(namespaceURI, qualifiedName);
+					doc.appendChild(root);
+				}
+				return doc;
+			},
+			/**
+			* Creates an empty DocumentType node. Entity declarations and notations are not made
+			* available. Entity reference expansions and default attribute additions do not occur.
+			*
+			* **This behavior is slightly different from the one in the specs**:
+			* - `encoding`, `mode`, `origin`, `url` fields are currently not declared.
+			* - `publicId` and `systemId` contain the raw data including any possible quotes,
+			*   so they can always be serialized back to the original value
+			* - `internalSubset` contains the raw string between `[` and `]` if present,
+			*   but is not parsed or validated in any form.
+			*
+			* @function DOMImplementation#createDocumentType
+			* @param {string} qualifiedName
+			* The {@link https://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-qualifiedname qualified
+			* name} of the document type to be created.
+			* @param {string} [publicId]
+			* The external subset public identifier. Stored verbatim including surrounding quotes.
+			* When serialized with `requireWellFormed: true`, the serializer throws `InvalidStateError`
+			* if the value is non-empty and does not match the XML `PubidLiteral` production
+			* (W3C DOM Parsing §3.2.1.3; XML 1.0 production [12]). Creation-time validation is not
+			* enforced — deferred to a future breaking release.
+			* @param {string} [systemId]
+			* The external subset system identifier. Stored verbatim including surrounding quotes.
+			* When serialized with `requireWellFormed: true`, the serializer throws `InvalidStateError`
+			* if the value is non-empty and does not match the XML `SystemLiteral` production
+			* (W3C DOM Parsing §3.2.1.3; XML 1.0 production [11]). Creation-time validation is not
+			* enforced — deferred to a future breaking release.
+			* @param {string} [internalSubset]
+			* The internal subset or an empty string if it is not present. Stored verbatim.
+			* When serialized with `requireWellFormed: true`, the serializer throws `InvalidStateError`
+			* if the value contains `"]>"`. Creation-time validation is not enforced.
+			* @returns {DocumentType}
+			* A new {@link DocumentType} node with {@link Node#ownerDocument} set to null.
+			* @throws {DOMException}
+			* With code:
+			*
+			* - `INVALID_CHARACTER_ERR`: Raised if the specified qualified name is not an XML name
+			* according to {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#XML XML 1.0}.
+			* - `NAMESPACE_ERR`: Raised if the qualifiedName is malformed.
+			* - `NOT_SUPPORTED_ERR`: May be raised if the implementation does not support the feature
+			* "XML" and the language exposed through the Document does not support XML Namespaces (such
+			* as {@link https://www.w3.org/TR/DOM-Level-3-Core/references.html#HTML40 HTML 4.01}).
+			* @since DOM Level 2.
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMImplementation/createDocumentType
+			*      MDN
+			* @see https://dom.spec.whatwg.org/#dom-domimplementation-createdocumenttype DOM Living
+			*      Standard
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#Level-3-Core-DOM-createDocType DOM
+			*      Level 3 Core
+			* @see https://www.w3.org/TR/DOM-Level-2-Core/core.html#Level-2-Core-DOM-createDocType DOM
+			*      Level 2 Core
+			* @see https://github.com/xmldom/xmldom/blob/master/CHANGELOG.md#050
+			* @see https://www.w3.org/TR/DOM-Level-2-Core/#core-ID-Core-DocType-internalSubset
+			* @prettierignore
+			*/
+			createDocumentType: function(qualifiedName, publicId, systemId, internalSubset) {
+				validateQualifiedName(qualifiedName);
+				var node = new DocumentType(PDC);
+				node.name = qualifiedName;
+				node.nodeName = qualifiedName;
+				node.publicId = publicId || "";
+				node.systemId = systemId || "";
+				node.internalSubset = internalSubset || "";
+				node.childNodes = new NodeList();
+				return node;
+			},
+			/**
+			* Returns an HTML document, that might already have a basic DOM structure.
+			*
+			* __It behaves slightly different from the description in the living standard__:
+			* - If the first argument is `false` no initial nodes are added (steps 3-7 in the specs are
+			* omitted)
+			* - `encoding`, `mode`, `origin`, `url` fields are currently not declared.
+			*
+			* @param {string | false} [title]
+			* A string containing the title to give the new HTML document.
+			* @returns {Document}
+			* The HTML document.
+			* @since WHATWG Living Standard.
+			* @see {@link #createDocument}
+			* @see https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument
+			* @see https://dom.spec.whatwg.org/#html-document
+			*/
+			createHTMLDocument: function(title) {
+				var doc = new Document(PDC, { contentType: MIME_TYPE.HTML });
+				doc.implementation = this;
+				doc.childNodes = new NodeList();
+				if (title !== false) {
+					doc.doctype = this.createDocumentType("html");
+					doc.doctype.ownerDocument = doc;
+					doc.appendChild(doc.doctype);
+					var htmlNode = doc.createElement("html");
+					doc.appendChild(htmlNode);
+					var headNode = doc.createElement("head");
+					htmlNode.appendChild(headNode);
+					if (typeof title === "string") {
+						var titleNode = doc.createElement("title");
+						titleNode.appendChild(doc.createTextNode(title));
+						headNode.appendChild(titleNode);
+					}
+					htmlNode.appendChild(doc.createElement("body"));
+				}
+				return doc;
+			}
+		};
+		/**
+		* The DOM Node interface is an abstract base class upon which many other DOM API objects are
+		* based, thus letting those object types to be used similarly and often interchangeably. As an
+		* abstract class, there is no such thing as a plain Node object. All objects that implement
+		* Node functionality are based on one of its subclasses. Most notable are Document, Element,
+		* and DocumentFragment.
+		*
+		* In addition, every kind of DOM node is represented by an interface based on Node. These
+		* include Attr, CharacterData (which Text, Comment, CDATASection and ProcessingInstruction are
+		* all based on), and DocumentType.
+		*
+		* In some cases, a particular feature of the base Node interface may not apply to one of its
+		* child interfaces; in that case, the inheriting node may return null or throw an exception,
+		* depending on circumstances. For example, attempting to add children to a node type that
+		* cannot have children will throw an exception.
+		*
+		* **This behavior is slightly different from the in the specs**:
+		* - unimplemented interfaces: `EventTarget`
+		*
+		* @class
+		* @abstract
+		* @param {Symbol} symbol
+		* @see http://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/core.html#ID-1950641247
+		* @see https://dom.spec.whatwg.org/#node
+		* @prettierignore
+		*/
+		function Node(symbol) {
+			checkSymbol(symbol);
+		}
+		Node.prototype = {
+			/**
+			* The first child of this node.
+			*
+			* @type {Node | null}
+			*/
+			firstChild: null,
+			/**
+			* The last child of this node.
+			*
+			* @type {Node | null}
+			*/
+			lastChild: null,
+			/**
+			* The previous sibling of this node.
+			*
+			* @type {Node | null}
+			*/
+			previousSibling: null,
+			/**
+			* The next sibling of this node.
+			*
+			* @type {Node | null}
+			*/
+			nextSibling: null,
+			/**
+			* The parent node of this node.
+			*
+			* @type {Node | null}
+			*/
+			parentNode: null,
+			/**
+			* The parent element of this node.
+			*
+			* @type {Element | null}
+			*/
+			get parentElement() {
+				return this.parentNode && this.parentNode.nodeType === this.ELEMENT_NODE ? this.parentNode : null;
+			},
+			/**
+			* The child nodes of this node.
+			*
+			* @type {NodeList}
+			*/
+			childNodes: null,
+			/**
+			* The document object associated with this node.
+			*
+			* @type {Document | null}
+			*/
+			ownerDocument: null,
+			/**
+			* The value of this node.
+			*
+			* @type {string | null}
+			*/
+			nodeValue: null,
+			/**
+			* The namespace URI of this node.
+			*
+			* @type {string | null}
+			*/
+			namespaceURI: null,
+			/**
+			* The prefix of the namespace for this node.
+			*
+			* @type {string | null}
+			*/
+			prefix: null,
+			/**
+			* The local part of the qualified name of this node.
+			*
+			* @type {string | null}
+			*/
+			localName: null,
+			/**
+			* The baseURI is currently always `about:blank`,
+			* since that's what happens when you create a document from scratch.
+			*
+			* @type {'about:blank'}
+			*/
+			baseURI: "about:blank",
+			/**
+			* Is true if this node is part of a document.
+			*
+			* @type {boolean}
+			*/
+			get isConnected() {
+				var rootNode = this.getRootNode();
+				return rootNode && rootNode.nodeType === rootNode.DOCUMENT_NODE;
+			},
+			/**
+			* Checks whether `other` is an inclusive descendant of this node.
+			*
+			* @param {Node | null | undefined} other
+			* The node to check.
+			* @returns {boolean}
+			* True if `other` is an inclusive descendant of this node; false otherwise.
+			* @see https://dom.spec.whatwg.org/#dom-node-contains
+			*/
+			contains: function(other) {
+				if (!other) return false;
+				var parent = other;
+				do {
+					if (this === parent) return true;
+					parent = parent.parentNode;
+				} while (parent);
+				return false;
+			},
+			/**
+			* @typedef GetRootNodeOptions
+			* @property {boolean} [composed=false]
+			*/
+			/**
+			* Searches for the root node of this node.
+			*
+			* **This behavior is slightly different from the in the specs**:
+			* - ignores `options.composed`, since `ShadowRoot`s are unsupported, always returns root.
+			*
+			* @param {GetRootNodeOptions} [options]
+			* @returns {Node}
+			* Root node.
+			* @see https://dom.spec.whatwg.org/#dom-node-getrootnode
+			* @see https://dom.spec.whatwg.org/#concept-shadow-including-root
+			*/
+			getRootNode: function(options) {
+				var parent = this;
+				do {
+					if (!parent.parentNode) return parent;
+					parent = parent.parentNode;
+				} while (parent);
+			},
+			/**
+			* Checks whether the given node is equal to this node.
+			*
+			* Two nodes are equal when they have the same type, defining characteristics (for the type),
+			* and the same childNodes. The comparison is iterative to avoid stack overflows on
+			* deeply-nested trees. Attribute nodes of each Element pair are also pushed onto the stack
+			* and compared the same way.
+			*
+			* @param {Node} [otherNode]
+			* @returns {boolean}
+			* @see https://dom.spec.whatwg.org/#concept-node-equals
+			* @see ../docs/walk-dom.md.
+			*/
+			isEqualNode: function(otherNode) {
+				if (!otherNode) return false;
+				var stack = [{
+					node: this,
+					other: otherNode
+				}];
+				while (stack.length > 0) {
+					var pair = stack.pop();
+					var node = pair.node;
+					var other = pair.other;
+					if (node.nodeType !== other.nodeType) return false;
+					switch (node.nodeType) {
+						case node.DOCUMENT_TYPE_NODE:
+							if (node.name !== other.name) return false;
+							if (node.publicId !== other.publicId) return false;
+							if (node.systemId !== other.systemId) return false;
+							break;
+						case node.ELEMENT_NODE:
+							if (node.namespaceURI !== other.namespaceURI) return false;
+							if (node.prefix !== other.prefix) return false;
+							if (node.localName !== other.localName) return false;
+							if (node.attributes.length !== other.attributes.length) return false;
+							for (var i = 0; i < node.attributes.length; i++) {
+								var attr = node.attributes.item(i);
+								var otherAttr = other.getAttributeNodeNS(attr.namespaceURI, attr.localName);
+								if (!otherAttr) return false;
+								stack.push({
+									node: attr,
+									other: otherAttr
+								});
+							}
+							break;
+						case node.ATTRIBUTE_NODE:
+							if (node.namespaceURI !== other.namespaceURI) return false;
+							if (node.localName !== other.localName) return false;
+							if (node.value !== other.value) return false;
+							break;
+						case node.PROCESSING_INSTRUCTION_NODE:
+							if (node.target !== other.target || node.data !== other.data) return false;
+							break;
+						case node.TEXT_NODE:
+						case node.CDATA_SECTION_NODE:
+						case node.COMMENT_NODE: if (node.data !== other.data) return false;
+					}
+					if (node.childNodes.length !== other.childNodes.length) return false;
+					for (var i = node.childNodes.length - 1; i >= 0; i--) stack.push({
+						node: node.childNodes[i],
+						other: other.childNodes[i]
+					});
+				}
+				return true;
+			},
+			/**
+			* Checks whether or not the given node is this node.
+			*
+			* @param {Node} [otherNode]
+			*/
+			isSameNode: function(otherNode) {
+				return this === otherNode;
+			},
+			/**
+			* Inserts a node before a reference node as a child of this node.
+			*
+			* @param {Node} newChild
+			* The new child node to be inserted.
+			* @param {Node | null} refChild
+			* The reference node before which newChild will be inserted.
+			* @returns {Node}
+			* The new child node successfully inserted.
+			* @throws {DOMException}
+			* Throws a DOMException if inserting the node would result in a DOM tree that is not
+			* well-formed, or if `child` is provided but is not a child of `parent`.
+			* See {@link _insertBefore} for more details.
+			* @since Modified in DOM L2
+			*/
+			insertBefore: function(newChild, refChild) {
+				return _insertBefore(this, newChild, refChild);
+			},
+			/**
+			* Replaces an old child node with a new child node within this node.
+			*
+			* @param {Node} newChild
+			* The new node that is to replace the old node.
+			* If it already exists in the DOM, it is removed from its original position.
+			* @param {Node} oldChild
+			* The existing child node to be replaced.
+			* @returns {Node}
+			* Returns the replaced child node.
+			* @throws {DOMException}
+			* Throws a DOMException if replacing the node would result in a DOM tree that is not
+			* well-formed, or if `oldChild` is not a child of `this`.
+			* This can also occur if the pre-replacement validity assertion fails.
+			* See {@link _insertBefore}, {@link Node.removeChild}, and
+			* {@link assertPreReplacementValidityInDocument} for more details.
+			* @see https://dom.spec.whatwg.org/#concept-node-replace
+			*/
+			replaceChild: function(newChild, oldChild) {
+				_insertBefore(this, newChild, oldChild, assertPreReplacementValidityInDocument);
+				if (oldChild) this.removeChild(oldChild);
+			},
+			/**
+			* Removes an existing child node from this node.
+			*
+			* @param {Node} oldChild
+			* The child node to be removed.
+			* @returns {Node}
+			* Returns the removed child node.
+			* @throws {DOMException}
+			* Throws a DOMException if `oldChild` is not a child of `this`.
+			* See {@link _removeChild} for more details.
+			*/
+			removeChild: function(oldChild) {
+				return _removeChild(this, oldChild);
+			},
+			/**
+			* Appends a child node to this node.
+			*
+			* @param {Node} newChild
+			* The child node to be appended to this node.
+			* If it already exists in the DOM, it is removed from its original position.
+			* @returns {Node}
+			* Returns the appended child node.
+			* @throws {DOMException}
+			* Throws a DOMException if appending the node would result in a DOM tree that is not
+			* well-formed, or if `newChild` is not a valid Node.
+			* See {@link insertBefore} for more details.
+			*/
+			appendChild: function(newChild) {
+				return this.insertBefore(newChild, null);
+			},
+			/**
+			* Determines whether this node has any child nodes.
+			*
+			* @returns {boolean}
+			* Returns true if this node has any child nodes, and false otherwise.
+			*/
+			hasChildNodes: function() {
+				return this.firstChild != null;
+			},
+			/**
+			* Creates a copy of the calling node.
+			*
+			* @param {boolean} deep
+			* If true, the contents of the node are recursively copied.
+			* If false, only the node itself (and its attributes, if it is an element) are copied.
+			* @returns {Node}
+			* Returns the newly created copy of the node.
+			* @throws {DOMException}
+			* May throw a DOMException if operations within {@link Element#setAttributeNode} or
+			* {@link Node#appendChild} (which are potentially invoked in this method) do not meet their
+			* specific constraints.
+			* @see {@link cloneNode}
+			*/
+			cloneNode: function(deep) {
+				return cloneNode(this.ownerDocument || this, this, deep);
+			},
+			/**
+			* Puts the specified node and all of its subtree into a "normalized" form. In a normalized
+			* subtree, no text nodes in the subtree are empty and there are no adjacent text nodes.
+			*
+			* Specifically, this method merges any adjacent text nodes (i.e., nodes for which `nodeType`
+			* is `TEXT_NODE`) into a single node with the combined data. It also removes any empty text
+			* nodes.
+			*
+			* This method iterativly traverses all child nodes to normalize all descendent nodes within
+			* the subtree.
+			*
+			* @throws {DOMException}
+			* May throw a DOMException if operations within removeChild or appendData (which are
+			* potentially invoked in this method) do not meet their specific constraints.
+			* @since Modified in DOM Level 2
+			* @see {@link Node.removeChild}
+			* @see {@link CharacterData.appendData}
+			* @see ../docs/walk-dom.md.
+			*/
+			normalize: function() {
+				walkDOM(this, null, { enter: function(node) {
+					var child = node.firstChild;
+					while (child) {
+						var next = child.nextSibling;
+						if (next !== null && next.nodeType === TEXT_NODE && child.nodeType === TEXT_NODE) {
+							var tail = [];
+							var sibling = next;
+							while (sibling !== null && sibling.nodeType === TEXT_NODE) {
+								tail.push(sibling.data);
+								sibling = sibling.nextSibling;
+							}
+							var removed = child.nextSibling;
+							while (removed !== sibling) {
+								var following = removed.nextSibling;
+								removed.parentNode = null;
+								removed.previousSibling = null;
+								removed.nextSibling = null;
+								removed = following;
+							}
+							child.nextSibling = sibling;
+							if (sibling !== null) sibling.previousSibling = child;
+							else node.lastChild = child;
+							child.appendData(tail.join(""));
+							_onUpdateChild(node.ownerDocument, node);
+							child = sibling;
+						} else child = next;
+					}
+					return true;
+				} });
+			},
+			/**
+			* Checks whether the DOM implementation implements a specific feature and its version.
+			*
+			* @deprecated
+			* Since `DOMImplementation.hasFeature` is deprecated and always returns true.
+			* @param {string} feature
+			* The package name of the feature to test. This is the same name that can be passed to the
+			* method `hasFeature` on `DOMImplementation`.
+			* @param {string} version
+			* This is the version number of the package name to test.
+			* @returns {boolean}
+			* Returns true in all cases in the current implementation.
+			* @since Introduced in DOM Level 2
+			* @see {@link DOMImplementation.hasFeature}
+			*/
+			isSupported: function(feature, version) {
+				return this.ownerDocument.implementation.hasFeature(feature, version);
+			},
+			/**
+			* Look up the prefix associated to the given namespace URI, starting from this node.
+			* **The default namespace declarations are ignored by this method.**
+			* See Namespace Prefix Lookup for details on the algorithm used by this method.
+			*
+			* **This behavior is different from the in the specs**:
+			* - no node type specific handling
+			* - uses the internal attribute _nsMap for resolving namespaces that is updated when changing attributes
+			*
+			* @param {string | null} namespaceURI
+			* The namespace URI for which to find the associated prefix.
+			* @returns {string | null}
+			* The associated prefix, if found; otherwise, null.
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#Node3-lookupNamespacePrefix
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/namespaces-algorithms.html#lookupNamespacePrefixAlgo
+			* @see https://dom.spec.whatwg.org/#dom-node-lookupprefix
+			* @see https://github.com/xmldom/xmldom/issues/322
+			* @prettierignore
+			*/
+			lookupPrefix: function(namespaceURI) {
+				var el = this;
+				while (el) {
+					var map = el._nsMap;
+					if (map) {
+						for (var n in map) if (hasOwn(map, n) && map[n] === namespaceURI) return n;
+					}
+					el = el.nodeType == ATTRIBUTE_NODE ? el.ownerDocument : el.parentNode;
+				}
+				return null;
+			},
+			/**
+			* This function is used to look up the namespace URI associated with the given prefix,
+			* starting from this node.
+			*
+			* **This behavior is different from the in the specs**:
+			* - no node type specific handling
+			* - uses the internal attribute _nsMap for resolving namespaces that is updated when changing attributes
+			*
+			* @param {string | null} prefix
+			* The prefix for which to find the associated namespace URI.
+			* @returns {string | null}
+			* The associated namespace URI, if found; otherwise, null.
+			* @since DOM Level 3
+			* @see https://dom.spec.whatwg.org/#dom-node-lookupnamespaceuri
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#Node3-lookupNamespaceURI
+			* @prettierignore
+			*/
+			lookupNamespaceURI: function(prefix) {
+				var el = this;
+				while (el) {
+					var map = el._nsMap;
+					if (map) {
+						if (hasOwn(map, prefix)) return map[prefix];
+					}
+					el = el.nodeType == ATTRIBUTE_NODE ? el.ownerDocument : el.parentNode;
+				}
+				return null;
+			},
+			/**
+			* Determines whether the given namespace URI is the default namespace.
+			*
+			* The function works by looking up the prefix associated with the given namespace URI. If no
+			* prefix is found (i.e., the namespace URI is not registered in the namespace map of this
+			* node or any of its ancestors), it returns `true`, implying the namespace URI is considered
+			* the default.
+			*
+			* **This behavior is different from the in the specs**:
+			* - no node type specific handling
+			* - uses the internal attribute _nsMap for resolving namespaces that is updated when changing attributes
+			*
+			* @param {string | null} namespaceURI
+			* The namespace URI to be checked.
+			* @returns {boolean}
+			* Returns true if the given namespace URI is the default namespace, false otherwise.
+			* @since DOM Level 3
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#Node3-isDefaultNamespace
+			* @see https://dom.spec.whatwg.org/#dom-node-isdefaultnamespace
+			* @prettierignore
+			*/
+			isDefaultNamespace: function(namespaceURI) {
+				return this.lookupPrefix(namespaceURI) == null;
+			},
+			/**
+			* Compares the reference node with a node with regard to their position in the document and
+			* according to the document order.
+			*
+			* @param {Node} other
+			* The node to compare the reference node to.
+			* @returns {number}
+			* Returns how the node is positioned relatively to the reference node according to the
+			* bitmask. 0 if reference node and given node are the same.
+			* @since DOM Level 3
+			* @see https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/core.html#Node3-compare
+			* @see https://dom.spec.whatwg.org/#dom-node-comparedocumentposition
+			*/
+			compareDocumentPosition: function(other) {
+				if (this === other) return 0;
+				var node1 = other;
+				var node2 = this;
+				var attr1 = null;
+				var attr2 = null;
+				if (node1 instanceof Attr) {
+					attr1 = node1;
+					node1 = attr1.ownerElement;
+				}
+				if (node2 instanceof Attr) {
+					attr2 = node2;
+					node2 = attr2.ownerElement;
+					if (attr1 && node1 && node2 === node1) for (var i = 0, attr; attr = node2.attributes[i]; i++) {
+						if (attr === attr1) return DocumentPosition.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC + DocumentPosition.DOCUMENT_POSITION_PRECEDING;
+						if (attr === attr2) return DocumentPosition.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC + DocumentPosition.DOCUMENT_POSITION_FOLLOWING;
+					}
+				}
+				if (!node1 || !node2 || node2.ownerDocument !== node1.ownerDocument) return DocumentPosition.DOCUMENT_POSITION_DISCONNECTED + DocumentPosition.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC + (docGUID(node2.ownerDocument) > docGUID(node1.ownerDocument) ? DocumentPosition.DOCUMENT_POSITION_FOLLOWING : DocumentPosition.DOCUMENT_POSITION_PRECEDING);
+				if (attr2 && node1 === node2) return DocumentPosition.DOCUMENT_POSITION_CONTAINS + DocumentPosition.DOCUMENT_POSITION_PRECEDING;
+				if (attr1 && node1 === node2) return DocumentPosition.DOCUMENT_POSITION_CONTAINED_BY + DocumentPosition.DOCUMENT_POSITION_FOLLOWING;
+				var chain1 = [];
+				var ancestor1 = node1.parentNode;
+				while (ancestor1) {
+					if (!attr2 && ancestor1 === node2) return DocumentPosition.DOCUMENT_POSITION_CONTAINED_BY + DocumentPosition.DOCUMENT_POSITION_FOLLOWING;
+					chain1.push(ancestor1);
+					ancestor1 = ancestor1.parentNode;
+				}
+				chain1.reverse();
+				var chain2 = [];
+				var ancestor2 = node2.parentNode;
+				while (ancestor2) {
+					if (!attr1 && ancestor2 === node1) return DocumentPosition.DOCUMENT_POSITION_CONTAINS + DocumentPosition.DOCUMENT_POSITION_PRECEDING;
+					chain2.push(ancestor2);
+					ancestor2 = ancestor2.parentNode;
+				}
+				chain2.reverse();
+				var ca = commonAncestor(chain1, chain2);
+				for (var n in ca.childNodes) {
+					var child = ca.childNodes[n];
+					if (child === node2) return DocumentPosition.DOCUMENT_POSITION_FOLLOWING;
+					if (child === node1) return DocumentPosition.DOCUMENT_POSITION_PRECEDING;
+					if (chain2.indexOf(child) >= 0) return DocumentPosition.DOCUMENT_POSITION_FOLLOWING;
+					if (chain1.indexOf(child) >= 0) return DocumentPosition.DOCUMENT_POSITION_PRECEDING;
+				}
+				return 0;
+			}
+		};
+		/**
+		* Encodes special XML characters to their corresponding entities.
+		*
+		* @param {string} c
+		* The character to be encoded.
+		* @returns {string}
+		* The encoded character.
+		* @private
+		*/
+		function _xmlEncoder(c) {
+			return c == "<" && "&lt;" || c == ">" && "&gt;" || c == "&" && "&amp;" || c == "\"" && "&quot;" || "&#" + c.charCodeAt() + ";";
+		}
+		copy(NodeType, Node);
+		copy(NodeType, Node.prototype);
+		copy(DocumentPosition, Node);
+		copy(DocumentPosition, Node.prototype);
+		/**
+		* Visits every node in the subtree rooted at `node` in depth-first pre-order.
+		*
+		* Delegates to {@link walkDOM} for traversal. The `callback` is called on each node;
+		* if it returns a truthy value, traversal stops immediately.
+		*
+		* @param {Node} node
+		* Root of the subtree to visit.
+		* @param {function(Node): *} callback
+		* Called for each node. A truthy return value stops traversal early.
+		*/
+		function _visitNode(node, callback) {
+			walkDOM(node, null, { enter: function(n) {
+				return callback(n) ? walkDOM.STOP : true;
+			} });
+		}
+		/**
+		* Depth-first pre/post-order DOM tree walker.
+		*
+		* Visits every node in the subtree rooted at `node`. For each node:
+		*
+		* 1. Calls `callbacks.enter(node, context)` before descending into the node's children. The
+		* return value becomes the `context` passed to each child's `enter` call and to the matching
+		* `exit` call.
+		* 2. If `enter` returns `null` or `undefined`, the node's children are skipped;
+		* sibling traversal continues normally.
+		* 3. If `enter` returns `walkDOM.STOP`, the entire traversal is aborted immediately — no
+		* further `enter` or `exit` calls are made.
+		* 4. `lastChild` and `previousSibling` are read **after** `enter` returns, so `enter` may
+		* safely modify the node's own child list before the walker descends. Modifying siblings of
+		* the current node or any other part of the tree produces unpredictable results: nodes already
+		* queued on the stack are visited regardless of DOM changes, and newly inserted nodes outside
+		* the current child list are never visited.
+		* 5. Calls `callbacks.exit(node, context)` (if provided) after all of a node's children have
+		* been visited, passing the same `context` that `enter`
+		* returned for that node.
+		*
+		* This implementation uses an explicit stack and does not recurse — it is safe on arbitrarily
+		* deep trees.
+		*
+		* @param {Node} node
+		* Root of the subtree to walk.
+		* @param {*} context
+		* Initial context value passed to the root node's `enter`.
+		* @param {{ enter: function(Node, *): *, exit?: function(Node, *): void }} callbacks
+		* @returns {void | walkDOM.STOP}
+		* @see ../docs/walk-dom.md.
+		*/
+		function walkDOM(node, context, callbacks) {
+			var stack = [{
+				node,
+				context,
+				phase: walkDOM.ENTER
+			}];
+			while (stack.length > 0) {
+				var frame = stack.pop();
+				if (frame.phase === walkDOM.ENTER) {
+					var childContext = callbacks.enter(frame.node, frame.context);
+					if (childContext === walkDOM.STOP) return walkDOM.STOP;
+					stack.push({
+						node: frame.node,
+						context: childContext,
+						phase: walkDOM.EXIT
+					});
+					if (childContext === null || childContext === void 0) continue;
+					var child = frame.node.lastChild;
+					while (child) {
+						stack.push({
+							node: child,
+							context: childContext,
+							phase: walkDOM.ENTER
+						});
+						child = child.previousSibling;
+					}
+				} else if (callbacks.exit) callbacks.exit(frame.node, frame.context);
+			}
+		}
+		/**
+		* Sentinel value returned from a `walkDOM` `enter` callback to abort the entire traversal
+		* immediately.
+		*
+		* @type {symbol}
+		*/
+		walkDOM.STOP = Symbol("walkDOM.STOP");
+		/**
+		* Phase constant for a stack frame that has not yet been visited.
+		* The `enter` callback is called and children are scheduled.
+		*
+		* @type {number}
+		*/
+		walkDOM.ENTER = 0;
+		/**
+		* Phase constant for a stack frame whose subtree has been fully visited.
+		* The `exit` callback is called.
+		*
+		* @type {number}
+		*/
+		walkDOM.EXIT = 1;
+		/**
+		* @typedef DocumentOptions
+		* @property {string} [contentType=MIME_TYPE.XML_APPLICATION]
+		*/
+		/**
+		* The Document interface describes the common properties and methods for any kind of document.
+		*
+		* It should usually be created using `new DOMImplementation().createDocument(...)`
+		* or `new DOMImplementation().createHTMLDocument(...)`.
+		*
+		* The constructor is considered a private API and offers to initially set the `contentType`
+		* property via it's options parameter.
+		*
+		* @class
+		* @param {Symbol} symbol
+		* @param {DocumentOptions} [options]
+		* @augments Node
+		* @private
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/Document
+		* @see https://dom.spec.whatwg.org/#interface-document
+		*/
+		function Document(symbol, options) {
+			checkSymbol(symbol);
+			var opt = options || {};
+			this.ownerDocument = this;
+			/**
+			* The mime type of the document is determined at creation time and can not be modified.
+			*
+			* @type {string}
+			* @see https://dom.spec.whatwg.org/#concept-document-content-type
+			* @see {@link DOMImplementation}
+			* @see {@link MIME_TYPE}
+			* @readonly
+			*/
+			this.contentType = opt.contentType || MIME_TYPE.XML_APPLICATION;
+			/**
+			* @type {'html' | 'xml'}
+			* @see https://dom.spec.whatwg.org/#concept-document-type
+			* @see {@link DOMImplementation}
+			* @readonly
+			*/
+			this.type = isHTMLMimeType(this.contentType) ? "html" : "xml";
+		}
+		/**
+		* Updates the namespace mapping of an element when a new attribute is added.
+		*
+		* @param {Document} doc
+		* The document that the element belongs to.
+		* @param {Element} el
+		* The element to which the attribute is being added.
+		* @param {Attr} newAttr
+		* The new attribute being added.
+		* @private
+		*/
+		function _onAddAttribute(doc, el, newAttr) {
+			doc && doc._inc++;
+			if (newAttr.namespaceURI === NAMESPACE.XMLNS) el._nsMap[newAttr.prefix ? newAttr.localName : ""] = newAttr.value;
+		}
+		/**
+		* Updates the namespace mapping of an element when an attribute is removed.
+		*
+		* @param {Document} doc
+		* The document that the element belongs to.
+		* @param {Element} el
+		* The element from which the attribute is being removed.
+		* @param {Attr} newAttr
+		* The attribute being removed.
+		* @param {boolean} remove
+		* Indicates whether the attribute is to be removed.
+		* @private
+		*/
+		function _onRemoveAttribute(doc, el, newAttr, remove) {
+			doc && doc._inc++;
+			if (newAttr.namespaceURI === NAMESPACE.XMLNS) delete el._nsMap[newAttr.prefix ? newAttr.localName : ""];
+		}
+		/**
+		* Updates `parent.childNodes`, adjusting the indexed items and its `length`.
+		* If `newChild` is provided and has no nextSibling, it will be appended.
+		* Otherwise, it's assumed that an item has been removed or inserted,
+		* and `parent.firstNode` and its `.nextSibling` to re-indexing all child nodes of `parent`.
+		*
+		* @param {Document} doc
+		* The parent document of `el`.
+		* @param {Node} parent
+		* The parent node whose childNodes list needs to be updated.
+		* @param {Node} [newChild]
+		* The new child node to be appended. If not provided, the function assumes a node has been
+		* removed.
+		* @private
+		*/
+		function _onUpdateChild(doc, parent, newChild) {
+			if (doc && doc._inc) {
+				doc._inc++;
+				var childNodes = parent.childNodes;
+				if (newChild && !newChild.nextSibling) childNodes[childNodes.length++] = newChild;
+				else {
+					var child = parent.firstChild;
+					var i = 0;
+					while (child) {
+						childNodes[i++] = child;
+						child = child.nextSibling;
+					}
+					childNodes.length = i;
+					delete childNodes[childNodes.length];
+				}
+			}
+		}
+		/**
+		* Removes the connections between `parentNode` and `child`
+		* and any existing `child.previousSibling` or `child.nextSibling`.
+		*
+		* @param {Node} parentNode
+		* The parent node from which the child node is to be removed.
+		* @param {Node} child
+		* The child node to be removed from the parentNode.
+		* @returns {Node}
+		* Returns the child node that was removed.
+		* @throws {DOMException}
+		* With code:
+		* - {@link DOMException.NOT_FOUND_ERR} If the parentNode is not the parent of the child node.
+		* @private
+		* @see https://github.com/xmldom/xmldom/issues/135
+		* @see https://github.com/xmldom/xmldom/issues/145
+		*/
+		function _removeChild(parentNode, child) {
+			if (parentNode !== child.parentNode) throw new DOMException(DOMException.NOT_FOUND_ERR, "child's parent is not parent");
+			var oldPreviousSibling = child.previousSibling;
+			var oldNextSibling = child.nextSibling;
+			if (oldPreviousSibling) oldPreviousSibling.nextSibling = oldNextSibling;
+			else parentNode.firstChild = oldNextSibling;
+			if (oldNextSibling) oldNextSibling.previousSibling = oldPreviousSibling;
+			else parentNode.lastChild = oldPreviousSibling;
+			_onUpdateChild(parentNode.ownerDocument, parentNode);
+			child.parentNode = null;
+			child.previousSibling = null;
+			child.nextSibling = null;
+			return child;
+		}
+		/**
+		* Returns `true` if `node` can be a parent for insertion.
+		*
+		* @param {Node} node
+		* @returns {boolean}
+		*/
+		function hasValidParentNodeType(node) {
+			return node && (node.nodeType === Node.DOCUMENT_NODE || node.nodeType === Node.DOCUMENT_FRAGMENT_NODE || node.nodeType === Node.ELEMENT_NODE);
+		}
+		/**
+		* Returns `true` if `node` can be inserted according to it's `nodeType`.
+		*
+		* @param {Node} node
+		* @returns {boolean}
+		*/
+		function hasInsertableNodeType(node) {
+			return node && (node.nodeType === Node.CDATA_SECTION_NODE || node.nodeType === Node.COMMENT_NODE || node.nodeType === Node.DOCUMENT_FRAGMENT_NODE || node.nodeType === Node.DOCUMENT_TYPE_NODE || node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.PROCESSING_INSTRUCTION_NODE || node.nodeType === Node.TEXT_NODE);
+		}
+		/**
+		* Returns true if `node` is a DOCTYPE node.
+		*
+		* @param {Node} node
+		* @returns {boolean}
+		*/
+		function isDocTypeNode(node) {
+			return node && node.nodeType === Node.DOCUMENT_TYPE_NODE;
+		}
+		/**
+		* Returns true if the node is an element.
+		*
+		* @param {Node} node
+		* @returns {boolean}
+		*/
+		function isElementNode(node) {
+			return node && node.nodeType === Node.ELEMENT_NODE;
+		}
+		/**
+		* Returns true if `node` is a text node.
+		*
+		* @param {Node} node
+		* @returns {boolean}
+		*/
+		function isTextNode(node) {
+			return node && node.nodeType === Node.TEXT_NODE;
+		}
+		/**
+		* Check if en element node can be inserted before `child`, or at the end if child is falsy,
+		* according to the presence and position of a doctype node on the same level.
+		*
+		* @param {Document} doc
+		* The document node.
+		* @param {Node} child
+		* The node that would become the nextSibling if the element would be inserted.
+		* @returns {boolean}
+		* `true` if an element can be inserted before child.
+		* @private
+		*/
+		function isElementInsertionPossible(doc, child) {
+			var parentChildNodes = doc.childNodes || [];
+			if (find(parentChildNodes, isElementNode) || isDocTypeNode(child)) return false;
+			var docTypeNode = find(parentChildNodes, isDocTypeNode);
+			return !(child && docTypeNode && parentChildNodes.indexOf(docTypeNode) > parentChildNodes.indexOf(child));
+		}
+		/**
+		* Check if en element node can be inserted before `child`, or at the end if child is falsy,
+		* according to the presence and position of a doctype node on the same level.
+		*
+		* @param {Node} doc
+		* The document node.
+		* @param {Node} child
+		* The node that would become the nextSibling if the element would be inserted.
+		* @returns {boolean}
+		* `true` if an element can be inserted before child.
+		* @private
+		*/
+		function isElementReplacementPossible(doc, child) {
+			var parentChildNodes = doc.childNodes || [];
+			function hasElementChildThatIsNotChild(node) {
+				return isElementNode(node) && node !== child;
+			}
+			if (find(parentChildNodes, hasElementChildThatIsNotChild)) return false;
+			var docTypeNode = find(parentChildNodes, isDocTypeNode);
+			return !(child && docTypeNode && parentChildNodes.indexOf(docTypeNode) > parentChildNodes.indexOf(child));
+		}
+		/**
+		* Asserts pre-insertion validity of a node into a parent before a child.
+		* Throws errors for invalid node combinations that would result in an ill-formed DOM.
+		*
+		* @param {Node} parent
+		* The parent node to insert `node` into.
+		* @param {Node} node
+		* The node to insert.
+		* @param {Node | null} child
+		* The node that should become the `nextSibling` of `node`. If null, no sibling is considered.
+		* @throws {DOMException}
+		* With code:
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `parent` is not a Document,
+		* DocumentFragment, or Element node.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is a host-including inclusive
+		* ancestor of `parent`. (Currently not implemented)
+		* - {@link DOMException.NOT_FOUND_ERR} If `child` is non-null and its `parent` is not
+		* `parent`.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is not a DocumentFragment,
+		* DocumentType, Element, or CharacterData node.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If either `node` is a Text node and `parent` is
+		* a document, or if `node` is a doctype and `parent` is not a document.
+		* @private
+		* @see https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
+		* @see https://dom.spec.whatwg.org/#concept-node-replace
+		*/
+		function assertPreInsertionValidity1to5(parent, node, child) {
+			if (!hasValidParentNodeType(parent)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Unexpected parent node type " + parent.nodeType);
+			if (child && child.parentNode !== parent) throw new DOMException(DOMException.NOT_FOUND_ERR, "child not in parent");
+			if (!hasInsertableNodeType(node) || isDocTypeNode(node) && parent.nodeType !== Node.DOCUMENT_NODE) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Unexpected node type " + node.nodeType + " for parent node type " + parent.nodeType);
+		}
+		/**
+		* Asserts pre-insertion validity of a node into a document before a child.
+		* Throws errors for invalid node combinations that would result in an ill-formed DOM.
+		*
+		* @param {Document} parent
+		* The parent node to insert `node` into.
+		* @param {Node} node
+		* The node to insert.
+		* @param {Node | undefined} child
+		* The node that should become the `nextSibling` of `node`. If undefined, no sibling is
+		* considered.
+		* @returns {Node}
+		* @throws {DOMException}
+		* With code:
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is a DocumentFragment with more than
+		* one element child or has a Text node child.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is a DocumentFragment with one
+		* element child and either `parent` has an element child, `child` is a doctype, or `child` is
+		* non-null and a doctype is following `child`.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is an Element and `parent` has an
+		* element child, `child` is a doctype, or `child` is non-null and a doctype is following
+		* `child`.
+		* - {@link DOMException.HIERARCHY_REQUEST_ERR} If `node` is a DocumentType and `parent` has a
+		* doctype child, `child` is non-null and an element is preceding `child`, or `child` is null
+		* and `parent` has an element child.
+		* @private
+		* @see https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
+		* @see https://dom.spec.whatwg.org/#concept-node-replace
+		*/
+		function assertPreInsertionValidityInDocument(parent, node, child) {
+			var parentChildNodes = parent.childNodes || [];
+			var nodeChildNodes = node.childNodes || [];
+			if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
+				var nodeChildElements = nodeChildNodes.filter(isElementNode);
+				if (nodeChildElements.length > 1 || find(nodeChildNodes, isTextNode)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "More than one element or text in fragment");
+				if (nodeChildElements.length === 1 && !isElementInsertionPossible(parent, child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Element in fragment can not be inserted before doctype");
+			}
+			if (isElementNode(node)) {
+				if (!isElementInsertionPossible(parent, child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Only one element can be added and only after doctype");
+			}
+			if (isDocTypeNode(node)) {
+				if (find(parentChildNodes, isDocTypeNode)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Only one doctype is allowed");
+				var parentElementChild = find(parentChildNodes, isElementNode);
+				if (child && parentChildNodes.indexOf(parentElementChild) < parentChildNodes.indexOf(child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Doctype can only be inserted before an element");
+				if (!child && parentElementChild) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Doctype can not be appended since element is present");
+			}
+		}
+		/**
+		* @param {Document} parent
+		* The parent node to insert `node` into.
+		* @param {Node} node
+		* The node to insert.
+		* @param {Node | undefined} child
+		* the node that should become the `nextSibling` of `node`
+		* @returns {Node}
+		* @throws {DOMException}
+		* For several node combinations that would create a DOM that is not well-formed.
+		* @throws {DOMException}
+		* If `child` is provided but is not a child of `parent`.
+		* @private
+		* @see https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
+		* @see https://dom.spec.whatwg.org/#concept-node-replace
+		*/
+		function assertPreReplacementValidityInDocument(parent, node, child) {
+			var parentChildNodes = parent.childNodes || [];
+			var nodeChildNodes = node.childNodes || [];
+			if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
+				var nodeChildElements = nodeChildNodes.filter(isElementNode);
+				if (nodeChildElements.length > 1 || find(nodeChildNodes, isTextNode)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "More than one element or text in fragment");
+				if (nodeChildElements.length === 1 && !isElementReplacementPossible(parent, child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Element in fragment can not be inserted before doctype");
+			}
+			if (isElementNode(node)) {
+				if (!isElementReplacementPossible(parent, child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Only one element can be added and only after doctype");
+			}
+			if (isDocTypeNode(node)) {
+				function hasDoctypeChildThatIsNotChild(node) {
+					return isDocTypeNode(node) && node !== child;
+				}
+				if (find(parentChildNodes, hasDoctypeChildThatIsNotChild)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Only one doctype is allowed");
+				var parentElementChild = find(parentChildNodes, isElementNode);
+				if (child && parentChildNodes.indexOf(parentElementChild) < parentChildNodes.indexOf(child)) throw new DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Doctype can only be inserted before an element");
+			}
+		}
+		/**
+		* Inserts a node into a parent node before a child node.
+		*
+		* @param {Node} parent
+		* The parent node to insert the node into.
+		* @param {Node} node
+		* The node to insert into the parent.
+		* @param {Node | null} child
+		* The node that should become the next sibling of the node.
+		* If null, the function inserts the node at the end of the children of the parent node.
+		* @param {Function} [_inDocumentAssertion]
+		* An optional function to check pre-insertion validity if parent is a document node.
+		* Defaults to {@link assertPreInsertionValidityInDocument}
+		* @returns {Node}
+		* Returns the inserted node.
+		* @throws {DOMException}
+		* Throws a DOMException if inserting the node would result in a DOM tree that is not
+		* well-formed. See {@link assertPreInsertionValidity1to5},
+		* {@link assertPreInsertionValidityInDocument}.
+		* @throws {DOMException}
+		* Throws a DOMException if child is provided but is not a child of the parent. See
+		* {@link Node.removeChild}
+		* @private
+		* @see https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
+		*/
+		function _insertBefore(parent, node, child, _inDocumentAssertion) {
+			assertPreInsertionValidity1to5(parent, node, child);
+			if (parent.nodeType === Node.DOCUMENT_NODE) (_inDocumentAssertion || assertPreInsertionValidityInDocument)(parent, node, child);
+			var cp = node.parentNode;
+			if (cp) cp.removeChild(node);
+			if (node.nodeType === DOCUMENT_FRAGMENT_NODE) {
+				var newFirst = node.firstChild;
+				if (newFirst == null) return node;
+				var newLast = node.lastChild;
+			} else newFirst = newLast = node;
+			var pre = child ? child.previousSibling : parent.lastChild;
+			newFirst.previousSibling = pre;
+			newLast.nextSibling = child;
+			if (pre) pre.nextSibling = newFirst;
+			else parent.firstChild = newFirst;
+			if (child == null) parent.lastChild = newLast;
+			else child.previousSibling = newLast;
+			do
+				newFirst.parentNode = parent;
+			while (newFirst !== newLast && (newFirst = newFirst.nextSibling));
+			_onUpdateChild(parent.ownerDocument || parent, parent, node);
+			if (node.nodeType == DOCUMENT_FRAGMENT_NODE) node.firstChild = node.lastChild = null;
+			return node;
+		}
+		Document.prototype = {
+			/**
+			* The implementation that created this document.
+			*
+			* @type DOMImplementation
+			* @readonly
+			*/
+			implementation: null,
+			nodeName: "#document",
+			nodeType: DOCUMENT_NODE,
+			/**
+			* The DocumentType node of the document.
+			*
+			* @type DocumentType
+			* @readonly
+			*/
+			doctype: null,
+			documentElement: null,
+			_inc: 1,
+			insertBefore: function(newChild, refChild) {
+				if (newChild.nodeType === DOCUMENT_FRAGMENT_NODE) {
+					var child = newChild.firstChild;
+					while (child) {
+						var next = child.nextSibling;
+						this.insertBefore(child, refChild);
+						child = next;
+					}
+					return newChild;
+				}
+				_insertBefore(this, newChild, refChild);
+				newChild.ownerDocument = this;
+				if (this.documentElement === null && newChild.nodeType === ELEMENT_NODE) this.documentElement = newChild;
+				return newChild;
+			},
+			removeChild: function(oldChild) {
+				var removed = _removeChild(this, oldChild);
+				if (removed === this.documentElement) this.documentElement = null;
+				return removed;
+			},
+			replaceChild: function(newChild, oldChild) {
+				_insertBefore(this, newChild, oldChild, assertPreReplacementValidityInDocument);
+				newChild.ownerDocument = this;
+				if (oldChild) this.removeChild(oldChild);
+				if (isElementNode(newChild)) this.documentElement = newChild;
+			},
+			/**
+			* Imports a node from another document into this document, creating a new copy owned by this
+			* document. The source node and its subtree are not modified.
+			*
+			* @param {Node} importedNode
+			* The node to import.
+			* @param {boolean} deep
+			* If true, the contents of the node are recursively imported.
+			* If false, only the node itself (and its attributes, if it is an element) are imported.
+			* @returns {Node}
+			* Returns the newly created import of the node.
+			* @see {@link importNode}
+			* @see {@link https://dom.spec.whatwg.org/#dom-document-importnode}
+			*/
+			importNode: function(importedNode, deep) {
+				return importNode(this, importedNode, deep);
+			},
+			getElementById: function(id) {
+				var rtv = null;
+				_visitNode(this.documentElement, function(node) {
+					if (node.nodeType == ELEMENT_NODE) {
+						if (node.getAttribute("id") == id) {
+							rtv = node;
+							return true;
+						}
+					}
+				});
+				return rtv;
+			},
+			/**
+			* Creates a new `Element` that is owned by this `Document`.
+			* In HTML Documents `localName` is the lower cased `tagName`,
+			* otherwise no transformation is being applied.
+			* When `contentType` implies the HTML namespace, it will be set as `namespaceURI`.
+			*
+			* __This implementation differs from the specification:__ - The provided name is not checked
+			* against the `Name` production,
+			* so no related error will be thrown.
+			* - There is no interface `HTMLElement`, it is always an `Element`.
+			* - There is no support for a second argument to indicate using custom elements.
+			*
+			* @param {string} tagName
+			* @returns {Element}
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
+			* @see https://dom.spec.whatwg.org/#dom-document-createelement
+			* @see https://dom.spec.whatwg.org/#concept-create-element
+			*/
+			createElement: function(tagName) {
+				var node = new Element(PDC);
+				node.ownerDocument = this;
+				if (this.type === "html") tagName = tagName.toLowerCase();
+				if (hasDefaultHTMLNamespace(this.contentType)) node.namespaceURI = NAMESPACE.HTML;
+				node.nodeName = tagName;
+				node.tagName = tagName;
+				node.localName = tagName;
+				node.childNodes = new NodeList();
+				var attrs = node.attributes = new NamedNodeMap();
+				attrs._ownerElement = node;
+				return node;
+			},
+			/**
+			* @returns {DocumentFragment}
+			*/
+			createDocumentFragment: function() {
+				var node = new DocumentFragment(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				return node;
+			},
+			/**
+			* @param {string} data
+			* @returns {Text}
+			*/
+			createTextNode: function(data) {
+				var node = new Text(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.appendData(data);
+				return node;
+			},
+			/**
+			* @param {string} data
+			* @returns {Comment}
+			* @see https://dom.spec.whatwg.org/#dom-document-createcomment
+			* @see https://www.w3.org/TR/xml/#NT-Comment XML 1.0 production [15]
+			* @see https://www.w3.org/TR/DOM-Parsing/#dfn-concept-serialize-xml §3.2.1.3
+			*
+			*      Note: no validation is performed at creation time. When the resulting document is
+			*      serialized with `requireWellFormed: true`, the serializer throws `InvalidStateError`
+			*      if the comment data contains `--` anywhere, ends with `-`, or contains characters
+			*      outside the XML Char production (W3C DOM Parsing §3.2.1.3). Without that option the
+			*      data is emitted verbatim.
+			*/
+			createComment: function(data) {
+				var node = new Comment(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.appendData(data);
+				return node;
+			},
+			/**
+			* Returns a new CDATASection node whose data is `data`.
+			*
+			* __This implementation differs from the specification:__ - calling this method on an HTML
+			* document does not throw `NotSupportedError`.
+			*
+			* @param {string} data
+			* @returns {CDATASection}
+			* @throws {DOMException}
+			* With code `INVALID_CHARACTER_ERR` if `data` contains `"]]>"`.
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Document/createCDATASection
+			* @see https://dom.spec.whatwg.org/#dom-document-createcdatasection
+			*/
+			createCDATASection: function(data) {
+				if (data.indexOf("]]>") !== -1) throw new DOMException(DOMException.INVALID_CHARACTER_ERR, "data contains \"]]>\"");
+				var node = new CDATASection(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.appendData(data);
+				return node;
+			},
+			/**
+			* Returns a ProcessingInstruction node whose target is target and data is data.
+			*
+			* __This behavior is slightly different from the in the specs__:
+			* - it does not do any input validation on the arguments and doesn't throw
+			* "InvalidCharacterError".
+			*
+			* Note: When the resulting document is serialized with `requireWellFormed: true`, the
+			* serializer throws `InvalidStateError` if `.target` is not a valid XML `NCName` (a `Name`
+			* with no colon) or is an ASCII case-insensitive match for `"xml"`, or if `.data` contains
+			* `?>` or characters outside the XML Char production (W3C DOM Parsing §3.2.1.7). Without that
+			* option the target and data are emitted verbatim.
+			*
+			* @param {string} target
+			* @param {string} data
+			* @returns {ProcessingInstruction}
+			* @see https://developer.mozilla.org/docs/Web/API/Document/createProcessingInstruction
+			* @see https://dom.spec.whatwg.org/#dom-document-createprocessinginstruction
+			* @see https://www.w3.org/TR/DOM-Parsing/#dfn-concept-serialize-xml §3.2.1.7
+			*/
+			createProcessingInstruction: function(target, data) {
+				var node = new ProcessingInstruction(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.nodeName = node.target = target;
+				node.nodeValue = node.data = data;
+				return node;
+			},
+			/**
+			* Creates an `Attr` node that is owned by this document.
+			* In HTML Documents `localName` is the lower cased `name`,
+			* otherwise no transformation is being applied.
+			*
+			* __This implementation differs from the specification:__ - The provided name is not checked
+			* against the `Name` production,
+			* so no related error will be thrown.
+			*
+			* @param {string} name
+			* @returns {Attr}
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Document/createAttribute
+			* @see https://dom.spec.whatwg.org/#dom-document-createattribute
+			*/
+			createAttribute: function(name) {
+				if (!g.QName_exact.test(name)) throw new DOMException(DOMException.INVALID_CHARACTER_ERR, "invalid character in name \"" + name + "\"");
+				if (this.type === "html") name = name.toLowerCase();
+				return this._createAttribute(name);
+			},
+			_createAttribute: function(name) {
+				var node = new Attr(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.name = name;
+				node.nodeName = name;
+				node.localName = name;
+				node.specified = true;
+				return node;
+			},
+			/**
+			* Creates an EntityReference object.
+			* The current implementation does not fill the `childNodes` with those of the corresponding
+			* `Entity`
+			*
+			* The `name` is validated against the XML `Name` production at creation time; an invalid name
+			* throws `InvalidCharacterError`. When the resulting node is serialized with
+			* `requireWellFormed: true`, the serializer re-validates `nodeName` against the XML `Name`
+			* production and throws `InvalidStateError` if a later `nodeName` mutation made it invalid;
+			* without that option the name is emitted verbatim.
+			*
+			* __This implementation differs from the specification:__ xmldom does not expand entities —
+			* the parser resolves entity references inline and never constructs `EntityReference` nodes,
+			* so this method is the only producer.
+			*
+			* @deprecated
+			* In DOM Level 4.
+			* @param {string} name
+			* The name of the entity to reference. No namespace well-formedness checks are performed.
+			* @returns {EntityReference}
+			* @throws {DOMException}
+			* With code `INVALID_CHARACTER_ERR` when `name` is not a valid XML `Name`.
+			* @throws {DOMException}
+			* with code `NOT_SUPPORTED_ERR` when the document is of type `html`
+			* @see https://www.w3.org/TR/DOM-Level-3-Core/core.html#ID-392B75AE
+			*/
+			createEntityReference: function(name) {
+				if (!g.Name_exact.test(name)) throw new DOMException(DOMException.INVALID_CHARACTER_ERR, "not a valid xml name \"" + name + "\"");
+				if (this.type === "html") throw new DOMException("document is an html document", DOMExceptionName.NotSupportedError);
+				var node = new EntityReference(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.nodeName = name;
+				return node;
+			},
+			/**
+			* @param {string} namespaceURI
+			* @param {string} qualifiedName
+			* @returns {Element}
+			*/
+			createElementNS: function(namespaceURI, qualifiedName) {
+				var validated = validateAndExtract(namespaceURI, qualifiedName);
+				var node = new Element(PDC);
+				var attrs = node.attributes = new NamedNodeMap();
+				node.childNodes = new NodeList();
+				node.ownerDocument = this;
+				node.nodeName = qualifiedName;
+				node.tagName = qualifiedName;
+				node.namespaceURI = validated[0];
+				node.prefix = validated[1];
+				node.localName = validated[2];
+				attrs._ownerElement = node;
+				return node;
+			},
+			/**
+			* @param {string} namespaceURI
+			* @param {string} qualifiedName
+			* @returns {Attr}
+			*/
+			createAttributeNS: function(namespaceURI, qualifiedName) {
+				var validated = validateAndExtract(namespaceURI, qualifiedName);
+				var node = new Attr(PDC);
+				node.ownerDocument = this;
+				node.childNodes = new NodeList();
+				node.nodeName = qualifiedName;
+				node.name = qualifiedName;
+				node.specified = true;
+				node.namespaceURI = validated[0];
+				node.prefix = validated[1];
+				node.localName = validated[2];
+				return node;
+			}
+		};
+		_extends(Document, Node);
+		function Element(symbol) {
+			checkSymbol(symbol);
+			this._nsMap = Object.create(null);
+		}
+		Element.prototype = {
+			nodeType: ELEMENT_NODE,
+			/**
+			* The attributes of this element.
+			*
+			* @type {NamedNodeMap | null}
+			*/
+			attributes: null,
+			getQualifiedName: function() {
+				return this.prefix ? this.prefix + ":" + this.localName : this.localName;
+			},
+			_isInHTMLDocumentAndNamespace: function() {
+				return this.ownerDocument.type === "html" && this.namespaceURI === NAMESPACE.HTML;
+			},
+			/**
+			* Implementaton of Level2 Core function hasAttributes.
+			*
+			* @returns {boolean}
+			* True if attribute list is not empty.
+			* @see https://www.w3.org/TR/DOM-Level-2-Core/#core-ID-NodeHasAttrs
+			*/
+			hasAttributes: function() {
+				return !!(this.attributes && this.attributes.length);
+			},
+			hasAttribute: function(name) {
+				return !!this.getAttributeNode(name);
+			},
+			/**
+			* Returns element’s first attribute whose qualified name is `name`, and `null`
+			* if there is no such attribute.
+			*
+			* @param {string} name
+			* @returns {string | null}
+			*/
+			getAttribute: function(name) {
+				var attr = this.getAttributeNode(name);
+				return attr ? attr.value : null;
+			},
+			getAttributeNode: function(name) {
+				if (this._isInHTMLDocumentAndNamespace()) name = name.toLowerCase();
+				return this.attributes.getNamedItem(name);
+			},
+			/**
+			* Sets the value of element’s first attribute whose qualified name is qualifiedName to value.
+			*
+			* @param {string} name
+			* @param {string} value
+			*/
+			setAttribute: function(name, value) {
+				if (this._isInHTMLDocumentAndNamespace()) name = name.toLowerCase();
+				var attr = this.getAttributeNode(name);
+				if (attr) attr.value = attr.nodeValue = "" + value;
+				else {
+					attr = this.ownerDocument._createAttribute(name);
+					attr.value = attr.nodeValue = "" + value;
+					this.setAttributeNode(attr);
+				}
+			},
+			removeAttribute: function(name) {
+				var attr = this.getAttributeNode(name);
+				attr && this.removeAttributeNode(attr);
+			},
+			setAttributeNode: function(newAttr) {
+				return this.attributes.setNamedItem(newAttr);
+			},
+			setAttributeNodeNS: function(newAttr) {
+				return this.attributes.setNamedItemNS(newAttr);
+			},
+			removeAttributeNode: function(oldAttr) {
+				return this.attributes.removeNamedItem(oldAttr.nodeName);
+			},
+			removeAttributeNS: function(namespaceURI, localName) {
+				var old = this.getAttributeNodeNS(namespaceURI, localName);
+				old && this.removeAttributeNode(old);
+			},
+			hasAttributeNS: function(namespaceURI, localName) {
+				return this.getAttributeNodeNS(namespaceURI, localName) != null;
+			},
+			/**
+			* Returns element’s attribute whose namespace is `namespaceURI` and local name is
+			* `localName`,
+			* or `null` if there is no such attribute.
+			*
+			* @param {string} namespaceURI
+			* @param {string} localName
+			* @returns {string | null}
+			*/
+			getAttributeNS: function(namespaceURI, localName) {
+				var attr = this.getAttributeNodeNS(namespaceURI, localName);
+				return attr ? attr.value : null;
+			},
+			/**
+			* Sets the value of element’s attribute whose namespace is `namespaceURI` and local name is
+			* `localName` to value.
+			*
+			* @param {string} namespaceURI
+			* @param {string} qualifiedName
+			* @param {string} value
+			* @see https://dom.spec.whatwg.org/#dom-element-setattributens
+			*/
+			setAttributeNS: function(namespaceURI, qualifiedName, value) {
+				var localName = validateAndExtract(namespaceURI, qualifiedName)[2];
+				var attr = this.getAttributeNodeNS(namespaceURI, localName);
+				if (attr) attr.value = attr.nodeValue = "" + value;
+				else {
+					attr = this.ownerDocument.createAttributeNS(namespaceURI, qualifiedName);
+					attr.value = attr.nodeValue = "" + value;
+					this.setAttributeNode(attr);
+				}
+			},
+			getAttributeNodeNS: function(namespaceURI, localName) {
+				return this.attributes.getNamedItemNS(namespaceURI, localName);
+			},
+			/**
+			* Returns a LiveNodeList of all child elements which have **all** of the given class name(s).
+			*
+			* Returns an empty list if `classNames` is an empty string or only contains HTML white space
+			* characters.
+			*
+			* Warning: This returns a live LiveNodeList.
+			* Changes in the DOM will reflect in the array as the changes occur.
+			* If an element selected by this array no longer qualifies for the selector,
+			* it will automatically be removed. Be aware of this for iteration purposes.
+			*
+			* @param {string} classNames
+			* Is a string representing the class name(s) to match; multiple class names are separated by
+			* (ASCII-)whitespace.
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByClassName
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName
+			* @see https://dom.spec.whatwg.org/#concept-getelementsbyclassname
+			*/
+			getElementsByClassName: function(classNames) {
+				var classNamesSet = toOrderedSet(classNames);
+				return new LiveNodeList(this, function(base) {
+					var ls = [];
+					if (classNamesSet.length > 0) _visitNode(base, function(node) {
+						if (node !== base && node.nodeType === ELEMENT_NODE) {
+							var nodeClassNames = node.getAttribute("class");
+							if (nodeClassNames) {
+								var matches = classNames === nodeClassNames;
+								if (!matches) {
+									var nodeClassNamesSet = toOrderedSet(nodeClassNames);
+									matches = classNamesSet.every(arrayIncludes(nodeClassNamesSet));
+								}
+								if (matches) ls.push(node);
+							}
+						}
+					});
+					return ls;
+				});
+			},
+			/**
+			* Returns a LiveNodeList of elements with the given qualifiedName.
+			* Searching for all descendants can be done by passing `*` as `qualifiedName`.
+			*
+			* All descendants of the specified element are searched, but not the element itself.
+			* The returned list is live, which means it updates itself with the DOM tree automatically.
+			* Therefore, there is no need to call `Element.getElementsByTagName()`
+			* with the same element and arguments repeatedly if the DOM changes in between calls.
+			*
+			* When called on an HTML element in an HTML document,
+			* `getElementsByTagName` lower-cases the argument before searching for it.
+			* This is undesirable when trying to match camel-cased SVG elements (such as
+			* `<linearGradient>`) in an HTML document.
+			* Instead, use `Element.getElementsByTagNameNS()`,
+			* which preserves the capitalization of the tag name.
+			*
+			* `Element.getElementsByTagName` is similar to `Document.getElementsByTagName()`,
+			* except that it only searches for elements that are descendants of the specified element.
+			*
+			* @param {string} qualifiedName
+			* @returns {LiveNodeList}
+			* @see https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagName
+			* @see https://dom.spec.whatwg.org/#concept-getelementsbytagname
+			*/
+			getElementsByTagName: function(qualifiedName) {
+				var isHTMLDocument = (this.nodeType === DOCUMENT_NODE ? this : this.ownerDocument).type === "html";
+				var lowerQualifiedName = qualifiedName.toLowerCase();
+				return new LiveNodeList(this, function(base) {
+					var ls = [];
+					_visitNode(base, function(node) {
+						if (node === base || node.nodeType !== ELEMENT_NODE) return;
+						if (qualifiedName === "*") ls.push(node);
+						else if (node.getQualifiedName() === (isHTMLDocument && node.namespaceURI === NAMESPACE.HTML ? lowerQualifiedName : qualifiedName)) ls.push(node);
+					});
+					return ls;
+				});
+			},
+			getElementsByTagNameNS: function(namespaceURI, localName) {
+				return new LiveNodeList(this, function(base) {
+					var ls = [];
+					_visitNode(base, function(node) {
+						if (node !== base && node.nodeType === ELEMENT_NODE && (namespaceURI === "*" || node.namespaceURI === namespaceURI) && (localName === "*" || node.localName == localName)) ls.push(node);
+					});
+					return ls;
+				});
+			}
+		};
+		Document.prototype.getElementsByClassName = Element.prototype.getElementsByClassName;
+		Document.prototype.getElementsByTagName = Element.prototype.getElementsByTagName;
+		Document.prototype.getElementsByTagNameNS = Element.prototype.getElementsByTagNameNS;
+		_extends(Element, Node);
+		function Attr(symbol) {
+			checkSymbol(symbol);
+			this.namespaceURI = null;
+			this.prefix = null;
+			this.ownerElement = null;
+		}
+		Attr.prototype.nodeType = ATTRIBUTE_NODE;
+		_extends(Attr, Node);
+		function CharacterData(symbol) {
+			checkSymbol(symbol);
+		}
+		CharacterData.prototype = {
+			data: "",
+			substringData: function(offset, count) {
+				return this.data.substring(offset, offset + count);
+			},
+			appendData: function(text) {
+				text = this.data + text;
+				this.nodeValue = this.data = text;
+				this.length = text.length;
+			},
+			insertData: function(offset, text) {
+				this.replaceData(offset, 0, text);
+			},
+			deleteData: function(offset, count) {
+				this.replaceData(offset, count, "");
+			},
+			replaceData: function(offset, count, text) {
+				var start = this.data.substring(0, offset);
+				var end = this.data.substring(offset + count);
+				text = start + text + end;
+				this.nodeValue = this.data = text;
+				this.length = text.length;
+			}
+		};
+		_extends(CharacterData, Node);
+		function Text(symbol) {
+			checkSymbol(symbol);
+		}
+		Text.prototype = {
+			nodeName: "#text",
+			nodeType: TEXT_NODE,
+			splitText: function(offset) {
+				var text = this.data;
+				var newText = text.substring(offset);
+				text = text.substring(0, offset);
+				this.data = this.nodeValue = text;
+				this.length = text.length;
+				var newNode = this.ownerDocument.createTextNode(newText);
+				if (this.parentNode) this.parentNode.insertBefore(newNode, this.nextSibling);
+				return newNode;
+			}
+		};
+		_extends(Text, CharacterData);
+		function Comment(symbol) {
+			checkSymbol(symbol);
+		}
+		Comment.prototype = {
+			nodeName: "#comment",
+			nodeType: COMMENT_NODE
+		};
+		_extends(Comment, CharacterData);
+		function CDATASection(symbol) {
+			checkSymbol(symbol);
+		}
+		CDATASection.prototype = {
+			nodeName: "#cdata-section",
+			nodeType: CDATA_SECTION_NODE
+		};
+		_extends(CDATASection, Text);
+		/**
+		* @class DocumentType
+		* @augments Node
+		* @property {string} name
+		* The doctype name, stored verbatim. Declared `readonly` by the WHATWG DOM spec; xmldom does
+		* not enforce this constraint — direct property writes succeed and the written value is
+		* serialized verbatim. When serialized with `requireWellFormed: true`, the serializer
+		* validates the value against the XML `Name` production and throws `InvalidStateError` if it
+		* does not match.
+		* @property {string} publicId
+		* The external subset public identifier, stored verbatim (including surrounding quotes).
+		* Declared `readonly` by the WHATWG DOM spec; xmldom does not enforce this constraint —
+		* direct property writes succeed and the written value is serialized verbatim.
+		* When serialized with `requireWellFormed: true`, the serializer validates the value against
+		* the XML `PubidLiteral` production and throws `InvalidStateError` if it does not match.
+		* @property {string} systemId
+		* The external subset system identifier, stored verbatim (including surrounding quotes).
+		* Declared `readonly` by the WHATWG DOM spec; xmldom does not enforce this constraint —
+		* direct property writes succeed and the written value is serialized verbatim.
+		* When serialized with `requireWellFormed: true`, the serializer validates the value against
+		* the XML `SystemLiteral` production and throws `InvalidStateError` if it does not match.
+		* @property {string} internalSubset
+		* The internal subset string (the raw content between `[` and `]`), or an empty string.
+		* Declared `readonly` by the WHATWG DOM spec; xmldom does not enforce this constraint —
+		* direct property writes succeed and the written value is serialized verbatim.
+		* When serialized with `requireWellFormed: true`, the serializer throws `InvalidStateError`
+		* if the value contains `"]>"`.
+		* @see https://developer.mozilla.org/docs/Web/API/DocumentType MDN
+		* @see https://dom.spec.whatwg.org/#interface-documenttype WHATWG DOM
+		* @prettierignore
+		*/
+		function DocumentType(symbol) {
+			checkSymbol(symbol);
+		}
+		DocumentType.prototype.nodeType = DOCUMENT_TYPE_NODE;
+		_extends(DocumentType, Node);
+		function Notation(symbol) {
+			checkSymbol(symbol);
+		}
+		Notation.prototype.nodeType = NOTATION_NODE;
+		_extends(Notation, Node);
+		function Entity(symbol) {
+			checkSymbol(symbol);
+		}
+		Entity.prototype.nodeType = ENTITY_NODE;
+		_extends(Entity, Node);
+		/**
+		* Represents an EntityReference node, serialized as `&nodeName;`.
+		*
+		* `nodeName` is the referenced entity's name, stored verbatim. When serialized with
+		* `requireWellFormed: true`, the serializer validates `nodeName` against the XML `Name`
+		* production and throws `InvalidStateError` if it does not match; without that option the name
+		* is emitted verbatim between `&` and `;`.
+		*
+		* __This implementation differs from the specification:__ xmldom does not expand entities —
+		* the parser resolves entity references inline and never constructs `EntityReference` nodes,
+		* so the only producer is {@link Document#createEntityReference}.
+		*
+		* @class
+		* @see https://www.w3.org/TR/xml/#NT-Name
+		*/
+		function EntityReference(symbol) {
+			checkSymbol(symbol);
+		}
+		EntityReference.prototype.nodeType = ENTITY_REFERENCE_NODE;
+		_extends(EntityReference, Node);
+		function DocumentFragment(symbol) {
+			checkSymbol(symbol);
+		}
+		DocumentFragment.prototype.nodeName = "#document-fragment";
+		DocumentFragment.prototype.nodeType = DOCUMENT_FRAGMENT_NODE;
+		_extends(DocumentFragment, Node);
+		function ProcessingInstruction(symbol) {
+			checkSymbol(symbol);
+		}
+		ProcessingInstruction.prototype.nodeType = PROCESSING_INSTRUCTION_NODE;
+		_extends(ProcessingInstruction, CharacterData);
+		function XMLSerializer() {}
+		/**
+		* Returns the result of serializing `node` to XML.
+		*
+		* When `options.requireWellFormed` is `true`, the serializer throws `InvalidStateError` for
+		* content that would produce ill-formed XML (e.g. CDATASection data containing `"]]>"`, Text
+		* data containing characters outside the XML Char production, or a Document with no
+		* `documentElement`).
+		*
+		* When `options.splitCDATASections` is `false`, CDATASection data is emitted verbatim even
+		* when it contains `"]]>"`. When `true` (the default), `"]]>"` sequences are split across
+		* concatenated CDATA sections — this behavior is **deprecated** and will be removed in the
+		* next breaking release. Callers should migrate to `{ requireWellFormed: true }`, which throws
+		* `InvalidStateError` instead of transforming.
+		*
+		* __This implementation differs from the specification:__ - CDATASection serialization is not
+		* specified by W3C DOM Parsing or WHATWG DOM Parsing (see
+		* {@link https://github.com/w3c/DOM-Parsing/issues/38 w3c/DOM-Parsing#38}).
+		* When `splitCDATASections` is `true` (the default), `"]]>"` sequences in CDATASection data
+		* are split across concatenated CDATA sections — this mechanism is derived from DOM Level 3
+		* Core and is **deprecated**. The split mechanics will be removed in the next breaking
+		* release. Callers that rely on this behavior should migrate to `{ requireWellFormed: true }`.
+		* - W3C DOM Parsing §3.2.1.1 requires well-formedness checks on Element `localName`s,
+		* prefixes,
+		* and attribute serialization (duplicate attributes, namespace declarations, attribute value
+		* characters) when `requireWellFormed` is `true`. Element and attribute qualified names (which
+		* cover the namespace prefix) are validated against the XML `QName` production; the remaining
+		* §3.2.1.1 checks (duplicate attributes, namespace-declaration consistency) and creation-time
+		* name validation are **not implemented** in this release — see the tracking issue filed
+		* against the next breaking milestone.
+		*
+		* @param {Node} node
+		* @param {Object | function} [options]
+		* Options object, or a legacy nodeFilter function (backward compatible).
+		* @param {boolean} [options.requireWellFormed=false]
+		* When `true`, throws `InvalidStateError` for content that would produce ill-formed XML.
+		* @param {boolean} [options.splitCDATASections=true]
+		* When `true` (default), splits `"]]>"` sequences in CDATASection data across concatenated
+		* CDATA sections. **Deprecated** — will be removed in the next breaking release.
+		* @param {function} [options.nodeFilter]
+		* A filter function applied to each node before serialization.
+		* @returns {string}
+		* @throws {DOMException}
+		* With name `InvalidStateError` when `requireWellFormed` is `true` and any of the following
+		* conditions hold:
+		* - an Element's qualified name (including any namespace prefix) is not a valid XML QName
+		* - an attribute's qualified name (including a synthesized `xmlns:` namespace declaration) is
+		* not a valid XML QName
+		* - CDATASection data contains `"]]>"`
+		* - Text data contains characters outside the XML Char production
+		* - a Comment node's data contains `--` anywhere or ends with `-`
+		* - a ProcessingInstruction's target is not a valid XML `NCName` (a `Name` with no colon) or is
+		* an ASCII case-insensitive match for `"xml"`, or its data contains `?>` or characters outside
+		* the XML Char production
+		* - a DocumentType's `name` is not a valid XML `Name` (XML 1.0 production [5])
+		* - a DocumentType's `publicId` is non-empty and does not match the XML `PubidLiteral`
+		* production (W3C DOM Parsing §3.2.1.3; XML 1.0 production [12])
+		* - a DocumentType's `systemId` is non-empty and does not match the XML `SystemLiteral`
+		* production (W3C DOM Parsing §3.2.1.3; XML 1.0 production [11])
+		* - a DocumentType's `internalSubset` contains `"]>"`
+		* - an EntityReference's `nodeName` is not a valid XML `Name` (XML 1.0 production [5])
+		* - the Document has no `documentElement`
+		* @see https://developer.mozilla.org/docs/Web/API/XMLSerializer/serializeToString
+		* @see https://html.spec.whatwg.org/#dom-xmlserializer-serializetostring
+		* @see https://github.com/w3c/DOM-Parsing/issues/84
+		* @prettierignore
+		*/
+		XMLSerializer.prototype.serializeToString = function(node, options) {
+			return nodeSerializeToString.call(node, options);
+		};
+		Node.prototype.toString = nodeSerializeToString;
+		function nodeSerializeToString(options) {
+			var opts;
+			if (typeof options === "function") opts = {
+				requireWellFormed: false,
+				splitCDATASections: true,
+				nodeFilter: options
+			};
+			else if (options != null) opts = {
+				requireWellFormed: !!options.requireWellFormed,
+				splitCDATASections: options.splitCDATASections !== false,
+				nodeFilter: options.nodeFilter || null
+			};
+			else opts = {
+				requireWellFormed: false,
+				splitCDATASections: true,
+				nodeFilter: null
+			};
+			var buf = [];
+			var refNode = this.nodeType === DOCUMENT_NODE && this.documentElement || this;
+			var prefix = refNode.prefix;
+			var uri = refNode.namespaceURI;
+			if (uri && prefix == null) {
+				var prefix = refNode.lookupPrefix(uri);
+				if (prefix == null) var visibleNamespaces = [{
+					namespace: uri,
+					prefix: null
+				}];
+			}
+			serializeToString(this, buf, visibleNamespaces, opts);
+			return buf.join("");
+		}
+		function needNamespaceDefine(node, isHTML, visibleNamespaces) {
+			var prefix = node.prefix || "";
+			var uri = node.namespaceURI;
+			if (!uri) return false;
+			if (prefix === "xml" && uri === NAMESPACE.XML || uri === NAMESPACE.XMLNS) return false;
+			var i = visibleNamespaces.length;
+			while (i--) {
+				var ns = visibleNamespaces[i];
+				if (ns.prefix === prefix) return ns.namespace !== uri;
+			}
+			return true;
+		}
+		/**
+		* Literal whitespace other than space that appear in attribute values are serialized as
+		* their entity references, so they will be preserved.
+		* (In contrast to whitespace literals in the input which are normalized to spaces).
+		*
+		* Well-formed constraint: No < in Attribute Values:
+		* > The replacement text of any entity referred to directly or indirectly
+		* > in an attribute value must not contain a <.
+		*
+		* @see https://www.w3.org/TR/xml11/#CleanAttrVals
+		* @see https://www.w3.org/TR/xml11/#NT-AttValue
+		* @see https://www.w3.org/TR/xml11/#AVNormalize
+		* @see https://w3c.github.io/DOM-Parsing/#serializing-an-element-s-attributes
+		* @prettierignore
+		*/
+		function addSerializedAttribute(buf, qualifiedName, value, requireWellFormed) {
+			if (requireWellFormed && !g.QName_exact.test(qualifiedName)) throw new DOMException("The attribute name \"" + qualifiedName + "\" is not a valid XML QName", DOMExceptionName.InvalidStateError);
+			buf.push(" ", qualifiedName, "=\"", value.replace(/[<>&"\t\n\r]/g, _xmlEncoder), "\"");
+		}
+		function serializeToString(node, buf, visibleNamespaces, opts) {
+			if (!visibleNamespaces) visibleNamespaces = [];
+			var nodeFilter = opts.nodeFilter;
+			var requireWellFormed = opts.requireWellFormed;
+			var splitCDATASections = opts.splitCDATASections;
+			var isHTML = (node.nodeType === DOCUMENT_NODE ? node : node.ownerDocument).type === "html";
+			walkDOM(node, { ns: visibleNamespaces }, {
+				enter: function(n, ctx) {
+					var namespaces = ctx.ns;
+					if (nodeFilter) {
+						n = nodeFilter(n);
+						if (n) {
+							if (typeof n == "string") {
+								buf.push(n);
+								return null;
+							}
+						} else return null;
+					}
+					switch (n.nodeType) {
+						case ELEMENT_NODE:
+							var attrs = n.attributes;
+							var len = attrs.length;
+							var nodeName = n.tagName;
+							var prefixedNodeName = nodeName;
+							if (!isHTML && !n.prefix && n.namespaceURI) {
+								var defaultNS;
+								for (var ai = 0; ai < attrs.length; ai++) if (attrs.item(ai).name === "xmlns") {
+									defaultNS = attrs.item(ai).value;
+									break;
+								}
+								if (!defaultNS) for (var nsi = namespaces.length - 1; nsi >= 0; nsi--) {
+									var nsEntry = namespaces[nsi];
+									if (nsEntry.prefix === "" && nsEntry.namespace === n.namespaceURI) {
+										defaultNS = nsEntry.namespace;
+										break;
+									}
+								}
+								if (defaultNS !== n.namespaceURI) for (var nsi = namespaces.length - 1; nsi >= 0; nsi--) {
+									var nsEntry = namespaces[nsi];
+									if (nsEntry.namespace === n.namespaceURI) {
+										if (nsEntry.prefix) prefixedNodeName = nsEntry.prefix + ":" + nodeName;
+										break;
+									}
+								}
+							}
+							if (requireWellFormed && !g.QName_exact.test(prefixedNodeName)) throw new DOMException("The element name \"" + prefixedNodeName + "\" is not a valid XML QName", DOMExceptionName.InvalidStateError);
+							buf.push("<", prefixedNodeName);
+							var childNamespaces = namespaces.slice();
+							for (var i = 0; i < len; i++) {
+								var attr = attrs.item(i);
+								if (attr.prefix == "xmlns") childNamespaces.push({
+									prefix: attr.localName,
+									namespace: attr.value
+								});
+								else if (attr.nodeName == "xmlns") childNamespaces.push({
+									prefix: "",
+									namespace: attr.value
+								});
+							}
+							for (var i = 0; i < len; i++) {
+								var attr = attrs.item(i);
+								if (needNamespaceDefine(attr, isHTML, childNamespaces)) {
+									var attrPrefix = attr.prefix || "";
+									var uri = attr.namespaceURI;
+									addSerializedAttribute(buf, attrPrefix ? "xmlns:" + attrPrefix : "xmlns", uri, requireWellFormed);
+									childNamespaces.push({
+										prefix: attrPrefix,
+										namespace: uri
+									});
+								}
+								var filteredAttr = nodeFilter ? nodeFilter(attr) : attr;
+								if (filteredAttr) {
+									if (typeof filteredAttr === "string") buf.push(filteredAttr);
+									else addSerializedAttribute(buf, filteredAttr.name, filteredAttr.value, requireWellFormed);
+								}
+							}
+							if (nodeName === prefixedNodeName && needNamespaceDefine(n, isHTML, childNamespaces)) {
+								var nodePrefix = n.prefix || "";
+								var uri = n.namespaceURI;
+								addSerializedAttribute(buf, nodePrefix ? "xmlns:" + nodePrefix : "xmlns", uri, requireWellFormed);
+								childNamespaces.push({
+									prefix: nodePrefix,
+									namespace: uri
+								});
+							}
+							var canCloseTag = !n.firstChild;
+							if (canCloseTag && (isHTML || n.namespaceURI === NAMESPACE.HTML)) canCloseTag = isHTMLVoidElement(nodeName);
+							if (canCloseTag) {
+								buf.push("/>");
+								return null;
+							}
+							buf.push(">");
+							if (isHTML && isHTMLRawTextElement(nodeName)) {
+								var child = n.firstChild;
+								while (child) {
+									if (child.data) buf.push(child.data);
+									else serializeToString(child, buf, childNamespaces.slice(), opts);
+									child = child.nextSibling;
+								}
+								buf.push("</", prefixedNodeName, ">");
+								return null;
+							}
+							return {
+								ns: childNamespaces,
+								tag: prefixedNodeName
+							};
+						case DOCUMENT_NODE:
+						case DOCUMENT_FRAGMENT_NODE:
+							if (requireWellFormed && n.nodeType === DOCUMENT_NODE && n.documentElement == null) throw new DOMException("The Document has no documentElement", DOMExceptionName.InvalidStateError);
+							return { ns: namespaces };
+						case ATTRIBUTE_NODE:
+							addSerializedAttribute(buf, n.name, n.value, requireWellFormed);
+							return null;
+						case TEXT_NODE:
+							if (requireWellFormed && g.InvalidChar.test(n.data)) throw new DOMException("The Text node data contains characters outside the XML Char production", DOMExceptionName.InvalidStateError);
+							buf.push(n.data.replace(/[<&>]/g, _xmlEncoder));
+							return null;
+						case CDATA_SECTION_NODE:
+							if (requireWellFormed && n.data.indexOf("]]>") !== -1) throw new DOMException("The CDATASection data contains \"]]>\"", DOMExceptionName.InvalidStateError);
+							if (splitCDATASections) buf.push(g.CDATA_START, n.data.replace(/]]>/g, "]]]]><![CDATA[>"), g.CDATA_END);
+							else buf.push(g.CDATA_START, n.data, g.CDATA_END);
+							return null;
+						case COMMENT_NODE:
+							if (requireWellFormed) {
+								if (g.InvalidChar.test(n.data)) throw new DOMException("The comment node data contains characters outside the XML Char production", DOMExceptionName.InvalidStateError);
+								if (n.data.indexOf("--") !== -1 || n.data[n.data.length - 1] === "-") throw new DOMException("The comment node data contains \"--\" or ends with \"-\"", DOMExceptionName.InvalidStateError);
+							}
+							buf.push(g.COMMENT_START, n.data, g.COMMENT_END);
+							return null;
+						case DOCUMENT_TYPE_NODE:
+							var pubid = n.publicId;
+							var sysid = n.systemId;
+							if (requireWellFormed) {
+								if (!g.Name_exact.test(n.name)) throw new DOMException("The doctype name \"" + n.name + "\" is not a valid XML Name", DOMExceptionName.InvalidStateError);
+								if (pubid && !g.PubidLiteral_match.test(pubid)) throw new DOMException("DocumentType publicId is not a valid PubidLiteral", DOMExceptionName.InvalidStateError);
+								if (sysid && sysid !== "." && !g.SystemLiteral_match.test(sysid)) throw new DOMException("DocumentType systemId is not a valid SystemLiteral", DOMExceptionName.InvalidStateError);
+								if (n.internalSubset && n.internalSubset.indexOf("]>") !== -1) throw new DOMException("DocumentType internalSubset contains \"]>\"", DOMExceptionName.InvalidStateError);
+							}
+							buf.push(g.DOCTYPE_DECL_START, " ", n.name);
+							if (pubid) {
+								buf.push(" ", g.PUBLIC, " ", pubid);
+								if (sysid && sysid !== ".") buf.push(" ", sysid);
+							} else if (sysid && sysid !== ".") buf.push(" ", g.SYSTEM, " ", sysid);
+							if (n.internalSubset) buf.push(" [", n.internalSubset, "]");
+							buf.push(">");
+							return null;
+						case PROCESSING_INSTRUCTION_NODE:
+							if (requireWellFormed) {
+								if (!g.NCName_exact.test(n.target) || n.target.toLowerCase() === "xml") throw new DOMException("The processing instruction target \"" + n.target + "\" is not a valid XML NCName or is reserved", DOMExceptionName.InvalidStateError);
+								if (g.InvalidChar.test(n.data)) throw new DOMException("The ProcessingInstruction data contains characters outside the XML Char production", DOMExceptionName.InvalidStateError);
+								if (n.data.indexOf("?>") !== -1) throw new DOMException("The ProcessingInstruction data contains \"?>\"", DOMExceptionName.InvalidStateError);
+							}
+							buf.push("<?", n.target, " ", n.data, "?>");
+							return null;
+						case ENTITY_REFERENCE_NODE:
+							if (requireWellFormed && !g.Name_exact.test(n.nodeName)) throw new DOMException("The entity reference name \"" + n.nodeName + "\" is not a valid XML Name", DOMExceptionName.InvalidStateError);
+							buf.push("&", n.nodeName, ";");
+							return null;
+						default:
+							buf.push("??", n.nodeName);
+							return null;
+					}
+				},
+				exit: function(n, childCtx) {
+					if (childCtx && childCtx.tag) buf.push("</", childCtx.tag, ">");
+				}
+			});
+		}
+		/**
+		* Imports a node from a different document into `doc`, creating a new copy.
+		* Delegates to {@link walkDOM} for traversal. Each node in the subtree is shallow-cloned,
+		* stamped with `doc` as its `ownerDocument`, and detached (`parentNode` set to `null`).
+		* Children are imported recursively when `deep` is `true`; for {@link Attr} nodes `deep` is
+		* always forced to `true`
+		* because an attribute's value lives in a child text node.
+		*
+		* @param {Document} doc
+		* The document that will own the imported node.
+		* @param {Node} node
+		* The node to import.
+		* @param {boolean} deep
+		* If `true`, descendants are imported recursively.
+		* @returns {Node}
+		* The newly imported node, now owned by `doc`.
+		*/
+		function importNode(doc, node, deep) {
+			var destRoot;
+			walkDOM(node, null, { enter: function(srcNode, destParent) {
+				var destNode = srcNode.cloneNode(false);
+				destNode.ownerDocument = doc;
+				destNode.parentNode = null;
+				if (destParent === null) destRoot = destNode;
+				else destParent.appendChild(destNode);
+				return srcNode.nodeType === ATTRIBUTE_NODE || deep ? destNode : null;
+			} });
+			return destRoot;
+		}
+		/**
+		* Creates a copy of a node from an existing one.
+		*
+		* @param {Document} doc
+		* The Document object representing the document that the new node will belong to.
+		* @param {Node} node
+		* The node to clone.
+		* @param {boolean} deep
+		* If true, the contents of the node are recursively copied.
+		* If false, only the node itself (and its attributes, if it is an element) are copied.
+		* @returns {Node}
+		* Returns the newly created copy of the node.
+		* @throws {DOMException}
+		* May throw a DOMException if operations within setAttributeNode or appendChild (which are
+		* potentially invoked in this function) do not meet their specific constraints.
+		*/
+		function cloneNode(doc, node, deep) {
+			var destRoot;
+			walkDOM(node, null, { enter: function(srcNode, destParent) {
+				var destNode = new srcNode.constructor(PDC);
+				for (var n in srcNode) if (hasOwn(srcNode, n)) {
+					var v = srcNode[n];
+					if (typeof v != "object") {
+						if (v != destNode[n]) destNode[n] = v;
+					}
+				}
+				if (srcNode.childNodes) destNode.childNodes = new NodeList();
+				destNode.ownerDocument = doc;
+				var shouldDeep = deep;
+				switch (destNode.nodeType) {
+					case ELEMENT_NODE:
+						var attrs = srcNode.attributes;
+						var attrs2 = destNode.attributes = new NamedNodeMap();
+						var len = attrs.length;
+						attrs2._ownerElement = destNode;
+						for (var i = 0; i < len; i++) destNode.setAttributeNode(cloneNode(doc, attrs.item(i), true));
+						break;
+					case ATTRIBUTE_NODE: shouldDeep = true;
+				}
+				if (destParent !== null) destParent.appendChild(destNode);
+				else destRoot = destNode;
+				return shouldDeep ? destNode : null;
+			} });
+			return destRoot;
+		}
+		function __set__(object, key, value) {
+			object[key] = value;
+		}
+		function childrenRefresh(node) {
+			var ls = [];
+			var child = node.firstChild;
+			while (child) {
+				if (child.nodeType === ELEMENT_NODE) ls.push(child);
+				child = child.nextSibling;
+			}
+			return ls;
+		}
+		try {
+			if (Object.defineProperty) {
+				Object.defineProperty(LiveNodeList.prototype, "length", { get: function() {
+					_updateLiveList(this);
+					return this.$$length;
+				} });
+				/**
+				* The text content of this node and its descendants.
+				*
+				* For {@link Element} and {@link DocumentFragment} nodes, returns the concatenation of the
+				* `nodeValue` of every descendant text node, excluding processing instruction and comment
+				* nodes. For all other node types, returns `nodeValue`.
+				*
+				* Setting `textContent` on an element or document fragment replaces all child nodes with a
+				* single text node; on other nodes it sets `data`, `value`, and `nodeValue` directly.
+				*
+				* @type {string | null}
+				* @see {@link https://dom.spec.whatwg.org/#dom-node-textcontent}
+				*/
+				Object.defineProperty(Node.prototype, "textContent", {
+					get: function() {
+						if (this.nodeType === ELEMENT_NODE || this.nodeType === DOCUMENT_FRAGMENT_NODE) {
+							var buf = [];
+							walkDOM(this, null, { enter: function(n) {
+								if (n.nodeType === ELEMENT_NODE || n.nodeType === DOCUMENT_FRAGMENT_NODE) return true;
+								if (n.nodeType === PROCESSING_INSTRUCTION_NODE || n.nodeType === COMMENT_NODE) return null;
+								buf.push(n.nodeValue);
+							} });
+							return buf.join("");
+						}
+						return this.nodeValue;
+					},
+					set: function(data) {
+						switch (this.nodeType) {
+							case ELEMENT_NODE:
+							case DOCUMENT_FRAGMENT_NODE:
+								while (this.firstChild) this.removeChild(this.firstChild);
+								if (data || String(data)) this.appendChild(this.ownerDocument.createTextNode(data));
+								break;
+							default:
+								this.data = data;
+								this.value = data;
+								this.nodeValue = data;
+						}
+					}
+				});
+				Object.defineProperty(CharacterData.prototype, "data", {
+					get: function() {
+						return this._data != null ? this._data : "";
+					},
+					set: function(v) {
+						this._data = v;
+						this.length = typeof v === "string" ? v.length : 0;
+					}
+				});
+				Object.defineProperty(CharacterData.prototype, "nodeValue", {
+					get: function() {
+						return this.data;
+					},
+					set: function(v) {
+						this.data = v;
+					},
+					enumerable: true,
+					configurable: true
+				});
+				Object.defineProperty(Element.prototype, "children", { get: function() {
+					return new LiveNodeList(this, childrenRefresh);
+				} });
+				Object.defineProperty(Document.prototype, "children", { get: function() {
+					return new LiveNodeList(this, childrenRefresh);
+				} });
+				Object.defineProperty(DocumentFragment.prototype, "children", { get: function() {
+					return new LiveNodeList(this, childrenRefresh);
+				} });
+				__set__ = function(object, key, value) {
+					object["$$" + key] = value;
+				};
+			}
+		} catch (e) {}
+		exports._updateLiveList = _updateLiveList;
+		exports.Attr = Attr;
+		exports.CDATASection = CDATASection;
+		exports.CharacterData = CharacterData;
+		exports.Comment = Comment;
+		exports.Document = Document;
+		exports.DocumentFragment = DocumentFragment;
+		exports.DocumentType = DocumentType;
+		exports.DOMImplementation = DOMImplementation;
+		exports.Element = Element;
+		exports.Entity = Entity;
+		exports.EntityReference = EntityReference;
+		exports.LiveNodeList = LiveNodeList;
+		exports.NamedNodeMap = NamedNodeMap;
+		exports.Node = Node;
+		exports.NodeList = NodeList;
+		exports.Notation = Notation;
+		exports.Text = Text;
+		exports.ProcessingInstruction = ProcessingInstruction;
+		exports.walkDOM = walkDOM;
+		exports.XMLSerializer = XMLSerializer;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/entities.js
+	var require_entities = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var freeze = require_conventions().freeze;
+		/**
+		* The entities that are predefined in every XML document.
+		*
+		* @see https://www.w3.org/TR/2006/REC-xml11-20060816/#sec-predefined-ent W3C XML 1.1
+		* @see https://www.w3.org/TR/2008/REC-xml-20081126/#sec-predefined-ent W3C XML 1.0
+		* @see https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references#Predefined_entities_in_XML
+		*      Wikipedia
+		*/
+		exports.XML_ENTITIES = freeze({
+			amp: "&",
+			apos: "'",
+			gt: ">",
+			lt: "<",
+			quot: "\""
+		});
+		/**
+		* A map of all entities that are detected in an HTML document.
+		* They contain all entries from `XML_ENTITIES`.
+		*
+		* @see {@link XML_ENTITIES}
+		* @see {@link DOMParser.parseFromString}
+		* @see {@link DOMImplementation.prototype.createHTMLDocument}
+		* @see https://html.spec.whatwg.org/#named-character-references WHATWG HTML(5)
+		*      Spec
+		* @see https://html.spec.whatwg.org/entities.json JSON
+		* @see https://www.w3.org/TR/xml-entity-names/ W3C XML Entity Names
+		* @see https://www.w3.org/TR/html4/sgml/entities.html W3C HTML4/SGML
+		* @see https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references#Character_entity_references_in_HTML
+		*      Wikipedia (HTML)
+		* @see https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references#Entities_representing_special_characters_in_XHTML
+		*      Wikpedia (XHTML)
+		*/
+		exports.HTML_ENTITIES = freeze({
+			Aacute: "Á",
+			aacute: "á",
+			Abreve: "Ă",
+			abreve: "ă",
+			ac: "∾",
+			acd: "∿",
+			acE: "∾̳",
+			Acirc: "Â",
+			acirc: "â",
+			acute: "´",
+			Acy: "А",
+			acy: "а",
+			AElig: "Æ",
+			aelig: "æ",
+			af: "⁡",
+			Afr: "𝔄",
+			afr: "𝔞",
+			Agrave: "À",
+			agrave: "à",
+			alefsym: "ℵ",
+			aleph: "ℵ",
+			Alpha: "Α",
+			alpha: "α",
+			Amacr: "Ā",
+			amacr: "ā",
+			amalg: "⨿",
+			AMP: "&",
+			amp: "&",
+			And: "⩓",
+			and: "∧",
+			andand: "⩕",
+			andd: "⩜",
+			andslope: "⩘",
+			andv: "⩚",
+			ang: "∠",
+			ange: "⦤",
+			angle: "∠",
+			angmsd: "∡",
+			angmsdaa: "⦨",
+			angmsdab: "⦩",
+			angmsdac: "⦪",
+			angmsdad: "⦫",
+			angmsdae: "⦬",
+			angmsdaf: "⦭",
+			angmsdag: "⦮",
+			angmsdah: "⦯",
+			angrt: "∟",
+			angrtvb: "⊾",
+			angrtvbd: "⦝",
+			angsph: "∢",
+			angst: "Å",
+			angzarr: "⍼",
+			Aogon: "Ą",
+			aogon: "ą",
+			Aopf: "𝔸",
+			aopf: "𝕒",
+			ap: "≈",
+			apacir: "⩯",
+			apE: "⩰",
+			ape: "≊",
+			apid: "≋",
+			apos: "'",
+			ApplyFunction: "⁡",
+			approx: "≈",
+			approxeq: "≊",
+			Aring: "Å",
+			aring: "å",
+			Ascr: "𝒜",
+			ascr: "𝒶",
+			Assign: "≔",
+			ast: "*",
+			asymp: "≈",
+			asympeq: "≍",
+			Atilde: "Ã",
+			atilde: "ã",
+			Auml: "Ä",
+			auml: "ä",
+			awconint: "∳",
+			awint: "⨑",
+			backcong: "≌",
+			backepsilon: "϶",
+			backprime: "‵",
+			backsim: "∽",
+			backsimeq: "⋍",
+			Backslash: "∖",
+			Barv: "⫧",
+			barvee: "⊽",
+			Barwed: "⌆",
+			barwed: "⌅",
+			barwedge: "⌅",
+			bbrk: "⎵",
+			bbrktbrk: "⎶",
+			bcong: "≌",
+			Bcy: "Б",
+			bcy: "б",
+			bdquo: "„",
+			becaus: "∵",
+			Because: "∵",
+			because: "∵",
+			bemptyv: "⦰",
+			bepsi: "϶",
+			bernou: "ℬ",
+			Bernoullis: "ℬ",
+			Beta: "Β",
+			beta: "β",
+			beth: "ℶ",
+			between: "≬",
+			Bfr: "𝔅",
+			bfr: "𝔟",
+			bigcap: "⋂",
+			bigcirc: "◯",
+			bigcup: "⋃",
+			bigodot: "⨀",
+			bigoplus: "⨁",
+			bigotimes: "⨂",
+			bigsqcup: "⨆",
+			bigstar: "★",
+			bigtriangledown: "▽",
+			bigtriangleup: "△",
+			biguplus: "⨄",
+			bigvee: "⋁",
+			bigwedge: "⋀",
+			bkarow: "⤍",
+			blacklozenge: "⧫",
+			blacksquare: "▪",
+			blacktriangle: "▴",
+			blacktriangledown: "▾",
+			blacktriangleleft: "◂",
+			blacktriangleright: "▸",
+			blank: "␣",
+			blk12: "▒",
+			blk14: "░",
+			blk34: "▓",
+			block: "█",
+			bne: "=⃥",
+			bnequiv: "≡⃥",
+			bNot: "⫭",
+			bnot: "⌐",
+			Bopf: "𝔹",
+			bopf: "𝕓",
+			bot: "⊥",
+			bottom: "⊥",
+			bowtie: "⋈",
+			boxbox: "⧉",
+			boxDL: "╗",
+			boxDl: "╖",
+			boxdL: "╕",
+			boxdl: "┐",
+			boxDR: "╔",
+			boxDr: "╓",
+			boxdR: "╒",
+			boxdr: "┌",
+			boxH: "═",
+			boxh: "─",
+			boxHD: "╦",
+			boxHd: "╤",
+			boxhD: "╥",
+			boxhd: "┬",
+			boxHU: "╩",
+			boxHu: "╧",
+			boxhU: "╨",
+			boxhu: "┴",
+			boxminus: "⊟",
+			boxplus: "⊞",
+			boxtimes: "⊠",
+			boxUL: "╝",
+			boxUl: "╜",
+			boxuL: "╛",
+			boxul: "┘",
+			boxUR: "╚",
+			boxUr: "╙",
+			boxuR: "╘",
+			boxur: "└",
+			boxV: "║",
+			boxv: "│",
+			boxVH: "╬",
+			boxVh: "╫",
+			boxvH: "╪",
+			boxvh: "┼",
+			boxVL: "╣",
+			boxVl: "╢",
+			boxvL: "╡",
+			boxvl: "┤",
+			boxVR: "╠",
+			boxVr: "╟",
+			boxvR: "╞",
+			boxvr: "├",
+			bprime: "‵",
+			Breve: "˘",
+			breve: "˘",
+			brvbar: "¦",
+			Bscr: "ℬ",
+			bscr: "𝒷",
+			bsemi: "⁏",
+			bsim: "∽",
+			bsime: "⋍",
+			bsol: "\\",
+			bsolb: "⧅",
+			bsolhsub: "⟈",
+			bull: "•",
+			bullet: "•",
+			bump: "≎",
+			bumpE: "⪮",
+			bumpe: "≏",
+			Bumpeq: "≎",
+			bumpeq: "≏",
+			Cacute: "Ć",
+			cacute: "ć",
+			Cap: "⋒",
+			cap: "∩",
+			capand: "⩄",
+			capbrcup: "⩉",
+			capcap: "⩋",
+			capcup: "⩇",
+			capdot: "⩀",
+			CapitalDifferentialD: "ⅅ",
+			caps: "∩︀",
+			caret: "⁁",
+			caron: "ˇ",
+			Cayleys: "ℭ",
+			ccaps: "⩍",
+			Ccaron: "Č",
+			ccaron: "č",
+			Ccedil: "Ç",
+			ccedil: "ç",
+			Ccirc: "Ĉ",
+			ccirc: "ĉ",
+			Cconint: "∰",
+			ccups: "⩌",
+			ccupssm: "⩐",
+			Cdot: "Ċ",
+			cdot: "ċ",
+			cedil: "¸",
+			Cedilla: "¸",
+			cemptyv: "⦲",
+			cent: "¢",
+			CenterDot: "·",
+			centerdot: "·",
+			Cfr: "ℭ",
+			cfr: "𝔠",
+			CHcy: "Ч",
+			chcy: "ч",
+			check: "✓",
+			checkmark: "✓",
+			Chi: "Χ",
+			chi: "χ",
+			cir: "○",
+			circ: "ˆ",
+			circeq: "≗",
+			circlearrowleft: "↺",
+			circlearrowright: "↻",
+			circledast: "⊛",
+			circledcirc: "⊚",
+			circleddash: "⊝",
+			CircleDot: "⊙",
+			circledR: "®",
+			circledS: "Ⓢ",
+			CircleMinus: "⊖",
+			CirclePlus: "⊕",
+			CircleTimes: "⊗",
+			cirE: "⧃",
+			cire: "≗",
+			cirfnint: "⨐",
+			cirmid: "⫯",
+			cirscir: "⧂",
+			ClockwiseContourIntegral: "∲",
+			CloseCurlyDoubleQuote: "”",
+			CloseCurlyQuote: "’",
+			clubs: "♣",
+			clubsuit: "♣",
+			Colon: "∷",
+			colon: ":",
+			Colone: "⩴",
+			colone: "≔",
+			coloneq: "≔",
+			comma: ",",
+			commat: "@",
+			comp: "∁",
+			compfn: "∘",
+			complement: "∁",
+			complexes: "ℂ",
+			cong: "≅",
+			congdot: "⩭",
+			Congruent: "≡",
+			Conint: "∯",
+			conint: "∮",
+			ContourIntegral: "∮",
+			Copf: "ℂ",
+			copf: "𝕔",
+			coprod: "∐",
+			Coproduct: "∐",
+			COPY: "©",
+			copy: "©",
+			copysr: "℗",
+			CounterClockwiseContourIntegral: "∳",
+			crarr: "↵",
+			Cross: "⨯",
+			cross: "✗",
+			Cscr: "𝒞",
+			cscr: "𝒸",
+			csub: "⫏",
+			csube: "⫑",
+			csup: "⫐",
+			csupe: "⫒",
+			ctdot: "⋯",
+			cudarrl: "⤸",
+			cudarrr: "⤵",
+			cuepr: "⋞",
+			cuesc: "⋟",
+			cularr: "↶",
+			cularrp: "⤽",
+			Cup: "⋓",
+			cup: "∪",
+			cupbrcap: "⩈",
+			CupCap: "≍",
+			cupcap: "⩆",
+			cupcup: "⩊",
+			cupdot: "⊍",
+			cupor: "⩅",
+			cups: "∪︀",
+			curarr: "↷",
+			curarrm: "⤼",
+			curlyeqprec: "⋞",
+			curlyeqsucc: "⋟",
+			curlyvee: "⋎",
+			curlywedge: "⋏",
+			curren: "¤",
+			curvearrowleft: "↶",
+			curvearrowright: "↷",
+			cuvee: "⋎",
+			cuwed: "⋏",
+			cwconint: "∲",
+			cwint: "∱",
+			cylcty: "⌭",
+			Dagger: "‡",
+			dagger: "†",
+			daleth: "ℸ",
+			Darr: "↡",
+			dArr: "⇓",
+			darr: "↓",
+			dash: "‐",
+			Dashv: "⫤",
+			dashv: "⊣",
+			dbkarow: "⤏",
+			dblac: "˝",
+			Dcaron: "Ď",
+			dcaron: "ď",
+			Dcy: "Д",
+			dcy: "д",
+			DD: "ⅅ",
+			dd: "ⅆ",
+			ddagger: "‡",
+			ddarr: "⇊",
+			DDotrahd: "⤑",
+			ddotseq: "⩷",
+			deg: "°",
+			Del: "∇",
+			Delta: "Δ",
+			delta: "δ",
+			demptyv: "⦱",
+			dfisht: "⥿",
+			Dfr: "𝔇",
+			dfr: "𝔡",
+			dHar: "⥥",
+			dharl: "⇃",
+			dharr: "⇂",
+			DiacriticalAcute: "´",
+			DiacriticalDot: "˙",
+			DiacriticalDoubleAcute: "˝",
+			DiacriticalGrave: "`",
+			DiacriticalTilde: "˜",
+			diam: "⋄",
+			Diamond: "⋄",
+			diamond: "⋄",
+			diamondsuit: "♦",
+			diams: "♦",
+			die: "¨",
+			DifferentialD: "ⅆ",
+			digamma: "ϝ",
+			disin: "⋲",
+			div: "÷",
+			divide: "÷",
+			divideontimes: "⋇",
+			divonx: "⋇",
+			DJcy: "Ђ",
+			djcy: "ђ",
+			dlcorn: "⌞",
+			dlcrop: "⌍",
+			dollar: "$",
+			Dopf: "𝔻",
+			dopf: "𝕕",
+			Dot: "¨",
+			dot: "˙",
+			DotDot: "⃜",
+			doteq: "≐",
+			doteqdot: "≑",
+			DotEqual: "≐",
+			dotminus: "∸",
+			dotplus: "∔",
+			dotsquare: "⊡",
+			doublebarwedge: "⌆",
+			DoubleContourIntegral: "∯",
+			DoubleDot: "¨",
+			DoubleDownArrow: "⇓",
+			DoubleLeftArrow: "⇐",
+			DoubleLeftRightArrow: "⇔",
+			DoubleLeftTee: "⫤",
+			DoubleLongLeftArrow: "⟸",
+			DoubleLongLeftRightArrow: "⟺",
+			DoubleLongRightArrow: "⟹",
+			DoubleRightArrow: "⇒",
+			DoubleRightTee: "⊨",
+			DoubleUpArrow: "⇑",
+			DoubleUpDownArrow: "⇕",
+			DoubleVerticalBar: "∥",
+			DownArrow: "↓",
+			Downarrow: "⇓",
+			downarrow: "↓",
+			DownArrowBar: "⤓",
+			DownArrowUpArrow: "⇵",
+			DownBreve: "̑",
+			downdownarrows: "⇊",
+			downharpoonleft: "⇃",
+			downharpoonright: "⇂",
+			DownLeftRightVector: "⥐",
+			DownLeftTeeVector: "⥞",
+			DownLeftVector: "↽",
+			DownLeftVectorBar: "⥖",
+			DownRightTeeVector: "⥟",
+			DownRightVector: "⇁",
+			DownRightVectorBar: "⥗",
+			DownTee: "⊤",
+			DownTeeArrow: "↧",
+			drbkarow: "⤐",
+			drcorn: "⌟",
+			drcrop: "⌌",
+			Dscr: "𝒟",
+			dscr: "𝒹",
+			DScy: "Ѕ",
+			dscy: "ѕ",
+			dsol: "⧶",
+			Dstrok: "Đ",
+			dstrok: "đ",
+			dtdot: "⋱",
+			dtri: "▿",
+			dtrif: "▾",
+			duarr: "⇵",
+			duhar: "⥯",
+			dwangle: "⦦",
+			DZcy: "Џ",
+			dzcy: "џ",
+			dzigrarr: "⟿",
+			Eacute: "É",
+			eacute: "é",
+			easter: "⩮",
+			Ecaron: "Ě",
+			ecaron: "ě",
+			ecir: "≖",
+			Ecirc: "Ê",
+			ecirc: "ê",
+			ecolon: "≕",
+			Ecy: "Э",
+			ecy: "э",
+			eDDot: "⩷",
+			Edot: "Ė",
+			eDot: "≑",
+			edot: "ė",
+			ee: "ⅇ",
+			efDot: "≒",
+			Efr: "𝔈",
+			efr: "𝔢",
+			eg: "⪚",
+			Egrave: "È",
+			egrave: "è",
+			egs: "⪖",
+			egsdot: "⪘",
+			el: "⪙",
+			Element: "∈",
+			elinters: "⏧",
+			ell: "ℓ",
+			els: "⪕",
+			elsdot: "⪗",
+			Emacr: "Ē",
+			emacr: "ē",
+			empty: "∅",
+			emptyset: "∅",
+			EmptySmallSquare: "◻",
+			emptyv: "∅",
+			EmptyVerySmallSquare: "▫",
+			emsp: " ",
+			emsp13: " ",
+			emsp14: " ",
+			ENG: "Ŋ",
+			eng: "ŋ",
+			ensp: " ",
+			Eogon: "Ę",
+			eogon: "ę",
+			Eopf: "𝔼",
+			eopf: "𝕖",
+			epar: "⋕",
+			eparsl: "⧣",
+			eplus: "⩱",
+			epsi: "ε",
+			Epsilon: "Ε",
+			epsilon: "ε",
+			epsiv: "ϵ",
+			eqcirc: "≖",
+			eqcolon: "≕",
+			eqsim: "≂",
+			eqslantgtr: "⪖",
+			eqslantless: "⪕",
+			Equal: "⩵",
+			equals: "=",
+			EqualTilde: "≂",
+			equest: "≟",
+			Equilibrium: "⇌",
+			equiv: "≡",
+			equivDD: "⩸",
+			eqvparsl: "⧥",
+			erarr: "⥱",
+			erDot: "≓",
+			Escr: "ℰ",
+			escr: "ℯ",
+			esdot: "≐",
+			Esim: "⩳",
+			esim: "≂",
+			Eta: "Η",
+			eta: "η",
+			ETH: "Ð",
+			eth: "ð",
+			Euml: "Ë",
+			euml: "ë",
+			euro: "€",
+			excl: "!",
+			exist: "∃",
+			Exists: "∃",
+			expectation: "ℰ",
+			ExponentialE: "ⅇ",
+			exponentiale: "ⅇ",
+			fallingdotseq: "≒",
+			Fcy: "Ф",
+			fcy: "ф",
+			female: "♀",
+			ffilig: "ﬃ",
+			fflig: "ﬀ",
+			ffllig: "ﬄ",
+			Ffr: "𝔉",
+			ffr: "𝔣",
+			filig: "ﬁ",
+			FilledSmallSquare: "◼",
+			FilledVerySmallSquare: "▪",
+			fjlig: "fj",
+			flat: "♭",
+			fllig: "ﬂ",
+			fltns: "▱",
+			fnof: "ƒ",
+			Fopf: "𝔽",
+			fopf: "𝕗",
+			ForAll: "∀",
+			forall: "∀",
+			fork: "⋔",
+			forkv: "⫙",
+			Fouriertrf: "ℱ",
+			fpartint: "⨍",
+			frac12: "½",
+			frac13: "⅓",
+			frac14: "¼",
+			frac15: "⅕",
+			frac16: "⅙",
+			frac18: "⅛",
+			frac23: "⅔",
+			frac25: "⅖",
+			frac34: "¾",
+			frac35: "⅗",
+			frac38: "⅜",
+			frac45: "⅘",
+			frac56: "⅚",
+			frac58: "⅝",
+			frac78: "⅞",
+			frasl: "⁄",
+			frown: "⌢",
+			Fscr: "ℱ",
+			fscr: "𝒻",
+			gacute: "ǵ",
+			Gamma: "Γ",
+			gamma: "γ",
+			Gammad: "Ϝ",
+			gammad: "ϝ",
+			gap: "⪆",
+			Gbreve: "Ğ",
+			gbreve: "ğ",
+			Gcedil: "Ģ",
+			Gcirc: "Ĝ",
+			gcirc: "ĝ",
+			Gcy: "Г",
+			gcy: "г",
+			Gdot: "Ġ",
+			gdot: "ġ",
+			gE: "≧",
+			ge: "≥",
+			gEl: "⪌",
+			gel: "⋛",
+			geq: "≥",
+			geqq: "≧",
+			geqslant: "⩾",
+			ges: "⩾",
+			gescc: "⪩",
+			gesdot: "⪀",
+			gesdoto: "⪂",
+			gesdotol: "⪄",
+			gesl: "⋛︀",
+			gesles: "⪔",
+			Gfr: "𝔊",
+			gfr: "𝔤",
+			Gg: "⋙",
+			gg: "≫",
+			ggg: "⋙",
+			gimel: "ℷ",
+			GJcy: "Ѓ",
+			gjcy: "ѓ",
+			gl: "≷",
+			gla: "⪥",
+			glE: "⪒",
+			glj: "⪤",
+			gnap: "⪊",
+			gnapprox: "⪊",
+			gnE: "≩",
+			gne: "⪈",
+			gneq: "⪈",
+			gneqq: "≩",
+			gnsim: "⋧",
+			Gopf: "𝔾",
+			gopf: "𝕘",
+			grave: "`",
+			GreaterEqual: "≥",
+			GreaterEqualLess: "⋛",
+			GreaterFullEqual: "≧",
+			GreaterGreater: "⪢",
+			GreaterLess: "≷",
+			GreaterSlantEqual: "⩾",
+			GreaterTilde: "≳",
+			Gscr: "𝒢",
+			gscr: "ℊ",
+			gsim: "≳",
+			gsime: "⪎",
+			gsiml: "⪐",
+			Gt: "≫",
+			GT: ">",
+			gt: ">",
+			gtcc: "⪧",
+			gtcir: "⩺",
+			gtdot: "⋗",
+			gtlPar: "⦕",
+			gtquest: "⩼",
+			gtrapprox: "⪆",
+			gtrarr: "⥸",
+			gtrdot: "⋗",
+			gtreqless: "⋛",
+			gtreqqless: "⪌",
+			gtrless: "≷",
+			gtrsim: "≳",
+			gvertneqq: "≩︀",
+			gvnE: "≩︀",
+			Hacek: "ˇ",
+			hairsp: " ",
+			half: "½",
+			hamilt: "ℋ",
+			HARDcy: "Ъ",
+			hardcy: "ъ",
+			hArr: "⇔",
+			harr: "↔",
+			harrcir: "⥈",
+			harrw: "↭",
+			Hat: "^",
+			hbar: "ℏ",
+			Hcirc: "Ĥ",
+			hcirc: "ĥ",
+			hearts: "♥",
+			heartsuit: "♥",
+			hellip: "…",
+			hercon: "⊹",
+			Hfr: "ℌ",
+			hfr: "𝔥",
+			HilbertSpace: "ℋ",
+			hksearow: "⤥",
+			hkswarow: "⤦",
+			hoarr: "⇿",
+			homtht: "∻",
+			hookleftarrow: "↩",
+			hookrightarrow: "↪",
+			Hopf: "ℍ",
+			hopf: "𝕙",
+			horbar: "―",
+			HorizontalLine: "─",
+			Hscr: "ℋ",
+			hscr: "𝒽",
+			hslash: "ℏ",
+			Hstrok: "Ħ",
+			hstrok: "ħ",
+			HumpDownHump: "≎",
+			HumpEqual: "≏",
+			hybull: "⁃",
+			hyphen: "‐",
+			Iacute: "Í",
+			iacute: "í",
+			ic: "⁣",
+			Icirc: "Î",
+			icirc: "î",
+			Icy: "И",
+			icy: "и",
+			Idot: "İ",
+			IEcy: "Е",
+			iecy: "е",
+			iexcl: "¡",
+			iff: "⇔",
+			Ifr: "ℑ",
+			ifr: "𝔦",
+			Igrave: "Ì",
+			igrave: "ì",
+			ii: "ⅈ",
+			iiiint: "⨌",
+			iiint: "∭",
+			iinfin: "⧜",
+			iiota: "℩",
+			IJlig: "Ĳ",
+			ijlig: "ĳ",
+			Im: "ℑ",
+			Imacr: "Ī",
+			imacr: "ī",
+			image: "ℑ",
+			ImaginaryI: "ⅈ",
+			imagline: "ℐ",
+			imagpart: "ℑ",
+			imath: "ı",
+			imof: "⊷",
+			imped: "Ƶ",
+			Implies: "⇒",
+			in: "∈",
+			incare: "℅",
+			infin: "∞",
+			infintie: "⧝",
+			inodot: "ı",
+			Int: "∬",
+			int: "∫",
+			intcal: "⊺",
+			integers: "ℤ",
+			Integral: "∫",
+			intercal: "⊺",
+			Intersection: "⋂",
+			intlarhk: "⨗",
+			intprod: "⨼",
+			InvisibleComma: "⁣",
+			InvisibleTimes: "⁢",
+			IOcy: "Ё",
+			iocy: "ё",
+			Iogon: "Į",
+			iogon: "į",
+			Iopf: "𝕀",
+			iopf: "𝕚",
+			Iota: "Ι",
+			iota: "ι",
+			iprod: "⨼",
+			iquest: "¿",
+			Iscr: "ℐ",
+			iscr: "𝒾",
+			isin: "∈",
+			isindot: "⋵",
+			isinE: "⋹",
+			isins: "⋴",
+			isinsv: "⋳",
+			isinv: "∈",
+			it: "⁢",
+			Itilde: "Ĩ",
+			itilde: "ĩ",
+			Iukcy: "І",
+			iukcy: "і",
+			Iuml: "Ï",
+			iuml: "ï",
+			Jcirc: "Ĵ",
+			jcirc: "ĵ",
+			Jcy: "Й",
+			jcy: "й",
+			Jfr: "𝔍",
+			jfr: "𝔧",
+			jmath: "ȷ",
+			Jopf: "𝕁",
+			jopf: "𝕛",
+			Jscr: "𝒥",
+			jscr: "𝒿",
+			Jsercy: "Ј",
+			jsercy: "ј",
+			Jukcy: "Є",
+			jukcy: "є",
+			Kappa: "Κ",
+			kappa: "κ",
+			kappav: "ϰ",
+			Kcedil: "Ķ",
+			kcedil: "ķ",
+			Kcy: "К",
+			kcy: "к",
+			Kfr: "𝔎",
+			kfr: "𝔨",
+			kgreen: "ĸ",
+			KHcy: "Х",
+			khcy: "х",
+			KJcy: "Ќ",
+			kjcy: "ќ",
+			Kopf: "𝕂",
+			kopf: "𝕜",
+			Kscr: "𝒦",
+			kscr: "𝓀",
+			lAarr: "⇚",
+			Lacute: "Ĺ",
+			lacute: "ĺ",
+			laemptyv: "⦴",
+			lagran: "ℒ",
+			Lambda: "Λ",
+			lambda: "λ",
+			Lang: "⟪",
+			lang: "⟨",
+			langd: "⦑",
+			langle: "⟨",
+			lap: "⪅",
+			Laplacetrf: "ℒ",
+			laquo: "«",
+			Larr: "↞",
+			lArr: "⇐",
+			larr: "←",
+			larrb: "⇤",
+			larrbfs: "⤟",
+			larrfs: "⤝",
+			larrhk: "↩",
+			larrlp: "↫",
+			larrpl: "⤹",
+			larrsim: "⥳",
+			larrtl: "↢",
+			lat: "⪫",
+			lAtail: "⤛",
+			latail: "⤙",
+			late: "⪭",
+			lates: "⪭︀",
+			lBarr: "⤎",
+			lbarr: "⤌",
+			lbbrk: "❲",
+			lbrace: "{",
+			lbrack: "[",
+			lbrke: "⦋",
+			lbrksld: "⦏",
+			lbrkslu: "⦍",
+			Lcaron: "Ľ",
+			lcaron: "ľ",
+			Lcedil: "Ļ",
+			lcedil: "ļ",
+			lceil: "⌈",
+			lcub: "{",
+			Lcy: "Л",
+			lcy: "л",
+			ldca: "⤶",
+			ldquo: "“",
+			ldquor: "„",
+			ldrdhar: "⥧",
+			ldrushar: "⥋",
+			ldsh: "↲",
+			lE: "≦",
+			le: "≤",
+			LeftAngleBracket: "⟨",
+			LeftArrow: "←",
+			Leftarrow: "⇐",
+			leftarrow: "←",
+			LeftArrowBar: "⇤",
+			LeftArrowRightArrow: "⇆",
+			leftarrowtail: "↢",
+			LeftCeiling: "⌈",
+			LeftDoubleBracket: "⟦",
+			LeftDownTeeVector: "⥡",
+			LeftDownVector: "⇃",
+			LeftDownVectorBar: "⥙",
+			LeftFloor: "⌊",
+			leftharpoondown: "↽",
+			leftharpoonup: "↼",
+			leftleftarrows: "⇇",
+			LeftRightArrow: "↔",
+			Leftrightarrow: "⇔",
+			leftrightarrow: "↔",
+			leftrightarrows: "⇆",
+			leftrightharpoons: "⇋",
+			leftrightsquigarrow: "↭",
+			LeftRightVector: "⥎",
+			LeftTee: "⊣",
+			LeftTeeArrow: "↤",
+			LeftTeeVector: "⥚",
+			leftthreetimes: "⋋",
+			LeftTriangle: "⊲",
+			LeftTriangleBar: "⧏",
+			LeftTriangleEqual: "⊴",
+			LeftUpDownVector: "⥑",
+			LeftUpTeeVector: "⥠",
+			LeftUpVector: "↿",
+			LeftUpVectorBar: "⥘",
+			LeftVector: "↼",
+			LeftVectorBar: "⥒",
+			lEg: "⪋",
+			leg: "⋚",
+			leq: "≤",
+			leqq: "≦",
+			leqslant: "⩽",
+			les: "⩽",
+			lescc: "⪨",
+			lesdot: "⩿",
+			lesdoto: "⪁",
+			lesdotor: "⪃",
+			lesg: "⋚︀",
+			lesges: "⪓",
+			lessapprox: "⪅",
+			lessdot: "⋖",
+			lesseqgtr: "⋚",
+			lesseqqgtr: "⪋",
+			LessEqualGreater: "⋚",
+			LessFullEqual: "≦",
+			LessGreater: "≶",
+			lessgtr: "≶",
+			LessLess: "⪡",
+			lesssim: "≲",
+			LessSlantEqual: "⩽",
+			LessTilde: "≲",
+			lfisht: "⥼",
+			lfloor: "⌊",
+			Lfr: "𝔏",
+			lfr: "𝔩",
+			lg: "≶",
+			lgE: "⪑",
+			lHar: "⥢",
+			lhard: "↽",
+			lharu: "↼",
+			lharul: "⥪",
+			lhblk: "▄",
+			LJcy: "Љ",
+			ljcy: "љ",
+			Ll: "⋘",
+			ll: "≪",
+			llarr: "⇇",
+			llcorner: "⌞",
+			Lleftarrow: "⇚",
+			llhard: "⥫",
+			lltri: "◺",
+			Lmidot: "Ŀ",
+			lmidot: "ŀ",
+			lmoust: "⎰",
+			lmoustache: "⎰",
+			lnap: "⪉",
+			lnapprox: "⪉",
+			lnE: "≨",
+			lne: "⪇",
+			lneq: "⪇",
+			lneqq: "≨",
+			lnsim: "⋦",
+			loang: "⟬",
+			loarr: "⇽",
+			lobrk: "⟦",
+			LongLeftArrow: "⟵",
+			Longleftarrow: "⟸",
+			longleftarrow: "⟵",
+			LongLeftRightArrow: "⟷",
+			Longleftrightarrow: "⟺",
+			longleftrightarrow: "⟷",
+			longmapsto: "⟼",
+			LongRightArrow: "⟶",
+			Longrightarrow: "⟹",
+			longrightarrow: "⟶",
+			looparrowleft: "↫",
+			looparrowright: "↬",
+			lopar: "⦅",
+			Lopf: "𝕃",
+			lopf: "𝕝",
+			loplus: "⨭",
+			lotimes: "⨴",
+			lowast: "∗",
+			lowbar: "_",
+			LowerLeftArrow: "↙",
+			LowerRightArrow: "↘",
+			loz: "◊",
+			lozenge: "◊",
+			lozf: "⧫",
+			lpar: "(",
+			lparlt: "⦓",
+			lrarr: "⇆",
+			lrcorner: "⌟",
+			lrhar: "⇋",
+			lrhard: "⥭",
+			lrm: "‎",
+			lrtri: "⊿",
+			lsaquo: "‹",
+			Lscr: "ℒ",
+			lscr: "𝓁",
+			Lsh: "↰",
+			lsh: "↰",
+			lsim: "≲",
+			lsime: "⪍",
+			lsimg: "⪏",
+			lsqb: "[",
+			lsquo: "‘",
+			lsquor: "‚",
+			Lstrok: "Ł",
+			lstrok: "ł",
+			Lt: "≪",
+			LT: "<",
+			lt: "<",
+			ltcc: "⪦",
+			ltcir: "⩹",
+			ltdot: "⋖",
+			lthree: "⋋",
+			ltimes: "⋉",
+			ltlarr: "⥶",
+			ltquest: "⩻",
+			ltri: "◃",
+			ltrie: "⊴",
+			ltrif: "◂",
+			ltrPar: "⦖",
+			lurdshar: "⥊",
+			luruhar: "⥦",
+			lvertneqq: "≨︀",
+			lvnE: "≨︀",
+			macr: "¯",
+			male: "♂",
+			malt: "✠",
+			maltese: "✠",
+			Map: "⤅",
+			map: "↦",
+			mapsto: "↦",
+			mapstodown: "↧",
+			mapstoleft: "↤",
+			mapstoup: "↥",
+			marker: "▮",
+			mcomma: "⨩",
+			Mcy: "М",
+			mcy: "м",
+			mdash: "—",
+			mDDot: "∺",
+			measuredangle: "∡",
+			MediumSpace: " ",
+			Mellintrf: "ℳ",
+			Mfr: "𝔐",
+			mfr: "𝔪",
+			mho: "℧",
+			micro: "µ",
+			mid: "∣",
+			midast: "*",
+			midcir: "⫰",
+			middot: "·",
+			minus: "−",
+			minusb: "⊟",
+			minusd: "∸",
+			minusdu: "⨪",
+			MinusPlus: "∓",
+			mlcp: "⫛",
+			mldr: "…",
+			mnplus: "∓",
+			models: "⊧",
+			Mopf: "𝕄",
+			mopf: "𝕞",
+			mp: "∓",
+			Mscr: "ℳ",
+			mscr: "𝓂",
+			mstpos: "∾",
+			Mu: "Μ",
+			mu: "μ",
+			multimap: "⊸",
+			mumap: "⊸",
+			nabla: "∇",
+			Nacute: "Ń",
+			nacute: "ń",
+			nang: "∠⃒",
+			nap: "≉",
+			napE: "⩰̸",
+			napid: "≋̸",
+			napos: "ŉ",
+			napprox: "≉",
+			natur: "♮",
+			natural: "♮",
+			naturals: "ℕ",
+			nbsp: "\xA0",
+			nbump: "≎̸",
+			nbumpe: "≏̸",
+			ncap: "⩃",
+			Ncaron: "Ň",
+			ncaron: "ň",
+			Ncedil: "Ņ",
+			ncedil: "ņ",
+			ncong: "≇",
+			ncongdot: "⩭̸",
+			ncup: "⩂",
+			Ncy: "Н",
+			ncy: "н",
+			ndash: "–",
+			ne: "≠",
+			nearhk: "⤤",
+			neArr: "⇗",
+			nearr: "↗",
+			nearrow: "↗",
+			nedot: "≐̸",
+			NegativeMediumSpace: "​",
+			NegativeThickSpace: "​",
+			NegativeThinSpace: "​",
+			NegativeVeryThinSpace: "​",
+			nequiv: "≢",
+			nesear: "⤨",
+			nesim: "≂̸",
+			NestedGreaterGreater: "≫",
+			NestedLessLess: "≪",
+			NewLine: "\n",
+			nexist: "∄",
+			nexists: "∄",
+			Nfr: "𝔑",
+			nfr: "𝔫",
+			ngE: "≧̸",
+			nge: "≱",
+			ngeq: "≱",
+			ngeqq: "≧̸",
+			ngeqslant: "⩾̸",
+			nges: "⩾̸",
+			nGg: "⋙̸",
+			ngsim: "≵",
+			nGt: "≫⃒",
+			ngt: "≯",
+			ngtr: "≯",
+			nGtv: "≫̸",
+			nhArr: "⇎",
+			nharr: "↮",
+			nhpar: "⫲",
+			ni: "∋",
+			nis: "⋼",
+			nisd: "⋺",
+			niv: "∋",
+			NJcy: "Њ",
+			njcy: "њ",
+			nlArr: "⇍",
+			nlarr: "↚",
+			nldr: "‥",
+			nlE: "≦̸",
+			nle: "≰",
+			nLeftarrow: "⇍",
+			nleftarrow: "↚",
+			nLeftrightarrow: "⇎",
+			nleftrightarrow: "↮",
+			nleq: "≰",
+			nleqq: "≦̸",
+			nleqslant: "⩽̸",
+			nles: "⩽̸",
+			nless: "≮",
+			nLl: "⋘̸",
+			nlsim: "≴",
+			nLt: "≪⃒",
+			nlt: "≮",
+			nltri: "⋪",
+			nltrie: "⋬",
+			nLtv: "≪̸",
+			nmid: "∤",
+			NoBreak: "⁠",
+			NonBreakingSpace: "\xA0",
+			Nopf: "ℕ",
+			nopf: "𝕟",
+			Not: "⫬",
+			not: "¬",
+			NotCongruent: "≢",
+			NotCupCap: "≭",
+			NotDoubleVerticalBar: "∦",
+			NotElement: "∉",
+			NotEqual: "≠",
+			NotEqualTilde: "≂̸",
+			NotExists: "∄",
+			NotGreater: "≯",
+			NotGreaterEqual: "≱",
+			NotGreaterFullEqual: "≧̸",
+			NotGreaterGreater: "≫̸",
+			NotGreaterLess: "≹",
+			NotGreaterSlantEqual: "⩾̸",
+			NotGreaterTilde: "≵",
+			NotHumpDownHump: "≎̸",
+			NotHumpEqual: "≏̸",
+			notin: "∉",
+			notindot: "⋵̸",
+			notinE: "⋹̸",
+			notinva: "∉",
+			notinvb: "⋷",
+			notinvc: "⋶",
+			NotLeftTriangle: "⋪",
+			NotLeftTriangleBar: "⧏̸",
+			NotLeftTriangleEqual: "⋬",
+			NotLess: "≮",
+			NotLessEqual: "≰",
+			NotLessGreater: "≸",
+			NotLessLess: "≪̸",
+			NotLessSlantEqual: "⩽̸",
+			NotLessTilde: "≴",
+			NotNestedGreaterGreater: "⪢̸",
+			NotNestedLessLess: "⪡̸",
+			notni: "∌",
+			notniva: "∌",
+			notnivb: "⋾",
+			notnivc: "⋽",
+			NotPrecedes: "⊀",
+			NotPrecedesEqual: "⪯̸",
+			NotPrecedesSlantEqual: "⋠",
+			NotReverseElement: "∌",
+			NotRightTriangle: "⋫",
+			NotRightTriangleBar: "⧐̸",
+			NotRightTriangleEqual: "⋭",
+			NotSquareSubset: "⊏̸",
+			NotSquareSubsetEqual: "⋢",
+			NotSquareSuperset: "⊐̸",
+			NotSquareSupersetEqual: "⋣",
+			NotSubset: "⊂⃒",
+			NotSubsetEqual: "⊈",
+			NotSucceeds: "⊁",
+			NotSucceedsEqual: "⪰̸",
+			NotSucceedsSlantEqual: "⋡",
+			NotSucceedsTilde: "≿̸",
+			NotSuperset: "⊃⃒",
+			NotSupersetEqual: "⊉",
+			NotTilde: "≁",
+			NotTildeEqual: "≄",
+			NotTildeFullEqual: "≇",
+			NotTildeTilde: "≉",
+			NotVerticalBar: "∤",
+			npar: "∦",
+			nparallel: "∦",
+			nparsl: "⫽⃥",
+			npart: "∂̸",
+			npolint: "⨔",
+			npr: "⊀",
+			nprcue: "⋠",
+			npre: "⪯̸",
+			nprec: "⊀",
+			npreceq: "⪯̸",
+			nrArr: "⇏",
+			nrarr: "↛",
+			nrarrc: "⤳̸",
+			nrarrw: "↝̸",
+			nRightarrow: "⇏",
+			nrightarrow: "↛",
+			nrtri: "⋫",
+			nrtrie: "⋭",
+			nsc: "⊁",
+			nsccue: "⋡",
+			nsce: "⪰̸",
+			Nscr: "𝒩",
+			nscr: "𝓃",
+			nshortmid: "∤",
+			nshortparallel: "∦",
+			nsim: "≁",
+			nsime: "≄",
+			nsimeq: "≄",
+			nsmid: "∤",
+			nspar: "∦",
+			nsqsube: "⋢",
+			nsqsupe: "⋣",
+			nsub: "⊄",
+			nsubE: "⫅̸",
+			nsube: "⊈",
+			nsubset: "⊂⃒",
+			nsubseteq: "⊈",
+			nsubseteqq: "⫅̸",
+			nsucc: "⊁",
+			nsucceq: "⪰̸",
+			nsup: "⊅",
+			nsupE: "⫆̸",
+			nsupe: "⊉",
+			nsupset: "⊃⃒",
+			nsupseteq: "⊉",
+			nsupseteqq: "⫆̸",
+			ntgl: "≹",
+			Ntilde: "Ñ",
+			ntilde: "ñ",
+			ntlg: "≸",
+			ntriangleleft: "⋪",
+			ntrianglelefteq: "⋬",
+			ntriangleright: "⋫",
+			ntrianglerighteq: "⋭",
+			Nu: "Ν",
+			nu: "ν",
+			num: "#",
+			numero: "№",
+			numsp: " ",
+			nvap: "≍⃒",
+			nVDash: "⊯",
+			nVdash: "⊮",
+			nvDash: "⊭",
+			nvdash: "⊬",
+			nvge: "≥⃒",
+			nvgt: ">⃒",
+			nvHarr: "⤄",
+			nvinfin: "⧞",
+			nvlArr: "⤂",
+			nvle: "≤⃒",
+			nvlt: "<⃒",
+			nvltrie: "⊴⃒",
+			nvrArr: "⤃",
+			nvrtrie: "⊵⃒",
+			nvsim: "∼⃒",
+			nwarhk: "⤣",
+			nwArr: "⇖",
+			nwarr: "↖",
+			nwarrow: "↖",
+			nwnear: "⤧",
+			Oacute: "Ó",
+			oacute: "ó",
+			oast: "⊛",
+			ocir: "⊚",
+			Ocirc: "Ô",
+			ocirc: "ô",
+			Ocy: "О",
+			ocy: "о",
+			odash: "⊝",
+			Odblac: "Ő",
+			odblac: "ő",
+			odiv: "⨸",
+			odot: "⊙",
+			odsold: "⦼",
+			OElig: "Œ",
+			oelig: "œ",
+			ofcir: "⦿",
+			Ofr: "𝔒",
+			ofr: "𝔬",
+			ogon: "˛",
+			Ograve: "Ò",
+			ograve: "ò",
+			ogt: "⧁",
+			ohbar: "⦵",
+			ohm: "Ω",
+			oint: "∮",
+			olarr: "↺",
+			olcir: "⦾",
+			olcross: "⦻",
+			oline: "‾",
+			olt: "⧀",
+			Omacr: "Ō",
+			omacr: "ō",
+			Omega: "Ω",
+			omega: "ω",
+			Omicron: "Ο",
+			omicron: "ο",
+			omid: "⦶",
+			ominus: "⊖",
+			Oopf: "𝕆",
+			oopf: "𝕠",
+			opar: "⦷",
+			OpenCurlyDoubleQuote: "“",
+			OpenCurlyQuote: "‘",
+			operp: "⦹",
+			oplus: "⊕",
+			Or: "⩔",
+			or: "∨",
+			orarr: "↻",
+			ord: "⩝",
+			order: "ℴ",
+			orderof: "ℴ",
+			ordf: "ª",
+			ordm: "º",
+			origof: "⊶",
+			oror: "⩖",
+			orslope: "⩗",
+			orv: "⩛",
+			oS: "Ⓢ",
+			Oscr: "𝒪",
+			oscr: "ℴ",
+			Oslash: "Ø",
+			oslash: "ø",
+			osol: "⊘",
+			Otilde: "Õ",
+			otilde: "õ",
+			Otimes: "⨷",
+			otimes: "⊗",
+			otimesas: "⨶",
+			Ouml: "Ö",
+			ouml: "ö",
+			ovbar: "⌽",
+			OverBar: "‾",
+			OverBrace: "⏞",
+			OverBracket: "⎴",
+			OverParenthesis: "⏜",
+			par: "∥",
+			para: "¶",
+			parallel: "∥",
+			parsim: "⫳",
+			parsl: "⫽",
+			part: "∂",
+			PartialD: "∂",
+			Pcy: "П",
+			pcy: "п",
+			percnt: "%",
+			period: ".",
+			permil: "‰",
+			perp: "⊥",
+			pertenk: "‱",
+			Pfr: "𝔓",
+			pfr: "𝔭",
+			Phi: "Φ",
+			phi: "φ",
+			phiv: "ϕ",
+			phmmat: "ℳ",
+			phone: "☎",
+			Pi: "Π",
+			pi: "π",
+			pitchfork: "⋔",
+			piv: "ϖ",
+			planck: "ℏ",
+			planckh: "ℎ",
+			plankv: "ℏ",
+			plus: "+",
+			plusacir: "⨣",
+			plusb: "⊞",
+			pluscir: "⨢",
+			plusdo: "∔",
+			plusdu: "⨥",
+			pluse: "⩲",
+			PlusMinus: "±",
+			plusmn: "±",
+			plussim: "⨦",
+			plustwo: "⨧",
+			pm: "±",
+			Poincareplane: "ℌ",
+			pointint: "⨕",
+			Popf: "ℙ",
+			popf: "𝕡",
+			pound: "£",
+			Pr: "⪻",
+			pr: "≺",
+			prap: "⪷",
+			prcue: "≼",
+			prE: "⪳",
+			pre: "⪯",
+			prec: "≺",
+			precapprox: "⪷",
+			preccurlyeq: "≼",
+			Precedes: "≺",
+			PrecedesEqual: "⪯",
+			PrecedesSlantEqual: "≼",
+			PrecedesTilde: "≾",
+			preceq: "⪯",
+			precnapprox: "⪹",
+			precneqq: "⪵",
+			precnsim: "⋨",
+			precsim: "≾",
+			Prime: "″",
+			prime: "′",
+			primes: "ℙ",
+			prnap: "⪹",
+			prnE: "⪵",
+			prnsim: "⋨",
+			prod: "∏",
+			Product: "∏",
+			profalar: "⌮",
+			profline: "⌒",
+			profsurf: "⌓",
+			prop: "∝",
+			Proportion: "∷",
+			Proportional: "∝",
+			propto: "∝",
+			prsim: "≾",
+			prurel: "⊰",
+			Pscr: "𝒫",
+			pscr: "𝓅",
+			Psi: "Ψ",
+			psi: "ψ",
+			puncsp: " ",
+			Qfr: "𝔔",
+			qfr: "𝔮",
+			qint: "⨌",
+			Qopf: "ℚ",
+			qopf: "𝕢",
+			qprime: "⁗",
+			Qscr: "𝒬",
+			qscr: "𝓆",
+			quaternions: "ℍ",
+			quatint: "⨖",
+			quest: "?",
+			questeq: "≟",
+			QUOT: "\"",
+			quot: "\"",
+			rAarr: "⇛",
+			race: "∽̱",
+			Racute: "Ŕ",
+			racute: "ŕ",
+			radic: "√",
+			raemptyv: "⦳",
+			Rang: "⟫",
+			rang: "⟩",
+			rangd: "⦒",
+			range: "⦥",
+			rangle: "⟩",
+			raquo: "»",
+			Rarr: "↠",
+			rArr: "⇒",
+			rarr: "→",
+			rarrap: "⥵",
+			rarrb: "⇥",
+			rarrbfs: "⤠",
+			rarrc: "⤳",
+			rarrfs: "⤞",
+			rarrhk: "↪",
+			rarrlp: "↬",
+			rarrpl: "⥅",
+			rarrsim: "⥴",
+			Rarrtl: "⤖",
+			rarrtl: "↣",
+			rarrw: "↝",
+			rAtail: "⤜",
+			ratail: "⤚",
+			ratio: "∶",
+			rationals: "ℚ",
+			RBarr: "⤐",
+			rBarr: "⤏",
+			rbarr: "⤍",
+			rbbrk: "❳",
+			rbrace: "}",
+			rbrack: "]",
+			rbrke: "⦌",
+			rbrksld: "⦎",
+			rbrkslu: "⦐",
+			Rcaron: "Ř",
+			rcaron: "ř",
+			Rcedil: "Ŗ",
+			rcedil: "ŗ",
+			rceil: "⌉",
+			rcub: "}",
+			Rcy: "Р",
+			rcy: "р",
+			rdca: "⤷",
+			rdldhar: "⥩",
+			rdquo: "”",
+			rdquor: "”",
+			rdsh: "↳",
+			Re: "ℜ",
+			real: "ℜ",
+			realine: "ℛ",
+			realpart: "ℜ",
+			reals: "ℝ",
+			rect: "▭",
+			REG: "®",
+			reg: "®",
+			ReverseElement: "∋",
+			ReverseEquilibrium: "⇋",
+			ReverseUpEquilibrium: "⥯",
+			rfisht: "⥽",
+			rfloor: "⌋",
+			Rfr: "ℜ",
+			rfr: "𝔯",
+			rHar: "⥤",
+			rhard: "⇁",
+			rharu: "⇀",
+			rharul: "⥬",
+			Rho: "Ρ",
+			rho: "ρ",
+			rhov: "ϱ",
+			RightAngleBracket: "⟩",
+			RightArrow: "→",
+			Rightarrow: "⇒",
+			rightarrow: "→",
+			RightArrowBar: "⇥",
+			RightArrowLeftArrow: "⇄",
+			rightarrowtail: "↣",
+			RightCeiling: "⌉",
+			RightDoubleBracket: "⟧",
+			RightDownTeeVector: "⥝",
+			RightDownVector: "⇂",
+			RightDownVectorBar: "⥕",
+			RightFloor: "⌋",
+			rightharpoondown: "⇁",
+			rightharpoonup: "⇀",
+			rightleftarrows: "⇄",
+			rightleftharpoons: "⇌",
+			rightrightarrows: "⇉",
+			rightsquigarrow: "↝",
+			RightTee: "⊢",
+			RightTeeArrow: "↦",
+			RightTeeVector: "⥛",
+			rightthreetimes: "⋌",
+			RightTriangle: "⊳",
+			RightTriangleBar: "⧐",
+			RightTriangleEqual: "⊵",
+			RightUpDownVector: "⥏",
+			RightUpTeeVector: "⥜",
+			RightUpVector: "↾",
+			RightUpVectorBar: "⥔",
+			RightVector: "⇀",
+			RightVectorBar: "⥓",
+			ring: "˚",
+			risingdotseq: "≓",
+			rlarr: "⇄",
+			rlhar: "⇌",
+			rlm: "‏",
+			rmoust: "⎱",
+			rmoustache: "⎱",
+			rnmid: "⫮",
+			roang: "⟭",
+			roarr: "⇾",
+			robrk: "⟧",
+			ropar: "⦆",
+			Ropf: "ℝ",
+			ropf: "𝕣",
+			roplus: "⨮",
+			rotimes: "⨵",
+			RoundImplies: "⥰",
+			rpar: ")",
+			rpargt: "⦔",
+			rppolint: "⨒",
+			rrarr: "⇉",
+			Rrightarrow: "⇛",
+			rsaquo: "›",
+			Rscr: "ℛ",
+			rscr: "𝓇",
+			Rsh: "↱",
+			rsh: "↱",
+			rsqb: "]",
+			rsquo: "’",
+			rsquor: "’",
+			rthree: "⋌",
+			rtimes: "⋊",
+			rtri: "▹",
+			rtrie: "⊵",
+			rtrif: "▸",
+			rtriltri: "⧎",
+			RuleDelayed: "⧴",
+			ruluhar: "⥨",
+			rx: "℞",
+			Sacute: "Ś",
+			sacute: "ś",
+			sbquo: "‚",
+			Sc: "⪼",
+			sc: "≻",
+			scap: "⪸",
+			Scaron: "Š",
+			scaron: "š",
+			sccue: "≽",
+			scE: "⪴",
+			sce: "⪰",
+			Scedil: "Ş",
+			scedil: "ş",
+			Scirc: "Ŝ",
+			scirc: "ŝ",
+			scnap: "⪺",
+			scnE: "⪶",
+			scnsim: "⋩",
+			scpolint: "⨓",
+			scsim: "≿",
+			Scy: "С",
+			scy: "с",
+			sdot: "⋅",
+			sdotb: "⊡",
+			sdote: "⩦",
+			searhk: "⤥",
+			seArr: "⇘",
+			searr: "↘",
+			searrow: "↘",
+			sect: "§",
+			semi: ";",
+			seswar: "⤩",
+			setminus: "∖",
+			setmn: "∖",
+			sext: "✶",
+			Sfr: "𝔖",
+			sfr: "𝔰",
+			sfrown: "⌢",
+			sharp: "♯",
+			SHCHcy: "Щ",
+			shchcy: "щ",
+			SHcy: "Ш",
+			shcy: "ш",
+			ShortDownArrow: "↓",
+			ShortLeftArrow: "←",
+			shortmid: "∣",
+			shortparallel: "∥",
+			ShortRightArrow: "→",
+			ShortUpArrow: "↑",
+			shy: "­",
+			Sigma: "Σ",
+			sigma: "σ",
+			sigmaf: "ς",
+			sigmav: "ς",
+			sim: "∼",
+			simdot: "⩪",
+			sime: "≃",
+			simeq: "≃",
+			simg: "⪞",
+			simgE: "⪠",
+			siml: "⪝",
+			simlE: "⪟",
+			simne: "≆",
+			simplus: "⨤",
+			simrarr: "⥲",
+			slarr: "←",
+			SmallCircle: "∘",
+			smallsetminus: "∖",
+			smashp: "⨳",
+			smeparsl: "⧤",
+			smid: "∣",
+			smile: "⌣",
+			smt: "⪪",
+			smte: "⪬",
+			smtes: "⪬︀",
+			SOFTcy: "Ь",
+			softcy: "ь",
+			sol: "/",
+			solb: "⧄",
+			solbar: "⌿",
+			Sopf: "𝕊",
+			sopf: "𝕤",
+			spades: "♠",
+			spadesuit: "♠",
+			spar: "∥",
+			sqcap: "⊓",
+			sqcaps: "⊓︀",
+			sqcup: "⊔",
+			sqcups: "⊔︀",
+			Sqrt: "√",
+			sqsub: "⊏",
+			sqsube: "⊑",
+			sqsubset: "⊏",
+			sqsubseteq: "⊑",
+			sqsup: "⊐",
+			sqsupe: "⊒",
+			sqsupset: "⊐",
+			sqsupseteq: "⊒",
+			squ: "□",
+			Square: "□",
+			square: "□",
+			SquareIntersection: "⊓",
+			SquareSubset: "⊏",
+			SquareSubsetEqual: "⊑",
+			SquareSuperset: "⊐",
+			SquareSupersetEqual: "⊒",
+			SquareUnion: "⊔",
+			squarf: "▪",
+			squf: "▪",
+			srarr: "→",
+			Sscr: "𝒮",
+			sscr: "𝓈",
+			ssetmn: "∖",
+			ssmile: "⌣",
+			sstarf: "⋆",
+			Star: "⋆",
+			star: "☆",
+			starf: "★",
+			straightepsilon: "ϵ",
+			straightphi: "ϕ",
+			strns: "¯",
+			Sub: "⋐",
+			sub: "⊂",
+			subdot: "⪽",
+			subE: "⫅",
+			sube: "⊆",
+			subedot: "⫃",
+			submult: "⫁",
+			subnE: "⫋",
+			subne: "⊊",
+			subplus: "⪿",
+			subrarr: "⥹",
+			Subset: "⋐",
+			subset: "⊂",
+			subseteq: "⊆",
+			subseteqq: "⫅",
+			SubsetEqual: "⊆",
+			subsetneq: "⊊",
+			subsetneqq: "⫋",
+			subsim: "⫇",
+			subsub: "⫕",
+			subsup: "⫓",
+			succ: "≻",
+			succapprox: "⪸",
+			succcurlyeq: "≽",
+			Succeeds: "≻",
+			SucceedsEqual: "⪰",
+			SucceedsSlantEqual: "≽",
+			SucceedsTilde: "≿",
+			succeq: "⪰",
+			succnapprox: "⪺",
+			succneqq: "⪶",
+			succnsim: "⋩",
+			succsim: "≿",
+			SuchThat: "∋",
+			Sum: "∑",
+			sum: "∑",
+			sung: "♪",
+			Sup: "⋑",
+			sup: "⊃",
+			sup1: "¹",
+			sup2: "²",
+			sup3: "³",
+			supdot: "⪾",
+			supdsub: "⫘",
+			supE: "⫆",
+			supe: "⊇",
+			supedot: "⫄",
+			Superset: "⊃",
+			SupersetEqual: "⊇",
+			suphsol: "⟉",
+			suphsub: "⫗",
+			suplarr: "⥻",
+			supmult: "⫂",
+			supnE: "⫌",
+			supne: "⊋",
+			supplus: "⫀",
+			Supset: "⋑",
+			supset: "⊃",
+			supseteq: "⊇",
+			supseteqq: "⫆",
+			supsetneq: "⊋",
+			supsetneqq: "⫌",
+			supsim: "⫈",
+			supsub: "⫔",
+			supsup: "⫖",
+			swarhk: "⤦",
+			swArr: "⇙",
+			swarr: "↙",
+			swarrow: "↙",
+			swnwar: "⤪",
+			szlig: "ß",
+			Tab: "	",
+			target: "⌖",
+			Tau: "Τ",
+			tau: "τ",
+			tbrk: "⎴",
+			Tcaron: "Ť",
+			tcaron: "ť",
+			Tcedil: "Ţ",
+			tcedil: "ţ",
+			Tcy: "Т",
+			tcy: "т",
+			tdot: "⃛",
+			telrec: "⌕",
+			Tfr: "𝔗",
+			tfr: "𝔱",
+			there4: "∴",
+			Therefore: "∴",
+			therefore: "∴",
+			Theta: "Θ",
+			theta: "θ",
+			thetasym: "ϑ",
+			thetav: "ϑ",
+			thickapprox: "≈",
+			thicksim: "∼",
+			ThickSpace: "  ",
+			thinsp: " ",
+			ThinSpace: " ",
+			thkap: "≈",
+			thksim: "∼",
+			THORN: "Þ",
+			thorn: "þ",
+			Tilde: "∼",
+			tilde: "˜",
+			TildeEqual: "≃",
+			TildeFullEqual: "≅",
+			TildeTilde: "≈",
+			times: "×",
+			timesb: "⊠",
+			timesbar: "⨱",
+			timesd: "⨰",
+			tint: "∭",
+			toea: "⤨",
+			top: "⊤",
+			topbot: "⌶",
+			topcir: "⫱",
+			Topf: "𝕋",
+			topf: "𝕥",
+			topfork: "⫚",
+			tosa: "⤩",
+			tprime: "‴",
+			TRADE: "™",
+			trade: "™",
+			triangle: "▵",
+			triangledown: "▿",
+			triangleleft: "◃",
+			trianglelefteq: "⊴",
+			triangleq: "≜",
+			triangleright: "▹",
+			trianglerighteq: "⊵",
+			tridot: "◬",
+			trie: "≜",
+			triminus: "⨺",
+			TripleDot: "⃛",
+			triplus: "⨹",
+			trisb: "⧍",
+			tritime: "⨻",
+			trpezium: "⏢",
+			Tscr: "𝒯",
+			tscr: "𝓉",
+			TScy: "Ц",
+			tscy: "ц",
+			TSHcy: "Ћ",
+			tshcy: "ћ",
+			Tstrok: "Ŧ",
+			tstrok: "ŧ",
+			twixt: "≬",
+			twoheadleftarrow: "↞",
+			twoheadrightarrow: "↠",
+			Uacute: "Ú",
+			uacute: "ú",
+			Uarr: "↟",
+			uArr: "⇑",
+			uarr: "↑",
+			Uarrocir: "⥉",
+			Ubrcy: "Ў",
+			ubrcy: "ў",
+			Ubreve: "Ŭ",
+			ubreve: "ŭ",
+			Ucirc: "Û",
+			ucirc: "û",
+			Ucy: "У",
+			ucy: "у",
+			udarr: "⇅",
+			Udblac: "Ű",
+			udblac: "ű",
+			udhar: "⥮",
+			ufisht: "⥾",
+			Ufr: "𝔘",
+			ufr: "𝔲",
+			Ugrave: "Ù",
+			ugrave: "ù",
+			uHar: "⥣",
+			uharl: "↿",
+			uharr: "↾",
+			uhblk: "▀",
+			ulcorn: "⌜",
+			ulcorner: "⌜",
+			ulcrop: "⌏",
+			ultri: "◸",
+			Umacr: "Ū",
+			umacr: "ū",
+			uml: "¨",
+			UnderBar: "_",
+			UnderBrace: "⏟",
+			UnderBracket: "⎵",
+			UnderParenthesis: "⏝",
+			Union: "⋃",
+			UnionPlus: "⊎",
+			Uogon: "Ų",
+			uogon: "ų",
+			Uopf: "𝕌",
+			uopf: "𝕦",
+			UpArrow: "↑",
+			Uparrow: "⇑",
+			uparrow: "↑",
+			UpArrowBar: "⤒",
+			UpArrowDownArrow: "⇅",
+			UpDownArrow: "↕",
+			Updownarrow: "⇕",
+			updownarrow: "↕",
+			UpEquilibrium: "⥮",
+			upharpoonleft: "↿",
+			upharpoonright: "↾",
+			uplus: "⊎",
+			UpperLeftArrow: "↖",
+			UpperRightArrow: "↗",
+			Upsi: "ϒ",
+			upsi: "υ",
+			upsih: "ϒ",
+			Upsilon: "Υ",
+			upsilon: "υ",
+			UpTee: "⊥",
+			UpTeeArrow: "↥",
+			upuparrows: "⇈",
+			urcorn: "⌝",
+			urcorner: "⌝",
+			urcrop: "⌎",
+			Uring: "Ů",
+			uring: "ů",
+			urtri: "◹",
+			Uscr: "𝒰",
+			uscr: "𝓊",
+			utdot: "⋰",
+			Utilde: "Ũ",
+			utilde: "ũ",
+			utri: "▵",
+			utrif: "▴",
+			uuarr: "⇈",
+			Uuml: "Ü",
+			uuml: "ü",
+			uwangle: "⦧",
+			vangrt: "⦜",
+			varepsilon: "ϵ",
+			varkappa: "ϰ",
+			varnothing: "∅",
+			varphi: "ϕ",
+			varpi: "ϖ",
+			varpropto: "∝",
+			vArr: "⇕",
+			varr: "↕",
+			varrho: "ϱ",
+			varsigma: "ς",
+			varsubsetneq: "⊊︀",
+			varsubsetneqq: "⫋︀",
+			varsupsetneq: "⊋︀",
+			varsupsetneqq: "⫌︀",
+			vartheta: "ϑ",
+			vartriangleleft: "⊲",
+			vartriangleright: "⊳",
+			Vbar: "⫫",
+			vBar: "⫨",
+			vBarv: "⫩",
+			Vcy: "В",
+			vcy: "в",
+			VDash: "⊫",
+			Vdash: "⊩",
+			vDash: "⊨",
+			vdash: "⊢",
+			Vdashl: "⫦",
+			Vee: "⋁",
+			vee: "∨",
+			veebar: "⊻",
+			veeeq: "≚",
+			vellip: "⋮",
+			Verbar: "‖",
+			verbar: "|",
+			Vert: "‖",
+			vert: "|",
+			VerticalBar: "∣",
+			VerticalLine: "|",
+			VerticalSeparator: "❘",
+			VerticalTilde: "≀",
+			VeryThinSpace: " ",
+			Vfr: "𝔙",
+			vfr: "𝔳",
+			vltri: "⊲",
+			vnsub: "⊂⃒",
+			vnsup: "⊃⃒",
+			Vopf: "𝕍",
+			vopf: "𝕧",
+			vprop: "∝",
+			vrtri: "⊳",
+			Vscr: "𝒱",
+			vscr: "𝓋",
+			vsubnE: "⫋︀",
+			vsubne: "⊊︀",
+			vsupnE: "⫌︀",
+			vsupne: "⊋︀",
+			Vvdash: "⊪",
+			vzigzag: "⦚",
+			Wcirc: "Ŵ",
+			wcirc: "ŵ",
+			wedbar: "⩟",
+			Wedge: "⋀",
+			wedge: "∧",
+			wedgeq: "≙",
+			weierp: "℘",
+			Wfr: "𝔚",
+			wfr: "𝔴",
+			Wopf: "𝕎",
+			wopf: "𝕨",
+			wp: "℘",
+			wr: "≀",
+			wreath: "≀",
+			Wscr: "𝒲",
+			wscr: "𝓌",
+			xcap: "⋂",
+			xcirc: "◯",
+			xcup: "⋃",
+			xdtri: "▽",
+			Xfr: "𝔛",
+			xfr: "𝔵",
+			xhArr: "⟺",
+			xharr: "⟷",
+			Xi: "Ξ",
+			xi: "ξ",
+			xlArr: "⟸",
+			xlarr: "⟵",
+			xmap: "⟼",
+			xnis: "⋻",
+			xodot: "⨀",
+			Xopf: "𝕏",
+			xopf: "𝕩",
+			xoplus: "⨁",
+			xotime: "⨂",
+			xrArr: "⟹",
+			xrarr: "⟶",
+			Xscr: "𝒳",
+			xscr: "𝓍",
+			xsqcup: "⨆",
+			xuplus: "⨄",
+			xutri: "△",
+			xvee: "⋁",
+			xwedge: "⋀",
+			Yacute: "Ý",
+			yacute: "ý",
+			YAcy: "Я",
+			yacy: "я",
+			Ycirc: "Ŷ",
+			ycirc: "ŷ",
+			Ycy: "Ы",
+			ycy: "ы",
+			yen: "¥",
+			Yfr: "𝔜",
+			yfr: "𝔶",
+			YIcy: "Ї",
+			yicy: "ї",
+			Yopf: "𝕐",
+			yopf: "𝕪",
+			Yscr: "𝒴",
+			yscr: "𝓎",
+			YUcy: "Ю",
+			yucy: "ю",
+			Yuml: "Ÿ",
+			yuml: "ÿ",
+			Zacute: "Ź",
+			zacute: "ź",
+			Zcaron: "Ž",
+			zcaron: "ž",
+			Zcy: "З",
+			zcy: "з",
+			Zdot: "Ż",
+			zdot: "ż",
+			zeetrf: "ℨ",
+			ZeroWidthSpace: "​",
+			Zeta: "Ζ",
+			zeta: "ζ",
+			Zfr: "ℨ",
+			zfr: "𝔷",
+			ZHcy: "Ж",
+			zhcy: "ж",
+			zigrarr: "⇝",
+			Zopf: "ℤ",
+			zopf: "𝕫",
+			Zscr: "𝒵",
+			zscr: "𝓏",
+			zwj: "‍",
+			zwnj: "‌"
+		});
+		/**
+		* @deprecated
+		* Use `HTML_ENTITIES` instead.
+		* @see {@link HTML_ENTITIES}
+		*/
+		exports.entityMap = exports.HTML_ENTITIES;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/sax.js
+	var require_sax = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var conventions = require_conventions();
+		var g = require_grammar();
+		var errors = require_errors();
+		var isHTMLEscapableRawTextElement = conventions.isHTMLEscapableRawTextElement;
+		var isHTMLMimeType = conventions.isHTMLMimeType;
+		var isHTMLRawTextElement = conventions.isHTMLRawTextElement;
+		var hasOwn = conventions.hasOwn;
+		var NAMESPACE = conventions.NAMESPACE;
+		var ParseError = errors.ParseError;
+		var DOMException = errors.DOMException;
+		var S_TAG = 0;
+		var S_ATTR = 1;
+		var S_ATTR_SPACE = 2;
+		var S_EQ = 3;
+		var S_ATTR_NOQUOT_VALUE = 4;
+		var S_ATTR_END = 5;
+		var S_TAG_SPACE = 6;
+		var S_TAG_CLOSE = 7;
+		function XMLReader() {}
+		XMLReader.prototype = { parse: function(source, defaultNSMap, entityMap) {
+			var domBuilder = this.domBuilder;
+			domBuilder.startDocument();
+			_copy(defaultNSMap, defaultNSMap = Object.create(null));
+			parse(source, defaultNSMap, entityMap, domBuilder, this.errorHandler);
+			domBuilder.endDocument();
+		} };
+		/**
+		* Detecting everything that might be a reference,
+		* including those without ending `;`, since those are allowed in HTML.
+		* The entityReplacer takes care of verifying and transforming each occurrence,
+		* and reports to the errorHandler on those that are not OK,
+		* depending on the context.
+		*/
+		var ENTITY_REG = /&#?\w+;?/g;
+		function parse(source, defaultNSMapCopy, entityMap, domBuilder, errorHandler) {
+			var isHTML = isHTMLMimeType(domBuilder.mimeType);
+			if (source.indexOf(g.UNICODE_REPLACEMENT_CHARACTER) >= 0) errorHandler.warning("Unicode replacement character detected, source encoding issues?");
+			function fixedFromCharCode(code) {
+				if (code > 65535) {
+					code -= 65536;
+					var surrogate1 = 55296 + (code >> 10), surrogate2 = 56320 + (code & 1023);
+					return String.fromCharCode(surrogate1, surrogate2);
+				} else return String.fromCharCode(code);
+			}
+			function entityReplacer(a) {
+				var complete = a[a.length - 1] === ";" ? a : a + ";";
+				if (!isHTML && complete !== a) {
+					errorHandler.error("EntityRef: expecting ;");
+					return a;
+				}
+				var match = g.Reference.exec(complete);
+				if (!match || match[0].length !== complete.length) {
+					errorHandler.error("entity not matching Reference production: " + a);
+					return a;
+				}
+				var k = complete.slice(1, -1);
+				if (hasOwn(entityMap, k)) return entityMap[k];
+				else if (k.charAt(0) === "#") return fixedFromCharCode(parseInt(k.substring(1).replace("x", "0x")));
+				else {
+					errorHandler.error("entity not found:" + a);
+					return a;
+				}
+			}
+			function appendText(end) {
+				if (end > start) {
+					var xt = source.substring(start, end).replace(ENTITY_REG, entityReplacer);
+					locator && position(start);
+					domBuilder.characters(xt, 0, end - start);
+					start = end;
+				}
+			}
+			var lineStart = 0;
+			var lineEnd = 0;
+			var linePattern = /\r\n?|\n|$/g;
+			var locator = domBuilder.locator;
+			function position(p, m) {
+				while (p >= lineEnd && (m = linePattern.exec(source))) {
+					lineStart = lineEnd;
+					lineEnd = m.index + m[0].length;
+					locator.lineNumber++;
+				}
+				locator.columnNumber = p - lineStart + 1;
+			}
+			var parseStack = [{ currentNSMap: defaultNSMapCopy }];
+			var unclosedTags = [];
+			var start = 0;
+			while (true) {
+				try {
+					var tagStart = source.indexOf("<", start);
+					if (tagStart < 0) {
+						if (!isHTML && unclosedTags.length > 0) return errorHandler.fatalError("unclosed xml tag(s): " + unclosedTags.join(", "));
+						if (!source.substring(start).match(/^\s*$/)) {
+							var doc = domBuilder.doc;
+							var text = doc.createTextNode(source.substring(start));
+							if (doc.documentElement) return errorHandler.error("Extra content at the end of the document");
+							doc.appendChild(text);
+							domBuilder.currentElement = text;
+						}
+						return;
+					}
+					if (tagStart > start) {
+						var fromSource = source.substring(start, tagStart);
+						if (!isHTML && unclosedTags.length === 0) {
+							fromSource = fromSource.replace(new RegExp(g.S_OPT.source, "g"), "");
+							fromSource && errorHandler.error("Unexpected content outside root element: '" + fromSource + "'");
+						}
+						appendText(tagStart);
+					}
+					switch (source.charAt(tagStart + 1)) {
+						case "/":
+							var end = source.indexOf(">", tagStart + 2);
+							var tagNameRaw = source.substring(tagStart + 2, end > 0 ? end : void 0);
+							if (!tagNameRaw) return errorHandler.fatalError("end tag name missing");
+							var endTagNameStrict = g.reg("^", g.QName_group, g.S_OPT, "$");
+							var tagNameMatch = end > 0 && endTagNameStrict.exec(tagNameRaw);
+							if (!tagNameMatch) {
+								var leadingTagNameMatch = end > 0 && g.reg("^", g.QName_group).exec(tagNameRaw);
+								if (isHTML && leadingTagNameMatch) {
+									errorHandler.warning("end tag name contains invalid trailing characters: \"" + tagNameRaw + "\"");
+									tagNameMatch = leadingTagNameMatch;
+								} else if (leadingTagNameMatch && new RegExp(endTagNameStrict.source, endTagNameStrict.flags + "m").test(tagNameRaw)) {
+									errorHandler.error("end tag name is followed by a line break and trailing content: \"" + tagNameRaw + "\"");
+									tagNameMatch = leadingTagNameMatch;
+								} else return errorHandler.fatalError("end tag name contains invalid characters: \"" + tagNameRaw + "\"");
+							}
+							if (!domBuilder.currentElement && !domBuilder.doc.documentElement) return;
+							var currentTagName = unclosedTags[unclosedTags.length - 1] || domBuilder.currentElement.tagName || domBuilder.doc.documentElement.tagName || "";
+							if (currentTagName !== tagNameMatch[1]) {
+								var tagNameLower = tagNameMatch[1].toLowerCase();
+								if (!isHTML || currentTagName.toLowerCase() !== tagNameLower) return errorHandler.fatalError("Opening and ending tag mismatch: \"" + currentTagName + "\" != \"" + tagNameRaw + "\"");
+							}
+							var config = parseStack.pop();
+							unclosedTags.pop();
+							var localNSMap = config.localNSMap;
+							domBuilder.endElement(config.uri, config.localName, currentTagName);
+							if (localNSMap) {
+								for (var prefix in localNSMap) if (hasOwn(localNSMap, prefix)) domBuilder.endPrefixMapping(prefix);
+							}
+							end++;
+							break;
+						case "?":
+							locator && position(tagStart);
+							end = parseProcessingInstruction(source, tagStart, domBuilder, errorHandler);
+							break;
+						case "!":
+							locator && position(tagStart);
+							end = parseDoctypeCommentOrCData(source, tagStart, domBuilder, errorHandler, isHTML);
+							break;
+						default:
+							locator && position(tagStart);
+							var el = new ElementAttributes();
+							var currentNSMap = parseStack[parseStack.length - 1].currentNSMap;
+							var end = parseElementStartPart(source, tagStart, el, currentNSMap, entityReplacer, errorHandler, isHTML);
+							var len = el.length;
+							if (!el.closed) {
+								if (isHTML && conventions.isHTMLVoidElement(el.tagName)) el.closed = true;
+								else unclosedTags.push(el.tagName);
+							}
+							if (locator && len) {
+								var locator2 = copyLocator(locator, {});
+								for (var i = 0; i < len; i++) {
+									var a = el[i];
+									position(a.offset);
+									a.locator = copyLocator(locator, {});
+								}
+								domBuilder.locator = locator2;
+								if (appendElement(el, domBuilder, currentNSMap)) parseStack.push(el);
+								domBuilder.locator = locator;
+							} else if (appendElement(el, domBuilder, currentNSMap)) parseStack.push(el);
+							if (isHTML && !el.closed) end = parseHtmlSpecialContent(source, end, el.tagName, entityReplacer, domBuilder);
+							else end++;
+					}
+				} catch (e) {
+					if (e instanceof ParseError) throw e;
+					else if (e instanceof DOMException) return errorHandler.fatalError("Error constructing the DOM: " + e.name + ": " + e.message, e);
+					errorHandler.error("element parse error: " + e);
+					end = -1;
+				}
+				if (end > start) start = end;
+				else appendText(Math.max(tagStart, start) + 1);
+			}
+		}
+		function copyLocator(f, t) {
+			t.lineNumber = f.lineNumber;
+			t.columnNumber = f.columnNumber;
+			return t;
+		}
+		/**
+		* @returns
+		* end of the elementStartPart(end of elementEndPart for selfClosed el)
+		* @see {@link #appendElement}
+		*/
+		function parseElementStartPart(source, start, el, currentNSMap, entityReplacer, errorHandler, isHTML) {
+			/**
+			* @param {string} qname
+			* @param {string} value
+			* @param {number} startIndex
+			*/
+			function addAttribute(qname, value, startIndex) {
+				if (hasOwn(el.attributeNames, qname)) return errorHandler.fatalError("Attribute " + qname + " redefined");
+				if (!isHTML && value.indexOf("<") >= 0) return errorHandler.fatalError("Unescaped '<' not allowed in attributes values");
+				el.addValue(qname, value.replace(/[\t\n\r]/g, " ").replace(ENTITY_REG, entityReplacer), startIndex);
+			}
+			var attrName;
+			var value;
+			var p = ++start;
+			var s = S_TAG;
+			while (true) {
+				var c = source.charAt(p);
+				if (s === S_TAG && c === "<") throw new Error("unexpected < in tag name: " + source.slice(start, p));
+				switch (c) {
+					case "=":
+						if (s === S_ATTR) {
+							attrName = source.slice(start, p);
+							s = S_EQ;
+						} else if (s === S_ATTR_SPACE) s = S_EQ;
+						else throw new Error("attribute equal must after attrName");
+						break;
+					case "'":
+					case "\"":
+						if (s === S_EQ || s === S_ATTR) {
+							if (s === S_ATTR) {
+								errorHandler.warning("attribute value must after \"=\"");
+								attrName = source.slice(start, p);
+							}
+							start = p + 1;
+							p = source.indexOf(c, start);
+							if (p > 0) {
+								value = source.slice(start, p);
+								addAttribute(attrName, value, start - 1);
+								s = S_ATTR_END;
+							} else throw new Error("attribute value no end '" + c + "' match");
+						} else if (s == S_ATTR_NOQUOT_VALUE) {
+							value = source.slice(start, p);
+							addAttribute(attrName, value, start);
+							errorHandler.warning("attribute \"" + attrName + "\" missed start quot(" + c + ")!!");
+							start = p + 1;
+							s = S_ATTR_END;
+						} else throw new Error("attribute value must after \"=\"");
+						break;
+					case "/":
+						switch (s) {
+							case S_TAG: el.setTagName(source.slice(start, p));
+							case S_ATTR_END:
+							case S_TAG_SPACE:
+							case S_TAG_CLOSE:
+								s = S_TAG_CLOSE;
+								el.closed = true;
+							case S_ATTR_NOQUOT_VALUE:
+							case S_ATTR: break;
+							case S_ATTR_SPACE:
+								el.closed = true;
+								break;
+							default: throw new Error("attribute invalid close char('/')");
+						}
+						break;
+					case "":
+						errorHandler.error("unexpected end of input");
+						if (s == S_TAG) el.setTagName(source.slice(start, p));
+						return p;
+					case ">":
+						switch (s) {
+							case S_TAG: el.setTagName(source.slice(start, p));
+							case S_ATTR_END:
+							case S_TAG_SPACE:
+							case S_TAG_CLOSE: break;
+							case S_ATTR_NOQUOT_VALUE:
+							case S_ATTR:
+								value = source.slice(start, p);
+								if (value.slice(-1) === "/") {
+									el.closed = true;
+									value = value.slice(0, -1);
+								}
+							case S_ATTR_SPACE:
+								if (s === S_ATTR_SPACE) value = attrName;
+								if (s == S_ATTR_NOQUOT_VALUE) {
+									errorHandler.warning("attribute \"" + value + "\" missed quot(\")!");
+									addAttribute(attrName, value, start);
+								} else {
+									if (!isHTML) errorHandler.warning("attribute \"" + value + "\" missed value!! \"" + value + "\" instead!!");
+									addAttribute(value, value, start);
+								}
+								break;
+							case S_EQ: if (!isHTML) return errorHandler.fatalError("AttValue: ' or \" expected");
+						}
+						return p;
+					case "": c = " ";
+					default: if (c <= " ") switch (s) {
+						case S_TAG:
+							el.setTagName(source.slice(start, p));
+							s = S_TAG_SPACE;
+							break;
+						case S_ATTR:
+							attrName = source.slice(start, p);
+							s = S_ATTR_SPACE;
+							break;
+						case S_ATTR_NOQUOT_VALUE:
+							var value = source.slice(start, p);
+							errorHandler.warning("attribute \"" + value + "\" missed quot(\")!!");
+							addAttribute(attrName, value, start);
+						case S_ATTR_END: s = S_TAG_SPACE;
+					}
+					else switch (s) {
+						case S_ATTR_SPACE:
+							if (!isHTML) errorHandler.warning("attribute \"" + attrName + "\" missed value!! \"" + attrName + "\" instead2!!");
+							addAttribute(attrName, attrName, start);
+							start = p;
+							s = S_ATTR;
+							break;
+						case S_ATTR_END: errorHandler.warning("attribute space is required\"" + attrName + "\"!!");
+						case S_TAG_SPACE:
+							s = S_ATTR;
+							start = p;
+							break;
+						case S_EQ:
+							s = S_ATTR_NOQUOT_VALUE;
+							start = p;
+							break;
+						case S_TAG_CLOSE: throw new Error("elements closed character '/' and '>' must be connected to");
+					}
+				}
+				p++;
+			}
+		}
+		/**
+		* @returns
+		* `true` if a new namespace has been defined.
+		*/
+		function appendElement(el, domBuilder, currentNSMap) {
+			var tagName = el.tagName;
+			var localNSMap = null;
+			var i = el.length;
+			while (i--) {
+				var a = el[i];
+				var qName = a.qName;
+				var value = a.value;
+				var nsp = qName.indexOf(":");
+				if (nsp > 0) {
+					var prefix = a.prefix = qName.slice(0, nsp);
+					var localName = qName.slice(nsp + 1);
+					var nsPrefix = prefix === "xmlns" && localName;
+				} else {
+					localName = qName;
+					prefix = null;
+					nsPrefix = qName === "xmlns" && "";
+				}
+				a.localName = localName;
+				if (nsPrefix !== false) {
+					if (localNSMap == null) {
+						localNSMap = Object.create(null);
+						currentNSMap = Object.create(currentNSMap);
+					}
+					currentNSMap[nsPrefix] = localNSMap[nsPrefix] = value;
+					a.uri = NAMESPACE.XMLNS;
+					domBuilder.startPrefixMapping(nsPrefix, value);
+				}
+			}
+			var i = el.length;
+			while (i--) {
+				a = el[i];
+				if (a.prefix) {
+					if (a.prefix === "xml") a.uri = NAMESPACE.XML;
+					if (a.prefix !== "xmlns") a.uri = currentNSMap[a.prefix];
+				}
+			}
+			var nsp = tagName.indexOf(":");
+			if (nsp > 0) {
+				prefix = el.prefix = tagName.slice(0, nsp);
+				localName = el.localName = tagName.slice(nsp + 1);
+			} else {
+				prefix = null;
+				localName = el.localName = tagName;
+			}
+			var ns = el.uri = currentNSMap[prefix || ""];
+			domBuilder.startElement(ns, localName, tagName, el);
+			if (el.closed) {
+				domBuilder.endElement(ns, localName, tagName);
+				if (localNSMap) {
+					for (prefix in localNSMap) if (hasOwn(localNSMap, prefix)) domBuilder.endPrefixMapping(prefix);
+				}
+			} else {
+				el.currentNSMap = currentNSMap;
+				el.localNSMap = localNSMap;
+				return true;
+			}
+		}
+		function parseHtmlSpecialContent(source, elStartEnd, tagName, entityReplacer, domBuilder) {
+			var isEscapableRaw = isHTMLEscapableRawTextElement(tagName);
+			if (isEscapableRaw || isHTMLRawTextElement(tagName)) {
+				var closeTag = new RegExp("</" + tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ">", "ig");
+				closeTag.lastIndex = elStartEnd;
+				var match = closeTag.exec(source);
+				var elEndStart = match ? match.index : -1;
+				if (elEndStart < 0) return elStartEnd + 1;
+				var text = source.substring(elStartEnd + 1, elEndStart);
+				if (isEscapableRaw) text = text.replace(ENTITY_REG, entityReplacer);
+				domBuilder.characters(text, 0, text.length);
+				return elEndStart;
+			}
+			return elStartEnd + 1;
+		}
+		function _copy(source, target) {
+			for (var n in source) if (hasOwn(source, n)) target[n] = source[n];
+		}
+		/**
+		* @typedef ParseUtils
+		* @property {function(relativeIndex: number?): string | undefined} char
+		* Provides look ahead access to a singe character relative to the current index.
+		* @property {function(): number} getIndex
+		* Provides read-only access to the current index.
+		* @property {function(reg: RegExp): string | null} getMatch
+		* Applies the provided regular expression enforcing that it starts at the current index and
+		* returns the complete matching string,
+		* and moves the current index by the length of the matching string.
+		* @property {function(): string} getSource
+		* Provides read-only access to the complete source.
+		* @property {function(places: number?): void} skip
+		* moves the current index by places (defaults to 1)
+		* @property {function(): number} skipBlanks
+		* Moves the current index by the amount of white space that directly follows the current index
+		* and returns the amount of whitespace chars skipped (0..n),
+		* or -1 if the end of the source was reached.
+		* @property {function(): string} substringFromIndex
+		* creates a substring from the current index to the end of `source`
+		* @property {function(compareWith: string): boolean} substringStartsWith
+		* Checks if `source` contains `compareWith`, starting from the current index.
+		* @property {function(compareWith: string): boolean} substringStartsWithCaseInsensitive
+		* Checks if `source` contains `compareWith`, starting from the current index,
+		* comparing the upper case of both sides.
+		* @see {@link parseUtils}
+		*/
+		/**
+		* A temporary scope for parsing and look ahead operations in `source`,
+		* starting from index `start`.
+		*
+		* Some operations move the current index by a number of positions,
+		* after which `getIndex` returns the new index.
+		*
+		* @param {string} source
+		* @param {number} start
+		* @returns {ParseUtils}
+		*/
+		function parseUtils(source, start) {
+			var index = start;
+			function char(n) {
+				n = n || 0;
+				return source.charAt(index + n);
+			}
+			function skip(n) {
+				n = n || 1;
+				index += n;
+			}
+			function skipBlanks() {
+				var blanks = 0;
+				while (index < source.length) {
+					var c = char();
+					if (c !== " " && c !== "\n" && c !== "	" && c !== "\r") return blanks;
+					blanks++;
+					skip();
+				}
+				return -1;
+			}
+			function substringFromIndex() {
+				return source.substring(index);
+			}
+			function substringStartsWith(text) {
+				return source.substring(index, index + text.length) === text;
+			}
+			function substringStartsWithCaseInsensitive(text) {
+				return source.substring(index, index + text.length).toUpperCase() === text.toUpperCase();
+			}
+			function getMatch(args) {
+				var match = g.reg("^", args).exec(substringFromIndex());
+				if (match) {
+					skip(match[0].length);
+					return match[0];
+				}
+				return null;
+			}
+			return {
+				char,
+				getIndex: function() {
+					return index;
+				},
+				getMatch,
+				getSource: function() {
+					return source;
+				},
+				skip,
+				skipBlanks,
+				substringFromIndex,
+				substringStartsWith,
+				substringStartsWithCaseInsensitive
+			};
+		}
+		/**
+		* @param {ParseUtils} p
+		* @param {DOMHandler} errorHandler
+		* @returns {string}
+		*/
+		function parseDoctypeInternalSubset(p, errorHandler) {
+			/**
+			* @param {ParseUtils} p
+			* @param {DOMHandler} errorHandler
+			* @returns {string}
+			*/
+			function parsePI(p, errorHandler) {
+				var match = g.PI.exec(p.substringFromIndex());
+				if (!match) return errorHandler.fatalError("processing instruction is not well-formed at position " + p.getIndex());
+				if (match[1].toLowerCase() === "xml") return errorHandler.fatalError("xml declaration is only allowed at the start of the document, but found at position " + p.getIndex());
+				p.skip(match[0].length);
+				return match[0];
+			}
+			var source = p.getSource();
+			if (p.char() === "[") {
+				p.skip(1);
+				var intSubsetStart = p.getIndex();
+				while (p.getIndex() < source.length) {
+					p.skipBlanks();
+					if (p.char() === "]") {
+						var internalSubset = source.substring(intSubsetStart, p.getIndex());
+						p.skip(1);
+						return internalSubset;
+					}
+					var current = null;
+					if (p.char() === "<" && p.char(1) === "!") switch (p.char(2)) {
+						case "E":
+							if (p.char(3) === "L") current = p.getMatch(g.elementdecl);
+							else if (p.char(3) === "N") current = p.getMatch(g.EntityDecl);
+							break;
+						case "A":
+							current = p.getMatch(g.AttlistDecl);
+							break;
+						case "N":
+							current = p.getMatch(g.NotationDecl);
+							break;
+						case "-": current = p.getMatch(g.Comment);
+					}
+					else if (p.char() === "<" && p.char(1) === "?") current = parsePI(p, errorHandler);
+					else if (p.char() === "%") current = p.getMatch(g.PEReference);
+					else return errorHandler.fatalError("Error detected in Markup declaration");
+					if (!current) return errorHandler.fatalError("Error in internal subset at position " + p.getIndex());
+				}
+				return errorHandler.fatalError("doctype internal subset is not well-formed, missing ]");
+			}
+		}
+		/**
+		* Called when the parser encounters an element starting with '<!'.
+		*
+		* @param {string} source
+		* The xml.
+		* @param {number} start
+		* the start index of the '<!'
+		* @param {DOMHandler} domBuilder
+		* @param {DOMHandler} errorHandler
+		* @param {boolean} isHTML
+		* @returns {number | never}
+		* The end index of the element.
+		* @throws {ParseError}
+		* In case the element is not well-formed.
+		*/
+		function parseDoctypeCommentOrCData(source, start, domBuilder, errorHandler, isHTML) {
+			var p = parseUtils(source, start);
+			switch (isHTML ? p.char(2).toUpperCase() : p.char(2)) {
+				case "-":
+					var comment = p.getMatch(g.Comment);
+					if (comment) {
+						domBuilder.comment(comment, g.COMMENT_START.length, comment.length - g.COMMENT_START.length - g.COMMENT_END.length);
+						return p.getIndex();
+					} else return errorHandler.fatalError("comment is not well-formed at position " + p.getIndex());
+				case "[":
+					var cdata = p.getMatch(g.CDSect);
+					if (cdata) {
+						if (!isHTML && !domBuilder.currentElement) return errorHandler.fatalError("CDATA outside of element");
+						domBuilder.startCDATA();
+						domBuilder.characters(cdata, g.CDATA_START.length, cdata.length - g.CDATA_START.length - g.CDATA_END.length);
+						domBuilder.endCDATA();
+						return p.getIndex();
+					} else return errorHandler.fatalError("Invalid CDATA starting at position " + start);
+				case "D":
+					if (domBuilder.doc && domBuilder.doc.documentElement) return errorHandler.fatalError("Doctype not allowed inside or after documentElement at position " + p.getIndex());
+					if (isHTML ? !p.substringStartsWithCaseInsensitive(g.DOCTYPE_DECL_START) : !p.substringStartsWith(g.DOCTYPE_DECL_START)) return errorHandler.fatalError("Expected " + g.DOCTYPE_DECL_START + " at position " + p.getIndex());
+					p.skip(g.DOCTYPE_DECL_START.length);
+					if (p.skipBlanks() < 1) return errorHandler.fatalError("Expected whitespace after " + g.DOCTYPE_DECL_START + " at position " + p.getIndex());
+					var doctype = {
+						name: void 0,
+						publicId: void 0,
+						systemId: void 0,
+						internalSubset: void 0
+					};
+					doctype.name = p.getMatch(g.Name);
+					if (!doctype.name) return errorHandler.fatalError("doctype name missing or contains unexpected characters at position " + p.getIndex());
+					if (isHTML && doctype.name.toLowerCase() !== "html") errorHandler.warning("Unexpected DOCTYPE in HTML document at position " + p.getIndex());
+					p.skipBlanks();
+					if (p.substringStartsWith(g.PUBLIC) || p.substringStartsWith(g.SYSTEM)) {
+						var match = g.ExternalID_match.exec(p.substringFromIndex());
+						if (!match) return errorHandler.fatalError("doctype external id is not well-formed at position " + p.getIndex());
+						if (match.groups.SystemLiteralOnly !== void 0) doctype.systemId = match.groups.SystemLiteralOnly;
+						else {
+							doctype.systemId = match.groups.SystemLiteral;
+							doctype.publicId = match.groups.PubidLiteral;
+						}
+						p.skip(match[0].length);
+					} else if (isHTML && p.substringStartsWithCaseInsensitive(g.SYSTEM)) {
+						p.skip(g.SYSTEM.length);
+						if (p.skipBlanks() < 1) return errorHandler.fatalError("Expected whitespace after " + g.SYSTEM + " at position " + p.getIndex());
+						doctype.systemId = p.getMatch(g.ABOUT_LEGACY_COMPAT_SystemLiteral);
+						if (!doctype.systemId) return errorHandler.fatalError("Expected " + g.ABOUT_LEGACY_COMPAT + " in single or double quotes after " + g.SYSTEM + " at position " + p.getIndex());
+					}
+					if (isHTML && doctype.systemId && !g.ABOUT_LEGACY_COMPAT_SystemLiteral.test(doctype.systemId)) errorHandler.warning("Unexpected doctype.systemId in HTML document at position " + p.getIndex());
+					if (!isHTML) {
+						p.skipBlanks();
+						doctype.internalSubset = parseDoctypeInternalSubset(p, errorHandler);
+					}
+					p.skipBlanks();
+					if (p.char() !== ">") return errorHandler.fatalError("doctype not terminated with > at position " + p.getIndex());
+					p.skip(1);
+					domBuilder.startDTD(doctype.name, doctype.publicId, doctype.systemId, doctype.internalSubset);
+					domBuilder.endDTD();
+					return p.getIndex();
+				default: return errorHandler.fatalError("Not well-formed XML starting with \"<!\" at position " + start);
+			}
+		}
+		function parseProcessingInstruction(source, start, domBuilder, errorHandler) {
+			var match = source.substring(start).match(g.PI);
+			if (!match) return errorHandler.fatalError("Invalid processing instruction starting at position " + start);
+			if (match[1].toLowerCase() === "xml") {
+				if (start > 0) return errorHandler.fatalError("processing instruction at position " + start + " is an xml declaration which is only at the start of the document");
+				if (!g.XMLDecl.test(source.substring(start))) return errorHandler.fatalError("xml declaration is not well-formed");
+			}
+			domBuilder.processingInstruction(match[1], match[2]);
+			return start + match[0].length;
+		}
+		function ElementAttributes() {
+			this.attributeNames = Object.create(null);
+		}
+		ElementAttributes.prototype = {
+			setTagName: function(tagName) {
+				if (!g.QName_exact.test(tagName)) throw new Error("invalid tagName:" + tagName);
+				this.tagName = tagName;
+			},
+			addValue: function(qName, value, offset) {
+				if (!g.QName_exact.test(qName)) throw new Error("invalid attribute:" + qName);
+				this.attributeNames[qName] = this.length;
+				this[this.length++] = {
+					qName,
+					value,
+					offset
+				};
+			},
+			length: 0,
+			getLocalName: function(i) {
+				return this[i].localName;
+			},
+			getLocator: function(i) {
+				return this[i].locator;
+			},
+			getQName: function(i) {
+				return this[i].qName;
+			},
+			getURI: function(i) {
+				return this[i].uri;
+			},
+			getValue: function(i) {
+				return this[i].value;
+			}
+		};
+		exports.XMLReader = XMLReader;
+		exports.parseUtils = parseUtils;
+		exports.parseDoctypeCommentOrCData = parseDoctypeCommentOrCData;
+	}));
+	// ../../node_modules/@xmldom/xmldom/lib/dom-parser.js
+	var require_dom_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var conventions = require_conventions();
+		var dom = require_dom();
+		var errors = require_errors();
+		var entities = require_entities();
+		var sax = require_sax();
+		var DOMImplementation = dom.DOMImplementation;
+		var hasDefaultHTMLNamespace = conventions.hasDefaultHTMLNamespace;
+		var isHTMLMimeType = conventions.isHTMLMimeType;
+		var isValidMimeType = conventions.isValidMimeType;
+		var MIME_TYPE = conventions.MIME_TYPE;
+		var NAMESPACE = conventions.NAMESPACE;
+		var ParseError = errors.ParseError;
+		var XMLReader = sax.XMLReader;
+		/**
+		* Normalizes line ending according to <https://www.w3.org/TR/xml11/#sec-line-ends>,
+		* including some Unicode "newline" characters:
+		*
+		* > XML parsed entities are often stored in computer files which,
+		* > for editing convenience, are organized into lines.
+		* > These lines are typically separated by some combination
+		* > of the characters CARRIAGE RETURN (#xD) and LINE FEED (#xA).
+		* >
+		* > To simplify the tasks of applications, the XML processor must behave
+		* > as if it normalized all line breaks in external parsed entities (including the document entity)
+		* > on input, before parsing, by translating the following to a single #xA character:
+		* >
+		* > 1. the two-character sequence #xD #xA,
+		* > 2. the two-character sequence #xD #x85,
+		* > 3. the single character #x85,
+		* > 4. the single character #x2028,
+		* > 5. the single character #x2029,
+		* > 6. any #xD character that is not immediately followed by #xA or #x85.
+		*
+		* @param {string} input
+		* @returns {string}
+		* @prettierignore
+		*/
+		function normalizeLineEndings(input) {
+			return input.replace(/\r[\n\u0085]/g, "\n").replace(/[\r\u0085\u2028\u2029]/g, "\n");
+		}
+		/**
+		* @typedef Locator
+		* @property {number} [columnNumber]
+		* @property {number} [lineNumber]
+		*/
+		/**
+		* @typedef DOMParserOptions
+		* @property {typeof assign} [assign]
+		* The method to use instead of `conventions.assign`, which is used to copy values from
+		* `options` before they are used for parsing.
+		* @property {typeof DOMHandler} [domHandler]
+		* For internal testing: The class for creating an instance for handling events from the SAX
+		* parser.
+		* *****Warning: By configuring a faulty implementation, the specified behavior can completely
+		* be broken.*****.
+		* @property {Function} [errorHandler]
+		* DEPRECATED! use `onError` instead.
+		* @property {function(level:ErrorLevel, message:string, context: DOMHandler):void}
+		* [onError]
+		* A function invoked for every error that occurs during parsing.
+		*
+		* If it is not provided, all errors are reported to `console.error`
+		* and only `fatalError`s are thrown as a `ParseError`,
+		* which prevents any further processing.
+		* If the provided method throws, a `ParserError` is thrown,
+		* which prevents any further processing.
+		*
+		* Be aware that many `warning`s are considered an error that prevents further processing in
+		* most implementations.
+		* @property {boolean} [locator=true]
+		* Configures if the nodes created during parsing will have a `lineNumber` and a `columnNumber`
+		* attribute describing their location in the XML string.
+		* Default is true.
+		* @property {(string) => string} [normalizeLineEndings]
+		* used to replace line endings before parsing, defaults to exported `normalizeLineEndings`,
+		* which normalizes line endings according to <https://www.w3.org/TR/xml11/#sec-line-ends>,
+		* including some Unicode "newline" characters.
+		* @property {Object} [xmlns]
+		* The XML namespaces that should be assumed when parsing.
+		* The default namespace can be provided by the key that is the empty string.
+		* When the `mimeType` for HTML, XHTML or SVG are passed to `parseFromString`,
+		* the default namespace that will be used,
+		* will be overridden according to the specification.
+		* @see {@link normalizeLineEndings}
+		*/
+		/**
+		* The DOMParser interface provides the ability to parse XML or HTML source code from a string
+		* into a DOM `Document`.
+		*
+		* ***xmldom is different from the spec in that it allows an `options` parameter,
+		* to control the behavior***.
+		*
+		* @class
+		* @param {DOMParserOptions} [options]
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMParser
+		* @see https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-parsing-and-serialization
+		*/
+		function DOMParser(options) {
+			options = options || {};
+			if (options.locator === void 0) options.locator = true;
+			/**
+			* The method to use instead of `conventions.assign`, which is used to copy values from
+			* `options`
+			* before they are used for parsing.
+			*
+			* @type {conventions.assign}
+			* @private
+			* @see {@link conventions.assign}
+			* @readonly
+			*/
+			this.assign = options.assign || conventions.assign;
+			/**
+			* For internal testing: The class for creating an instance for handling events from the SAX
+			* parser.
+			* *****Warning: By configuring a faulty implementation, the specified behavior can completely
+			* be broken*****.
+			*
+			* @type {typeof DOMHandler}
+			* @private
+			* @readonly
+			*/
+			this.domHandler = options.domHandler || DOMHandler;
+			/**
+			* A function that is invoked for every error that occurs during parsing.
+			*
+			* If it is not provided, all errors are reported to `console.error`
+			* and only `fatalError`s are thrown as a `ParseError`,
+			* which prevents any further processing.
+			* If the provided method throws, a `ParserError` is thrown,
+			* which prevents any further processing.
+			*
+			* Be aware that many `warning`s are considered an error that prevents further processing in
+			* most implementations.
+			*
+			* @type {function(level:ErrorLevel, message:string, context: DOMHandler):void}
+			* @see {@link onErrorStopParsing}
+			* @see {@link onWarningStopParsing}
+			*/
+			this.onError = options.onError || options.errorHandler;
+			if (options.errorHandler && typeof options.errorHandler !== "function") throw new TypeError("errorHandler object is no longer supported, switch to onError!");
+			else if (options.errorHandler) options.errorHandler("warning", "The `errorHandler` option has been deprecated, use `onError` instead!", this);
+			/**
+			* used to replace line endings before parsing, defaults to `normalizeLineEndings`
+			*
+			* @type {(string) => string}
+			* @readonly
+			*/
+			this.normalizeLineEndings = options.normalizeLineEndings || normalizeLineEndings;
+			/**
+			* Configures if the nodes created during parsing will have a `lineNumber` and a
+			* `columnNumber`
+			* attribute describing their location in the XML string.
+			* Default is true.
+			*
+			* @type {boolean}
+			* @readonly
+			*/
+			this.locator = !!options.locator;
+			/**
+			* The default namespace can be provided by the key that is the empty string.
+			* When the `mimeType` for HTML, XHTML or SVG are passed to `parseFromString`,
+			* the default namespace that will be used,
+			* will be overridden according to the specification.
+			*
+			* @type {Readonly<Object>}
+			* @readonly
+			*/
+			this.xmlns = this.assign(Object.create(null), options.xmlns);
+		}
+		/**
+		* Parses `source` using the options in the way configured by the `DOMParserOptions` of `this`
+		* `DOMParser`. If `mimeType` is `text/html` an HTML `Document` is created,
+		* otherwise an XML `Document` is created.
+		*
+		* __It behaves different from the description in the living standard__:
+		* - Uses the `options` passed to the `DOMParser` constructor to modify the behavior.
+		* - Any unexpected input is reported to `onError` with either a `warning`,
+		* `error` or `fatalError` level.
+		* - Any `fatalError` throws a `ParseError` which prevents further processing.
+		* - Any error thrown by `onError` is converted to a `ParseError` which prevents further
+		* processing - If no `Document` was created during parsing it is reported as a `fatalError`.
+		* - A `DOMException` raised while building the DOM (e.g. an unbound namespace prefix) is
+		* reported as a `fatalError` and rethrown as a `ParseError` with the `DOMException` as its
+		* `cause`.
+		* *****Warning: By configuring a faulty DOMHandler implementation,
+		* the specified behavior can completely be broken*****.
+		*
+		* @param {string} source
+		* The XML mime type only allows string input!
+		* @param {string} [mimeType='application/xml']
+		* the mimeType or contentType of the document to be created determines the `type` of document
+		* created (XML or HTML)
+		* @returns {Document}
+		* The `Document` node.
+		* @throws {ParseError}
+		* for any `fatalError` or anything that is thrown by `onError`
+		* @throws {TypeError}
+		* for any invalid `mimeType`
+		* @see https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString
+		* @see https://html.spec.whatwg.org/#dom-domparser-parsefromstring-dev
+		*/
+		DOMParser.prototype.parseFromString = function(source, mimeType) {
+			if (!isValidMimeType(mimeType)) throw new TypeError("DOMParser.parseFromString: the provided mimeType \"" + mimeType + "\" is not valid.");
+			var defaultNSMap = this.assign(Object.create(null), this.xmlns);
+			var entityMap = entities.XML_ENTITIES;
+			var defaultNamespace = defaultNSMap[""] || null;
+			if (hasDefaultHTMLNamespace(mimeType)) {
+				entityMap = entities.HTML_ENTITIES;
+				defaultNamespace = NAMESPACE.HTML;
+			} else if (mimeType === MIME_TYPE.XML_SVG_IMAGE) defaultNamespace = NAMESPACE.SVG;
+			defaultNSMap[""] = defaultNamespace;
+			defaultNSMap.xml = defaultNSMap.xml || NAMESPACE.XML;
+			var domBuilder = new this.domHandler({
+				mimeType,
+				defaultNamespace,
+				onError: this.onError
+			});
+			var locator = this.locator ? {} : void 0;
+			if (this.locator) domBuilder.setDocumentLocator(locator);
+			var sax = new XMLReader();
+			sax.errorHandler = domBuilder;
+			sax.domBuilder = domBuilder;
+			if (!conventions.isHTMLMimeType(mimeType) && typeof source !== "string") sax.errorHandler.fatalError("source is not a string");
+			sax.parse(this.normalizeLineEndings(String(source)), defaultNSMap, entityMap);
+			if (!domBuilder.doc.documentElement) sax.errorHandler.fatalError("missing root element");
+			return domBuilder.doc;
+		};
+		/**
+		* @typedef DOMHandlerOptions
+		* @property {string} [mimeType=MIME_TYPE.XML_APPLICATION]
+		* @property {string | null} [defaultNamespace=null]
+		*/
+		/**
+		* The class that is used to handle events from the SAX parser to create the related DOM
+		* elements.
+		*
+		* Some methods are only implemented as an empty function,
+		* since they are (at least currently) not relevant for xmldom.
+		*
+		* @class
+		* @param {DOMHandlerOptions} [options]
+		* @see http://www.saxproject.org/apidoc/org/xml/sax/ext/DefaultHandler2.html
+		*/
+		function DOMHandler(options) {
+			var opt = options || {};
+			/**
+			* The mime type is used to determine if the DOM handler will create an XML or HTML document.
+			* Only if it is set to `text/html` it will create an HTML document.
+			* It defaults to MIME_TYPE.XML_APPLICATION.
+			*
+			* @type {string}
+			* @see {@link MIME_TYPE}
+			* @readonly
+			*/
+			this.mimeType = opt.mimeType || MIME_TYPE.XML_APPLICATION;
+			/**
+			* The namespace to use to create an XML document.
+			* For the following reasons this is required:
+			* - The SAX API for `startDocument` doesn't offer any way to pass a namespace,
+			* since at that point there is no way for the parser to know what the default namespace from
+			* the document will be.
+			* - When creating using `DOMImplementation.createDocument` it is required to pass a
+			* namespace,
+			* to determine the correct `Document.contentType`, which should match `this.mimeType`.
+			* - When parsing an XML document with the `application/xhtml+xml` mimeType,
+			* the HTML namespace needs to be the default namespace.
+			*
+			* @type {string | null}
+			* @private
+			* @readonly
+			*/
+			this.defaultNamespace = opt.defaultNamespace || null;
+			/**
+			* @type {boolean}
+			* @private
+			*/
+			this.cdata = false;
+			/**
+			* The last `Element` that was created by `startElement`.
+			* `endElement` sets it to the `currentElement.parentNode`.
+			*
+			* Note: The sax parser currently sets it to white space text nodes between tags.
+			*
+			* @type {Element | Node | undefined}
+			* @private
+			*/
+			this.currentElement = void 0;
+			/**
+			* The Document that is created as part of `startDocument`,
+			* and returned by `DOMParser.parseFromString`.
+			*
+			* @type {Document | undefined}
+			* @readonly
+			*/
+			this.doc = void 0;
+			/**
+			* The locator is stored as part of setDocumentLocator.
+			* It is controlled and mutated by the SAX parser to store the current parsing position.
+			* It is used by DOMHandler to set `columnNumber` and `lineNumber`
+			* on the DOM nodes.
+			*
+			* @type {Readonly<Locator> | undefined}
+			* @private
+			* @readonly (the
+			* sax parser currently sometimes set's it)
+			*/
+			this.locator = void 0;
+			/**
+			* @type {function (level:ErrorLevel ,message:string, context:DOMHandler):void}
+			* @readonly
+			*/
+			this.onError = opt.onError;
+		}
+		function position(locator, node) {
+			node.lineNumber = locator.lineNumber;
+			node.columnNumber = locator.columnNumber;
+		}
+		DOMHandler.prototype = {
+			/**
+			* Either creates an XML or an HTML document and stores it under `this.doc`.
+			* If it is an XML document, `this.defaultNamespace` is used to create it,
+			* and it will not contain any `childNodes`.
+			* If it is an HTML document, it will be created without any `childNodes`.
+			*
+			* @see http://www.saxproject.org/apidoc/org/xml/sax/ContentHandler.html
+			*/
+			startDocument: function() {
+				var impl = new DOMImplementation();
+				this.doc = isHTMLMimeType(this.mimeType) ? impl.createHTMLDocument(false) : impl.createDocument(this.defaultNamespace, "");
+			},
+			startElement: function(namespaceURI, localName, qName, attrs) {
+				var doc = this.doc;
+				var el = doc.createElementNS(namespaceURI, qName || localName);
+				var len = attrs.length;
+				appendElement(this, el);
+				this.currentElement = el;
+				this.locator && position(this.locator, el);
+				for (var i = 0; i < len; i++) {
+					var namespaceURI = attrs.getURI(i);
+					var value = attrs.getValue(i);
+					var qName = attrs.getQName(i);
+					var attr = doc.createAttributeNS(namespaceURI, qName);
+					this.locator && position(attrs.getLocator(i), attr);
+					attr.value = attr.nodeValue = value;
+					el.setAttributeNode(attr);
+				}
+			},
+			endElement: function(namespaceURI, localName, qName) {
+				this.currentElement = this.currentElement.parentNode;
+			},
+			startPrefixMapping: function(prefix, uri) {},
+			endPrefixMapping: function(prefix) {},
+			processingInstruction: function(target, data) {
+				var ins = this.doc.createProcessingInstruction(target, data);
+				this.locator && position(this.locator, ins);
+				appendElement(this, ins);
+			},
+			ignorableWhitespace: function(ch, start, length) {},
+			characters: function(chars, start, length) {
+				chars = _toString.apply(this, arguments);
+				if (chars) {
+					if (this.cdata) var charNode = this.doc.createCDATASection(chars);
+					else var charNode = this.doc.createTextNode(chars);
+					if (this.currentElement) this.currentElement.appendChild(charNode);
+					else if (/^\s*$/.test(chars)) this.doc.appendChild(charNode);
+					this.locator && position(this.locator, charNode);
+				}
+			},
+			skippedEntity: function(name) {},
+			endDocument: function() {
+				this.doc.normalize();
+			},
+			/**
+			* Stores the locator to be able to set the `columnNumber` and `lineNumber`
+			* on the created DOM nodes.
+			*
+			* @param {Locator} locator
+			*/
+			setDocumentLocator: function(locator) {
+				if (locator) locator.lineNumber = 0;
+				this.locator = locator;
+			},
+			comment: function(chars, start, length) {
+				chars = _toString.apply(this, arguments);
+				var comm = this.doc.createComment(chars);
+				this.locator && position(this.locator, comm);
+				appendElement(this, comm);
+			},
+			startCDATA: function() {
+				this.cdata = true;
+			},
+			endCDATA: function() {
+				this.cdata = false;
+			},
+			startDTD: function(name, publicId, systemId, internalSubset) {
+				var impl = this.doc.implementation;
+				if (impl && impl.createDocumentType) {
+					var dt = impl.createDocumentType(name, publicId, systemId, internalSubset);
+					this.locator && position(this.locator, dt);
+					appendElement(this, dt);
+					this.doc.doctype = dt;
+				}
+			},
+			reportError: function(level, message) {
+				if (typeof this.onError === "function") try {
+					this.onError(level, message, this);
+				} catch (e) {
+					throw new ParseError("Reporting " + level + " \"" + message + "\" caused " + e, this.locator);
+				}
+				else console.error("[xmldom " + level + "]	" + message, _locator(this.locator));
+			},
+			/**
+			* @see http://www.saxproject.org/apidoc/org/xml/sax/ErrorHandler.html
+			*/
+			warning: function(message) {
+				this.reportError("warning", message);
+			},
+			error: function(message) {
+				this.reportError("error", message);
+			},
+			/**
+			* This function reports a fatal error and throws a ParseError.
+			*
+			* @param {string} message
+			* - The message to be used for reporting and throwing the error.
+			* @param {Error} [cause]
+			* The error that caused this fatal error, preserved as the thrown `ParseError`'s `cause`.
+			* @returns {never}
+			* This function always throws an error and never returns a value.
+			* @throws {ParseError}
+			* Always throws a ParseError with the provided message.
+			*/
+			fatalError: function(message, cause) {
+				this.reportError("fatalError", message);
+				throw new ParseError(message, this.locator, cause);
+			}
+		};
+		function _locator(l) {
+			if (l) return "\n@#[line:" + l.lineNumber + ",col:" + l.columnNumber + "]";
+		}
+		function _toString(chars, start, length) {
+			if (typeof chars == "string") return chars.substr(start, length);
+			else {
+				if (chars.length >= start + length || start) return new java.lang.String(chars, start, length) + "";
+				return chars;
+			}
+		}
+		"endDTD,startEntity,endEntity,attributeDecl,elementDecl,externalEntityDecl,internalEntityDecl,resolveEntity,getExternalSubset,notationDecl,unparsedEntityDecl".replace(/\w+/g, function(key) {
+			DOMHandler.prototype[key] = function() {
+				return null;
+			};
+		});
+		function appendElement(handler, node) {
+			if (!handler.currentElement) handler.doc.appendChild(node);
+			else handler.currentElement.appendChild(node);
+		}
+		/**
+		* A method that prevents any further parsing when an `error`
+		* with level `error` is reported during parsing.
+		*
+		* @see {@link DOMParserOptions.onError}
+		* @see {@link onWarningStopParsing}
+		*/
+		function onErrorStopParsing(level) {
+			if (level === "error") throw "onErrorStopParsing";
+		}
+		/**
+		* A method that prevents any further parsing when any `error` is reported during parsing.
+		*
+		* @see {@link DOMParserOptions.onError}
+		* @see {@link onErrorStopParsing}
+		*/
+		function onWarningStopParsing() {
+			throw "onWarningStopParsing";
+		}
+		exports.__DOMHandler = DOMHandler;
+		exports.DOMParser = DOMParser;
+		exports.normalizeLineEndings = normalizeLineEndings;
+		exports.onErrorStopParsing = onErrorStopParsing;
+		exports.onWarningStopParsing = onWarningStopParsing;
+	}));
+	// engine/src/xml.ts
+	var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
+		var conventions = require_conventions();
+		exports.assign = conventions.assign;
+		exports.hasDefaultHTMLNamespace = conventions.hasDefaultHTMLNamespace;
+		exports.isHTMLMimeType = conventions.isHTMLMimeType;
+		exports.isValidMimeType = conventions.isValidMimeType;
+		exports.MIME_TYPE = conventions.MIME_TYPE;
+		exports.NAMESPACE = conventions.NAMESPACE;
+		var errors = require_errors();
+		exports.DOMException = errors.DOMException;
+		exports.DOMExceptionName = errors.DOMExceptionName;
+		exports.ExceptionCode = errors.ExceptionCode;
+		exports.ParseError = errors.ParseError;
+		var dom = require_dom();
+		exports.Attr = dom.Attr;
+		exports.CDATASection = dom.CDATASection;
+		exports.CharacterData = dom.CharacterData;
+		exports.Comment = dom.Comment;
+		exports.Document = dom.Document;
+		exports.DocumentFragment = dom.DocumentFragment;
+		exports.DocumentType = dom.DocumentType;
+		exports.DOMImplementation = dom.DOMImplementation;
+		exports.Element = dom.Element;
+		exports.Entity = dom.Entity;
+		exports.EntityReference = dom.EntityReference;
+		exports.LiveNodeList = dom.LiveNodeList;
+		exports.NamedNodeMap = dom.NamedNodeMap;
+		exports.Node = dom.Node;
+		exports.NodeList = dom.NodeList;
+		exports.Notation = dom.Notation;
+		exports.ProcessingInstruction = dom.ProcessingInstruction;
+		exports.Text = dom.Text;
+		exports.XMLSerializer = dom.XMLSerializer;
+		var domParser = require_dom_parser();
+		exports.DOMParser = domParser.DOMParser;
+		exports.normalizeLineEndings = domParser.normalizeLineEndings;
+		exports.onErrorStopParsing = domParser.onErrorStopParsing;
+		exports.onWarningStopParsing = domParser.onWarningStopParsing;
+	})))();
+	var NS = {
+		a: "http://schemas.openxmlformats.org/drawingml/2006/main",
+		p: "http://schemas.openxmlformats.org/presentationml/2006/main",
+		r: "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+		rel: "http://schemas.openxmlformats.org/package/2006/relationships",
+		c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
+		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
+		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
+		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
+	};
+	var ELEMENT_NODE = 1;
+	function parseXml(text) {
+		return new import_lib.DOMParser({ onError: (level, message) => {
+			if (level === "fatalError") throw new Error(`Invalid XML: ${message}`);
+		} }).parseFromString(text, "text/xml");
+	}
+	var DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n";
+	function serializeXml(doc) {
+		const text = new import_lib.XMLSerializer().serializeToString(doc);
+		return text.startsWith("<?xml") ? text : DECLARATION + text;
+	}
+	function isElement(node) {
+		return !!node && node.nodeType === ELEMENT_NODE;
+	}
+	/** Direct element children, optionally filtered by namespace and local name. */
+	function kids(el, ns, local) {
+		const out = [];
+		for (let n = el.firstChild; n; n = n.nextSibling) {
+			if (!isElement(n)) continue;
+			if (ns && n.namespaceURI !== ns) continue;
+			if (local && n.localName !== local) continue;
+			out.push(n);
+		}
+		return out;
+	}
+	function kid(el, ns, local) {
+		if (!el) return null;
+		for (let n = el.firstChild; n; n = n.nextSibling) if (isElement(n) && n.namespaceURI === ns && n.localName === local) return n;
+		return null;
+	}
+	/** Follows a path of direct children in one namespace. */
+	function path(el, ns, ...locals) {
+		let cur = el;
+		for (const local of locals) {
+			if (!cur) return null;
+			cur = kid(cur, ns, local);
+		}
+		return cur ?? null;
+	}
+	/** All descendants with this namespace and local name, in document order. */
+	function desc(el, ns, local) {
+		const list = el.getElementsByTagNameNS(ns, local);
+		const out = [];
+		for (let i = 0; i < list.length; i++) {
+			const item = list.item(i);
+			if (item) out.push(item);
+		}
+		return out;
+	}
+	function make(doc, ns, qualifiedName, attrs = {}) {
+		const el = doc.createElementNS(ns, qualifiedName);
+		for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+		return el;
+	}
+	function remove(el) {
+		el.parentNode?.removeChild(el);
+	}
+	/**
+	* Inserts `child` into `parent` so that children stay in schema order.
+	* `order` lists local names in the order the schema requires. Names inside
+	* one array entry (for example the fill choices) share a position.
+	*/
+	function insertOrdered(parent, child, order) {
+		const rank = (name) => order.findIndex((entry) => Array.isArray(entry) ? entry.includes(name) : entry === name);
+		const mine = rank(child.localName ?? "");
+		for (const sibling of kids(parent)) if (rank(sibling.localName ?? "") > mine) {
+			parent.insertBefore(child, sibling);
+			return child;
+		}
+		parent.appendChild(child);
+		return child;
+	}
+	var FILL = [
+		"noFill",
+		"solidFill",
+		"gradFill",
+		"blipFill",
+		"pattFill",
+		"grpFill"
+	];
+	var RPR_ORDER = [
+		"ln",
+		FILL,
+		["effectLst", "effectDag"],
+		"highlight",
+		["uLnTx", "uLn"],
+		["uFillTx", "uFill"],
+		"latin",
+		"ea",
+		"cs",
+		"sym",
+		"hlinkClick",
+		"hlinkMouseOver",
+		"rtl",
+		"extLst"
+	];
+	var PPR_ORDER = [
+		"lnSpc",
+		"spcBef",
+		"spcAft",
+		["buClrTx", "buClr"],
+		[
+			"buSzTx",
+			"buSzPct",
+			"buSzPts"
+		],
+		["buFontTx", "buFont"],
+		[
+			"buNone",
+			"buAutoNum",
+			"buChar",
+			"buBlip"
+		],
+		"tabLst",
+		"defRPr",
+		"extLst"
+	];
+	var SPPR_ORDER = [
+		"xfrm",
+		["custGeom", "prstGeom"],
+		FILL,
+		"ln",
+		["effectLst", "effectDag"],
+		"scene3d",
+		"sp3d",
+		"extLst"
+	];
+	// engine/src/pptx.ts
+	var OpenError = class extends Error {
+		constructor(message, code) {
+			super(message);
+			_defineProperty(this, "code", void 0);
+			this.code = code;
+		}
+	};
+	var STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
+	var Package = class {
+		constructor(bytes) {
+			_defineProperty(this, "files", void 0);
+			_defineProperty(this, "order", void 0);
+			_defineProperty(this, "docs", /* @__PURE__ */ new Map());
+			_defineProperty(this, "dirty", /* @__PURE__ */ new Set());
+			_defineProperty(this, "slides", []);
+			_defineProperty(this, "slideWidth", void 0);
+			_defineProperty(this, "slideHeight", void 0);
+			if (bytes.length > 8 && bytes[0] === 208 && bytes[1] === 207 && bytes[2] === 17 && bytes[3] === 224) throw new OpenError("This file is password-protected or in the old .ppt format.", "encrypted");
+			try {
+				this.files = unzipSync(bytes);
+			} catch {
+				throw new OpenError("This file is not a PowerPoint (.pptx) file.", "not-zip");
+			}
+			this.order = Object.keys(this.files);
+			if (!this.files["ppt/presentation.xml"]) throw new OpenError("This file is not a PowerPoint (.pptx) presentation.", "not-pptx");
+			try {
+				const pres = this.xml("ppt/presentation.xml");
+				const size = desc(pres, NS.p, "sldSz")[0];
+				this.slideWidth = Number(size?.getAttribute("cx") ?? 12192e3);
+				this.slideHeight = Number(size?.getAttribute("cy") ?? 6858e3);
+				this.loadSlides(pres);
+			} catch (error) {
+				if (error instanceof OpenError) throw error;
+				throw new OpenError(`This presentation looks damaged: ${error.message}`, "damaged");
+			}
+		}
+		has(partPath) {
+			return partPath in this.files;
+		}
+		bytes(partPath) {
+			return this.files[partPath];
+		}
+		partPaths() {
+			return [...this.order];
+		}
+		xml(partPath) {
+			const cached = this.docs.get(partPath);
+			if (cached) return cached;
+			const raw = this.files[partPath];
+			if (!raw) return null;
+			const doc = parseXml(strFromU8(raw));
+			this.docs.set(partPath, doc);
+			return doc;
+		}
+		touch(partPath) {
+			this.dirty.add(partPath);
+		}
+		rels(partPath) {
+			const slash = partPath.lastIndexOf("/");
+			const dir = partPath.slice(0, slash);
+			const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+			const doc = this.xml(relsPath);
+			if (!doc?.documentElement) return [];
+			return kids(doc.documentElement, NS.rel, "Relationship").map((rel) => {
+				const external = rel.getAttribute("TargetMode") === "External";
+				const target = rel.getAttribute("Target") ?? "";
+				return {
+					id: rel.getAttribute("Id") ?? "",
+					type: rel.getAttribute("Type") ?? "",
+					target: external ? target : resolvePath(dir, target),
+					external
+				};
+			});
+		}
+		loadSlides(pres) {
+			const presRels = this.rels("ppt/presentation.xml");
+			const list = path(pres.documentElement, NS.p, "sldIdLst");
+			(list ? kids(list, NS.p, "sldId") : []).forEach((sldId, i) => {
+				const rid = sldId.getAttributeNS(NS.r, "id");
+				const rel = presRels.find((r) => r.id === rid);
+				if (!rel || !this.files[rel.target]) return;
+				const rels = this.rels(rel.target);
+				const layoutPath = rels.find((r) => r.type.endsWith("/slideLayout"))?.target ?? null;
+				const masterPath = layoutPath ? this.rels(layoutPath).find((r) => r.type.endsWith("/slideMaster"))?.target ?? null : null;
+				const themePath = masterPath ? this.rels(masterPath).find((r) => r.type.endsWith("/theme"))?.target ?? null : null;
+				this.slides.push({
+					number: i + 1,
+					path: rel.target,
+					doc: this.xml(rel.target),
+					rels,
+					layout: layoutPath ? this.xml(layoutPath) : null,
+					layoutPath,
+					master: masterPath ? this.xml(masterPath) : null,
+					masterPath,
+					theme: themePath ? this.xml(themePath) : null
+				});
+			});
+		}
+		/** Every distinct layout, master and theme used by the deck. */
+		templateParts() {
+			const seen = /* @__PURE__ */ new Map();
+			for (const slide of this.slides) {
+				if (slide.layoutPath && slide.layout) seen.set(slide.layoutPath, {
+					path: slide.layoutPath,
+					doc: slide.layout,
+					kind: "layout"
+				});
+				if (slide.masterPath && slide.master) seen.set(slide.masterPath, {
+					path: slide.masterPath,
+					doc: slide.master,
+					kind: "master"
+				});
+			}
+			for (const part of [...seen.values()]) {
+				if (part.kind !== "master") continue;
+				const theme = this.rels(part.path).find((r) => r.type.endsWith("/theme"));
+				const doc = theme ? this.xml(theme.target) : null;
+				if (theme && doc) seen.set(theme.target, {
+					path: theme.target,
+					doc,
+					kind: "theme"
+				});
+			}
+			return [...seen.values()];
+		}
+		save() {
+			const out = {};
+			for (const name of this.order) {
+				const doc = this.dirty.has(name) ? this.docs.get(name) : void 0;
+				out[name] = [doc ? strToU8(serializeXml(doc)) : this.files[name], { level: STORE_EXTENSIONS.test(name) ? 0 : 6 }];
+			}
+			return zipSync(out);
+		}
+	};
+	function resolvePath(baseDir, target) {
+		if (target.startsWith("/")) return target.slice(1);
+		const parts = baseDir ? baseDir.split("/") : [];
+		for (const piece of target.split("/")) if (piece === "..") parts.pop();
+		else if (piece !== "." && piece !== "") parts.push(piece);
+		return parts.join("/");
+	}
+	var ADDED_SLIDE_NUMBER = "Slide number (Accessible Slides)";
+	var SHAPE_KINDS = [
+		"sp",
+		"pic",
+		"graphicFrame",
+		"cxnSp",
+		"grpSp"
+	];
+	function spTree(doc) {
+		return path(doc.documentElement, NS.p, "cSld", "spTree");
+	}
+	function nvProps(el) {
+		return kids(el).find((k) => k.localName?.startsWith("nv") && k.localName.endsWith("Pr")) ?? null;
+	}
+	function shapeInfo(el) {
+		const kind = el.localName;
+		const nv = nvProps(el);
+		const cNvPr = nv ? kid(nv, NS.p, "cNvPr") : null;
+		const ph = nv ? path(nv, NS.p, "nvPr", "ph") : null;
+		const placeholder = ph ? {
+			type: ph.getAttribute("type") || "obj",
+			idx: ph.getAttribute("idx") || "0"
+		} : null;
+		let role = "other";
+		if (placeholder) {
+			if (placeholder.type === "title" || placeholder.type === "ctrTitle") role = "title";
+			else if (placeholder.type === "subTitle") role = "subtitle";
+			else if ([
+				"ftr",
+				"sldNum",
+				"dt",
+				"hdr"
+			].includes(placeholder.type)) role = "footer";
+			else role = "body";
+		} else if (kind === "sp" && kid(el, NS.p, "txBody")) role = cNvPr?.getAttribute("name") === "Slide number (Accessible Slides)" ? "footer" : "body";
+		return {
+			el,
+			kind,
+			id: Number(cNvPr?.getAttribute("id") ?? 0),
+			name: cNvPr?.getAttribute("name") ?? "",
+			cNvPr,
+			placeholder,
+			role
+		};
+	}
+	/** Shapes in reading order (document order), descending into groups. */
+	function shapes(doc, options = {}) {
+		const tree = spTree(doc);
+		if (!tree) return [];
+		const out = [];
+		const walk = (parent) => {
+			for (const child of kids(parent, NS.p)) {
+				if (!SHAPE_KINDS.includes(child.localName)) continue;
+				out.push(shapeInfo(child));
+				if (child.localName === "grpSp" && options.intoGroups !== false) walk(child);
+			}
+			for (const alt of kids(parent, NS.mc, "AlternateContent")) {
+				const choice = kid(alt, NS.mc, "Choice") ?? kid(alt, NS.mc, "Fallback");
+				if (choice) walk(choice);
+			}
+		};
+		walk(tree);
+		return out;
+	}
+	function findPlaceholder(doc, ph) {
+		if (!doc) return null;
+		const all = shapes(doc).filter((s) => s.placeholder);
+		return all.find((s) => s.placeholder.idx === ph.idx && ph.idx !== "0") ?? all.find((s) => s.placeholder.type === ph.type) ?? (ph.type === "ctrTitle" ? all.find((s) => s.placeholder.type === "title") : void 0) ?? (ph.type === "title" ? all.find((s) => s.placeholder.type === "ctrTitle") : void 0) ?? null;
+	}
+	function paragraphs(txBody) {
+		return kids(txBody, NS.a, "p");
+	}
+	function paragraphText(p) {
+		let text = "";
+		for (const child of kids(p, NS.a)) if (child.localName === "r" || child.localName === "fld") text += kid(child, NS.a, "t")?.textContent ?? "";
+		else if (child.localName === "br") text += "\n";
+		return text;
+	}
+	function shapeText(el) {
+		const body = kid(el, NS.p, "txBody");
+		if (!body) return "";
+		return paragraphs(body).map(paragraphText).filter((t) => t.trim()).join("\n");
+	}
+	function wordCount(text) {
+		return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+	}
+	/** Every text body on a slide, including table cells, with the owning shape. */
+	function textBodies(doc) {
+		const out = [];
+		for (const shape of shapes(doc)) if (shape.kind === "sp") {
+			const body = kid(shape.el, NS.p, "txBody");
+			if (body) out.push({
+				body,
+				shape
+			});
+		} else if (shape.kind === "graphicFrame") for (const cell of desc(shape.el, NS.a, "tc")) {
+			const body = kid(cell, NS.a, "txBody");
+			if (body) out.push({
+				body,
+				shape: {
+					...shape,
+					role: "body"
+				}
+			});
+		}
+		return out;
+	}
+	function runs(p) {
+		return kids(p, NS.a).filter((k) => k.localName === "r" || k.localName === "fld");
+	}
+	function maxShapeId(doc) {
+		let max = 0;
+		for (const el of desc(doc, NS.p, "cNvPr")) max = Math.max(max, Number(el.getAttribute("id") ?? 0));
+		return max;
+	}
+	// engine/src/report.ts
+	var escape = (text) => text.replace(/[&<>"]/g, (c) => ({
+		"&": "&amp;",
+		"<": "&lt;",
+		">": "&gt;",
+		"\"": "&quot;"
+	})[c]);
+	function where(item) {
+		return item.slide === 0 ? "Whole deck" : `Slide ${item.slide}`;
+	}
+	function list(items, empty) {
+		if (!items.length) return `<p>${escape(empty)}</p>`;
+		return `<ul>${items.map((i) => {
+			const check = CHECK_BY_ID[i.checkId];
+			return `<li><strong>${escape(where(i))}: ${escape(check.title)}</strong> (${escape(check.reference)}). ${escape(i.detail)}</li>`;
+		}).join("")}</ul>`;
+	}
+	function buildReport(input) {
+		const { items } = input;
+		const bySlide = (a, b) => a.slide - b.slide;
+		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
+		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
+		const excluded = items.filter((i) => i.status === "excluded").sort(bySlide);
+		const off = CHECKS.filter((c) => !input.enabled(c.id));
+		const offWithIssues = items.filter((i) => i.status === "off").sort(bySlide);
+		return `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility report: ${escape(input.outputName)}</title>
+<style>
+  :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif; letter-spacing: 0.012em; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.375rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  p, li { max-width: 65ch; text-align: left; }
+  li { margin-bottom: 0.5rem; }
+  .meta { color: var(--muted); }
+  .note { background: var(--note); border-left: 4px solid currentColor; padding: 1rem 1.25rem; border-radius: 4px; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Accessibility report</h1>
+<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+
+<div class="note" role="note">
+<p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
+</div>
+
+<h2>Still needs your review (${review.length})</h2>
+<p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
+${list(review, "Nothing is waiting for review.")}
+
+<h2>Changes applied (${fixed.length})</h2>
+${list(fixed, "No changes were applied.")}
+
+<h2>Changes you undid (${excluded.length})</h2>
+${list(excluded, "You kept every change.")}
+
+<h2>Checks turned off (${off.length})</h2>
+${off.length ? `<ul>${off.map((c) => `<li>${escape(c.title)} (${escape(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "")}` : ""}
+${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>" : ""}
+
+<h2>Settings used</h2>
+<ul>
+<li>Font: ${escape(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
+<li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
+<li>Busy slide threshold: ${input.settings.busySlideWords} words (a default chosen for this tool, not a published threshold).</li>
+<li>Language: ${escape(input.settings.language)}.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>${SOURCES.map((s) => `<li>${escape(s.citation)} <a href="${escape(s.url)}">${escape(s.url)}</a></li>`).join("")}</ul>
+</main>
+</body>
+</html>
+`;
+	}
+	// engine/src/base64.ts
+	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
+	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
+	function encodeBase64(bytes) {
+		const parts = [];
+		let chunk = "";
+		for (let i = 0; i < bytes.length; i += 3) {
+			const a = bytes[i];
+			const b = i + 1 < bytes.length ? bytes[i + 1] : 0;
+			const c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+			const n = a << 16 | b << 8 | c;
+			chunk += ALPHABET[n >> 18 & 63] + ALPHABET[n >> 12 & 63] + (i + 1 < bytes.length ? ALPHABET[n >> 6 & 63] : "=") + (i + 2 < bytes.length ? ALPHABET[n & 63] : "=");
+			if (chunk.length > 8192) {
+				parts.push(chunk);
+				chunk = "";
+			}
+		}
+		parts.push(chunk);
+		return parts.join("");
+	}
+	function decodeBase64(text) {
+		const clean = text.replace(/[^A-Za-z0-9+/]/g, "");
+		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
+		let o = 0;
+		for (let i = 0; i < clean.length; i += 4) {
+			const a = LOOKUP[clean.charCodeAt(i)];
+			const b = LOOKUP[clean.charCodeAt(i + 1)];
+			const c = i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] : 0;
+			const d = i + 3 < clean.length ? LOOKUP[clean.charCodeAt(i + 3)] : 0;
+			const n = a << 18 | b << 12 | c << 6 | d;
+			if (o < out.length) out[o++] = n >> 16 & 255;
+			if (o < out.length) out[o++] = n >> 8 & 255;
+			if (o < out.length) out[o++] = n & 255;
+		}
+		return out;
+	}
+	// engine/src/style.ts
+	function hexToRgb(hex) {
+		const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+		if (!m) return null;
+		const n = parseInt(m[1], 16);
+		return [
+			n >> 16 & 255,
+			n >> 8 & 255,
+			n & 255
+		];
+	}
+	function rgbToHex([r, g, b]) {
+		return [
+			r,
+			g,
+			b
+		].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+	}
+	function channel(v) {
+		const s = v / 255;
+		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+	}
+	function luminance([r, g, b]) {
+		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
+	}
+	function contrast(a, b) {
+		const la = luminance(a);
+		const lb = luminance(b);
+		return (Math.max(la, lb) + .05) / (Math.min(la, lb) + .05);
+	}
+	/** Dark text from the shared design tokens, and white. */
+	var DARK_TEXT = [
+		29,
+		31,
+		35
+	];
+	var LIGHT_TEXT = [
+		255,
+		255,
+		255
+	];
+	var SOFT_BACKGROUND = [
+		250,
+		248,
+		243
+	];
+	function bestTextColour(background) {
+		return contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+	}
+	function rgbToHsl([r, g, b]) {
+		const rr = r / 255, gg = g / 255, bb = b / 255;
+		const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
+		const l = (max + min) / 2;
+		if (max === min) return [
+			0,
+			0,
+			l
+		];
+		const d = max - min;
+		const s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		let h = 0;
+		if (max === rr) h = (gg - bb) / d + (gg < bb ? 6 : 0);
+		else if (max === gg) h = (bb - rr) / d + 2;
+		else h = (rr - gg) / d + 4;
+		return [
+			h / 6,
+			s,
+			l
+		];
+	}
+	function hslToRgb([h, s, l]) {
+		if (s === 0) return [
+			l * 255,
+			l * 255,
+			l * 255
+		];
+		const hue = (p, q, t) => {
+			if (t < 0) t += 1;
+			if (t > 1) t -= 1;
+			if (t < 1 / 6) return p + (q - p) * 6 * t;
+			if (t < .5) return q;
+			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+			return p;
+		};
+		const q = l < .5 ? l * (1 + s) : l + s - l * s;
+		const p = 2 * l - q;
+		return [
+			hue(p, q, h + 1 / 3) * 255,
+			hue(p, q, h) * 255,
+			hue(p, q, h - 1 / 3) * 255
+		];
+	}
+	function applyModifiers(rgb, colourEl) {
+		let out = rgb;
+		for (const mod of kids(colourEl, NS.a)) {
+			const val = Number(mod.getAttribute("val") ?? 0) / 1e5;
+			switch (mod.localName) {
+				case "lumMod": {
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
+						h,
+						s,
+						Math.min(1, l * val)
+					]);
+					break;
+				}
+				case "lumOff": {
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
+						h,
+						s,
+						Math.min(1, Math.max(0, l + val))
+					]);
+					break;
+				}
+				case "shade":
+					out = out.map((c) => c * val);
+					break;
+				case "tint": out = out.map((c) => c + (255 - c) * (1 - val));
+			}
+		}
+		return out.map((c) => Math.round(c));
+	}
+	var PRESET = {
+		black: [
+			0,
+			0,
+			0
+		],
+		white: [
+			255,
+			255,
+			255
+		],
+		red: [
+			255,
+			0,
+			0
+		],
+		blue: [
+			0,
+			0,
+			255
+		],
+		green: [
+			0,
+			128,
+			0
+		],
+		yellow: [
+			255,
+			255,
+			0
+		]
+	};
+	function colourMap(slide) {
+		const map = {
+			bg1: "lt1",
+			tx1: "dk1",
+			bg2: "lt2",
+			tx2: "dk2"
+		};
+		const masterMap = path(slide.master?.documentElement, NS.p, "clrMap");
+		const apply = (el) => {
+			if (!el) return;
+			for (let i = 0; i < el.attributes.length; i++) {
+				const attr = el.attributes.item(i);
+				if (attr) map[attr.localName ?? attr.name] = attr.value;
+			}
+		};
+		apply(masterMap);
+		for (const doc of [slide.layout, slide.doc]) apply(path(doc?.documentElement, NS.p, "clrMapOvr")?.getElementsByTagNameNS(NS.a, "overrideClrMapping").item(0) ?? null);
+		return map;
+	}
+	function themeColour(slide, name) {
+		const scheme = slide.theme?.getElementsByTagNameNS(NS.a, "clrScheme").item(0);
+		if (!scheme) return null;
+		const mapped = colourMap(slide)[name] ?? name;
+		const el = kid(scheme, NS.a, mapped);
+		const choice = el ? kids(el, NS.a)[0] : null;
+		if (!choice) return null;
+		if (choice.localName === "srgbClr") return hexToRgb(choice.getAttribute("val") ?? "");
+		if (choice.localName === "sysClr") return hexToRgb(choice.getAttribute("lastClr") ?? "");
+		return null;
+	}
+	/** Resolves a colour choice element (a:srgbClr, a:schemeClr and so on). */
+	function resolveColour(el, slide, placeholderColour) {
+		if (!el) return null;
+		let base = null;
+		switch (el.localName) {
+			case "srgbClr":
+				base = hexToRgb(el.getAttribute("val") ?? "");
+				break;
+			case "sysClr":
+				base = hexToRgb(el.getAttribute("lastClr") ?? "");
+				break;
+			case "prstClr":
+				base = PRESET[el.getAttribute("val") ?? ""] ?? null;
+				break;
+			case "schemeClr": {
+				const val = el.getAttribute("val") ?? "";
+				base = val === "phClr" ? placeholderColour ?? null : themeColour(slide, val);
+				break;
+			}
+			default: base = null;
+		}
+		return base ? applyModifiers(base, el) : null;
+	}
+	/** Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. */
+	function fillOf(parent, slide) {
+		if (!parent) return void 0;
+		for (const child of kids(parent, NS.a)) {
+			if (!FILL.includes(child.localName ?? "")) continue;
+			if (child.localName === "noFill") return { kind: "none" };
+			if (child.localName === "solidFill") {
+				const rgb = resolveColour(kids(child, NS.a)[0], slide);
+				return rgb ? {
+					kind: "solid",
+					rgb
+				} : {
+					kind: "complex",
+					type: "unresolved"
+				};
+			}
+			if (child.localName === "grpFill") return void 0;
+			return {
+				kind: "complex",
+				type: child.localName ?? "unknown"
+			};
+		}
+	}
+	function backgroundOf(doc, slide) {
+		const bg = path(doc?.documentElement, NS.p, "cSld", "bg");
+		if (!bg) return void 0;
+		const bgPr = kid(bg, NS.p, "bgPr");
+		if (bgPr) return fillOf(bgPr, slide);
+		const bgRef = kid(bg, NS.p, "bgRef");
+		if (bgRef) {
+			const idx = Number(bgRef.getAttribute("idx") ?? 0);
+			const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
+			const list = slide.theme?.getElementsByTagNameNS(NS.a, "bgFillStyleLst").item(0);
+			const style = list && idx > 1e3 ? kids(list, NS.a)[idx - 1001] : null;
+			if (style?.localName === "solidFill") {
+				const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
+				return rgb ? {
+					kind: "solid",
+					rgb
+				} : {
+					kind: "complex",
+					type: "unresolved"
+				};
+			}
+			return {
+				kind: "complex",
+				type: style?.localName ?? "bgRef"
+			};
+		}
+	}
+	/** Where the effective background is defined, and what it is. */
+	function slideBackground(slide) {
+		for (const [doc, source] of [
+			[slide.doc, "slide"],
+			[slide.layout, "layout"],
+			[slide.master, "master"]
+		]) {
+			const fill = backgroundOf(doc, slide);
+			if (fill) return {
+				fill,
+				source
+			};
+		}
+		const lt1 = themeColour(slide, "bg1");
+		return {
+			fill: lt1 ? {
+				kind: "solid",
+				rgb: lt1
+			} : {
+				kind: "solid",
+				rgb: [
+					255,
+					255,
+					255
+				]
+			},
+			source: "default"
+		};
+	}
+	/** Fill behind a shape's text: its own fill, else the slide background. */
+	function shapeBackground(shape, slide) {
+		const own = fillOf(kid(shape.el, NS.p, "spPr"), slide);
+		if (own && own.kind !== "none") return own;
+		if (!own) {
+			const fillRef = path(shape.el, NS.p, "style", "fillRef");
+			if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
+				const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
+				return rgb ? {
+					kind: "solid",
+					rgb
+				} : {
+					kind: "complex",
+					type: "style"
+				};
+			}
+		}
+		return slideBackground(slide).fill;
+	}
+	function levelStyle(container, level) {
+		return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
+	}
+	/**
+	* The paragraph-level styles that apply to text in this shape, most specific
+	* first. Each entry is an a:lvlNpPr element and where it came from.
+	*/
+	function levelChain(shape, slide, presentation, level) {
+		const chain = [];
+		chain.push({
+			el: levelStyle(path(shape.el, NS.p, "txBody", "lstStyle"), level),
+			origin: "shape"
+		});
+		if (shape.placeholder) {
+			for (const [doc, origin] of [[slide.layout, "layout"], [slide.master, "master"]]) {
+				const ph = findPlaceholder(doc, shape.placeholder);
+				chain.push({
+					el: levelStyle(ph ? path(ph.el, NS.p, "txBody", "lstStyle") : null, level),
+					origin
+				});
+			}
+			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
+			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
+			chain.push({
+				el: levelStyle(kid(styles, NS.p, which), level),
+				origin: "txStyles"
+			});
+		} else chain.push({
+			el: levelStyle(path(presentation?.documentElement, NS.p, "defaultTextStyle"), level),
+			origin: "presentation"
+		});
+		return chain.filter((e) => !!e.el);
+	}
+	var DEFAULT_TEXT = parseXml(`<a:schemeClr xmlns:a="${NS.a}" val="tx1"/>`).documentElement;
+	function runStyle(run, paragraph, shape, slide, presentation) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		const rPr = run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr");
+		const props = [];
+		if (rPr) props.push({
+			el: rPr,
+			origin: "run"
+		});
+		const pDef = kid(pPr, NS.a, "defRPr");
+		if (pDef) props.push({
+			el: pDef,
+			origin: "paragraph"
+		});
+		for (const entry of levelChain(shape, slide, presentation, level)) {
+			const def = kid(entry.el, NS.a, "defRPr");
+			if (def) props.push({
+				el: def,
+				origin: entry.origin
+			});
+		}
+		let size = null;
+		let bold = null;
+		for (const { el } of props) {
+			if (size === null && el.getAttribute("sz")) size = Number(el.getAttribute("sz"));
+			if (bold === null && el.getAttribute("b")) bold = el.getAttribute("b") === "1" || el.getAttribute("b") === "true";
+		}
+		const scale = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit")?.getAttribute("fontScale");
+		if (size !== null && scale) size = Math.round(size * Number(scale) / 1e5);
+		const near = props.filter((p) => p.origin === "run" || p.origin === "paragraph" || p.origin === "shape");
+		const far = props.filter((p) => !near.includes(p));
+		const fontRef = path(shape.el, NS.p, "style", "fontRef");
+		const fontRefColour = fontRef ? kids(fontRef, NS.a)[0] : void 0;
+		let colour;
+		for (const { el } of near) {
+			const fill = fillOf(el, slide);
+			if (fill) {
+				colour = fill.kind === "solid" ? fill.rgb : null;
+				break;
+			}
+		}
+		if (colour === void 0 && fontRefColour) colour = resolveColour(fontRefColour, slide);
+		if (colour === void 0) for (const { el } of far) {
+			const fill = fillOf(el, slide);
+			if (fill) {
+				colour = fill.kind === "solid" ? fill.rgb : null;
+				break;
+			}
+		}
+		if (colour === void 0) colour = resolveColour(DEFAULT_TEXT, slide);
+		return {
+			sizeHundredths: size,
+			bold: bold ?? false,
+			colour
+		};
+	}
+	function isLargeText(style) {
+		const pt = (style.sizeHundredths ?? 1800) / 100;
+		return pt >= 18 || style.bold && pt >= 14;
+	}
+	// engine/src/edit.ts
+	/** a:rPr must be the first child of a:r, a:fld and a:br. */
+	function ensureRunProps(run) {
+		const existing = kid(run, NS.a, "rPr");
+		if (existing) return existing;
+		const rPr = make(run.ownerDocument, NS.a, "a:rPr");
+		run.insertBefore(rPr, run.firstChild);
+		return rPr;
+	}
+	/** a:pPr must be the first child of a:p. */
+	function ensureParagraphProps(p) {
+		const existing = kid(p, NS.a, "pPr");
+		if (existing) return existing;
+		const pPr = make(p.ownerDocument, NS.a, "a:pPr");
+		p.insertBefore(pPr, p.firstChild);
+		return pPr;
+	}
+	function solidFill(doc, rgb) {
+		const fill = make(doc, NS.a, "a:solidFill");
+		fill.appendChild(make(doc, NS.a, "a:srgbClr", { val: rgbToHex(rgb) }));
+		return fill;
+	}
+	/** Replaces whatever fill an a:rPr, p:spPr or a:ln has with a solid colour. */
+	function setFill(parent, rgb, order) {
+		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
+		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
+	}
+	function setRunColour(run, rgb) {
+		setFill(ensureRunProps(run), rgb, RPR_ORDER);
+	}
+	function setLatinFont(rPr, typeface) {
+		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
+		latin.setAttribute("typeface", typeface);
+		latin.removeAttribute("panose");
+		latin.removeAttribute("pitchFamily");
+		latin.removeAttribute("charset");
+	}
+	function setLineSpacing(pPr, percent) {
+		const old = kid(pPr, NS.a, "lnSpc");
+		if (old) remove(old);
+		const doc = pPr.ownerDocument;
+		const lnSpc = make(doc, NS.a, "a:lnSpc");
+		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
+		insertOrdered(pPr, lnSpc, PPR_ORDER);
+	}
+	/** Replaces the slide, layout or master background with a solid colour. */
+	function setBackground(doc, rgb) {
+		const cSld = kid(doc.documentElement, NS.p, "cSld");
+		if (!cSld) return;
+		const old = kid(cSld, NS.p, "bg");
+		if (old) remove(old);
+		const bg = make(doc, NS.p, "p:bg");
+		const bgPr = make(doc, NS.p, "p:bgPr");
+		bgPr.appendChild(solidFill(doc, rgb));
+		bgPr.appendChild(make(doc, NS.a, "a:effectLst"));
+		bg.appendChild(bgPr);
+		cSld.insertBefore(bg, cSld.firstChild);
+	}
+	var DECORATIVE_URI = "{C183D7F6-B498-43B3-948B-1728B52AA6E4}";
+	function isDecorative(cNvPr) {
+		const extLst = kid(cNvPr, NS.a, "extLst");
+		if (!extLst) return false;
+		return kids(extLst, NS.a, "ext").some((ext) => {
+			if (ext.getAttribute("uri") !== DECORATIVE_URI) return false;
+			return kids(ext).find((k) => k.localName === "decorative")?.getAttribute("val") === "1";
+		});
+	}
+	/** Marks an image as decorative the way PowerPoint 365 does. */
+	function setDecorative(cNvPr, decorative) {
+		const doc = cNvPr.ownerDocument;
+		let extLst = kid(cNvPr, NS.a, "extLst");
+		const existing = extLst ? kids(extLst, NS.a, "ext").find((e) => e.getAttribute("uri") === DECORATIVE_URI) : void 0;
+		if (existing) remove(existing);
+		if (!decorative) {
+			if (extLst && kids(extLst).length === 0) remove(extLst);
+			return;
+		}
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			cNvPr.appendChild(extLst);
+		}
+		const ext = make(doc, NS.a, "a:ext", { uri: DECORATIVE_URI });
+		const flag = make(doc, NS.adec, "adec:decorative", { val: "1" });
+		ext.appendChild(flag);
+		extLst.appendChild(ext);
+	}
+	/** Replaces the text of a text body with one paragraph. */
+	function setBodyText(txBody, text, lang) {
+		const doc = txBody.ownerDocument;
+		const existing = kids(txBody, NS.a, "p");
+		const keepPPr = existing[0] ? kid(existing[0], NS.a, "pPr") : null;
+		for (const p of existing) remove(p);
+		const p = make(doc, NS.a, "a:p");
+		if (keepPPr) p.appendChild(keepPPr);
+		const r = make(doc, NS.a, "a:r");
+		r.appendChild(make(doc, NS.a, "a:rPr", {
+			lang,
+			dirty: "0"
+		}));
+		const t = make(doc, NS.a, "a:t");
+		t.appendChild(doc.createTextNode(text));
+		r.appendChild(t);
+		p.appendChild(r);
+		txBody.appendChild(p);
+	}
+	// engine/src/checks-text.ts
+	function slideRuns(slide, filter = () => true) {
+		const out = [];
+		for (const { body, shape } of textBodies(slide.doc)) {
+			if (!filter(shape)) continue;
+			for (const paragraph of kids(body, NS.a, "p")) for (const run of runs(paragraph)) out.push({
+				run,
+				paragraph,
+				shape,
+				body
+			});
+		}
+		return out;
+	}
+	function slideParagraphs(slide, filter = () => true) {
+		const out = [];
+		for (const { body, shape } of textBodies(slide.doc)) {
+			if (!filter(shape)) continue;
+			for (const paragraph of kids(body, NS.a, "p")) out.push({
+				paragraph,
+				shape,
+				body
+			});
+		}
+		return out;
+	}
+	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
+	var isBody = (s) => s.role === "body" || s.role === "subtitle";
+	var isTableShape = (s) => s.kind === "graphicFrame";
+	/** First value of a paragraph property found on the paragraph or its inherited styles. */
+	function inheritedParagraph(ctx, slide, shape, paragraph, read) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		if (pPr) {
+			const own = read(pPr);
+			if (own !== null) return own;
+		}
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
+			const value = read(el);
+			if (value !== null) return value;
+		}
+		return null;
+	}
+	var SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji)$/i;
+	function checkFont(ctx) {
+		const font = ctx.settings.font;
+		const themes = ctx.pkg.templateParts().filter((p) => p.kind === "theme");
+		const wrong = [];
+		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
+			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
+			if (latin && latin.getAttribute("typeface") !== font) wrong.push(latin);
+		}
+		if (wrong.length) {
+			const names = [...new Set(wrong.map((l) => l.getAttribute("typeface")))].join(" and ");
+			if (ctx.report("dyslexia-font", 0, {
+				count: wrong.length,
+				severity: "suggestion",
+				detail: `The theme uses ${names}. Text that follows the theme will use ${font}.`
+			})) {
+				for (const latin of wrong) {
+					latin.setAttribute("typeface", font);
+					latin.removeAttribute("panose");
+				}
+				for (const theme of themes) ctx.pkg.touch(theme.path);
+			}
+		}
+		for (const slide of ctx.pkg.slides) {
+			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => {
+				const face = latin.getAttribute("typeface") ?? "";
+				return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && latin.parentNode;
+			});
+			if (!targets.length) continue;
+			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
+			if (ctx.report("dyslexia-font", slide.number, {
+				count: targets.length,
+				severity: "suggestion",
+				detail: `${plural(targets.length, "text run")} set in ${faces.slice(0, 3).join(", ")}.`
+			})) {
+				for (const latin of targets) setLatinFont(latin.parentNode, font);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkTextSize(ctx) {
+		const min = ctx.settings.minimumPointSize * 100;
+		for (const slide of ctx.pkg.slides) {
+			const small = slideRuns(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ run, paragraph, shape }) => {
+				if (!runText(run).trim()) return false;
+				return (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) < min;
+			});
+			if (!small.length) continue;
+			const smallest = Math.min(...small.map(({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800));
+			const overflow = wordCount(small.map((s) => runText(s.run)).join(" ")) > ctx.settings.busySlideWords ? " Check that the text still fits once it is larger." : "";
+			if (ctx.report("larger-text", slide.number, {
+				count: small.length,
+				severity: "suggestion",
+				detail: `Smallest body text is ${smallest / 100} pt, below ${min / 100} pt.${overflow}`
+			})) {
+				for (const { run, shape } of small) {
+					ensureRunProps(run).setAttribute("sz", String(min));
+					const autofit = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit");
+					autofit?.removeAttribute("fontScale");
+					autofit?.removeAttribute("lnSpcReduction");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkLineSpacing(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const tight = slideParagraphs(slide, isBody).filter(({ paragraph, shape }) => {
+				if (!paragraphText(paragraph).trim()) return false;
+				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+					const lnSpc = kid(pPr, NS.a, "lnSpc");
+					if (!lnSpc) return null;
+					const pct = kid(lnSpc, NS.a, "spcPct");
+					return pct ? pct.getAttribute("val") ?? "100000" : "points";
+				});
+				return value === null || value === "points" || Number(value) < 15e4;
+			});
+			if (!tight.length) continue;
+			if (ctx.report("line-spacing", slide.number, {
+				count: tight.length,
+				severity: "suggestion",
+				detail: `${plural(tight.length, "paragraph")} with line spacing below 1.5.`
+			})) {
+				for (const { paragraph } of tight) setLineSpacing(ensureParagraphProps(paragraph), 150);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var JUSTIFIED = [
+		"just",
+		"dist",
+		"justLow",
+		"thaiDist"
+	];
+	function checkAlignment(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const justified = slideParagraphs(slide).filter(({ paragraph, shape }) => {
+				if (!paragraphText(paragraph).trim()) return false;
+				const algn = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("algn") || null);
+				return algn !== null && JUSTIFIED.includes(algn);
+			});
+			if (!justified.length) continue;
+			if (ctx.report("left-aligned", slide.number, {
+				count: justified.length,
+				severity: "suggestion",
+				detail: `${plural(justified.length, "justified paragraph")}.`
+			})) {
+				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var on = (v) => v === "1" || v === "true";
+	function checkEmphasis(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const targets = slideRuns(slide).filter(({ run }) => {
+				const rPr = kid(run, NS.a, "rPr");
+				if (!rPr || !runText(run).trim()) return false;
+				const underline = rPr.getAttribute("u");
+				const isLink = !!kid(rPr, NS.a, "hlinkClick");
+				return on(rPr.getAttribute("i")) || !!underline && underline !== "none" && !isLink;
+			});
+			if (!targets.length) continue;
+			if (ctx.report("bold-emphasis", slide.number, {
+				count: targets.length,
+				severity: "suggestion",
+				detail: `${plural(targets.length, "text run")} in italics or underlined.`
+			})) {
+				for (const { run } of targets) {
+					const rPr = kid(run, NS.a, "rPr");
+					rPr.removeAttribute("i");
+					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
+					rPr.setAttribute("b", "1");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function toSentenceCase(text) {
+		let out = "";
+		let capitaliseNext = true;
+		for (let i = 0; i < text.length; i++) {
+			const ch = text[i];
+			const lower = ch.toLowerCase();
+			const upper = ch.toUpperCase();
+			const mapped = lower.length === 1 ? lower : ch;
+			if (/\p{L}/u.test(ch)) {
+				out += capitaliseNext && upper.length === 1 ? upper : mapped;
+				capitaliseNext = false;
+			} else {
+				out += ch;
+				if (/[.!?\n]/.test(ch)) capitaliseNext = true;
+			}
+		}
+		return out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, "$1I");
+	}
+	function isAllCapitals(text) {
+		const letters = text.replace(/[^\p{L}]/gu, "");
+		return letters.length >= 6 && wordCount(text) >= 2 && letters === letters.toUpperCase() && letters !== letters.toLowerCase();
+	}
+	function checkCapitals(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const capsParagraphs = slideParagraphs(slide).filter(({ paragraph }) => isAllCapitals(paragraphText(paragraph)));
+			const capsStyled = slideRuns(slide).filter(({ run, paragraph, shape }) => {
+				if (!runText(run).trim()) return false;
+				const own = kid(run, NS.a, "rPr")?.getAttribute("cap");
+				if (own) return own === "all";
+				const level = Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);
+				for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
+					const cap = kid(el, NS.a, "defRPr")?.getAttribute("cap");
+					if (cap) return cap === "all";
+				}
+				return false;
+			});
+			const count = capsParagraphs.length + capsStyled.length;
+			if (!count) continue;
+			const sample = capsParagraphs[0] ? `“${paragraphText(capsParagraphs[0].paragraph).slice(0, 40)}”` : "text formatted as All Caps";
+			if (ctx.report("no-capitals", slide.number, {
+				count,
+				severity: "suggestion",
+				detail: `Capitals used for ${sample}.`
+			})) {
+				for (const { run } of capsStyled) ensureRunProps(run).setAttribute("cap", "none");
+				for (const { paragraph } of capsParagraphs) {
+					const textEls = runs(paragraph).map((r) => kid(r, NS.a, "t")).filter((t) => !!t);
+					const converted = toSentenceCase(textEls.map((t) => t.textContent ?? "").join(""));
+					let offset = 0;
+					for (const t of textEls) {
+						const length = (t.textContent ?? "").length;
+						t.textContent = converted.slice(offset, offset + length);
+						offset += length;
+					}
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
+	function checkTypedBullets(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const targets = slideParagraphs(slide, isBody).filter(({ paragraph }) => {
+				const pPr = kid(paragraph, NS.a, "pPr");
+				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
+				return TYPED_BULLET.test(paragraphText(paragraph));
+			});
+			if (!targets.length) continue;
+			if (ctx.report("headings-lists", slide.number, {
+				count: targets.length,
+				severity: "fail",
+				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
+			})) {
+				for (const { paragraph, shape } of targets) {
+					for (const run of runs(paragraph)) {
+						const t = kid(run, NS.a, "t");
+						if (!t || !(t.textContent ?? "").trim()) continue;
+						t.textContent = (t.textContent ?? "").replace(TYPED_BULLET, "");
+						break;
+					}
+					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+						if (kid(pPr, NS.a, "buNone")) return "none";
+						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
+						return null;
+					}) === "bullet") continue;
+					const pPr = ensureParagraphProps(paragraph);
+					const none = kid(pPr, NS.a, "buNone");
+					if (none) remove(none);
+					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
+					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
+					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkLanguage(ctx) {
+		const lang = ctx.settings.language;
+		const primary = lang.split("-")[0].toLowerCase();
+		for (const slide of ctx.pkg.slides) {
+			const missing = [];
+			const other = /* @__PURE__ */ new Set();
+			for (const { run } of slideRuns(slide)) {
+				const value = kid(run, NS.a, "rPr")?.getAttribute("lang");
+				if (!value) {
+					if (runText(run).trim()) missing.push(run);
+				} else if (value.split("-")[0].toLowerCase() !== primary) other.add(value);
+			}
+			if (!missing.length) continue;
+			const otherNote = other.size ? ` Text marked as ${[...other].join(", ")} is kept; check it is right.` : "";
+			if (ctx.report("language", slide.number, {
+				count: missing.length,
+				severity: "fail",
+				detail: `${plural(missing.length, "text run")} with no language. Language to use: ${lang}.${otherNote}`
+			})) {
+				for (const run of missing) ensureRunProps(run).setAttribute("lang", lang);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+		const pres = ctx.presentation;
+		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
+		if (defaults) {
+			const missing = kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((def) => !!def && !def.getAttribute("lang"));
+			if (missing.length && ctx.report("language", 0, {
+				count: 1,
+				severity: "fail",
+				detail: `The deck has no default language. Language to use: ${lang}.`
+			})) {
+				for (const def of missing) def.setAttribute("lang", lang);
+				ctx.pkg.touch("ppt/presentation.xml");
+			}
+		}
+	}
+	function hyperlinkColour(run, slide) {
+		const rPr = kid(run, NS.a, "rPr");
+		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
+		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
+		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
+		ref.setAttribute("val", "hlink");
+		return resolveColour(ref, slide);
+	}
+	function checkTextContrast(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const failures = [];
+			for (const { run, paragraph, shape } of slideRuns(slide)) {
+				if (!runText(run).trim()) continue;
+				const background = shapeBackground(shape, slide);
+				if (background.kind !== "solid") continue;
+				const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
+				const colour = hyperlinkColour(run, slide) ?? style.colour;
+				if (!colour) continue;
+				const ratio = contrast(colour, background.rgb);
+				if (ratio < (isLargeText(style) ? 3 : 4.5)) failures.push({
+					run,
+					background: background.rgb,
+					ratio
+				});
+			}
+			if (!failures.length) continue;
+			const lowest = Math.min(...failures.map((f) => f.ratio));
+			if (ctx.report("text-contrast", slide.number, {
+				count: failures.length,
+				severity: "fail",
+				detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.`
+			})) {
+				for (const { run, background } of failures) setRunColour(run, bestTextColour(background));
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	// engine/src/checks-slide.ts
+	function checkTiming(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const timed = desc(slide.doc, NS.p, "transition").filter((t) => t.getAttribute("advTm"));
+			const looping = desc(slide.doc, NS.p, "cTn").filter((c) => c.getAttribute("repeatCount") === "indefinite" || c.getAttribute("repeatDur") === "indefinite");
+			if (!timed.length && !looping.length) continue;
+			const seconds = timed[0] ? Number(timed[0].getAttribute("advTm")) / 1e3 : 0;
+			const parts = [timed.length ? `advances after ${seconds} seconds` : "", looping.length ? `${plural(looping.length, "animation")} repeat without end` : ""].filter(Boolean);
+			if (ctx.report("timing", slide.number, {
+				count: timed.length + looping.length,
+				severity: "fail",
+				detail: `Slide ${parts.join(" and ")}.`
+			})) {
+				for (const t of timed) {
+					t.removeAttribute("advTm");
+					if (t.getAttribute("advClick") === "0") t.removeAttribute("advClick");
+				}
+				for (const c of looping) {
+					c.removeAttribute("repeatCount");
+					c.removeAttribute("repeatDur");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+		const props = ctx.pkg.xml("ppt/presProps.xml");
+		const show = props ? desc(props, NS.p, "showPr")[0] : void 0;
+		if (show && (show.getAttribute("loop") === "1" || show.getAttribute("loop") === "true")) {
+			if (ctx.report("timing", 0, {
+				count: 1,
+				severity: "fail",
+				detail: "The slide show is set to loop until someone presses Esc."
+			})) {
+				show.removeAttribute("loop");
+				ctx.pkg.touch("ppt/presProps.xml");
+			}
+		}
+	}
+	var ANIMATION = [
+		"anim",
+		"animEffect",
+		"animMotion",
+		"animRot",
+		"animScale",
+		"animClr"
+	];
+	function checkMotion(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const root = slide.doc.documentElement;
+			const transitions = [...kids(root, NS.p, "transition").filter((t) => kids(t).some((k) => k.localName !== "extLst" && k.localName !== "sndAc")), ...kids(root, NS.mc, "AlternateContent").filter((alt) => desc(alt, NS.p, "transition").length > 0)];
+			const timing = kid(root, NS.p, "timing");
+			const animations = timing ? ANIMATION.reduce((n, name) => n + desc(timing, NS.p, name).length, 0) : 0;
+			if (!transitions.length && !animations) continue;
+			const parts = [transitions.length ? "a slide transition" : "", animations ? plural(animations, "animation effect") : ""].filter(Boolean);
+			if (ctx.report("reduce-motion", slide.number, {
+				count: transitions.length + animations,
+				severity: "suggestion",
+				detail: `Has ${parts.join(" and ")}.`
+			})) {
+				for (const t of transitions) remove(t);
+				if (animations && timing) remove(timing);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function isWhite(fill) {
+		return fill.kind === "solid" && fill.rgb.every((c) => c >= 252);
+	}
+	/** Groups slides by where their background is defined, so each part is changed once. */
+	function backgroundSources(ctx) {
+		const groups = /* @__PURE__ */ new Map();
+		for (const slide of ctx.pkg.slides) {
+			const { fill, source } = slideBackground(slide);
+			const partPath = source === "slide" ? slide.path : source === "layout" ? slide.layoutPath : slide.masterPath ?? slide.path;
+			const key = partPath;
+			const group = groups.get(key) ?? {
+				path: partPath,
+				slides: [],
+				fill,
+				source
+			};
+			group.slides.push(slide);
+			groups.set(key, group);
+		}
+		return [...groups.values()];
+	}
+	function slideNumbers(slides) {
+		const n = slides.map((s) => s.number);
+		return n.length === 1 ? `slide ${n[0]}` : `${n.length} slides`;
+	}
+	function checkPlainBackgrounds(ctx) {
+		for (const group of backgroundSources(ctx)) {
+			if (group.fill.kind !== "complex" || group.fill.type === "unresolved") continue;
+			const kind = group.fill.type === "blipFill" ? "a picture" : group.fill.type === "pattFill" ? "a pattern" : "a gradient";
+			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			if (ctx.report("plain-backgrounds", slideId, {
+				count: group.slides.length,
+				severity: "suggestion",
+				detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`
+			})) {
+				const doc = ctx.pkg.xml(group.path);
+				if (!doc) continue;
+				setBackground(doc, ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
+					255,
+					255,
+					255
+				]);
+				ctx.pkg.touch(group.path);
+			}
+		}
+	}
+	function checkSoftBackground(ctx) {
+		for (const group of backgroundSources(ctx)) {
+			if (!isWhite(group.fill)) continue;
+			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			if (ctx.report("soft-background", slideId, {
+				count: group.slides.length,
+				severity: "suggestion",
+				detail: `Pure white background on ${slideNumbers(group.slides)}.`
+			})) {
+				const doc = ctx.pkg.xml(group.path);
+				if (!doc) continue;
+				setBackground(doc, SOFT_BACKGROUND);
+				ctx.pkg.touch(group.path);
+			}
+		}
+	}
+	function titleShape(slide) {
+		return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
+	}
+	function suggestTitle(slide) {
+		for (const shape of shapes(slide.doc)) {
+			if (shape.role !== "body" && shape.role !== "subtitle") continue;
+			const body = kid(shape.el, NS.p, "txBody");
+			if (!body) continue;
+			for (const p of kids(body, NS.a, "p")) {
+				const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, "").trim();
+				if (!text) continue;
+				const words = text.split(/\s+/);
+				const short = words.slice(0, 8).join(" ").replace(/[.,;:!?]+$/, "");
+				return words.length > 8 ? `${short}…` : short;
+			}
+		}
+		return `Slide ${slide.number}`;
+	}
+	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+	function checkTitles(ctx) {
+		const seen = /* @__PURE__ */ new Map();
+		for (const slide of ctx.pkg.slides) {
+			const shape = titleShape(slide);
+			const current = shape ? shapeText(shape.el).replace(/\n/g, " ").trim() : "";
+			const decision = ctx.options.titles?.[String(slide.number)];
+			let problem = null;
+			let suggestion = "";
+			if (!current) {
+				problem = shape ? "The title placeholder is empty." : "This slide has no title.";
+				suggestion = suggestTitle(slide);
+			} else {
+				const key = normalise(current);
+				const times = (seen.get(key) ?? 0) + 1;
+				seen.set(key, times);
+				if (times > 1) {
+					problem = `The title “${current}” is used on more than one slide.`;
+					suggestion = `${current} (${times})`;
+				}
+			}
+			if (!problem) continue;
+			const text = decision?.text?.trim() || suggestion;
+			if (!ctx.report("slide-titles", slide.number, {
+				count: 1,
+				severity: "fail",
+				detail: `${problem} Suggested title: “${text}”.`,
+				suggestion: text,
+				reviewed: decision?.reviewed ?? false
+			})) continue;
+			if (shape) {
+				const body = kid(shape.el, NS.p, "txBody");
+				if (body) setBodyText(body, text, ctx.settings.language);
+			} else insertHiddenTitle(ctx, slide, text);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	function insertHiddenTitle(ctx, slide, text) {
+		const tree = spTree(slide.doc);
+		if (!tree) return;
+		const id = maxShapeId(slide.doc) + 1;
+		const height = 685800;
+		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+		const fragment = slide.doc.importNode(parseFragment(xml), true);
+		setBodyText(kid(fragment, NS.p, "txBody"), text, ctx.settings.language);
+		insertFirstShape(tree, fragment);
+	}
+	function parseFragment(xml) {
+		return parseXml(xml).documentElement;
+	}
+	function insertFirstShape(tree, shape) {
+		const after = kids(tree).filter((k) => k.localName === "nvGrpSpPr" || k.localName === "grpSpPr").pop();
+		tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
+	}
+	function checkReadingOrder(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const tree = spTree(slide.doc);
+			if (!tree) continue;
+			const content = kids(tree, NS.p).filter((k) => ![
+				"nvGrpSpPr",
+				"grpSpPr",
+				"extLst"
+			].includes(k.localName ?? ""));
+			const titleIndex = content.findIndex((el) => shapeInfo(el).role === "title");
+			if (titleIndex <= 0) continue;
+			if (ctx.report("reading-order", slide.number, {
+				count: 1,
+				severity: "fail",
+				detail: `Screen readers reach the title after ${plural(titleIndex, "other item")}.`
+			})) {
+				insertFirstShape(tree, content[titleIndex]);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var POOR_ALT = [
+		/description automatically generated/i,
+		/^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i,
+		/\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i
+	];
+	function graphicKind(el) {
+		if (el.localName === "pic") return desc(el, NS.a, "videoFile").length > 0 ? "video" : "picture";
+		if (el.localName === "graphicFrame") {
+			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
+			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
+			if (uri.endsWith("/diagram")) return "diagram";
+		}
+		return null;
+	}
+	function chartPart(slide, el) {
+		const rid = desc(el, NS.c, "chart")[0]?.getAttributeNS(NS.r, "id");
+		return slide.rels.find((r) => r.id === rid)?.target ?? null;
+	}
+	function listImages(ctx, slide) {
+		const out = [];
+		for (const shape of shapes(slide.doc)) {
+			const kind = graphicKind(shape.el);
+			if (!kind || !shape.cNvPr) continue;
+			const rid = desc(shape.el, NS.a, "blip")[0]?.getAttributeNS(NS.r, "embed");
+			const mediaPath = slide.rels.find((r) => r.id === rid)?.target ?? null;
+			const altText = (shape.cNvPr.getAttribute("descr") ?? "").trim();
+			const decorative = isDecorative(shape.cNvPr);
+			const info = {
+				key: `s${slide.number}:${shape.id}`,
+				slide: slide.number,
+				shapeId: shape.id,
+				name: shape.name,
+				kind,
+				mediaPath,
+				altText,
+				decorative,
+				needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText)))
+			};
+			if (kind === "chart") {
+				const part = chartPart(slide, shape.el);
+				const doc = part ? ctx.pkg.xml(part) : null;
+				const title = doc ? desc(doc, NS.c, "title")[0] : void 0;
+				if (title) info.chartTitle = desc(title, NS.a, "t").map((t) => t.textContent ?? "").join("").trim();
+			}
+			out.push(info);
+		}
+		return out;
+	}
+	function checkAltText(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const missing = listImages(ctx, slide).filter((i) => i.needsAltText);
+			if (!missing.length) continue;
+			const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
+			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
+			const allReviewed = decisions.every((d) => d?.reviewed);
+			if (!ctx.report("alt-text", slide.number, {
+				count: missing.length,
+				severity: "fail",
+				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : ""),
+				reviewed: allReviewed && answered.length === missing.length
+			})) continue;
+			for (const image of missing) {
+				const decision = ctx.options.altText?.[image.key];
+				if (!decision) continue;
+				const shape = shapes(slide.doc).find((s) => s.id === image.shapeId && s.cNvPr);
+				if (!shape?.cNvPr) continue;
+				if (decision.decorative) {
+					shape.cNvPr.setAttribute("descr", "");
+					setDecorative(shape.cNvPr, true);
+				} else if (decision.text.trim()) {
+					shape.cNvPr.setAttribute("descr", decision.text.trim());
+					setDecorative(shape.cNvPr, false);
+				}
+			}
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	var VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
+	function checkLinkText(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const vague = [];
+			for (const link of desc(slide.doc, NS.a, "hlinkClick")) {
+				const rPr = link.parentNode;
+				if (rPr.localName !== "rPr") continue;
+				const text = (kid(rPr.parentNode, NS.a, "t")?.textContent ?? "").trim();
+				if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+			}
+			if (!vague.length) continue;
+			ctx.report("link-text", slide.number, {
+				count: vague.length,
+				severity: "fail",
+				canFix: false,
+				detail: `Links that do not say where they go: ${vague.slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40)}…` : t}”`).join(", ")}.`
+			});
+		}
+	}
+	function checkCharts(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			let unlabelled = 0;
+			for (const shape of shapes(slide.doc)) {
+				if (graphicKind(shape.el) !== "chart") continue;
+				const part = chartPart(slide, shape.el);
+				const doc = part ? ctx.pkg.xml(part) : null;
+				if (!doc) continue;
+				if (![
+					"showVal",
+					"showCatName",
+					"showPercent",
+					"showSerName"
+				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled++;
+			}
+			if (!unlabelled) continue;
+			ctx.report("colour-only", slide.number, {
+				count: unlabelled,
+				severity: "review",
+				canFix: false,
+				detail: `${plural(unlabelled, "chart")} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`
+			});
+		}
+	}
+	function checkMedia(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const images = listImages(ctx, slide);
+			const videos = images.filter((i) => i.kind === "video");
+			if (videos.length) ctx.report("captions", slide.number, {
+				count: videos.length,
+				severity: "review",
+				canFix: false,
+				detail: `${plural(videos.length, "video")}. Check that each has captions.`
+			});
+			const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
+			if (gifs.length || videos.length) {
+				const parts = [gifs.length ? plural(gifs.length, "animated GIF") : "", videos.length ? plural(videos.length, "video") : ""].filter(Boolean);
+				ctx.report("flashing", slide.number, {
+					count: gifs.length + videos.length,
+					severity: "review",
+					canFix: false,
+					detail: `${parts.join(" and ")}. Check that nothing flashes more than three times a second.`
+				});
+			}
+		}
+	}
+	function isAnimatedGif(bytes) {
+		if (!bytes) return false;
+		let frames = 0;
+		for (let i = 0; i < bytes.length - 3; i++) if (bytes[i] === 33 && bytes[i + 1] === 249 && bytes[i + 2] === 4) {
+			frames++;
+			if (frames > 1) return true;
+		}
+		return false;
+	}
+	function checkBusySlides(ctx) {
+		const limit = ctx.settings.busySlideWords;
+		for (const slide of ctx.pkg.slides) {
+			let words = 0;
+			for (const shape of shapes(slide.doc)) {
+				if (shape.role === "title" || shape.role === "footer") continue;
+				if (shape.kind === "sp") words += wordCount(shapeText(shape.el));
+				if (shape.kind === "graphicFrame") words += wordCount(desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" "));
+			}
+			if (words <= limit) continue;
+			ctx.report("busy-slides", slide.number, {
+				count: 1,
+				severity: "suggestion",
+				canFix: false,
+				detail: `${words} words, more than ${limit}. Consider splitting this slide.`
+			});
+		}
+	}
+	var NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
+	function checkSlideNumbers(ctx) {
+		const total = ctx.pkg.slides.length;
+		for (const slide of ctx.pkg.slides) {
+			if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME)) continue;
+			if (!ctx.report("slide-numbers", slide.number, {
+				count: 1,
+				severity: "suggestion",
+				detail: `Adds “Slide ${slide.number} of ${total}”.`
+			})) continue;
+			const tree = spTree(slide.doc);
+			if (!tree) continue;
+			const bg = slideBackground(slide).fill;
+			const colour = bg.kind === "solid" ? bestTextColour(bg.rgb) : DARK_TEXT;
+			const inch = 914400;
+			const cx = Math.round(2.6 * inch);
+			const cy = Math.round(.5 * inch);
+			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
+			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
+			const font = ctx.enabled("dyslexia-font") ? `<a:latin typeface="${ctx.settings.font}"/>` : "";
+			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+			const el = slide.doc.importNode(parseFragment(xml), true);
+			const rPr = desc(el, NS.a, "rPr")[0];
+			const fill = kid(rPr, NS.a, "solidFill");
+			rPr.replaceChild(solidFill(slide.doc, colour), fill);
+			tree.appendChild(el);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	function checkNonTextContrast(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const bg = slideBackground(slide).fill;
+			if (bg.kind !== "solid") continue;
+			const weak = [];
+			let lowest = 21;
+			for (const shape of shapes(slide.doc)) {
+				if (shape.kind !== "sp" && shape.kind !== "cxnSp") continue;
+				const spPr = kid(shape.el, NS.p, "spPr");
+				if (!spPr) continue;
+				const ln = kid(spPr, NS.a, "ln");
+				let lineColour = null;
+				const lineFill = ln ? fillOf(ln, slide) : void 0;
+				if (lineFill?.kind === "solid") lineColour = lineFill.rgb;
+				else if (!lineFill) {
+					const lnRef = path(shape.el, NS.p, "style", "lnRef");
+					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
+				}
+				if (!lineColour) continue;
+				const ownFill = fillOf(spPr, slide);
+				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
+				if (ownFill?.kind === "complex") continue;
+				if (!ownFill && shape.kind === "sp" && Number(path(shape.el, NS.p, "style", "fillRef")?.getAttribute("idx") ?? 0) > 0) continue;
+				const ratio = contrast(lineColour, bg.rgb);
+				if (ratio >= 3) continue;
+				lowest = Math.min(lowest, ratio);
+				weak.push({
+					spPr,
+					ln
+				});
+			}
+			if (!weak.length) continue;
+			if (ctx.report("non-text-contrast", slide.number, {
+				count: weak.length,
+				severity: "fail",
+				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
+			})) {
+				const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
+				for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var LN_ORDER = [
+		[
+			"noFill",
+			"solidFill",
+			"gradFill",
+			"pattFill"
+		],
+		["prstDash", "custDash"],
+		[
+			"round",
+			"bevel",
+			"miter"
+		],
+		"headEnd",
+		"tailEnd",
+		"extLst"
+	];
+	// engine/src/index.ts
+	var VERSION = "0.1.0";
+	/**
+	* Order matters: timing before motion (so 2.2.2 is reported even when motion
+	* is removed), backgrounds before contrast, and new text (titles, slide
+	* numbers) before language and contrast so that it is checked too.
+	*/
+	var PIPELINE = [
+		checkTiming,
+		checkMotion,
+		checkPlainBackgrounds,
+		checkSoftBackground,
+		checkFont,
+		checkCapitals,
+		checkEmphasis,
+		checkAlignment,
+		checkTypedBullets,
+		checkLineSpacing,
+		checkTextSize,
+		checkTitles,
+		checkReadingOrder,
+		checkAltText,
+		checkLinkText,
+		checkCharts,
+		checkMedia,
+		checkBusySlides,
+		checkSlideNumbers,
+		checkLanguage,
+		checkTextContrast,
+		checkNonTextContrast
+	];
+	function summarise(items) {
+		const wcag = items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.standard === "wcag");
+		return {
+			wcagFail: new Set(wcag.filter((i) => i.severity === "fail").map((i) => i.checkId)).size,
+			wcagReview: new Set(wcag.filter((i) => i.severity === "review").map((i) => i.checkId)).size,
+			neurodivergent: new Set(items.filter((i) => !wcag.includes(i)).map((i) => i.checkId)).size,
+			autoFixable: new Set(items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.behaviour === "auto").map((i) => i.checkId)).size,
+			slidesWithIssues: new Set(items.filter((i) => i.slide > 0).map((i) => i.slide)).size
+		};
+	}
+	function analyse(bytes, options = {}) {
+		const pkg = new Package(bytes);
+		const ctx = new Context(pkg, "analyse", options);
+		for (const step of PIPELINE) step(ctx);
+		const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
+		const titles = ctx.items.filter((i) => i.checkId === "slide-titles").map((i) => {
+			const slide = pkg.slides.find((s) => s.number === i.slide);
+			return {
+				slide: i.slide,
+				current: "",
+				suggestion: i.suggestion ?? suggestTitle(slide)
+			};
+		});
+		return {
+			slideCount: pkg.slides.length,
+			items: ctx.items,
+			images,
+			titles,
+			summary: summarise(ctx.items)
+		};
+	}
+	function apply(bytes, options = {}, names = {
+		fileName: "presentation.pptx",
+		outputName: "presentation-accessible.pptx",
+		date: ""
+	}) {
+		const pkg = new Package(bytes);
+		const ctx = new Context(pkg, "apply", options);
+		for (const step of PIPELINE) step(ctx);
+		const output = pkg.save();
+		const items = ctx.items;
+		const reportHtml = buildReport({
+			fileName: names.fileName,
+			outputName: names.outputName,
+			slideCount: pkg.slides.length,
+			items,
+			enabled: (id) => ctx.enabled(id),
+			settings: ctx.settings,
+			date: names.date
+		});
+		const altDecisions = Object.values(options.altText ?? {});
+		const titleDecisions = Object.values(options.titles ?? {});
+		return {
+			bytes: output,
+			items,
+			reportHtml,
+			counts: {
+				changesApplied: items.filter((i) => i.status === "fixed" || i.status === "needs-review").reduce((n, i) => n + i.count, 0),
+				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
+				titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
+				needsReview: items.filter((i) => i.status === "needs-review" || i.status === "flag").length,
+				turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
+				slidesChanged: new Set(items.filter((i) => (i.status === "fixed" || i.status === "needs-review") && i.slide > 0).map((i) => i.slide)).size
+			}
+		};
+	}
+	/** Returns the bytes of one part of the package, for example an image. */
+	function media(bytes, partPath) {
+		return new Package(bytes).bytes(partPath) ?? null;
+	}
+	function wrap(fn) {
+		try {
+			return JSON.stringify({
+				ok: true,
+				value: fn()
+			});
+		} catch (error) {
+			const code = error instanceof OpenError ? error.code : "internal";
+			return JSON.stringify({
+				ok: false,
+				error: {
+					code,
+					message: error.message
+				}
+			});
+		}
+	}
+	var bridge = {
+		version: VERSION,
+		catalogue() {
+			return wrap(() => ({
+				checks: CHECKS,
+				groups: GROUPS,
+				sources: SOURCES,
+				settings: DEFAULT_SETTINGS
+			}));
+		},
+		analyse(base64, optionsJson) {
+			return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || "{}")));
+		},
+		apply(base64, optionsJson, namesJson) {
+			return wrap(() => {
+				const result = apply(decodeBase64(base64), JSON.parse(optionsJson || "{}"), JSON.parse(namesJson));
+				return {
+					fileBase64: encodeBase64(result.bytes),
+					items: result.items,
+					reportHtml: result.reportHtml,
+					counts: result.counts
+				};
+			});
+		},
+		/** Returns several parts at once as { path: base64 }, opening the ZIP only once. */
+		media(base64, pathsJson) {
+			return wrap(() => {
+				const pkg = new Package(decodeBase64(base64));
+				const out = {};
+				for (const partPath of JSON.parse(pathsJson)) {
+					const data = pkg.bytes(partPath);
+					if (data) out[partPath] = encodeBase64(data);
+				}
+				return out;
+			});
+		}
+	};
+	exports.CHECKS = CHECKS;
+	exports.DEFAULT_SETTINGS = DEFAULT_SETTINGS;
+	exports.GROUPS = GROUPS;
+	exports.SOURCES = SOURCES;
+	exports.VERSION = VERSION;
+	exports.analyse = analyse;
+	exports.apply = apply;
+	exports.bridge = bridge;
+	exports.media = media;
+	return exports;
+})({});

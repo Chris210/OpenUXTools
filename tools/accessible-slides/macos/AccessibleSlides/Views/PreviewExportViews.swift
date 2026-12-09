@@ -1,0 +1,387 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pro mode, steps 4 and 5: Preview and Export, plus the "saved" sheet.
+
+import AppKit
+import Quartz
+import SwiftUI
+
+// MARK: - Quick Look
+
+/// Shows a presentation with macOS Quick Look, so the preview is exactly what
+/// Keynote and Finder would show.
+struct QuickLookView: NSViewRepresentable {
+    let url: URL?
+
+    func makeNSView(context: Context) -> QLPreviewView {
+        let view = QLPreviewView(frame: .zero, style: .normal)!
+        view.autostarts = false
+        return view
+    }
+
+    func updateNSView(_ view: QLPreviewView, context: Context) {
+        if (view.previewItem as? NSURL) as URL? != url {
+            view.previewItem = url as NSURL?
+        }
+    }
+}
+
+// MARK: - Step 4: Preview
+
+struct PreviewView: View {
+    @Environment(AppModel.self) private var model
+    @State private var layout = "side"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            PageHeading(
+                stepLabel: "Step 4 of 5",
+                title: "Preview changes",
+                intro: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want."
+            )
+            Picker("Layout", selection: $layout) {
+                Text("Before").tag("before")
+                Text("After").tag("after")
+                Text("Side by Side").tag("side")
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+
+            HStack(spacing: OUX.space4) {
+                if layout != "after" { pane(title: "Before", subtitle: "Original file", url: model.fileURL) }
+                if layout != "before" { pane(title: "After", subtitle: "With your chosen fixes", url: model.previewFile) }
+            }
+            .frame(height: 420)
+
+            ReviewPanel()
+            ChangesList()
+
+            StepActions(nextTitle: "Continue to Export", back: { model.back() }, next: { model.go(to: .export) })
+        }
+    }
+
+    private func pane(title: String, subtitle: String, url: URL?) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).ouxFont(.bodyLarge, weight: .bold)
+                Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            QuickLookView(url: url)
+                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
+                .accessibilityLabel("\(title): \(subtitle)")
+        }
+    }
+}
+
+/// Alt text, titles and other changes that a person must check.
+private struct ReviewPanel: View {
+    @Environment(AppModel.self) private var model
+
+    private var images: [ImageInfo] { model.analysis?.images.filter(\.needsAltText) ?? [] }
+    private var titleSlides: [String] { model.titles.keys.sorted { Int($0) ?? 0 < Int($1) ?? 0 } }
+
+    var body: some View {
+        if model.isOn("alt-text") && !images.isEmpty || model.isOn("slide-titles") && !titleSlides.isEmpty {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: "Needs your review", note: "Suggestions were made on this device")
+                Card {
+                    if model.isOn("alt-text") {
+                        ForEach(images) { image in
+                            AltTextEditor(image: image)
+                            Divider()
+                        }
+                    }
+                    if model.isOn("slide-titles") {
+                        ForEach(titleSlides, id: \.self) { slide in
+                            TitleEditor(slide: slide)
+                            Divider()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct AltTextEditor: View {
+    @Environment(AppModel.self) private var model
+    let image: ImageInfo
+
+    private var decision: Binding<AltTextDecision> {
+        Binding(
+            get: { model.altText[image.key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) },
+            set: { model.altText[image.key] = $0 }
+        )
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: OUX.space4) {
+            Group {
+                if let thumbnail = model.thumbnails[image.key] {
+                    Image(nsImage: thumbnail).resizable().scaledToFit()
+                } else {
+                    Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .frame(width: 120, height: 80)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Text("Slide \(image.slide): \(image.kind == "chart" ? "chart" : "image") “\(image.name)”").ouxFont(.body, weight: .semibold)
+                TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
+                    .lineLimit(2...4)
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(decision.wrappedValue.decorative)
+                    .onChange(of: decision.wrappedValue.text) { _, _ in model.altText[image.key]?.reviewed = false }
+                Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
+                HStack {
+                    Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                    Spacer()
+                    Button(decision.wrappedValue.reviewed ? "Checked" : "Mark as Checked") {
+                        model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = true; return d }()
+                        Task { await model.buildPreview() }
+                    }
+                    .disabled(decision.wrappedValue.reviewed || (!decision.wrappedValue.decorative && decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty))
+                    .accessibilityLabel("Mark alt text on slide \(image.slide) as checked")
+                }
+            }
+        }
+        .padding(OUX.space4)
+    }
+}
+
+private struct TitleEditor: View {
+    @Environment(AppModel.self) private var model
+    let slide: String
+
+    private var decision: Binding<TitleDecision> {
+        Binding(get: { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }, set: { model.titles[slide] = $0 })
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
+            TextField("Title for slide \(slide)", text: decision.text)
+                .textFieldStyle(.roundedBorder)
+                .onChange(of: decision.wrappedValue.text) { _, _ in model.titles[slide]?.reviewed = false }
+            Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
+            HStack {
+                Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                Spacer()
+                Button(decision.wrappedValue.reviewed ? "Checked" : "Mark as Checked") {
+                    model.titles[slide]?.reviewed = true
+                    Task { await model.buildPreview() }
+                }
+                .disabled(decision.wrappedValue.reviewed || decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty)
+                .accessibilityLabel("Mark title on slide \(slide) as checked")
+            }
+        }
+        .padding(OUX.space4)
+    }
+}
+
+private struct ChangesList: View {
+    @Environment(AppModel.self) private var model
+
+    private var items: [Item] {
+        (model.preview?.items ?? []).filter { $0.status != .off }.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            GroupHeading(title: "Changes (\(items.count))")
+            if items.isEmpty {
+                Text(model.isBusy ? "Preparing the preview…" : "No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+            } else {
+                Card {
+                    ForEach(items) { item in
+                        ChangeRow(item: item)
+                        if item.id != items.last?.id { Divider() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct ChangeRow: View {
+    @Environment(AppModel.self) private var model
+    let item: Item
+
+    private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
+    private var place: String { item.slide == 0 ? "whole deck" : "slide \(item.slide)" }
+
+    private var badge: BadgeKind {
+        switch item.status {
+        case .fixed: .done
+        case .needsReview: .needsReview
+        case .flag: .flagsOnly
+        case .excluded: .off
+        default: .suggestion
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Text("\(item.slide == 0 ? "Whole deck" : "Slide \(item.slide)") · \(check?.title ?? item.checkId)").ouxFont(.body, weight: .semibold)
+                Text(item.detail).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+            }
+            Spacer()
+            Badge(kind: badge)
+            if item.status == .excluded {
+                Button("Redo") { model.toggleExcluded(item.id) }
+                    .accessibilityLabel("Redo \(check?.title.lowercased() ?? "") change on \(place)")
+            } else if item.status == .fixed || item.status == .needsReview {
+                if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
+                    Button("Keep") { model.confirm(item.id) }
+                        .accessibilityLabel("Keep \(check?.title.lowercased() ?? "") change on \(place)")
+                }
+                // Visible label starts the accessible name (SC 2.5.3).
+                Button("Undo") { model.toggleExcluded(item.id) }
+                    .accessibilityLabel("Undo \(check?.title.lowercased() ?? "") change on \(place)")
+            }
+        }
+        .padding(.horizontal, OUX.space4)
+        .padding(.vertical, OUX.space3)
+    }
+}
+
+// MARK: - Step 5: Export
+
+struct ExportView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            PageHeading(stepLabel: "Step 5 of 5", title: "Export", intro: "Save an accessible copy. Your original file is not changed.")
+
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: OUX.space6) {
+                    options.frame(minWidth: 420)
+                    summary.frame(width: 320)
+                }
+                VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
+            }
+
+            Callout(symbol: "exclamationmark.triangle", title: "Before you share",
+                    text: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour.")
+
+            StepActions(nextTitle: "Export Accessible Copy", nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
+                Task { await model.export() }
+            }
+        }
+    }
+
+    private var options: some View {
+        @Bindable var model = model
+        return VStack(alignment: .leading, spacing: OUX.space5) {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: "Format")
+                Card {
+                    formatRow("PowerPoint (.pptx)", "Editable. Keeps alt text, titles, reading order and language.", available: true)
+                    Divider()
+                    formatRow("PDF (tagged)", "Coming in a later version.", available: false)
+                    Divider()
+                    formatRow("OpenDocument (.odp)", "Coming in a later version.", available: false)
+                }
+            }
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: "Include")
+                Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
+                Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
+            }
+            .ouxFont(.body)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                GroupHeading(title: "File name")
+                TextField("File name", text: $model.outputName)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(maxWidth: 420)
+                Text("Saved next to the original file.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+        }
+    }
+
+    private func formatRow(_ title: String, _ detail: String, available: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: available ? "largecircle.fill.circle" : "circle")
+                .foregroundStyle(available ? Color.accentColor : OUX.textMuted)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title).ouxFont(.body, weight: .semibold)
+                Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            Spacer()
+        }
+        .padding(OUX.space4)
+        .opacity(available ? 1 : 0.7)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(available ? .isSelected : [])
+    }
+
+    private var summary: some View {
+        Card {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                if let counts = model.preview?.counts {
+                    row("Changes applied", counts.changesApplied)
+                    row("Alt text confirmed", counts.altTextConfirmed)
+                    row("Slide titles confirmed", counts.titlesConfirmed)
+                    row("Still need your review", counts.needsReview)
+                    row("Turned off", counts.turnedOff)
+                } else {
+                    Text("Preparing…").ouxFont(.body).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .padding(OUX.space5)
+        }
+    }
+
+    private func row(_ label: String, _ value: Int) -> some View {
+        HStack {
+            Text(label).ouxFont(.body)
+            Spacer()
+            Text("\(value)").ouxFont(.body, weight: .bold)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Saved
+
+struct SavedSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let saved: SavedCopy
+
+    var body: some View {
+        VStack(spacing: OUX.space4) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 44))
+                .foregroundStyle(OUX.success)
+                .accessibilityHidden(true)
+            Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+            Text("\(saved.file.lastPathComponent)\(saved.report != nil ? " and its accessibility report are" : " is") next to the original file. \(saved.reviewCount) \(saved.reviewCount == 1 ? "item is" : "items are") listed in the report for you to check.")
+                .ouxFont(.body)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 440)
+            HStack(spacing: OUX.space3) {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+                if let report = saved.report {
+                    Button("Open Report") { NSWorkspace.shared.open(report) }
+                }
+                Button("Done") {
+                    dismiss()
+                    model.saved = nil
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+            }
+            .controlSize(.large)
+        }
+        .padding(OUX.space6)
+        .frame(width: 520)
+    }
+}

@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Shared building blocks. Each one pairs colour with text or an icon, so
+// meaning never depends on colour alone (WCAG 2.2 SC 1.4.1).
+
+import SwiftUI
+import UniformTypeIdentifiers
+
+// MARK: - Badges
+
+enum BadgeKind {
+    case fixesAutomatically, needsReview, flagsOnly, fails, review, suggestion, done, off
+
+    var label: String {
+        switch self {
+        case .fixesAutomatically: "Fixes automatically"
+        case .needsReview: "Needs your review"
+        case .flagsOnly: "Flags only"
+        case .fails: "Fails"
+        case .review: "Review"
+        case .suggestion: "Suggestion"
+        case .done: "Done"
+        case .off: "Off"
+        }
+    }
+
+    var colour: Color {
+        switch self {
+        case .fixesAutomatically, .suggestion: .accentColor
+        case .needsReview, .review: OUX.warning
+        case .fails: OUX.danger
+        case .done: OUX.success
+        case .flagsOnly, .off: OUX.textMuted
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .fixesAutomatically, .suggestion: "wand.and.stars"
+        case .needsReview, .review: "eye"
+        case .fails: "xmark.circle"
+        case .done: "checkmark.circle"
+        case .flagsOnly: "flag"
+        case .off: "minus.circle"
+        }
+    }
+
+    init(_ behaviour: Behaviour) {
+        switch behaviour {
+        case .auto: self = .fixesAutomatically
+        case .review: self = .needsReview
+        case .flag: self = .flagsOnly
+        }
+    }
+}
+
+struct Badge: View {
+    let kind: BadgeKind
+
+    var body: some View {
+        Label(kind.label, systemImage: kind.symbol)
+            .ouxFont(.small, weight: .bold)
+            .foregroundStyle(kind.colour)
+            .padding(.horizontal, OUX.space3)
+            .padding(.vertical, OUX.space1)
+            .overlay(Capsule().strokeBorder(kind.colour, lineWidth: 1.5))
+            .fixedSize()
+    }
+}
+
+// MARK: - Containers
+
+struct Card<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) { content }
+            .background(OUX.surface)
+            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.borderSubtle))
+    }
+}
+
+struct Callout: View {
+    var symbol = "info.circle"
+    var title: String?
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: symbol).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
+                Text(text).ouxFont(.body)
+            }
+            .readableWidth()
+        }
+        .foregroundStyle(OUX.text)
+        .padding(OUX.space4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(OUX.surfaceSunken)
+        .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct PageHeading: View {
+    var stepLabel: String?
+    let title: String
+    let intro: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            if let stepLabel {
+                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(Color.accentColor)
+            }
+            Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
+            Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted).readableWidth()
+        }
+    }
+}
+
+struct GroupHeading: View {
+    let title: String
+    var note: String = ""
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Text(title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
+            if !note.isEmpty { Text(note).ouxFont(.body).foregroundStyle(OUX.textMuted) }
+        }
+    }
+}
+
+/// Back and forward buttons, primary last as on macOS.
+struct StepActions: View {
+    var backTitle: String? = "Back"
+    let nextTitle: String
+    var nextDisabled = false
+    var back: (() -> Void)?
+    let next: () -> Void
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            Spacer()
+            if let backTitle, let back {
+                Button(backTitle, action: back)
+                    .controlSize(.large)
+                    .keyboardShortcut(.cancelAction)
+            }
+            Button(nextTitle, action: next)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+                .disabled(nextDisabled)
+        }
+        .padding(.top, OUX.space5)
+    }
+}
+
+// MARK: - Drop zone
+
+struct DropZone: View {
+    let error: String?
+    let onChoose: () -> Void
+    let onDrop: (URL) -> Void
+    @State private var isTargeted = false
+
+    var body: some View {
+        VStack(spacing: OUX.space4) {
+            Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
+                .font(.system(size: 26, weight: .medium))
+                .foregroundStyle(error == nil ? Color.accentColor : OUX.danger)
+                .frame(width: 72, height: 72)
+                .background(Circle().fill(OUX.surfaceSunken))
+                .accessibilityHidden(true)
+            Text("Drop a presentation here").ouxFont(.heading)
+            if let error {
+                HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+                    Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: OUX.space1) {
+                        Text("This file can’t be opened").ouxFont(.body, weight: .bold)
+                        Text(error).ouxFont(.body)
+                    }
+                }
+                .foregroundStyle(OUX.danger)
+                .padding(OUX.space3)
+                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.danger, lineWidth: 1.5))
+                .readableWidth()
+                .accessibilityElement(children: .combine)
+            }
+            Text("PowerPoint (.pptx). For Keynote, export to PowerPoint first.")
+                .ouxFont(.body)
+                .foregroundStyle(OUX.textMuted)
+            HStack(spacing: OUX.space3) {
+                Button("Choose File…", action: onChoose)
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .accessibilityLabel("or press Command O")
+            }
+        }
+        .padding(OUX.space7)
+        .frame(maxWidth: .infinity)
+        .background(isTargeted ? Color.accentColor.opacity(0.08) : OUX.surface)
+        .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+        .overlay(
+            RoundedRectangle(cornerRadius: OUX.radiusLarge)
+                .strokeBorder(isTargeted ? Color.accentColor : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+        )
+        // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
+        .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first else { return false }
+            onDrop(url)
+            return true
+        } isTargeted: { isTargeted = $0 }
+    }
+}
+
+// MARK: - Helpers
+
+func slideList(_ slides: [Int]) -> String {
+    let sorted = Array(Set(slides.filter { $0 > 0 })).sorted()
+    if sorted.isEmpty { return "Whole deck" }
+    var ranges: [String] = []
+    var start = sorted[0]
+    var previous = sorted[0]
+    for n in sorted.dropFirst() + [Int.max] {
+        if n == previous + 1 { previous = n; continue }
+        ranges.append(start == previous ? "\(start)" : "\(start)–\(previous)")
+        start = n
+        previous = n
+    }
+    return (sorted.count == 1 ? "Slide " : "Slides ") + ranges.joined(separator: ", ")
+}

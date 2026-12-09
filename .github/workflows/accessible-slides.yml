@@ -1,0 +1,50 @@
+# Checks for Accessible Slides on every pull request that touches it:
+#   engine: runs the engine tests and checks that the copy of engine.js in
+#           the Xcode project matches the TypeScript source.
+#   macos:  builds the Mac app with Xcode (unsigned), so Swift errors show up
+#           before anyone opens the project.
+name: Accessible Slides
+
+on:
+  pull_request:
+    paths:
+      - 'tools/accessible-slides/**'
+      - '.github/workflows/accessible-slides.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/accessible-slides/**'
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -w @openuxtools/accessible-slides
+      - run: npm test -w @openuxtools/accessible-slides
+      - name: Check the Xcode copy of engine.js is up to date
+        run: git diff --exit-code -- tools/accessible-slides/macos/AccessibleSlides/Resources/engine.js
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build the Mac app (unsigned)
+        run: >
+          xcodebuild
+          -project tools/accessible-slides/macos/AccessibleSlides.xcodeproj
+          -scheme AccessibleSlides
+          -configuration Debug
+          -destination 'platform=macOS'
+          CODE_SIGNING_ALLOWED=NO
+          build

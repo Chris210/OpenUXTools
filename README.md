@@ -13,6 +13,7 @@ Free, open source tools for UX designers, researchers and educators. Every tool 
 
 | Tool | Status | What it does |
 | --- | --- | --- |
+| [Accessible Slides](tools/accessible-slides/) | macOS app, beta | Checks a PowerPoint deck against WCAG 2.2 AA, applies neurodivergent-friendly changes and saves an accessible copy. |
 | [Starter](tools/starter/) | Placeholder | Proves the shared foundation builds. Copy it to start a new tool. |
 
 ## How the repository is organised

@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    // No DOM: the engine must run inside JavaScriptCore on macOS, where
+    // browser APIs such as TextEncoder, atob and DOMParser do not exist.
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src"]
+}
