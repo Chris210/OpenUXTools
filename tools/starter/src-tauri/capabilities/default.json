@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal permissions: the window may only do core window tasks.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

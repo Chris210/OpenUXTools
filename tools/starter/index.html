@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A placeholder that proves the Open UX Tools foundation builds." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Starter · Open UX Tools</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <a class="oux-skip-link" href="#main">Skip to main content</a>
+    <div class="oux-shell">
+      <header class="oux-header">
+        <p class="oux-header__title">Starter</p>
+        <label class="oux-theme-picker">
+          Colour scheme
+          <select id="theme">
+            <option value="system">Match system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </header>
+
+      <main id="main" class="oux-main" tabindex="-1">
+        <div class="oux-stack">
+          <h1>Shared foundation is working</h1>
+          <p>
+            This placeholder proves that the shared design tokens, offline support and
+            desktop packaging build correctly. It is not a real tool. Copy this folder to
+            start one.
+          </p>
+          <section class="oux-card oux-stack" aria-labelledby="checks-heading">
+            <h2 id="checks-heading">Environment</h2>
+            <dl class="starter-checks">
+              <dt>Running as</dt>
+              <dd id="platform">Checking…</dd>
+              <dt>Offline support</dt>
+              <dd id="offline">Checking…</dd>
+            </dl>
+            <button type="button" class="oux-button oux-button--primary" id="announce">
+              Test screen reader announcement
+            </button>
+          </section>
+        </div>
+      </main>
+
+      <footer class="oux-footer">
+        <p>Free software under GPL 3.0. Your data stays on this device.</p>
+        <a href="https://github.com/Chris210/OpenUXTools">Source code</a>
+      </footer>
+    </div>
+  </body>
+</html>

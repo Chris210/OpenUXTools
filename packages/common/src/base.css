@@ -1,0 +1,245 @@
+/*
+ * Open UX Tools: base styles shared by every tool.
+ * SPDX-License-Identifier: CC-BY-4.0
+ */
+
+@import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-700.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-ext-400.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-ext-700.css";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--oux-color-bg);
+  color: var(--oux-color-text);
+  font-family: var(--oux-font-sans);
+  font-size: var(--oux-font-size-md);
+  font-weight: var(--oux-font-weight-regular);
+  line-height: var(--oux-line-height-body);
+  letter-spacing: var(--oux-letter-spacing-body);
+  /* Never justify: uneven word spacing harms readability. */
+  text-align: start;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--oux-space-4);
+  line-height: var(--oux-line-height-heading);
+  font-weight: var(--oux-font-weight-bold);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--oux-font-size-2xl); }
+h2 { font-size: var(--oux-font-size-xl); }
+h3 { font-size: var(--oux-font-size-lg); }
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--oux-space-4);
+  max-width: var(--oux-measure);
+}
+
+/* Emphasis uses weight, not italics, which are harder to read. */
+em {
+  font-style: normal;
+  font-weight: var(--oux-font-weight-bold);
+}
+
+a {
+  color: var(--oux-color-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--oux-color-accent-hover);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--oux-font-mono);
+  font-size: 0.95em;
+}
+
+/* Visible focus for keyboard users (WCAG 2.2 SC 2.4.7 and 2.4.13). */
+:focus-visible {
+  outline: var(--oux-focus-width) solid var(--oux-color-focus);
+  outline-offset: var(--oux-focus-offset);
+}
+
+/* Buttons ------------------------------------------------------------- */
+.oux-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oux-space-2);
+  min-height: var(--oux-target-min);
+  min-width: var(--oux-target-min);
+  padding: var(--oux-space-2) var(--oux-space-4);
+  border: var(--oux-border-width) solid var(--oux-color-border);
+  border-radius: var(--oux-radius-md);
+  background: var(--oux-color-surface);
+  color: var(--oux-color-text);
+  font: inherit;
+  font-weight: var(--oux-font-weight-bold);
+  cursor: pointer;
+  transition: background-color var(--oux-duration-fast) var(--oux-easing);
+}
+
+.oux-button:hover {
+  background: var(--oux-color-surface-sunken);
+}
+
+.oux-button--primary {
+  border-color: var(--oux-color-accent);
+  background: var(--oux-color-accent);
+  color: var(--oux-color-on-accent);
+}
+
+.oux-button--primary:hover {
+  border-color: var(--oux-color-accent-hover);
+  background: var(--oux-color-accent-hover);
+}
+
+/* Layout -------------------------------------------------------------- */
+.oux-skip-link {
+  position: absolute;
+  left: var(--oux-space-4);
+  top: var(--oux-space-4);
+  z-index: 100;
+  padding: var(--oux-space-2) var(--oux-space-4);
+  border-radius: var(--oux-radius-md);
+  background: var(--oux-color-accent);
+  color: var(--oux-color-on-accent);
+  font-weight: var(--oux-font-weight-bold);
+  transform: translateY(-200%);
+}
+
+.oux-skip-link:focus {
+  transform: none;
+}
+
+.oux-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.oux-header,
+.oux-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oux-space-4);
+  padding: var(--oux-space-4) var(--oux-space-5);
+}
+
+.oux-header {
+  border-bottom: var(--oux-border-width) solid var(--oux-color-border-subtle);
+}
+
+.oux-footer {
+  border-top: var(--oux-border-width) solid var(--oux-color-border-subtle);
+  color: var(--oux-color-text-muted);
+  font-size: var(--oux-font-size-sm);
+}
+
+.oux-header p,
+.oux-footer p {
+  margin: 0;
+}
+
+.oux-header__title {
+  margin: 0;
+  font-size: var(--oux-font-size-lg);
+}
+
+.oux-main {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--oux-space-6) var(--oux-space-5);
+}
+
+.oux-card {
+  padding: var(--oux-space-5);
+  border: var(--oux-border-width) solid var(--oux-color-border-subtle);
+  border-radius: var(--oux-radius-lg);
+  background: var(--oux-color-surface);
+}
+
+.oux-stack > * + * {
+  margin-top: var(--oux-space-4);
+}
+
+.oux-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Theme picker --------------------------------------------------------- */
+.oux-theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oux-space-2);
+  font-size: var(--oux-font-size-sm);
+}
+
+.oux-theme-picker select {
+  min-height: var(--oux-target-min);
+  padding: 0 var(--oux-space-3);
+  border: var(--oux-border-width) solid var(--oux-color-border);
+  border-radius: var(--oux-radius-md);
+  background: var(--oux-color-surface);
+  color: var(--oux-color-text);
+  font: inherit;
+}
+
+/* Windows High Contrast / forced colours ------------------------------- */
+@media (forced-colors: active) {
+  .oux-button,
+  .oux-card {
+    border-color: CanvasText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

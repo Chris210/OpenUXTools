@@ -1,0 +1,25 @@
+{
+  "name": "@openuxtools/starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Placeholder tool that proves the web, offline and desktop builds work. Copy this folder to start a new tool.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "openuxtools": {
+    "name": "Starter",
+    "description": "A placeholder that proves the shared foundation builds. Copy it to start a new tool.",
+    "placeholder": true
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p .",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
+  },
+  "dependencies": {
+    "@openuxtools/common": "*"
+  }
+}

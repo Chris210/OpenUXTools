@@ -1,0 +1,125 @@
+/*
+ * Open UX Tools: shared design tokens.
+ * SPDX-License-Identifier: CC-BY-4.0
+ *
+ * Every tool imports this file so the family looks and behaves alike.
+ * Change a value here, never in a tool. Colour pairs used for text are
+ * checked against WCAG 2.2 AA by `npm run check:contrast`.
+ */
+
+:root {
+  /* Typography ------------------------------------------------------- */
+  /* Atkinson Hyperlegible Next: designed by the Braille Institute for
+     legibility, with clearly distinct letterforms (e.g. I l 1, O 0). */
+  --oux-font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible",
+    system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --oux-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 18px body: within the BDA Dyslexia Style Guide's 12-14pt range. */
+  --oux-font-size-sm: 1rem;      /* 16px */
+  --oux-font-size-md: 1.125rem;  /* 18px, body */
+  --oux-font-size-lg: 1.375rem;  /* 22px */
+  --oux-font-size-xl: 1.75rem;   /* 28px */
+  --oux-font-size-2xl: 2.25rem;  /* 36px */
+
+  --oux-font-weight-regular: 400;
+  --oux-font-weight-bold: 700;
+
+  --oux-line-height-body: 1.6;   /* BDA guide recommends 1.5 or more */
+  --oux-line-height-heading: 1.25;
+  --oux-letter-spacing-body: 0.012em;
+  --oux-measure: 65ch;           /* comfortable line length */
+
+  /* Spacing (4px base) ----------------------------------------------- */
+  --oux-space-1: 0.25rem;
+  --oux-space-2: 0.5rem;
+  --oux-space-3: 0.75rem;
+  --oux-space-4: 1rem;
+  --oux-space-5: 1.5rem;
+  --oux-space-6: 2rem;
+  --oux-space-7: 3rem;
+  --oux-space-8: 4rem;
+
+  /* Shape ------------------------------------------------------------ */
+  --oux-radius-sm: 4px;
+  --oux-radius-md: 8px;
+  --oux-radius-lg: 12px;
+  --oux-border-width: 1px;
+
+  /* Interaction ------------------------------------------------------ */
+  --oux-target-min: 44px;        /* exceeds WCAG 2.2 SC 2.5.8 (24px) */
+  --oux-focus-width: 3px;
+  --oux-focus-offset: 2px;
+  --oux-duration-fast: 120ms;
+  --oux-duration-base: 200ms;
+  --oux-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Colour: light (default) ------------------------------------------ */
+  /* Off-white rather than pure white to reduce glare. */
+  --oux-color-bg: #faf8f3;
+  --oux-color-surface: #ffffff;
+  --oux-color-surface-sunken: #f1eee6;
+  --oux-color-text: #1d1f23;
+  --oux-color-text-muted: #4d525a;
+  --oux-color-border: #8a8f98;
+  --oux-color-border-subtle: #d9d5cc;
+  --oux-color-accent: #1f56a8;
+  --oux-color-accent-hover: #17427f;
+  --oux-color-on-accent: #ffffff;
+  --oux-color-focus: #b4400a;
+  --oux-color-success: #1d6b3a;
+  --oux-color-warning: #8a5300;
+  --oux-color-danger: #b0262b;
+
+  color-scheme: light;
+}
+
+/* Colour: dark ------------------------------------------------------- */
+/* Follows the system setting unless the user picks a theme in a tool. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --oux-color-bg: #16181c;
+    --oux-color-surface: #1f2227;
+    --oux-color-surface-sunken: #111316;
+    --oux-color-text: #ebe8e1;
+    --oux-color-text-muted: #b5b1a8;
+    --oux-color-border: #7d828b;
+    --oux-color-border-subtle: #34383f;
+    --oux-color-accent: #8db4f2;
+    --oux-color-accent-hover: #b3cdf7;
+    --oux-color-on-accent: #10161f;
+    --oux-color-focus: #ffb067;
+    --oux-color-success: #7fd19b;
+    --oux-color-warning: #f2c46b;
+    --oux-color-danger: #ff9b95;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --oux-color-bg: #16181c;
+  --oux-color-surface: #1f2227;
+  --oux-color-surface-sunken: #111316;
+  --oux-color-text: #ebe8e1;
+  --oux-color-text-muted: #b5b1a8;
+  --oux-color-border: #7d828b;
+  --oux-color-border-subtle: #34383f;
+  --oux-color-accent: #8db4f2;
+  --oux-color-accent-hover: #b3cdf7;
+  --oux-color-on-accent: #10161f;
+  --oux-color-focus: #ffb067;
+  --oux-color-success: #7fd19b;
+  --oux-color-warning: #f2c46b;
+  --oux-color-danger: #ff9b95;
+
+  color-scheme: dark;
+}
+
+/* Reduced motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --oux-duration-fast: 0ms;
+    --oux-duration-base: 0ms;
+  }
+}

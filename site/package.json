@@ -1,0 +1,19 @@
+{
+  "name": "@openuxtools/site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing page that lists every Open UX Tool on GitHub Pages.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@openuxtools/common": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

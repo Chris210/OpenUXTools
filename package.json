@@ -1,0 +1,28 @@
+{
+  "name": "openuxtools",
+  "private": true,
+  "description": "Open source tools for UX designers, researchers and educators.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "site"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:pages": "node scripts/build-pages.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check": "npm run typecheck && npm run check:contrast",
+    "preview:pages": "npx --no-install vite preview --outDir dist --port 4173"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.0"
+  }
+}
