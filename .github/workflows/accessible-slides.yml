@@ -34,7 +34,7 @@ jobs:
         run: git diff --exit-code -- tools/accessible-slides/macos/AccessibleSlides/Resources/engine.js
 
   macos:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - name: Show Xcode version
@@ -48,3 +48,14 @@ jobs:
           -destination 'platform=macOS'
           CODE_SIGNING_ALLOWED=NO
           build
+      - name: Export interface strings for translation
+        run: >
+          xcodebuild -exportLocalizations
+          -project tools/accessible-slides/macos/AccessibleSlides.xcodeproj
+          -localizationPath "$RUNNER_TEMP/localizations"
+          -exportLanguage en-GB
+          CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accessible-slides-strings
+          path: ${{ runner.temp }}/localizations

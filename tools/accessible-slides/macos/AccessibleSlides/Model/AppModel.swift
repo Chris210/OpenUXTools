@@ -11,7 +11,7 @@ import UniformTypeIdentifiers
 enum Mode: String, CaseIterable, Identifiable {
     case basic, pro
     var id: String { rawValue }
-    var label: String { self == .basic ? "Basic" : "Pro" }
+    var label: String { self == .basic ? String(localized: "Basic") : String(localized: "Pro") }
 }
 
 enum ProStep: Int, CaseIterable, Identifiable, Comparable {
@@ -20,11 +20,11 @@ enum ProStep: Int, CaseIterable, Identifiable, Comparable {
     static func < (a: ProStep, b: ProStep) -> Bool { a.rawValue < b.rawValue }
     var title: String {
         switch self {
-        case .importFile: "Import"
-        case .review: "Review issues"
-        case .chooseFixes: "Choose fixes"
-        case .preview: "Preview"
-        case .export: "Export"
+        case .importFile: String(localized: "Import")
+        case .review: String(localized: "Review issues")
+        case .chooseFixes: String(localized: "Choose fixes")
+        case .preview: String(localized: "Preview")
+        case .export: String(localized: "Export")
         }
     }
 }
@@ -61,6 +61,8 @@ final class AppModel {
     var furthestStep: ProStep = .importFile
     var basicStage: BasicStage = .upload
     var pendingMode: Mode?
+    /// True while asking whether to close the open file and go back to the start.
+    var confirmingGoHome = false
 
     // MARK: The open file
 
@@ -134,6 +136,14 @@ final class AppModel {
     enum Profile: String, CaseIterable, Identifiable {
         case recommended = "Recommended", everything = "Everything on", custom = "Custom"
         var id: String { rawValue }
+        /// Shown in the interface; rawValue stays English because profiles save it.
+        var label: String {
+            switch self {
+            case .recommended: String(localized: "Recommended")
+            case .everything: String(localized: "Everything on")
+            case .custom: String(localized: "Custom")
+            }
+        }
     }
 
     var profile: Profile {
@@ -186,22 +196,22 @@ final class AppModel {
         let name = url.lastPathComponent
         switch url.pathExtension.lowercased() {
         case "key":
-            fail("\(name) is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here.")
+            fail(String(localized: "\(name) is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here."))
             return
         case "odp":
-            fail("\(name) is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here.")
+            fail(String(localized: "\(name) is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here."))
             return
         case "ppt":
-            fail("\(name) uses the old PowerPoint format. In PowerPoint or Keynote, save it as .pptx, then choose the new file here.")
+            fail(String(localized: "\(name) uses the old PowerPoint format. In PowerPoint or Keynote, save it as .pptx, then choose the new file here."))
             return
         case "pptx":
             break
         default:
-            fail("\(name) is not a presentation. Choose a PowerPoint (.pptx) file.")
+            fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
             return
         }
         guard let data = try? Data(contentsOf: url) else {
-            fail("\(name) could not be read. Check that it is not open in another app or stored only in the cloud.")
+            fail(String(localized: "\(name) could not be read. Check that it is not open in another app or stored only in the cloud."))
             return
         }
         resetFileState()
@@ -218,6 +228,12 @@ final class AppModel {
     private func fail(_ message: String) {
         errorMessage = message
         announce(message)
+    }
+
+    /// The logo and app name go back to the start page. With a file open,
+    /// ask first, because going back closes it.
+    func requestGoHome() {
+        if fileURL != nil { confirmingGoHome = true } else { closeFile() }
     }
 
     func closeFile() {
@@ -292,8 +308,8 @@ final class AppModel {
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             step = .review
             furthestStep = .review
-            announce("\(fileURL?.lastPathComponent ?? "File") has \(result.slideCount) slides. Found \(issueCount(result)) issues.")
-            addRecent(note: "Checked \(Self.today) · \(result.items.count) items found")
+            announce(String(localized: "\(fileURL?.lastPathComponent ?? "File") has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
+            addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
             await loadImages(suggest: true)
         } catch {
             fail(error.localizedDescription)
@@ -361,7 +377,7 @@ final class AppModel {
                 let data = try await Engine.shared.slide(after, number: number)
                 afterSlideURL = try writeSlide(data, name: "after-\(number)-\(UUID().uuidString)")
             }
-            if announcing { announce("Slide \(number) of \(slideCount)") }
+            if announcing { announce(String(localized: "Slide \(number) of \(slideCount)")) }
         } catch {
             fail(error.localizedDescription)
         }
@@ -398,7 +414,7 @@ final class AppModel {
         guard let preview, let data = preview.fileData, var destination = outputURL, let fileURL else { return }
         do {
             if destination.standardizedFileURL == fileURL.standardizedFileURL {
-                fail("Choose a different file name. Accessible Slides never overwrites the original.")
+                fail(String(localized: "Choose a different file name. Accessible Slides never overwrites the original."))
                 return
             }
             destination = Self.unusedURL(destination)
@@ -415,10 +431,10 @@ final class AppModel {
                 try JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]).write(to: url)
             }
             saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview)
-            announce("Accessible copy saved as \(destination.lastPathComponent).")
-            addRecent(note: "Exported \(Self.today) · \(preview.counts.changesApplied) changes")
+            announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
+            addRecent(note: String(localized: "Exported \(Self.today) · \(preview.counts.changesApplied) changes"))
         } catch {
-            fail("The accessible copy could not be saved: \(error.localizedDescription)")
+            fail(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"))
         }
     }
 
@@ -443,18 +459,18 @@ final class AppModel {
         // Basic applies every change, including those Pro leaves off by default.
         basicActive = true
         do {
-            basicStage = .working(step: 1, detail: "Checking slides")
+            basicStage = .working(step: 1, detail: String(localized: "Checking slides"))
             let result = try await Engine.shared.analyse(fileData, options: options)
             analysis = result
-            basicStage = .working(step: 2, detail: "Fixing contrast, fonts, spacing and layout")
+            basicStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             let images = result.images.filter(\.needsAltText)
-            basicStage = .working(step: 3, detail: "Writing alt text for \(images.count) \(images.count == 1 ? "image" : "images")")
+            basicStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) \(images.count == 1 ? "image" : "images")"))
             await loadImages(suggest: true)
-            basicStage = .working(step: 4, detail: "Preparing your accessible copy")
+            basicStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
             await buildPreview()
             basicStage = .ready
-            announce("Your accessible copy is ready.")
+            announce(String(localized: "Your accessible copy is ready."))
         } catch {
             basicStage = .upload
             fail(error.localizedDescription)

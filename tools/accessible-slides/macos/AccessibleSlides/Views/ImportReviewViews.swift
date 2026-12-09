@@ -30,19 +30,19 @@ struct ImportView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                stepLabel: "Step 1 of 5",
-                title: "Make a presentation accessible",
-                intro: "Add a slide deck. Accessible Slides checks it against WCAG 2.2 AA and suggests neurodivergent-friendly changes. Nothing changes until you preview and export."
+                stepLabel: String(localized: "Step 1 of 5"),
+                title: String(localized: "Make a presentation accessible"),
+                intro: String(localized: "Add a slide deck. Accessible Slides checks it against WCAG 2.2 AA and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             Callout(
                 symbol: "slider.horizontal.3",
-                title: "Fix profile: \(model.profile.rawValue)",
-                text: "\(wcagOn == wcagTotal ? "All \(wcagTotal)" : "\(wcagOn) of \(wcagTotal)") WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."
+                title: String(localized: "Fix profile: \(model.profile.label)"),
+                text: String(localized: "\(wcagOn == wcagTotal ? "All \(wcagTotal)" : "\(wcagOn) of \(wcagTotal)") WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
             )
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
-                    GroupHeading(title: "Recent")
+                    GroupHeading(title: String(localized: "Recent"))
                     Card {
                         ForEach(model.recents) { recent in
                             Button {
@@ -105,16 +105,16 @@ struct ReviewView: View {
         if let analysis = model.analysis, let catalogue = model.catalogue {
             VStack(alignment: .leading, spacing: OUX.space5) {
                 PageHeading(
-                    stepLabel: "Step 2 of 5",
-                    title: "Review issues",
-                    intro: "\(model.fileURL?.lastPathComponent ?? "This file") has \(analysis.slideCount) slides. We found \(groups.count) issues on \(analysis.summary.slidesWithIssues) of them. Nothing has been changed yet."
+                    stepLabel: String(localized: "Step 2 of 5"),
+                    title: String(localized: "Review issues"),
+                    intro: String(localized: "\(model.fileURL?.lastPathComponent ?? "This file") has \(analysis.slideCount) slides. We found \(groups.count) issues on \(analysis.summary.slidesWithIssues) of them. Nothing has been changed yet.")
                 )
                 summaryCards(analysis.summary)
                 HStack(spacing: OUX.space3) {
                     Text("Show").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
                     Picker("Show", selection: $filter) {
                         Text("All (\(groups.count))").tag("all")
-                        Text("WCAG 2.2 AA (\(groups.filter { $0.check.standard == .wcag }.count))").tag("wcag")
+                        Text("Accessibility (\(groups.filter { $0.check.standard == .wcag }.count))").tag("wcag")
                         Text("Neurodivergent (\(groups.filter { $0.check.standard == .neurodivergent }.count))").tag("nd")
                     }
                     .pickerStyle(.segmented)
@@ -122,14 +122,13 @@ struct ReviewView: View {
                     .fixedSize()
                 }
                 if groups.isEmpty {
-                    Callout(symbol: "checkmark.circle", title: "No issues found", text: "Automatic checks found nothing to change. They cannot prove the deck meets WCAG 2.2 AA, so still check it with a screen reader.")
+                    Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the deck meets WCAG 2.2 AA, so still check it with a screen reader."))
                 }
                 ForEach(catalogue.groups, id: \.name) { group in
                     let rows = filtered.filter { $0.check.group == group.name }
                     if !rows.isEmpty {
                         VStack(alignment: .leading, spacing: OUX.space3) {
-                            GroupHeading(title: group.standard == .neurodivergent ? "Neurodivergent-friendly · \(group.name)" : group.name,
-                                         note: group.standard == .neurodivergent ? "Suggestions, not WCAG failures" : group.note)
+                            GroupHeading(title: group.name, note: group.note)
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
@@ -139,17 +138,17 @@ struct ReviewView: View {
                         }
                     }
                 }
-                StepActions(nextTitle: "Choose Fixes", back: { model.closeFile() }, next: { model.go(to: .chooseFixes) })
+                StepActions(nextTitle: String(localized: "Choose Fixes"), back: { model.closeFile() }, next: { model.go(to: .chooseFixes) })
             }
         }
     }
 
     private func summaryCards(_ summary: Summary) -> some View {
         let cards: [(Int, String, Color)] = [
-            (summary.wcagFail, "WCAG 2.2 AA criteria fail", OUX.danger),
-            (summary.wcagReview, "WCAG items need review", OUX.warning),
-            (summary.neurodivergent, "Neurodivergent suggestions", .accentColor),
-            (summary.autoFixable, "Can be fixed automatically", OUX.success),
+            (summary.wcagFail, String(localized: "Accessibility criteria fail"), OUX.danger),
+            (summary.wcagReview, String(localized: "Accessibility items need review"), OUX.warning),
+            (summary.neurodivergent, String(localized: "Neurodivergent suggestions"), .accentColor),
+            (summary.autoFixable, String(localized: "Can be fixed automatically"), OUX.success),
         ]
         return ViewThatFits(in: .horizontal) {
             HStack(spacing: OUX.space4) { ForEach(cards.indices, id: \.self) { summaryCard(cards[$0]) } }

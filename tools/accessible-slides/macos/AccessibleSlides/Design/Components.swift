@@ -12,14 +12,14 @@ enum BadgeKind {
 
     var label: String {
         switch self {
-        case .fixesAutomatically: "Fixes automatically"
-        case .needsReview: "Needs your review"
-        case .flagsOnly: "Flags only"
-        case .fails: "Fails"
-        case .review: "Review"
-        case .suggestion: "Suggestion"
-        case .done: "Done"
-        case .off: "Off"
+        case .fixesAutomatically: String(localized: "Fixes automatically")
+        case .needsReview: String(localized: "Needs your review")
+        case .flagsOnly: String(localized: "Flags only")
+        case .fails: String(localized: "Fails")
+        case .review: String(localized: "Review")
+        case .suggestion: String(localized: "Suggestion")
+        case .done: String(localized: "Done")
+        case .off: String(localized: "Off")
         }
     }
 
@@ -133,7 +133,7 @@ struct GroupHeading: View {
 
 /// Back and forward buttons, primary last as on macOS.
 struct StepActions: View {
-    var backTitle: String? = "Back"
+    var backTitle: String? = String(localized: "Back")
     let nextTitle: String
     var nextDisabled = false
     var back: (() -> Void)?
@@ -220,7 +220,7 @@ struct DropZone: View {
 
 func slideList(_ slides: [Int]) -> String {
     let sorted = Array(Set(slides.filter { $0 > 0 })).sorted()
-    if sorted.isEmpty { return "Whole deck" }
+    if sorted.isEmpty { return String(localized: "Whole deck") }
     var ranges: [String] = []
     var start = sorted[0]
     var previous = sorted[0]
@@ -230,5 +230,6 @@ func slideList(_ slides: [Int]) -> String {
         start = n
         previous = n
     }
-    return (sorted.count == 1 ? "Slide " : "Slides ") + ranges.joined(separator: ", ")
+    let list = ranges.joined(separator: ", ")
+    return sorted.count == 1 ? String(localized: "Slide \(list)") : String(localized: "Slides \(list)")
 }

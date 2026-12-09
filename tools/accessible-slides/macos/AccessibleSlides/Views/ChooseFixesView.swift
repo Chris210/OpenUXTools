@@ -15,12 +15,12 @@ struct ChooseFixesView: View {
             let checks = catalogue.checks.filter { $0.standard == tab }
             VStack(alignment: .leading, spacing: OUX.space5) {
                 PageHeading(
-                    stepLabel: "Step 3 of 5",
-                    title: "Choose fixes",
-                    intro: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export."
+                    stepLabel: String(localized: "Step 3 of 5"),
+                    title: String(localized: "Choose fixes"),
+                    intro: String(localized: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export.")
                 )
                 Picker("Standard", selection: $tab) {
-                    Text("WCAG 2.2 AA (\(catalogue.checks.filter { $0.standard == .wcag }.count))").tag(Standard.wcag)
+                    Text("Accessibility (\(catalogue.checks.filter { $0.standard == .wcag }.count))").tag(Standard.wcag)
                     Text("Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))").tag(Standard.neurodivergent)
                 }
                 .pickerStyle(.segmented)
@@ -37,7 +37,7 @@ struct ChooseFixesView: View {
                         Aside(checks: checks, standard: tab)
                     }
                 }
-                StepActions(nextTitle: "Preview Changes", back: { model.back() }, next: { model.go(to: .preview) })
+                StepActions(nextTitle: String(localized: "Preview Changes"), back: { model.back() }, next: { model.go(to: .preview) })
             }
         }
     }
@@ -133,7 +133,7 @@ private struct Aside: View {
                     Text("Profile").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     Picker("Fix profile", selection: Binding(get: { model.profile }, set: { model.apply(profile: $0) })) {
                         ForEach(AppModel.Profile.allCases) { profile in
-                            Text(profile.rawValue).tag(profile).disabled(profile == .custom)
+                            Text(profile.label).tag(profile).disabled(profile == .custom)
                         }
                     }
                     HStack {
@@ -148,13 +148,13 @@ private struct Aside: View {
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Summary").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                    row(standard == .wcag ? "WCAG checks on" : "Changes on", "\(on.count) of \(checks.count)")
-                    row("Fix automatically", "\(on.filter { $0.behaviour == .auto }.count)")
-                    row("Need your review", "\(on.filter { $0.behaviour == .review }.count)")
-                    row("Flag only", "\(on.filter { $0.behaviour == .flag }.count)")
+                    row(standard == .wcag ? String(localized: "WCAG checks on") : String(localized: "Changes on"), String(localized: "\(on.count) of \(checks.count)"))
+                    row(String(localized: "Fix automatically"), String(localized: "\(on.filter { $0.behaviour == .auto }.count)"))
+                    row(String(localized: "Need your review"), String(localized: "\(on.filter { $0.behaviour == .review }.count)"))
+                    row(String(localized: "Flag only"), String(localized: "\(on.filter { $0.behaviour == .flag }.count)"))
                     Callout(text: standard == .wcag
-                        ? "WCAG 2.2 AA needs every applicable criterion. If you turn a check off, the export report says so."
-                        : "These changes go beyond WCAG. They follow published guidance, and each one can be turned off.")
+                        ? String(localized: "WCAG 2.2 AA needs every applicable criterion. If you turn a check off, the export report says so.")
+                        : String(localized: "These changes go beyond WCAG. They follow published guidance, and each one can be turned off."))
                 }
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)

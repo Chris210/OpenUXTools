@@ -36,9 +36,9 @@ struct PreviewView: View {
         ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: OUX.space5) {
                 PageHeading(
-                    stepLabel: "Step 4 of 5",
-                    title: "Preview changes",
-                    intro: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want."
+                    stepLabel: String(localized: "Step 4 of 5"),
+                    title: String(localized: "Preview changes"),
+                    intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
                 HStack(spacing: OUX.space5) {
                     Picker("Layout", selection: $layout) {
@@ -55,8 +55,8 @@ struct PreviewView: View {
                 .id("slides")
 
                 HStack(spacing: OUX.space4) {
-                    if layout != "after" { pane(title: "Before", subtitle: "Original file", url: model.beforeSlideURL) }
-                    if layout != "before" { pane(title: "After", subtitle: "With your chosen fixes", url: model.afterSlideURL) }
+                    if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
+                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
                 }
                 .frame(height: 420)
 
@@ -66,7 +66,7 @@ struct PreviewView: View {
                 })
                 ChangesList()
 
-                StepActions(nextTitle: "Continue to Export", back: { model.back() }, next: { model.go(to: .export) })
+                StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
             }
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
@@ -178,7 +178,7 @@ private struct ReviewPanel: View {
     var body: some View {
         if model.isOn("alt-text") && !images.isEmpty || model.isOn("slide-titles") && !titleSlides.isEmpty {
             VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: "Needs your review", note: "Suggestions were made on this device")
+                GroupHeading(title: String(localized: "Needs your review"), note: String(localized: "Suggestions were made on this device"))
                 Card {
                     if model.isOn("alt-text") {
                         ForEach(images) { image in
@@ -240,7 +240,7 @@ private struct AltTextEditor: View {
                     CheckedToggle(
                         isChecked: decision.wrappedValue.reviewed,
                         canCheck: decision.wrappedValue.decorative || !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
-                        what: "alt text on slide \(image.slide)"
+                        what: String(localized: "alt text on slide \(image.slide)")
                     ) { checked in
                         model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = checked; return d }()
                         Task { await model.buildPreview() }
@@ -279,7 +279,7 @@ private struct TitleEditor: View {
                 CheckedToggle(
                     isChecked: decision.wrappedValue.reviewed,
                     canCheck: !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
-                    what: "title on slide \(slide)"
+                    what: String(localized: "title on slide \(slide)")
                 ) { checked in
                     model.titles[slide]?.reviewed = checked
                     Task { await model.buildPreview() }
@@ -299,7 +299,7 @@ private struct ChangesList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            GroupHeading(title: "Changes (\(items.count))")
+            GroupHeading(title: String(localized: "Changes (\(items.count))"))
             if items.isEmpty {
                 Text(model.isBusy ? "Preparing the preview…" : "No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
             } else {
@@ -364,7 +364,7 @@ struct ExportView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
-            PageHeading(stepLabel: "Step 5 of 5", title: "Export", intro: "Save an accessible copy. Your original file is not changed.")
+            PageHeading(stepLabel: String(localized: "Step 5 of 5"), title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: OUX.space6) {
@@ -374,10 +374,10 @@ struct ExportView: View {
                 VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
             }
 
-            Callout(symbol: "exclamationmark.triangle", title: "Before you share",
-                    text: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour.")
+            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
+                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
-            StepActions(nextTitle: "Export Accessible Copy", nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
+            StepActions(nextTitle: String(localized: "Export Accessible Copy"), nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
                 Task { await model.export() }
             }
         }
@@ -387,23 +387,23 @@ struct ExportView: View {
         @Bindable var model = model
         return VStack(alignment: .leading, spacing: OUX.space5) {
             VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: "Format")
+                GroupHeading(title: String(localized: "Format"))
                 Card {
-                    formatRow("PowerPoint (.pptx)", "Editable. Keeps alt text, titles, reading order and language.", available: true)
+                    formatRow(String(localized: "PowerPoint (.pptx)"), String(localized: "Editable. Keeps alt text, titles, reading order and language."), available: true)
                     Divider()
-                    formatRow("PDF (tagged)", "Coming in a later version.", available: false)
+                    formatRow(String(localized: "PDF (tagged)"), String(localized: "Coming in a later version."), available: false)
                     Divider()
-                    formatRow("OpenDocument (.odp)", "Coming in a later version.", available: false)
+                    formatRow(String(localized: "OpenDocument (.odp)"), String(localized: "Coming in a later version."), available: false)
                 }
             }
             VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: "Include")
+                GroupHeading(title: String(localized: "Include"))
                 Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
                 Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
             }
             .ouxFont(.body)
             VStack(alignment: .leading, spacing: OUX.space2) {
-                GroupHeading(title: "File name")
+                GroupHeading(title: String(localized: "File name"))
                 TextField("File name", text: $model.outputName)
                     .textFieldStyle(.roundedBorder)
                     .frame(maxWidth: 420)
@@ -434,11 +434,11 @@ struct ExportView: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                 if let counts = model.preview?.counts {
-                    row("Changes applied", counts.changesApplied)
-                    row("Alt text confirmed", counts.altTextConfirmed)
-                    row("Slide titles confirmed", counts.titlesConfirmed)
-                    row("Still need your review", counts.needsReview)
-                    row("Turned off", counts.turnedOff)
+                    row(String(localized: "Changes applied"), counts.changesApplied)
+                    row(String(localized: "Alt text confirmed"), counts.altTextConfirmed)
+                    row(String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
+                    row(String(localized: "Still need your review"), counts.needsReview)
+                    row(String(localized: "Turned off"), counts.turnedOff)
                 } else {
                     Text("Preparing…").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }

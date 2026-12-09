@@ -35,6 +35,12 @@ struct RootView: View {
         }
         .navigationTitle(model.windowTitle)
         .toolbar {
+            // "Mode" sits outside the switch, to its left. On macOS 26 and
+            // later it has no glass background, so it reads as a label.
+            ToolbarItem(placement: .primaryAction) {
+                Text("Mode").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
+            }
+            .plainToolbarBackground()
             ToolbarItem(placement: .primaryAction) {
                 ModeSwitch()
             }
@@ -53,6 +59,16 @@ struct RootView: View {
                 ? "Basic mode applies every change without asking. Your file stays open and the original is not changed."
                 : "Pro mode lets you check each change before you export. Your file stays open and the original is not changed.")
         }
+        .confirmationDialog(
+            "Go back to the start?",
+            isPresented: $model.confirmingGoHome,
+            titleVisibility: .visible
+        ) {
+            Button("Close File and Go to Start") { model.closeFile() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This closes \(model.fileURL?.lastPathComponent ?? "the file"). Your original file is not changed, and nothing you have not exported is saved.")
+        }
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)
         }
@@ -64,7 +80,6 @@ struct ModeSwitch: View {
 
     var body: some View {
         HStack(spacing: OUX.space2) {
-            Text("Mode").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
             Picker("Mode", selection: Binding(get: { model.mode }, set: { model.requestMode($0) })) {
                 ForEach(Mode.allCases) { Text($0.label).tag($0) }
             }
@@ -82,6 +97,7 @@ struct Sidebar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
+            Button(action: model.requestGoHome) {
             HStack(spacing: OUX.space3) {
                 Text("Aa")
                     .ouxFont(.bodyLarge, weight: .bold)
@@ -94,8 +110,16 @@ struct Sidebar: View {
                     Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
             }
+            .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+            .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
             .padding(.bottom, OUX.space5)
             .accessibilityElement(children: .combine)
+            .accessibilityLabel("Accessible Slides (beta)")
+            .accessibilityHint("Goes back to the start page.")
+            .accessibilityAddTraits(.isButton)
+            .help("Go back to the start page")
 
             if model.mode == .pro {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
@@ -141,9 +165,11 @@ private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
 
+    private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
+
     private var state: (label: String, colour: Color) {
-        if step == model.step { return ("Current step", .accentColor) }
-        if step < model.furthestStep || (step < model.step) { return ("Done", OUX.success) }
+        if step == model.step { return (String(localized: "Current step"), .accentColor) }
+        if isDone { return (String(localized: "Done"), OUX.success) }
         return ("", OUX.textMuted)
     }
 
@@ -157,14 +183,14 @@ private struct StepRow: View {
                 ZStack {
                     if step == model.step {
                         Circle().fill(Color.accentColor)
-                    } else if state.label == "Done" {
+                    } else if isDone {
                         Circle().fill(OUX.success)
                     } else {
                         Circle().strokeBorder(OUX.border, lineWidth: 1.5)
                     }
                     Text("\(step.rawValue + 1)")
                         .ouxFont(.small, weight: .bold)
-                        .foregroundStyle(step == model.step || state.label == "Done" ? Color.white : OUX.text)
+                        .foregroundStyle(step == model.step || isDone ? Color.white : OUX.text)
                 }
                 .frame(width: 26, height: 26)
                 .accessibilityHidden(true)
@@ -189,5 +215,18 @@ private struct StepRow: View {
         .accessibilityLabel("Step \(step.rawValue + 1), \(step.title)")
         .accessibilityValue(state.label)
         .accessibilityAddTraits(step == model.step ? .isSelected : [])
+    }
+}
+
+private extension ToolbarContent {
+    /// Removes the shared glass background that macOS 26 and later put behind
+    /// toolbar items, so a text label does not look like a button.
+    @ToolbarContentBuilder
+    func plainToolbarBackground() -> some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            self.sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
     }
 }

@@ -24,11 +24,11 @@ private struct BasicUploadView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                title: "Make a presentation accessible",
-                intro: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed."
+                title: String(localized: "Make a presentation accessible"),
+                intro: String(localized: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(text: "Basic mode makes all \(model.catalogue?.checks.count ?? 23) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it.")
+            Callout(text: String(localized: "Basic mode makes all \(model.catalogue?.checks.count ?? 23) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
         }
     }
 }
@@ -43,8 +43,8 @@ private struct BasicWorkingView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                title: "Making your presentation accessible",
-                intro: "\(model.fileURL?.lastPathComponent ?? "Your file")\(model.analysis.map { " · \($0.slideCount) slides" } ?? ""). Your original file is not changed."
+                title: String(localized: "Making your presentation accessible"),
+                intro: String(localized: "\(model.fileURL?.lastPathComponent ?? "Your file")\(model.analysis.map { " · \($0.slideCount) slides" } ?? ""). Your original file is not changed.")
             )
             // A determinate bar with text, never motion alone.
             ProgressView(value: Double(step - 1), total: Double(stages.count)) {
@@ -65,7 +65,7 @@ private struct BasicWorkingView: View {
                 }
             }
             .frame(maxWidth: OUX.measure)
-            Callout(text: "Everything runs on this device. When it is finished, this screen shows your accessible copy.")
+            Callout(text: String(localized: "Everything runs on this device. When it is finished, this screen shows your accessible copy."))
         }
     }
 }
@@ -84,23 +84,23 @@ private struct BasicReadyView: View {
         let counts = model.preview?.counts
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                title: "Your accessible copy is ready",
-                intro: "\(model.outputName). Your original file has not changed."
+                title: String(localized: "Your accessible copy is ready"),
+                intro: String(localized: "\(model.outputName). Your original file has not changed.")
             )
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides").ouxFont(.heading)
-                    row("Text, contrast and layout fixed", "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides")
-                    row("Alt text written automatically", "\(autoAltCount) images")
-                    row("Slide titles added", "\(autoTitleCount) slides")
-                    row("Animations and auto-advance removed", "\(slides(["reduce-motion", "timing"])) slides")
-                    row("Still need your review", "\(counts?.needsReview ?? 0) items")
+                    row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
+                    row(String(localized: "Alt text written automatically"), String(localized: "\(autoAltCount) images"))
+                    row(String(localized: "Slide titles added"), String(localized: "\(autoTitleCount) slides"))
+                    row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
+                    row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
                 }
                 .padding(OUX.space5)
             }
             .frame(maxWidth: OUX.measure)
-            Callout(symbol: "exclamationmark.triangle", title: "Before you share",
-                    text: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them in the report. Pro mode lets you approve each change.")
+            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
+                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them in the report. Pro mode lets you approve each change."))
             HStack(spacing: OUX.space3) {
                 Spacer()
                 Button("Start Again") { model.closeFile() }
