@@ -160,32 +160,25 @@ private struct Aside: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             Card {
-                DisclosureGroup(isExpanded: sourcesBinding) {
-                    VStack(alignment: .leading, spacing: OUX.space3) {
-                        ForEach(sources) { source in
-                            Text(source.reference)
-                                .ouxFont(.small)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 0) {
+                    DisclosureHeader(title: String(localized: "Sources"), count: sources.count, isExpanded: showSources, action: toggleSources)
+                    if showSources {
+                        Divider().padding(.vertical, OUX.space3)
+                        VStack(alignment: .leading, spacing: OUX.space3) {
+                            ForEach(sources) { source in
+                                Text(source.reference)
+                                    .ouxFont(.small)
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            if standard == .wcag {
+                                Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
+                                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                            }
                         }
-                        if standard == .wcag {
-                            Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
-                                .ouxFont(.small).foregroundStyle(OUX.textMuted)
-                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .transition(.opacity)
                     }
-                    .padding(.top, OUX.space3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                } label: {
-                    // The whole heading toggles, not just the chevron, so the target is large.
-                    // Keyboard focus stays on the native disclosure triangle (one tab stop).
-                    Button(action: toggleSources) {
-                        Text("Sources").ouxFont(.heading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .focusable(false)
-                    .accessibilityAddTraits(.isHeader)
                 }
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -195,15 +188,6 @@ private struct Aside: View {
     }
 
     /// Opens and closes the sources, without animation when Reduce Motion is on.
-    private var sourcesBinding: Binding<Bool> {
-        Binding(
-            get: { showSources },
-            set: { value in
-                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showSources = value }
-            }
-        )
-    }
-
     private func toggleSources() {
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showSources.toggle() }
     }

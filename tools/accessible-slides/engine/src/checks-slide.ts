@@ -9,7 +9,7 @@ import { ADDED_SLIDE_NUMBER, maxShapeId, paragraphText, shapeInfo, shapeText, sh
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
-import { isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
+import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
@@ -143,6 +143,9 @@ export function suggestTitle(slide: Slide): string {
     for (const p of kids(body, NS.a, 'p')) {
       const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, '').trim();
       if (!text) continue;
+      // A bare web address makes a poor title: name the site instead.
+      const link = text.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#]\S*)?$/i);
+      if (link) return `Link to ${link[1]}`;
       const words = text.split(/\s+/);
       const short = words.slice(0, 8).join(' ').replace(/[.,;:!?]+$/, '');
       return words.length > 8 ? `${short}…` : short;
@@ -193,6 +196,9 @@ export function checkTitles(ctx: Context): void {
   }
 }
 
+/** Size of titles added above the slide for screen readers, in hundredths of a point. */
+export const HIDDEN_TITLE_SIZE = 800;
+
 function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
   const tree = spTree(slide.doc);
   if (!tree) return;
@@ -200,7 +206,16 @@ function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
   const height = 685800; // 0.75 inch, placed just above the slide so it is not seen in the show
   const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
   const fragment = slide.doc.importNode(parseFragment(xml), true) as Element;
-  setBodyText(kid(fragment, NS.p, 'txBody')!, text, ctx.settings.language);
+  const body = kid(fragment, NS.p, 'txBody')!;
+  setBodyText(body, text, ctx.settings.language);
+  // The title is there for screen readers and the outline, not to be seen:
+  // 8 pt, one line, anchored to the bottom of its box above the slide, so it
+  // can never spill down onto the slide whatever the template's title size.
+  const bodyPr = kid(body, NS.a, 'bodyPr')!;
+  bodyPr.setAttribute('anchor', 'b');
+  bodyPr.setAttribute('wrap', 'square');
+  for (const el of [...desc(body, NS.a, 'rPr'), ...desc(body, NS.a, 'endParaRPr')]) el.setAttribute('sz', String(HIDDEN_TITLE_SIZE));
+  for (const run of desc(body, NS.a, 'r')) if (!kid(run, NS.a, 'rPr')) ensureRunProps(run).setAttribute('sz', String(HIDDEN_TITLE_SIZE));
   insertFirstShape(tree, fragment);
 }
 

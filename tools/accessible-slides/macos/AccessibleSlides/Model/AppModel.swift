@@ -84,6 +84,7 @@ final class AppModel {
     private var afterVersion: String?
     private var afterData: Data?
     private var slideRequest = 0
+    private var afterOffset: Int { preview?.slidesAddedAtStart ?? 0 }
     var thumbnails: [String: NSImage] = [:]
 
     // MARK: Choices
@@ -304,7 +305,8 @@ final class AppModel {
             excluded: Array(excluded),
             reviewed: Array(reviewed),
             altText: altText,
-            titles: titles
+            titles: titles,
+            commentDate: Self.commentDate()
         )
     }
 
@@ -370,6 +372,14 @@ final class AppModel {
 
     var slideCount: Int { analysis?.slideCount ?? 0 }
 
+    /// Now, in the form PowerPoint uses for comment dates.
+    private static func commentDate() -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+        return formatter.string(from: Date())
+    }
+
     /// Shows the same slide in both preview panes. Quick Look cannot be told
     /// which page to show, so each pane gets a one-slide copy of its deck.
     /// Both copies are ready before either pane changes, so Before and After
@@ -384,7 +394,8 @@ final class AppModel {
             let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
             var after: URL?
             if let afterData, let afterVersion {
-                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: number)
+                // A "Slides to review" slide at the start moves every slide on by one.
+                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: number + afterOffset)
             }
             // A quicker, later click wins; an older request never overwrites it.
             guard request == slideRequest else { return }
@@ -406,7 +417,7 @@ final class AppModel {
             Task {
                 _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
                 if let afterData, let afterVersion {
-                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: neighbour)
+                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: neighbour + afterOffset)
                 }
             }
         }

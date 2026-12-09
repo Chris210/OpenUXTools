@@ -98,6 +98,51 @@ export class Package {
     this.dirty.add(partPath);
   }
 
+  /** Adds a new XML part, or replaces one, to be written on save. */
+  putXml(partPath: string, doc: Document): void {
+    if (!(partPath in this.files)) {
+      this.files[partPath] = new Uint8Array();
+      this.order.push(partPath);
+    }
+    this.docs.set(partPath, doc);
+    this.dirty.add(partPath);
+  }
+
+  /** Adds a relationship from one part to another and returns its id. */
+  addRelationship(partPath: string, type: string, target: string): string {
+    const slash = partPath.lastIndexOf('/');
+    const relsPath = `${partPath.slice(0, slash)}/_rels/${partPath.slice(slash + 1)}.rels`;
+    let doc = this.xml(relsPath);
+    if (!doc?.documentElement) {
+      doc = parseXml(`<Relationships xmlns="${NS.rel}"/>`);
+      this.putXml(relsPath, doc);
+    }
+    const root = doc.documentElement!;
+    const used = new Set(kids(root, NS.rel, 'Relationship').map((r) => r.getAttribute('Id')));
+    let n = used.size + 1;
+    while (used.has(`rId${n}`)) n++;
+    const rel = doc.createElementNS(NS.rel, 'Relationship');
+    rel.setAttribute('Id', `rId${n}`);
+    rel.setAttribute('Type', type);
+    rel.setAttribute('Target', target);
+    root.appendChild(rel);
+    this.touch(relsPath);
+    return `rId${n}`;
+  }
+
+  /** Registers the content type of a new part. */
+  addContentType(partPath: string, contentType: string): void {
+    const doc = this.xml('[Content_Types].xml');
+    const root = doc?.documentElement;
+    if (!doc || !root) return;
+    const ns = root.namespaceURI ?? 'http://schemas.openxmlformats.org/package/2006/content-types';
+    const el = doc.createElementNS(ns, 'Override');
+    el.setAttribute('PartName', `/${partPath}`);
+    el.setAttribute('ContentType', contentType);
+    root.appendChild(el);
+    this.touch('[Content_Types].xml');
+  }
+
   rels(partPath: string): Relationship[] {
     const slash = partPath.lastIndexOf('/');
     const dir = partPath.slice(0, slash);

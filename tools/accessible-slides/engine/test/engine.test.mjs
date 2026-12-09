@@ -125,15 +125,60 @@ test('text on a dark band is measured against the band, not the slide background
   assert.ok(!result.items.some((i) => i.id === 'text-contrast:5'));
 });
 
-test('enlarged text never runs off the bottom of the slide', () => {
+test('text that would not fit when larger keeps its size, gets a comment, and is listed on a review slide', () => {
   const y = SLIDE_HEIGHT - 400000;
   const caption = `<p:sp><p:nvSpPr><p:cNvPr id="92" name="Caption"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="7"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, y, 4000000, 400000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>Source: survey, 2026</a:t></a:r></a:p></p:txBody></p:sp>`;
-  const result = call('apply', deckWith(5, caption), '{}', names);
-  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  const result = call('apply', deckWith(5, caption), JSON.stringify({ commentDate: '2026-12-09T10:00:00.000' }), names);
+  assert.equal(result.slidesAddedAtStart, 1);
+  assert.deepEqual(result.commentedSlides, [5]);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const slide = strFromU8(files['ppt/slides/slide5.xml']);
   const shape = slide.slice(slide.indexOf('name="Caption"'));
   const off = shape.match(/<a:off x="\d+" y="(\d+)"\/><a:ext cx="\d+" cy="(\d+)"\/>/);
-  assert.ok(off, 'caption keeps a position');
   assert.ok(Number(off[1]) + Number(off[2]) <= SLIDE_HEIGHT, 'caption stays on the slide');
-  const size = Number(shape.match(/sz="(\d+)"/)[1]);
-  assert.ok(size < 2400, 'text is kept smaller so it fits');
+  assert.match(shape, /sz="1200"/, 'caption keeps its original size');
+  const rels = strFromU8(files['ppt/slides/_rels/slide5.xml.rels']);
+  const commentPath = rels.match(/Target="\.\.\/comments\/(comment\d+\.xml)"/)[1];
+  assert.match(strFromU8(files[`ppt/comments/${commentPath}`]), /split this content over two or more slides/);
+  assert.match(strFromU8(files['ppt/commentAuthors.xml']), /name="Accessible Slides"/);
+  // The review slide comes first and names the slide by its new number (6).
+  const analysed = call('analyse', result.fileBase64, '{}');
+  assert.equal(analysed.slideCount, 6);
+  const copy = unzipSync(Buffer.from(call('slide', result.fileBase64, 1), 'base64'));
+  const first = strFromU8(copy[Object.keys(copy).find((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k))]);
+  assert.match(first, /Slides to review/);
+  assert.match(first, /Slide 6 has a comment/);
+});
+
+test('text over shapes whose position is unknown is left alone rather than guessed', () => {
+  const group = `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="93" name="Group"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="94" name="Purple"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="300660"/></a:solidFill></p:spPr></p:sp></p:grpSp>`;
+  const text = `<p:sp><p:nvSpPr><p:cNvPr id="95" name="Pink subtitle"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(400000, 3000000, 8000000, 600000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1400"><a:solidFill><a:srgbClr val="E040FB"/></a:solidFill></a:rPr><a:t>Dr Example</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, group + text), '{}', names);
+  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  assert.match(slide.slice(slide.indexOf('Pink subtitle')), /<a:srgbClr val="E040FB"\/>/);
+});
+
+test('titles added above the slide are 8 pt, so they never spill onto it', () => {
+  const result = call('apply', deck, '{}', names);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const added = Object.keys(files)
+    .filter((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k))
+    .map((k) => strFromU8(files[k]))
+    .flatMap((xml) => xml.split('<p:sp>').filter((sp) => /<a:off x="0" y="-\d+"\/>/.test(sp)));
+  assert.ok(added.length > 0, 'the test deck gets at least one added title');
+  for (const sp of added) {
+    assert.match(sp, /anchor="b"/);
+    const sizes = [...sp.matchAll(/sz="(\d+)"/g)].map((m) => Number(m[1]));
+    assert.ok(sizes.length && sizes.every((s) => s === 800), `sizes ${sizes}`);
+  }
+});
+
+test('a bare web address is not used as a slide title', () => {
+  const link = `<p:sp><p:nvSpPr><p:cNvPr id="96" name="Link"/><p:cNvSpPr/><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:t>http://www.example.org/2016/feb/02/some-long-article-name</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const name = 'ppt/slides/slide2.xml';
+  // Put the link first so it is the first body text on a slide without a title.
+  files[name] = strToU8(strFromU8(files[name]).replace('<p:grpSpPr/>', `<p:grpSpPr/>${link}`));
+  const result = call('analyse', Buffer.from(zipSync(files)).toString('base64'), '{}');
+  assert.equal(result.titles.find((t) => t.slide === 2).suggestion, 'Link to example.org');
 });

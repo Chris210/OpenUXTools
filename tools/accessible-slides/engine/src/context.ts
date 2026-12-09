@@ -30,6 +30,8 @@ export interface RunOptions {
   altText?: Record<string, AltTextDecision>;
   /** Titles by slide number. */
   titles?: Record<string, TitleDecision>;
+  /** Date and time for comments left on slides, as YYYY-MM-DDThh:mm:ss.sss. */
+  commentDate?: string;
 }
 
 export type Severity = 'fail' | 'review' | 'suggestion';

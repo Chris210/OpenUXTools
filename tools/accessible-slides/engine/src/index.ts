@@ -19,6 +19,7 @@ import type { Item, RunOptions } from './context.ts';
 import { OpenError, Package } from './pptx.ts';
 import { buildReport } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
+import { addReviewSlide } from './review-notes.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
 import {
   checkAlignment,
@@ -141,6 +142,10 @@ export interface ApplyResult {
     turnedOff: number;
     slidesChanged: number;
   };
+  /** 1 when a "Slides to review" slide was added at the start, otherwise 0. */
+  slidesAddedAtStart: number;
+  /** Original slide numbers that were given a comment to review. */
+  commentedSlides: number[];
 }
 
 export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { fileName: string; outputName: string; date: string } = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
@@ -148,7 +153,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
   const ctx = new Context(pkg, 'apply', options);
   const before = snapshotText(ctx);
   for (const step of PIPELINE) step(ctx);
-  keepTextOnSlide(ctx, before);
+  const commented = keepTextOnSlide(ctx, before);
+  const slidesAddedAtStart = commented.length && addReviewSlide(pkg, commented, ctx.settings) ? 1 : 0;
   const output = pkg.save();
   const items = ctx.items;
   const reportHtml = buildReport({
@@ -166,6 +172,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
     bytes: output,
     items,
     reportHtml,
+    slidesAddedAtStart,
+    commentedSlides: commented,
     counts: {
       changesApplied: items.filter((i) => i.status === 'fixed' || i.status === 'needs-review').reduce((n, i) => n + i.count, 0),
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
@@ -216,7 +224,7 @@ export const bridge = {
   apply(base64: string, optionsJson: string, namesJson: string): string {
     return wrap(() => {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
-      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts };
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides };
     });
   },
   slide(base64: string, number: number): string {

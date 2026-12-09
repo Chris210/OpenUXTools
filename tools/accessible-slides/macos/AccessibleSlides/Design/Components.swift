@@ -80,6 +80,55 @@ struct Card<Content: View>: View {
     }
 }
 
+/// A full-width row that opens and closes a section, in the style of macOS
+/// System Settings: the title on the left, then "Show" or "Hide" and a
+/// chevron on the right that turns down when the section is open. The whole
+/// row is one button, highlights on hover and takes the system focus ring.
+struct DisclosureHeader: View {
+    let title: String
+    var count: Int?
+    let isExpanded: Bool
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: OUX.space3) {
+                Text(title).ouxFont(.heading)
+                if let count {
+                    Text(verbatim: "\(count)")
+                        .ouxFont(.small, weight: .semibold)
+                        .foregroundStyle(OUX.textMuted)
+                        .padding(.horizontal, OUX.space2)
+                        .background(Capsule().fill(Color.primary.opacity(0.08)))
+                        .accessibilityHidden(true)
+                }
+                Spacer(minLength: OUX.space3)
+                Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
+                    .ouxFont(.small)
+                    .foregroundStyle(Color.accentColor)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, OUX.space3)
+            .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(hovering ? Color.primary.opacity(0.06) : Color.clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, -OUX.space3)
+        .onHover { hovering = $0 }
+        .accessibilityLabel(title)
+        .accessibilityValue(isExpanded ? String(localized: "Expanded") : String(localized: "Collapsed"))
+        .accessibilityHint(isExpanded ? String(localized: "Hides the list.") : String(localized: "Shows the list."))
+        .accessibilityAddTraits(.isHeader)
+        .help(isExpanded ? String(localized: "Hide the list") : String(localized: "Show the list"))
+    }
+}
+
 struct Callout: View {
     var symbol = "info.circle"
     var title: String?

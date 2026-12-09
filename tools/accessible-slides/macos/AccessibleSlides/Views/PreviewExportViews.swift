@@ -59,6 +59,15 @@ struct PreviewView: View {
                     if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
                 }
                 .frame(height: 420)
+                // Two-finger swipe left or right on the trackpad changes slide,
+                // like the Previous and Next buttons.
+                .onHorizontalSwipe(
+                    previous: { if model.previewSlide > 1 { Task { await model.showSlide(model.previewSlide - 1) } } },
+                    next: { if model.previewSlide < model.slideCount { Task { await model.showSlide(model.previewSlide + 1) } } }
+                )
+                Text("Tip: swipe left or right with two fingers on the slides to change slide.")
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
 
                 ReviewPanel(goTo: { slide in
                     Task { await model.showSlide(slide) }

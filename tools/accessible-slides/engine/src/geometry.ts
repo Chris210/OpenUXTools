@@ -106,9 +106,13 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
   if (!box) return { kind: 'complex' };
   for (const { info, box: other } of shapesBehind(shape, slide)) {
     if (!other) {
-      // Unknown position: only a picture or chart is risky enough to matter.
-      if (info.kind === 'pic' || info.kind === 'graphicFrame') continue;
-      continue;
+      // Unknown position (for example inside a group, or inherited from a
+      // placeholder that has none). It may well sit behind the text, so
+      // anything visible makes the background unknown rather than assumed.
+      if (info.kind === 'cxnSp') continue;
+      if (info.kind === 'pic' || info.kind === 'graphicFrame' || info.kind === 'grpSp') return { kind: 'complex' };
+      if (fillKind(info.el) === 'none') continue;
+      return { kind: 'complex' };
     }
     if (overlapShare(box, other) < 0.25) continue;
     if (info.kind === 'pic' || info.kind === 'graphicFrame' || info.kind === 'grpSp') return { kind: 'complex' };

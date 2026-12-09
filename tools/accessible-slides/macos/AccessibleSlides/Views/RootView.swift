@@ -5,6 +5,7 @@
 import SwiftUI
 
 struct RootView: View {
+    private static let top = "top-of-screen"
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
 
@@ -14,17 +15,25 @@ struct RootView: View {
             Sidebar()
                 .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
         } detail: {
-            ScrollView {
-                Group {
-                    switch model.mode {
-                    case .pro: ProScreens()
-                    case .basic: BasicScreens()
+            ScrollViewReader { proxy in
+                ScrollView {
+                    Color.clear.frame(height: 0).id(Self.top)
+                    Group {
+                        switch model.mode {
+                        case .pro: ProScreens()
+                        case .basic: BasicScreens()
+                        }
                     }
+                    .padding(.horizontal, OUX.space6)
+                    .padding(.vertical, OUX.space5)
+                    .frame(maxWidth: 1200, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.horizontal, OUX.space6)
-                .padding(.vertical, OUX.space5)
-                .frame(maxWidth: 1200, alignment: .leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                // Every new step or screen starts at the top, wherever the
+                // last one was scrolled to.
+                .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.basicStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
             }
             .background(OUX.background)
             .overlay(alignment: .top) {

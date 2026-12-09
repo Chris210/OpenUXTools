@@ -239,7 +239,17 @@ function ownFill(el: Element, slide: Slide): Fill | undefined {
  * leave that text alone rather than guess.
  */
 export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
-  const own = ownFill(shape.el, slide);
+  let own = ownFill(shape.el, slide);
+  // A placeholder with no fill of its own takes the fill of its layout or
+  // master placeholder (for example a title box coloured in the template).
+  if (!own && shape.placeholder) {
+    const onLayout = findPlaceholder(slide.layout, shape.placeholder);
+    own = onLayout ? ownFill(onLayout.el, slide) : undefined;
+    if (!own) {
+      const onMaster = findPlaceholder(slide.master, shape.placeholder);
+      own = onMaster ? ownFill(onMaster.el, slide) : undefined;
+    }
+  }
   if (own && own.kind !== 'none') return own;
   const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? 'none');
   if (behind?.kind === 'complex') return { kind: 'complex', type: 'behind' };

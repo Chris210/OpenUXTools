@@ -130,6 +130,8 @@ struct RunOptions: Codable {
     var reviewed: [String]
     var altText: [String: AltTextDecision]
     var titles: [String: TitleDecision]
+    /// Date and time written on comments left on slides.
+    var commentDate: String?
 }
 
 struct ApplyCounts: Codable, Hashable {
@@ -146,6 +148,10 @@ struct ApplyResult: Codable {
     let items: [Item]
     let reportHtml: String
     let counts: ApplyCounts
+    /// 1 when a "Slides to review" slide was added at the start of the deck.
+    let slidesAddedAtStart: Int?
+    /// Original slide numbers that were given a comment to review.
+    let commentedSlides: [Int]?
 
     var fileData: Data? { Data(base64Encoded: fileBase64) }
 }
