@@ -35,7 +35,8 @@ enum OfficeConverter {
             return "pdf:impress_pdf_Export:\(options)"
         case .odp:
             return "odp:impress8"
-        case .pptx:
+        case .pptx, .key:
+            // Not made by LibreOffice: .pptx is written directly and .key by Keynote.
             return "pptx"
         }
     }
