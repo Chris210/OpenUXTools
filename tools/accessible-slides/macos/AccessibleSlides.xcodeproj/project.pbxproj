@@ -156,8 +156,8 @@
 		A51E00000000000000000021 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_ENTITLEMENTS = AccessibleSlides.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -170,8 +170,8 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Accessible Slides";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Accessible Slides asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -187,8 +187,8 @@
 		A51E00000000000000000022 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_ENTITLEMENTS = AccessibleSlides.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -201,8 +201,8 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Accessible Slides";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Accessible Slides asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
