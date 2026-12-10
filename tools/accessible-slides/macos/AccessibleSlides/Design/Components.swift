@@ -189,6 +189,11 @@ struct GroupHeading: View {
 }
 
 /// Back and forward buttons, primary last as on macOS.
+///
+/// On macOS 26 and later the buttons are not drawn here: they are handed up
+/// to the window, which pins them in a bar at the bottom (see
+/// `pinnedStepActions()`), so the way on is always in the same place. On
+/// macOS 14 and 15 they sit at the end of the page, as before.
 struct StepActions: View {
     var backTitle: String? = String(localized: "Back")
     let nextTitle: String
@@ -196,21 +201,98 @@ struct StepActions: View {
     var back: (() -> Void)?
     let next: () -> Void
 
+    private var spec: StepActionsSpec {
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, back: back, next: next)
+    }
+
+    var body: some View {
+        if #available(macOS 26.0, *) {
+            Color.clear
+                .frame(height: 0)
+                .accessibilityHidden(true)
+                .preference(key: StepActionsKey.self, value: spec)
+        } else {
+            StepActionButtons(spec: spec)
+                .padding(.top, OUX.space5)
+        }
+    }
+}
+
+/// What the current step's Back and primary buttons say and do.
+struct StepActionsSpec: Equatable {
+    let backTitle: String?
+    let nextTitle: String
+    let nextDisabled: Bool
+    let back: (() -> Void)?
+    let next: () -> Void
+
+    // The actions always call the same model methods for a given step, so
+    // the titles and state are enough to tell two specs apart.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
+    }
+}
+
+struct StepActionsKey: PreferenceKey {
+    static let defaultValue: StepActionsSpec? = nil
+    static func reduce(value: inout StepActionsSpec?, nextValue: () -> StepActionsSpec?) {
+        value = nextValue() ?? value
+    }
+}
+
+/// Back and the primary action, 12 pt apart at the trailing edge. Primary last.
+struct StepActionButtons: View {
+    let spec: StepActionsSpec
+
     var body: some View {
         HStack(spacing: OUX.space3) {
             Spacer()
-            if let backTitle, let back {
+            if let backTitle = spec.backTitle, let back = spec.back {
                 Button(backTitle, action: back)
                     .controlSize(.large)
                     .keyboardShortcut(.cancelAction)
             }
-            Button(nextTitle, action: next)
+            Button(spec.nextTitle, action: spec.next)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
-                .disabled(nextDisabled)
+                .disabled(spec.nextDisabled)
         }
-        .padding(.top, OUX.space5)
+    }
+}
+
+extension View {
+    /// macOS 26 and later: pins the current step's Back and primary buttons in
+    /// a bar at the bottom of the scroll view, with a hard scroll edge (an
+    /// opaque backing and a crisp line, not a blur), so the buttons stay
+    /// legible with Reduce Transparency on or off. safeAreaBar also insets the
+    /// scroll content, so a focused row is never hidden behind the bar (WCAG
+    /// 2.2 SC 2.4.11). Earlier systems keep the buttons at the end of the page.
+    @ViewBuilder
+    func pinnedStepActions() -> some View {
+        if #available(macOS 26.0, *) {
+            modifier(PinnedStepActions())
+        } else {
+            self
+        }
+    }
+}
+
+@available(macOS 26.0, *)
+private struct PinnedStepActions: ViewModifier {
+    @State private var spec: StepActionsSpec?
+
+    func body(content: Content) -> some View {
+        content
+            .onPreferenceChange(StepActionsKey.self) { spec = $0 }
+            .safeAreaBar(edge: .bottom) {
+                if let spec {
+                    StepActionButtons(spec: spec)
+                        .padding(.horizontal, OUX.space6)
+                        .padding(.vertical, OUX.space3)
+                }
+            }
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
     }
 }
 

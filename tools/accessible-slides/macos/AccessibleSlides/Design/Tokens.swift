@@ -21,6 +21,12 @@ enum OUX {
     static let success = dynamic(light: 0x1D6B3A, dark: 0x7FD19B)
     static let warning = dynamic(light: 0x8A5300, dark: 0xF2C46B)
     static let danger = dynamic(light: 0xB0262B, dark: 0xFF9B95)
+    /// The logo tile and current-step number when the window is not in use.
+    /// White on #6E6E73 is 5.07:1.
+    static let inactiveFill = dynamic(light: 0x6E6E73, dark: 0x6E6E73)
+    /// The current-step highlight when the window is not in use. Muted text
+    /// on it is 6.43:1 (light) and about 5.3:1 (dark).
+    static let inactiveHighlight = dynamic(light: 0xE8E8EA, dark: 0x3A3A3C)
 
     private static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in

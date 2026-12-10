@@ -34,6 +34,7 @@ struct RootView: View {
                 .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.basicStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
+                .pinnedStepActions()
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
@@ -109,12 +110,15 @@ struct Sidebar: View {
 
     private var logo: some View {
         HStack(spacing: OUX.space3) {
-            Text("Aa")
-                .ouxFont(.bodyLarge, weight: .bold)
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(Color.accentColor))
-                .accessibilityHidden(true)
+            // Goes grey with the traffic lights when the window is not in use.
+            WindowActive { active in
+                Text("Aa")
+                    .ouxFont(.bodyLarge, weight: .bold)
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(active ? Color.accentColor : OUX.inactiveFill))
+            }
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Accessible Slides").ouxFont(.body, weight: .bold)
                 Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -162,7 +166,7 @@ struct Sidebar: View {
                 .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
 
             SettingsLink {
-                Label("Settings…", systemImage: "slider.horizontal.3")
+                Label("Settings…", systemImage: "gearshape")
                     .ouxFont(.body, weight: .semibold)
                     .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
                     .contentShape(Rectangle())
@@ -188,10 +192,23 @@ private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
 
+    var body: some View {
+        WindowActive { active in StepRowContent(step: step, windowActive: active) }
+    }
+}
+
+/// When the window is not in use, the current step's number and highlight go
+/// grey with the system chrome (no opacity fades, so contrast holds with
+/// Reduce Transparency). The words "Current step" still mark it.
+private struct StepRowContent: View {
+    @Environment(AppModel.self) private var model
+    let step: ProStep
+    let windowActive: Bool
+
     private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
 
     private var state: (label: String, colour: Color) {
-        if step == model.step { return (String(localized: "Current step"), .accentColor) }
+        if step == model.step { return (String(localized: "Current step"), windowActive ? .accentColor : OUX.textMuted) }
         if isDone { return (String(localized: "Done"), OUX.success) }
         return ("", OUX.textMuted)
     }
@@ -205,7 +222,7 @@ private struct StepRow: View {
             HStack(spacing: OUX.space3) {
                 ZStack {
                     if step == model.step {
-                        Circle().fill(Color.accentColor)
+                        Circle().fill(windowActive ? Color.accentColor : OUX.inactiveFill)
                     } else if isDone {
                         Circle().fill(OUX.success)
                     } else {
@@ -229,7 +246,7 @@ private struct StepRow: View {
             .frame(minHeight: OUX.targetMinimum)
             .background(
                 RoundedRectangle(cornerRadius: OUX.radiusMedium)
-                    .fill(step == model.step ? Color.accentColor.opacity(0.12) : .clear)
+                    .fill(step == model.step ? (windowActive ? Color.accentColor.opacity(0.12) : OUX.inactiveHighlight) : .clear)
             )
             .contentShape(Rectangle())
         }
@@ -239,6 +256,33 @@ private struct StepRow: View {
         .accessibilityValue(state.label)
         .accessibilityAddTraits(step == model.step ? .isSelected : [])
     }
+}
+
+/// Tells its content whether the window is in use (key or main), so custom
+/// colours can go quiet with the system chrome when it is not.
+struct WindowActive<Content: View>: View {
+    @ViewBuilder let content: (Bool) -> Content
+
+    var body: some View {
+        if #available(macOS 15.0, *) {
+            AppearsActiveReader(content: content)
+        } else {
+            ControlActiveReader(content: content)
+        }
+    }
+}
+
+@available(macOS 15.0, *)
+private struct AppearsActiveReader<Content: View>: View {
+    @Environment(\.appearsActive) private var appearsActive
+    let content: (Bool) -> Content
+    var body: some View { content(appearsActive) }
+}
+
+private struct ControlActiveReader<Content: View>: View {
+    @Environment(\.controlActiveState) private var state
+    let content: (Bool) -> Content
+    var body: some View { content(state != .inactive) }
 }
 
 private extension ToolbarContent {
