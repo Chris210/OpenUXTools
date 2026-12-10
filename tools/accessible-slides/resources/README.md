@@ -13,12 +13,15 @@ Creator: Dr Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org
 |---|---|---|---|
 | PowerPoint (.pptx) | Yes | Yes | Build script (the master copy) |
 | OpenDocument (.odp) | Yes | Yes | LibreOffice, from the .pptx |
-| Keynote (.key) | To follow | To follow | Keynote on a Mac, from the .pptx |
-| PowerPoint 97–2003 (.ppt) | To follow | To follow | PowerPoint, from the .pptx |
+| Keynote (.key) | Not included yet | Not included yet | Needs Keynote on a Mac |
+| PowerPoint 97–2003 (.ppt) | Not included yet | Not included yet | Needs PowerPoint |
 
-Use .pptx if you can. The .ppt format is older and cannot store some newer features, such as the flag that marks an image as decorative.
+Keynote opens the .pptx files directly (File › Open), and PowerPoint opens .pptx in every version since 2007. Use .pptx if you can. The .ppt format is older and cannot store some newer features, such as the flag that marks an image as decorative.
 
-The .ppt files are not made with LibreOffice, because LibreOffice 24.2 drops all alt text when it saves .ppt (tested on 10 December 2026).
+There are no .key or .ppt copies yet:
+
+- **.key:** a reliable Keynote file can only be made by Keynote itself.
+- **.ppt:** LibreOffice cannot be used here, because LibreOffice 24.2 drops all alt text when it saves .ppt (tested on 10 December 2026). That would fail WCAG 1.1.1.
 
 ## What the template does for you
 
@@ -78,7 +81,6 @@ Automated checks cannot prove WCAG conformance. The teaching deck has not yet be
 |---|---|---|---|---|---|
 | .odp (LibreOffice 24.2) | Kept as 8 named master slides | Kept | Kept (en-GB) | Kept (150%) | Not kept: LibreOffice shows its own “Click to add Text” |
 | .ppt (LibreOffice 24.2) | Lost | Lost | | | |
-| .key (Keynote) | To follow | To follow | | | |
 
 ## How to cite
 
