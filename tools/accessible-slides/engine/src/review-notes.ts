@@ -135,7 +135,7 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>`
     + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from Accessible Slides.`, size, true)
-    + para('Larger text would not fit, so it was left at its original size.', size)
+    + para('Larger text or 1.5 line spacing would not fit, so that text was left as it was.', size)
     + para('Read each comment and decide whether to split the content over more slides.', size)
     + para('Delete this slide when you have finished.', size)
     + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;

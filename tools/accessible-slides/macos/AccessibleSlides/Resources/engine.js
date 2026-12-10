@@ -9983,7 +9983,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + 1);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
-		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from Accessible Slides.`, size, true) + para("Larger text would not fit, so it was left at its original size.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from Accessible Slides.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
 		pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative("ppt/slides", layoutPath));
@@ -10192,31 +10192,45 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji)$/i;
 	function checkFont(ctx) {
 		const font = ctx.settings.font;
-		const themes = ctx.pkg.templateParts().filter((p) => p.kind === "theme");
+		const replaceable = (latin) => {
+			const face = latin.getAttribute("typeface") ?? "";
+			return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+		};
+		const parts = ctx.pkg.templateParts();
+		const themes = parts.filter((p) => p.kind === "theme");
 		const wrong = [];
 		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
 			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
 			if (latin && latin.getAttribute("typeface") !== font) wrong.push(latin);
 		}
-		if (wrong.length) {
-			const names = [...new Set(wrong.map((l) => l.getAttribute("typeface")))].join(" and ");
+		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
+			part,
+			latins: desc(part.doc, NS.a, "latin").filter(replaceable)
+		}));
+		const templateLatins = inTemplates.flatMap((t) => t.latins);
+		if (wrong.length || templateLatins.length) {
+			const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute("typeface")))];
+			const where = wrong.length && templateLatins.length ? "The theme and slide master use" : wrong.length ? "The theme uses" : "The slide master uses";
+			const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
 			if (ctx.report("dyslexia-font", 0, {
-				count: wrong.length,
+				count: wrong.length + templateLatins.length,
 				severity: "suggestion",
-				detail: `The theme uses ${names}. Text that follows the theme will use ${font}.`
+				detail: `${where} ${list}. Text that follows them will use ${font}.`
 			})) {
 				for (const latin of wrong) {
 					latin.setAttribute("typeface", font);
 					latin.removeAttribute("panose");
 				}
-				for (const theme of themes) ctx.pkg.touch(theme.path);
+				for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
+				for (const { part, latins } of inTemplates) {
+					if (!latins.length) continue;
+					for (const latin of latins) setLatinFont(latin.parentNode, font);
+					ctx.pkg.touch(part.path);
+				}
 			}
 		}
 		for (const slide of ctx.pkg.slides) {
-			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => {
-				const face = latin.getAttribute("typeface") ?? "";
-				return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && latin.parentNode;
-			});
+			const targets = desc(slide.doc, NS.a, "latin").filter(replaceable);
 			if (!targets.length) continue;
 			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
 			if (ctx.report("dyslexia-font", slide.number, {
@@ -10632,22 +10646,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	function restore(snap) {
+	function restoreSizes(snap) {
 		for (const [run, sz] of snap.sizes) {
 			const rPr = kid(run, NS.a, "rPr");
 			if (sz === null) rPr?.removeAttribute("sz");
 			else ensureRunProps(run).setAttribute("sz", sz);
 		}
+		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
+		if (normAutofit && snap.autofit) {
+			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
+		}
+	}
+	function restoreSpacing(snap) {
 		for (const [paragraph, original] of snap.spacing) {
 			const pPr = kid(paragraph, NS.a, "pPr");
 			const current = pPr ? kid(pPr, NS.a, "lnSpc") : null;
 			if (current) remove(current);
 			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
 		}
-		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
-		if (normAutofit && snap.autofit) {
-			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-		}
+	}
+	/** True when a fix changed the size of any run in this text. */
+	function wasEnlarged(snap) {
+		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
 	}
 	/** Returns the original slide numbers that were given a comment. */
 	function keepTextOnSlide(ctx, snapshots) {
@@ -10672,18 +10692,50 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					ctx.pkg.touch(slide.path);
 					continue;
 				}
-				restore(snap);
 				ctx.pkg.touch(slide.path);
-				kept.push(snap);
+				if (wasEnlarged(snap)) {
+					restoreSizes(snap);
+					const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
+					if (fits(smaller, box.cy)) {
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
+						setShapeBox(snap.shape, {
+							...box,
+							cy: Math.min(smaller.height, room)
+						});
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "nothing"
+					});
+				} else {
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "size"
+					});
+				}
 			}
 			if (!kept.length) continue;
 			flagged.push(slide.number);
 			const min = Math.max(ctx.settings.minimumPointSize, 24);
-			for (const snap of kept) {
+			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
-				addSlideComment(ctx.pkg, slide, `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				const text = what === "size" ? `The text in "${snap.shape.name}" keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in "${snap.shape.name}" was left at its original size${original} and line spacing, because larger text with 1.5 line spacing would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
-			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit when larger, so it was left at its original size, with a comment on the slide explaining what to do.";
+			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
 		}
 		return flagged;
 	}

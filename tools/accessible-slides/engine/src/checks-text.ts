@@ -66,8 +66,13 @@ const SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambr
 
 export function checkFont(ctx: Context): void {
   const font = ctx.settings.font;
+  const replaceable = (latin: Element) => {
+    const face = latin.getAttribute('typeface') ?? '';
+    return face !== font && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+  };
   // Theme fonts (headings and body) apply to the whole deck.
-  const themes = ctx.pkg.templateParts().filter((p) => p.kind === 'theme');
+  const parts = ctx.pkg.templateParts();
+  const themes = parts.filter((p) => p.kind === 'theme');
   const wrong: Element[] = [];
   for (const theme of themes) {
     for (const which of ['majorFont', 'minorFont']) {
@@ -75,22 +80,33 @@ export function checkFont(ctx: Context): void {
       if (latin && latin.getAttribute('typeface') !== font) wrong.push(latin);
     }
   }
-  if (wrong.length) {
-    const names = [...new Set(wrong.map((l) => l.getAttribute('typeface')))].join(' and ');
-    if (ctx.report('dyslexia-font', 0, { count: wrong.length, severity: 'suggestion', detail: `The theme uses ${names}. Text that follows the theme will use ${font}.` })) {
+  // Slide masters and layouts can name a font outright (in their text
+  // styles, list styles or placeholder text) instead of following the
+  // theme. Every slide that uses them inherits that font, so they are
+  // changed too.
+  const templates = parts.filter((p) => p.kind === 'master' || p.kind === 'layout');
+  const inTemplates = templates.map((part) => ({ part, latins: desc(part.doc, NS.a, 'latin').filter(replaceable) }));
+  const templateLatins = inTemplates.flatMap((t) => t.latins);
+  if (wrong.length || templateLatins.length) {
+    const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute('typeface')))];
+    const where = wrong.length && templateLatins.length ? 'The theme and slide master use' : wrong.length ? 'The theme uses' : 'The slide master uses';
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    if (ctx.report('dyslexia-font', 0, { count: wrong.length + templateLatins.length, severity: 'suggestion', detail: `${where} ${list}. Text that follows them will use ${font}.` })) {
       for (const latin of wrong) {
         latin.setAttribute('typeface', font);
         latin.removeAttribute('panose');
       }
-      for (const theme of themes) ctx.pkg.touch(theme.path);
+      for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
+      for (const { part, latins } of inTemplates) {
+        if (!latins.length) continue;
+        for (const latin of latins) setLatinFont(latin.parentNode as Element, font);
+        ctx.pkg.touch(part.path);
+      }
     }
   }
 
   for (const slide of ctx.pkg.slides) {
-    const targets = desc(slide.doc, NS.a, 'latin').filter((latin) => {
-      const face = latin.getAttribute('typeface') ?? '';
-      return face !== font && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && latin.parentNode;
-    });
+    const targets = desc(slide.doc, NS.a, 'latin').filter(replaceable);
     if (!targets.length) continue;
     const faces = [...new Set(targets.map((t) => t.getAttribute('typeface')))];
     if (ctx.report('dyslexia-font', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} set in ${faces.slice(0, 3).join(', ')}.` })) {
@@ -521,22 +537,30 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
   return out;
 }
 
-function restore(snap: TextSnapshot): void {
+function restoreSizes(snap: TextSnapshot): void {
   for (const [run, sz] of snap.sizes) {
     const rPr = kid(run, NS.a, 'rPr');
     if (sz === null) rPr?.removeAttribute('sz');
     else ensureRunProps(run).setAttribute('sz', sz);
   }
+  const normAutofit = path(snap.body, NS.a, 'bodyPr', 'normAutofit');
+  if (normAutofit && snap.autofit) {
+    for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
+  }
+}
+
+function restoreSpacing(snap: TextSnapshot): void {
   for (const [paragraph, original] of snap.spacing) {
     const pPr = kid(paragraph, NS.a, 'pPr');
     const current = pPr ? kid(pPr, NS.a, 'lnSpc') : null;
     if (current) remove(current);
     if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
   }
-  const normAutofit = path(snap.body, NS.a, 'bodyPr', 'normAutofit');
-  if (normAutofit && snap.autofit) {
-    for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-  }
+}
+
+/** True when a fix changed the size of any run in this text. */
+function wasEnlarged(snap: TextSnapshot): boolean {
+  return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, 'rPr')?.getAttribute('sz') ?? null) !== sz);
 }
 
 /** Returns the original slide numbers that were given a comment. */
@@ -545,7 +569,10 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
   const { slideWidth, slideHeight } = ctx.pkg;
   const flagged: number[] = [];
   for (const slide of ctx.pkg.slides) {
-    const kept: TextSnapshot[] = [];
+    // What each text that could not fit still keeps: its 1.5 line spacing
+    // (only the larger size was given back), its size (it was never
+    // enlarged; only the line spacing was given back), or neither.
+    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' }[] = [];
     for (const snap of snapshots.get(slide) ?? []) {
       const box = shapeBox(snap.shape, slide);
       if (!box) continue;
@@ -563,25 +590,43 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         ctx.pkg.touch(slide.path);
         continue;
       }
-      // It cannot fit: leave the text as it was and explain instead.
-      restore(snap);
+      // It cannot fit. Give back the larger sizes first and keep the 1.5
+      // line spacing if the text then fits; otherwise give back the line
+      // spacing too. Explain on the slide either way.
       ctx.pkg.touch(slide.path);
-      kept.push(snap);
+      if (wasEnlarged(snap)) {
+        restoreSizes(snap);
+        const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
+        if (fits(smaller, box.cy)) {
+          kept.push({ snap, kept: 'spacing' });
+          continue;
+        }
+        if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
+          setShapeBox(snap.shape, { ...box, cy: Math.min(smaller.height, room) });
+          kept.push({ snap, kept: 'spacing' });
+          continue;
+        }
+        restoreSpacing(snap);
+        kept.push({ snap, kept: 'nothing' });
+      } else {
+        restoreSpacing(snap);
+        kept.push({ snap, kept: 'size' });
+      }
     }
     if (!kept.length) continue;
     flagged.push(slide.number);
     const min = Math.max(ctx.settings.minimumPointSize, 24);
-    for (const snap of kept) {
+    for (const { snap, kept: what } of kept) {
       const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : '';
-      addSlideComment(
-        ctx.pkg,
-        slide,
-        `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`,
-        ctx.options.commentDate ?? '2026-01-01T00:00:00.000',
-      );
+      const text = what === 'size'
+        ? `The text in "${snap.shape.name}" keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.`
+        : what === 'spacing'
+          ? `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.`
+          : `The text in "${snap.shape.name}" was left at its original size${original} and line spacing, because larger text with 1.5 line spacing would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+      addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
     }
     for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === 'larger-text' || i.checkId === 'line-spacing'))) {
-      if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit when larger, so it was left at its original size, with a comment on the slide explaining what to do.';
+      if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.';
     }
   }
   return flagged;

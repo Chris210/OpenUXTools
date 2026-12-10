@@ -253,3 +253,37 @@ test('a mixed-language deck keeps its languages, and unclear text is left for re
   assert.equal(item.severity, 'review');
   assert.match(item.detail, /Set the language yourself/);
 });
+
+test('fonts named in the slide master and layouts are replaced, so every slide changes', () => {
+  // Regression: a deck whose master text styles named American Typewriter
+  // kept that font on every slide, because only the theme and the slides
+  // themselves were changed.
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const master = 'ppt/slideMasters/slideMaster1.xml';
+  files[master] = strToU8(strFromU8(files[master]).replace(/<a:latin typeface="\+m[jn]-lt"\/>/g, '<a:latin typeface="American Typewriter"/>'));
+  const layout = 'ppt/slideLayouts/slideLayout2.xml';
+  files[layout] = strToU8(strFromU8(files[layout]).replace('<a:lstStyle/>', '<a:lstStyle><a:lvl1pPr><a:defRPr><a:latin typeface="Courier New"/></a:defRPr></a:lvl1pPr></a:lstStyle>'));
+  const input = Buffer.from(zipSync(files)).toString('base64');
+  const found = call('analyse', input, '{}').items.find((i) => i.id === 'dyslexia-font:0');
+  assert.match(found.detail, /American Typewriter/);
+  const out = unzipSync(Buffer.from(call('apply', input, '{}', names).fileBase64, 'base64'));
+  for (const part of Object.keys(out).filter((k) => /^ppt\/(slideMasters|slideLayouts|slides)\/[^/]+\.xml$/.test(k))) {
+    assert.doesNotMatch(strFromU8(out[part]), /American Typewriter|Courier New/, part);
+  }
+  assert.match(strFromU8(out[master]), /<a:latin typeface="Atkinson Hyperlegible Next"\/>/);
+});
+
+test('text that only needs more line spacing keeps its size, and the comment says it is the line spacing', () => {
+  // 32 pt text that fills a box at the bottom of the slide: 1.5 line spacing
+  // would push it off, and nothing was enlarged.
+  const lines = Array.from({ length: 3 }, (_, n) => `<a:p><a:r><a:rPr lang="en-GB" sz="3200"/><a:t>Line ${n + 1} of the closing note</a:t></a:r></a:p>`).join('');
+  const note = `<p:sp><p:nvSpPr><p:cNvPr id="93" name="Closing note"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="8"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, SLIDE_HEIGHT - 1700000, 11000000, 1700000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${lines}</p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, note), JSON.stringify({ commentDate: '2026-12-10T10:00:00.000' }), names);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const shape = strFromU8(files['ppt/slides/slide5.xml']).split('name="Closing note"')[1];
+  assert.match(shape, /sz="3200"/);
+  const rels = strFromU8(files['ppt/slides/_rels/slide5.xml.rels']);
+  const comment = strFromU8(files[`ppt/comments/${rels.match(/Target="\.\.\/comments\/(comment\d+\.xml)"/)[1]}`]);
+  assert.match(comment, /keeps its original line spacing/);
+  assert.doesNotMatch(comment, /left at its original size/);
+});
