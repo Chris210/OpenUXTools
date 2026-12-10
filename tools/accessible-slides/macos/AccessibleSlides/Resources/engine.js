@@ -43,7 +43,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "wcag",
 			group: "Perceivable",
 			title: "Text contrast",
-			description: "Changes text or background colours so text reaches at least 4.5:1, or 3:1 for large text.",
+			description: "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.",
 			reference: "SC 1.4.3 Contrast (Minimum) · AA",
 			behaviour: "auto",
 			defaultOn: true
@@ -183,7 +183,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Text and type",
 			title: "Larger text",
-			description: "Raises body text to at least 24 pt. You can change the size. Slides that may now overflow are listed in the report.",
+			description: "Raises body text to at least 24 pt. You can change the size. Text that would no longer fit keeps its size and gets a comment on the slide.",
 			reference: "Adjustable · default 24 pt",
 			behaviour: "auto",
 			defaultOn: true
@@ -9131,18 +9131,20 @@ var AccessibleSlidesEngine = (function(exports) {
 		">": "&gt;",
 		"\"": "&quot;"
 	})[c]);
-	function where(item) {
-		return item.slide === 0 ? "Whole deck" : `Slide ${item.slide}`;
+	/** Slide numbers as they are in the saved copy, which may start with an added review slide. */
+	function where(item, offset) {
+		return item.slide === 0 ? "Whole deck" : `Slide ${item.slide + offset}`;
 	}
-	function list(items, empty) {
+	function list(items, empty, offset) {
 		if (!items.length) return `<p>${escape$1(empty)}</p>`;
 		return `<ul>${items.map((i) => {
 			const check = CHECK_BY_ID[i.checkId];
-			return `<li><strong>${escape$1(where(i))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
+			return `<li><strong>${escape$1(where(i, offset))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
 	function buildReport(input) {
 		const { items } = input;
+		const offset = input.slidesAddedAtStart ?? 0;
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
 		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
@@ -9172,7 +9174,8 @@ var AccessibleSlidesEngine = (function(exports) {
 <body>
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+${offset ? "<p>Slide 1 of the copy is a “Slides to review” slide added by Accessible Slides. The slide numbers below are the numbers in the copy.</p>" : ""}
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
@@ -9180,17 +9183,17 @@ var AccessibleSlidesEngine = (function(exports) {
 
 <h2>Still needs your review (${review.length})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
-${list(review, "Nothing is waiting for review.")}
+${list(review, "Nothing is waiting for review.", offset)}
 
 <h2>Changes applied (${fixed.length})</h2>
-${list(fixed, "No changes were applied.")}
+${list(fixed, "No changes were applied.", offset)}
 
 <h2>Changes you undid (${excluded.length})</h2>
-${list(excluded, "You kept every change.")}
+${list(excluded, "You kept every change.", offset)}
 
 <h2>Checks turned off (${off.length})</h2>
 ${off.length ? `<ul>${off.map((c) => `<li>${escape$1(c.title)} (${escape$1(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
-${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "")}` : ""}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", offset)}` : ""}
 ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>" : ""}
 
 <h2>Settings used</h2>
@@ -9301,9 +9304,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			box.cy
 		].every(Number.isFinite) ? box : null;
 	}
-	/** True when the shape sits inside a group, whose coordinates are scaled. */
+	/**
+	* True when the shape sits inside a group, whose coordinates are scaled,
+	* including inside a group's mc:AlternateContent.
+	*/
 	function inGroup(el) {
-		return el.parentNode?.localName === "grpSp";
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName === "grpSp") return true;
+			if (node.localName === "spTree") return false;
+		}
+		return false;
 	}
 	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 	function shapeBox(shape, slide) {
@@ -9778,6 +9788,33 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (behind?.kind === "solid") return ownFill(behind.el, slide);
 		return slideBackground(slide).fill;
 	}
+	/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
+	var NO_TABLE_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
+	/**
+	* Fill behind one text body. Text in a table cell sits on the cell's own fill
+	* (a:tcPr). A cell with no fill of its own usually takes one from the table
+	* style (header row, banded rows), and table styles are not read here, so
+	* that background is 'complex' and contrast fixes leave the text alone.
+	*/
+	function textBackground(body, shape, slide) {
+		if (shape.kind !== "graphicFrame") return shapeBackground(shape, slide);
+		const cell = body.parentNode;
+		if (!cell || cell.localName !== "tc") return {
+			kind: "complex",
+			type: "table"
+		};
+		const own = fillOf(kid(cell, NS.a, "tcPr"), slide);
+		if (own && own.kind !== "none") return own;
+		if (!own) {
+			let table = cell;
+			while (table && table.localName !== "tbl") table = table.parentNode;
+			if ((table ? path(table, NS.a, "tblPr", "tableStyleId")?.textContent?.trim() : void 0) !== NO_TABLE_STYLE) return {
+				kind: "complex",
+				type: "table style"
+			};
+		}
+		return shapeBackground(shape, slide);
+	}
 	function levelStyle(container, level) {
 		return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
 	}
@@ -10174,6 +10211,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
 	var isBody = (s) => s.role === "body" || s.role === "subtitle";
 	var isTableShape = (s) => s.kind === "graphicFrame";
+	/**
+	* Text boxes whose growth keepTextOnSlide can measure and correct: plain
+	* shapes, not in a group (group coordinates are scaled), with a known
+	* position. Fixes that make text take more room (larger text, wider line
+	* spacing) only change these, so nothing can be pushed off the slide.
+	*/
+	var canGrowSafely = (slide) => (s) => s.kind === "sp" && !inGroup(s.el) && shapeBox(s, slide) !== null;
 	/** First value of a paragraph property found on the paragraph or its inherited styles. */
 	function inheritedParagraph(ctx, slide, shape, paragraph, read) {
 		const pPr = kid(paragraph, NS.a, "pPr");
@@ -10233,10 +10277,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.pkg.slides) {
 			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
 			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
-			const small = below((s) => isBody(s) && !isTableShape(s));
+			const safe = canGrowSafely(slide);
+			const small = below((s) => isBody(s) && safe(s));
 			const inTables = below((s) => isTableShape(s));
+			const unmeasured = below((s) => isBody(s) && s.kind === "sp" && !safe(s));
 			const inFooters = below((s) => s.role === "footer" && s.name !== "Slide number (Accessible Slides)");
-			if (!small.length && !inTables.length && !inFooters.length) continue;
+			if (!small.length && !inTables.length && !unmeasured.length && !inFooters.length) continue;
 			const notes = [];
 			if (small.length) {
 				const words = wordCount(small.map((s) => runText(s.run)).join(" "));
@@ -10244,9 +10290,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				if (words > ctx.settings.busySlideWords) notes.push("Check that the text still fits once it is larger.");
 			}
 			if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
+			if (unmeasured.length) notes.push(`Text in a group, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
 			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
 			if (ctx.report("larger-text", slide.number, {
-				count: small.length + inTables.length + inFooters.length,
+				count: small.length + inTables.length + unmeasured.length + inFooters.length,
 				severity: "suggestion",
 				canFix: small.length > 0,
 				detail: notes.join(" ")
@@ -10263,7 +10310,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function checkLineSpacing(ctx) {
 		for (const slide of ctx.pkg.slides) {
-			const tight = slideParagraphs(slide, isBody).filter(({ paragraph, shape }) => {
+			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
 				if (!paragraphText(paragraph).trim()) return false;
 				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 					const lnSpc = kid(pPr, NS.a, "lnSpc");
@@ -10274,12 +10321,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				return value === null || value === "points" || Number(value) < 15e4;
 			});
 			if (!tight.length) continue;
+			const safe = canGrowSafely(slide);
+			const fixable = tight.filter(({ shape }) => safe(shape));
+			const skipped = tight.length - fixable.length;
+			const detail = `${plural(tight.length, "paragraph")} with line spacing below 1.5.` + (skipped ? ` ${skipped === 1 ? "1 is" : `${skipped} are`} in a group or a box with no known position, so ${skipped === 1 ? "it is" : "they are"} not changed automatically; check ${skipped === 1 ? "it" : "them"} in PowerPoint.` : "");
 			if (ctx.report("line-spacing", slide.number, {
 				count: tight.length,
 				severity: "suggestion",
-				detail: `${plural(tight.length, "paragraph")} with line spacing below 1.5.`
+				canFix: fixable.length > 0,
+				detail
 			})) {
-				for (const { paragraph } of tight) setLineSpacing(ensureParagraphProps(paragraph), 150);
+				for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -10350,7 +10402,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				if (/[.!?\n]/.test(ch)) capitaliseNext = true;
 			}
 		}
-		return out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, "$1I");
+		out = out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, "$1I");
+		for (const word of text.matchAll(/\p{L}+/gu)) if (/^[A-Z]{2,}$/.test(word[0]) && !/[AEIOUY]/.test(word[0])) out = out.slice(0, word.index) + word[0] + out.slice(word.index + word[0].length);
+		return out;
 	}
 	function isAllCapitals(text) {
 		const letters = text.replace(/[^\p{L}]/gu, "");
@@ -10373,10 +10427,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const count = capsParagraphs.length + capsStyled.length;
 			if (!count) continue;
 			const sample = capsParagraphs[0] ? `“${paragraphText(capsParagraphs[0].paragraph).slice(0, 40)}”` : "text formatted as All Caps";
+			const rewrites = capsParagraphs.length > 0;
+			const id = `no-capitals:${slide.number}`;
+			const detail = `Capitals used for ${sample}.` + (rewrites ? " Check names and acronyms, which may now be in lower case." : "");
 			if (ctx.report("no-capitals", slide.number, {
 				count,
 				severity: "suggestion",
-				detail: `Capitals used for ${sample}.`
+				detail,
+				...rewrites ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}
 			})) {
 				for (const { run } of capsStyled) ensureRunProps(run).setAttribute("cap", "none");
 				for (const { paragraph } of capsParagraphs) {
@@ -10404,7 +10462,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const fixable = [];
 			let unclear = 0;
 			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
-				if (kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow") === "1") continue;
+				const firstRow = kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow");
+				if (firstRow === "1" || firstRow === "true") continue;
 				const rows = kids(tbl, NS.a, "tr");
 				if (rows.length < 2) continue;
 				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
@@ -10435,13 +10494,18 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 	}
 	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
+	/** Dashes and asterisks start other things too, such as a quote's attribution. */
+	var DASH_BULLET = /^\s*[–\-*]/u;
 	function checkTypedBullets(ctx) {
 		for (const slide of ctx.pkg.slides) {
-			const targets = slideParagraphs(slide, isBody).filter(({ paragraph }) => {
+			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
 				const pPr = kid(paragraph, NS.a, "pPr");
 				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
 				return TYPED_BULLET.test(paragraphText(paragraph));
 			});
+			const dashes = /* @__PURE__ */ new Map();
+			for (const { paragraph, body } of candidates) if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
+			const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
 			if (!targets.length) continue;
 			if (ctx.report("headings-lists", slide.number, {
 				count: targets.length,
@@ -10449,11 +10513,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
 			})) {
 				for (const { paragraph, shape } of targets) {
+					let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
 					for (const run of runs(paragraph)) {
+						if (remaining <= 0) break;
 						const t = kid(run, NS.a, "t");
-						if (!t || !(t.textContent ?? "").trim()) continue;
-						t.textContent = (t.textContent ?? "").replace(TYPED_BULLET, "");
-						break;
+						if (!t) continue;
+						const text = t.textContent ?? "";
+						const cut = Math.min(remaining, text.length);
+						t.textContent = text.slice(cut);
+						remaining -= cut;
 					}
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
@@ -10520,9 +10588,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function checkTextContrast(ctx) {
 		for (const slide of ctx.pkg.slides) {
 			const failures = [];
-			for (const { run, paragraph, shape } of slideRuns(slide)) {
+			for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 				if (!runText(run).trim()) continue;
-				const background = shapeBackground(shape, slide);
+				const background = textBackground(body, shape, slide);
 				if (background.kind !== "solid") continue;
 				const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 				const colour = hyperlinkColour(run, slide) ?? style.colour;
@@ -10639,10 +10707,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 			if (!kept.length) continue;
 			flagged.push(slide.number);
-			const min = Math.max(ctx.settings.minimumPointSize, 24);
+			const min = ctx.settings.minimumPointSize;
 			for (const snap of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
-				addSlideComment(ctx.pkg, slide, `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
+				addSlideComment(ctx.pkg, slide, `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
 			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit when larger, so it was left at its original size, with a comment on the slide explaining what to do.";
 		}
@@ -10860,8 +10929,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* and in reading direction across each row, then date, footer and slide
 	* number last. The order of shapes in the file is also their stacking order,
 	* so two shapes that overlap (or whose position is unknown) always keep their
-	* original order: text never ends up hidden behind a shape. The title is the
-	* exception, as before: it always goes first.
+	* original order: text never ends up hidden behind a shape. That includes the
+	* title: it goes first unless that would put it behind a shape it overlaps.
 	*/
 	function checkReadingOrder(ctx) {
 		const rtl = RTL_LANGUAGES.test(ctx.settings.language);
@@ -10902,7 +10971,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			else if (e.band === 2) e.rank = 1e6 + e.index;
 			else if (!e.box) e.rank = e.index;
 			const overlaps = (a, b) => {
-				if (a.band === 0 || b.band === 0) return false;
 				if (!a.box || !b.box) return true;
 				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
 			};
@@ -10916,7 +10984,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				remaining.splice(remaining.indexOf(next), 1);
 			}
 			if (order.every((e, i) => e.index === i)) continue;
-			const titleMoved = entries.some((e) => e.band === 0 && e.index > 0 && order.indexOf(e) === 0);
+			const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
 			const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
 			const detail = `Screen readers will read ${[
 				titleMoved ? "the title first" : null,
@@ -11271,7 +11339,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const reportHtml = buildReport({
 			fileName: names.fileName,
 			outputName: names.outputName,
-			slideCount: pkg.slides.length,
+			slideCount: pkg.slides.length + slidesAddedAtStart,
+			slidesAddedAtStart,
 			items,
 			enabled: (id) => ctx.enabled(id),
 			settings: ctx.settings,

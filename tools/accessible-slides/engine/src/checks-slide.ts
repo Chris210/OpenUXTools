@@ -236,8 +236,8 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  * and in reading direction across each row, then date, footer and slide
  * number last. The order of shapes in the file is also their stacking order,
  * so two shapes that overlap (or whose position is unknown) always keep their
- * original order: text never ends up hidden behind a shape. The title is the
- * exception, as before: it always goes first.
+ * original order: text never ends up hidden behind a shape. That includes the
+ * title: it goes first unless that would put it behind a shape it overlaps.
  */
 export function checkReadingOrder(ctx: Context): void {
   const rtl = RTL_LANGUAGES.test(ctx.settings.language);
@@ -275,9 +275,10 @@ export function checkReadingOrder(ctx: Context): void {
     }
 
     // Constrained ordering: a shape cannot move in front of an earlier shape
-    // it overlaps, or past one whose position is unknown.
+    // it overlaps, or past one whose position is unknown. This holds for the
+    // title too: moving it earlier would draw it under a banner or picture
+    // that sits behind it, and hide it.
     const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
-      if (a.band === 0 || b.band === 0) return false;
       if (!a.box || !b.box) return true;
       return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
     };
@@ -292,7 +293,7 @@ export function checkReadingOrder(ctx: Context): void {
     }
     if (order.every((e, i) => e.index === i)) continue;
 
-    const titleMoved = entries.some((e) => e.band === 0 && e.index > 0 && order.indexOf(e) === 0);
+    const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
     const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
     const parts = [titleMoved ? 'the title first' : null, 'the content from top to bottom', footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
     const detail = `Screen readers will read ${parts.join(', then ')}.`;

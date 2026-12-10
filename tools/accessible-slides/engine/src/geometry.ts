@@ -38,9 +38,16 @@ function boxOf(xfrm: Element | null): Box | null {
   return [box.x, box.y, box.cx, box.cy].every(Number.isFinite) ? box : null;
 }
 
-/** True when the shape sits inside a group, whose coordinates are scaled. */
-function inGroup(el: Element): boolean {
-  return (el.parentNode as Element | null)?.localName === 'grpSp';
+/**
+ * True when the shape sits inside a group, whose coordinates are scaled,
+ * including inside a group's mc:AlternateContent.
+ */
+export function inGroup(el: Element): boolean {
+  for (let node = el.parentNode as Element | null; node; node = node.parentNode as Element | null) {
+    if (node.localName === 'grpSp') return true;
+    if (node.localName === 'spTree') return false;
+  }
+  return false;
 }
 
 /** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */

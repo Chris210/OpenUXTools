@@ -68,7 +68,7 @@ const COGA = 'W3C Making Content Usable (2021)';
 export const CHECKS: CheckDefinition[] = [
   {
     id: 'text-contrast', standard: 'wcag', group: 'Perceivable', title: 'Text contrast',
-    description: 'Changes text or background colours so text reaches at least 4.5:1, or 3:1 for large text.',
+    description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
     reference: 'SC 1.4.3 Contrast (Minimum) · AA', behaviour: 'auto', defaultOn: true,
   },
   {
@@ -138,7 +138,7 @@ export const CHECKS: CheckDefinition[] = [
   },
   {
     id: 'larger-text', standard: 'neurodivergent', group: 'Text and type', title: 'Larger text',
-    description: 'Raises body text to at least 24 pt. You can change the size. Slides that may now overflow are listed in the report.',
+    description: 'Raises body text to at least 24 pt. You can change the size. Text that would no longer fit keeps its size and gets a comment on the slide.',
     reference: 'Adjustable · default 24 pt', behaviour: 'auto', defaultOn: true,
   },
   {

@@ -257,6 +257,30 @@ export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
   return slideBackground(slide).fill;
 }
 
+/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
+const NO_TABLE_STYLE = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}';
+
+/**
+ * Fill behind one text body. Text in a table cell sits on the cell's own fill
+ * (a:tcPr). A cell with no fill of its own usually takes one from the table
+ * style (header row, banded rows), and table styles are not read here, so
+ * that background is 'complex' and contrast fixes leave the text alone.
+ */
+export function textBackground(body: Element, shape: ShapeInfo, slide: Slide): Fill {
+  if (shape.kind !== 'graphicFrame') return shapeBackground(shape, slide);
+  const cell = body.parentNode as Element | null;
+  if (!cell || cell.localName !== 'tc') return { kind: 'complex', type: 'table' };
+  const own = fillOf(kid(cell, NS.a, 'tcPr'), slide);
+  if (own && own.kind !== 'none') return own;
+  if (!own) {
+    let table: Element | null = cell;
+    while (table && table.localName !== 'tbl') table = table.parentNode as Element | null;
+    const styleId = table ? path(table, NS.a, 'tblPr', 'tableStyleId')?.textContent?.trim() : undefined;
+    if (styleId !== NO_TABLE_STYLE) return { kind: 'complex', type: 'table style' };
+  }
+  return shapeBackground(shape, slide);
+}
+
 // --- text formatting inheritance -------------------------------------------
 
 function levelStyle(container: Element | null | undefined, level: number): Element | null {
