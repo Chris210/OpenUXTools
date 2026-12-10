@@ -4,7 +4,7 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { paragraphText, runs, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, paragraphText, runs, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runStyle, shapeBackground } from './style.ts';
 import type { RGB } from './style.ts';
@@ -105,19 +105,31 @@ export function checkFont(ctx: Context): void {
 export function checkTextSize(ctx: Context): void {
   const min = ctx.settings.minimumPointSize * 100;
   for (const slide of ctx.pkg.slides) {
-    const small = slideRuns(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ run, paragraph, shape }) => {
-      if (!runText(run).trim()) return false;
-      const size = runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
-      return size < min;
-    });
-    if (!small.length) continue;
-    const smallest = Math.min(...small.map(({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800));
-    const words = wordCount(small.map((s) => runText(s.run)).join(' '));
-    const overflow = words > ctx.settings.busySlideWords ? ' Check that the text still fits once it is larger.' : '';
+    const sizeOf = ({ run, paragraph, shape }: { run: Element; paragraph: Element; shape: ShapeInfo }) =>
+      runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
+    const below = (filter: (s: ShapeInfo) => boolean) =>
+      slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
+    const small = below((s) => isBody(s) && !isTableShape(s));
+    // Tables and footers are checked too, but only reported: larger table
+    // text grows the rows and can push the table off the slide, and footers
+    // are usually meant to be small. The person decides.
+    const inTables = below((s) => isTableShape(s));
+    const inFooters = below((s) => s.role === 'footer' && s.name !== ADDED_SLIDE_NUMBER);
+    if (!small.length && !inTables.length && !inFooters.length) continue;
+
+    const notes: string[] = [];
+    if (small.length) {
+      const words = wordCount(small.map((s) => runText(s.run)).join(' '));
+      notes.push(`Smallest body text is ${Math.min(...small.map(sizeOf)) / 100} pt, below ${min / 100} pt.`);
+      if (words > ctx.settings.busySlideWords) notes.push('Check that the text still fits once it is larger.');
+    }
+    if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
+    if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
     if (ctx.report('larger-text', slide.number, {
-      count: small.length,
+      count: small.length + inTables.length + inFooters.length,
       severity: 'suggestion',
-      detail: `Smallest body text is ${smallest / 100} pt, below ${min / 100} pt.${overflow}`,
+      canFix: small.length > 0,
+      detail: notes.join(' '),
     })) {
       for (const { run, shape } of small) {
         ensureRunProps(run).setAttribute('sz', String(min));
@@ -125,7 +137,7 @@ export function checkTextSize(ctx: Context): void {
         autofit?.removeAttribute('fontScale');
         autofit?.removeAttribute('lnSpcReduction');
       }
-      ctx.pkg.touch(slide.path);
+      if (small.length) ctx.pkg.touch(slide.path);
     }
   }
 }
@@ -253,6 +265,47 @@ export function checkCapitals(ctx: Context): void {
           t.textContent = converted.slice(offset, offset + length);
           offset += length;
         }
+      }
+      ctx.pkg.touch(slide.path);
+    }
+  }
+}
+
+// --- Table header rows ------------------------------------------------------------
+
+/**
+ * PowerPoint tables mark their first row as headers with tblPr firstRow="1".
+ * When every cell of the first row has text it is very likely a header row,
+ * so it is turned on. A row with an empty cell is only flagged: it may be
+ * data, and guessing wrong would mislead screen reader users.
+ */
+export function checkTableHeaders(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const fixable: Element[] = [];
+    let unclear = 0;
+    for (const tbl of desc(slide.doc, NS.a, 'tbl')) {
+      const tblPr = kid(tbl, NS.a, 'tblPr');
+      if (tblPr?.getAttribute('firstRow') === '1') continue;
+      const rows = kids(tbl, NS.a, 'tr');
+      if (rows.length < 2) continue;
+      const cells = kids(rows[0]!, NS.a, 'tc').filter((tc) => tc.getAttribute('hMerge') !== '1' && tc.getAttribute('vMerge') !== '1');
+      const filled = cells.length > 0 && cells.every((tc) => desc(tc, NS.a, 't').some((t) => (t.textContent ?? '').trim()));
+      if (filled) fixable.push(tbl);
+      else unclear++;
+    }
+    const total = fixable.length + unclear;
+    if (!total) continue;
+    const parts: string[] = [];
+    if (fixable.length) parts.push(`${plural(fixable.length, 'table')} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
+    if (unclear) parts.push(`${plural(unclear, 'table')} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+    if (ctx.report('table-headers', slide.number, { count: total, severity: 'fail', canFix: fixable.length > 0, detail: parts.join(' ') })) {
+      for (const tbl of fixable) {
+        let tblPr = kid(tbl, NS.a, 'tblPr');
+        if (!tblPr) {
+          tblPr = make(slide.doc, NS.a, 'a:tblPr');
+          tbl.insertBefore(tblPr, tbl.firstChild);
+        }
+        tblPr.setAttribute('firstRow', '1');
       }
       ctx.pkg.touch(slide.path);
     }

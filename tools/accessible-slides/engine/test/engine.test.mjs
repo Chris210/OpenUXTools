@@ -10,9 +10,9 @@ const { call } = loadEngine();
 const deck = fixture('problem-deck.pptx').toString('base64');
 const names = JSON.stringify({ fileName: 'problem-deck.pptx', outputName: 'problem-deck-accessible.pptx', date: '9 December 2026' });
 
-test('the catalogue lists 12 WCAG checks and 11 neurodivergent changes', () => {
+test('the catalogue lists 13 WCAG checks and 11 neurodivergent changes', () => {
   const { checks } = call('catalogue');
-  assert.equal(checks.filter((c) => c.standard === 'wcag').length, 12);
+  assert.equal(checks.filter((c) => c.standard === 'wcag').length, 13);
   assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 11);
   assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers');
 });
@@ -181,4 +181,50 @@ test('a bare web address is not used as a slide title', () => {
   files[name] = strToU8(strFromU8(files[name]).replace('<p:grpSpPr/>', `<p:grpSpPr/>${link}`));
   const result = call('analyse', Buffer.from(zipSync(files)).toString('base64'), '{}');
   assert.equal(result.titles.find((t) => t.slide === 2).suggestion, 'Link to example.org');
+});
+
+const textBox = (id, name, x, y, cx, cy, text, sz = 2800) =>
+  `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(x, y, cx, cy)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="${sz}"/><a:t>${text}</a:t></a:r></a:p></p:txBody></p:sp>`;
+const footer = (id, type, x, text) =>
+  `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Footer ${id}"/><p:cNvSpPr/><p:nvPr><p:ph type="${type}" idx="${id}"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(x, 6300000, 2000000, 400000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>${text}</a:t></a:r></a:p></p:txBody></p:sp>`;
+const order = (xml, names) => names.map((n) => xml.indexOf(n)).every((pos, i, all) => pos > -1 && (i === 0 || pos > all[i - 1]));
+
+test('reading order: content top to bottom, footers last, overlapping shapes keep their order', () => {
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const name = 'ppt/slides/slide5.xml';
+  const shapesXml =
+    footer(70, 'sldNum', 9000000, '5') +
+    textBox(71, 'Lower box', 400000, 4000000, 5000000, 800000, 'Second point') +
+    textBox(72, 'Upper box', 400000, 1800000, 5000000, 800000, 'First point') +
+    // A filled panel and text on top of it: the text must stay above the panel.
+    `<p:sp><p:nvSpPr><p:cNvPr id="73" name="Panel"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(6500000, 5000000, 5000000, 1000000)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="EEEEEE"/></a:solidFill></p:spPr></p:sp>` +
+    textBox(74, 'On panel', 6600000, 1500000, 4800000, 4400000, 'Tall note');
+  files[name] = strToU8(strFromU8(files[name]).replace('<p:grpSpPr/>', `<p:grpSpPr/>${shapesXml}`));
+  const result = call('apply', Buffer.from(zipSync(files)).toString('base64'), '{}', names);
+  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))[name]);
+  assert.ok(order(slide, ['Upper box', 'Lower box', 'Footer 70']), 'upper, lower, then footer');
+  assert.ok(order(slide, ['Panel', 'On panel']), 'text stays in front of the panel it overlaps');
+  assert.ok(result.items.some((i) => i.id === 'reading-order:5'));
+});
+
+test('table header rows are turned on when the first row is filled, and flagged when it is not', () => {
+  const table = (id, firstRow) =>
+    `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table ${id}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="400000" y="1800000"/><a:ext cx="6000000" cy="1200000"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid><a:gridCol w="3000000"/><a:gridCol w="3000000"/></a:tblGrid>` +
+    `<a:tr h="600000">${firstRow.map((t) => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p>${t ? `<a:r><a:rPr lang="en-GB" sz="2400"/><a:t>${t}</a:t></a:r>` : ''}</a:p></a:txBody><a:tcPr/></a:tc>`).join('')}</a:tr>` +
+    `<a:tr h="600000"><a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2400"/><a:t>a</a:t></a:r></a:p></a:txBody><a:tcPr/></a:tc><a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2400"/><a:t>b</a:t></a:r></a:p></a:txBody><a:tcPr/></a:tc></a:tr></a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
+  const filled = call('apply', deckWith(5, table(80, ['Name', 'Score'])), '{}', names);
+  const slide = strFromU8(unzipSync(Buffer.from(filled.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  assert.match(slide, /<a:tblPr firstRow="1"\/>/);
+  assert.equal(filled.items.find((i) => i.id === 'table-headers:5').status, 'fixed');
+  const gap = call('apply', deckWith(5, table(81, ['', 'Score'])), '{}', names);
+  assert.equal(gap.items.find((i) => i.id === 'table-headers:5').status, 'flag');
+});
+
+test('small text in tables and footers is reported but not enlarged', () => {
+  const result = call('apply', deckWith(5, footer(75, 'ftr', 3000000, 'Course name')), '{}', names);
+  const item = result.items.find((i) => i.id === 'larger-text:5');
+  assert.ok(item, 'small footer text is reported');
+  assert.match(item.detail, /Footer text is as small as 12 pt/);
+  const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  assert.match(slide.slice(slide.indexOf('Footer 75')), /sz="1200"/);
 });

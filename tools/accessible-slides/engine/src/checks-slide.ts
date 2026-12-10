@@ -11,6 +11,7 @@ import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillO
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
+import { shapeBox } from './geometry.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -228,15 +229,76 @@ function insertFirstShape(tree: Element, shape: Element): void {
   tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
 }
 
+const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
+
+/**
+ * Full reading order: the title first, then the content from top to bottom
+ * and in reading direction across each row, then date, footer and slide
+ * number last. The order of shapes in the file is also their stacking order,
+ * so two shapes that overlap (or whose position is unknown) always keep their
+ * original order: text never ends up hidden behind a shape. The title is the
+ * exception, as before: it always goes first.
+ */
 export function checkReadingOrder(ctx: Context): void {
+  const rtl = RTL_LANGUAGES.test(ctx.settings.language);
+  const rowTolerance = ctx.pkg.slideHeight * 0.05;
   for (const slide of ctx.pkg.slides) {
     const tree = spTree(slide.doc);
     if (!tree) continue;
-    const content = kids(tree, NS.p).filter((k) => !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
-    const titleIndex = content.findIndex((el) => shapeInfo(el).role === 'title');
-    if (titleIndex <= 0) continue;
-    if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', detail: `Screen readers reach the title after ${plural(titleIndex, 'other item')}.` })) {
-      insertFirstShape(tree, content[titleIndex]!);
+    const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
+    if (content.length < 2) continue;
+    const entries = content.map((el, index) => {
+      const info = shapeInfo(el);
+      const box = el.localName === 'AlternateContent' ? null : shapeBox(info, slide);
+      const band = info.role === 'title' ? 0 : info.role === 'footer' ? 2 : 1;
+      return { el, index, info, box, band, rank: 0 };
+    });
+
+    // Desired order, ignoring stacking: band, then rows top to bottom, then
+    // across each row. Shapes with no known position keep their place.
+    const placed = entries.filter((e) => e.band === 1 && e.box).sort((a, b) => a.box!.y - b.box!.y);
+    const rows: (typeof entries)[] = [];
+    for (const e of placed) {
+      const row = rows[rows.length - 1];
+      if (row && e.box!.y - row[0]!.box!.y <= rowTolerance) row.push(e);
+      else rows.push([e]);
+    }
+    let rank = 0;
+    for (const row of rows) {
+      row.sort((a, b) => (rtl ? b.box!.x + b.box!.cx - (a.box!.x + a.box!.cx) : a.box!.x - b.box!.x));
+      for (const e of row) e.rank = ++rank;
+    }
+    for (const e of entries) {
+      if (e.band === 0) e.rank = -1e6 + e.index;
+      else if (e.band === 2) e.rank = 1e6 + e.index;
+      else if (!e.box) e.rank = e.index; // refined below by constraints
+    }
+
+    // Constrained ordering: a shape cannot move in front of an earlier shape
+    // it overlaps, or past one whose position is unknown.
+    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
+      if (a.band === 0 || b.band === 0) return false;
+      if (!a.box || !b.box) return true;
+      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+    };
+    const remaining = [...entries];
+    const order: typeof entries = [];
+    while (remaining.length) {
+      const ready = remaining.filter((e) => !remaining.some((o) => o.index < e.index && overlaps(o, e)));
+      ready.sort((a, b) => a.rank - b.rank || a.index - b.index);
+      const next = ready[0]!;
+      order.push(next);
+      remaining.splice(remaining.indexOf(next), 1);
+    }
+    if (order.every((e, i) => e.index === i)) continue;
+
+    const titleMoved = entries.some((e) => e.band === 0 && e.index > 0 && order.indexOf(e) === 0);
+    const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
+    const parts = [titleMoved ? 'the title first' : null, 'the content from top to bottom', footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
+    const detail = `Screen readers will read ${parts.join(', then ')}.`;
+    if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', detail })) {
+      const anchor = kids(tree).find((k) => k.localName === 'extLst') ?? null;
+      for (const e of order) tree.insertBefore(e.el, anchor);
       ctx.pkg.touch(slide.path);
     }
   }

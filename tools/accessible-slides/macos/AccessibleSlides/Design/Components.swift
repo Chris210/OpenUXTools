@@ -245,7 +245,7 @@ struct DropZone: View {
                 .readableWidth()
                 .accessibilityElement(children: .combine)
             }
-            Text("PowerPoint (.pptx). For old .ppt or Keynote files, save as .pptx first.")
+            Text("PowerPoint (.pptx or .ppt) or OpenDocument (.odp). Opening .ppt and .odp files needs LibreOffice, which is free. For Keynote files, export to PowerPoint first.")
                 .ouxFont(.body)
                 .foregroundStyle(OUX.textMuted)
             HStack(spacing: OUX.space3) {

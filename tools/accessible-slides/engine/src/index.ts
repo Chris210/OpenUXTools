@@ -31,6 +31,7 @@ import {
   checkTextContrast,
   checkTextSize,
   checkTypedBullets,
+  checkTableHeaders,
   keepTextOnSlide,
   snapshotText,
 } from './checks-text.ts';
@@ -73,6 +74,7 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkEmphasis,
   checkAlignment,
   checkTypedBullets,
+  checkTableHeaders,
   checkLineSpacing,
   checkTextSize,
   checkTitles,

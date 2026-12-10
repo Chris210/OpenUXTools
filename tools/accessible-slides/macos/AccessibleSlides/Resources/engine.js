@@ -83,7 +83,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "wcag",
 			group: "Perceivable",
 			title: "Reading order",
-			description: "Sets the screen-reader order so the slide title is read first.",
+			description: "Sets the screen-reader order: the slide title first, then the content from top to bottom, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden.",
 			reference: "SC 1.3.2 Meaningful Sequence · A",
 			behaviour: "auto",
 			defaultOn: true
@@ -94,6 +94,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			group: "Perceivable",
 			title: "Headings and lists",
 			description: "Turns bullets typed as characters (•, - or *) into real list formatting.",
+			reference: "SC 1.3.1 Info and Relationships · A",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "table-headers",
+			standard: "wcag",
+			group: "Perceivable",
+			title: "Table header rows",
+			description: "Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.",
 			reference: "SC 1.3.1 Info and Relationships · A",
 			behaviour: "auto",
 			defaultOn: true
@@ -10221,17 +10231,25 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function checkTextSize(ctx) {
 		const min = ctx.settings.minimumPointSize * 100;
 		for (const slide of ctx.pkg.slides) {
-			const small = slideRuns(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ run, paragraph, shape }) => {
-				if (!runText(run).trim()) return false;
-				return (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) < min;
-			});
-			if (!small.length) continue;
-			const smallest = Math.min(...small.map(({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800));
-			const overflow = wordCount(small.map((s) => runText(s.run)).join(" ")) > ctx.settings.busySlideWords ? " Check that the text still fits once it is larger." : "";
+			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
+			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
+			const small = below((s) => isBody(s) && !isTableShape(s));
+			const inTables = below((s) => isTableShape(s));
+			const inFooters = below((s) => s.role === "footer" && s.name !== "Slide number (Accessible Slides)");
+			if (!small.length && !inTables.length && !inFooters.length) continue;
+			const notes = [];
+			if (small.length) {
+				const words = wordCount(small.map((s) => runText(s.run)).join(" "));
+				notes.push(`Smallest body text is ${Math.min(...small.map(sizeOf)) / 100} pt, below ${min / 100} pt.`);
+				if (words > ctx.settings.busySlideWords) notes.push("Check that the text still fits once it is larger.");
+			}
+			if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
+			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
 			if (ctx.report("larger-text", slide.number, {
-				count: small.length,
+				count: small.length + inTables.length + inFooters.length,
 				severity: "suggestion",
-				detail: `Smallest body text is ${smallest / 100} pt, below ${min / 100} pt.${overflow}`
+				canFix: small.length > 0,
+				detail: notes.join(" ")
 			})) {
 				for (const { run, shape } of small) {
 					ensureRunProps(run).setAttribute("sz", String(min));
@@ -10239,7 +10257,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					autofit?.removeAttribute("fontScale");
 					autofit?.removeAttribute("lnSpcReduction");
 				}
-				ctx.pkg.touch(slide.path);
+				if (small.length) ctx.pkg.touch(slide.path);
 			}
 		}
 	}
@@ -10370,6 +10388,47 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						t.textContent = converted.slice(offset, offset + length);
 						offset += length;
 					}
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	/**
+	* PowerPoint tables mark their first row as headers with tblPr firstRow="1".
+	* When every cell of the first row has text it is very likely a header row,
+	* so it is turned on. A row with an empty cell is only flagged: it may be
+	* data, and guessing wrong would mislead screen reader users.
+	*/
+	function checkTableHeaders(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const fixable = [];
+			let unclear = 0;
+			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
+				if (kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow") === "1") continue;
+				const rows = kids(tbl, NS.a, "tr");
+				if (rows.length < 2) continue;
+				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
+				if (cells.length > 0 && cells.every((tc) => desc(tc, NS.a, "t").some((t) => (t.textContent ?? "").trim()))) fixable.push(tbl);
+				else unclear++;
+			}
+			const total = fixable.length + unclear;
+			if (!total) continue;
+			const parts = [];
+			if (fixable.length) parts.push(`${plural(fixable.length, "table")} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
+			if (unclear) parts.push(`${plural(unclear, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+			if (ctx.report("table-headers", slide.number, {
+				count: total,
+				severity: "fail",
+				canFix: fixable.length > 0,
+				detail: parts.join(" ")
+			})) {
+				for (const tbl of fixable) {
+					let tblPr = kid(tbl, NS.a, "tblPr");
+					if (!tblPr) {
+						tblPr = make(slide.doc, NS.a, "a:tblPr");
+						tbl.insertBefore(tblPr, tbl.firstChild);
+					}
+					tblPr.setAttribute("firstRow", "1");
 				}
 				ctx.pkg.touch(slide.path);
 			}
@@ -10795,23 +10854,82 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const after = kids(tree).filter((k) => k.localName === "nvGrpSpPr" || k.localName === "grpSpPr").pop();
 		tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
 	}
+	var RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
+	/**
+	* Full reading order: the title first, then the content from top to bottom
+	* and in reading direction across each row, then date, footer and slide
+	* number last. The order of shapes in the file is also their stacking order,
+	* so two shapes that overlap (or whose position is unknown) always keep their
+	* original order: text never ends up hidden behind a shape. The title is the
+	* exception, as before: it always goes first.
+	*/
 	function checkReadingOrder(ctx) {
+		const rtl = RTL_LANGUAGES.test(ctx.settings.language);
+		const rowTolerance = ctx.pkg.slideHeight * .05;
 		for (const slide of ctx.pkg.slides) {
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
-			const content = kids(tree, NS.p).filter((k) => ![
+			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
 				"nvGrpSpPr",
 				"grpSpPr",
 				"extLst"
 			].includes(k.localName ?? ""));
-			const titleIndex = content.findIndex((el) => shapeInfo(el).role === "title");
-			if (titleIndex <= 0) continue;
+			if (content.length < 2) continue;
+			const entries = content.map((el, index) => {
+				const info = shapeInfo(el);
+				return {
+					el,
+					index,
+					info,
+					box: el.localName === "AlternateContent" ? null : shapeBox(info, slide),
+					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
+					rank: 0
+				};
+			});
+			const placed = entries.filter((e) => e.band === 1 && e.box).sort((a, b) => a.box.y - b.box.y);
+			const rows = [];
+			for (const e of placed) {
+				const row = rows[rows.length - 1];
+				if (row && e.box.y - row[0].box.y <= rowTolerance) row.push(e);
+				else rows.push([e]);
+			}
+			let rank = 0;
+			for (const row of rows) {
+				row.sort((a, b) => rtl ? b.box.x + b.box.cx - (a.box.x + a.box.cx) : a.box.x - b.box.x);
+				for (const e of row) e.rank = ++rank;
+			}
+			for (const e of entries) if (e.band === 0) e.rank = -1e6 + e.index;
+			else if (e.band === 2) e.rank = 1e6 + e.index;
+			else if (!e.box) e.rank = e.index;
+			const overlaps = (a, b) => {
+				if (a.band === 0 || b.band === 0) return false;
+				if (!a.box || !b.box) return true;
+				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+			};
+			const remaining = [...entries];
+			const order = [];
+			while (remaining.length) {
+				const ready = remaining.filter((e) => !remaining.some((o) => o.index < e.index && overlaps(o, e)));
+				ready.sort((a, b) => a.rank - b.rank || a.index - b.index);
+				const next = ready[0];
+				order.push(next);
+				remaining.splice(remaining.indexOf(next), 1);
+			}
+			if (order.every((e, i) => e.index === i)) continue;
+			const titleMoved = entries.some((e) => e.band === 0 && e.index > 0 && order.indexOf(e) === 0);
+			const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
+			const detail = `Screen readers will read ${[
+				titleMoved ? "the title first" : null,
+				"the content from top to bottom",
+				footerMoved ? "the date, footer and slide number last" : null
+			].filter(Boolean).join(", then ")}.`;
 			if (ctx.report("reading-order", slide.number, {
 				count: 1,
 				severity: "fail",
-				detail: `Screen readers reach the title after ${plural(titleIndex, "other item")}.`
+				detail
 			})) {
-				insertFirstShape(tree, content[titleIndex]);
+				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
+				for (const e of order) tree.insertBefore(e.el, anchor);
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -11091,6 +11209,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		checkEmphasis,
 		checkAlignment,
 		checkTypedBullets,
+		checkTableHeaders,
 		checkLineSpacing,
 		checkTextSize,
 		checkTitles,

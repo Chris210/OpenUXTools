@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Saves the accessible copy as tagged PDF or OpenDocument (.odp) using
+// Saves the accessible copy as tagged PDF or OpenDocument (.odp), and opens
+// old PowerPoint (.ppt) and OpenDocument (.odp) files by converting them to
+// .pptx, using
 // LibreOffice, which is free and open source. macOS cannot turn a PowerPoint
 // file into a tagged PDF by itself. LibreOffice runs on this Mac only, with
 // no window, and with its own temporary settings so that it works even when
@@ -45,19 +47,56 @@ enum OfficeConverter {
 
     /// Converts `input` and returns the new file, in the same folder.
     static func convert(_ input: URL, to format: ExportFormat) async throws -> URL {
-        guard let soffice = sofficeURL else {
+        guard sofficeURL != nil else {
             throw ConversionError(message: String(localized: "PDF and ODP export use LibreOffice, which is free. Install LibreOffice from libreoffice.org, then export again. PowerPoint export works without it."))
         }
-        let folder = input.deletingLastPathComponent()
+        do {
+            return try await run(input, filter: filter(for: format), fileExtension: format.fileExtension, into: input.deletingLastPathComponent())
+        } catch is Failed {
+            throw ConversionError(message: String(localized: "LibreOffice could not convert this presentation. The PowerPoint copy still works; try exporting as PowerPoint."))
+        } catch is TimedOut {
+            throw ConversionError(message: String(localized: "LibreOffice took too long to convert this presentation. Try PowerPoint export, or export again."))
+        }
+    }
+
+    /// Turns an old PowerPoint file (.ppt) or an OpenDocument presentation
+    /// (.odp) into a .pptx copy in a private temporary folder. The original
+    /// is only read, never changed.
+    static func convertToPowerPoint(_ input: URL) async throws -> URL {
+        let name = input.lastPathComponent
+        guard sofficeURL != nil else {
+            if input.pathExtension.lowercased() == "odp" {
+                throw ConversionError(message: String(localized: "\(name) is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here."))
+            }
+            throw ConversionError(message: String(localized: "\(name) uses the old PowerPoint format (.ppt). To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
+        }
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AccessibleSlidesImport", isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        do {
+            return try await run(input, filter: "pptx:Impress MS PowerPoint 2007 XML", fileExtension: "pptx", into: folder)
+        } catch is TimedOut {
+            throw ConversionError(message: String(localized: "LibreOffice took too long to convert \(name). Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here."))
+        } catch {
+            throw ConversionError(message: String(localized: "LibreOffice could not convert \(name). It may be password-protected or damaged. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here."))
+        }
+    }
+
+    private struct Failed: Error {}
+    private struct TimedOut: Error {}
+
+    private static func run(_ input: URL, filter: String, fileExtension: String, into folder: URL) async throws -> URL {
+        guard let soffice = sofficeURL else { throw Failed() }
         let profile = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesLibreOffice", isDirectory: true)
         let arguments = [
             "-env:UserInstallation=\(profile.absoluteString)",
             "--headless", "--norestore", "--nolockcheck", "--nodefault", "--nologo",
-            "--convert-to", filter(for: format),
+            "--convert-to", filter,
             "--outdir", folder.path,
             input.path,
         ]
-        let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension(format.fileExtension)
+        let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension(fileExtension)
 
         try await Task.detached(priority: .userInitiated) {
             let process = Process()
@@ -71,13 +110,11 @@ enum OfficeConverter {
             while process.isRunning && Date() < deadline { try await Task.sleep(nanoseconds: 200_000_000) }
             if process.isRunning {
                 process.terminate()
-                throw ConversionError(message: String(localized: "LibreOffice took too long to convert this presentation. Try PowerPoint export, or export again."))
+                throw TimedOut()
             }
         }.value
 
-        guard FileManager.default.fileExists(atPath: output.path) else {
-            throw ConversionError(message: String(localized: "LibreOffice could not convert this presentation. The PowerPoint copy still works; try exporting as PowerPoint."))
-        }
+        guard FileManager.default.fileExists(atPath: output.path) else { throw Failed() }
         return output
     }
 }

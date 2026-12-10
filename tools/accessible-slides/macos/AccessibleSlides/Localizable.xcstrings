@@ -450,66 +450,66 @@
         }
       }
     },
-    "%@ is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here." : {
+    "%@ is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here." : {
       "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ ملف OpenDocument. هذا الإصدار التجريبي يقرأ ملفات PowerPoint فقط. في LibreOffice أو Keynote، احفظه بتنسيق PowerPoint (‎.pptx)، ثم اختر الملف الجديد هنا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ ist eine OpenDocument-Datei. Diese Beta liest nur PowerPoint-Dateien. Sichern Sie sie in LibreOffice oder Keynote als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ es un archivo OpenDocument. Esta beta solo lee archivos de PowerPoint. En LibreOffice o Keynote, guárdalo como PowerPoint (.pptx) y, después, elige aquí el nuevo archivo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ est un fichier OpenDocument. Cette bêta ne lit que les fichiers PowerPoint. Dans LibreOffice ou Keynote, enregistrez-le au format PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ adalah file OpenDocument. Versi beta ini hanya membaca file PowerPoint. Di LibreOffice atau Keynote, simpan sebagai PowerPoint (.pptx), lalu pilih file yang baru di sini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ は OpenDocument ファイルです。このベータ版は PowerPoint ファイルのみ読み込めます。LibreOffice または Keynote で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ é um arquivo OpenDocument. Esta versão beta lê apenas arquivos do PowerPoint. No LibreOffice ou no Keynote, salve-o como PowerPoint (.pptx) e, depois, escolha aqui o novo arquivo."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ — файл OpenDocument. Эта бета-версия читает только файлы PowerPoint. В LibreOffice или Keynote сохраните его как PowerPoint (.pptx), затем выберите здесь новый файл."
-          }
-        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 OpenDocument 文件。此测试版仅支持 PowerPoint 文件。请在 LibreOffice 或 Keynote 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "%@ 是 OpenDocument 文件。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 LibreOffice 或 Keynote 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 OpenDocument 檔案。此測試版僅支援 PowerPoint 檔案。請在 LibreOffice 或 Keynote 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+            "value" : "%@ 是 OpenDocument 檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 LibreOffice 或 Keynote 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ es un archivo OpenDocument. Para abrirlo aquí, instala LibreOffice, que es gratuito, desde libreoffice.org. O bien, en LibreOffice o Keynote, guárdalo como PowerPoint (.pptx) y, después, elige aquí el nuevo archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ est un fichier OpenDocument. Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans LibreOffice ou Keynote, enregistrez-le au format PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ist eine OpenDocument-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in LibreOffice oder Keynote als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ é um arquivo OpenDocument. Para abri-lo aqui, instale o LibreOffice, que é gratuito, em libreoffice.org. Ou, no LibreOffice ou no Keynote, salve-o como PowerPoint (.pptx) e, depois, escolha aqui o novo arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ — файл OpenDocument. Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или в LibreOffice либо Keynote сохраните его как PowerPoint (.pptx), затем выберите здесь новый файл."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は OpenDocument ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または LibreOffice か Keynote で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ adalah file OpenDocument. Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di LibreOffice atau Keynote, simpan sebagai PowerPoint (.pptx), lalu pilih file yang baru di sini."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ملف OpenDocument. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في LibreOffice أو Keynote، احفظه بتنسيق PowerPoint (‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         }
       }
@@ -770,66 +770,66 @@
         }
       }
     },
-    "%@ uses the old PowerPoint format (.ppt). In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here." : {
+    "%@ uses the old PowerPoint format (.ppt). To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here." : {
       "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يستخدم %@ تنسيق PowerPoint القديم (‎.ppt). في PowerPoint، اختر ملف > حفظ باسم واختر عرض PowerPoint التقديمي (‎.pptx)، ثم اختر الملف الجديد هنا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ verwendet das alte PowerPoint-Format (.ppt). Wählen Sie in PowerPoint „Datei“ > „Speichern unter“ und dann „PowerPoint-Präsentation (.pptx)“. Wählen Sie danach hier die neue Datei."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ usa el formato antiguo de PowerPoint (.ppt). En PowerPoint, elige Archivo > Guardar como, selecciona Presentación de PowerPoint (.pptx) y, después, elige aquí el nuevo archivo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ utilise l’ancien format PowerPoint (.ppt). Dans PowerPoint, choisissez Fichier > Enregistrer sous et sélectionnez Présentation PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ menggunakan format PowerPoint lama (.ppt). Di PowerPoint, pilih File > Simpan Sebagai dan pilih Presentasi PowerPoint (.pptx), lalu pilih file yang baru di sini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ は古い PowerPoint 形式 (.ppt) です。PowerPoint で「ファイル」>「名前を付けて保存」を選び、「PowerPoint プレゼンテーション (.pptx)」を選択してから、新しいファイルをここで選択してください。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ usa o formato antigo do PowerPoint (.ppt). No PowerPoint, escolha Arquivo > Salvar como, selecione Apresentação do PowerPoint (.pptx) e, depois, escolha aqui o novo arquivo."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ сохранён в старом формате PowerPoint (.ppt). В PowerPoint выберите «Файл» > «Сохранить как», укажите «Презентация PowerPoint (.pptx)», затем выберите здесь новый файл."
-          }
-        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 使用的是旧版 PowerPoint 格式 (.ppt)。请在 PowerPoint 中选取“文件”>“另存为”，选择“PowerPoint 演示文稿 (.pptx)”，然后在此处选择新文件。"
+            "value" : "%@ 使用的是旧版 PowerPoint 格式 (.ppt)。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 PowerPoint 中选取“文件”>“另存为”，选择“PowerPoint 演示文稿 (.pptx)”，然后在此处选择新文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 使用的是舊版 PowerPoint 格式 (.ppt)。請在 PowerPoint 中選擇「檔案」>「另存新檔」，選擇「PowerPoint 簡報 (.pptx)」，然後在此選擇新檔案。"
+            "value" : "%@ 使用的是舊版 PowerPoint 格式 (.ppt)。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 PowerPoint 中選擇「檔案」>「另存新檔」，選擇「PowerPoint 簡報 (.pptx)」，然後在此選擇新檔案。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ usa el formato antiguo de PowerPoint (.ppt). Para abrirlo aquí, instala LibreOffice, que es gratuito, desde libreoffice.org. O bien, en PowerPoint, elige Archivo > Guardar como, selecciona Presentación de PowerPoint (.pptx) y, después, elige aquí el nuevo archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ utilise l’ancien format PowerPoint (.ppt). Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans PowerPoint, choisissez Fichier > Enregistrer sous et sélectionnez Présentation PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ verwendet das alte PowerPoint-Format (.ppt). Um die Datei hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder wählen Sie in PowerPoint „Datei“ > „Speichern unter“ und dann „PowerPoint-Präsentation (.pptx)“. Wählen Sie danach hier die neue Datei."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ usa o formato antigo do PowerPoint (.ppt). Para abri-lo aqui, instale o LibreOffice, que é gratuito, em libreoffice.org. Ou, no PowerPoint, escolha Arquivo > Salvar como, selecione Apresentação do PowerPoint (.pptx) e, depois, escolha aqui o novo arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ сохранён в старом формате PowerPoint (.ppt). Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или в PowerPoint выберите «Файл» > «Сохранить как», укажите «Презентация PowerPoint (.pptx)», затем выберите здесь новый файл."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は古い PowerPoint 形式 (.ppt) です。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または PowerPoint で「ファイル」>「名前を付けて保存」を選び、「PowerPoint プレゼンテーション (.pptx)」を選択してから、新しいファイルをここで選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ menggunakan format PowerPoint lama (.ppt). Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di PowerPoint, pilih File > Simpan Sebagai dan pilih Presentasi PowerPoint (.pptx), lalu pilih file yang baru di sini."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يستخدم %@ تنسيق PowerPoint القديم (‎.ppt). لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في PowerPoint، اختر ملف > حفظ باسم واختر عرض PowerPoint التقديمي (‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         }
       }
@@ -5260,6 +5260,70 @@
         }
       }
     },
+    "Converting %@ to PowerPoint (.pptx) with LibreOffice." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在使用 LibreOffice 将 %@ 转换为 PowerPoint (.pptx)。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在使用 LibreOffice 將 %@ 轉換為 PowerPoint (.pptx)。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convirtiendo %@ a PowerPoint (.pptx) con LibreOffice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conversion de %@ en PowerPoint (.pptx) avec LibreOffice."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wird mit LibreOffice in PowerPoint (.pptx) umgewandelt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertendo %@ para PowerPoint (.pptx) com o LibreOffice."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Преобразование %@ в PowerPoint (.pptx) с помощью LibreOffice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ を PowerPoint (.pptx) に変換中です。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengonversi %@ ke PowerPoint (.pptx) dengan LibreOffice."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تحويل %@ إلى PowerPoint (‎.pptx) باستخدام LibreOffice."
+          }
+        }
+      }
+    },
     "Converting to %@ with LibreOffice." : {
       "localizations" : {
         "ar" : {
@@ -8460,6 +8524,70 @@
         }
       }
     },
+    "LibreOffice could not convert %@. It may be password-protected or damaged. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 无法转换 %@，它可能受密码保护或已损坏。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 無法轉換 %@，它可能受密碼保護或已損壞。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice no ha podido convertir %@. Puede que esté protegido con contraseña o dañado. Guárdalo como PowerPoint (.pptx) en la app con la que se creó y, después, elige aquí el nuevo archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice n’a pas pu convertir %@. Il est peut-être protégé par mot de passe ou endommagé. Enregistrez-le au format PowerPoint (.pptx) dans l’app qui l’a créé, puis choisissez ici le nouveau fichier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice konnte %@ nicht umwandeln. Die Datei ist möglicherweise kennwortgeschützt oder beschädigt. Sichern Sie sie in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice não conseguiu converter %@. Ele pode estar protegido por senha ou danificado. Salve-o como PowerPoint (.pptx) no app em que foi criado e, depois, escolha aqui o novo arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice не удалось преобразовать %@. Возможно, файл защищён паролем или повреждён. Сохраните его как PowerPoint (.pptx) в программе, в которой он создан, затем выберите здесь новый файл."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ を変換できませんでした。パスワードで保護されているか、破損している可能性があります。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice tidak dapat mengonversi %@. File mungkin dilindungi kata sandi atau rusak. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر على LibreOffice تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
+          }
+        }
+      }
+    },
     "LibreOffice could not convert this presentation. The PowerPoint copy still works; try exporting as PowerPoint." : {
       "localizations" : {
         "ar" : {
@@ -8648,6 +8776,70 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "這台 Mac 未安裝 LibreOffice。"
+          }
+        }
+      }
+    },
+    "LibreOffice took too long to convert %@. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 转换 %@ 耗时过长。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 轉換 %@ 的時間過長。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice ha tardado demasiado en convertir %@. Guárdalo como PowerPoint (.pptx) en la app con la que se creó y, después, elige aquí el nuevo archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice a mis trop de temps à convertir %@. Enregistrez-le au format PowerPoint (.pptx) dans l’app qui l’a créé, puis choisissez ici le nouveau fichier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice hat zu lange für die Umwandlung von %@ gebraucht. Sichern Sie die Datei in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice demorou demais para converter %@. Salve-o como PowerPoint (.pptx) no app em que foi criado e, depois, escolha aqui o novo arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice слишком долго преобразует %@. Сохраните файл как PowerPoint (.pptx) в программе, в которой он создан, затем выберите здесь новый файл."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice での %@ の変換に時間がかかりすぎました。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice terlalu lama mengonversi %@. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استغرق LibreOffice وقتًا طويلًا جدًا في تحويل %@. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
           }
         }
       }
@@ -10828,6 +11020,70 @@
         }
       }
     },
+    "PowerPoint (.pptx or .ppt) or OpenDocument (.odp). Opening .ppt and .odp files needs LibreOffice, which is free. For Keynote files, export to PowerPoint first." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint（.pptx 或 .ppt）或 OpenDocument (.odp)。打开 .ppt 和 .odp 文件需要免费的 LibreOffice。对于 Keynote 文件，请先导出为 PowerPoint。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint（.pptx 或 .ppt）或 OpenDocument (.odp)。打開 .ppt 和 .odp 檔案需要免費的 LibreOffice。若是 Keynote 檔案，請先輸出為 PowerPoint。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx o .ppt) u OpenDocument (.odp). Para abrir archivos .ppt y .odp se necesita LibreOffice, que es gratuito. Para archivos de Keynote, expórtalos primero a PowerPoint."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx ou .ppt) ou OpenDocument (.odp). L’ouverture des fichiers .ppt et .odp nécessite LibreOffice, qui est gratuit. Pour les fichiers Keynote, exportez-les d’abord vers PowerPoint."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx oder .ppt) oder OpenDocument (.odp). Zum Öffnen von .ppt- und .odp-Dateien wird LibreOffice benötigt, das kostenlos ist. Keynote-Dateien zuerst nach PowerPoint exportieren."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx ou .ppt) ou OpenDocument (.odp). Para abrir arquivos .ppt e .odp é preciso o LibreOffice, que é gratuito. Para arquivos do Keynote, exporte primeiro para PowerPoint."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx или .ppt) или OpenDocument (.odp). Для открытия файлов .ppt и .odp нужен бесплатный LibreOffice. Файлы Keynote сначала экспортируйте в PowerPoint."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint（.pptx または .ppt）または OpenDocument (.odp)。.ppt と .odp のファイルを開くには無料の LibreOffice が必要です。Keynote のファイルは、先に PowerPoint に書き出してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx atau .ppt) atau OpenDocument (.odp). Membuka file .ppt dan .odp memerlukan LibreOffice, yang gratis. Untuk file Keynote, ekspor ke PowerPoint terlebih dahulu."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو OpenDocument (‎.odp). يحتاج فتح ملفات ‎.ppt و‎.odp إلى LibreOffice، وهو مجاني. بالنسبة إلى ملفات Keynote، صدّرها إلى PowerPoint أولًا."
+          }
+        }
+      }
+    },
     "PowerPoint (.pptx)" : {
       "localizations" : {
         "ar" : {
@@ -10888,70 +11144,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "PowerPoint (.pptx)"
-          }
-        }
-      }
-    },
-    "PowerPoint (.pptx). For old .ppt or Keynote files, save as .pptx first." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (‎.pptx). بالنسبة إلى ملفات ‎.ppt القديمة أو ملفات Keynote، احفظها بتنسيق ‎.pptx أولًا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Alte .ppt- oder Keynote-Dateien zuerst als .pptx sichern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Para archivos .ppt antiguos o de Keynote, guárdalos primero como .pptx."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Pour les anciens fichiers .ppt ou Keynote, enregistrez-les d’abord au format .pptx."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Untuk file .ppt lama atau Keynote, simpan sebagai .pptx terlebih dahulu."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx)。古い .ppt や Keynote のファイルは、先に .pptx として保存してください。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Para arquivos .ppt antigos ou do Keynote, salve primeiro como .pptx."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx). Старые файлы .ppt и файлы Keynote сначала сохраните как .pptx."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx)。对于旧版 .ppt 或 Keynote 文件，请先存储为 .pptx。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx)。若是舊版 .ppt 或 Keynote 檔案，請先儲存為 .pptx。"
           }
         }
       }
@@ -15244,66 +15436,66 @@
         }
       }
     },
-    "This beta reads PowerPoint (.pptx) files. In Keynote, choose File > Export To > PowerPoint. In LibreOffice, choose File > Save As and pick PowerPoint." : {
+    "This beta reads PowerPoint (.pptx and .ppt) and OpenDocument (.odp) files. Old .ppt and .odp files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. For Keynote files, choose File > Export To > PowerPoint in Keynote." : {
       "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx). في Keynote، اختر ملف > تصدير إلى > PowerPoint. في LibreOffice، اختر ملف > حفظ باسم واختر PowerPoint."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx). Wählen Sie in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“. Wählen Sie in LibreOffice „Datei“ > „Speichern unter“ und dann PowerPoint."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta beta lee archivos de PowerPoint (.pptx). En Keynote, elige Archivo > Exportar a > PowerPoint. En LibreOffice, elige Archivo > Guardar como y selecciona PowerPoint."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx). Dans Keynote, choisissez Fichier > Exporter vers > PowerPoint. Dans LibreOffice, choisissez Fichier > Enregistrer sous et sélectionnez PowerPoint."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Versi beta ini membaca file PowerPoint (.pptx). Di Keynote, pilih File > Ekspor Ke > PowerPoint. Di LibreOffice, pilih File > Simpan Sebagai dan pilih PowerPoint."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "このベータ版は PowerPoint (.pptx) ファイルを読み込みます。Keynote では「ファイル」>「書き出す」>「PowerPoint」を選択してください。LibreOffice では「ファイル」>「名前を付けて保存」を選び、PowerPoint を選択してください。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx). No Keynote, escolha Arquivo > Exportar para > PowerPoint. No LibreOffice, escolha Arquivo > Salvar como e selecione PowerPoint."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx). В Keynote выберите «Файл» > «Экспортировать в» > «PowerPoint». В LibreOffice выберите «Файл» > «Сохранить как» и укажите PowerPoint."
-          }
-        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此测试版读取 PowerPoint (.pptx) 文件。在 Keynote 中，请选取“文件”>“导出为”>“PowerPoint”。在 LibreOffice 中，请选取“文件”>“另存为”并选择 PowerPoint。"
+            "value" : "此测试版读取 PowerPoint（.pptx 和 .ppt）和 OpenDocument (.odp) 文件。旧版 .ppt 和 .odp 文件会在这台 Mac 上用 LibreOffice 转换为 .pptx。LibreOffice 免费，需要另行安装。对于 Keynote 文件，请在 Keynote 中选取“文件”>“导出为”>“PowerPoint”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此測試版讀取 PowerPoint (.pptx) 檔案。在 Keynote 中，請選擇「檔案」>「輸出為」>「PowerPoint」。在 LibreOffice 中，請選擇「檔案」>「另存新檔」並選擇 PowerPoint。"
+            "value" : "此測試版讀取 PowerPoint（.pptx 和 .ppt）和 OpenDocument (.odp) 檔案。舊版 .ppt 和 .odp 檔案會在這台 Mac 上用 LibreOffice 轉換為 .pptx。LibreOffice 免費，需要另外安裝。若是 Keynote 檔案，請在 Keynote 中選擇「檔案」>「輸出為」>「PowerPoint」。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta beta lee archivos de PowerPoint (.pptx y .ppt) y OpenDocument (.odp). Los archivos .ppt y .odp se convierten a .pptx en este Mac con LibreOffice, que es gratuito y debe instalarse por separado. Para archivos de Keynote, elige Archivo > Exportar a > PowerPoint en Keynote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx et .ppt) et OpenDocument (.odp). Les fichiers .ppt et .odp sont convertis en .pptx sur ce Mac avec LibreOffice, qui est gratuit et doit être installé séparément. Pour les fichiers Keynote, choisissez Fichier > Exporter vers > PowerPoint dans Keynote."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx und .ppt) und OpenDocument-Dateien (.odp). .ppt- und .odp-Dateien werden auf diesem Mac mit LibreOffice in .pptx umgewandelt; LibreOffice ist kostenlos und muss separat installiert werden. Wählen Sie für Keynote-Dateien in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx e .ppt) e OpenDocument (.odp). Arquivos .ppt e .odp são convertidos para .pptx neste Mac com o LibreOffice, que é gratuito e precisa ser instalado separadamente. Para arquivos do Keynote, escolha Arquivo > Exportar para > PowerPoint no Keynote."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx и .ppt) и OpenDocument (.odp). Файлы .ppt и .odp преобразуются в .pptx на этом Mac с помощью LibreOffice — бесплатной программы, которую нужно установить отдельно. Для файлов Keynote выберите в Keynote «Файл» > «Экспортировать в» > «PowerPoint»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このベータ版は PowerPoint（.pptx と .ppt）と OpenDocument (.odp) のファイルを読み込みます。.ppt と .odp のファイルは、この Mac 上で LibreOffice により .pptx に変換されます。LibreOffice は無料で、別途インストールが必要です。Keynote のファイルは、Keynote で「ファイル」>「書き出す」>「PowerPoint」を選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versi beta ini membaca file PowerPoint (.pptx dan .ppt) dan OpenDocument (.odp). File .ppt dan .odp dikonversi ke .pptx di Mac ini dengan LibreOffice, yang gratis dan harus diinstal terpisah. Untuk file Keynote, pilih File > Ekspor Ke > PowerPoint di Keynote."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وOpenDocument (‎.odp). تُحوَّل ملفات ‎.ppt و‎.odp إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. بالنسبة إلى ملفات Keynote، اختر ملف > تصدير إلى > PowerPoint في Keynote."
           }
         }
       }

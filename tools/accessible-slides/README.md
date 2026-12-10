@@ -39,7 +39,7 @@ The export saves, next to the original:
 - `name-accessible.report.html`, an accessibility report listing what changed, what was skipped and what still needs checking;
 - optionally, `name-accessible.profile.json`, your fix profile.
 
-### WCAG 2.2 AA checks (12)
+### WCAG 2.2 AA checks (13)
 
 | Check | Success criterion | What the app does |
 |---|---|---|
@@ -47,8 +47,9 @@ The export saves, next to the original:
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
 | Alternative text | 1.1.1 | Suggests alt text (on this Mac, using Apple's Vision framework) for you to check; marks decorative images |
-| Reading order | 1.3.2 | Puts the slide title first for screen readers |
+| Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden |
 | Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
+| Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
 | Captions for video | 1.2.2 | Lists videos for you to check |
 | Slide titles | 2.4.2 | Adds missing titles and makes duplicates unique, for you to check |
 | Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
@@ -64,11 +65,11 @@ The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for t
 
 ## Known limits of this beta
 
-- Reads **PowerPoint (.pptx)** only. Keynote and OpenDocument files show a message explaining how to save as .pptx first.
+- Reads **PowerPoint (.pptx)**. Old **.ppt** and **OpenDocument (.odp)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. Keynote files show a message explaining how to export to PowerPoint first. PDF files are not read.
 - Exports **.pptx**, **tagged PDF (PDF/UA)** and **.odp**. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
 - Busy slides are flagged, not split.
 - Colours are worked out from the slide, layout, master and theme. Where a colour cannot be worked out with confidence (for example text over a picture), the text is left alone rather than guessed.
-- Text in tables is not enlarged, to avoid breaking table layouts.
+- Small text in tables and footers is reported but not enlarged, to avoid pushing tables off the slide.
 - Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute; choose Arial or Verdana if the deck will be shared widely.
 - Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
 

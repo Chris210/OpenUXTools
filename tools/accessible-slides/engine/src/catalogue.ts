@@ -19,6 +19,7 @@ export type CheckId =
   | 'alt-text'
   | 'reading-order'
   | 'headings-lists'
+  | 'table-headers'
   | 'captions'
   | 'slide-titles'
   | 'link-text'
@@ -87,12 +88,17 @@ export const CHECKS: CheckDefinition[] = [
   },
   {
     id: 'reading-order', standard: 'wcag', group: 'Perceivable', title: 'Reading order',
-    description: 'Sets the screen-reader order so the slide title is read first.',
+    description: 'Sets the screen-reader order: the slide title first, then the content from top to bottom, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden.',
     reference: 'SC 1.3.2 Meaningful Sequence · A', behaviour: 'auto', defaultOn: true,
   },
   {
     id: 'headings-lists', standard: 'wcag', group: 'Perceivable', title: 'Headings and lists',
     description: 'Turns bullets typed as characters (•, - or *) into real list formatting.',
+    reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'table-headers', standard: 'wcag', group: 'Perceivable', title: 'Table header rows',
+    description: 'Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.',
     reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'auto', defaultOn: true,
   },
   {

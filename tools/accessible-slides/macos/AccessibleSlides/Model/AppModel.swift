@@ -247,11 +247,8 @@ final class AppModel {
         case "key":
             fail(String(localized: "\(name) is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here."))
             return
-        case "odp":
-            fail(String(localized: "\(name) is an OpenDocument file. This beta reads PowerPoint files only. In LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here."))
-            return
-        case "ppt":
-            fail(String(localized: "\(name) uses the old PowerPoint format (.ppt). In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
+        case "ppt", "odp":
+            Task { await convertAndLoad(url) }
             return
         case "pptx":
             break
@@ -262,10 +259,33 @@ final class AppModel {
         Task { await load(url) }
     }
 
+    /// Old PowerPoint (.ppt) and OpenDocument (.odp) files are converted to a
+    /// temporary .pptx copy with LibreOffice on this Mac. The accessible copy
+    /// is still saved next to the original file, which is never changed.
+    private func convertAndLoad(_ url: URL) async {
+        let name = url.lastPathComponent
+        isBusy = true
+        announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with LibreOffice."))
+        // Make sure a file stored only in iCloud Drive or OneDrive is downloaded.
+        await Task.detached(priority: .userInitiated) {
+            var coordinationError: NSError?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { _ in }
+        }.value
+        do {
+            let converted = try await OfficeConverter.convertToPowerPoint(url)
+            isBusy = false
+            await load(converted, presentedAs: url)
+        } catch {
+            isBusy = false
+            fail(error.localizedDescription)
+        }
+    }
+
     /// Reads the file, downloading it first if it is stored only in iCloud
     /// Drive or OneDrive, then checks that it really is a .pptx file.
-    private func load(_ url: URL) async {
-        let name = url.lastPathComponent
+    /// `original` is the file the person chose, when `url` is a converted copy.
+    private func load(_ url: URL, presentedAs original: URL? = nil) async {
+        let name = (original ?? url).lastPathComponent
         isBusy = true
         let read = await Task.detached(priority: .userInitiated) { () -> Data? in
             var data: Data?
@@ -293,11 +313,11 @@ final class AppModel {
         }
         resetFileState()
         basicActive = false
-        fileURL = url
+        fileURL = original ?? url
         fileData = data
         exportFormat = defaultExportFormat
         includeReport = includeReportByDefault
-        outputName = Self.defaultOutputName(for: url, format: exportFormat)
+        outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
         switch mode {
         case .pro: Task { await analyse() }
         case .basic: Task { await runBasic() }

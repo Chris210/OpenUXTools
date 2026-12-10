@@ -28,7 +28,7 @@ private struct BasicUploadView: View {
                 intro: String(localized: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(text: String(localized: "Basic mode makes all \(model.catalogue?.checks.count ?? 23) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
+            Callout(text: String(localized: "Basic mode makes all \(model.catalogue?.checks.count ?? 24) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
         }
     }
 }
