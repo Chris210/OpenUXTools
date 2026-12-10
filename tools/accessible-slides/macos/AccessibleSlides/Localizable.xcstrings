@@ -9000,216 +9000,216 @@
         }
       }
     },
-    "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed." : {
+    "Add a slide deck. Every accessibility and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف عرضًا تقديميًا. تُطبَّق جميع إصلاحات WCAG 2.2 AA والإصلاحات المناسبة لذوي التنوع العصبي نيابةً عنك، ثم تصبح نسختك الميسّرة جاهزة للحفظ. لا حاجة لاتخاذ أي قرار."
+            "value" : "أضف عرضًا تقديميًا. تُطبَّق جميع إصلاحات إمكانية الوصول والإصلاحات المناسبة لذوي التنوع العصبي نيابةً عنك، ثم تصبح نسختك الميسّرة جاهزة للحفظ. لا حاجة لاتخاذ أي قرار."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Afegeix una presentació. S’apliquen per tu totes les correccions WCAG 2.2 AA i les adequades per a persones neurodivergents, i després la còpia accessible queda a punt per desar. No cal que decideixis res."
+            "value" : "Afegeix una presentació. S’apliquen per tu totes les correccions d’accessibilitat i les adequades per a persones neurodivergents, i després la còpia accessible queda a punt per desar. No cal que decideixis res."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přidejte prezentaci. Všechny opravy podle WCAG 2.2 AA a pro neurodivergentní lidi se provedou za vás a pak bude přístupná kopie připravená k uložení. Nemusíte nic rozhodovat."
+            "value" : "Přidejte prezentaci. Všechny opravy přístupnosti a opravy pro neurodivergentní lidi se provedou za vás a pak bude přístupná kopie připravená k uložení. Nemusíte nic rozhodovat."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ychwanegwch ddec sleidiau. Mae pob newid WCAG 2.2 AA a phob newid sy’n addas i bobl niwroamrywiol yn cael ei roi ar waith i chi, yna mae’ch copi hygyrch yn barod i’w gadw. Does dim angen gwneud penderfyniadau."
+            "value" : "Ychwanegwch ddec sleidiau. Mae pob newid hygyrchedd a phob newid sy’n addas i bobl niwroamrywiol yn cael ei roi ar waith i chi, yna mae’ch copi hygyrch yn barod i’w gadw. Does dim angen gwneud penderfyniadau."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tilføj en præsentation. Alle WCAG 2.2 AA- og neurodivergensvenlige rettelser anvendes for dig, og derefter er din tilgængelige kopi klar til at blive gemt. Du skal ikke træffe nogen beslutninger."
+            "value" : "Tilføj en præsentation. Alle tilgængeligheds- og neurodivergensvenlige rettelser anvendes for dig, og derefter er din tilgængelige kopi klar til at blive gemt. Du skal ikke træffe nogen beslutninger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fügen Sie eine Präsentation hinzu. Alle Korrekturen nach WCAG 2.2 AA und für neurodivergente Menschen werden für Sie angewendet, danach ist Ihre barrierefreie Kopie bereit zum Sichern. Keine Entscheidungen nötig."
+            "value" : "Fügen Sie eine Präsentation hinzu. Alle Korrekturen für Barrierefreiheit und für neurodivergente Menschen werden für Sie angewendet, danach ist Ihre barrierefreie Kopie bereit zum Sichern. Keine Entscheidungen nötig."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Προσθέστε μια παρουσίαση. Όλες οι διορθώσεις WCAG 2.2 AA και οι φιλικές προς νευροαποκλίνοντα άτομα εφαρμόζονται για εσάς και, στη συνέχεια, το προσβάσιμο αντίγραφο είναι έτοιμο για αποθήκευση. Δεν χρειάζεται να αποφασίσετε τίποτα."
+            "value" : "Προσθέστε μια παρουσίαση. Όλες οι διορθώσεις προσβασιμότητας και οι φιλικές προς νευροαποκλίνοντα άτομα εφαρμόζονται για εσάς και, στη συνέχεια, το προσβάσιμο αντίγραφο είναι έτοιμο για αποθήκευση. Δεν χρειάζεται να αποφασίσετε τίποτα."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade una presentación. Se aplican por ti todas las correcciones WCAG 2.2 AA y las adaptadas a personas neurodivergentes; después, tu copia accesible estará lista para guardar. No tienes que decidir nada."
+            "value" : "Añade una presentación. Se aplican por ti todas las correcciones de accesibilidad y las adaptadas a personas neurodivergentes; después, tu copia accesible estará lista para guardar. No tienes que decidir nada."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lisää esitys. Kaikki WCAG 2.2 AA -korjaukset ja neurokirjoa huomioivat korjaukset tehdään puolestasi, minkä jälkeen saavutettava kopio on valmis tallennettavaksi. Sinun ei tarvitse tehdä päätöksiä."
+            "value" : "Lisää esitys. Kaikki saavutettavuuskorjaukset ja neurokirjoa huomioivat korjaukset tehdään puolestasi, minkä jälkeen saavutettava kopio on valmis tallennettavaksi. Sinun ei tarvitse tehdä päätöksiä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoutez une présentation. Toutes les corrections WCAG 2.2 AA et celles adaptées aux personnes neuroatypiques sont appliquées pour vous, puis votre copie accessible est prête à être enregistrée. Aucune décision à prendre."
+            "value" : "Ajoutez une présentation. Toutes les corrections d’accessibilité et celles adaptées aux personnes neuroatypiques sont appliquées pour vous, puis votre copie accessible est prête à être enregistrée. Aucune décision à prendre."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הוספת מצגת. כל התיקונים לפי WCAG 2.2 AA והתיקונים הידידותיים לאנשים נוירו-מגוונים מוחלים עבורך, ואז העותק הנגיש מוכן לשמירה. אין צורך לקבל החלטות."
+            "value" : "הוספת מצגת. כל תיקוני הנגישות והתיקונים הידידותיים לאנשים נוירו-מגוונים מוחלים עבורך, ואז העותק הנגיש מוכן לשמירה. אין צורך לקבל החלטות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक प्रेज़ेंटेशन जोड़ें। हर WCAG 2.2 AA और न्यूरोडायवर्जेंट-अनुकूल फ़िक्स आपके लिए लागू किया जाता है, फिर आपकी ऐक्सेसिबल कॉपी सेव करने के लिए तैयार होती है। कोई फ़ैसला नहीं करना पड़ता।"
+            "value" : "एक प्रेज़ेंटेशन जोड़ें। हर ऐक्सेसिबिलिटी और न्यूरोडायवर्जेंट-अनुकूल फ़िक्स आपके लिए लागू किया जाता है, फिर आपकी ऐक्सेसिबल कॉपी सेव करने के लिए तैयार होती है। कोई फ़ैसला नहीं करना पड़ता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodajte prezentaciju. Svi ispravci za WCAG 2.2 AA i za neurodivergentne osobe primjenjuju se umjesto vas, a zatim je pristupačna kopija spremna za spremanje. Ne morate ništa odlučivati."
+            "value" : "Dodajte prezentaciju. Svi ispravci pristupačnosti i ispravci za neurodivergentne osobe primjenjuju se umjesto vas, a zatim je pristupačna kopija spremna za spremanje. Ne morate ništa odlučivati."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adjon hozzá egy bemutatót. Minden WCAG 2.2 AA- és neurodivergens-barát javítást elvégzünk Ön helyett, ezután az akadálymentes másolat menthető. Nem kell döntenie semmiről."
+            "value" : "Adjon hozzá egy bemutatót. Minden akadálymentességi és neurodivergens-barát javítást elvégzünk Ön helyett, ezután az akadálymentes másolat menthető. Nem kell döntenie semmiről."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan presentasi. Semua perbaikan WCAG 2.2 AA dan perbaikan ramah neurodivergen diterapkan untuk Anda, lalu salinan aksesibel siap disimpan. Tidak perlu mengambil keputusan."
+            "value" : "Tambahkan presentasi. Semua perbaikan aksesibilitas dan perbaikan ramah neurodivergen diterapkan untuk Anda, lalu salinan aksesibel siap disimpan. Tidak perlu mengambil keputusan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi una presentazione. Tutte le correzioni WCAG 2.2 AA e per persone neurodivergenti vengono applicate per te, poi la tua copia accessibile è pronta da salvare. Nessuna decisione da prendere."
+            "value" : "Aggiungi una presentazione. Tutte le correzioni di accessibilità e per persone neurodivergenti vengono applicate per te, poi la tua copia accessibile è pronta da salvare. Nessuna decisione da prendere."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "プレゼンテーションを追加してください。WCAG 2.2 AA とニューロダイバージェントに配慮したすべての修正が自動で適用され、アクセシブルなコピーを保存できるようになります。判断は必要ありません。"
+            "value" : "プレゼンテーションを追加してください。アクセシビリティとニューロダイバージェントに配慮したすべての修正が自動で適用され、アクセシブルなコピーを保存できるようになります。判断は必要ありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "프레젠테이션을 추가하십시오. 모든 WCAG 2.2 AA 수정과 신경다양성 친화적인 수정이 자동으로 적용되며, 이후 접근 가능한 사본을 저장할 수 있습니다. 결정할 필요가 없습니다."
+            "value" : "프레젠테이션을 추가하십시오. 모든 손쉬운 사용 수정과 신경다양성 친화적인 수정이 자동으로 적용되며, 이후 접근 가능한 사본을 저장할 수 있습니다. 결정할 필요가 없습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah persembahan. Setiap pembetulan WCAG 2.2 AA dan mesra neurodivergen dibuat untuk anda, kemudian salinan boleh capai anda sedia untuk disimpan. Tiada keputusan diperlukan."
+            "value" : "Tambah persembahan. Setiap pembetulan kebolehcapaian dan mesra neurodivergen dibuat untuk anda, kemudian salinan boleh capai anda sedia untuk disimpan. Tiada keputusan diperlukan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Legg til en presentasjon. Alle WCAG 2.2 AA- og nevrodivergensvennlige rettinger gjøres for deg, og deretter er den tilgjengelige kopien klar til å lagres. Du trenger ikke ta noen avgjørelser."
+            "value" : "Legg til en presentasjon. Alle tilgjengelighets- og nevrodivergensvennlige rettinger gjøres for deg, og deretter er den tilgjengelige kopien klar til å lagres. Du trenger ikke ta noen avgjørelser."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voeg een presentatie toe. Alle WCAG 2.2 AA- en neurodivergentvriendelijke correcties worden voor je doorgevoerd, waarna je toegankelijke kopie klaar is om te bewaren. Je hoeft niets te beslissen."
+            "value" : "Voeg een presentatie toe. Alle toegankelijkheids- en neurodivergentvriendelijke correcties worden voor je doorgevoerd, waarna je toegankelijke kopie klaar is om te bewaren. Je hoeft niets te beslissen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodaj prezentację. Wszystkie poprawki WCAG 2.2 AA i przyjazne osobom neuroróżnorodnym zostaną zastosowane za Ciebie, a potem dostępna kopia będzie gotowa do zapisania. Bez podejmowania decyzji."
+            "value" : "Dodaj prezentację. Wszystkie poprawki dostępności i przyjazne osobom neuroróżnorodnym zostaną zastosowane za Ciebie, a potem dostępna kopia będzie gotowa do zapisania. Bez podejmowania decyzji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione uma apresentação. Todas as correções das WCAG 2.2 AA e as adequadas a pessoas neurodivergentes são aplicadas para você e, depois, sua cópia acessível fica pronta para salvar. Nenhuma decisão necessária."
+            "value" : "Adicione uma apresentação. Todas as correções de acessibilidade e as adequadas a pessoas neurodivergentes são aplicadas para você e, depois, sua cópia acessível fica pronta para salvar. Nenhuma decisão necessária."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione uma apresentação. Todas as correções das WCAG 2.2 AA e as adequadas a pessoas neurodivergentes são aplicadas por si e, depois, a sua cópia acessível fica pronta para guardar. Nenhuma decisão necessária."
+            "value" : "Adicione uma apresentação. Todas as correções de acessibilidade e as adequadas a pessoas neurodivergentes são aplicadas por si e, depois, a sua cópia acessível fica pronta para guardar. Nenhuma decisão necessária."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adăugați o prezentare. Toate corecturile WCAG 2.2 AA și cele prietenoase pentru persoanele neurodivergente se aplică în locul dvs., apoi copia accesibilă este gata de salvat. Nu trebuie să luați nicio decizie."
+            "value" : "Adăugați o prezentare. Toate corecturile de accesibilitate și cele prietenoase pentru persoanele neurodivergente se aplică în locul dvs., apoi copia accesibilă este gata de salvat. Nu trebuie să luați nicio decizie."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Добавьте презентацию. Все исправления по WCAG 2.2 AA и для нейроотличных людей будут применены за вас, после чего доступную копию можно сохранить. Ничего решать не нужно."
+            "value" : "Добавьте презентацию. Все исправления доступности и исправления для нейроотличных людей будут применены за вас, после чего доступную копию можно сохранить. Ничего решать не нужно."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pridajte prezentáciu. Všetky opravy podľa WCAG 2.2 AA a pre neurodivergentných ľudí sa urobia za vás a potom bude prístupná kópia pripravená na uloženie. Nemusíte nič rozhodovať."
+            "value" : "Pridajte prezentáciu. Všetky opravy prístupnosti a opravy pre neurodivergentných ľudí sa urobia za vás a potom bude prístupná kópia pripravená na uloženie. Nemusíte nič rozhodovať."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodajte predstavitev. Vsi popravki WCAG 2.2 AA in popravki, prijazni nevrodivergentnim, se uveljavijo namesto vas, nato je dostopna kopija pripravljena za shranjevanje. Ničesar vam ni treba odločati."
+            "value" : "Dodajte predstavitev. Vsi popravki dostopnosti in popravki, prijazni nevrodivergentnim, se uveljavijo namesto vas, nato je dostopna kopija pripravljena za shranjevanje. Ničesar vam ni treba odločati."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lägg till en presentation. Alla WCAG 2.2 AA- och neurodivergensvänliga åtgärder tillämpas åt dig, och sedan är din tillgängliga kopia klar att spara. Du behöver inte fatta några beslut."
+            "value" : "Lägg till en presentation. Alla tillgänglighets- och neurodivergensvänliga åtgärder tillämpas åt dig, och sedan är din tillgängliga kopia klar att spara. Du behöver inte fatta några beslut."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เพิ่มงานนำเสนอ การแก้ไขตาม WCAG 2.2 AA และการแก้ไขที่เป็นมิตรต่อผู้มีภาวะความหลากหลายทางระบบประสาททั้งหมดจะถูกนำไปใช้ให้คุณ จากนั้นสำเนาที่เข้าถึงได้ก็พร้อมบันทึก ไม่ต้องตัดสินใจใดๆ"
+            "value" : "เพิ่มงานนำเสนอ การแก้ไขด้านการช่วยการเข้าถึงและการแก้ไขที่เป็นมิตรต่อผู้มีภาวะความหลากหลายทางระบบประสาททั้งหมดจะถูกนำไปใช้ให้คุณ จากนั้นสำเนาที่เข้าถึงได้ก็พร้อมบันทึก ไม่ต้องตัดสินใจใดๆ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir slayt sunusu ekleyin. Tüm WCAG 2.2 AA ve nöroçeşitlilik dostu düzeltmeler sizin için uygulanır, ardından erişilebilir kopyanız kaydedilmeye hazır olur. Karar vermeniz gerekmez."
+            "value" : "Bir slayt sunusu ekleyin. Tüm erişilebilirlik ve nöroçeşitlilik dostu düzeltmeler sizin için uygulanır, ardından erişilebilir kopyanız kaydedilmeye hazır olur. Karar vermeniz gerekmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Додайте презентацію. Усі виправлення WCAG 2.2 AA і зручні для нейрорізноманітних людей буде застосовано за вас, після чого доступну копію можна буде зберегти. Нічого вирішувати не потрібно."
+            "value" : "Додайте презентацію. Усі виправлення доступності та зручні для нейрорізноманітних людей буде застосовано за вас, після чого доступну копію можна буде зберегти. Нічого вирішувати не потрібно."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thêm một bản trình bày. Mọi bản sửa WCAG 2.2 AA và thân thiện với người đa dạng thần kinh đều được áp dụng giúp bạn, sau đó bản sao dễ tiếp cận sẵn sàng để lưu. Bạn không cần quyết định gì."
+            "value" : "Thêm một bản trình bày. Mọi bản sửa trợ năng và thân thiện với người đa dạng thần kinh đều được áp dụng giúp bạn, sau đó bản sao dễ tiếp cận sẵn sàng để lưu. Bạn không cần quyết định gì."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "添加演示文稿。所有 WCAG 2.2 AA 修复和神经多样性友好修复都会自动应用，之后即可存储无障碍副本。无需做任何决定。"
+            "value" : "添加演示文稿。所有辅助功能修复和神经多样性友好修复都会自动应用，之后即可存储无障碍副本。无需做任何决定。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "加入簡報。所有 WCAG 2.2 AA 修正和神經多樣性友善修正都會自動套用，之後即可儲存無障礙副本。無需做任何決定。"
+            "value" : "加入簡報。所有輔助使用修正和神經多樣性友善修正都會自動套用，之後即可儲存無障礙副本。無需做任何決定。"
           }
         }
       }

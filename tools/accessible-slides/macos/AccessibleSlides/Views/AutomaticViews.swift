@@ -25,7 +25,7 @@ private struct AutomaticUploadView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Make a presentation accessible"),
-                intro: String(localized: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
+                intro: String(localized: "Add a slide deck. Every accessibility and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             Callout(text: String(localized: "Automatic Mode makes all changes without asking. To check each change yourself, switch to Pro Mode at the top right. The app remembers your choice next time you open it."))
