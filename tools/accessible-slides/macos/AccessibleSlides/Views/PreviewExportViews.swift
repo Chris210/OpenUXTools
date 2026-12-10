@@ -530,6 +530,8 @@ struct SavedSheet: View {
                 if let report = saved.report {
                     Button("Open Report") { NSWorkspace.shared.open(report) }
                 }
+                Button("Open") { openCopy() }
+                    .accessibilityLabel(Text("Open the accessible copy"))
                 Button("Done") {
                     dismiss()
                     model.saved = nil
@@ -541,5 +543,32 @@ struct SavedSheet: View {
         }
         .padding(OUX.space6)
         .frame(width: 520)
+        .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(openFailureMessage)
+        }
+    }
+
+    @State private var openFailed = false
+    @State private var openFailureMessage = ""
+
+    /// Opens the saved copy in the app macOS uses for its format (PowerPoint, Keynote, Preview…).
+    private func openCopy() {
+        let file = saved.file
+        let name = file.lastPathComponent
+        guard NSWorkspace.shared.urlForApplication(toOpen: file) != nil else {
+            openFailureMessage = String(localized: "No app on this Mac opens \(name). Install an app that opens this format, or use Show in Finder to find the file.")
+            openFailed = true
+            return
+        }
+        NSWorkspace.shared.open(file, configuration: NSWorkspace.OpenConfiguration()) { _, error in
+            guard error != nil else { return }
+            DispatchQueue.main.async {
+                openFailureMessage = String(localized: "\(name) could not be opened. It may have been moved or renamed. Use Show in Finder to find it.")
+                openFailed = true
+            }
+        }
     }
 }

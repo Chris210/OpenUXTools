@@ -430,6 +430,220 @@
         }
       }
     },
+    "%@ could not be opened. It may have been moved or renamed. Use Show in Finder to find it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذر فتح %@. ربما نُقل أو أُعيدت تسميته. استخدم «إظهار في Finder» للعثور عليه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No s’ha pogut obrir %@. Potser s’ha mogut o canviat de nom. Fes servir «Mostrar al Finder» per trobar-lo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ nelze otevřít. Možná byl přesunut nebo přejmenován. Najděte ho pomocí „Zobrazit ve Finderu“."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd dim modd agor %@. Efallai ei bod wedi’i symud neu ei hailenwi. Defnyddiwch Dangos yn Finder i ddod o hyd iddi."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kunne ikke åbnes. Den er måske flyttet eller omdøbt. Brug “Vis i Finder” til at finde den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ konnte nicht geöffnet werden. Möglicherweise wurde die Datei verschoben oder umbenannt. Suchen Sie sie mit „Im Finder zeigen“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν ήταν δυνατό το άνοιγμα του %@. Μπορεί να έχει μετακινηθεί ή μετονομαστεί. Χρησιμοποιήστε την «Εμφάνιση στο Finder» για να το βρείτε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido abrir %@. Puede que se haya movido o cambiado de nombre. Usa «Mostrar en el Finder» para encontrarlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiedostoa %@ ei voitu avata. Se on ehkä siirretty tai nimetty uudelleen. Etsi se valinnalla ”Näytä Finderissa”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d’ouvrir %@. Le fichier a peut-être été déplacé ou renommé. Utilisez « Afficher dans le Finder » pour le trouver."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא ניתן היה לפתוח את %@. ייתכן שהוא הועבר או ששמו שונה. אפשר להשתמש ב״הצג ב-Finder״ כדי למצוא אותו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ खोली नहीं जा सकी। हो सकता है इसे हटाया गया हो या इसका नाम बदला गया हो। इसे ढूँढने के लिए “Finder में दिखाएँ” इस्तेमाल करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ nije moguće otvoriti. Možda je premještena ili preimenovana. Upotrijebite „Prikaži u Finderu” da biste je pronašli."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nem sikerült megnyitni: %@. Lehet, hogy áthelyezték vagy átnevezték. Keresse meg a „Megjelenítés a Finderben” gombbal."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tidak dapat dibuka. File mungkin telah dipindahkan atau diganti namanya. Gunakan “Tampilkan di Finder” untuk menemukannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile aprire %@. Potrebbe essere stato spostato o rinominato. Usa “Mostra nel Finder” per trovarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@を開けませんでした。移動されたか名前が変更された可能性があります。「Finder に表示」で探してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 파일을 열 수 없습니다. 이동되었거나 이름이 변경되었을 수 있습니다. ‘Finder에서 보기’을(를) 사용해 찾으십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tidak dapat dibuka. Fail mungkin telah dialihkan atau dinamakan semula. Gunakan “Tunjukkan dalam Finder” untuk mencarinya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kunne ikke åpnes. Den kan være flyttet eller gitt nytt navn. Bruk «Vis i Finder» for å finne den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kan niet worden geopend. Het is misschien verplaatst of hernoemd. Gebruik ‘Toon in Finder’ om het te vinden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie można otworzyć pliku %@. Mógł zostać przeniesiony lub zmienić nazwę. Użyj opcji „Pokaż w Finderze”, aby go znaleźć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível abrir %@. Ele pode ter sido movido ou renomeado. Use “Mostrar no Finder” para encontrá-lo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível abrir %@. Pode ter sido movido ou mudado de nome. Use “Mostrar no Finder” para o encontrar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ nu a putut fi deschis. Poate a fost mutat sau redenumit. Folosiți „Afișează în Finder” pentru a-l găsi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удалось открыть %@. Возможно, файл перемещён или переименован. Найдите его с помощью «Показать в Finder»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ sa nepodarilo otvoriť. Možno bol presunutý alebo premenovaný. Nájdite ho pomocou „Zobraziť vo Finderi“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ni bilo mogoče odpreti. Morda je bila premaknjena ali preimenovana. Poiščite jo z »Pokaži v Finderju«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kunde inte öppnas. Den kan ha flyttats eller bytt namn. Använd ”Visa i Finder” för att hitta den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่สามารถเปิด %@ ได้ ไฟล์อาจถูกย้ายหรือเปลี่ยนชื่อ ใช้ “แสดงใน Finder” เพื่อค้นหา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şu dosya açılamadı: %@. Taşınmış ya da adı değiştirilmiş olabilir. Bulmak için “Finder’da Göster” seçeneğini kullanın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося відкрити %@. Можливо, файл переміщено чи перейменовано. Знайдіть його за допомогою «Показати у Finder»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể mở %@. Tệp có thể đã bị di chuyển hoặc đổi tên. Hãy dùng “Hiển thị trong Finder” để tìm tệp."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法打开%@。它可能已被移动或重命名。请使用“在访达中显示”找到它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無法打開%@。它可能已被移動或重新命名。請使用「在 Finder 中顯示」找到它。"
+          }
+        }
+      }
+    },
     "%@ could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive." : {
       "localizations" : {
         "ar" : {
@@ -13494,6 +13708,648 @@
         }
       }
     },
+    "No app on this Mac opens %@. Install an app that opens this format, or use Show in Finder to find the file." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يوجد تطبيق على هذا الـ Mac يفتح %@. ثبّت تطبيقًا يفتح هذا التنسيق، أو استخدم «إظهار في Finder» للعثور على الملف."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cap app d’aquest Mac obre %@. Instal·la una app que obri aquest format o fes servir «Mostrar al Finder» per trobar el fitxer."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žádná aplikace na tomto Macu neotevře %@. Nainstalujte aplikaci, která tento formát otevře, nebo soubor najděte pomocí „Zobrazit ve Finderu“."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Does dim ap ar y Mac hwn sy’n agor %@. Gosodwch ap sy’n agor y fformat hwn, neu defnyddiwch Dangos yn Finder i ddod o hyd i’r ffeil."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen app på denne Mac kan åbne %@. Installer en app, der kan åbne formatet, eller brug “Vis i Finder” til at finde filen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine App auf diesem Mac öffnet %@. Installieren Sie eine App, die dieses Format öffnet, oder suchen Sie die Datei mit „Im Finder zeigen“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Καμία εφαρμογή σε αυτό το Mac δεν ανοίγει το %@. Εγκαταστήστε μια εφαρμογή που ανοίγει αυτή τη μορφή ή χρησιμοποιήστε την «Εμφάνιση στο Finder» για να βρείτε το αρχείο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna app de este Mac abre %@. Instala una app que abra este formato o usa «Mostrar en el Finder» para encontrar el archivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mikään tämän Macin appi ei avaa tiedostoa %@. Asenna appi, joka avaa tämän muodon, tai etsi tiedosto valinnalla ”Näytä Finderissa”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune app de ce Mac n’ouvre %@. Installez une app qui ouvre ce format, ou utilisez « Afficher dans le Finder » pour trouver le fichier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אין ב-Mac זה יישום שפותח את %@. יש להתקין יישום שפותח את הפורמט הזה, או להשתמש ב״הצג ב-Finder״ כדי למצוא את הקובץ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर कोई ऐप %@ नहीं खोलता। इस फ़ॉर्मैट को खोलने वाला ऐप इंस्टॉल करें, या फ़ाइल ढूँढने के लिए “Finder में दिखाएँ” इस्तेमाल करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nijedna aplikacija na ovom Macu ne otvara %@. Instalirajte aplikaciju koja otvara ovaj format ili upotrijebite „Prikaži u Finderu” da biste pronašli datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezen a Macen egyik app sem nyitja meg ezt: %@. Telepítsen egy appot, amely megnyitja ezt a formátumot, vagy keresse meg a fájlt a „Megjelenítés a Finderben” gombbal."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada app di Mac ini yang dapat membuka %@. Instal app yang dapat membuka format ini, atau gunakan “Tampilkan di Finder” untuk menemukan file."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna app su questo Mac apre %@. Installa un’app che apre questo formato oppure usa “Mostra nel Finder” per trovare il file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacには%@を開けるアプリがありません。この形式を開けるアプリをインストールするか、「Finder に表示」でファイルを探してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에는 %@ 파일을 여는 앱이 없습니다. 이 포맷을 여는 앱을 설치하거나 ‘Finder에서 보기’을(를) 사용해 파일을 찾으십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada app pada Mac ini yang membuka %@. Pasang app yang membuka format ini, atau gunakan “Tunjukkan dalam Finder” untuk mencari fail."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen apper på denne Macen kan åpne %@. Installer en app som åpner dette formatet, eller bruk «Vis i Finder» for å finne filen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geen enkele app op deze Mac opent %@. Installeer een app die dit formaat opent, of gebruik ‘Toon in Finder’ om het bestand te vinden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Żadna aplikacja na tym Macu nie otwiera pliku %@. Zainstaluj aplikację, która otwiera ten format, lub użyj opcji „Pokaż w Finderze”, aby znaleźć plik."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhum app deste Mac abre %@. Instale um app que abra este formato ou use “Mostrar no Finder” para encontrar o arquivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhuma app deste Mac abre %@. Instale uma app que abra este formato ou use “Mostrar no Finder” para encontrar o ficheiro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicio aplicație de pe acest Mac nu deschide %@. Instalați o aplicație care deschide acest format sau folosiți „Afișează în Finder” pentru a găsi fișierul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ни одна программа на этом Mac не открывает %@. Установите программу для этого формата или найдите файл с помощью «Показать в Finder»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žiadna aplikácia na tomto Macu neotvorí %@. Nainštalujte aplikáciu, ktorá tento formát otvorí, alebo súbor nájdite pomocou „Zobraziť vo Finderi“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nobena aplikacija v tem Macu ne odpre %@. Namestite aplikacijo, ki odpre ta zapis, ali datoteko poiščite z »Pokaži v Finderju«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen app på den här datorn kan öppna %@. Installera en app som öppnar formatet, eller använd ”Visa i Finder” för att hitta filen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่มีแอปบน Mac เครื่องนี้ที่เปิด %@ ได้ ติดตั้งแอปที่เปิดรูปแบบนี้ได้ หรือใช้ “แสดงใน Finder” เพื่อค้นหาไฟล์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac’teki hiçbir uygulama şu dosyayı açamıyor: %@. Bu biçimi açan bir uygulama yükleyin ya da dosyayı bulmak için “Finder’da Göster” seçeneğini kullanın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жодна програма на цьому Mac не відкриває %@. Установіть програму, що відкриває цей формат, або знайдіть файл за допомогою «Показати у Finder»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không có ứng dụng nào trên máy Mac này mở được %@. Hãy cài ứng dụng mở được định dạng này, hoặc dùng “Hiển thị trong Finder” để tìm tệp."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这台 Mac 上没有 App 能打开%@。请安装能打开此格式的 App，或使用“在访达中显示”找到该文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這部 Mac 上沒有 App 能打開%@。請安裝能打開此格式的 App，或使用「在 Finder 中顯示」找到該檔案。"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسنًا"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "D’acord"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iawn"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aceptar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אישור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ठीक है"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U redu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "확인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ОК"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V redu"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ตกลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamam"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "好"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "好"
+          }
+        }
+      }
+    },
+    "Open the accessible copy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح النسخة سهلة الوصول"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrir la còpia accessible"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřít přístupnou kopii"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor y copi hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åbn den tilgængelige kopi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreie Kopie öffnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Άνοιγμα του προσβάσιμου αντιγράφου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir la copia accesible"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avaa saavutettava kopio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir la copie accessible"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פתיחת העותק הנגיש"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐक्सेसिबल कॉपी खोलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvori pristupačnu kopiju"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az akadálymentes másolat megnyitása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka salinan yang aksesibel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri la copia accessibile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシブルなコピーを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근성 사본 열기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka salinan boleh capai"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åpne den tilgjengelige kopien"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open de toegankelijke kopie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz dostępną kopię"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir a cópia acessível"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir a cópia acessível"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide copia accesibilă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Открыть доступную копию"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvoriť prístupnú kópiu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpri dostopno kopijo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öppna den tillgängliga kopian"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปิดสำเนาที่เข้าถึงได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir kopyayı aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрити доступну копію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở bản sao dễ tiếp cận"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开无障碍副本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打開無障礙副本"
+          }
+        }
+      }
+    },
     "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export." : {
       "localizations" : {
         "ar" : {
@@ -13918,6 +14774,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在用 Keynote 儲存 Keynote 副本。"
+          }
+        }
+      }
+    },
+    "The accessible copy can’t be opened" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتعذر فتح النسخة سهلة الوصول"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No es pot obrir la còpia accessible"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přístupnou kopii nelze otevřít"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Does dim modd agor y copi hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den tilgængelige kopi kan ikke åbnes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die barrierefreie Kopie kann nicht geöffnet werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν είναι δυνατό το άνοιγμα του προσβάσιμου αντιγράφου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se puede abrir la copia accesible"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saavutettavaa kopiota ei voi avata"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d’ouvrir la copie accessible"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא ניתן לפתוח את העותק הנגיש"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐक्सेसिबल कॉपी खोली नहीं जा सकती"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pristupačnu kopiju nije moguće otvoriti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az akadálymentes másolat nem nyitható meg"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salinan yang aksesibel tidak dapat dibuka"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile aprire la copia accessibile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシブルなコピーを開けません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근성 사본을 열 수 없음"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salinan boleh capai tidak dapat dibuka"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den tilgjengelige kopien kan ikke åpnes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De toegankelijke kopie kan niet worden geopend"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie można otworzyć dostępnej kopii"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não é possível abrir a cópia acessível"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não é possível abrir a cópia acessível"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copia accesibilă nu poate fi deschisă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удаётся открыть доступную копию"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prístupnú kópiu sa nedá otvoriť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dostopne kopije ni mogoče odpreti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den tillgängliga kopian kan inte öppnas"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่สามารถเปิดสำเนาที่เข้าถึงได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir kopya açılamıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдається відкрити доступну копію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể mở bản sao dễ tiếp cận"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法打开无障碍副本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無法打開無障礙副本"
           }
         }
       }
