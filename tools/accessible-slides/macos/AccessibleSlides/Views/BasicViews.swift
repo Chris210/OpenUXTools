@@ -115,6 +115,9 @@ private struct BasicReadyView: View {
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            if let note = model.basicFormatNote {
+                Callout(text: note)
+            }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro mode lets you approve each change."))
             HStack(spacing: OUX.space3) {

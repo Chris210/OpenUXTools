@@ -3084,6 +3084,70 @@
         }
       }
     },
+    "Basic mode saves in the same format as the file you opened." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحفظ الوضع Basic الملف بالتنسيق نفسه الذي فتحته به."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Basic-Modus sichert im selben Format wie die geöffnete Datei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El modo Basic guarda en el mismo formato que el archivo que abriste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le mode Basic enregistre dans le même format que le fichier ouvert."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Basic menyimpan dalam format yang sama dengan file yang Anda buka."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basic モードでは、開いたファイルと同じ形式で保存します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modo Basic salva no mesmo formato do arquivo que você abriu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В режиме Basic файл сохраняется в том же формате, что и открытый."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basic 模式会以你打开的文件的相同格式存储。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basic 模式會以你打開的檔案的相同格式儲存。"
+          }
+        }
+      }
+    },
     "Converting %@ to PowerPoint (.pptx) with Keynote." : {
       "localizations" : {
         "ar" : {
@@ -3144,6 +3208,70 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在用 Keynote 將 %@ 轉換為 PowerPoint (.pptx)。"
+          }
+        }
+      }
+    },
+    "Default format (Pro mode only)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التنسيق الافتراضي (في وضع Pro فقط)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standardformat (nur im Pro-Modus)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato predeterminado (solo en modo Pro)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format par défaut (mode Pro uniquement)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format default (hanya mode Pro)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "デフォルトの形式（Pro モードのみ）"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato padrão (somente no modo Pro)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Формат по умолчанию (только в режиме Pro)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "默认格式（仅限 Pro 模式）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "預設格式（僅限 Pro 模式）"
           }
         }
       }
@@ -3720,6 +3848,134 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "每次輸出時，你仍然可以選擇其他格式，並決定是否包含報告。"
+          }
+        }
+      }
+    },
+    "Your copy is saved as PowerPoint (.pptx), because %@ is an older format that would lose more of the fixes. PowerPoint, Keynote, LibreOffice and WPS Office all open .pptx." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُحفظ نسختك بتنسيق PowerPoint ‏(‎.pptx)، لأن %@ تنسيق أقدم سيفقد مزيدًا من الإصلاحات. يفتح PowerPoint وKeynote وLibreOffice وWPS Office كلها ملفات ‎.pptx."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ihre Kopie wird als PowerPoint (.pptx) gesichert, weil %@ ein älteres Format ist, in dem mehr Korrekturen verloren gingen. PowerPoint, Keynote, LibreOffice und WPS Office öffnen alle .pptx."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu copia se guarda como PowerPoint (.pptx), porque %@ es un formato más antiguo en el que se perderían más correcciones. PowerPoint, Keynote, LibreOffice y WPS Office abren archivos .pptx."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre copie est enregistrée au format PowerPoint (.pptx), car %@ est un format plus ancien qui ferait perdre davantage de corrections. PowerPoint, Keynote, LibreOffice et WPS Office ouvrent tous les fichiers .pptx."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salinan Anda disimpan sebagai PowerPoint (.pptx), karena %@ adalah format lama yang akan menghilangkan lebih banyak perbaikan. PowerPoint, Keynote, LibreOffice, dan WPS Office semuanya bisa membuka .pptx."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は古い形式で、より多くの修正が失われるため、コピーは PowerPoint (.pptx) で保存されます。PowerPoint、Keynote、LibreOffice、WPS Office はすべて .pptx を開けます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua cópia é salva como PowerPoint (.pptx), porque %@ é um formato mais antigo que perderia mais correções. PowerPoint, Keynote, LibreOffice e WPS Office abrem arquivos .pptx."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Копия сохраняется в формате PowerPoint (.pptx), потому что %@ — более старый формат, в котором потерялось бы больше исправлений. PowerPoint, Keynote, LibreOffice и WPS Office открывают файлы .pptx."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的副本存储为 PowerPoint (.pptx)，因为 %@ 是较旧的格式，会丢失更多修复。PowerPoint、Keynote、LibreOffice 和 WPS Office 都能打开 .pptx。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的副本儲存為 PowerPoint (.pptx)，因為 %@ 是較舊的格式，會遺失更多修正。PowerPoint、Keynote、LibreOffice 和 WPS Office 都能打開 .pptx。"
+          }
+        }
+      }
+    },
+    "Your copy is saved as PowerPoint (.pptx), because the app needed to make %@ is not available on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُحفظ نسختك بتنسيق PowerPoint ‏(‎.pptx)، لأن التطبيق اللازم لإنشاء %@ غير متوفر على هذا الـ Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ihre Kopie wird als PowerPoint (.pptx) gesichert, weil die App, die für %@ nötig ist, auf diesem Mac nicht verfügbar ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu copia se guarda como PowerPoint (.pptx), porque la app necesaria para crear %@ no está disponible en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre copie est enregistrée au format PowerPoint (.pptx), car l’app nécessaire pour créer un fichier %@ n’est pas disponible sur ce Mac."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salinan Anda disimpan sebagai PowerPoint (.pptx), karena app yang diperlukan untuk membuat %@ tidak tersedia di Mac ini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ を作成するのに必要なアプリがこの Mac にないため、コピーは PowerPoint (.pptx) で保存されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua cópia é salva como PowerPoint (.pptx), porque o app necessário para criar %@ não está disponível neste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Копия сохраняется в формате PowerPoint (.pptx), потому что приложения, нужного для создания %@, нет на этом Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的副本存储为 PowerPoint (.pptx)，因为这台 Mac 上没有制作 %@ 所需的 App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的副本儲存為 PowerPoint (.pptx)，因為這台 Mac 上沒有製作 %@ 所需的 App。"
           }
         }
       }
@@ -6408,70 +6664,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "自訂"
-          }
-        }
-      }
-    },
-    "Default format" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "التنسيق الافتراضي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Standardformat"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formato por omisión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Format par défaut"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Format default"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "デフォルトのフォーマット"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formato padrão"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Формат по умолчанию"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "默认格式"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "預設格式"
           }
         }
       }

@@ -672,12 +672,37 @@ final class AppModel {
             await loadImages(suggest: true)
             basicStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
             await buildPreview()
+            exportFormat = Self.basicFormat(for: fileURL)
             basicStage = .ready
             announce(String(localized: "Your accessible copy is ready."))
         } catch {
             basicStage = .upload
             fail(error.localizedDescription)
         }
+    }
+
+    /// Basic saves in the format the file came in, where it can: .pptx stays
+    /// .pptx, .odp stays .odp and .key stays .key (made by Keynote). Old .ppt
+    /// and WPS (.dps, .dpt) files are saved as .pptx, the closest current
+    /// format, because writing the old format back would lose more.
+    static func basicFormat(for url: URL?) -> ExportFormat {
+        switch url?.pathExtension.lowercased() {
+        case "odp": OfficeConverter.isAvailable ? .odp : .pptx
+        case "key": KeynoteConverter.isAvailable ? .key : .pptx
+        default: .pptx
+        }
+    }
+
+    /// Explains on the Basic ready screen when the copy is not saved in the
+    /// same format as the original.
+    var basicFormatNote: String? {
+        guard let fileURL else { return nil }
+        let ext = "." + fileURL.pathExtension.lowercased()
+        guard Self.basicFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
+        if ["ppt", "dps", "dpt"].contains(fileURL.pathExtension.lowercased()) {
+            return String(localized: "Your copy is saved as PowerPoint (.pptx), because \(ext) is an older format that would lose more of the fixes. PowerPoint, Keynote, LibreOffice and WPS Office all open .pptx.")
+        }
+        return String(localized: "Your copy is saved as PowerPoint (.pptx), because the app needed to make \(ext) is not available on this Mac.")
     }
 
     // MARK: Mode switching
@@ -700,6 +725,7 @@ final class AppModel {
         if newMode == .pro {
             basicActive = false
             preview = nil
+            exportFormat = defaultExportFormat
             Task { await analyse() }
         } else {
             Task { await runBasic() }

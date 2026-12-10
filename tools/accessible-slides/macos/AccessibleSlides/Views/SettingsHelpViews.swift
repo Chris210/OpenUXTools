@@ -38,9 +38,12 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Section("Export") {
-                Picker("Default format", selection: $model.defaultExportFormat) {
+                Picker("Default format (Pro mode only)", selection: $model.defaultExportFormat) {
                     ForEach(ExportFormat.allCases) { Text($0.label).tag($0) }
                 }
+                Text("Basic mode saves in the same format as the file you opened.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
                 Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
                 Text(OfficeConverter.isAvailable
                      ? "You can still choose a different format, and whether to include the report, each time you export."
