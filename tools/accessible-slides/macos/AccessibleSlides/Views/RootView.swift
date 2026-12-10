@@ -110,7 +110,7 @@ struct Sidebar: View {
                     .ouxFont(.bodyLarge, weight: .bold)
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(active ? Color.accentColor : OUX.inactiveFill))
+                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(active ? OUX.accentFill : OUX.inactiveFill))
             }
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
@@ -202,7 +202,7 @@ private struct StepRowContent: View {
     private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
 
     private var state: (label: String, colour: Color) {
-        if step == model.step { return (String(localized: "Current step"), windowActive ? .accentColor : OUX.textMuted) }
+        if step == model.step { return (String(localized: "Current step"), windowActive ? OUX.accentText : OUX.textMuted) }
         if isDone { return (String(localized: "Done"), OUX.success) }
         return ("", OUX.textMuted)
     }
@@ -216,9 +216,9 @@ private struct StepRowContent: View {
             HStack(spacing: OUX.space3) {
                 ZStack {
                     if step == model.step {
-                        Circle().fill(windowActive ? Color.accentColor : OUX.inactiveFill)
+                        Circle().fill(windowActive ? OUX.accentFill : OUX.inactiveFill)
                     } else if isDone {
-                        Circle().fill(OUX.success)
+                        Circle().fill(OUX.successFill)
                     } else {
                         Circle().strokeBorder(OUX.border, lineWidth: 1.5)
                     }

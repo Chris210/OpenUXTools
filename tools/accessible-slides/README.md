@@ -108,6 +108,8 @@ To rebuild the sample deck: `pip install python-pptx pillow`, then `python3 engi
 
 UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The Mac app follows Apple's Human Interface Guidelines where they differ from the shared Open UX Tools style: the system accent colour is used for focus and primary buttons, and buttons use title case.
 
+Colours on the Mac are macOS system colours, not the shared Open UX Tools palette, so the app follows light and dark mode, your accent colour, Increase Contrast and Reduce Transparency. Where a system colour would fall below WCAG 2.2 AA contrast (for example grey secondary text, or white text on a light accent colour), the app darkens or lightens that colour just enough to pass. The page background is the standard macOS grey or white, not the cream background the British Dyslexia Association suggests; if you prefer a tinted background, macOS can add a colour filter (System Settings › Accessibility › Display › Colour Filters › Colour Tint).
+
 ## Sources
 
 Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.

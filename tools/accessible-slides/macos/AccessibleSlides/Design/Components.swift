@@ -25,7 +25,7 @@ enum BadgeKind {
 
     var colour: Color {
         switch self {
-        case .fixesAutomatically, .suggestion: .accentColor
+        case .fixesAutomatically, .suggestion: OUX.accentText
         case .needsReview, .review: OUX.warning
         case .fails: OUX.danger
         case .done: OUX.success
@@ -107,7 +107,7 @@ struct DisclosureHeader: View {
                 Spacer(minLength: OUX.space3)
                 Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
                     .ouxFont(.small)
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(OUX.accentText)
                 // chevron.forward mirrors in right-to-left languages, so it
                 // turns the other way to point down when expanded.
                 Image(systemName: "chevron.forward")
@@ -166,7 +166,7 @@ struct PageHeading: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             if let stepLabel {
-                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(Color.accentColor)
+                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.accentText)
             }
             Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
             Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
@@ -308,7 +308,7 @@ struct DropZone: View {
         VStack(spacing: OUX.space4) {
             Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
                 .font(.system(size: 26, weight: .medium))
-                .foregroundStyle(error == nil ? Color.accentColor : OUX.danger)
+                .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
                 .frame(width: 72, height: 72)
                 .background(Circle().fill(OUX.surfaceSunken))
                 .accessibilityHidden(true)
@@ -348,7 +348,7 @@ struct DropZone: View {
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)
-                .strokeBorder(isTargeted ? Color.accentColor : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
         )
         // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in

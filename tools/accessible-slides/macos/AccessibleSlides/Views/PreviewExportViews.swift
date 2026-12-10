@@ -444,7 +444,7 @@ struct ExportView: View {
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
-                    .foregroundStyle(selected ? Color.accentColor : OUX.textMuted)
+                    .foregroundStyle(selected ? OUX.accentText : OUX.textMuted)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(format.label).ouxFont(.body, weight: .semibold)

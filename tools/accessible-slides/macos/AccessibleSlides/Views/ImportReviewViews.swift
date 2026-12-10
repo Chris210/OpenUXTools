@@ -149,7 +149,7 @@ struct ReviewView: View {
         let cards: [(Int, String, Color)] = [
             (summary.wcagFail, String(localized: "Accessibility criteria fail"), OUX.danger),
             (summary.wcagReview, String(localized: "Accessibility items need review"), OUX.warning),
-            (summary.neurodivergent, String(localized: "Neurodivergent suggestions"), .accentColor),
+            (summary.neurodivergent, String(localized: "Neurodivergent suggestions"), OUX.accentText),
             (summary.autoFixable, String(localized: "Can be fixed automatically"), OUX.success),
         ]
         return ViewThatFits(in: .horizontal) {
