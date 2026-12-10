@@ -37,18 +37,26 @@ enum BasicStage: Equatable {
 
 /// File formats the accessible copy can be saved in.
 enum ExportFormat: String, CaseIterable, Identifiable, Codable {
-    case pptx, pdf, odp
+    case pptx, key, pdf, odp
     var id: String { rawValue }
     var fileExtension: String { rawValue }
     var label: String {
         switch self {
         case .pptx: String(localized: "PowerPoint (.pptx)")
+        case .key: String(localized: "Keynote (.key)")
         case .pdf: String(localized: "PDF (tagged)")
         case .odp: String(localized: "OpenDocument (.odp)")
         }
     }
     /// PDF and ODP are made from the fixed PowerPoint file by LibreOffice.
-    var needsLibreOffice: Bool { self != .pptx }
+    var needsLibreOffice: Bool { self == .pdf || self == .odp }
+    /// Keynote copies are made from the fixed PowerPoint file by Keynote.
+    var needsKeynote: Bool { self == .key }
+    var isAvailable: Bool {
+        if needsLibreOffice { return OfficeConverter.isAvailable }
+        if needsKeynote { return KeynoteConverter.isAvailable }
+        return true
+    }
 }
 
 struct SavedCopy: Identifiable {
@@ -245,7 +253,7 @@ final class AppModel {
         let name = url.lastPathComponent
         switch url.pathExtension.lowercased() {
         case "key":
-            fail(String(localized: "\(name) is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here."))
+            Task { await convertAndLoad(url, withKeynote: true) }
             return
         case "ppt", "odp", "dps", "dpt":
             Task { await convertAndLoad(url) }
@@ -264,20 +272,30 @@ final class AppModel {
         Task { await load(url) }
     }
 
-    /// Old PowerPoint (.ppt) and OpenDocument (.odp) files are converted to a
-    /// temporary .pptx copy with LibreOffice on this Mac. The accessible copy
-    /// is still saved next to the original file, which is never changed.
-    private func convertAndLoad(_ url: URL) async {
+    /// Old PowerPoint (.ppt), OpenDocument (.odp) and WPS files are converted
+    /// to a temporary .pptx copy with LibreOffice on this Mac; Keynote files
+    /// are converted by Keynote. The accessible copy is still saved next to
+    /// the original file, which is never changed.
+    private func convertAndLoad(_ url: URL, withKeynote: Bool = false) async {
         let name = url.lastPathComponent
         isBusy = true
-        announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with LibreOffice."))
+        if withKeynote {
+            announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with Keynote."))
+        } else {
+            announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with LibreOffice."))
+        }
         // Make sure a file stored only in iCloud Drive or OneDrive is downloaded.
         await Task.detached(priority: .userInitiated) {
             var coordinationError: NSError?
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { _ in }
         }.value
         do {
-            let converted = try await OfficeConverter.convertToPowerPoint(url)
+            let converted: URL
+            if withKeynote {
+                converted = try await KeynoteConverter.convertToPowerPoint(url)
+            } else {
+                converted = try await OfficeConverter.convertToPowerPoint(url)
+            }
             isBusy = false
             await load(converted, presentedAs: url)
         } catch {
@@ -582,8 +600,8 @@ final class AppModel {
                 return
             }
             destination = Self.unusedURL(destination)
-            if exportFormat.needsLibreOffice {
-                // LibreOffice converts the fixed PowerPoint file in a private
+            if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
+                // LibreOffice or Keynote converts the fixed PowerPoint file in a private
                 // temporary folder; only the finished file is moved next to the original.
                 let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
                 try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
@@ -592,8 +610,14 @@ final class AppModel {
                 try data.write(to: pptx, options: .atomic)
                 isBusy = true
                 defer { isBusy = false }
-                announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
-                let converted = try await OfficeConverter.convert(pptx, to: exportFormat)
+                let converted: URL
+                if exportFormat.needsKeynote {
+                    announce(String(localized: "Saving a Keynote copy with Keynote."))
+                    converted = try await KeynoteConverter.convertToKeynote(pptx)
+                } else {
+                    announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
+                    converted = try await OfficeConverter.convert(pptx, to: exportFormat)
+                }
                 try FileManager.default.moveItem(at: converted, to: destination)
             } else {
                 try data.write(to: destination, options: .atomic)

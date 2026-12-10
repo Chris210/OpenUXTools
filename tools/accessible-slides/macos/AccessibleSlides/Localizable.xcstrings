@@ -386,66 +386,66 @@
         }
       }
     },
-    "%@ is a Keynote file. In Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here." : {
+    "%@ is a Keynote file. To open it here, Keynote must be installed on this Mac. Or, on a Mac with Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ملف Keynote. في Keynote، اختر ملف > تصدير إلى > PowerPoint، ثم اختر ملف ‎.pptx الجديد هنا."
+            "value" : "%@ ملف Keynote. لفتحه هنا، يجب تثبيت Keynote على هذا الـ Mac. أو، على Mac مثبّت عليه Keynote، اختر ملف > تصدير إلى > PowerPoint، ثم اختر ملف ‎.pptx الجديد هنا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ist eine Keynote-Datei. Wählen Sie in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“ und wählen Sie dann hier die neue .pptx-Datei."
+            "value" : "%@ ist eine Keynote-Datei. Um sie hier zu öffnen, muss Keynote auf diesem Mac installiert sein. Oder wählen Sie auf einem Mac mit Keynote „Ablage“ > „Exportieren“ > „PowerPoint“ und wählen Sie dann hier die neue .pptx-Datei."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ es un archivo de Keynote. En Keynote, elige Archivo > Exportar a > PowerPoint y, después, elige aquí el nuevo archivo .pptx."
+            "value" : "%@ es un archivo de Keynote. Para abrirlo aquí, Keynote debe estar instalado en este Mac. O bien, en un Mac con Keynote, elige Archivo > Exportar a > PowerPoint y, después, elige aquí el nuevo archivo .pptx."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ est un fichier Keynote. Dans Keynote, choisissez Fichier > Exporter vers > PowerPoint, puis choisissez ici le nouveau fichier .pptx."
+            "value" : "%@ est un fichier Keynote. Pour l’ouvrir ici, Keynote doit être installé sur ce Mac. Ou, sur un Mac équipé de Keynote, choisissez Fichier > Exporter vers > PowerPoint, puis choisissez ici le nouveau fichier .pptx."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ adalah file Keynote. Di Keynote, pilih File > Ekspor Ke > PowerPoint, lalu pilih file .pptx yang baru di sini."
+            "value" : "%@ adalah file Keynote. Untuk membukanya di sini, Keynote harus terinstal di Mac ini. Atau, di Mac yang memiliki Keynote, pilih File > Ekspor Ke > PowerPoint, lalu pilih file .pptx yang baru di sini."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ は Keynote ファイルです。Keynote で「ファイル」>「書き出す」>「PowerPoint」を選択し、新しい .pptx ファイルをここで選択してください。"
+            "value" : "%@ は Keynote ファイルです。ここで開くには、この Mac に Keynote がインストールされている必要があります。または、Keynote がある Mac で「ファイル」>「書き出す」>「PowerPoint」を選択し、新しい .pptx ファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ é um arquivo do Keynote. No Keynote, escolha Arquivo > Exportar para > PowerPoint e, depois, escolha aqui o novo arquivo .pptx."
+            "value" : "%@ é um arquivo do Keynote. Para abri-lo aqui, o Keynote precisa estar instalado neste Mac. Ou, em um Mac com o Keynote, escolha Arquivo > Exportar para > PowerPoint e, depois, escolha aqui o novo arquivo .pptx."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ — файл Keynote. В Keynote выберите «Файл» > «Экспортировать в» > «PowerPoint», затем выберите здесь новый файл .pptx."
+            "value" : "%@ — файл Keynote. Чтобы открыть его здесь, на этом Mac должен быть установлен Keynote. Или на Mac с Keynote выберите «Файл» > «Экспортировать в» > «PowerPoint», затем выберите здесь новый файл .pptx."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 Keynote 文件。请在 Keynote 中选取“文件”>“导出为”>“PowerPoint”，然后在此处选择新的 .pptx 文件。"
+            "value" : "%@ 是 Keynote 文件。要在此处打开，这台 Mac 上必须安装 Keynote。或者，在装有 Keynote 的 Mac 上选取“文件”>“导出为”>“PowerPoint”，然后在此处选择新的 .pptx 文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 Keynote 檔案。請在 Keynote 中選擇「檔案」>「輸出為」>「PowerPoint」，然後在此選擇新的 .pptx 檔案。"
+            "value" : "%@ 是 Keynote 檔案。若要在此打開，這台 Mac 上必須安裝 Keynote。或者，在裝有 Keynote 的 Mac 上選擇「檔案」>「輸出為」>「PowerPoint」，然後在此選擇新的 .pptx 檔案。"
           }
         }
       }
@@ -2059,6 +2059,70 @@
         }
       }
     },
+    "Accessible Slides is not allowed to control Keynote. Open System Settings > Privacy & Security > Automation, turn on Keynote under Accessible Slides, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يُسمح لـ Accessible Slides بالتحكم في Keynote. افتح إعدادات النظام > الخصوصية والأمن > الأتمتة، وشغّل Keynote أسفل Accessible Slides، ثم حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides darf Keynote nicht steuern. Öffnen Sie „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, aktivieren Sie Keynote unter Accessible Slides und versuchen Sie es dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides no tiene permiso para controlar Keynote. Abre Ajustes del Sistema > Privacidad y seguridad > Automatización, activa Keynote debajo de Accessible Slides y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides n’est pas autorisé à contrôler Keynote. Ouvrez Réglages Système > Confidentialité et sécurité > Automatisation, activez Keynote sous Accessible Slides, puis réessayez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides tidak diizinkan mengontrol Keynote. Buka Pengaturan Sistem > Privasi & Keamanan > Otomatisasi, nyalakan Keynote di bawah Accessible Slides, lalu coba lagi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides には Keynote を操作する許可がありません。「システム設定」>「プライバシーとセキュリティ」>「オートメーション」を開き、Accessible Slides の下の Keynote をオンにしてから、もう一度試してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Accessible Slides não tem permissão para controlar o Keynote. Abra Ajustes do Sistema > Privacidade e Segurança > Automação, ative o Keynote em Accessible Slides e tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides не разрешено управлять Keynote. Откройте «Системные настройки» > «Конфиденциальность и безопасность» > «Автоматизация», включите Keynote в разделе Accessible Slides и попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 无权控制 Keynote。请打开“系统设置”>“隐私与安全性”>“自动化”，在 Accessible Slides 下打开 Keynote，然后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 沒有控制 Keynote 的權限。請打開「系統設定」>「隱私權與安全性」>「自動化」，在 Accessible Slides 下開啟 Keynote，然後再試一次。"
+          }
+        }
+      }
+    },
     "Accessible copy saved" : {
       "localizations" : {
         "ar" : {
@@ -2952,6 +3016,518 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "第 %lld 張投影片的替代文字，%@"
+          }
+        }
+      }
+    },
+    "Converting %@ to PowerPoint (.pptx) with Keynote." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تحويل %@ إلى PowerPoint ‏(‎.pptx) باستخدام Keynote."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wird mit Keynote in PowerPoint (.pptx) umgewandelt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convirtiendo %@ a PowerPoint (.pptx) con Keynote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conversion de %@ en PowerPoint (.pptx) avec Keynote."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengonversi %@ ke PowerPoint (.pptx) dengan Keynote."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote で %@ を PowerPoint (.pptx) に変換しています。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertendo %@ para PowerPoint (.pptx) com o Keynote."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Преобразование %@ в PowerPoint (.pptx) с помощью Keynote."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在用 Keynote 将 %@ 转换为 PowerPoint (.pptx)。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在用 Keynote 將 %@ 轉換為 PowerPoint (.pptx)。"
+          }
+        }
+      }
+    },
+    "Editable in Keynote. Made by Keynote from the fixed PowerPoint file. Some animations, effects and reading order may change, so check it before you share it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قابل للتحرير في Keynote. يُنشئه Keynote من ملف PowerPoint المُصلَح. قد تتغير بعض الحركات والتأثيرات وترتيب القراءة، لذا تحقّق منه قبل مشاركته."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In Keynote bearbeitbar. Wird von Keynote aus der korrigierten PowerPoint-Datei erstellt. Manche Animationen, Effekte und die Lesereihenfolge können sich ändern. Prüfen Sie die Datei daher, bevor Sie sie teilen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editable en Keynote. Keynote lo crea a partir del archivo de PowerPoint corregido. Algunas animaciones, efectos y el orden de lectura pueden cambiar, así que revísalo antes de compartirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifiable dans Keynote. Créé par Keynote à partir du fichier PowerPoint corrigé. Certaines animations, certains effets et l’ordre de lecture peuvent changer ; vérifiez-le donc avant de le partager."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dapat diedit di Keynote. Dibuat oleh Keynote dari file PowerPoint yang sudah diperbaiki. Sebagian animasi, efek, dan urutan baca bisa berubah, jadi periksa sebelum membagikannya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote で編集できます。修正済みの PowerPoint ファイルから Keynote が作成します。一部のアニメーション、効果、読み上げ順序が変わることがあるため、共有する前に確認してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editável no Keynote. Criado pelo Keynote a partir do arquivo do PowerPoint corrigido. Algumas animações, efeitos e a ordem de leitura podem mudar, então confira antes de compartilhar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Можно редактировать в Keynote. Создаётся программой Keynote из исправленного файла PowerPoint. Некоторые анимации, эффекты и порядок чтения могут измениться, поэтому проверьте файл, прежде чем делиться им."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可在 Keynote 中编辑。由 Keynote 根据修复后的 PowerPoint 文件创建。部分动画、效果和阅读顺序可能改变，因此请在共享前检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可在 Keynote 中編輯。由 Keynote 根據修正後的 PowerPoint 檔案建立。部分動畫、效果和閱讀順序可能改變，因此請在分享前檢查。"
+          }
+        }
+      }
+    },
+    "Keynote (.key)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote ‏(‎.key)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote（.key）"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        }
+      }
+    },
+    "Keynote could not convert %@. It may be password-protected or damaged. Try exporting it from Keynote yourself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر على Keynote تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. جرّب تصديره من Keynote بنفسك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote konnte %@ nicht umwandeln. Die Datei ist möglicherweise kennwortgeschützt oder beschädigt. Versuchen Sie, sie selbst aus Keynote zu exportieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote no ha podido convertir %@. Puede que esté protegido con contraseña o dañado. Prueba a exportarlo tú desde Keynote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote n’a pas pu convertir %@. Il est peut-être protégé par mot de passe ou endommagé. Essayez de l’exporter vous-même depuis Keynote."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote tidak dapat mengonversi %@. File mungkin dilindungi kata sandi atau rusak. Coba ekspor sendiri dari Keynote."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote で %@ を変換できませんでした。パスワードで保護されているか、破損している可能性があります。Keynote でご自身で書き出してみてください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Keynote não conseguiu converter %@. Ele pode estar protegido por senha ou danificado. Tente exportá-lo você mesmo pelo Keynote."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote не удалось преобразовать %@. Возможно, файл защищён паролем или повреждён. Попробуйте экспортировать его из Keynote самостоятельно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote 无法转换 %@。它可能受密码保护或已损坏。请尝试自行从 Keynote 导出。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote 無法轉換 %@。它可能受密碼保護或已損毀。請嘗試自行從 Keynote 輸出。"
+          }
+        }
+      }
+    },
+    "Keynote export needs Keynote on this Mac. PowerPoint export works without it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلب التصدير بتنسيق Keynote وجود Keynote على هذا الـ Mac. يعمل التصدير بتنسيق PowerPoint بدونه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für den Keynote-Export wird Keynote auf diesem Mac benötigt. Der PowerPoint-Export funktioniert auch ohne."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para exportar a Keynote se necesita Keynote en este Mac. La exportación a PowerPoint funciona sin él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’exportation Keynote nécessite Keynote sur ce Mac. L’exportation PowerPoint fonctionne sans."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ekspor Keynote memerlukan Keynote di Mac ini. Ekspor PowerPoint tetap berfungsi tanpanya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote 形式で書き出すには、この Mac に Keynote が必要です。PowerPoint 形式の書き出しは Keynote なしで使えます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A exportação para Keynote requer o Keynote neste Mac. A exportação para PowerPoint funciona sem ele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для экспорта в Keynote нужен Keynote на этом Mac. Экспорт в PowerPoint работает и без него."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "导出为 Keynote 需要这台 Mac 上安装 Keynote。导出为 PowerPoint 不需要它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "輸出為 Keynote 需要這台 Mac 上安裝 Keynote。輸出為 PowerPoint 不需要它。"
+          }
+        }
+      }
+    },
+    "Keynote took too long to convert %@. Try again, or export it from Keynote yourself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استغرق Keynote وقتًا طويلًا لتحويل %@. حاول مرة أخرى، أو صدّره من Keynote بنفسك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote hat zu lange gebraucht, um %@ umzuwandeln. Versuchen Sie es erneut oder exportieren Sie die Datei selbst aus Keynote."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote ha tardado demasiado en convertir %@. Inténtalo de nuevo o expórtalo tú desde Keynote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote a mis trop de temps à convertir %@. Réessayez, ou exportez-le vous-même depuis Keynote."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote terlalu lama mengonversi %@. Coba lagi, atau ekspor sendiri dari Keynote."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote による %@ の変換に時間がかかりすぎました。もう一度試すか、Keynote でご自身で書き出してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Keynote demorou demais para converter %@. Tente novamente ou exporte você mesmo pelo Keynote."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote слишком долго преобразовывал %@. Попробуйте ещё раз или экспортируйте файл из Keynote самостоятельно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote 转换 %@ 用时过长。请重试，或自行从 Keynote 导出。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote 轉換 %@ 用時過長。請重試，或自行從 Keynote 輸出。"
+          }
+        }
+      }
+    },
+    "Needs Keynote on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلب وجود Keynote على هذا الـ Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Benötigt Keynote auf diesem Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Necesita Keynote en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nécessite Keynote sur ce Mac."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Memerlukan Keynote di Mac ini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この Mac に Keynote が必要です。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Requer o Keynote neste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нужен Keynote на этом Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "需要这台 Mac 上安装 Keynote。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "需要這台 Mac 上安裝 Keynote。"
+          }
+        }
+      }
+    },
+    "Saving a Keynote copy with Keynote." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ حفظ نسخة Keynote باستخدام Keynote."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Keynote-Kopie wird mit Keynote gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardando una copia de Keynote con Keynote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrement d’une copie Keynote avec Keynote."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyimpan salinan Keynote dengan Keynote."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote でコピーを保存しています。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvando uma cópia do Keynote com o Keynote."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сохранение копии Keynote с помощью Keynote."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在用 Keynote 存储 Keynote 副本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在用 Keynote 儲存 Keynote 副本。"
           }
         }
       }
@@ -11148,66 +11724,66 @@
         }
       }
     },
-    "PowerPoint (.pptx or .ppt), OpenDocument (.odp) or WPS (.dps). Opening .ppt, .odp and .dps files needs LibreOffice, which is free. For Keynote files, export to PowerPoint first." : {
+    "PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint（.pptx 或 .ppt）、OpenDocument (.odp) 或 WPS (.dps)。打开 .ppt、.odp 和 .dps 文件需要免费的 LibreOffice。对于 Keynote 文件，请先导出为 PowerPoint。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint（.pptx 或 .ppt）、OpenDocument (.odp) 或 WPS (.dps)。打開 .ppt、.odp 和 .dps 檔案需要免費的 LibreOffice。若是 Keynote 檔案，請先輸出為 PowerPoint。"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx o .ppt), OpenDocument (.odp) o WPS (.dps). Para abrir archivos .ppt, .odp y .dps se necesita LibreOffice, que es gratuito. Para archivos de Keynote, expórtalos primero a PowerPoint."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint (.pptx ou .ppt), OpenDocument (.odp) ou WPS (.dps). L’ouverture des fichiers .ppt, .odp et .dps nécessite LibreOffice, qui est gratuit. Pour les fichiers Keynote, exportez-les d’abord vers PowerPoint."
+            "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو Keynote (‎.key) أو OpenDocument (‎.odp) أو WPS (‎.dps). يحتاج فتح ملفات ‎.key إلى Keynote. يحتاج فتح ملفات ‎.ppt و‎.odp و‎.dps إلى LibreOffice، وهو مجاني."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx oder .ppt), OpenDocument (.odp) oder WPS (.dps). Zum Öffnen von .ppt-, .odp- und .dps-Dateien wird LibreOffice benötigt, das kostenlos ist. Keynote-Dateien zuerst nach PowerPoint exportieren."
+            "value" : "PowerPoint (.pptx oder .ppt), Keynote (.key), OpenDocument (.odp) oder WPS (.dps). Zum Öffnen von .key-Dateien wird Keynote benötigt. Zum Öffnen von .ppt-, .odp- und .dps-Dateien wird LibreOffice benötigt, das kostenlos ist."
           }
         },
-        "pt-BR" : {
+        "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx ou .ppt), OpenDocument (.odp) ou WPS (.dps). Para abrir arquivos .ppt, .odp e .dps é preciso o LibreOffice, que é gratuito. Para arquivos do Keynote, exporte primeiro para PowerPoint."
+            "value" : "PowerPoint (.pptx o .ppt), Keynote (.key), OpenDocument (.odp) o WPS (.dps). Para abrir archivos .key se necesita Keynote. Para abrir archivos .ppt, .odp y .dps se necesita LibreOffice, que es gratuito."
           }
         },
-        "ru" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx или .ppt), OpenDocument (.odp) или WPS (.dps). Для открытия файлов .ppt, .odp и .dps нужен бесплатный LibreOffice. Файлы Keynote сначала экспортируйте в PowerPoint."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PowerPoint（.pptx または .ppt）、OpenDocument (.odp)、または WPS (.dps)。.ppt、.odp、.dps のファイルを開くには無料の LibreOffice が必要です。Keynote のファイルは、先に PowerPoint に書き出してください。"
+            "value" : "PowerPoint (.pptx ou .ppt), Keynote (.key), OpenDocument (.odp) ou WPS (.dps). L’ouverture des fichiers .key nécessite Keynote. L’ouverture des fichiers .ppt, .odp et .dps nécessite LibreOffice, qui est gratuit."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx atau .ppt), OpenDocument (.odp), atau WPS (.dps). Membuka file .ppt, .odp, dan .dps memerlukan LibreOffice, yang gratis. Untuk file Keynote, ekspor ke PowerPoint terlebih dahulu."
+            "value" : "PowerPoint (.pptx atau .ppt), Keynote (.key), OpenDocument (.odp), atau WPS (.dps). Membuka file .key memerlukan Keynote. Membuka file .ppt, .odp, dan .dps memerlukan LibreOffice, yang gratis."
           }
         },
-        "ar" : {
+        "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو OpenDocument (‎.odp) أو WPS (‎.dps). يحتاج فتح ملفات ‎.ppt و‎.odp و‎.dps إلى LibreOffice، وهو مجاني. بالنسبة إلى ملفات Keynote، صدّرها إلى PowerPoint أولًا."
+            "value" : "PowerPoint（.pptx または .ppt）、Keynote（.key）、OpenDocument (.odp)、または WPS (.dps)。.key のファイルを開くには Keynote が必要です。.ppt、.odp、.dps のファイルを開くには無料の LibreOffice が必要です。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx ou .ppt), Keynote (.key), OpenDocument (.odp) ou WPS (.dps). Para abrir arquivos .key é preciso o Keynote. Para abrir arquivos .ppt, .odp e .dps é preciso o LibreOffice, que é gratuito."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx или .ppt), Keynote (.key), OpenDocument (.odp) или WPS (.dps). Для открытия файлов .key нужен Keynote. Для открытия файлов .ppt, .odp и .dps нужен бесплатный LibreOffice."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint（.pptx 或 .ppt）、Keynote (.key)、OpenDocument (.odp) 或 WPS (.dps)。打开 .key 文件需要 Keynote。打开 .ppt、.odp 和 .dps 文件需要免费的 LibreOffice。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint（.pptx 或 .ppt）、Keynote (.key)、OpenDocument (.odp) 或 WPS (.dps)。打開 .key 檔案需要 Keynote。打開 .ppt、.odp 和 .dps 檔案需要免費的 LibreOffice。"
           }
         }
       }
@@ -15564,66 +16140,66 @@
         }
       }
     },
-    "This beta reads PowerPoint (.pptx and .ppt), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. Fixed files are saved as .pptx, which WPS Office opens. For Keynote files, choose File > Export To > PowerPoint in Keynote." : {
+    "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此测试版读取 PowerPoint（.pptx 和 .ppt）、OpenDocument (.odp) 和 WPS 演示（.dps 和 .dpt）文件。旧版 .ppt、.odp 和 WPS 文件会在这台 Mac 上用 LibreOffice 转换为 .pptx。LibreOffice 免费，需要另行安装。修复后的文件存储为 .pptx，WPS Office 可以打开。对于 Keynote 文件，请在 Keynote 中选取“文件”>“导出为”>“PowerPoint”。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "此測試版讀取 PowerPoint（.pptx 和 .ppt）、OpenDocument (.odp) 和 WPS 簡報（.dps 和 .dpt）檔案。舊版 .ppt、.odp 和 WPS 檔案會在這台 Mac 上用 LibreOffice 轉換為 .pptx。LibreOffice 免費，需要另外安裝。修正後的檔案會儲存為 .pptx，WPS Office 可以打開。若是 Keynote 檔案，請在 Keynote 中選擇「檔案」>「輸出為」>「PowerPoint」。"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta beta lee archivos de PowerPoint (.pptx y .ppt), OpenDocument (.odp) y WPS Presentation (.dps y .dpt). Los archivos .ppt, .odp y de WPS se convierten a .pptx en este Mac con LibreOffice, que es gratuito y debe instalarse por separado. Los archivos corregidos se guardan como .pptx, que WPS Office puede abrir. Para archivos de Keynote, elige Archivo > Exportar a > PowerPoint en Keynote."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx et .ppt), OpenDocument (.odp) et WPS Presentation (.dps et .dpt). Les fichiers .ppt, .odp et WPS sont convertis en .pptx sur ce Mac avec LibreOffice, qui est gratuit et doit être installé séparément. Les fichiers corrigés sont enregistrés au format .pptx, que WPS Office sait ouvrir. Pour les fichiers Keynote, choisissez Fichier > Exporter vers > PowerPoint dans Keynote."
+            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وKeynote (‎.key) وOpenDocument (‎.odp) وWPS Presentation (‎.dps و‎.dpt). يحوّل Keynote ملفات Keynote إلى ‎.pptx، ويجب أن يكون مثبتًا؛ ويطلب macOS الإذن مرة واحدة. تُحوَّل ملفات ‎.ppt و‎.odp وWPS إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. عند التصدير، تختار التنسيق: PowerPoint أو Keynote أو PDF أو OpenDocument. قد يغيّر كل تحويل بين Keynote وPowerPoint بعض الحركات والتأثيرات وترتيب القراءة، لذا تحقّق من النتيجة قبل مشاركتها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx und .ppt), OpenDocument-Dateien (.odp) und WPS Presentation-Dateien (.dps und .dpt). .ppt-, .odp- und WPS-Dateien werden auf diesem Mac mit LibreOffice in .pptx umgewandelt; LibreOffice ist kostenlos und muss separat installiert werden. Korrigierte Dateien werden als .pptx gesichert, das WPS Office öffnen kann. Wählen Sie für Keynote-Dateien in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“."
+            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx und .ppt), Keynote-Dateien (.key), OpenDocument-Dateien (.odp) und WPS Presentation-Dateien (.dps und .dpt). Keynote-Dateien werden von Keynote in .pptx umgewandelt; Keynote muss installiert sein, und macOS fragt einmal nach Ihrer Erlaubnis. .ppt-, .odp- und WPS-Dateien werden auf diesem Mac mit LibreOffice in .pptx umgewandelt; LibreOffice ist kostenlos und muss separat installiert werden. Beim Exportieren wählen Sie das Format: PowerPoint, Keynote, PDF oder OpenDocument. Jede Umwandlung zwischen Keynote und PowerPoint kann manche Animationen, Effekte und die Lesereihenfolge ändern. Prüfen Sie das Ergebnis daher, bevor Sie es teilen."
           }
         },
-        "pt-BR" : {
+        "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx e .ppt), OpenDocument (.odp) e WPS Presentation (.dps e .dpt). Arquivos .ppt, .odp e do WPS são convertidos para .pptx neste Mac com o LibreOffice, que é gratuito e precisa ser instalado separadamente. Os arquivos corrigidos são salvos como .pptx, que o WPS Office abre. Para arquivos do Keynote, escolha Arquivo > Exportar para > PowerPoint no Keynote."
+            "value" : "Esta beta lee archivos de PowerPoint (.pptx y .ppt), Keynote (.key), OpenDocument (.odp) y WPS Presentation (.dps y .dpt). Keynote convierte los archivos de Keynote a .pptx, así que debe estar instalado; macOS pide permiso una vez. Los archivos .ppt, .odp y de WPS se convierten a .pptx en este Mac con LibreOffice, que es gratuito y debe instalarse por separado. Al exportar, eliges el formato: PowerPoint, Keynote, PDF u OpenDocument. Cada conversión entre Keynote y PowerPoint puede cambiar algunas animaciones, efectos y el orden de lectura, así que revisa el resultado antes de compartirlo."
           }
         },
-        "ru" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx и .ppt), OpenDocument (.odp) и WPS Presentation (.dps и .dpt). Файлы .ppt, .odp и WPS преобразуются в .pptx на этом Mac с помощью LibreOffice — бесплатной программы, которую нужно установить отдельно. Исправленные файлы сохраняются в формате .pptx, который открывает WPS Office. Для файлов Keynote выберите в Keynote «Файл» > «Экспортировать в» > «PowerPoint»."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "このベータ版は PowerPoint（.pptx と .ppt）、OpenDocument (.odp)、WPS Presentation（.dps と .dpt）のファイルを読み込みます。.ppt、.odp、WPS のファイルは、この Mac 上で LibreOffice により .pptx に変換されます。LibreOffice は無料で、別途インストールが必要です。修正したファイルは WPS Office でも開ける .pptx で保存されます。Keynote のファイルは、Keynote で「ファイル」>「書き出す」>「PowerPoint」を選択してください。"
+            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx et .ppt), Keynote (.key), OpenDocument (.odp) et WPS Presentation (.dps et .dpt). Les fichiers Keynote sont convertis en .pptx par Keynote, qui doit être installé ; macOS demande l’autorisation une fois. Les fichiers .ppt, .odp et WPS sont convertis en .pptx sur ce Mac avec LibreOffice, qui est gratuit et doit être installé séparément. Lors de l’exportation, vous choisissez le format : PowerPoint, Keynote, PDF ou OpenDocument. Chaque conversion entre Keynote et PowerPoint peut modifier certaines animations, certains effets et l’ordre de lecture ; vérifiez donc le résultat avant de le partager."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Versi beta ini membaca file PowerPoint (.pptx dan .ppt), OpenDocument (.odp), dan WPS Presentation (.dps dan .dpt). File .ppt, .odp, dan WPS dikonversi ke .pptx di Mac ini dengan LibreOffice, yang gratis dan harus diinstal terpisah. File yang sudah diperbaiki disimpan sebagai .pptx, yang bisa dibuka WPS Office. Untuk file Keynote, pilih File > Ekspor Ke > PowerPoint di Keynote."
+            "value" : "Versi beta ini membaca file PowerPoint (.pptx dan .ppt), Keynote (.key), OpenDocument (.odp), dan WPS Presentation (.dps dan .dpt). File Keynote dikonversi ke .pptx oleh Keynote, yang harus terinstal; macOS meminta izin satu kali. File .ppt, .odp, dan WPS dikonversi ke .pptx di Mac ini dengan LibreOffice, yang gratis dan harus diinstal terpisah. Saat mengekspor, Anda memilih format: PowerPoint, Keynote, PDF, atau OpenDocument. Setiap konversi antara Keynote dan PowerPoint dapat mengubah sebagian animasi, efek, dan urutan baca, jadi periksa hasilnya sebelum membagikannya."
           }
         },
-        "ar" : {
+        "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وOpenDocument (‎.odp) وWPS Presentation (‎.dps و‎.dpt). تُحوَّل ملفات ‎.ppt و‎.odp وWPS إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. تُحفظ الملفات المُصلَحة بتنسيق ‎.pptx الذي يفتحه WPS Office. بالنسبة إلى ملفات Keynote، اختر ملف > تصدير إلى > PowerPoint في Keynote."
+            "value" : "このベータ版は PowerPoint（.pptx と .ppt）、Keynote（.key）、OpenDocument (.odp)、WPS Presentation（.dps と .dpt）のファイルを読み込みます。Keynote のファイルは Keynote によって .pptx に変換されるため、Keynote のインストールが必要です。macOS が一度だけ許可を求めます。.ppt、.odp、WPS のファイルは、この Mac 上で LibreOffice により .pptx に変換されます。LibreOffice は無料で、別途インストールが必要です。書き出すときに、PowerPoint、Keynote、PDF、OpenDocument から形式を選びます。Keynote と PowerPoint の間で変換するたびに、一部のアニメーション、効果、読み上げ順序が変わることがあるため、共有する前に結果を確認してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx e .ppt), Keynote (.key), OpenDocument (.odp) e WPS Presentation (.dps e .dpt). Os arquivos do Keynote são convertidos para .pptx pelo Keynote, que precisa estar instalado; o macOS pede permissão uma vez. Arquivos .ppt, .odp e do WPS são convertidos para .pptx neste Mac com o LibreOffice, que é gratuito e precisa ser instalado separadamente. Ao exportar, você escolhe o formato: PowerPoint, Keynote, PDF ou OpenDocument. Cada conversão entre Keynote e PowerPoint pode alterar algumas animações, efeitos e a ordem de leitura, então confira o resultado antes de compartilhar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx и .ppt), Keynote (.key), OpenDocument (.odp) и WPS Presentation (.dps и .dpt). Файлы Keynote преобразует в .pptx сам Keynote, поэтому он должен быть установлен; macOS один раз запросит разрешение. Файлы .ppt, .odp и WPS преобразуются в .pptx на этом Mac с помощью LibreOffice — бесплатной программы, которую нужно установить отдельно. При экспорте вы выбираете формат: PowerPoint, Keynote, PDF или OpenDocument. Каждое преобразование между Keynote и PowerPoint может изменить некоторые анимации, эффекты и порядок чтения, поэтому проверьте результат, прежде чем делиться им."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此测试版读取 PowerPoint（.pptx 和 .ppt）、Keynote (.key)、OpenDocument (.odp) 和 WPS 演示（.dps 和 .dpt）文件。Keynote 文件由 Keynote 转换为 .pptx，因此需要安装 Keynote；macOS 会询问一次权限。旧版 .ppt、.odp 和 WPS 文件会在这台 Mac 上用 LibreOffice 转换为 .pptx。LibreOffice 免费，需要另行安装。导出时，你可以选择格式：PowerPoint、Keynote、PDF 或 OpenDocument。在 Keynote 和 PowerPoint 之间每转换一次，部分动画、效果和阅读顺序都可能改变，因此请在共享前检查结果。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此測試版讀取 PowerPoint（.pptx 和 .ppt）、Keynote (.key)、OpenDocument (.odp) 和 WPS 簡報（.dps 和 .dpt）檔案。Keynote 檔案由 Keynote 轉換為 .pptx，因此需要安裝 Keynote；macOS 會詢問一次權限。舊版 .ppt、.odp 和 WPS 檔案會在這台 Mac 上用 LibreOffice 轉換為 .pptx。LibreOffice 免費，需要另外安裝。輸出時，你可以選擇格式：PowerPoint、Keynote、PDF 或 OpenDocument。在 Keynote 和 PowerPoint 之間每轉換一次，部分動畫、效果和閱讀順序都可能改變，因此請在分享前檢查結果。"
           }
         }
       }

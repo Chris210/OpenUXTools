@@ -431,12 +431,13 @@ struct ExportView: View {
         case .pptx: String(localized: "Editable. Keeps alt text, titles, reading order and language.")
         case .pdf: String(localized: "For sharing and reading. Tagged for screen readers (PDF/UA). Made with LibreOffice.")
         case .odp: String(localized: "Editable in LibreOffice and Keynote. Keeps alt text and titles. Made with LibreOffice.")
+        case .key: String(localized: "Editable in Keynote. Made by Keynote from the fixed PowerPoint file. Some animations, effects and reading order may change, so check it before you share it.")
         }
     }
 
     /// One choice in the format list: a large radio-style row.
     private func formatRow(_ format: ExportFormat) -> some View {
-        let available = !format.needsLibreOffice || OfficeConverter.isAvailable
+        let available = format.isAvailable
         let selected = model.exportFormat == format
         return Button {
             model.exportFormat = format
@@ -447,7 +448,7 @@ struct ExportView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(format.label).ouxFont(.body, weight: .semibold)
-                    Text(available ? detail(for: format) : String(localized: "Needs LibreOffice, which is free. See the link below."))
+                    Text(available ? detail(for: format) : (format.needsKeynote ? String(localized: "Needs Keynote on this Mac.") : String(localized: "Needs LibreOffice, which is free. See the link below.")))
                         .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
                 Spacer()
