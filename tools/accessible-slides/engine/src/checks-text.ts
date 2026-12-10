@@ -6,11 +6,11 @@ import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } fro
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, paragraphText, runs, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runStyle, shapeBackground } from './style.ts';
+import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runStyle, textBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
-import { estimateText, setShapeBox, shapeBox } from './geometry.ts';
+import { estimateText, inGroup, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
 
@@ -44,6 +44,14 @@ function slideParagraphs(slide: Slide, filter: (shape: ShapeInfo) => boolean = (
 const runText = (run: Element) => kid(run, NS.a, 't')?.textContent ?? '';
 const isBody = (s: ShapeInfo) => s.role === 'body' || s.role === 'subtitle';
 const isTableShape = (s: ShapeInfo) => s.kind === 'graphicFrame';
+
+/**
+ * Text boxes whose growth keepTextOnSlide can measure and correct: plain
+ * shapes, not in a group (group coordinates are scaled), with a known
+ * position. Fixes that make text take more room (larger text, wider line
+ * spacing) only change these, so nothing can be pushed off the slide.
+ */
+const canGrowSafely = (slide: Slide) => (s: ShapeInfo) => s.kind === 'sp' && !inGroup(s.el) && shapeBox(s, slide) !== null;
 
 /** First value of a paragraph property found on the paragraph or its inherited styles. */
 function inheritedParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, read: (pPr: Element) => string | null): string | null {
@@ -109,13 +117,16 @@ export function checkTextSize(ctx: Context): void {
       runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
     const below = (filter: (s: ShapeInfo) => boolean) =>
       slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
-    const small = below((s) => isBody(s) && !isTableShape(s));
-    // Tables and footers are checked too, but only reported: larger table
-    // text grows the rows and can push the table off the slide, and footers
-    // are usually meant to be small. The person decides.
+    const safe = canGrowSafely(slide);
+    const small = below((s) => isBody(s) && safe(s));
+    // Tables, grouped text and footers are checked too, but only reported:
+    // larger table text grows the rows and can push the table off the slide,
+    // grouped text cannot be measured for room, and footers are usually meant
+    // to be small. The person decides.
     const inTables = below((s) => isTableShape(s));
+    const unmeasured = below((s) => isBody(s) && s.kind === 'sp' && !safe(s));
     const inFooters = below((s) => s.role === 'footer' && s.name !== ADDED_SLIDE_NUMBER);
-    if (!small.length && !inTables.length && !inFooters.length) continue;
+    if (!small.length && !inTables.length && !unmeasured.length && !inFooters.length) continue;
 
     const notes: string[] = [];
     if (small.length) {
@@ -124,9 +135,10 @@ export function checkTextSize(ctx: Context): void {
       if (words > ctx.settings.busySlideWords) notes.push('Check that the text still fits once it is larger.');
     }
     if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
+    if (unmeasured.length) notes.push(`Text in a group, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
     if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
     if (ctx.report('larger-text', slide.number, {
-      count: small.length + inTables.length + inFooters.length,
+      count: small.length + inTables.length + unmeasured.length + inFooters.length,
       severity: 'suggestion',
       canFix: small.length > 0,
       detail: notes.join(' '),
@@ -146,7 +158,9 @@ export function checkTextSize(ctx: Context): void {
 
 export function checkLineSpacing(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
-    const tight = slideParagraphs(slide, isBody).filter(({ paragraph, shape }) => {
+    // Table cells are left alone: wider spacing makes rows taller and can push
+    // the table off the slide.
+    const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
       if (!paragraphText(paragraph).trim()) return false;
       const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
         const lnSpc = kid(pPr, NS.a, 'lnSpc');
@@ -157,8 +171,13 @@ export function checkLineSpacing(ctx: Context): void {
       return value === null || value === 'points' || Number(value) < 150000;
     });
     if (!tight.length) continue;
-    if (ctx.report('line-spacing', slide.number, { count: tight.length, severity: 'suggestion', detail: `${plural(tight.length, 'paragraph')} with line spacing below 1.5.` })) {
-      for (const { paragraph } of tight) setLineSpacing(ensureParagraphProps(paragraph), 150);
+    const safe = canGrowSafely(slide);
+    const fixable = tight.filter(({ shape }) => safe(shape));
+    const skipped = tight.length - fixable.length;
+    const detail = `${plural(tight.length, 'paragraph')} with line spacing below 1.5.` +
+      (skipped ? ` ${skipped === 1 ? '1 is' : `${skipped} are`} in a group or a box with no known position, so ${skipped === 1 ? 'it is' : 'they are'} not changed automatically; check ${skipped === 1 ? 'it' : 'them'} in PowerPoint.` : '');
+    if (ctx.report('line-spacing', slide.number, { count: tight.length, severity: 'suggestion', canFix: fixable.length > 0, detail })) {
+      for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
       ctx.pkg.touch(slide.path);
     }
   }
@@ -228,7 +247,16 @@ export function toSentenceCase(text: string): string {
     }
   }
   // Keep the pronoun "I" capitalised.
-  return out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, '$1I');
+  out = out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, '$1I');
+  // Keep likely acronyms (Latin capitals with no vowel, such as NHS or
+  // GDPR) as they were. Others, such as UK, cannot be told apart from
+  // words, so the change is marked for review.
+  for (const word of text.matchAll(/\p{L}+/gu)) {
+    if (/^[A-Z]{2,}$/.test(word[0]) && !/[AEIOUY]/.test(word[0])) {
+      out = out.slice(0, word.index) + word[0] + out.slice(word.index + word[0].length);
+    }
+  }
+  return out;
 }
 
 function isAllCapitals(text: string): boolean {
@@ -253,7 +281,13 @@ export function checkCapitals(ctx: Context): void {
     const count = capsParagraphs.length + capsStyled.length;
     if (!count) continue;
     const sample = capsParagraphs[0] ? `“${paragraphText(capsParagraphs[0].paragraph).slice(0, 40)}”` : 'text formatted as All Caps';
-    if (ctx.report('no-capitals', slide.number, { count, severity: 'suggestion', detail: `Capitals used for ${sample}.` })) {
+    // Text typed in capitals is rewritten, which can turn names and acronyms
+    // into lower case, so a person checks it. All Caps formatting is only
+    // switched off, which keeps the letters as typed.
+    const rewrites = capsParagraphs.length > 0;
+    const id = `no-capitals:${slide.number}`;
+    const detail = `Capitals used for ${sample}.` + (rewrites ? ' Check names and acronyms, which may now be in lower case.' : '');
+    if (ctx.report('no-capitals', slide.number, { count, severity: 'suggestion', detail, ...(rewrites ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}) })) {
       for (const { run } of capsStyled) ensureRunProps(run).setAttribute('cap', 'none');
       for (const { paragraph } of capsParagraphs) {
         const textEls = runs(paragraph).map((r) => kid(r, NS.a, 't')).filter((t): t is Element => !!t);
@@ -285,7 +319,8 @@ export function checkTableHeaders(ctx: Context): void {
     let unclear = 0;
     for (const tbl of desc(slide.doc, NS.a, 'tbl')) {
       const tblPr = kid(tbl, NS.a, 'tblPr');
-      if (tblPr?.getAttribute('firstRow') === '1') continue;
+      const firstRow = tblPr?.getAttribute('firstRow');
+      if (firstRow === '1' || firstRow === 'true') continue;
       const rows = kids(tbl, NS.a, 'tr');
       if (rows.length < 2) continue;
       const cells = kids(rows[0]!, NS.a, 'tc').filter((tc) => tc.getAttribute('hMerge') !== '1' && tc.getAttribute('vMerge') !== '1');
@@ -315,23 +350,37 @@ export function checkTableHeaders(ctx: Context): void {
 // --- Headings and lists (typed bullets) ------------------------------------------------
 
 const TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
+/** Dashes and asterisks start other things too, such as a quote's attribution. */
+const DASH_BULLET = /^\s*[–\-*]/u;
 
 export function checkTypedBullets(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
-    const targets = slideParagraphs(slide, isBody).filter(({ paragraph }) => {
+    const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
       const pPr = kid(paragraph, NS.a, 'pPr');
       if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum'))) return false;
       return TYPED_BULLET.test(paragraphText(paragraph));
     });
+    // A line that starts with a dash or asterisk only counts as a list item
+    // when the same text box has at least two of them.
+    const dashes = new Map<Element, number>();
+    for (const { paragraph, body } of candidates) {
+      if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
+    }
+    const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
     if (!targets.length) continue;
     if (ctx.report('headings-lists', slide.number, { count: targets.length, severity: 'fail', detail: `${plural(targets.length, 'list item')} with bullets typed as characters, which screen readers do not announce as a list.` })) {
       for (const { paragraph, shape } of targets) {
-        // Remove the typed bullet from the first run that has text.
+        // Remove the typed bullet and the space after it, even when they are
+        // split over several runs.
+        let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
         for (const run of runs(paragraph)) {
+          if (remaining <= 0) break;
           const t = kid(run, NS.a, 't');
-          if (!t || !(t.textContent ?? '').trim()) continue;
-          t.textContent = (t.textContent ?? '').replace(TYPED_BULLET, '');
-          break;
+          if (!t) continue;
+          const text = t.textContent ?? '';
+          const cut = Math.min(remaining, text.length);
+          t.textContent = text.slice(cut);
+          remaining -= cut;
         }
         const inherited = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
           if (kid(pPr, NS.a, 'buNone')) return 'none';
@@ -404,9 +453,9 @@ function hyperlinkColour(run: Element, slide: Slide): RGB | null {
 export function checkTextContrast(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
     const failures: { run: Element; background: RGB; ratio: number }[] = [];
-    for (const { run, paragraph, shape } of slideRuns(slide)) {
+    for (const { run, paragraph, shape, body } of slideRuns(slide)) {
       if (!runText(run).trim()) continue;
-      const background = shapeBackground(shape, slide);
+      const background = textBackground(body, shape, slide);
       if (background.kind !== 'solid') continue;
       const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
       const colour = hyperlinkColour(run, slide) ?? style.colour;
@@ -538,13 +587,14 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
     }
     if (!kept.length) continue;
     flagged.push(slide.number);
-    const min = Math.max(ctx.settings.minimumPointSize, 24);
+    const min = ctx.settings.minimumPointSize;
     for (const snap of kept) {
       const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : '';
+      const where = snap.shape.name ? `"${snap.shape.name}"` : 'this text box';
       addSlideComment(
         ctx.pkg,
         slide,
-        `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`,
+        `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`,
         ctx.options.commentDate ?? '2026-01-01T00:00:00.000',
       );
     }

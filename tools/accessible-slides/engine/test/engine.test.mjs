@@ -228,3 +228,80 @@ test('small text in tables and footers is reported but not enlarged', () => {
   const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
   assert.match(slide.slice(slide.indexOf('Footer 75')), /sz="1200"/);
 });
+
+// --- Regression tests for the code review of 10 December 2026 ----------------
+
+const slideXml = (result, n = 5) => strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))[`ppt/slides/slide${n}.xml`]);
+const cell = (text, fill) =>
+  `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2400">${fill ? '<a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill>' : ''}</a:rPr><a:t>${text}</a:t></a:r></a:p></a:txBody><a:tcPr>${fill ? `<a:solidFill><a:srgbClr val="${fill}"/></a:solidFill>` : ''}</a:tcPr></a:tc>`;
+const tableOf = (id, rows) =>
+  `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table ${id}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="400000" y="1800000"/><a:ext cx="6000000" cy="1200000"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1"><a:tableStyleId>{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}</a:tableStyleId></a:tblPr><a:tblGrid><a:gridCol w="3000000"/><a:gridCol w="3000000"/></a:tblGrid>` +
+  rows.map((r) => `<a:tr h="600000">${r.join('')}</a:tr>`).join('') +
+  `</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
+
+test('white text on dark table cells is measured against the cell, and table cells keep their line spacing', () => {
+  const table = tableOf(100, [[cell('Name', '1F3864'), cell('Score', '1F3864')], [cell('Ann'), cell('3')]]);
+  const result = call('apply', deckWith(5, table), '{}', names);
+  const slide = slideXml(result);
+  const header = slide.slice(slide.indexOf('Table 100'));
+  assert.equal([...header.matchAll(/<a:srgbClr val="FFFFFF"\/><\/a:solidFill><\/a:rPr><a:t>(Name|Score)</g)].length, 2, 'header text stays white');
+  assert.ok(!result.items.some((i) => i.id === 'text-contrast:5'));
+  assert.doesNotMatch(header.slice(0, header.indexOf('</p:graphicFrame>')), /<a:lnSpc>/, 'no line spacing added in the table');
+});
+
+test('a title on a coloured banner is not moved behind the banner', () => {
+  const banner = `<p:sp><p:nvSpPr><p:cNvPr id="101" name="Banner 101"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(0, 0, 12191695, 1400000)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="1F3864"/></a:solidFill></p:spPr></p:sp>`;
+  const title = `<p:sp><p:nvSpPr><p:cNvPr id="102" name="Title on banner"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(500000, 200000, 11000000, 1000000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="4000"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>Results</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const name = 'ppt/slides/slide2.xml';
+  files[name] = strToU8(strFromU8(files[name]).replace('<p:grpSpPr/>', `<p:grpSpPr/>${banner}${title}`));
+  const result = call('apply', Buffer.from(zipSync(files)).toString('base64'), '{}', names);
+  const slide = slideXml(result, 2);
+  assert.ok(order(slide, ['Banner 101', 'Title on banner']), 'the banner stays behind the title');
+  assert.match(slide.slice(slide.indexOf('Title on banner')), /<a:srgbClr val="FFFFFF"\/>/, 'the title stays white');
+});
+
+test('small text in a group is reported but not enlarged, because its room cannot be checked', () => {
+  const words = 'word '.repeat(60).trim();
+  const group = `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="103" name="Group 103"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="5000000"/><a:ext cx="4000000" cy="800000"/><a:chOff x="0" y="5000000"/><a:chExt cx="4000000" cy="800000"/></a:xfrm></p:grpSpPr>` +
+    `<p:sp><p:nvSpPr><p:cNvPr id="104" name="Grouped text"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(0, 5000000, 4000000, 800000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>${words}</a:t></a:r></a:p></p:txBody></p:sp></p:grpSp>`;
+  const result = call('apply', deckWith(5, group), '{}', names);
+  const shape = slideXml(result).slice(slideXml(result).indexOf('Grouped text'));
+  assert.match(shape, /sz="1200"/, 'grouped text keeps its size');
+  assert.doesNotMatch(shape.slice(0, shape.indexOf('</p:sp>')), /<a:lnSpc>/, 'grouped text keeps its line spacing');
+  assert.match(result.items.find((i) => i.id === 'larger-text:5').detail, /Text in a group/);
+});
+
+test('typed bullets split over runs are removed once, and a lone dash line is not a list', () => {
+  const box = `<p:sp><p:nvSpPr><p:cNvPr id="105" name="Bullets 105"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(400000, 1500000, 8000000, 3000000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>` +
+    `<a:p><a:r><a:rPr lang="en-GB" sz="2400"/><a:t>•</a:t></a:r><a:r><a:rPr lang="en-GB" sz="2400"/><a:t> Point one</a:t></a:r></a:p>` +
+    `<a:p><a:r><a:rPr lang="en-GB" sz="2400"/><a:t>– Albert Einstein</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, box), '{}', names);
+  const shape = slideXml(result).slice(slideXml(result).indexOf('Bullets 105'));
+  const paras = [...shape.slice(0, shape.indexOf('</p:sp>')).matchAll(/<a:p>(.*?)<\/a:p>/g)].map((m) => m[1]);
+  assert.match(paras[0], /buChar/);
+  assert.equal([...paras[0].matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((m) => m[1]).join(''), 'Point one');
+  assert.doesNotMatch(paras[1], /buChar/);
+  assert.match(paras[1], /– Albert Einstein/);
+});
+
+test('text in capitals keeps likely acronyms and waits for review', () => {
+  const box = textBox(106, 'Caps 106', 400000, 1500000, 11000000, 1500000, 'NHS AND UK DATA UNDER GDPR');
+  const result = call('apply', deckWith(5, box), '{}', names);
+  assert.match(slideXml(result), /<a:t>NHS and uk data under GDPR<\/a:t>/);
+  assert.equal(result.items.find((i) => i.id === 'no-capitals:5').status, 'needs-review');
+  const kept = call('apply', deckWith(5, box), JSON.stringify({ reviewed: ['no-capitals:5'] }), names);
+  assert.equal(kept.items.find((i) => i.id === 'no-capitals:5').status, 'fixed');
+});
+
+test('the overflow comment names the chosen minimum size, and the report uses the copy\'s slide numbers', () => {
+  const caption = `<p:sp><p:nvSpPr><p:cNvPr id="107" name="Caption 107"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="7"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, SLIDE_HEIGHT - 300000, 3000000, 300000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1000"/><a:t>Source: survey of staff, 2026, all sites</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, caption), JSON.stringify({ settings: { minimumPointSize: 18 } }), names);
+  assert.equal(result.slidesAddedAtStart, 1);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const comment = Object.keys(files).filter((k) => /^ppt\/comments\/comment\d+\.xml$/.test(k)).map((k) => strFromU8(files[k])).join('');
+  assert.match(comment, /because at 18 pt it would not fit/);
+  assert.match(result.reportHtml, /6 slides/);
+  assert.match(result.reportHtml, /Slide 6: Larger text/, 'original slide 5 is slide 6 in the copy');
+  assert.doesNotMatch(result.reportHtml, /Slide 5: Larger text/);
+});

@@ -162,7 +162,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
   const reportHtml = buildReport({
     fileName: names.fileName,
     outputName: names.outputName,
-    slideCount: pkg.slides.length,
+    slideCount: pkg.slides.length + slidesAddedAtStart,
+    slidesAddedAtStart,
     items,
     enabled: (id) => ctx.enabled(id),
     settings: ctx.settings,

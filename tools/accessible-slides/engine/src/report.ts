@@ -9,16 +9,17 @@ import type { Item } from './context.ts';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-function where(item: Item): string {
-  return item.slide === 0 ? 'Whole deck' : `Slide ${item.slide}`;
+/** Slide numbers as they are in the saved copy, which may start with an added review slide. */
+function where(item: Item, offset: number): string {
+  return item.slide === 0 ? 'Whole deck' : `Slide ${item.slide + offset}`;
 }
 
-function list(items: Item[], empty: string): string {
+function list(items: Item[], empty: string, offset: number): string {
   if (!items.length) return `<p>${escape(empty)}</p>`;
   return `<ul>${items
     .map((i) => {
       const check = CHECK_BY_ID[i.checkId];
-      return `<li><strong>${escape(where(i))}: ${escape(check.title)}</strong> (${escape(check.reference)}). ${escape(i.detail)}</li>`;
+      return `<li><strong>${escape(where(i, offset))}: ${escape(check.title)}</strong> (${escape(check.reference)}). ${escape(i.detail)}</li>`;
     })
     .join('')}</ul>`;
 }
@@ -27,12 +28,15 @@ export function buildReport(input: {
   fileName: string;
   outputName: string;
   slideCount: number;
+  /** Slides added at the start of the copy (the "Slides to review" slide). */
+  slidesAddedAtStart?: number;
   items: Item[];
   enabled: (id: Item['checkId']) => boolean;
   settings: Settings;
   date: string;
 }): string {
   const { items } = input;
+  const offset = input.slidesAddedAtStart ?? 0;
   const bySlide = (a: Item, b: Item) => a.slide - b.slide;
   const fixed = items.filter((i) => i.status === 'fixed').sort(bySlide);
   const review = items.filter((i) => i.status === 'needs-review' || i.status === 'flag').sort(bySlide);
@@ -63,7 +67,8 @@ export function buildReport(input: {
 <body>
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount === 1 ? '1 slide' : `${input.slideCount} slides`}. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+${offset ? '<p>Slide 1 of the copy is a “Slides to review” slide added by Accessible Slides. The slide numbers below are the numbers in the copy.</p>' : ''}
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
@@ -71,17 +76,17 @@ export function buildReport(input: {
 
 <h2>Still needs your review (${review.length})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
-${list(review, 'Nothing is waiting for review.')}
+${list(review, 'Nothing is waiting for review.', offset)}
 
 <h2>Changes applied (${fixed.length})</h2>
-${list(fixed, 'No changes were applied.')}
+${list(fixed, 'No changes were applied.', offset)}
 
 <h2>Changes you undid (${excluded.length})</h2>
-${list(excluded, 'You kept every change.')}
+${list(excluded, 'You kept every change.', offset)}
 
 <h2>Checks turned off (${off.length})</h2>
 ${off.length ? `<ul>${off.map((c) => `<li>${escape(c.title)} (${escape(c.reference)})</li>`).join('')}</ul>` : '<p>Every check was on.</p>'}
-${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, '')}` : ''}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, '', offset)}` : ''}
 ${off.some((c) => c.standard === 'wcag') ? '<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>' : ''}
 
 <h2>Settings used</h2>
