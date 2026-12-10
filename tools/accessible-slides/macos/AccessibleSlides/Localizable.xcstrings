@@ -450,6 +450,70 @@
         }
       }
     },
+    "%@ is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ملف PDF. فقد ملف PDF البنية التي يحتاجها هذا التطبيق لإجراء الإصلاحات، مثل عناوين الشرائح وترتيب القراءة. اختر بدلاً منه الملف الأصلي بتنسيق PowerPoint ‏(‎.pptx أو ‎.ppt) أو Keynote أو OpenDocument ‏(‎.odp)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ist eine PDF-Datei. Einer PDF-Datei fehlt die Struktur, die diese App zum Korrigieren braucht, etwa Folientitel und Lesereihenfolge. Wählen Sie stattdessen die Originaldatei in PowerPoint (.pptx oder .ppt), Keynote oder OpenDocument (.odp)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ es un PDF. Un PDF ha perdido la estructura que esta app necesita para corregir, como los títulos de las diapositivas y el orden de lectura. Elige en su lugar el archivo original de PowerPoint (.pptx o .ppt), Keynote u OpenDocument (.odp)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ est un PDF. Un PDF a perdu la structure dont cette app a besoin pour corriger, comme les titres des diapositives et l’ordre de lecture. Choisissez plutôt le fichier d’origine PowerPoint (.pptx ou .ppt), Keynote ou OpenDocument (.odp)."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ adalah PDF. PDF telah kehilangan struktur yang diperlukan app ini untuk memperbaiki, seperti judul slide dan urutan baca. Pilih file asli PowerPoint (.pptx atau .ppt), Keynote, atau OpenDocument (.odp) sebagai gantinya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は PDF です。PDF では、スライドのタイトルや読み上げ順序など、このアプリが修正に必要とする構造が失われています。代わりに元の PowerPoint（.pptx または .ppt）、Keynote、または OpenDocument（.odp）ファイルを選択してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ é um PDF. Um PDF perdeu a estrutura de que este app precisa para corrigir, como os títulos dos slides e a ordem de leitura. Em vez disso, escolha o arquivo original do PowerPoint (.pptx ou .ppt), Keynote ou OpenDocument (.odp)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ — файл PDF. В PDF утрачена структура, которая нужна этому приложению для исправлений, например заголовки слайдов и порядок чтения. Выберите вместо него исходный файл PowerPoint (.pptx или .ppt), Keynote или OpenDocument (.odp)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 是 PDF 文件。PDF 已丢失此 App 修复所需的结构，例如幻灯片标题和阅读顺序。请改为选择原始的 PowerPoint（.pptx 或 .ppt）、Keynote 或 OpenDocument（.odp）文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 是 PDF 檔案。PDF 已遺失此 App 修正所需的結構，例如投影片標題和閱讀順序。請改為選擇原始的 PowerPoint（.pptx 或 .ppt）、Keynote 或 OpenDocument（.odp）檔案。"
+          }
+        }
+      }
+    },
     "%@ is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here." : {
       "localizations" : {
         "zh-Hans" : {

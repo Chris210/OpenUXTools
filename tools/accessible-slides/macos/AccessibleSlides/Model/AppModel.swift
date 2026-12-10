@@ -219,13 +219,13 @@ final class AppModel {
     /// Types the Choose File panel lets you pick. PowerPoint (.pptx) is named
     /// by its system identifier as well as by extension, and any presentation
     /// can be picked so that the app can explain what to do with Keynote,
-    /// OpenDocument and old .ppt files rather than greying them out.
+    /// OpenDocument, old .ppt and PDF files rather than greying them out.
     static let openableTypes: [UTType] = {
         var types: [UTType] = [.presentation]
-        for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation"] {
+        for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation", "com.adobe.pdf"] {
             if let type = UTType(identifier) { types.append(type) }
         }
-        for ext in ["pptx", "ppt", "key", "odp"] {
+        for ext in ["pptx", "ppt", "key", "odp", "pdf"] {
             if let type = UTType(filenameExtension: ext) { types.append(type) }
         }
         return types
@@ -249,6 +249,11 @@ final class AppModel {
             return
         case "ppt", "odp":
             Task { await convertAndLoad(url) }
+            return
+        case "pdf":
+            // A PDF has lost the slide structure (titles, reading order, alt
+            // text) that the checks depend on, so ask for the original deck.
+            fail(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
             return
         case "pptx":
             break
