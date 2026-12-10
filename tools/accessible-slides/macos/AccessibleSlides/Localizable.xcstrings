@@ -514,6 +514,70 @@
         }
       }
     },
+    "%@ is a WPS Presentation file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in WPS Office, save it as PowerPoint (.pptx), then choose the new file here." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 是 WPS 演示文件。要在此处打开，请从 libreoffice.org 安装免费的 LibreOffice。或者，在 WPS Office 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 是 WPS 簡報檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或者，在 WPS Office 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ es un archivo de WPS Presentation. Para abrirlo aquí, instala LibreOffice, que es gratuito, desde libreoffice.org. O bien, en WPS Office, guárdalo como PowerPoint (.pptx) y después elige aquí el nuevo archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ est un fichier WPS Presentation. Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans WPS Office, enregistrez-le au format PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ist eine WPS Presentation-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in WPS Office als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ é um arquivo do WPS Presentation. Para abri-lo aqui, instale o LibreOffice, que é gratuito, em libreoffice.org. Ou, no WPS Office, salve-o como PowerPoint (.pptx) e, depois, escolha aqui o novo arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ — файл WPS Presentation. Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или сохраните его в WPS Office как PowerPoint (.pptx), затем выберите здесь новый файл."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は WPS Presentation ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または、WPS Office で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ adalah file WPS Presentation. Untuk membukanya di sini, instal LibreOffice, yang gratis, dari libreoffice.org. Atau, di WPS Office, simpan sebagai PowerPoint (.pptx), lalu pilih file baru di sini."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ملف WPS Presentation. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو احفظه في WPS Office بتنسيق PowerPoint ‏(‎.pptx)، ثم اختر الملف الجديد هنا."
+          }
+        }
+      }
+    },
     "%@ is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here." : {
       "localizations" : {
         "zh-Hans" : {
@@ -11084,66 +11148,66 @@
         }
       }
     },
-    "PowerPoint (.pptx or .ppt) or OpenDocument (.odp). Opening .ppt and .odp files needs LibreOffice, which is free. For Keynote files, export to PowerPoint first." : {
+    "PowerPoint (.pptx or .ppt), OpenDocument (.odp) or WPS (.dps). Opening .ppt, .odp and .dps files needs LibreOffice, which is free. For Keynote files, export to PowerPoint first." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint（.pptx 或 .ppt）或 OpenDocument (.odp)。打开 .ppt 和 .odp 文件需要免费的 LibreOffice。对于 Keynote 文件，请先导出为 PowerPoint。"
+            "value" : "PowerPoint（.pptx 或 .ppt）、OpenDocument (.odp) 或 WPS (.dps)。打开 .ppt、.odp 和 .dps 文件需要免费的 LibreOffice。对于 Keynote 文件，请先导出为 PowerPoint。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint（.pptx 或 .ppt）或 OpenDocument (.odp)。打開 .ppt 和 .odp 檔案需要免費的 LibreOffice。若是 Keynote 檔案，請先輸出為 PowerPoint。"
+            "value" : "PowerPoint（.pptx 或 .ppt）、OpenDocument (.odp) 或 WPS (.dps)。打開 .ppt、.odp 和 .dps 檔案需要免費的 LibreOffice。若是 Keynote 檔案，請先輸出為 PowerPoint。"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx o .ppt) u OpenDocument (.odp). Para abrir archivos .ppt y .odp se necesita LibreOffice, que es gratuito. Para archivos de Keynote, expórtalos primero a PowerPoint."
+            "value" : "PowerPoint (.pptx o .ppt), OpenDocument (.odp) o WPS (.dps). Para abrir archivos .ppt, .odp y .dps se necesita LibreOffice, que es gratuito. Para archivos de Keynote, expórtalos primero a PowerPoint."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx ou .ppt) ou OpenDocument (.odp). L’ouverture des fichiers .ppt et .odp nécessite LibreOffice, qui est gratuit. Pour les fichiers Keynote, exportez-les d’abord vers PowerPoint."
+            "value" : "PowerPoint (.pptx ou .ppt), OpenDocument (.odp) ou WPS (.dps). L’ouverture des fichiers .ppt, .odp et .dps nécessite LibreOffice, qui est gratuit. Pour les fichiers Keynote, exportez-les d’abord vers PowerPoint."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx oder .ppt) oder OpenDocument (.odp). Zum Öffnen von .ppt- und .odp-Dateien wird LibreOffice benötigt, das kostenlos ist. Keynote-Dateien zuerst nach PowerPoint exportieren."
+            "value" : "PowerPoint (.pptx oder .ppt), OpenDocument (.odp) oder WPS (.dps). Zum Öffnen von .ppt-, .odp- und .dps-Dateien wird LibreOffice benötigt, das kostenlos ist. Keynote-Dateien zuerst nach PowerPoint exportieren."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx ou .ppt) ou OpenDocument (.odp). Para abrir arquivos .ppt e .odp é preciso o LibreOffice, que é gratuito. Para arquivos do Keynote, exporte primeiro para PowerPoint."
+            "value" : "PowerPoint (.pptx ou .ppt), OpenDocument (.odp) ou WPS (.dps). Para abrir arquivos .ppt, .odp e .dps é preciso o LibreOffice, que é gratuito. Para arquivos do Keynote, exporte primeiro para PowerPoint."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx или .ppt) или OpenDocument (.odp). Для открытия файлов .ppt и .odp нужен бесплатный LibreOffice. Файлы Keynote сначала экспортируйте в PowerPoint."
+            "value" : "PowerPoint (.pptx или .ppt), OpenDocument (.odp) или WPS (.dps). Для открытия файлов .ppt, .odp и .dps нужен бесплатный LibreOffice. Файлы Keynote сначала экспортируйте в PowerPoint."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint（.pptx または .ppt）または OpenDocument (.odp)。.ppt と .odp のファイルを開くには無料の LibreOffice が必要です。Keynote のファイルは、先に PowerPoint に書き出してください。"
+            "value" : "PowerPoint（.pptx または .ppt）、OpenDocument (.odp)、または WPS (.dps)。.ppt、.odp、.dps のファイルを開くには無料の LibreOffice が必要です。Keynote のファイルは、先に PowerPoint に書き出してください。"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (.pptx atau .ppt) atau OpenDocument (.odp). Membuka file .ppt dan .odp memerlukan LibreOffice, yang gratis. Untuk file Keynote, ekspor ke PowerPoint terlebih dahulu."
+            "value" : "PowerPoint (.pptx atau .ppt), OpenDocument (.odp), atau WPS (.dps). Membuka file .ppt, .odp, dan .dps memerlukan LibreOffice, yang gratis. Untuk file Keynote, ekspor ke PowerPoint terlebih dahulu."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو OpenDocument (‎.odp). يحتاج فتح ملفات ‎.ppt و‎.odp إلى LibreOffice، وهو مجاني. بالنسبة إلى ملفات Keynote، صدّرها إلى PowerPoint أولًا."
+            "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو OpenDocument (‎.odp) أو WPS (‎.dps). يحتاج فتح ملفات ‎.ppt و‎.odp و‎.dps إلى LibreOffice، وهو مجاني. بالنسبة إلى ملفات Keynote، صدّرها إلى PowerPoint أولًا."
           }
         }
       }
@@ -15500,66 +15564,66 @@
         }
       }
     },
-    "This beta reads PowerPoint (.pptx and .ppt) and OpenDocument (.odp) files. Old .ppt and .odp files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. For Keynote files, choose File > Export To > PowerPoint in Keynote." : {
+    "This beta reads PowerPoint (.pptx and .ppt), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. Fixed files are saved as .pptx, which WPS Office opens. For Keynote files, choose File > Export To > PowerPoint in Keynote." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此测试版读取 PowerPoint（.pptx 和 .ppt）和 OpenDocument (.odp) 文件。旧版 .ppt 和 .odp 文件会在这台 Mac 上用 LibreOffice 转换为 .pptx。LibreOffice 免费，需要另行安装。对于 Keynote 文件，请在 Keynote 中选取“文件”>“导出为”>“PowerPoint”。"
+            "value" : "此测试版读取 PowerPoint（.pptx 和 .ppt）、OpenDocument (.odp) 和 WPS 演示（.dps 和 .dpt）文件。旧版 .ppt、.odp 和 WPS 文件会在这台 Mac 上用 LibreOffice 转换为 .pptx。LibreOffice 免费，需要另行安装。修复后的文件存储为 .pptx，WPS Office 可以打开。对于 Keynote 文件，请在 Keynote 中选取“文件”>“导出为”>“PowerPoint”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此測試版讀取 PowerPoint（.pptx 和 .ppt）和 OpenDocument (.odp) 檔案。舊版 .ppt 和 .odp 檔案會在這台 Mac 上用 LibreOffice 轉換為 .pptx。LibreOffice 免費，需要另外安裝。若是 Keynote 檔案，請在 Keynote 中選擇「檔案」>「輸出為」>「PowerPoint」。"
+            "value" : "此測試版讀取 PowerPoint（.pptx 和 .ppt）、OpenDocument (.odp) 和 WPS 簡報（.dps 和 .dpt）檔案。舊版 .ppt、.odp 和 WPS 檔案會在這台 Mac 上用 LibreOffice 轉換為 .pptx。LibreOffice 免費，需要另外安裝。修正後的檔案會儲存為 .pptx，WPS Office 可以打開。若是 Keynote 檔案，請在 Keynote 中選擇「檔案」>「輸出為」>「PowerPoint」。"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta beta lee archivos de PowerPoint (.pptx y .ppt) y OpenDocument (.odp). Los archivos .ppt y .odp se convierten a .pptx en este Mac con LibreOffice, que es gratuito y debe instalarse por separado. Para archivos de Keynote, elige Archivo > Exportar a > PowerPoint en Keynote."
+            "value" : "Esta beta lee archivos de PowerPoint (.pptx y .ppt), OpenDocument (.odp) y WPS Presentation (.dps y .dpt). Los archivos .ppt, .odp y de WPS se convierten a .pptx en este Mac con LibreOffice, que es gratuito y debe instalarse por separado. Los archivos corregidos se guardan como .pptx, que WPS Office puede abrir. Para archivos de Keynote, elige Archivo > Exportar a > PowerPoint en Keynote."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx et .ppt) et OpenDocument (.odp). Les fichiers .ppt et .odp sont convertis en .pptx sur ce Mac avec LibreOffice, qui est gratuit et doit être installé séparément. Pour les fichiers Keynote, choisissez Fichier > Exporter vers > PowerPoint dans Keynote."
+            "value" : "Cette bêta lit les fichiers PowerPoint (.pptx et .ppt), OpenDocument (.odp) et WPS Presentation (.dps et .dpt). Les fichiers .ppt, .odp et WPS sont convertis en .pptx sur ce Mac avec LibreOffice, qui est gratuit et doit être installé séparément. Les fichiers corrigés sont enregistrés au format .pptx, que WPS Office sait ouvrir. Pour les fichiers Keynote, choisissez Fichier > Exporter vers > PowerPoint dans Keynote."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx und .ppt) und OpenDocument-Dateien (.odp). .ppt- und .odp-Dateien werden auf diesem Mac mit LibreOffice in .pptx umgewandelt; LibreOffice ist kostenlos und muss separat installiert werden. Wählen Sie für Keynote-Dateien in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“."
+            "value" : "Diese Beta liest PowerPoint-Dateien (.pptx und .ppt), OpenDocument-Dateien (.odp) und WPS Presentation-Dateien (.dps und .dpt). .ppt-, .odp- und WPS-Dateien werden auf diesem Mac mit LibreOffice in .pptx umgewandelt; LibreOffice ist kostenlos und muss separat installiert werden. Korrigierte Dateien werden als .pptx gesichert, das WPS Office öffnen kann. Wählen Sie für Keynote-Dateien in Keynote „Ablage“ > „Exportieren“ > „PowerPoint“."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx e .ppt) e OpenDocument (.odp). Arquivos .ppt e .odp são convertidos para .pptx neste Mac com o LibreOffice, que é gratuito e precisa ser instalado separadamente. Para arquivos do Keynote, escolha Arquivo > Exportar para > PowerPoint no Keynote."
+            "value" : "Esta versão beta lê arquivos do PowerPoint (.pptx e .ppt), OpenDocument (.odp) e WPS Presentation (.dps e .dpt). Arquivos .ppt, .odp e do WPS são convertidos para .pptx neste Mac com o LibreOffice, que é gratuito e precisa ser instalado separadamente. Os arquivos corrigidos são salvos como .pptx, que o WPS Office abre. Para arquivos do Keynote, escolha Arquivo > Exportar para > PowerPoint no Keynote."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx и .ppt) и OpenDocument (.odp). Файлы .ppt и .odp преобразуются в .pptx на этом Mac с помощью LibreOffice — бесплатной программы, которую нужно установить отдельно. Для файлов Keynote выберите в Keynote «Файл» > «Экспортировать в» > «PowerPoint»."
+            "value" : "Эта бета-версия читает файлы PowerPoint (.pptx и .ppt), OpenDocument (.odp) и WPS Presentation (.dps и .dpt). Файлы .ppt, .odp и WPS преобразуются в .pptx на этом Mac с помощью LibreOffice — бесплатной программы, которую нужно установить отдельно. Исправленные файлы сохраняются в формате .pptx, который открывает WPS Office. Для файлов Keynote выберите в Keynote «Файл» > «Экспортировать в» > «PowerPoint»."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このベータ版は PowerPoint（.pptx と .ppt）と OpenDocument (.odp) のファイルを読み込みます。.ppt と .odp のファイルは、この Mac 上で LibreOffice により .pptx に変換されます。LibreOffice は無料で、別途インストールが必要です。Keynote のファイルは、Keynote で「ファイル」>「書き出す」>「PowerPoint」を選択してください。"
+            "value" : "このベータ版は PowerPoint（.pptx と .ppt）、OpenDocument (.odp)、WPS Presentation（.dps と .dpt）のファイルを読み込みます。.ppt、.odp、WPS のファイルは、この Mac 上で LibreOffice により .pptx に変換されます。LibreOffice は無料で、別途インストールが必要です。修正したファイルは WPS Office でも開ける .pptx で保存されます。Keynote のファイルは、Keynote で「ファイル」>「書き出す」>「PowerPoint」を選択してください。"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Versi beta ini membaca file PowerPoint (.pptx dan .ppt) dan OpenDocument (.odp). File .ppt dan .odp dikonversi ke .pptx di Mac ini dengan LibreOffice, yang gratis dan harus diinstal terpisah. Untuk file Keynote, pilih File > Ekspor Ke > PowerPoint di Keynote."
+            "value" : "Versi beta ini membaca file PowerPoint (.pptx dan .ppt), OpenDocument (.odp), dan WPS Presentation (.dps dan .dpt). File .ppt, .odp, dan WPS dikonversi ke .pptx di Mac ini dengan LibreOffice, yang gratis dan harus diinstal terpisah. File yang sudah diperbaiki disimpan sebagai .pptx, yang bisa dibuka WPS Office. Untuk file Keynote, pilih File > Ekspor Ke > PowerPoint di Keynote."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وOpenDocument (‎.odp). تُحوَّل ملفات ‎.ppt و‎.odp إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. بالنسبة إلى ملفات Keynote، اختر ملف > تصدير إلى > PowerPoint في Keynote."
+            "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وOpenDocument (‎.odp) وWPS Presentation (‎.dps و‎.dpt). تُحوَّل ملفات ‎.ppt و‎.odp وWPS إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. تُحفظ الملفات المُصلَحة بتنسيق ‎.pptx الذي يفتحه WPS Office. بالنسبة إلى ملفات Keynote، اختر ملف > تصدير إلى > PowerPoint في Keynote."
           }
         }
       }

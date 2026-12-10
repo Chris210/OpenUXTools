@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Saves the accessible copy as tagged PDF or OpenDocument (.odp), and opens
-// old PowerPoint (.ppt) and OpenDocument (.odp) files by converting them to
+// old PowerPoint (.ppt), OpenDocument (.odp) and WPS (.dps, .dpt) files by converting them to
 // .pptx, using
 // LibreOffice, which is free and open source. macOS cannot turn a PowerPoint
 // file into a tagged PDF by itself. LibreOffice runs on this Mac only, with
@@ -59,12 +59,16 @@ enum OfficeConverter {
         }
     }
 
-    /// Turns an old PowerPoint file (.ppt) or an OpenDocument presentation
-    /// (.odp) into a .pptx copy in a private temporary folder. The original
+    /// Turns an old PowerPoint file (.ppt), an OpenDocument presentation
+    /// (.odp) or a WPS Presentation file (.dps, .dpt; LibreOffice reads these
+    /// with its PowerPoint 97 filter, ignoring WPS-only extras) into a .pptx copy in a private temporary folder. The original
     /// is only read, never changed.
     static func convertToPowerPoint(_ input: URL) async throws -> URL {
         let name = input.lastPathComponent
         guard sofficeURL != nil else {
+            if ["dps", "dpt"].contains(input.pathExtension.lowercased()) {
+                throw ConversionError(message: String(localized: "\(name) is a WPS Presentation file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in WPS Office, save it as PowerPoint (.pptx), then choose the new file here."))
+            }
             if input.pathExtension.lowercased() == "odp" {
                 throw ConversionError(message: String(localized: "\(name) is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here."))
             }
