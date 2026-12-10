@@ -6,11 +6,11 @@ import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } fro
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, paragraphText, runs, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runStyle, textBackground } from './style.ts';
+import { bestTextColour, blend, contrast, isLargeText, levelChain, resolveColour, runStyle, textBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
-import { estimateText, inGroup, setShapeBox, shapeBox } from './geometry.ts';
+import { estimateText, inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
 
@@ -47,11 +47,11 @@ const isTableShape = (s: ShapeInfo) => s.kind === 'graphicFrame';
 
 /**
  * Text boxes whose growth keepTextOnSlide can measure and correct: plain
- * shapes, not in a group (group coordinates are scaled), with a known
- * position. Fixes that make text take more room (larger text, wider line
+ * shapes, not in a group (group coordinates are scaled), upright (not
+ * rotated or vertical), with a known position. Fixes that make text take more room (larger text, wider line
  * spacing) only change these, so nothing can be pushed off the slide.
  */
-const canGrowSafely = (slide: Slide) => (s: ShapeInfo) => s.kind === 'sp' && !inGroup(s.el) && shapeBox(s, slide) !== null;
+const canGrowSafely = (slide: Slide) => (s: ShapeInfo) => s.kind === 'sp' && !inGroup(s.el) && isUpright(s) && shapeBox(s, slide) !== null;
 
 /** First value of a paragraph property found on the paragraph or its inherited styles. */
 function inheritedParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, read: (pPr: Element) => string | null): string | null {
@@ -70,7 +70,19 @@ function inheritedParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragr
 
 // --- Dyslexia-friendly font -------------------------------------------------
 
-const SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji)$/i;
+/**
+ * Fonts whose glyphs are symbols or icons rather than letters. Replacing them
+ * turns each icon into an empty box or a wrong letter, so they are kept.
+ */
+const SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji|segoe (mdl2 assets|fluent icons)|zapf ?dingbats( itc)?|itc zapf dingbats|bookshelf symbol 7|ms reference specialty|ms outlook|symbol mt|sf pro icons|font ?awesome.*|fontawesome.*|material (icons|symbols).*|glyphicons.*|ionicons|icomoon|dashicons|octicons|remixicon|bootstrap-icons|feather)$/i;
+
+/** True when every character is in a Private Use Area, where icon fonts keep their icons. */
+const ICONS_ONLY = /^[\s\u{E000}-\u{F8FF}\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]+$/u;
+const isIconRun = (latin: Element) => {
+  const run = latin.parentNode?.parentNode as Element | null;
+  const t = run ? (kid(run, NS.a, 't')?.textContent ?? '') : '';
+  return t.trim() !== '' && ICONS_ONLY.test(t);
+};
 
 export function checkFont(ctx: Context): void {
   const font = ctx.settings.font;
@@ -114,7 +126,7 @@ export function checkFont(ctx: Context): void {
   }
 
   for (const slide of ctx.pkg.slides) {
-    const targets = desc(slide.doc, NS.a, 'latin').filter(replaceable);
+    const targets = desc(slide.doc, NS.a, 'latin').filter((latin) => replaceable(latin) && !isIconRun(latin));
     if (!targets.length) continue;
     const faces = [...new Set(targets.map((t) => t.getAttribute('typeface')))];
     if (ctx.report('dyslexia-font', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} set in ${faces.slice(0, 3).join(', ')}.` })) {
@@ -151,7 +163,7 @@ export function checkTextSize(ctx: Context): void {
       if (words > ctx.settings.busySlideWords) notes.push('Check that the text still fits once it is larger.');
     }
     if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
-    if (unmeasured.length) notes.push(`Text in a group, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
+    if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
     if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
     if (ctx.report('larger-text', slide.number, {
       count: small.length + inTables.length + unmeasured.length + inFooters.length,
@@ -191,7 +203,7 @@ export function checkLineSpacing(ctx: Context): void {
     const fixable = tight.filter(({ shape }) => safe(shape));
     const skipped = tight.length - fixable.length;
     const detail = `${plural(tight.length, 'paragraph')} with line spacing below 1.5.` +
-      (skipped ? ` ${skipped === 1 ? '1 is' : `${skipped} are`} in a group or a box with no known position, so ${skipped === 1 ? 'it is' : 'they are'} not changed automatically; check ${skipped === 1 ? 'it' : 'them'} in PowerPoint.` : '');
+      (skipped ? ` ${skipped === 1 ? '1 is' : `${skipped} are`} in a group, a rotated or vertical box, or a box with no known position, so ${skipped === 1 ? 'it is' : 'they are'} not changed automatically; check ${skipped === 1 ? 'it' : 'them'} in PowerPoint.` : '');
     if (ctx.report('line-spacing', slide.number, { count: tight.length, severity: 'suggestion', canFix: fixable.length > 0, detail })) {
       for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
       ctx.pkg.touch(slide.path);
@@ -506,8 +518,10 @@ export function checkTextContrast(ctx: Context): void {
       const background = textBackground(body, shape, slide);
       if (background.kind !== 'solid') continue;
       const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
-      const colour = hyperlinkColour(run, slide) ?? style.colour;
-      if (!colour) continue;
+      const own = hyperlinkColour(run, slide) ?? style.colour;
+      if (!own) continue;
+      // See-through text looks like its colour blended with what is behind.
+      const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
       const ratio = contrast(colour, background.rgb);
       const needed = isLargeText(style) ? 3 : 4.5;
       if (ratio < needed) failures.push({ run, background: background.rgb, ratio });
@@ -562,7 +576,7 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
   for (const slide of ctx.pkg.slides) {
     const list: TextSnapshot[] = [];
     for (const { body, shape } of textBodies(slide.doc)) {
-      if (shape.kind !== 'sp') continue;
+      if (shape.kind !== 'sp' || !isUpright(shape)) continue;
       const box = shapeBox(shape, slide);
       if (!box) continue;
       const sizes = new Map<Element, string | null>();
@@ -610,6 +624,12 @@ function restoreSpacing(snap: TextSnapshot): void {
 /** True when a fix changed the size of any run in this text. */
 function wasEnlarged(snap: TextSnapshot): boolean {
   return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, 'rPr')?.getAttribute('sz') ?? null) !== sz);
+}
+
+/** True when a fix changed the line spacing of any paragraph in this text. */
+function spacingChanged(snap: TextSnapshot): boolean {
+  const value = (lnSpc: Element | null | undefined) => (lnSpc ? `${kids(lnSpc, NS.a).map((k) => `${k.localName}=${k.getAttribute('val')}`).join()}` : '');
+  return [...snap.spacing].some(([paragraph, original]) => value(path(paragraph, NS.a, 'pPr', 'lnSpc')) !== value(original));
 }
 
 /** Returns the original slide numbers that were given a comment. */
@@ -675,8 +695,13 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
           : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
       addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
     }
+    const snaps = snapshots.get(slide) ?? [];
     for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === 'larger-text' || i.checkId === 'line-spacing'))) {
       if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.';
+      // When every change of this kind on the slide was given back, nothing
+      // changed: the item is listed for the person, not counted as a change.
+      const stillChanged = item.checkId === 'larger-text' ? snaps.some(wasEnlarged) : snaps.some(spacingChanged);
+      if (!stillChanged && (item.status === 'fixed' || item.status === 'needs-review')) item.status = 'flag';
     }
   }
   return flagged;
