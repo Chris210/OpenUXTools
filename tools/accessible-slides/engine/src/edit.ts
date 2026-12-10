@@ -112,7 +112,8 @@ export function setBodyText(txBody: Element, text: string, lang: string): void {
   const p = make(doc, NS.a, 'a:p');
   if (keepPPr) p.appendChild(keepPPr);
   const r = make(doc, NS.a, 'a:r');
-  r.appendChild(make(doc, NS.a, 'a:rPr', { lang, dirty: '0' }));
+  // An empty lang leaves the run to inherit, rather than marking it wrongly.
+  r.appendChild(make(doc, NS.a, 'a:rPr', lang ? { lang, dirty: '0' } : { dirty: '0' }));
   const t = make(doc, NS.a, 'a:t');
   t.appendChild(doc.createTextNode(text));
   r.appendChild(t);

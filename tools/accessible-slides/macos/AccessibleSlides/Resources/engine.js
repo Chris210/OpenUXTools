@@ -163,7 +163,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "wcag",
 			group: "Understandable",
 			title: "Language",
-			description: "Sets the language on text that has none, so screen readers pronounce it correctly. Text already marked in another language is kept.",
+			description: "Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.",
 			reference: "SC 3.1.1 and 3.1.2 Language · A, AA",
 			behaviour: "auto",
 			defaultOn: true
@@ -285,8 +285,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	var DEFAULT_SETTINGS = {
 		font: "Atkinson Hyperlegible Next",
 		minimumPointSize: 24,
-		busySlideWords: 40,
-		language: "en-GB"
+		busySlideWords: 40
 	};
 	/**
 	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
@@ -9200,7 +9199,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 <li>Font: ${escape$1(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words (a default chosen for this tool, not a published threshold).</li>
-<li>Language: ${escape$1(input.settings.language)}.</li>
+<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -10137,10 +10136,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const p = make(doc, NS.a, "a:p");
 		if (keepPPr) p.appendChild(keepPPr);
 		const r = make(doc, NS.a, "a:r");
-		r.appendChild(make(doc, NS.a, "a:rPr", {
+		r.appendChild(make(doc, NS.a, "a:rPr", lang ? {
 			lang,
 			dirty: "0"
-		}));
+		} : { dirty: "0" }));
 		const t = make(doc, NS.a, "a:t");
 		t.appendChild(doc.createTextNode(text));
 		r.appendChild(t);
@@ -10474,39 +10473,77 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
+	/**
+	* Keeps every language the deck already uses. Text with no language takes
+	* the language of the text around it (its paragraph, then its text box, then
+	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
+	* one language. Where it uses several, nothing is guessed: the slide is
+	* listed for review instead. No language is ever imposed from outside the deck.
+	*/
 	function checkLanguage(ctx) {
-		const lang = ctx.settings.language;
-		const primary = lang.split("-")[0].toLowerCase();
-		for (const slide of ctx.pkg.slides) {
-			const missing = [];
-			const other = /* @__PURE__ */ new Set();
-			for (const { run } of slideRuns(slide)) {
-				const value = kid(run, NS.a, "rPr")?.getAttribute("lang");
-				if (!value) {
-					if (runText(run).trim()) missing.push(run);
-				} else if (value.split("-")[0].toLowerCase() !== primary) other.add(value);
-			}
-			if (!missing.length) continue;
-			const otherNote = other.size ? ` Text marked as ${[...other].join(", ")} is kept; check it is right.` : "";
-			if (ctx.report("language", slide.number, {
-				count: missing.length,
-				severity: "fail",
-				detail: `${plural(missing.length, "text run")} with no language. Language to use: ${lang}.${otherNote}`
-			})) {
-				for (const run of missing) ensureRunProps(run).setAttribute("lang", lang);
-				ctx.pkg.touch(slide.path);
-			}
-		}
+		const tagsOf = (els) => els.map((el) => el?.getAttribute("lang") || "").filter(Boolean);
+		/** The one language used, '' when none is, or null when there are several. */
+		const only = (tags) => {
+			const distinct = new Set(tags);
+			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
+		};
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
+		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
 		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
-		if (defaults) {
-			const missing = kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((def) => !!def && !def.getAttribute("lang"));
+		const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((d) => !!d) : [];
+		const defaultLanguage = only(tagsOf(defaultDefs));
+		ctx.pkg.slides.forEach((slide, index) => {
+			const all = runsBySlide[index];
+			const rPr = (run) => kid(run, NS.a, "rPr");
+			const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
+			const resolved = [];
+			let unresolved = 0;
+			for (const { run, paragraph, body } of all) {
+				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
+				const levels = [
+					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => slideLanguage,
+					() => deckLanguage,
+					() => defaultLanguage
+				];
+				let lang = "";
+				for (const level of levels) {
+					lang = level();
+					if (lang !== "") break;
+				}
+				if (lang) resolved.push({
+					run,
+					lang
+				});
+				else unresolved++;
+			}
+			const count = resolved.length + unresolved;
+			if (!count) return;
+			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
+			const parts = [];
+			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
+			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
+			if (ctx.report("language", slide.number, {
+				count,
+				severity: unresolved ? "review" : "fail",
+				canFix: resolved.length > 0,
+				detail: parts.join(" ")
+			}) && resolved.length) {
+				for (const { run, lang } of resolved) ensureRunProps(run).setAttribute("lang", lang);
+				ctx.pkg.touch(slide.path);
+			}
+		});
+		if (deckLanguage) {
+			const missing = defaultDefs.filter((def) => !def.getAttribute("lang"));
 			if (missing.length && ctx.report("language", 0, {
 				count: 1,
 				severity: "fail",
-				detail: `The deck has no default language. Language to use: ${lang}.`
+				detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.`
 			})) {
-				for (const def of missing) def.setAttribute("lang", lang);
+				for (const def of missing) def.setAttribute("lang", deckLanguage);
 				ctx.pkg.touch("ppt/presentation.xml");
 			}
 		}
@@ -10797,6 +10834,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return `Slide ${slide.number}`;
 	}
 	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
+	function mainLanguage(ctx, slide) {
+		const commonest = (docs) => {
+			const counts = /* @__PURE__ */ new Map();
+			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
+				if (shape.name === "Slide number (Accessible Slides)") continue;
+				for (const rPr of desc(shape.el, NS.a, "rPr")) {
+					const lang = rPr.getAttribute("lang");
+					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+				}
+			}
+			return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+		};
+		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
+		const fallback = defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "";
+		return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
 		for (const slide of ctx.pkg.slides) {
@@ -10828,7 +10882,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) continue;
 			if (shape) {
 				const body = kid(shape.el, NS.p, "txBody");
-				if (body) setBodyText(body, text, ctx.settings.language);
+				if (body) setBodyText(body, text, mainLanguage(ctx, slide));
 			} else insertHiddenTitle(ctx, slide, text);
 			ctx.pkg.touch(slide.path);
 		}
@@ -10841,7 +10895,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
 		const fragment = slide.doc.importNode(parseFragment(xml), true);
 		const body = kid(fragment, NS.p, "txBody");
-		setBodyText(body, text, ctx.settings.language);
+		setBodyText(body, text, mainLanguage(ctx, slide));
 		const bodyPr = kid(body, NS.a, "bodyPr");
 		bodyPr.setAttribute("anchor", "b");
 		bodyPr.setAttribute("wrap", "square");
@@ -10866,9 +10920,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* exception, as before: it always goes first.
 	*/
 	function checkReadingOrder(ctx) {
-		const rtl = RTL_LANGUAGES.test(ctx.settings.language);
 		const rowTolerance = ctx.pkg.slideHeight * .05;
 		for (const slide of ctx.pkg.slides) {
+			const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
 			const content = kids(tree).filter((k) => k.nodeType === 1 && ![

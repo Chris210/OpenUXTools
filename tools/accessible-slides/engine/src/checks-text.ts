@@ -354,37 +354,69 @@ export function checkTypedBullets(ctx: Context): void {
 
 // --- Language ----------------------------------------------------------------------------
 
+/**
+ * Keeps every language the deck already uses. Text with no language takes
+ * the language of the text around it (its paragraph, then its text box, then
+ * its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
+ * one language. Where it uses several, nothing is guessed: the slide is
+ * listed for review instead. No language is ever imposed from outside the deck.
+ */
 export function checkLanguage(ctx: Context): void {
-  const lang = ctx.settings.language;
-  const primary = lang.split('-')[0]!.toLowerCase();
-  for (const slide of ctx.pkg.slides) {
-    const missing: Element[] = [];
-    const other = new Set<string>();
-    for (const { run } of slideRuns(slide)) {
-      const rPr = kid(run, NS.a, 'rPr');
-      const value = rPr?.getAttribute('lang');
-      if (!value) {
-        if (runText(run).trim()) missing.push(run);
-      } else if (value.split('-')[0]!.toLowerCase() !== primary) {
-        other.add(value);
-      }
-    }
-    if (!missing.length) continue;
-    const otherNote = other.size ? ` Text marked as ${[...other].join(', ')} is kept; check it is right.` : '';
-    if (ctx.report('language', slide.number, { count: missing.length, severity: 'fail', detail: `${plural(missing.length, 'text run')} with no language. Language to use: ${lang}.${otherNote}` })) {
-      for (const run of missing) ensureRunProps(run).setAttribute('lang', lang);
-      ctx.pkg.touch(slide.path);
-    }
-  }
-  // Default language for new text in the deck.
+  const tagsOf = (els: (Element | null | undefined)[]) => els.map((el) => el?.getAttribute('lang') || '').filter(Boolean);
+  /** The one language used, '' when none is, or null when there are several. */
+  const only = (tags: string[]): string | null => {
+    const distinct = new Set(tags);
+    return distinct.size === 0 ? '' : distinct.size === 1 ? [...distinct][0]! : null;
+  };
+  // Slide numbers the app added are English whatever the deck, so they never decide a language.
+  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+  const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '').filter(Boolean);
+  const deckLanguage = only(deckTags);
+  // What PowerPoint itself falls back to: the deck's default text style.
   const pres = ctx.presentation;
   const defaults = pres ? path(pres.documentElement, NS.p, 'defaultTextStyle') : null;
-  if (defaults) {
-    const missing = kids(defaults, NS.a)
-      .map((lvl) => kid(lvl, NS.a, 'defRPr'))
-      .filter((def): def is Element => !!def && !def.getAttribute('lang'));
-    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The deck has no default language. Language to use: ${lang}.` })) {
-      for (const def of missing) def.setAttribute('lang', lang);
+  const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, 'defRPr')).filter((d): d is Element => !!d) : [];
+  const defaultLanguage = only(tagsOf(defaultDefs));
+  ctx.pkg.slides.forEach((slide, index) => {
+    const all = runsBySlide[index]!;
+    const rPr = (run: Element) => kid(run, NS.a, 'rPr');
+    const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
+    const resolved: { run: Element; lang: string }[] = [];
+    let unresolved = 0;
+    for (const { run, paragraph, body } of all) {
+      if (rPr(run)?.getAttribute('lang') || !runText(run).trim()) continue;
+      const levels = [
+        () => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, 'endParaRPr')])),
+        () => only(tagsOf(kids(body, NS.a, 'p').flatMap((p) => runs(p).map(rPr)))),
+        () => slideLanguage,
+        () => deckLanguage,
+        () => defaultLanguage,
+      ];
+      let lang: string | null = '';
+      for (const level of levels) {
+        lang = level();
+        if (lang !== '') break; // found one language, or found several
+      }
+      if (lang) resolved.push({ run, lang });
+      else unresolved++;
+    }
+    const count = resolved.length + unresolved;
+    if (!count) return;
+    const languages = [...new Set(resolved.map((r) => r.lang))].join(', ');
+    const parts: string[] = [];
+    if (resolved.length) parts.push(`${plural(resolved.length, 'text run')} with no language, given the language of the text around it (${languages}).`);
+    if (unresolved) parts.push(`${plural(unresolved, 'text run')} with no language where the text around it uses ${deckTags.length ? 'several languages' : 'no language'}. Set the language yourself in PowerPoint or Keynote.`);
+    const fix = ctx.report('language', slide.number, { count, severity: unresolved ? 'review' : 'fail', canFix: resolved.length > 0, detail: parts.join(' ') });
+    if (fix && resolved.length) {
+      for (const { run, lang } of resolved) ensureRunProps(run).setAttribute('lang', lang);
+      ctx.pkg.touch(slide.path);
+    }
+  });
+  // Default language for new text in the deck: set only when the deck uses one language.
+  if (deckLanguage) {
+    const missing = defaultDefs.filter((def) => !def.getAttribute('lang'));
+    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.` })) {
+      for (const def of missing) def.setAttribute('lang', deckLanguage);
       ctx.pkg.touch('ppt/presentation.xml');
     }
   }

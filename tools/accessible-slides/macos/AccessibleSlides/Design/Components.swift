@@ -327,9 +327,6 @@ struct DropZone: View {
                 .readableWidth()
                 .accessibilityElement(children: .combine)
             }
-            Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
-                .ouxFont(.body)
-                .foregroundStyle(OUX.textMuted)
             HStack(spacing: OUX.space3) {
                 Button("Choose File…", action: onChoose)
                     .buttonStyle(.borderedProminent)
@@ -337,6 +334,13 @@ struct DropZone: View {
                 Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
                     .accessibilityLabel("or press Command O")
             }
+            // Which files work goes last, under the action, so the box reads
+            // heading, action, details.
+            Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .multilineTextAlignment(.center)
+                .padding(.top, OUX.space2)
         }
         .padding(OUX.space7)
         .frame(maxWidth: .infinity)

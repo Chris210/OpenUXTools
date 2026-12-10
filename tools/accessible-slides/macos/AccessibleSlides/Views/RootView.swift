@@ -45,12 +45,6 @@ struct RootView: View {
         }
         .navigationTitle(model.windowTitle)
         .toolbar {
-            // "Mode" sits outside the switch, to its left. On macOS 26 and
-            // later it has no glass background, so it reads as a label.
-            ToolbarItem(placement: .primaryAction) {
-                Text("Mode").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-            }
-            .plainToolbarBackground()
             ToolbarItem(placement: .primaryAction) {
                 ModeSwitch()
             }
@@ -58,7 +52,7 @@ struct RootView: View {
         .environment(\.ouxTextScale, textScale)
         .frame(minWidth: 640, minHeight: 512)
         .confirmationDialog(
-            "Switch to \(model.pendingMode?.label ?? "") mode?",
+            "Switch to \(model.pendingMode?.label ?? "") Mode?",
             isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
             titleVisibility: .visible
         ) {
@@ -66,8 +60,8 @@ struct RootView: View {
             Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
         } message: {
             Text(model.pendingMode == .automatic
-                ? "Automatic mode applies every change without asking. Your file stays open and the original is not changed."
-                : "Pro mode lets you check each change before you export. Your file stays open and the original is not changed.")
+                ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
+                : "Pro Mode lets you check each change before you export. Your file stays open and the original is not changed.")
         }
         .confirmationDialog(
             "Go back to the start?",
@@ -99,7 +93,7 @@ struct ModeSwitch: View {
             // it after a cancelled switch puts it back on the real mode.
             .id(model.modeControlVersion)
             .accessibilityLabel("Mode")
-            .help("Automatic applies every fix for you. Pro lets you check each change.")
+            .help("Automatic Mode applies every fix for you. Pro Mode lets you check each change.")
         }
     }
 }
@@ -285,15 +279,3 @@ private struct ControlActiveReader<Content: View>: View {
     var body: some View { content(state != .inactive) }
 }
 
-private extension ToolbarContent {
-    /// Removes the shared glass background that macOS 26 and later put behind
-    /// toolbar items, so a text label does not look like a button.
-    @ToolbarContentBuilder
-    func plainToolbarBackground() -> some ToolbarContent {
-        if #available(macOS 26.0, *) {
-            self.sharedBackgroundVisibility(.hidden)
-        } else {
-            self
-        }
-    }
-}

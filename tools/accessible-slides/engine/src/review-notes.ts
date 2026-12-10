@@ -114,7 +114,7 @@ function reviewLayout(pkg: Package): string | null {
  * The slide has its own plain background and dark text, so it always meets
  * contrast whatever the template looks like.
  */
-export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number; language: string }): boolean {
+export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): boolean {
   const layoutPath = reviewLayout(pkg);
   const presDoc = pkg.xml('ppt/presentation.xml');
   const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');

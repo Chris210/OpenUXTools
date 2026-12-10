@@ -229,14 +229,27 @@ test('small text in tables and footers is reported but not enlarged', () => {
   assert.match(slide.slice(slide.indexOf('Footer 75')), /sz="1200"/);
 });
 
-test('the presentation language setting is written to text with no language, and added English text stays English', () => {
-  const options = { enabled: { 'slide-numbers': true }, settings: { language: 'cy-GB' } };
-  const result = call('apply', deck, JSON.stringify(options), names);
-  assert.match(result.items.find((i) => i.id === 'language:1').detail, /Language to use: cy-GB\./);
-  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
-  const slide1 = strFromU8(files['ppt/slides/slide1.xml']);
-  assert.match(slide1, /lang="cy-GB"/);
+test('text with no language takes the language of the deck, and nothing already marked is changed', () => {
+  const result = call('apply', deck, JSON.stringify({ enabled: { 'slide-numbers': true } }), names);
+  // The test deck's text has no language of its own; its default text style is en-US.
+  const tags = ['en-US', 'en-GB'];
+  assert.equal(result.items.find((i) => i.id === 'language:1').status, 'fixed');
+  const slide1 = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide1.xml']);
+  assert.deepEqual([...new Set([...slide1.matchAll(/lang="([^"]+)"/g)].map((m) => m[1]))], tags);
+  // Slide numbers are English words, so they are marked as English.
   assert.match(slide1, /<a:rPr lang="en-GB"[^>]*>(?:(?!<\/a:r>).)*<a:t>Slide 1 of 5<\/a:t>/);
-  const presentation = strFromU8(files['ppt/presentation.xml']);
-  assert.doesNotMatch(presentation, /<a:defRPr(?![^>]*lang=)/);
+});
+
+test('a mixed-language deck keeps its languages, and unclear text is left for review', () => {
+  const run = (lang, text) => `<a:r><a:rPr${lang ? ` lang="${lang}"` : ''} sz="2800"/><a:t>${text}</a:t></a:r>`;
+  const box = (id, paragraphs) => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Box ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(400000, 400000 + id * 10000, 6000000, 600000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${paragraphs.map((p) => `<a:p>${p}</a:p>`).join('')}</p:txBody></p:sp>`;
+  const shapes = box(96, [run('zh-TW', '無障礙簡報') + run('', '指南')]) + box(97, [run('cy-GB', 'Sleidiau hygyrch')]) + box(98, [run('', 'Untagged')]);
+  const result = call('apply', deckWith(5, shapes), '{}', names);
+  const slide5 = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  assert.match(slide5, /<a:rPr sz="2800" lang="zh-TW"\/><a:t>指南<\/a:t>/, 'takes the language of its paragraph');
+  assert.match(slide5, /<a:rPr lang="cy-GB" sz="2800"\/><a:t>Sleidiau hygyrch/, 'Welsh is kept');
+  assert.match(slide5, /<a:rPr sz="2800"\/><a:t>Untagged<\/a:t>/, 'no language is guessed for a mixed slide');
+  const item = result.items.find((i) => i.id === 'language:5');
+  assert.equal(item.severity, 'review');
+  assert.match(item.detail, /Set the language yourself/);
 });

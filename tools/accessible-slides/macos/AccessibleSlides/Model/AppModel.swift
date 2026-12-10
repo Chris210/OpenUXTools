@@ -158,8 +158,6 @@ final class AppModel {
            let value = try? JSONDecoder().decode(EngineSettings.self, from: data) {
             settings = value
         }
-        // Only languages the interface is translated into are offered.
-        settings.language = PresentationLanguages.supported(settings.language)
         if let data = UserDefaults.standard.data(forKey: "recents"),
            let value = try? JSONDecoder().decode([RecentFile].self, from: data) {
             recents = value

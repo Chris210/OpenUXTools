@@ -3372,76 +3372,6 @@
         }
       }
     },
-    "App language" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لغة التطبيق"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Iaith yr ap"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App-Sprache"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Idioma de la app"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Langue de l’app"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bahasa aplikasi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App の言語"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Idioma do app"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Язык программы"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "应用语言"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App 語言"
-          }
-        }
-      }
-    },
     "Automatic" : {
       "localizations" : {
         "ar" : {
@@ -3512,77 +3442,77 @@
         }
       }
     },
-    "Automatic and Pro" : {
+    "Automatic Mode and Pro Mode" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التلقائي والاحترافي"
+            "value" : "الوضع التلقائي والوضع الاحترافي"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Awtomatig a Pro"
+            "value" : "Modd Awtomatig a Modd Pro"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatisch und Pro"
+            "value" : "Automatikmodus und Pro-Modus"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automático y Pro"
+            "value" : "Modo Automático y Modo Pro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatique et Pro"
+            "value" : "Mode Automatique et Mode Pro"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatis dan Pro"
+            "value" : "Mode Otomatis dan Mode Pro"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動とプロ"
+            "value" : "自動モードとプロモード"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automático e Pro"
+            "value" : "Modo Automático e Modo Pro"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматический и Pro"
+            "value" : "Автоматический режим и режим Pro"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动与专业"
+            "value" : "自动模式与专业模式"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動與專業"
+            "value" : "自動模式與專業模式"
           }
         }
       }
     },
-    "Automatic applies every change for you. Pro lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice." : {
+    "Automatic Mode applies every change for you. Pro Mode lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3593,25 +3523,25 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae Awtomatig yn gwneud pob newid i chi. Mae Pro yn gadael i chi wirio problemau, dewis newidiadau, cael rhagolwg ohonyn nhw a chadarnhau testun amgen a theitlau cyn i chi allforio. Mae’r ap yn cofio’ch dewis."
+            "value" : "Mae’r Modd Awtomatig yn gwneud pob newid i chi. Mae’r Modd Pro yn gadael i chi wirio problemau, dewis newidiadau, cael rhagolwg ohonyn nhw a chadarnhau testun amgen a theitlau cyn i chi allforio. Mae’r ap yn cofio’ch dewis."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Automatikmodus wendet alle Änderungen für Sie an. Mit Pro können Sie Probleme prüfen, Änderungen auswählen, in der Vorschau ansehen und Alternativtexte und Titel vor dem Export bestätigen. Die App merkt sich Ihre Wahl."
+            "value" : "Der Automatikmodus wendet alle Änderungen für Sie an. Im Pro-Modus können Sie Probleme prüfen, Änderungen auswählen, in der Vorschau ansehen und Alternativtexte und Titel vor dem Export bestätigen. Die App merkt sich Ihre Wahl."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automático aplica todos los cambios por ti. Pro te permite revisar problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. La app recuerda tu elección."
+            "value" : "El Modo Automático aplica todos los cambios por ti. El Modo Pro te permite revisar problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. La app recuerda tu elección."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatique applique toutes les modifications pour vous. Pro vous permet de vérifier les problèmes, de choisir les modifications, de les prévisualiser et de confirmer le texte alternatif et les titres avant l’export. L’app mémorise votre choix."
+            "value" : "Le Mode Automatique applique toutes les modifications pour vous. Le Mode Pro vous permet de vérifier les problèmes, de choisir les modifications, de les prévisualiser et de confirmer le texte alternatif et les titres avant l’export. L’app mémorise votre choix."
           }
         },
         "id" : {
@@ -3623,13 +3553,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動ではすべての変更が適用されます。プロでは、問題を確認し、変更を選んでプレビューし、書き出す前に代替テキストとタイトルを確認できます。選択内容は記憶されます。"
+            "value" : "自動モードではすべての変更が適用されます。プロモードでは、問題を確認し、変更を選んでプレビューし、書き出す前に代替テキストとタイトルを確認できます。選択内容は記憶されます。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Automático aplica todas as alterações para você. O Pro permite verificar problemas, escolher alterações, visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O app lembra sua escolha."
+            "value" : "O Modo Automático aplica todas as alterações para você. O Modo Pro permite verificar problemas, escolher alterações, visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O app lembra sua escolha."
           }
         },
         "ru" : {
@@ -3641,88 +3571,18 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“自动”会为你应用所有更改。“专业”可让你检查问题、选择更改、预览效果，并在导出前确认替代文本和标题。应用会记住你的选择。"
+            "value" : "自动模式会为你应用所有更改。专业模式可让你检查问题、选择更改、预览效果，并在导出前确认替代文本和标题。应用会记住你的选择。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「自動」會為你套用所有變更。「專業」可讓你檢查問題、選擇變更、預覽效果，並在輸出前確認替代文字和標題。App 會記住你的選擇。"
+            "value" : "自動模式會為你套用所有變更。專業模式可讓你檢查問題、選擇變更、預覽效果，並在輸出前確認替代文字和標題。App 會記住你的選擇。"
           }
         }
       }
     },
-    "Automatic applies every fix for you. Pro lets you check each change." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يطبّق الوضع التلقائي كل الإصلاحات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص كل تغيير."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae Awtomatig yn gwneud pob trwsiad i chi. Mae Pro yn gadael i chi wirio pob newid."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Der Automatikmodus wendet alle Korrekturen für Sie an. Mit Pro prüfen Sie jede Änderung."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automático aplica todas las correcciones por ti. Pro te permite revisar cada cambio."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatique applique toutes les corrections pour vous. Pro vous permet de vérifier chaque modification."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mode Otomatis menerapkan semua perbaikan untuk Anda. Mode Pro memungkinkan Anda memeriksa setiap perubahan."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自動ではすべての修正が適用されます。プロでは変更を1つずつ確認できます。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Automático aplica todas as correções para você. O Pro permite verificar cada alteração."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Автоматический режим применяет все исправления за вас. Pro позволяет проверить каждое изменение."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“自动”会为你应用所有修复。“专业”可让你逐项检查更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「自動」會為你套用所有修正。「專業」可讓你逐項檢查變更。"
-          }
-        }
-      }
-    },
-    "Automatic mode applies every change without asking. Your file stays open and the original is not changed." : {
+    "Automatic Mode applies every change without asking. Your file stays open and the original is not changed." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3733,7 +3593,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae’r modd Awtomatig yn gwneud pob newid heb ofyn. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
+            "value" : "Mae’r Modd Awtomatig yn gwneud pob newid heb ofyn. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
           }
         },
         "de" : {
@@ -3745,13 +3605,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El modo Automático aplica todos los cambios sin preguntar. Tu archivo sigue abierto y el original no cambia."
+            "value" : "El Modo Automático aplica todos los cambios sin preguntar. Tu archivo sigue abierto y el original no cambia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le mode Automatique applique toutes les modifications sans demander. Votre fichier reste ouvert et l’original n’est pas modifié."
+            "value" : "Le Mode Automatique applique toutes les modifications sans demander. Votre fichier reste ouvert et l’original n’est pas modifié."
           }
         },
         "id" : {
@@ -3769,7 +3629,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O modo Automático aplica todas as alterações sem perguntar. Seu arquivo continua aberto e o original não é alterado."
+            "value" : "O Modo Automático aplica todas as alterações sem perguntar. Seu arquivo continua aberto e o original não é alterado."
           }
         },
         "ru" : {
@@ -3792,77 +3652,147 @@
         }
       }
     },
-    "Automatic mode makes all %lld changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it." : {
+    "Automatic Mode applies every fix for you. Pro Mode lets you check each change." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُجري الوضع التلقائي كل التغييرات (%lld) دون سؤال. لفحص كل تغيير بنفسك، انتقل إلى الوضع الاحترافي أعلى الشاشة. يتذكر التطبيق اختيارك في المرة القادمة التي تفتحه فيها."
+            "value" : "يطبّق الوضع التلقائي كل الإصلاحات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص كل تغيير."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae’r modd Awtomatig yn gwneud pob un o’r %lld newid heb ofyn. I wirio pob newid eich hun, newidiwch i Pro ar y dde uchaf. Bydd yr ap yn cofio’ch dewis y tro nesaf y byddwch chi’n ei agor."
+            "value" : "Mae’r Modd Awtomatig yn gwneud pob trwsiad i chi. Mae’r Modd Pro yn gadael i chi wirio pob newid."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Automatikmodus nimmt alle %lld Änderungen ohne Nachfrage vor. Um jede Änderung selbst zu prüfen, wechseln Sie oben rechts zu Pro. Die App merkt sich Ihre Wahl für das nächste Öffnen."
+            "value" : "Der Automatikmodus wendet alle Korrekturen für Sie an. Im Pro-Modus prüfen Sie jede Änderung."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El modo Automático hace los %lld cambios sin preguntar. Para revisar cada cambio, cambia a Pro arriba a la derecha. La app recordará tu elección la próxima vez que la abras."
+            "value" : "El Modo Automático aplica todas las correcciones por ti. El Modo Pro te permite revisar cada cambio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le mode Automatique effectue les %lld modifications sans demander. Pour vérifier chaque modification vous-même, passez en mode Pro en haut à droite. L’app mémorisera votre choix à la prochaine ouverture."
+            "value" : "Le Mode Automatique applique toutes les corrections pour vous. Le Mode Pro vous permet de vérifier chaque modification."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mode Otomatis membuat semua %lld perubahan tanpa bertanya. Untuk memeriksa setiap perubahan sendiri, beralihlah ke Pro di kanan atas. Aplikasi akan mengingat pilihan Anda saat dibuka lagi."
+            "value" : "Mode Otomatis menerapkan semua perbaikan untuk Anda. Mode Pro memungkinkan Anda memeriksa setiap perubahan."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動モードでは確認なしで %lld 件すべての変更を行います。変更を1つずつ確認するには、右上でプロに切り替えてください。次回開いたときも選択内容が記憶されています。"
+            "value" : "自動モードではすべての修正が適用されます。プロモードでは変更を1つずつ確認できます。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O modo Automático faz todas as %lld alterações sem perguntar. Para verificar cada alteração você mesmo, mude para Pro no canto superior direito. O app lembrará sua escolha na próxima vez que você o abrir."
+            "value" : "O Modo Automático aplica todas as correções para você. O Modo Pro permite verificar cada alteração."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматический режим вносит все изменения (%lld) без вопросов. Чтобы проверить каждое изменение самостоятельно, переключитесь на Pro в правом верхнем углу. Программа запомнит ваш выбор до следующего запуска."
+            "value" : "Автоматический режим применяет все исправления за вас. Режим Pro позволяет проверить каждое изменение."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动模式会直接做出全部 %lld 项更改。若要逐项检查，请在右上角切换到“专业”。下次打开时，应用会记住你的选择。"
+            "value" : "自动模式会为你应用所有修复。专业模式可让你逐项检查更改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動模式會直接做出全部 %lld 項變更。若要逐項檢查，請在右上角切換到「專業」。下次開啟時，App 會記住你的選擇。"
+            "value" : "自動模式會為你套用所有修正。專業模式可讓你逐項檢查變更。"
           }
         }
       }
     },
-    "Automatic mode saves in the same format as the file you opened." : {
+    "Automatic Mode makes all changes without asking. To check each change yourself, switch to Pro Mode at the top right. The app remembers your choice next time you open it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُجري الوضع التلقائي كل التغييرات دون سؤال. لفحص كل تغيير بنفسك، انتقل إلى الوضع الاحترافي أعلى الشاشة. يتذكر التطبيق اختيارك في المرة القادمة التي تفتحه فيها."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r Modd Awtomatig yn gwneud pob newid heb ofyn. I wirio pob newid eich hun, newidiwch i’r Modd Pro ar y dde uchaf. Bydd yr ap yn cofio’ch dewis y tro nesaf y byddwch chi’n ei agor."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus nimmt alle Änderungen ohne Nachfrage vor. Um jede Änderung selbst zu prüfen, wechseln Sie oben rechts in den Pro-Modus. Die App merkt sich Ihre Wahl für das nächste Öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El Modo Automático hace todos los cambios sin preguntar. Para revisar cada cambio, cambia al Modo Pro arriba a la derecha. La app recordará tu elección la próxima vez que la abras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le Mode Automatique effectue toutes les modifications sans demander. Pour vérifier chaque modification vous-même, passez en Mode Pro en haut à droite. L’app mémorisera votre choix à la prochaine ouverture."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis membuat semua perubahan tanpa bertanya. Untuk memeriksa setiap perubahan sendiri, beralihlah ke Mode Pro di kanan atas. Aplikasi akan mengingat pilihan Anda saat dibuka lagi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動モードでは確認なしですべての変更を行います。変更を1つずつ確認するには、右上でプロモードに切り替えてください。次回開いたときも選択内容が記憶されています。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Modo Automático faz todas as alterações sem perguntar. Para verificar cada alteração você mesmo, mude para o Modo Pro no canto superior direito. O app lembrará sua escolha na próxima vez que você o abrir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим вносит все изменения без вопросов. Чтобы проверить каждое изменение самостоятельно, переключитесь в режим Pro в правом верхнем углу. Программа запомнит ваш выбор до следующего запуска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动模式会直接做出全部更改。若要逐项检查，请在右上角切换到专业模式。下次打开时，应用会记住你的选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動模式會直接做出全部變更。若要逐項檢查，請在右上角切換到專業模式。下次開啟時，App 會記住你的選擇。"
+          }
+        }
+      }
+    },
+    "Automatic Mode saves in the same format as the file you opened." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3873,7 +3803,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae’r modd Awtomatig yn cadw yn yr un fformat â’r ffeil a agoroch chi."
+            "value" : "Mae’r Modd Awtomatig yn cadw yn yr un fformat â’r ffeil a agoroch chi."
           }
         },
         "de" : {
@@ -3885,13 +3815,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El modo Automático guarda en el mismo formato que el archivo que abriste."
+            "value" : "El Modo Automático guarda en el mismo formato que el archivo que abriste."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le mode Automatique enregistre dans le même format que le fichier ouvert."
+            "value" : "Le Mode Automatique enregistre dans le même format que le fichier ouvert."
           }
         },
         "id" : {
@@ -3909,7 +3839,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O modo Automático salva no mesmo formato do arquivo que você abriu."
+            "value" : "O Modo Automático salva no mesmo formato do arquivo que você abriu."
           }
         },
         "ru" : {
@@ -4002,7 +3932,7 @@
         }
       }
     },
-    "Default format (Pro mode only)" : {
+    "Default format (Pro Mode only)" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4013,7 +3943,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fformat diofyn (modd Pro yn unig)"
+            "value" : "Fformat diofyn (Modd Pro yn unig)"
           }
         },
         "de" : {
@@ -4025,19 +3955,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formato predeterminado (solo en modo Pro)"
+            "value" : "Formato predeterminado (solo en Modo Pro)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Format par défaut (mode Pro uniquement)"
+            "value" : "Format par défaut (Mode Pro uniquement)"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Format default (hanya mode Pro)"
+            "value" : "Format default (hanya Mode Pro)"
           }
         },
         "ja" : {
@@ -4049,7 +3979,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formato padrão (somente no modo Pro)"
+            "value" : "Formato padrão (somente no Modo Pro)"
           }
         },
         "ru" : {
@@ -4562,146 +4492,6 @@
         }
       }
     },
-    "Restart Now" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إعادة التشغيل الآن"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ailgychwyn Nawr"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jetzt neu starten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reiniciar ahora"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Redémarrer maintenant"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mulai Ulang Sekarang"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "今すぐ再起動"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reiniciar Agora"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перезапустить"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "立即重新启动"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "立即重新啟動"
-          }
-        }
-      }
-    },
-    "Same as your Mac" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مثل جهاز Mac"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yr un fath â’ch Mac"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wie auf Ihrem Mac"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Igual que tu Mac"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Comme sur votre Mac"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sama seperti Mac Anda"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mac と同じ"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Igual ao seu Mac"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Как на вашем Mac"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "与你的 Mac 相同"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "與你的 Mac 相同"
-          }
-        }
-      }
-    },
     "Saving a Keynote copy with Keynote." : {
       "localizations" : {
         "ar" : {
@@ -4768,146 +4558,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在用 Keynote 儲存 Keynote 副本。"
-          }
-        }
-      }
-    },
-    "Screen readers use this to pronounce text in your slides that has no language set. Text already marked with a language is kept." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تستخدم قارئات الشاشة هذا الإعداد لنطق النص في الشرائح الذي لم تُحدَّد له لغة. ويُحتفظ بالنص المحدَّدة لغته مسبقًا."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae darllenwyr sgrin yn defnyddio hwn i ynganu testun yn eich sleidiau sydd heb iaith wedi’i gosod. Mae testun sydd eisoes wedi’i farcio ag iaith yn cael ei gadw."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bildschirmleser sprechen damit Text auf Ihren Folien aus, für den keine Sprache festgelegt ist. Text, der bereits einer Sprache zugeordnet ist, bleibt unverändert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los lectores de pantalla lo usan para pronunciar el texto de tus diapositivas que no tiene idioma. El texto que ya tiene un idioma se mantiene."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les lecteurs d’écran l’utilisent pour prononcer le texte de vos diapositives qui n’a pas de langue définie. Le texte déjà associé à une langue est conservé."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pembaca layar menggunakan ini untuk melafalkan teks di slide Anda yang belum memiliki bahasa. Teks yang sudah ditandai dengan bahasa tetap dipertahankan."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "スクリーンリーダーは、言語が設定されていないスライドのテキストをこの言語で読み上げます。すでに言語が設定されているテキストはそのままです。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os leitores de tela usam isto para pronunciar o texto dos seus slides que não tem idioma definido. O texto que já tem um idioma é mantido."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Программы чтения с экрана используют это для текста на слайдах, у которого не задан язык. Текст, для которого язык уже указан, не меняется."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "屏幕阅读器会用此语言朗读幻灯片中未设置语言的文本。已标记语言的文本保持不变。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "螢幕閱讀器會用此語言朗讀投影片中未設定語言的文字。已標記語言的文字保持不變。"
-          }
-        }
-      }
-    },
-    "The new language is used when the app restarts." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تُستخدم اللغة الجديدة عند إعادة تشغيل التطبيق."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bydd yr iaith newydd yn cael ei defnyddio pan fydd yr ap yn ailgychwyn."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die neue Sprache wird nach einem Neustart der App verwendet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El nuevo idioma se usará cuando la app se reinicie."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La nouvelle langue sera utilisée au redémarrage de l’app."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bahasa baru digunakan saat aplikasi dimulai ulang."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "新しい言語は App の再起動後に使われます。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O novo idioma será usado quando o app reiniciar."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Новый язык будет использоваться после перезапуска программы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "新语言将在应用重新启动后使用。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "新語言會在 App 重新啟動後使用。"
           }
         }
       }
@@ -5542,7 +5192,7 @@
         }
       }
     },
-    "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The %lld alt texts and %lld slide titles were written without your review, so check them before you share the file. Pro mode lets you approve each change." : {
+    "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The %lld alt texts and %lld slide titles were written without your review, so check them before you share the file. Pro Mode lets you approve each change." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5553,7 +5203,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ni all trwsiadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Cafodd y %lld testun amgen a’r %lld teitl sleid eu hysgrifennu heb i chi eu hadolygu, felly gwiriwch nhw cyn i chi rannu’r ffeil. Mae’r modd Pro yn gadael i chi gymeradwyo pob newid."
+            "value" : "Ni all trwsiadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Cafodd y %lld testun amgen a’r %lld teitl sleid eu hysgrifennu heb i chi eu hadolygu, felly gwiriwch nhw cyn i chi rannu’r ffeil. Mae’r Modd Pro yn gadael i chi gymeradwyo pob newid."
           }
         },
         "de" : {
@@ -5565,13 +5215,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las correcciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Los %lld textos alternativos y los %lld títulos de diapositiva se han escrito sin tu revisión, así que compruébalos antes de compartir el archivo. El modo Pro te permite aprobar cada cambio."
+            "value" : "Las correcciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Los %lld textos alternativos y los %lld títulos de diapositiva se han escrito sin tu revisión, así que compruébalos antes de compartir el archivo. El Modo Pro te permite aprobar cada cambio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation respecte les WCAG 2.2 AA. Les %lld textes alternatifs et les %lld titres de diapositive ont été rédigés sans votre vérification ; vérifiez-les avant de partager le fichier. Le mode Pro vous permet d’approuver chaque modification."
+            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation respecte les WCAG 2.2 AA. Les %lld textes alternatifs et les %lld titres de diapositive ont été rédigés sans votre vérification ; vérifiez-les avant de partager le fichier. Le Mode Pro vous permet d’approuver chaque modification."
           }
         },
         "id" : {
@@ -5589,7 +5239,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Correções automáticas não podem provar que uma apresentação atende às WCAG 2.2 AA. Os %lld textos alternativos e os %lld títulos de slide foram escritos sem a sua revisão, então verifique-os antes de compartilhar o arquivo. O modo Pro permite aprovar cada alteração."
+            "value" : "Correções automáticas não podem provar que uma apresentação atende às WCAG 2.2 AA. Os %lld textos alternativos e os %lld títulos de slide foram escritos sem a sua revisão, então verifique-os antes de compartilhar o arquivo. O Modo Pro permite aprovar cada alteração."
           }
         },
         "ru" : {
@@ -13942,76 +13592,6 @@
         }
       }
     },
-    "Presentation language" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لغة العرض التقديمي"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Iaith y cyflwyniad"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sprache der Präsentation"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Idioma de la presentación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Langue de la présentation"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bahasa presentasi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プレゼンテーションの言語"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Idioma da apresentação"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Язык презентации"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "演示文稿语言"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "簡報語言"
-          }
-        }
-      }
-    },
     "Preview" : {
       "localizations" : {
         "ar" : {
@@ -14502,7 +14082,7 @@
         }
       }
     },
-    "Pro mode lets you check each change before you export. Your file stays open and the original is not changed." : {
+    "Pro Mode lets you check each change before you export. Your file stays open and the original is not changed." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14513,7 +14093,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae’r modd Pro yn gadael i chi wirio pob newid cyn i chi allforio. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
+            "value" : "Mae’r Modd Pro yn gadael i chi wirio pob newid cyn i chi allforio. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
           }
         },
         "de" : {
@@ -14525,13 +14105,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El modo Pro te permite revisar cada cambio antes de exportar. Tu archivo sigue abierto y el original no cambia."
+            "value" : "El Modo Pro te permite revisar cada cambio antes de exportar. Tu archivo sigue abierto y el original no cambia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le mode Pro vous permet de vérifier chaque modification avant l’export. Votre fichier reste ouvert et l’original n’est pas modifié."
+            "value" : "Le Mode Pro vous permet de vérifier chaque modification avant l’export. Votre fichier reste ouvert et l’original n’est pas modifié."
           }
         },
         "id" : {
@@ -14549,7 +14129,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O modo Pro permite verificar cada alteração antes de exportar. Seu arquivo continua aberto e o original não é alterado."
+            "value" : "O Modo Pro permite verificar cada alteração antes de exportar. Seu arquivo continua aberto e o original não é alterado."
           }
         },
         "ru" : {
@@ -17722,7 +17302,7 @@
         }
       }
     },
-    "Switch to %@ mode?" : {
+    "Switch to %@ Mode?" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17733,7 +17313,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Newid i’r modd %@?"
+            "value" : "Newid i’r Modd %@?"
           }
         },
         "de" : {
@@ -17745,19 +17325,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cambiar al modo %@?"
+            "value" : "¿Cambiar al Modo %@?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Passer en mode %@ ?"
+            "value" : "Passer en Mode %@ ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beralih ke mode %@?"
+            "value" : "Beralih ke Mode %@?"
           }
         },
         "ja" : {
@@ -17769,7 +17349,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mudar para o modo %@?"
+            "value" : "Mudar para o Modo %@?"
           }
         },
         "ru" : {

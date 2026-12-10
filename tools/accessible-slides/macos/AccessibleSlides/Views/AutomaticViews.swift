@@ -28,7 +28,7 @@ private struct AutomaticUploadView: View {
                 intro: String(localized: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(text: String(localized: "Automatic mode makes all \(model.catalogue?.checks.count ?? 24) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
+            Callout(text: String(localized: "Automatic Mode makes all changes without asking. To check each change yourself, switch to Pro Mode at the top right. The app remembers your choice next time you open it."))
         }
     }
 }
@@ -119,7 +119,7 @@ private struct AutomaticReadyView: View {
                 Callout(text: note)
             }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro mode lets you approve each change."))
+                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro Mode lets you approve each change."))
             HStack(spacing: OUX.space3) {
                 Spacer()
                 Button("Start Again") { model.closeFile() }
