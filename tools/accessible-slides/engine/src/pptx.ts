@@ -36,6 +36,9 @@ export class OpenError extends Error {
   }
 }
 
+const STRICT_PRESENTATION = 'http://purl.oclc.org/ooxml/presentationml/main';
+const MAIN_TYPE = 'application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml';
+
 const STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
 
 export class Package {
@@ -62,6 +65,9 @@ export class Package {
     }
     try {
       const pres = this.xml('ppt/presentation.xml')!;
+      if (pres.documentElement?.namespaceURI === STRICT_PRESENTATION) {
+        throw new OpenError('This presentation is saved as Strict Open XML, which this app cannot read. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file.', 'not-pptx');
+      }
       const size = desc(pres, NS.p, 'sldSz')[0];
       this.slideWidth = Number(size?.getAttribute('cx') ?? 12192000);
       this.slideHeight = Number(size?.getAttribute('cy') ?? 6858000);
@@ -165,16 +171,18 @@ export class Package {
     const presRels = this.rels('ppt/presentation.xml');
     const list = path(pres.documentElement, NS.p, 'sldIdLst');
     const ids = list ? kids(list, NS.p, 'sldId') : [];
-    ids.forEach((sldId, i) => {
+    ids.forEach((sldId) => {
       const rid = sldId.getAttributeNS(NS.r, 'id');
       const rel = presRels.find((r) => r.id === rid);
+      // A listed slide whose part is missing is skipped, as PowerPoint does,
+      // so slide numbers count only the slides that are really there.
       if (!rel || !this.files[rel.target]) return;
       const rels = this.rels(rel.target);
       const layoutPath = rels.find((r) => r.type.endsWith('/slideLayout'))?.target ?? null;
       const masterPath = layoutPath ? (this.rels(layoutPath).find((r) => r.type.endsWith('/slideMaster'))?.target ?? null) : null;
       const themePath = masterPath ? (this.rels(masterPath).find((r) => r.type.endsWith('/theme'))?.target ?? null) : null;
       this.slides.push({
-        number: i + 1,
+        number: this.slides.length + 1,
         path: rel.target,
         doc: this.xml(rel.target)!,
         rels,
@@ -203,6 +211,26 @@ export class Package {
     return [...seen.values()];
   }
 
+  /**
+   * A PowerPoint show (.ppsx) or template (.potx) is the same package as a
+   * presentation, apart from the content type of its main part. The copy is
+   * saved as an ordinary presentation (.pptx), so that type is changed to
+   * match; otherwise PowerPoint refuses to open the .pptx.
+   */
+  saveAsPresentation(): void {
+    const doc = this.xml('[Content_Types].xml');
+    const root = doc?.documentElement;
+    if (!root) return;
+    for (const el of kids(root)) {
+      if (el.localName !== 'Override' || el.getAttribute('PartName') !== '/ppt/presentation.xml') continue;
+      const type = el.getAttribute('ContentType') ?? '';
+      if (/presentationml\.(slideshow|template)\.main\+xml$/.test(type)) {
+        el.setAttribute('ContentType', MAIN_TYPE);
+        this.touch('[Content_Types].xml');
+      }
+    }
+  }
+
   save(): Uint8Array {
     const out: Zippable = {};
     for (const name of this.order) {
@@ -214,7 +242,17 @@ export class Package {
   }
 }
 
-export function resolvePath(baseDir: string, target: string): string {
+/** Relationship targets are URIs: a space in a file name is written %20. */
+function decodeTarget(target: string): string {
+  try {
+    return decodeURIComponent(target);
+  } catch {
+    return target;
+  }
+}
+
+export function resolvePath(baseDir: string, rawTarget: string): string {
+  const target = decodeTarget(rawTarget);
   if (target.startsWith('/')) return target.slice(1);
   const parts = baseDir ? baseDir.split('/') : [];
   for (const piece of target.split('/')) {

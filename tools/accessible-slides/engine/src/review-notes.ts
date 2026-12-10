@@ -59,6 +59,15 @@ function authorId(pkg: Package): string {
 
 /** Adds a comment to a slide, visible in PowerPoint's and Keynote's comment panes. */
 export function addSlideComment(pkg: Package, slide: Slide, text: string, date: string): void {
+  // The same note from this tool is never added twice, so running the
+  // engine again on its own output leaves the comments as they were.
+  const existingPath = pkg.rels(slide.path).find((r) => r.type.endsWith('/comments'))?.target;
+  const existingDoc = existingPath ? pkg.xml(existingPath) : null;
+  if (existingDoc?.documentElement) {
+    const authorsAt = pkg.rels('ppt/presentation.xml').find((r) => r.type.endsWith('/commentAuthors'))?.target;
+    const ours = authorsAt ? kids(pkg.xml(authorsAt)?.documentElement ?? existingDoc.documentElement, NS.p, 'cmAuthor').find((a) => a.getAttribute('name') === AUTHOR)?.getAttribute('id') : undefined;
+    if (ours !== undefined && kids(existingDoc.documentElement, NS.p, 'cm').some((cm) => cm.getAttribute('authorId') === ours && kid(cm, NS.p, 'text')?.textContent === text)) return;
+  }
   const author = authorId(pkg);
   const authorsPath = pkg.rels('ppt/presentation.xml').find((r) => r.type.endsWith('/commentAuthors'))!.target;
   const authorsDoc = pkg.xml(authorsPath)!;
@@ -108,17 +117,31 @@ function reviewLayout(pkg: Package): string | null {
   return first.layoutPath;
 }
 
+const REVIEW_SLIDE_NAME = 'Slides to review';
+
+/** A "Slides to review" slide this tool added on an earlier run, if the deck still has one. */
+function existingReviewSlide(pkg: Package): Slide | undefined {
+  return pkg.slides.find((slide) => {
+    const cSld = path(slide.doc.documentElement, NS.p, 'cSld');
+    return cSld?.getAttribute('name') === REVIEW_SLIDE_NAME && (slide.doc.documentElement?.textContent ?? '').includes('a comment from Accessible Slides');
+  });
+}
+
 /**
- * Inserts a "Slides to review" slide at the start of the deck. `slides` are
- * numbers in the original deck; the slide shows their new numbers, one higher.
- * The slide has its own plain background and dark text, so it always meets
- * contrast whatever the template looks like.
+ * Inserts a "Slides to review" slide at the start of the deck and returns 1,
+ * or 0 when no slide was added. `slides` are numbers in the original deck;
+ * the slide shows their new numbers, one higher. If the deck already has a
+ * review slide from an earlier run, that slide is updated instead, so running
+ * the engine on its own output never adds a second one; the numbers are then
+ * already right. The slide has its own plain background and dark text, so it
+ * always meets contrast whatever the template looks like.
  */
-export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): boolean {
+export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): 0 | 1 {
   const layoutPath = reviewLayout(pkg);
   const presDoc = pkg.xml('ppt/presentation.xml');
   const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');
-  if (!layoutPath || !presDoc || !list) return false;
+  if (!layoutPath || !presDoc || !list) return 0;
+  const reuse = existingReviewSlide(pkg);
 
   const width = pkg.slideWidth;
   const height = pkg.slideHeight;
@@ -129,9 +152,9 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
   const box = (x: number, y: number, cx: number, cy: number) =>
     `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-  const newNumbers = slides.map((n) => n + 1);
+  const newNumbers = reuse ? [...slides] : slides.map((n) => n + 1);
   const label = newNumbers.length === 1 ? 'Slide' : 'Slides';
-  const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
+  const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${REVIEW_SLIDE_NAME}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>`
     + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from Accessible Slides.`, size, true)
@@ -140,6 +163,10 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     + para('Delete this slide when you have finished.', size)
     + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 
+  if (reuse) {
+    pkg.putXml(reuse.path, parseXml(xml));
+    return 0;
+  }
   const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
   pkg.putXml(slidePath, parseXml(xml));
   pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative('ppt/slides', layoutPath));
@@ -161,6 +188,6 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     sectionIds.insertBefore(entry, sectionIds.firstChild);
   }
   pkg.touch('ppt/presentation.xml');
-  return true;
+  return 1;
 }
 

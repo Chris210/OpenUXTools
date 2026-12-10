@@ -62,10 +62,16 @@ export function checkMotion(ctx: Context): void {
     const timing = kid(root, NS.p, 'timing');
     const animations = timing ? ANIMATION.reduce((n, name) => n + desc(timing, NS.p, name).length, 0) : 0;
     if (!transitions.length && !animations) continue;
+    // The same timing also starts and stops videos and sounds. Removing it
+    // would stop them playing in the slide show, so on such slides the
+    // animations are listed for the person to remove in PowerPoint.
+    const playsMedia = !!timing && ['video', 'audio', 'cmd'].some((name) => desc(timing, NS.p, name).length > 0);
+    const keepAnimations = animations > 0 && playsMedia;
     const parts = [transitions.length ? 'a slide transition' : '', animations ? plural(animations, 'animation effect') : ''].filter(Boolean);
-    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', detail: `Has ${parts.join(' and ')}.` })) {
+    const detail = `Has ${parts.join(' and ')}.` + (keepAnimations ? ' The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays.' : '');
+    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), detail })) {
       for (const t of transitions) remove(t);
-      if (animations && timing) remove(timing);
+      if (animations && timing && !keepAnimations) remove(timing);
       ctx.pkg.touch(slide.path);
     }
   }
@@ -358,17 +364,29 @@ function chartPart(slide: Slide, el: Element): string | null {
 }
 
 export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
-  const out: ImageInfo[] = [];
+  return slideImages(ctx, slide).map((i) => i.info);
+}
+
+/**
+ * Images with the shape each belongs to. The key is s{slide}:{shape id}.
+ * Copied slides and some apps repeat shape ids, so a repeated id gets a
+ * suffix (s2:5.2 for the second shape 5) and every image keeps its own key.
+ */
+function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shape: ShapeInfo }[] {
+  const out: { info: ImageInfo; shape: ShapeInfo }[] = [];
+  const seen = new Map<number, number>();
   for (const shape of shapes(slide.doc)) {
     const kind = graphicKind(shape.el);
     if (!kind || !shape.cNvPr) continue;
+    const times = (seen.get(shape.id) ?? 0) + 1;
+    seen.set(shape.id, times);
     const blip = desc(shape.el, NS.a, 'blip')[0];
     const rid = blip?.getAttributeNS(NS.r, 'embed');
     const mediaPath = slide.rels.find((r) => r.id === rid)?.target ?? null;
     const altText = (shape.cNvPr.getAttribute('descr') ?? '').trim();
     const decorative = isDecorative(shape.cNvPr);
     const info: ImageInfo = {
-      key: `s${slide.number}:${shape.id}`,
+      key: times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`,
       slide: slide.number,
       shapeId: shape.id,
       name: shape.name,
@@ -384,14 +402,15 @@ export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
       const title = doc ? desc(doc, NS.c, 'title')[0] : undefined;
       if (title) info.chartTitle = desc(title, NS.a, 't').map((t) => t.textContent ?? '').join('').trim();
     }
-    out.push(info);
+    out.push({ info, shape });
   }
   return out;
 }
 
 export function checkAltText(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
-    const missing = listImages(ctx, slide).filter((i) => i.needsAltText);
+    const found = slideImages(ctx, slide).filter((i) => i.info.needsAltText);
+    const missing = found.map((i) => i.info);
     if (!missing.length) continue;
     const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
     const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
@@ -402,14 +421,15 @@ export function checkAltText(ctx: Context): void {
       detail:
         `${plural(missing.length, 'image')} without useful alt text.` +
         (ctx.mode === 'apply' ? ` ${answered.length} ${answered.length === 1 ? 'has' : 'have'} alt text now${allReviewed ? '' : '; automatic suggestions still need checking'}.` : ''),
+      // Nothing changes until someone (or the Mac's suggester) gives alt
+      // text: until then the images are listed, not counted as changed.
+      canFix: answered.length > 0,
       reviewed: allReviewed && answered.length === missing.length,
     });
     if (!fix) continue;
-    for (const image of missing) {
+    for (const { info: image, shape } of found) {
       const decision = ctx.options.altText?.[image.key];
-      if (!decision) continue;
-      const shape = shapes(slide.doc).find((s) => s.id === image.shapeId && s.cNvPr);
-      if (!shape?.cNvPr) continue;
+      if (!decision || !shape.cNvPr) continue;
       if (decision.decorative) {
         shape.cNvPr.setAttribute('descr', '');
         setDecorative(shape.cNvPr, true);
@@ -518,10 +538,20 @@ export function checkBusySlides(ctx: Context): void {
 
 const NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
 
+/**
+ * True when the slide already shows a slide number: a slide-number
+ * placeholder, or a slide-number field typed into any text. (A number on the
+ * layout or master only shows when the slide has its own placeholder.)
+ */
+function showsSlideNumber(slide: Slide): boolean {
+  if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME || s.placeholder?.type === 'sldNum')) return true;
+  return desc(slide.doc, NS.a, 'fld').some((f) => f.getAttribute('type') === 'slidenum');
+}
+
 export function checkSlideNumbers(ctx: Context): void {
   const total = ctx.pkg.slides.length;
   for (const slide of ctx.pkg.slides) {
-    if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME)) continue;
+    if (showsSlideNumber(slide)) continue;
     if (!ctx.report('slide-numbers', slide.number, { count: 1, severity: 'suggestion', detail: `Adds “Slide ${slide.number} of ${total}”.` })) continue;
     const tree = spTree(slide.doc);
     if (!tree) continue;
@@ -532,19 +562,26 @@ export function checkSlideNumbers(ctx: Context): void {
     const cy = Math.round(0.5 * inch);
     const x = ctx.pkg.slideWidth - cx - Math.round(0.2 * inch);
     const y = ctx.pkg.slideHeight - cy - Math.round(0.1 * inch);
-    const font = ctx.enabled('dyslexia-font') ? `<a:latin typeface="${ctx.settings.font}"/>` : '';
+    const font = ctx.enabled('dyslexia-font') ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : '';
+    const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
+    // Plain text, numbered as in the finished deck: a "Slides to review"
+    // slide added at the start is meant to be deleted. (A slide-number field
+    // would follow later edits, but viewers that ignore the deck's first
+    // slide number, such as some previews, would then show the wrong number.)
     const xml =
       `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
       `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
-      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/>` +
+      `<a:r>${rPr}<a:t>Slide ${slide.number} of ${total}</a:t></a:r>` +
+      `</a:p></p:txBody></p:sp>`;
     const el = slide.doc.importNode(parseFragment(xml), true) as Element;
-    const rPr = desc(el, NS.a, 'rPr')[0]!;
-    const fill = kid(rPr, NS.a, 'solidFill')!;
-    rPr.replaceChild(solidFill(slide.doc, colour), fill);
+    for (const props of desc(el, NS.a, 'rPr')) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, 'solidFill')!);
     tree.appendChild(el); // last in reading order
     ctx.pkg.touch(slide.path);
   }
 }
+
+const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // --- Non-text contrast --------------------------------------------------------------------
 
