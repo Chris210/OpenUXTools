@@ -280,6 +280,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 	];
 	var CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c]));
+	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
+	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
 		font: "Atkinson Hyperlegible Next",
 		minimumPointSize: 24,
@@ -9977,7 +9979,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
 		const size = Math.max(24, settings.minimumPointSize) * 100;
-		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${escape(settings.language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
 		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + 1);
@@ -11123,7 +11125,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
 			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
 			const font = ctx.enabled("dyslexia-font") ? `<a:latin typeface="${ctx.settings.font}"/>` : "";
-			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
 			const el = slide.doc.importNode(parseFragment(xml), true);
 			const rPr = desc(el, NS.a, "rPr")[0];
 			const fill = kid(rPr, NS.a, "solidFill");

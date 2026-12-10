@@ -8,6 +8,7 @@ import type { Document } from './xml.ts';
 import type { Package, Slide } from './pptx.ts';
 import { DARK_TEXT, SOFT_BACKGROUND } from './style.ts';
 import type { RGB } from './style.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -123,7 +124,7 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
   const height = pkg.slideHeight;
   const size = Math.max(24, settings.minimumPointSize) * 100;
   const run = (text: string, sz: number, bold = false) =>
-    `<a:r><a:rPr lang="${escape(settings.language)}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+    `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
   const para = (text: string, sz: number, bold = false) =>
     `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
   const box = (x: number, y: number, cx: number, cy: number) =>

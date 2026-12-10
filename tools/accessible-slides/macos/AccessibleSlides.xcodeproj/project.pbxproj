@@ -109,6 +109,7 @@
 				"en-GB",
 				Base,
 				ar,
+				cy,
 				de,
 				es,
 				fr,

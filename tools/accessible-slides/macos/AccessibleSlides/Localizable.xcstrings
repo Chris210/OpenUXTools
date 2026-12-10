@@ -10,6 +10,12 @@
             "value" : "%@ وتقرير إمكانية الوصول الخاص به بجوار الملف الأصلي. عدد العناصر المدرجة في التقرير لتفحصها: %lld."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %@ a’i adroddiad hygyrchedd wrth ymyl y ffeil wreiddiol. Mae %lld eitem wedi’u rhestru yn yr adroddiad i chi eu gwirio."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -72,6 +78,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ وتقرير إمكانية الوصول الخاص به بجوار الملف الأصلي. يتضمن التقرير عنصرًا واحدًا لتفحصه."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %@ a’i adroddiad hygyrchedd wrth ymyl y ffeil wreiddiol. Mae 1 eitem wedi’i rhestru yn yr adroddiad i chi ei gwirio."
           }
         },
         "de" : {
@@ -138,6 +150,12 @@
             "value" : "تعذّرت قراءة %@. تأكد من أنه غير مفتوح في تطبيق آخر، ومن اكتمال تنزيله إذا كان مخزنًا في iCloud Drive أو OneDrive."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd dim modd darllen %@. Gwiriwch nad yw ar agor mewn ap arall, a’i fod wedi gorffen llwytho i lawr os yw wedi’i chadw yn iCloud Drive neu OneDrive."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -200,6 +218,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا يبدو أن %@ ملف PowerPoint (‎.pptx). قد يكون تالفًا. حاول فتحه في PowerPoint وحفظه مرة أخرى."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nid yw %@ yn edrych fel ffeil PowerPoint (.pptx). Efallai ei bod wedi’i difrodi. Ceisiwch ei hagor yn PowerPoint a’i chadw eto."
           }
         },
         "de" : {
@@ -266,6 +290,12 @@
             "value" : "%@: عدد الشرائح %lld. عدد المشكلات التي عُثر عليها: %lld."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae gan %@ %lld sleid. Cafwyd hyd i %lld problem."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -328,6 +358,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@: عدد الشرائح %lld. عثرنا على %lld من المشكلات في %lld منها. لم يُغيَّر أي شيء بعد."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae gan %@ %lld sleid. Cawsom hyd i %lld problem ar %lld ohonyn nhw. Does dim wedi newid eto."
           }
         },
         "de" : {
@@ -394,6 +430,12 @@
             "value" : "%@ ملف Keynote. لفتحه هنا، يجب تثبيت Keynote على هذا الـ Mac. أو، على Mac مثبّت عليه Keynote، اختر ملف > تصدير إلى > PowerPoint، ثم اختر ملف ‎.pptx الجديد هنا."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffeil Keynote yw %@. I’w hagor yma, rhaid i Keynote fod wedi’i osod ar y Mac hwn. Neu, ar Mac sydd â Keynote, dewiswch Ffeil > Allforio i > PowerPoint, yna dewiswch y ffeil .pptx newydd yma."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -458,6 +500,12 @@
             "value" : "%@ ملف PDF. فقد ملف PDF البنية التي يحتاجها هذا التطبيق لإجراء الإصلاحات، مثل عناوين الشرائح وترتيب القراءة. اختر بدلاً منه الملف الأصلي بتنسيق PowerPoint ‏(‎.pptx أو ‎.ppt) أو Keynote أو OpenDocument ‏(‎.odp)."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF yw %@. Mae PDF wedi colli’r strwythur sydd ei angen ar yr ap hwn i’w drwsio, fel teitlau sleidiau a threfn darllen. Dewiswch y ffeil PowerPoint (.pptx neu .ppt), Keynote neu OpenDocument (.odp) wreiddiol yn lle hynny."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -516,16 +564,22 @@
     },
     "%@ is a WPS Presentation file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in WPS Office, save it as PowerPoint (.pptx), then choose the new file here." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 WPS 演示文件。要在此处打开，请从 libreoffice.org 安装免费的 LibreOffice。或者，在 WPS Office 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "%@ ملف WPS Presentation. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو احفظه في WPS Office بتنسيق PowerPoint ‏(‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 WPS 簡報檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或者，在 WPS Office 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+            "value" : "Ffeil WPS Presentation yw %@. I’w hagor yma, gosodwch LibreOffice, sydd am ddim, o libreoffice.org. Neu, yn WPS Office, cadwch hi fel PowerPoint (.pptx), yna dewiswch y ffeil newydd yma."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ist eine WPS Presentation-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in WPS Office als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
           }
         },
         "es" : {
@@ -540,10 +594,16 @@
             "value" : "%@ est un fichier WPS Presentation. Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans WPS Office, enregistrez-le au format PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ist eine WPS Presentation-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in WPS Office als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+            "value" : "%@ adalah file WPS Presentation. Untuk membukanya di sini, instal LibreOffice, yang gratis, dari libreoffice.org. Atau, di WPS Office, simpan sebagai PowerPoint (.pptx), lalu pilih file baru di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は WPS Presentation ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または、WPS Office で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
@@ -558,38 +618,38 @@
             "value" : "%@ — файл WPS Presentation. Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или сохраните его в WPS Office как PowerPoint (.pptx), затем выберите здесь новый файл."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ は WPS Presentation ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または、WPS Office で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+            "value" : "%@ 是 WPS 演示文件。要在此处打开，请从 libreoffice.org 安装免费的 LibreOffice。或者，在 WPS Office 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ adalah file WPS Presentation. Untuk membukanya di sini, instal LibreOffice, yang gratis, dari libreoffice.org. Atau, di WPS Office, simpan sebagai PowerPoint (.pptx), lalu pilih file baru di sini."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ ملف WPS Presentation. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو احفظه في WPS Office بتنسيق PowerPoint ‏(‎.pptx)، ثم اختر الملف الجديد هنا."
+            "value" : "%@ 是 WPS 簡報檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或者，在 WPS Office 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
           }
         }
       }
     },
     "%@ is an OpenDocument file. To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in LibreOffice or Keynote, save it as PowerPoint (.pptx), then choose the new file here." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 OpenDocument 文件。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 LibreOffice 或 Keynote 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "%@ ملف OpenDocument. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في LibreOffice أو Keynote، احفظه بتنسيق PowerPoint (‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 是 OpenDocument 檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 LibreOffice 或 Keynote 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+            "value" : "Ffeil OpenDocument yw %@. I’w hagor yma, gosodwch LibreOffice, sydd am ddim, o libreoffice.org. Neu, yn LibreOffice neu Keynote, cadwch hi fel PowerPoint (.pptx), yna dewiswch y ffeil newydd yma."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ist eine OpenDocument-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in LibreOffice oder Keynote als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
           }
         },
         "es" : {
@@ -604,10 +664,16 @@
             "value" : "%@ est un fichier OpenDocument. Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans LibreOffice ou Keynote, enregistrez-le au format PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ist eine OpenDocument-Datei. Um sie hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder sichern Sie sie in LibreOffice oder Keynote als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+            "value" : "%@ adalah file OpenDocument. Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di LibreOffice atau Keynote, simpan sebagai PowerPoint (.pptx), lalu pilih file yang baru di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は OpenDocument ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または LibreOffice か Keynote で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
@@ -622,22 +688,16 @@
             "value" : "%@ — файл OpenDocument. Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или в LibreOffice либо Keynote сохраните его как PowerPoint (.pptx), затем выберите здесь новый файл."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ は OpenDocument ファイルです。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または LibreOffice か Keynote で PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+            "value" : "%@ 是 OpenDocument 文件。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 LibreOffice 或 Keynote 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ adalah file OpenDocument. Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di LibreOffice atau Keynote, simpan sebagai PowerPoint (.pptx), lalu pilih file yang baru di sini."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ ملف OpenDocument. لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في LibreOffice أو Keynote، احفظه بتنسيق PowerPoint (‎.pptx)، ثم اختر الملف الجديد هنا."
+            "value" : "%@ 是 OpenDocument 檔案。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 LibreOffice 或 Keynote 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
           }
         }
       }
@@ -648,6 +708,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ بجوار الملف الأصلي. عدد العناصر التي لا تزال تحتاج إلى مراجعتك: %lld."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %@ wrth ymyl y ffeil wreiddiol. Mae angen i chi adolygu %lld eitem o hyd."
           }
         },
         "de" : {
@@ -714,6 +780,12 @@
             "value" : "%@ بجوار الملف الأصلي. لا يزال عنصر واحد يحتاج إلى مراجعتك."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %@ wrth ymyl y ffeil wreiddiol. Mae angen i chi adolygu 1 eitem o hyd."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -776,6 +848,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ ليس عرضًا تقديميًا. اختر ملف PowerPoint (‎.pptx)."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nid cyflwyniad yw %@. Dewiswch ffeil PowerPoint (.pptx)."
           }
         },
         "de" : {
@@ -842,6 +920,12 @@
             "value" : "%@ محمي بكلمة سر أو محفوظ بتنسيق PowerPoint القديم. أزل كلمة السر، أو في PowerPoint اختر ملف > حفظ باسم > عرض PowerPoint التقديمي (‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %@ wedi’i diogelu gan gyfrinair neu wedi’i chadw yn hen fformat PowerPoint. Tynnwch y cyfrinair, neu yn PowerPoint dewiswch Ffeil > Cadw Fel > Cyflwyniad PowerPoint (.pptx), yna dewiswch y ffeil newydd yma."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -900,16 +984,22 @@
     },
     "%@ uses the old PowerPoint format (.ppt). To open it here, install LibreOffice, which is free, from libreoffice.org. Or, in PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 使用的是旧版 PowerPoint 格式 (.ppt)。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 PowerPoint 中选取“文件”>“另存为”，选择“PowerPoint 演示文稿 (.pptx)”，然后在此处选择新文件。"
+            "value" : "يستخدم %@ تنسيق PowerPoint القديم (‎.ppt). لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في PowerPoint، اختر ملف > حفظ باسم واختر عرض PowerPoint التقديمي (‎.pptx)، ثم اختر الملف الجديد هنا."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ 使用的是舊版 PowerPoint 格式 (.ppt)。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 PowerPoint 中選擇「檔案」>「另存新檔」，選擇「PowerPoint 簡報 (.pptx)」，然後在此選擇新檔案。"
+            "value" : "Mae %@ yn defnyddio hen fformat PowerPoint (.ppt). I’w hagor yma, gosodwch LibreOffice, sydd am ddim, o libreoffice.org. Neu, yn PowerPoint, dewiswch Ffeil > Cadw Fel a dewis Cyflwyniad PowerPoint (.pptx), yna dewiswch y ffeil newydd yma."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ verwendet das alte PowerPoint-Format (.ppt). Um die Datei hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder wählen Sie in PowerPoint „Datei“ > „Speichern unter“ und dann „PowerPoint-Präsentation (.pptx)“. Wählen Sie danach hier die neue Datei."
           }
         },
         "es" : {
@@ -924,10 +1014,16 @@
             "value" : "%@ utilise l’ancien format PowerPoint (.ppt). Pour l’ouvrir ici, installez LibreOffice, qui est gratuit, depuis libreoffice.org. Ou, dans PowerPoint, choisissez Fichier > Enregistrer sous et sélectionnez Présentation PowerPoint (.pptx), puis choisissez ici le nouveau fichier."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ verwendet das alte PowerPoint-Format (.ppt). Um die Datei hier zu öffnen, installieren Sie das kostenlose LibreOffice von libreoffice.org. Oder wählen Sie in PowerPoint „Datei“ > „Speichern unter“ und dann „PowerPoint-Präsentation (.pptx)“. Wählen Sie danach hier die neue Datei."
+            "value" : "%@ menggunakan format PowerPoint lama (.ppt). Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di PowerPoint, pilih File > Simpan Sebagai dan pilih Presentasi PowerPoint (.pptx), lalu pilih file yang baru di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ は古い PowerPoint 形式 (.ppt) です。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または PowerPoint で「ファイル」>「名前を付けて保存」を選び、「PowerPoint プレゼンテーション (.pptx)」を選択してから、新しいファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
@@ -942,22 +1038,16 @@
             "value" : "%@ сохранён в старом формате PowerPoint (.ppt). Чтобы открыть его здесь, установите бесплатный LibreOffice с сайта libreoffice.org. Или в PowerPoint выберите «Файл» > «Сохранить как», укажите «Презентация PowerPoint (.pptx)», затем выберите здесь новый файл."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ は古い PowerPoint 形式 (.ppt) です。ここで開くには、libreoffice.org から無料の LibreOffice をインストールしてください。または PowerPoint で「ファイル」>「名前を付けて保存」を選び、「PowerPoint プレゼンテーション (.pptx)」を選択してから、新しいファイルをここで選択してください。"
+            "value" : "%@ 使用的是旧版 PowerPoint 格式 (.ppt)。若要在此打开，请从 libreoffice.org 安装免费的 LibreOffice。或者在 PowerPoint 中选取“文件”>“另存为”，选择“PowerPoint 演示文稿 (.pptx)”，然后在此处选择新文件。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ menggunakan format PowerPoint lama (.ppt). Untuk membukanya di sini, instal LibreOffice yang gratis dari libreoffice.org. Atau, di PowerPoint, pilih File > Simpan Sebagai dan pilih Presentasi PowerPoint (.pptx), lalu pilih file yang baru di sini."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يستخدم %@ تنسيق PowerPoint القديم (‎.ppt). لفتحه هنا، ثبّت LibreOffice المجاني من libreoffice.org. أو في PowerPoint، اختر ملف > حفظ باسم واختر عرض PowerPoint التقديمي (‎.pptx)، ثم اختر الملف الجديد هنا."
+            "value" : "%@ 使用的是舊版 PowerPoint 格式 (.ppt)。若要在此打開，請從 libreoffice.org 安裝免費的 LibreOffice。或在 PowerPoint 中選擇「檔案」>「另存新檔」，選擇「PowerPoint 簡報 (.pptx)」，然後在此選擇新檔案。"
           }
         }
       }
@@ -969,6 +1059,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ · عدد الشرائح: %lld. لا يتغير ملفك الأصلي."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · %lld sleid. Dydy’ch ffeil wreiddiol ddim yn newid."
           }
         },
         "de" : {
@@ -1037,6 +1133,12 @@
             "value" : "%@. لم يتغير ملفك الأصلي."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Dydy’ch ffeil wreiddiol ddim wedi newid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1099,6 +1201,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@. لن يتغيّر ملفك الأصلي."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Dydy’ch ffeil wreiddiol ddim yn newid."
           }
         },
         "de" : {
@@ -1166,6 +1274,12 @@
             "value" : "%@: %@، الشريحة %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: %@, sleid %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1229,6 +1343,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "عدد التغييرات: %lld، عدد الشرائح: %lld"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld newid ar %lld sleid"
           }
         },
         "de" : {
@@ -1295,6 +1415,12 @@
             "value" : "عدد الصور: %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld delwedd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1357,6 +1483,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "عدد العناصر: %lld"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld eitem"
           }
         },
         "de" : {
@@ -1424,6 +1556,12 @@
             "value" : "%lld من %lld من فحوصات WCAG 2.2 AA و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae %lld o %lld gwiriad WCAG 2.2 AA a %lld o %lld newid niwroamrywiol ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1486,6 +1624,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%lld بالمئة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld y cant"
           }
         },
         "de" : {
@@ -1552,6 +1696,12 @@
             "value" : "عدد الشرائح: %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld sleid"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1614,6 +1764,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "(تجريبي)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "(beta)"
           }
         },
         "de" : {
@@ -1682,6 +1838,12 @@
             "value" : "نسخة من ملف تعريف الإصلاحات الخاص بي ليعيد الزملاء استخدامه"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copi o fy mhroffil trwsio, fel bod cydweithwyr yn gallu ei ailddefnyddio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1745,6 +1907,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "حول"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ynghylch"
           }
         },
         "de" : {
@@ -1811,6 +1979,12 @@
             "value" : "حول Accessible Slides"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ynghylch Accessible Slides"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1873,6 +2047,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إمكانية الوصول (%lld)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hygyrchedd (%lld)"
           }
         },
         "de" : {
@@ -1939,6 +2119,12 @@
             "value" : "معايير إمكانية الوصول غير المستوفاة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meini prawf hygyrchedd yn methu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2001,6 +2187,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "عناصر إمكانية الوصول التي تحتاج إلى مراجعة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eitemau hygyrchedd i’w hadolygu"
           }
         },
         "de" : {
@@ -2067,6 +2259,12 @@
             "value" : "تقرير إمكانية الوصول (HTML): ما الذي تغيّر، وما الذي تم تخطيه، وما الذي لا يزال يحتاج إلى فحص"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adroddiad hygyrchedd (HTML): beth newidiodd, beth gafodd ei hepgor a beth sydd angen ei wirio o hyd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2129,6 +2327,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا يُسمح لـ Accessible Slides بالتحكم في Keynote. افتح إعدادات النظام > الخصوصية والأمن > الأتمتة، وشغّل Keynote أسفل Accessible Slides، ثم حاول مرة أخرى."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nid oes gan Accessible Slides ganiatâd i reoli Keynote. Agorwch Gosodiadau’r System > Preifatrwydd a Diogelwch > Awtomeiddio, trowch Keynote ymlaen o dan Accessible Slides, yna rhowch gynnig arall arni."
           }
         },
         "de" : {
@@ -2195,6 +2399,12 @@
             "value" : "تم حفظ النسخة الميسّرة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copi hygyrch wedi’i gadw"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2257,6 +2467,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تم حفظ النسخة الميسّرة باسم %@."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copi hygyrch wedi’i gadw fel %@."
           }
         },
         "de" : {
@@ -2324,6 +2540,12 @@
             "value" : "Accessible Slides (تجريبي)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides (beta)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2386,6 +2608,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يفحص Accessible Slides عرض PowerPoint التقديمي وفق WCAG 2.2 AA، ويطبّق تغييرات تساعد الأشخاص المصابين بعسر القراءة والتوحد وغيرهم من ذوي التنوع العصبي. يحفظ نسخة جديدة بجوار الأصل ولا يغيّر الملف الأصلي أبدًا."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Accessible Slides yn gwirio dec sleidiau PowerPoint yn erbyn WCAG 2.2 AA ac yn gwneud newidiadau sy’n helpu pobl ddyslecsig, awtistig a phobl niwroamrywiol eraill. Mae’n cadw copi newydd wrth ymyl y gwreiddiol a byth yn newid y ffeil wreiddiol."
           }
         },
         "de" : {
@@ -2452,6 +2680,12 @@
             "value" : "تعليمات Accessible Slides"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymorth Accessible Slides"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2514,6 +2748,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Accessible Slides برنامج حر مرخّص بموجب رخصة جنو العمومية العامة 3.0. يمكنك فحص الشيفرة وتعديلها على github.com/Chris210/OpenUXTools. يُستخدم خط Atkinson Hyperlegible Next بموجب رخصة SIL Open Font License 1.1."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meddalwedd rydd o dan Drwydded Gyhoeddus Gyffredinol GNU 3.0 yw Accessible Slides. Gallwch archwilio a newid y cod yn github.com/Chris210/OpenUXTools. Defnyddir Atkinson Hyperlegible Next o dan Drwydded Ffont Agored SIL 1.1."
           }
         },
         "de" : {
@@ -2580,6 +2820,12 @@
             "value" : "أضف عرضًا تقديميًا. يفحصه Accessible Slides وفق WCAG 2.2 AA ويقترح تغييرات مناسبة لذوي التنوع العصبي. لا يتغير شيء حتى تعاين وتصدّر."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ychwanegwch ddec sleidiau. Mae Accessible Slides yn ei wirio yn erbyn WCAG 2.2 AA ac yn awgrymu newidiadau sy’n addas i bobl niwroamrywiol. Does dim yn newid nes i chi gael rhagolwg ac allforio."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2642,6 +2888,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "أضف عرضًا تقديميًا. تُطبَّق جميع إصلاحات WCAG 2.2 AA والإصلاحات المناسبة لذوي التنوع العصبي نيابةً عنك، ثم تصبح نسختك الميسّرة جاهزة للحفظ. لا حاجة لاتخاذ أي قرار."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ychwanegwch ddec sleidiau. Mae pob newid WCAG 2.2 AA a phob newid sy’n addas i bobl niwroamrywiol yn cael ei roi ar waith i chi, yna mae’ch copi hygyrch yn barod i’w gadw. Does dim angen gwneud penderfyniadau."
           }
         },
         "de" : {
@@ -2708,6 +2960,12 @@
             "value" : "توضع العناوين المضافة أعلى الشريحة مباشرةً، فتعثر عليها قارئات الشاشة دون أن يتغير التخطيط."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae teitlau sydd wedi’u hychwanegu yn eistedd ychydig uwchben y sleid, felly mae darllenwyr sgrin yn dod o hyd iddyn nhw ond dydy’r gosodiad ddim yn newid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2770,6 +3028,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "بعد"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar ôl"
           }
         },
         "de" : {
@@ -2836,6 +3100,12 @@
             "value" : "كل فحوصات WCAG 2.2 AA (%lld) مفعّلة، و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae pob un o’r %lld gwiriad WCAG 2.2 AA a %lld o %lld newid niwroamrywiol ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2898,6 +3168,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الكل (%lld)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Y cyfan (%lld)"
           }
         },
         "de" : {
@@ -2964,6 +3240,12 @@
             "value" : "تم تأكيد النص البديل"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun amgen wedi’i gadarnhau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3028,6 +3310,12 @@
             "value" : "النص البديل للشريحة %lld، %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun amgen ar gyfer sleid %lld, %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3084,66 +3372,562 @@
         }
       }
     },
-    "Basic mode saves in the same format as the file you opened." : {
+    "App language" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحفظ الوضع Basic الملف بالتنسيق نفسه الذي فتحته به."
+            "value" : "لغة التطبيق"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iaith yr ap"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Basic-Modus sichert im selben Format wie die geöffnete Datei."
+            "value" : "App-Sprache"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El modo Basic guarda en el mismo formato que el archivo que abriste."
+            "value" : "Idioma de la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le mode Basic enregistre dans le même format que le fichier ouvert."
+            "value" : "Langue de l’app"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mode Basic menyimpan dalam format yang sama dengan file yang Anda buka."
+            "value" : "Bahasa aplikasi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Basic モードでは、開いたファイルと同じ形式で保存します。"
+            "value" : "App の言語"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O modo Basic salva no mesmo formato do arquivo que você abriu."
+            "value" : "Idioma do app"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "В режиме Basic файл сохраняется в том же формате, что и открытый."
+            "value" : "Язык программы"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Basic 模式会以你打开的文件的相同格式存储。"
+            "value" : "应用语言"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Basic 模式會以你打開的檔案的相同格式儲存。"
+            "value" : "App 語言"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تلقائي"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awtomatig"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動"
+          }
+        }
+      }
+    },
+    "Automatic and Pro" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التلقائي والاحترافي"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awtomatig a Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisch und Pro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático y Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique et Pro"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatis dan Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動とプロ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático e Pro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический и Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动与专业"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動與專業"
+          }
+        }
+      }
+    },
+    "Automatic applies every change for you. Pro lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يطبّق الوضع التلقائي كل التغييرات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص المشكلات واختيار التغييرات ومعاينتها وتأكيد النص البديل والعناوين قبل التصدير. يتذكر التطبيق اختيارك."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Awtomatig yn gwneud pob newid i chi. Mae Pro yn gadael i chi wirio problemau, dewis newidiadau, cael rhagolwg ohonyn nhw a chadarnhau testun amgen a theitlau cyn i chi allforio. Mae’r ap yn cofio’ch dewis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus wendet alle Änderungen für Sie an. Mit Pro können Sie Probleme prüfen, Änderungen auswählen, in der Vorschau ansehen und Alternativtexte und Titel vor dem Export bestätigen. Die App merkt sich Ihre Wahl."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático aplica todos los cambios por ti. Pro te permite revisar problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. La app recuerda tu elección."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique applique toutes les modifications pour vous. Pro vous permet de vérifier les problèmes, de choisir les modifications, de les prévisualiser et de confirmer le texte alternatif et les titres avant l’export. L’app mémorise votre choix."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis menerapkan semua perubahan untuk Anda. Mode Pro memungkinkan Anda memeriksa masalah, memilih perubahan, melihat pratinjaunya, dan mengonfirmasi teks alternatif serta judul sebelum mengekspor. Aplikasi mengingat pilihan Anda."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動ではすべての変更が適用されます。プロでは、問題を確認し、変更を選んでプレビューし、書き出す前に代替テキストとタイトルを確認できます。選択内容は記憶されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Automático aplica todas as alterações para você. O Pro permite verificar problemas, escolher alterações, visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O app lembra sua escolha."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим применяет все изменения за вас. Режим Pro позволяет проверить проблемы, выбрать изменения, просмотреть их и подтвердить замещающий текст и заголовки перед экспортом. Программа запоминает ваш выбор."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“自动”会为你应用所有更改。“专业”可让你检查问题、选择更改、预览效果，并在导出前确认替代文本和标题。应用会记住你的选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」會為你套用所有變更。「專業」可讓你檢查問題、選擇變更、預覽效果，並在輸出前確認替代文字和標題。App 會記住你的選擇。"
+          }
+        }
+      }
+    },
+    "Automatic applies every fix for you. Pro lets you check each change." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يطبّق الوضع التلقائي كل الإصلاحات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص كل تغيير."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Awtomatig yn gwneud pob trwsiad i chi. Mae Pro yn gadael i chi wirio pob newid."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus wendet alle Korrekturen für Sie an. Mit Pro prüfen Sie jede Änderung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático aplica todas las correcciones por ti. Pro te permite revisar cada cambio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique applique toutes les corrections pour vous. Pro vous permet de vérifier chaque modification."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis menerapkan semua perbaikan untuk Anda. Mode Pro memungkinkan Anda memeriksa setiap perubahan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動ではすべての修正が適用されます。プロでは変更を1つずつ確認できます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Automático aplica todas as correções para você. O Pro permite verificar cada alteração."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим применяет все исправления за вас. Pro позволяет проверить каждое изменение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“自动”会为你应用所有修复。“专业”可让你逐项检查更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」會為你套用所有修正。「專業」可讓你逐項檢查變更。"
+          }
+        }
+      }
+    },
+    "Automatic mode applies every change without asking. Your file stays open and the original is not changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يطبّق الوضع التلقائي كل التغييرات دون سؤال. يبقى ملفك مفتوحًا ولا يتغير الأصل."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r modd Awtomatig yn gwneud pob newid heb ofyn. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus wendet alle Änderungen ohne Nachfrage an. Ihre Datei bleibt geöffnet und das Original wird nicht geändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El modo Automático aplica todos los cambios sin preguntar. Tu archivo sigue abierto y el original no cambia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le mode Automatique applique toutes les modifications sans demander. Votre fichier reste ouvert et l’original n’est pas modifié."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis menerapkan semua perubahan tanpa bertanya. File Anda tetap terbuka dan file asli tidak diubah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動モードでは確認なしですべての変更を適用します。ファイルは開いたままで、元のファイルは変更されません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modo Automático aplica todas as alterações sem perguntar. Seu arquivo continua aberto e o original não é alterado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим применяет все изменения без вопросов. Файл остаётся открытым, а оригинал не изменяется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动模式会应用所有更改，不再询问。文件保持打开，原始文件不会被更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動模式會套用所有變更，不再詢問。檔案保持開啟，原始檔案不會被變更。"
+          }
+        }
+      }
+    },
+    "Automatic mode makes all %lld changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُجري الوضع التلقائي كل التغييرات (%lld) دون سؤال. لفحص كل تغيير بنفسك، انتقل إلى الوضع الاحترافي أعلى الشاشة. يتذكر التطبيق اختيارك في المرة القادمة التي تفتحه فيها."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r modd Awtomatig yn gwneud pob un o’r %lld newid heb ofyn. I wirio pob newid eich hun, newidiwch i Pro ar y dde uchaf. Bydd yr ap yn cofio’ch dewis y tro nesaf y byddwch chi’n ei agor."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus nimmt alle %lld Änderungen ohne Nachfrage vor. Um jede Änderung selbst zu prüfen, wechseln Sie oben rechts zu Pro. Die App merkt sich Ihre Wahl für das nächste Öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El modo Automático hace los %lld cambios sin preguntar. Para revisar cada cambio, cambia a Pro arriba a la derecha. La app recordará tu elección la próxima vez que la abras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le mode Automatique effectue les %lld modifications sans demander. Pour vérifier chaque modification vous-même, passez en mode Pro en haut à droite. L’app mémorisera votre choix à la prochaine ouverture."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis membuat semua %lld perubahan tanpa bertanya. Untuk memeriksa setiap perubahan sendiri, beralihlah ke Pro di kanan atas. Aplikasi akan mengingat pilihan Anda saat dibuka lagi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動モードでは確認なしで %lld 件すべての変更を行います。変更を1つずつ確認するには、右上でプロに切り替えてください。次回開いたときも選択内容が記憶されています。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modo Automático faz todas as %lld alterações sem perguntar. Para verificar cada alteração você mesmo, mude para Pro no canto superior direito. O app lembrará sua escolha na próxima vez que você o abrir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим вносит все изменения (%lld) без вопросов. Чтобы проверить каждое изменение самостоятельно, переключитесь на Pro в правом верхнем углу. Программа запомнит ваш выбор до следующего запуска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动模式会直接做出全部 %lld 项更改。若要逐项检查，请在右上角切换到“专业”。下次打开时，应用会记住你的选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動模式會直接做出全部 %lld 項變更。若要逐項檢查，請在右上角切換到「專業」。下次開啟時，App 會記住你的選擇。"
+          }
+        }
+      }
+    },
+    "Automatic mode saves in the same format as the file you opened." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحفظ الوضع التلقائي الملف بالتنسيق نفسه الذي فتحته به."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r modd Awtomatig yn cadw yn yr un fformat â’r ffeil a agoroch chi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Automatikmodus sichert im selben Format wie die geöffnete Datei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El modo Automático guarda en el mismo formato que el archivo que abriste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le mode Automatique enregistre dans le même format que le fichier ouvert."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode Otomatis menyimpan dalam format yang sama dengan file yang Anda buka."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動モードでは、開いたファイルと同じ形式で保存します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modo Automático salva no mesmo formato do arquivo que você abriu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В автоматическом режиме файл сохраняется в том же формате, что и открытый."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动模式会以你打开的文件的相同格式存储。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動模式會以你打開的檔案的相同格式儲存。"
           }
         }
       }
@@ -3154,6 +3938,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ تحويل %@ إلى PowerPoint ‏(‎.pptx) باستخدام Keynote."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trosi %@ i PowerPoint (.pptx) gyda Keynote."
           }
         },
         "de" : {
@@ -3220,6 +4010,12 @@
             "value" : "التنسيق الافتراضي (في وضع Pro فقط)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fformat diofyn (modd Pro yn unig)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3282,6 +4078,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "قابل للتحرير في Keynote. يُنشئه Keynote من ملف PowerPoint المُصلَح. قد تتغير بعض الحركات والتأثيرات وترتيب القراءة، لذا تحقّق منه قبل مشاركته."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gellir ei golygu yn Keynote. Wedi’i gwneud gan Keynote o’r ffeil PowerPoint sydd wedi’i thrwsio. Gall rhai animeiddiadau, effeithiau a’r drefn darllen newid, felly gwiriwch hi cyn ei rhannu."
           }
         },
         "de" : {
@@ -3348,6 +4150,12 @@
             "value" : "Keynote ‏(‎.key)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote (.key)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3410,6 +4218,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تعذّر على Keynote تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. جرّب تصديره من Keynote بنفسك."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd Keynote ddim yn gallu trosi %@. Efallai ei bod wedi’i diogelu gan gyfrinair neu wedi’i difrodi. Ceisiwch ei hallforio o Keynote eich hun."
           }
         },
         "de" : {
@@ -3476,6 +4290,12 @@
             "value" : "يتطلب التصدير بتنسيق Keynote وجود Keynote على هذا الـ Mac. يعمل التصدير بتنسيق PowerPoint بدونه."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae allforio i Keynote angen Keynote ar y Mac hwn. Mae allforio i PowerPoint yn gweithio hebddo."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3538,6 +4358,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "استغرق Keynote وقتًا طويلًا لتحويل %@. حاول مرة أخرى، أو صدّره من Keynote بنفسك."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymerodd Keynote ormod o amser i drosi %@. Rhowch gynnig arall arni, neu allforiwch hi o Keynote eich hun."
           }
         },
         "de" : {
@@ -3604,6 +4430,12 @@
             "value" : "يتطلب وجود Keynote على هذا الـ Mac."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Angen Keynote ar y Mac hwn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3668,6 +4500,12 @@
             "value" : "يتطلب التصدير بتنسيقي PDF وODP برنامج LibreOffice، وهو مجاني. لا يزال بإمكانك اختيار تنسيق مختلف في كل مرة تصدّر فيها."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae allforio PDF ac ODP angen LibreOffice, sydd am ddim. Gallwch ddewis fformat gwahanol bob tro y byddwch chi’n allforio o hyd."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3724,12 +4562,158 @@
         }
       }
     },
+    "Restart Now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة التشغيل الآن"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ailgychwyn Nawr"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt neu starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reiniciar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Redémarrer maintenant"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mulai Ulang Sekarang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今すぐ再起動"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reiniciar Agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перезапустить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重新启动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重新啟動"
+          }
+        }
+      }
+    },
+    "Same as your Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مثل جهاز Mac"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yr un fath â’ch Mac"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wie auf Ihrem Mac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Igual que tu Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comme sur votre Mac"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sama seperti Mac Anda"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac と同じ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Igual ao seu Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Как на вашем Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "与你的 Mac 相同"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "與你的 Mac 相同"
+          }
+        }
+      }
+    },
     "Saving a Keynote copy with Keynote." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ حفظ نسخة Keynote باستخدام Keynote."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn cadw copi Keynote gyda Keynote."
           }
         },
         "de" : {
@@ -3788,12 +4772,158 @@
         }
       }
     },
+    "Screen readers use this to pronounce text in your slides that has no language set. Text already marked with a language is kept." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تستخدم قارئات الشاشة هذا الإعداد لنطق النص في الشرائح الذي لم تُحدَّد له لغة. ويُحتفظ بالنص المحدَّدة لغته مسبقًا."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae darllenwyr sgrin yn defnyddio hwn i ynganu testun yn eich sleidiau sydd heb iaith wedi’i gosod. Mae testun sydd eisoes wedi’i farcio ag iaith yn cael ei gadw."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bildschirmleser sprechen damit Text auf Ihren Folien aus, für den keine Sprache festgelegt ist. Text, der bereits einer Sprache zugeordnet ist, bleibt unverändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los lectores de pantalla lo usan para pronunciar el texto de tus diapositivas que no tiene idioma. El texto que ya tiene un idioma se mantiene."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les lecteurs d’écran l’utilisent pour prononcer le texte de vos diapositives qui n’a pas de langue définie. Le texte déjà associé à une langue est conservé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembaca layar menggunakan ini untuk melafalkan teks di slide Anda yang belum memiliki bahasa. Teks yang sudah ditandai dengan bahasa tetap dipertahankan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スクリーンリーダーは、言語が設定されていないスライドのテキストをこの言語で読み上げます。すでに言語が設定されているテキストはそのままです。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os leitores de tela usam isto para pronunciar o texto dos seus slides que não tem idioma definido. O texto que já tem um idioma é mantido."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Программы чтения с экрана используют это для текста на слайдах, у которого не задан язык. Текст, для которого язык уже указан, не меняется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "屏幕阅读器会用此语言朗读幻灯片中未设置语言的文本。已标记语言的文本保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "螢幕閱讀器會用此語言朗讀投影片中未設定語言的文字。已標記語言的文字保持不變。"
+          }
+        }
+      }
+    },
+    "The new language is used when the app restarts." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُستخدم اللغة الجديدة عند إعادة تشغيل التطبيق."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bydd yr iaith newydd yn cael ei defnyddio pan fydd yr ap yn ailgychwyn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die neue Sprache wird nach einem Neustart der App verwendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El nuevo idioma se usará cuando la app se reinicie."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La nouvelle langue sera utilisée au redémarrage de l’app."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bahasa baru digunakan saat aplikasi dimulai ulang."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新しい言語は App の再起動後に使われます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O novo idioma será usado quando o app reiniciar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Новый язык будет использоваться после перезапуска программы."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新语言将在应用重新启动后使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新語言會在 App 重新啟動後使用。"
+          }
+        }
+      }
+    },
     "You can still choose a different format, and whether to include the report, each time you export." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا يزال بإمكانك في كل مرة تصدّر فيها اختيار تنسيق مختلف، وتحديد ما إذا كنت تريد تضمين التقرير."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gallwch ddewis fformat gwahanol, a dewis a ydych am gynnwys yr adroddiad, bob tro y byddwch chi’n allforio o hyd."
           }
         },
         "de" : {
@@ -3860,6 +4990,12 @@
             "value" : "تُحفظ نسختك بتنسيق PowerPoint ‏(‎.pptx)، لأن %@ تنسيق أقدم سيفقد مزيدًا من الإصلاحات. يفتح PowerPoint وKeynote وLibreOffice وWPS Office كلها ملفات ‎.pptx."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’ch copi wedi’i gadw fel PowerPoint (.pptx), oherwydd bod %@ yn fformat hŷn a fyddai’n colli mwy o’r trwsiadau. Mae PowerPoint, Keynote, LibreOffice a WPS Office i gyd yn agor .pptx."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -3922,6 +5058,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تُحفظ نسختك بتنسيق PowerPoint ‏(‎.pptx)، لأن التطبيق اللازم لإنشاء %@ غير متوفر على هذا الـ Mac."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’ch copi wedi’i gadw fel PowerPoint (.pptx), oherwydd nad yw’r ap sydd ei angen i wneud %@ ar gael ar y Mac hwn."
           }
         },
         "de" : {
@@ -3988,6 +5130,12 @@
             "value" : "النص البديل في الشريحة %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "testun amgen ar sleid %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4050,6 +5198,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "نص بديل مكتوب تلقائيًا"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun amgen wedi’i ysgrifennu’n awtomatig"
           }
         },
         "de" : {
@@ -4116,6 +5270,12 @@
             "value" : "تمت إزالة الحركات والتقدم التلقائي"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Animeiddiadau a symud ymlaen awtomatig wedi’u tynnu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4178,6 +5338,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مطبَّق على العروض التقديمية باستخدام إرشادات WCAG2ICT من W3C للمستندات غير المتعلقة بالويب."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i gymhwyso i ddeciau sleidiau gan ddefnyddio canllawiau WCAG2ICT y W3C ar ddogfennau nad ydynt ar y we."
           }
         },
         "de" : {
@@ -4244,6 +5410,12 @@
             "value" : "لا يمكن للفحوصات التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. افحص العناصر المُعلَّمة بنفسك، ويُفضَّل باستخدام قارئ شاشة، وتأكد من أن المخططات مفهومة دون ألوان."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all gwiriadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Gwiriwch yr eitemau sydd wedi’u nodi eich hun, gyda darllenydd sgrin yn ddelfrydol, a chadarnhewch fod siartiau’n gwneud synnwyr heb liw."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4306,6 +5478,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لم تجد الفحوصات التلقائية شيئًا يحتاج إلى تغيير. لكنها لا تستطيع إثبات أن العرض يستوفي WCAG 2.2 AA، لذا افحصه بقارئ شاشة على أي حال."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni chafodd gwiriadau awtomatig hyd i ddim i’w newid. Dydyn nhw ddim yn gallu profi bod y dec yn bodloni WCAG 2.2 AA, felly gwiriwch ef gyda darllenydd sgrin o hyd."
           }
         },
         "de" : {
@@ -4372,6 +5550,12 @@
             "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. كُتبت النصوص البديلة (%lld) وعناوين الشرائح (%lld) دون مراجعتك، لذا افحصها قبل مشاركة الملف. يتيح لك الوضع الاحترافي الموافقة على كل تغيير."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all trwsiadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Cafodd y %lld testun amgen a’r %lld teitl sleid eu hysgrifennu heb i chi eu hadolygu, felly gwiriwch nhw cyn i chi rannu’r ffeil. Mae’r modd Pro yn gadael i chi gymeradwyo pob newid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4436,6 +5620,12 @@
             "value" : "رجوع"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ôl"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4492,396 +5682,18 @@
         }
       }
     },
-    "Basic" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أساسي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basis"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basique"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dasar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシック"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基础"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基本"
-          }
-        }
-      }
-    },
-    "Basic and Pro" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الأساسي والاحترافي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basis und Pro"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico y Pro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basique et Pro"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dasar dan Pro"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシックとプロ"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico e Pro"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый и Pro"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基础与专业"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基本與專業"
-          }
-        }
-      }
-    },
-    "Basic applies every change for you. Pro lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يطبّق الوضع الأساسي كل التغييرات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص المشكلات واختيار التغييرات ومعاينتها وتأكيد النص البديل والعناوين قبل التصدير. يتذكر التطبيق اختيارك."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basis wendet alle Änderungen für Sie an. Mit Pro können Sie Probleme prüfen, Änderungen auswählen, in der Vorschau ansehen und Alternativtexte und Titel vor dem Export bestätigen. Die App merkt sich Ihre Wahl."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico aplica todos los cambios por ti. Pro te permite revisar problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. La app recuerda tu elección."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basique applique toutes les modifications pour vous. Pro vous permet de vérifier les problèmes, de choisir les modifications, de les prévisualiser et de confirmer le texte alternatif et les titres avant l’export. L’app mémorise votre choix."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mode Dasar menerapkan semua perubahan untuk Anda. Mode Pro memungkinkan Anda memeriksa masalah, memilih perubahan, melihat pratinjaunya, dan mengonfirmasi teks alternatif serta judul sebelum mengekspor. Aplikasi mengingat pilihan Anda."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシックではすべての変更が自動で適用されます。プロでは、問題を確認し、変更を選んでプレビューし、書き出す前に代替テキストとタイトルを確認できます。選択内容は記憶されます。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Básico aplica todas as alterações para você. O Pro permite verificar problemas, escolher alterações, visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O app lembra sua escolha."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый режим применяет все изменения за вас. Режим Pro позволяет проверить проблемы, выбрать изменения, просмотреть их и подтвердить замещающий текст и заголовки перед экспортом. Программа запоминает ваш выбор."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“基础”会为你应用所有更改。“专业”可让你检查问题、选择更改、预览效果，并在导出前确认替代文本和标题。应用会记住你的选择。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「基本」會為你套用所有變更。「專業」可讓你檢查問題、選擇變更、預覽效果，並在輸出前確認替代文字和標題。App 會記住你的選擇。"
-          }
-        }
-      }
-    },
-    "Basic applies every fix for you. Pro lets you check each change." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يطبّق الوضع الأساسي كل الإصلاحات نيابةً عنك. ويتيح لك الوضع الاحترافي فحص كل تغيير."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basis wendet alle Korrekturen für Sie an. Mit Pro prüfen Sie jede Änderung."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Básico aplica todas las correcciones por ti. Pro te permite revisar cada cambio."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Basique applique toutes les corrections pour vous. Pro vous permet de vérifier chaque modification."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mode Dasar menerapkan semua perbaikan untuk Anda. Mode Pro memungkinkan Anda memeriksa setiap perubahan."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシックではすべての修正が自動で適用されます。プロでは変更を1つずつ確認できます。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Básico aplica todas as correções para você. O Pro permite verificar cada alteração."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый режим применяет все исправления за вас. Pro позволяет проверить каждое изменение."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“基础”会为你应用所有修复。“专业”可让你逐项检查更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「基本」會為你套用所有修正。「專業」可讓你逐項檢查變更。"
-          }
-        }
-      }
-    },
-    "Basic mode applies every change without asking. Your file stays open and the original is not changed." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يطبّق الوضع الأساسي كل التغييرات دون سؤال. يبقى ملفك مفتوحًا ولا يتغير الأصل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Der Basis-Modus wendet alle Änderungen ohne Nachfrage an. Ihre Datei bleibt geöffnet und das Original wird nicht geändert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El modo Básico aplica todos los cambios sin preguntar. Tu archivo sigue abierto y el original no cambia."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le mode Basique applique toutes les modifications sans demander. Votre fichier reste ouvert et l’original n’est pas modifié."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mode Dasar menerapkan semua perubahan tanpa bertanya. File Anda tetap terbuka dan file asli tidak diubah."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシックモードでは確認なしですべての変更を適用します。ファイルは開いたままで、元のファイルは変更されません。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O modo Básico aplica todas as alterações sem perguntar. Seu arquivo continua aberto e o original não é alterado."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый режим применяет все изменения без вопросов. Файл остаётся открытым, а оригинал не изменяется."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基础模式会应用所有更改，不再询问。文件保持打开，原始文件不会被更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基本模式會套用所有變更，不再詢問。檔案保持開啟，原始檔案不會被變更。"
-          }
-        }
-      }
-    },
-    "Basic mode makes all %lld changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُجري الوضع الأساسي كل التغييرات (%lld) دون سؤال. لفحص كل تغيير بنفسك، انتقل إلى الوضع الاحترافي أعلى الشاشة. يتذكر التطبيق اختيارك في المرة القادمة التي تفتحه فيها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Der Basis-Modus nimmt alle %lld Änderungen ohne Nachfrage vor. Um jede Änderung selbst zu prüfen, wechseln Sie oben rechts zu Pro. Die App merkt sich Ihre Wahl für das nächste Öffnen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El modo Básico hace los %lld cambios sin preguntar. Para revisar cada cambio, cambia a Pro arriba a la derecha. La app recordará tu elección la próxima vez que la abras."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le mode Basique effectue les %lld modifications sans demander. Pour vérifier chaque modification vous-même, passez en mode Pro en haut à droite. L’app mémorisera votre choix à la prochaine ouverture."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mode Dasar membuat semua %lld perubahan tanpa bertanya. Untuk memeriksa setiap perubahan sendiri, beralihlah ke Pro di kanan atas. Aplikasi akan mengingat pilihan Anda saat dibuka lagi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ベーシックモードでは確認なしで %lld 件すべての変更を行います。変更を1つずつ確認するには、右上でプロに切り替えてください。次回開いたときも選択内容が記憶されています。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O modo Básico faz todas as %lld alterações sem perguntar. Para verificar cada alteração você mesmo, mude para Pro no canto superior direito. O app lembrará sua escolha na próxima vez que você o abrir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Базовый режим вносит все изменения (%lld) без вопросов. Чтобы проверить каждое изменение самостоятельно, переключитесь на Pro в правом верхнем углу. Программа запомнит ваш выбор до следующего запуска."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基础模式会直接做出全部 %lld 项更改。若要逐项检查，请在右上角切换到“专业”。下次打开时，应用会记住你的选择。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "基本模式會直接做出全部 %lld 項變更。若要逐項檢查，請在右上角切換到「專業」。下次開啟時，App 會記住你的選擇。"
-          }
-        }
-      }
-    },
     "Before" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "قبل"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cyn"
           }
         },
         "de" : {
@@ -4948,6 +5760,12 @@
             "value" : "قبل المشاركة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cyn i chi rannu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5010,6 +5828,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "حد الشريحة المزدحمة: %lld كلمة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trothwy sleid brysur: %lld gair"
           }
         },
         "de" : {
@@ -5076,6 +5900,12 @@
             "value" : "يمكن إصلاحها تلقائيًا"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gellir ei drwsio’n awtomatig"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5138,6 +5968,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إلغاء"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Canslo"
           }
         },
         "de" : {
@@ -5204,6 +6040,12 @@
             "value" : "التغييرات (%lld)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newidiadau (%lld)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5266,6 +6108,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "التغييرات المطبَّقة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newidiadau wedi’u gwneud"
           }
         },
         "de" : {
@@ -5332,6 +6180,12 @@
             "value" : "التغييرات المفعّلة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newidiadau ymlaen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5394,6 +6248,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تغييرات على العروض التقديمية"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newidiadau i gyflwyniadau"
           }
         },
         "de" : {
@@ -5460,6 +6320,12 @@
             "value" : "تم الفحص"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i wirio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5522,6 +6388,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تم الفحص في %@ · عدد العناصر: %lld"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi gwirio %@ · cafwyd hyd i %lld eitem"
           }
         },
         "de" : {
@@ -5588,6 +6460,12 @@
             "value" : "جارٍ فحص الشرائح"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn gwirio sleidiau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5650,6 +6528,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اختر اسم ملف مختلفًا. لا يستبدل Accessible Slides الملف الأصلي أبدًا."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewiswch enw ffeil gwahanol. Dydy Accessible Slides byth yn trosysgrifo’r gwreiddiol."
           }
         },
         "de" : {
@@ -5716,6 +6600,12 @@
             "value" : "اختر عرض PowerPoint تقديميًا (‎.pptx)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewiswch gyflwyniad PowerPoint (.pptx)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5778,6 +6668,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اختيار ملف…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewis Ffeil…"
           }
         },
         "de" : {
@@ -5844,6 +6740,12 @@
             "value" : "اختيار الإصلاحات"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewis trwsiadau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -5906,6 +6808,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اختيار الإصلاحات"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewis Trwsiadau"
           }
         },
         "de" : {
@@ -5972,6 +6880,12 @@
             "value" : "انقر مرة أخرى لوضع علامة «لم يُفحص»"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliciwch eto i’w farcio fel heb ei wirio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6034,6 +6948,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "انقر لوضع علامة «لم يُفحص»."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliciwch i’w farcio fel heb ei wirio."
           }
         },
         "de" : {
@@ -6100,6 +7020,12 @@
             "value" : "إغلاق الملف"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cau’r Ffeil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6162,6 +7088,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إغلاق الملف والعودة إلى البداية"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cau’r Ffeil a Mynd i’r Dechrau"
           }
         },
         "de" : {
@@ -6228,6 +7160,12 @@
             "value" : "مطوي"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i gau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6290,6 +7228,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "قارن العرض قبل التغييرات وبعدها. افحص العناصر التي تحتاج إلى مراجعتك، وتراجع عن أي تغيير لا تريده."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymharwch y dec cyn ac ar ôl. Gwiriwch yr eitemau sydd angen i chi eu hadolygu, a dadwneud unrhyw newid nad ydych chi ei eisiau."
           }
         },
         "de" : {
@@ -6356,6 +7300,12 @@
             "value" : "متابعة إلى التصدير"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ymlaen i Allforio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6414,16 +7364,22 @@
     },
     "Converting %@ to PowerPoint (.pptx) with LibreOffice." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "正在使用 LibreOffice 将 %@ 转换为 PowerPoint (.pptx)。"
+            "value" : "جارٍ تحويل %@ إلى PowerPoint (‎.pptx) باستخدام LibreOffice."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "正在使用 LibreOffice 將 %@ 轉換為 PowerPoint (.pptx)。"
+            "value" : "Yn trosi %@ i PowerPoint (.pptx) gyda LibreOffice."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wird mit LibreOffice in PowerPoint (.pptx) umgewandelt."
           }
         },
         "es" : {
@@ -6438,10 +7394,16 @@
             "value" : "Conversion de %@ en PowerPoint (.pptx) avec LibreOffice."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ wird mit LibreOffice in PowerPoint (.pptx) umgewandelt."
+            "value" : "Mengonversi %@ ke PowerPoint (.pptx) dengan LibreOffice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ を PowerPoint (.pptx) に変換中です。"
           }
         },
         "pt-BR" : {
@@ -6456,22 +7418,16 @@
             "value" : "Преобразование %@ в PowerPoint (.pptx) с помощью LibreOffice."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice で %@ を PowerPoint (.pptx) に変換中です。"
+            "value" : "正在使用 LibreOffice 将 %@ 转换为 PowerPoint (.pptx)。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengonversi %@ ke PowerPoint (.pptx) dengan LibreOffice."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "جارٍ تحويل %@ إلى PowerPoint (‎.pptx) باستخدام LibreOffice."
+            "value" : "正在使用 LibreOffice 將 %@ 轉換為 PowerPoint (.pptx)。"
           }
         }
       }
@@ -6482,6 +7438,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ التحويل إلى %@ باستخدام LibreOffice."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trosi i %@ gyda LibreOffice."
           }
         },
         "de" : {
@@ -6548,6 +7510,12 @@
             "value" : "الخطوة الحالية"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam presennol"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6610,6 +7578,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مخصص"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Personol"
           }
         },
         "de" : {
@@ -6676,6 +7650,12 @@
             "value" : "صِف الغرض من الصورة، لا كل تفاصيلها."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disgrifiwch beth yw diben y ddelwedd, nid pob manylyn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6738,6 +7718,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تم"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi gorffen"
           }
         },
         "de" : {
@@ -6804,6 +7790,12 @@
             "value" : "أفلت عرضًا تقديميًا هنا"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gollyngwch gyflwyniad yma"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6866,6 +7858,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "خط مناسب لعسر القراءة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffont sy’n addas i bobl ddyslecsig"
           }
         },
         "de" : {
@@ -6932,6 +7930,12 @@
             "value" : "قابل للتحرير في LibreOffice وKeynote. يحتفظ بالنص البديل والعناوين. يُنشأ باستخدام LibreOffice."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gellir ei golygu yn LibreOffice a Keynote. Mae’n cadw testun amgen a theitlau. Wedi’i gwneud gyda LibreOffice."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -6994,6 +7998,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "قابل للتحرير. يحتفظ بالنص البديل والعناوين وترتيب القراءة واللغة."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gellir ei golygu. Mae’n cadw testun amgen, teitlau, trefn darllen ac iaith."
           }
         },
         "de" : {
@@ -7060,6 +8070,12 @@
             "value" : "تفعيل الكل"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Popeth ymlaen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7122,6 +8138,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تتم كل المعالجة على هذا الجهاز. عند الانتهاء، تعرض هذه الشاشة نسختك الميسّرة."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae popeth yn rhedeg ar y ddyfais hon. Pan fydd wedi gorffen, bydd y sgrin hon yn dangos eich copi hygyrch."
           }
         },
         "de" : {
@@ -7188,6 +8210,12 @@
             "value" : "تتم كل المعالجة على هذا الـ Mac. لا يحتوي التطبيق على حسابات أو تتبّع أو تحليلات، ولا يتصل بالإنترنت. ويعمل LibreOffice وKeynote أيضًا على هذا الـ Mac عند استخدامهما لتحويل الملفات."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae popeth yn rhedeg ar y Mac hwn. Does gan yr ap ddim cyfrifon, tracio na dadansoddeg, a dydy e ddim yn cysylltu â’r rhyngrwyd. Mae LibreOffice a Keynote, pan gânt eu defnyddio i drosi ffeiliau, hefyd yn rhedeg ar y Mac hwn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7250,6 +8278,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "موسَّع"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i agor"
           }
         },
         "de" : {
@@ -7316,6 +8350,12 @@
             "value" : "تصدير"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allforio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7378,6 +8418,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تصدير النسخة الميسّرة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allforio Copi Hygyrch"
           }
         },
         "de" : {
@@ -7444,6 +8490,12 @@
             "value" : "تم التصدير في %@ · عدد التغييرات: %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi allforio %@ · %lld newid"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7506,6 +8558,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "غير مستوفى"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn methu"
           }
         },
         "de" : {
@@ -7572,6 +8630,12 @@
             "value" : "الملف"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffeil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7634,6 +8698,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اسم الملف"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enw’r ffeil"
           }
         },
         "de" : {
@@ -7700,6 +8770,12 @@
             "value" : "إصلاح تلقائي"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trwsio’n awtomatig"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7762,6 +8838,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ملف تعريف الإصلاحات"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proffil trwsio"
           }
         },
         "de" : {
@@ -7828,6 +8910,12 @@
             "value" : "ملف تعريف الإصلاحات: %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proffil trwsio: %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -7890,6 +8978,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يُصلَح تلقائيًا"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trwsio’n awtomatig"
           }
         },
         "de" : {
@@ -7956,6 +9050,12 @@
             "value" : "جارٍ إصلاح التباين والخطوط والتباعد والتخطيط"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trwsio cyferbyniad, ffontiau, bylchau a gosodiad"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8018,6 +9118,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تعليم فقط"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodi yn unig"
           }
         },
         "de" : {
@@ -8084,6 +9190,12 @@
             "value" : "تعليم الشرائح التي تتجاوز %lld كلمة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodi sleidiau dros %lld gair"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8146,6 +9258,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يُعلَّم فقط"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodi yn unig"
           }
         },
         "de" : {
@@ -8212,6 +9330,12 @@
             "value" : "الخط"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffont"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8274,6 +9398,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "للمشاركة والقراءة. موسوم لقارئات الشاشة (PDF/UA). يُنشأ باستخدام LibreOffice."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar gyfer rhannu a darllen. Wedi’i thagio ar gyfer darllenwyr sgrin (PDF/UA). Wedi’i gwneud gyda LibreOffice."
           }
         },
         "de" : {
@@ -8340,6 +9470,12 @@
             "value" : "التنسيق"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fformat"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8402,6 +9538,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الحصول على LibreOffice"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cael LibreOffice"
           }
         },
         "de" : {
@@ -8468,6 +9610,12 @@
             "value" : "العودة إلى صفحة البداية"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mynd yn ôl i’r dudalen gychwyn"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8530,6 +9678,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "العودة إلى البداية؟"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mynd yn ôl i’r dechrau?"
           }
         },
         "de" : {
@@ -8596,6 +9750,12 @@
             "value" : "الانتقال إلى الشريحة %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mynd i Sleid %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8658,6 +9818,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يعود إلى صفحة البداية."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn mynd yn ôl i’r dudalen gychwyn."
           }
         },
         "de" : {
@@ -8724,6 +9890,12 @@
             "value" : "التعليمات والمصادر"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymorth a ffynonellau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8786,6 +9958,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "التعليمات والمصادر"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymorth a Ffynonellau"
           }
         },
         "de" : {
@@ -8852,6 +10030,12 @@
             "value" : "إخفاء"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuddio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -8914,6 +10098,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إخفاء القائمة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuddio’r rhestr"
           }
         },
         "de" : {
@@ -8980,6 +10170,12 @@
             "value" : "يخفي القائمة."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn cuddio’r rhestr."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9042,6 +10238,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "استيراد"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mewnforio"
           }
         },
         "de" : {
@@ -9108,6 +10310,12 @@
             "value" : "قيد التنفيذ"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar y gweill"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9170,6 +10378,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تضمين"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cynnwys"
           }
         },
         "de" : {
@@ -9236,6 +10450,12 @@
             "value" : "تضمين تقرير إمكانية الوصول (HTML)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cynnwys yr adroddiad hygyrchedd (HTML)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9298,6 +10518,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إبقاء"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw"
           }
         },
         "de" : {
@@ -9364,6 +10590,12 @@
             "value" : "إبقاء تغيير «%@» (%@)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw newid %@ ar %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9426,6 +10658,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Keynote وOpenDocument"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote ac OpenDocument"
           }
         },
         "de" : {
@@ -9492,6 +10730,12 @@
             "value" : "التخطيط"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gosodiad"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9550,16 +10794,22 @@
     },
     "LibreOffice could not convert %@. It may be password-protected or damaged. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 无法转换 %@，它可能受密码保护或已损坏。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "تعذّر على LibreOffice تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 無法轉換 %@，它可能受密碼保護或已損壞。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+            "value" : "Doedd LibreOffice ddim yn gallu trosi %@. Efallai ei bod wedi’i diogelu gan gyfrinair neu wedi’i difrodi. Cadwch hi fel PowerPoint (.pptx) yn yr ap a’i gwnaeth, yna dewiswch y ffeil newydd yma."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice konnte %@ nicht umwandeln. Die Datei ist möglicherweise kennwortgeschützt oder beschädigt. Sichern Sie sie in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
           }
         },
         "es" : {
@@ -9574,10 +10824,16 @@
             "value" : "LibreOffice n’a pas pu convertir %@. Il est peut-être protégé par mot de passe ou endommagé. Enregistrez-le au format PowerPoint (.pptx) dans l’app qui l’a créé, puis choisissez ici le nouveau fichier."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice konnte %@ nicht umwandeln. Die Datei ist möglicherweise kennwortgeschützt oder beschädigt. Sichern Sie sie in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+            "value" : "LibreOffice tidak dapat mengonversi %@. File mungkin dilindungi kata sandi atau rusak. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ を変換できませんでした。パスワードで保護されているか、破損している可能性があります。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
@@ -9592,22 +10848,16 @@
             "value" : "LibreOffice не удалось преобразовать %@. Возможно, файл защищён паролем или повреждён. Сохраните его как PowerPoint (.pptx) в программе, в которой он создан, затем выберите здесь новый файл."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice で %@ を変換できませんでした。パスワードで保護されているか、破損している可能性があります。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+            "value" : "LibreOffice 无法转换 %@，它可能受密码保护或已损坏。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice tidak dapat mengonversi %@. File mungkin dilindungi kata sandi atau rusak. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تعذّر على LibreOffice تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
+            "value" : "LibreOffice 無法轉換 %@，它可能受密碼保護或已損壞。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
           }
         }
       }
@@ -9618,6 +10868,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تعذّر على LibreOffice تحويل هذا العرض التقديمي. لا تزال نسخة PowerPoint تعمل؛ جرّب التصدير بتنسيق PowerPoint."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd LibreOffice ddim yn gallu trosi’r cyflwyniad hwn. Mae’r copi PowerPoint yn dal i weithio; rhowch gynnig ar allforio fel PowerPoint."
           }
         },
         "de" : {
@@ -9684,6 +10940,12 @@
             "value" : "LibreOffice مثبّت على هذا الـ Mac."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae LibreOffice wedi’i osod ar y Mac hwn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9748,6 +11010,12 @@
             "value" : "LibreOffice غير مثبّت على هذا الـ Mac."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy LibreOffice ddim wedi’i osod ar y Mac hwn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9806,16 +11074,22 @@
     },
     "LibreOffice took too long to convert %@. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here." : {
       "localizations" : {
-        "zh-Hans" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 转换 %@ 耗时过长。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "استغرق LibreOffice وقتًا طويلًا جدًا في تحويل %@. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
           }
         },
-        "zh-Hant" : {
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 轉換 %@ 的時間過長。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
+            "value" : "Cymerodd LibreOffice ormod o amser i drosi %@. Cadwch hi fel PowerPoint (.pptx) yn yr ap a’i gwnaeth, yna dewiswch y ffeil newydd yma."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice hat zu lange für die Umwandlung von %@ gebraucht. Sichern Sie die Datei in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
           }
         },
         "es" : {
@@ -9830,10 +11104,16 @@
             "value" : "LibreOffice a mis trop de temps à convertir %@. Enregistrez-le au format PowerPoint (.pptx) dans l’app qui l’a créé, puis choisissez ici le nouveau fichier."
           }
         },
-        "de" : {
+        "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice hat zu lange für die Umwandlung von %@ gebraucht. Sichern Sie die Datei in der App, mit der sie erstellt wurde, als PowerPoint (.pptx) und wählen Sie dann hier die neue Datei."
+            "value" : "LibreOffice terlalu lama mengonversi %@. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice での %@ の変換に時間がかかりすぎました。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
           }
         },
         "pt-BR" : {
@@ -9848,22 +11128,16 @@
             "value" : "LibreOffice слишком долго преобразует %@. Сохраните файл как PowerPoint (.pptx) в программе, в которой он создан, затем выберите здесь новый файл."
           }
         },
-        "ja" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice での %@ の変換に時間がかかりすぎました。作成したアプリで PowerPoint (.pptx) として保存し、新しいファイルをここで選択してください。"
+            "value" : "LibreOffice 转换 %@ 耗时过长。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
-        "id" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice terlalu lama mengonversi %@. Simpan sebagai PowerPoint (.pptx) di aplikasi yang membuatnya, lalu pilih file yang baru di sini."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "استغرق LibreOffice وقتًا طويلًا جدًا في تحويل %@. احفظه بتنسيق PowerPoint (‎.pptx) في التطبيق الذي أنشأه، ثم اختر الملف الجديد هنا."
+            "value" : "LibreOffice 轉換 %@ 的時間過長。請在建立它的 App 中將其儲存為 PowerPoint (.pptx)，然後在此選擇新檔案。"
           }
         }
       }
@@ -9874,6 +11148,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "استغرق LibreOffice وقتًا طويلًا جدًا في تحويل هذا العرض التقديمي. جرّب التصدير إلى PowerPoint، أو صدّر مرة أخرى."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymerodd LibreOffice ormod o amser i drosi’r cyflwyniad hwn. Rhowch gynnig ar allforio i PowerPoint, neu allforiwch eto."
           }
         },
         "de" : {
@@ -9940,6 +11220,12 @@
             "value" : "الترخيص"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trwydded"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10002,6 +11288,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تحميل ملف تعريف…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llwytho Proffil…"
           }
         },
         "de" : {
@@ -10068,6 +11360,12 @@
             "value" : "جعل عرض تقديمي ميسّر الوصول"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwneud cyflwyniad yn hygyrch"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10130,6 +11428,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ جعل عرضك التقديمي ميسّر الوصول"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn gwneud eich cyflwyniad yn hygyrch"
           }
         },
         "de" : {
@@ -10196,6 +11500,12 @@
             "value" : "وضع علامة «تم الفحص»"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcio fel wedi’i wirio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10258,6 +11568,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "وضع علامة «تم الفحص»"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcio fel Wedi’i Wirio"
           }
         },
         "de" : {
@@ -10324,6 +11640,12 @@
             "value" : "أدنى حجم لنص المتن: %lld نقطة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isafswm testun corff: %lld pt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10386,6 +11708,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الحجم الأدنى: %lld نقطة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maint lleiaf: %lld pt"
           }
         },
         "de" : {
@@ -10452,6 +11780,12 @@
             "value" : "الوضع"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10514,6 +11848,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تحتاج إلى مراجعتك"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Angen i chi adolygu"
           }
         },
         "de" : {
@@ -10580,6 +11920,12 @@
             "value" : "يحتاج إلى LibreOffice، وهو مجاني. راجع الرابط أدناه."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Angen LibreOffice, sydd am ddim. Gweler y ddolen isod."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10642,6 +11988,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يحتاج إلى مراجعتك"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Angen i chi adolygu"
           }
         },
         "de" : {
@@ -10708,6 +12060,12 @@
             "value" : "التنوع العصبي (%lld)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niwroamrywiol (%lld)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10770,6 +12128,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اقتراحات لذوي التنوع العصبي"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymiadau niwroamrywiol"
           }
         },
         "de" : {
@@ -10836,6 +12200,12 @@
             "value" : "مناسب لذوي التنوع العصبي (%lld)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Addas i bobl niwroamrywiol (%lld)"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10898,6 +12268,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الشريحة التالية"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid Nesaf"
           }
         },
         "de" : {
@@ -10964,6 +12340,12 @@
             "value" : "الشريحة التالية (⌘])"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid nesaf (⌘])"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11026,6 +12408,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا يمكن لأي أداة تلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. يبقى النص البديل والعناوين التي كتبها التطبيق مُعلَّمة بأنها غير مراجَعة حتى تفحصها. تُدرج المخططات ومقاطع الفيديو والروابط لتفحصها."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all unrhyw offeryn awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Mae testun amgen a theitlau a ysgrifennwyd gan yr ap wedi’u marcio fel heb eu hadolygu nes i chi eu gwirio. Mae siartiau, fideo a dolenni wedi’u rhestru i chi eu gwirio."
           }
         },
         "de" : {
@@ -11092,6 +12480,12 @@
             "value" : "لا تغييرات."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dim newidiadau."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11154,6 +12548,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لم يُعثر على مشكلات"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dim problemau wedi’u canfod"
           }
         },
         "de" : {
@@ -11220,6 +12620,12 @@
             "value" : "إيقاف"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diffodd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11282,6 +12688,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "فتح"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor"
           }
         },
         "de" : {
@@ -11348,6 +12760,12 @@
             "value" : "فتح التقرير"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor yr Adroddiad"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11410,6 +12828,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "OpenDocument (‎.odp)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OpenDocument (.odp)"
           }
         },
         "de" : {
@@ -11476,6 +12900,12 @@
             "value" : "يُفتح في متصفح الويب."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn agor yn eich porwr gwe."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11538,6 +12968,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "فتح…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor…"
           }
         },
         "de" : {
@@ -11604,6 +13040,12 @@
             "value" : "أو اضغط Command O"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "neu pwyswch Command O"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11668,6 +13110,12 @@
             "value" : "أو اضغط ⌘O"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "neu pwyswch ⌘O"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11727,6 +13175,12 @@
     "ORCID: %@" : {
       "localizations" : {
         "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ORCID: %@"
+          }
+        },
+        "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ORCID: %@"
@@ -11796,6 +13250,12 @@
             "value" : "الملف الأصلي"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffeil wreiddiol"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11858,6 +13318,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "PDF (موسوم)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF (wedi’i thagio)"
           }
         },
         "de" : {
@@ -11924,6 +13390,12 @@
             "value" : "يستخدم التصدير إلى PDF وODP برنامج LibreOffice المجاني. ثبّت LibreOffice من libreoffice.org، ثم صدّر مرة أخرى. يعمل التصدير إلى PowerPoint بدونه."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae allforio PDF ac ODP yn defnyddio LibreOffice, sydd am ddim. Gosodwch LibreOffice o libreoffice.org, yna allforiwch eto. Mae allforio i PowerPoint yn gweithio hebddo."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -11986,6 +13458,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يحتاج PDF وODP إلى LibreOffice، وهو مجاني."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae PDF ac ODP angen LibreOffice, sydd am ddim."
           }
         },
         "de" : {
@@ -12052,6 +13530,12 @@
             "value" : "PowerPoint (‎.pptx أو ‎.ppt) أو Keynote (‎.key) أو OpenDocument (‎.odp) أو WPS (‎.dps). يحتاج فتح ملفات ‎.key إلى Keynote. يحتاج فتح ملفات ‎.ppt و‎.odp و‎.dps إلى LibreOffice، وهو مجاني."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx neu .ppt), Keynote (.key), OpenDocument (.odp) neu WPS (.dps). Mae agor ffeiliau .key angen Keynote. Mae agor ffeiliau .ppt, .odp a .dps angen LibreOffice, sydd am ddim."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12114,6 +13598,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "PowerPoint (‎.pptx)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint (.pptx)"
           }
         },
         "de" : {
@@ -12180,6 +13670,12 @@
             "value" : "يعمل التصدير إلى PowerPoint وحده. أما التصدير إلى PDF وOpenDocument (‎.odp) فيستخدم LibreOffice، وهو برنامج مجاني مفتوح المصدر يجب تثبيته بشكل منفصل. يعمل على هذا الـ Mac دون نافذة، ولا يُرفع ملفك إلى أي مكان. ملفات PDF موسومة لقارئات الشاشة (PDF/UA)، لكن افحصها بأداة فحص إمكانية الوصول لملفات PDF قبل مشاركتها. %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae allforio i PowerPoint yn gweithio ar ei ben ei hun. Mae allforio PDF ac OpenDocument (.odp) yn defnyddio LibreOffice, sydd am ddim ac yn ffynhonnell agored a rhaid ei osod ar wahân. Mae’n rhedeg ar y Mac hwn heb ffenestr, a dydy’ch ffeil ddim yn cael ei llwytho i fyny. Mae PDFs wedi’u tagio ar gyfer darllenwyr sgrin (PDF/UA), ond gwiriwch nhw gyda gwiriwr hygyrchedd PDF cyn i chi eu rhannu. %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12242,6 +13738,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ تجهيز المعاينة…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn paratoi’r rhagolwg…"
           }
         },
         "de" : {
@@ -12308,6 +13810,12 @@
             "value" : "جارٍ تجهيز نسختك الميسّرة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn paratoi eich copi hygyrch"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12370,6 +13878,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ التجهيز…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn paratoi…"
           }
         },
         "de" : {
@@ -12436,6 +13950,12 @@
             "value" : "لغة العرض التقديمي"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iaith y cyflwyniad"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12498,6 +14018,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "معاينة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rhagolwg"
           }
         },
         "de" : {
@@ -12564,6 +14090,12 @@
             "value" : "معاينة التغييرات"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rhagolwg o’r newidiadau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12626,6 +14158,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "معاينة التغييرات"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rhagolwg o’r Newidiadau"
           }
         },
         "de" : {
@@ -12692,6 +14230,12 @@
             "value" : "الشريحة السابقة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid Flaenorol"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12754,6 +14298,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الشريحة السابقة (⌘[)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid flaenorol (⌘[)"
           }
         },
         "de" : {
@@ -12820,6 +14370,12 @@
             "value" : "الخصوصية"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preifatrwydd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -12882,6 +14438,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "احترافي"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro"
           }
         },
         "de" : {
@@ -12948,6 +14510,12 @@
             "value" : "يتيح لك الوضع الاحترافي فحص كل تغيير قبل التصدير. يبقى ملفك مفتوحًا ولا يتغير الأصل."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r modd Pro yn gadael i chi wirio pob newid cyn i chi allforio. Mae’ch ffeil yn aros ar agor a dydy’r gwreiddiol ddim yn newid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13010,6 +14578,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ملف التعريف"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proffil"
           }
         },
         "de" : {
@@ -13076,6 +14650,12 @@
             "value" : "الأخيرة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diweddar"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13138,6 +14718,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مُوصى به"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Argymhellir"
           }
         },
         "de" : {
@@ -13204,6 +14790,12 @@
             "value" : "إعادة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ailwneud"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13266,6 +14858,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إعادة تغيير «%@» (%@)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ailwneud newid %@ ar %@"
           }
         },
         "de" : {
@@ -13332,6 +14930,12 @@
             "value" : "استعادة الإعدادات الافتراضية"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adfer y Gosodiadau Diofyn"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13394,6 +14998,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مراجعة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adolygu"
           }
         },
         "de" : {
@@ -13460,6 +15070,12 @@
             "value" : "مراجعة المشكلات"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adolygu problemau"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13522,6 +15138,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "حفظ النسخة الميسّرة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw Copi Hygyrch"
           }
         },
         "de" : {
@@ -13588,6 +15210,12 @@
             "value" : "احفظ نسخة ميسّرة. لا يتغير ملفك الأصلي."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadwch gopi hygyrch. Dydy’ch ffeil wreiddiol ddim yn newid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13650,6 +15278,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "حفظ ملف التعريف…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw Proffil…"
           }
         },
         "de" : {
@@ -13716,6 +15350,12 @@
             "value" : "تم الحفظ بجوار الملف الأصلي."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i gadw wrth ymyl y ffeil wreiddiol."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13780,6 +15420,12 @@
             "value" : "الحفظ بتنسيق PDF أو ODP"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw fel PDF neu ODP"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -13836,76 +15482,18 @@
         }
       }
     },
-    "Screen readers use this to pronounce your slides. The app’s own language follows your Mac." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تستخدم قارئات الشاشة هذا لنطق شرائحك. أما لغة التطبيق نفسه فتتبع إعدادات الـ Mac."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Screenreader nutzen dies, um Ihre Folien auszusprechen. Die Sprache der App selbst folgt Ihrem Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los lectores de pantalla lo usan para pronunciar tus diapositivas. El idioma de la propia app sigue al de tu Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les lecteurs d’écran s’en servent pour prononcer vos diapositives. La langue de l’app suit celle de votre Mac."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pembaca layar menggunakan ini untuk melafalkan slide Anda. Bahasa aplikasi mengikuti Mac Anda."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "スクリーンリーダーはこれを使ってスライドを読み上げます。アプリ自体の言語は Mac の設定に従います。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os leitores de tela usam isto para pronunciar seus slides. O idioma do próprio app segue o do seu Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Программы чтения с экрана используют это для произношения слайдов. Язык самой программы соответствует языку вашего Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "屏幕阅读器据此朗读你的幻灯片。应用本身的语言跟随你的 Mac。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "螢幕閱讀器會依此朗讀你的投影片。App 本身的語言會跟隨你的 Mac。"
-          }
-        }
-      }
-    },
     "Settings…" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الإعدادات…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gosodiadau…"
           }
         },
         "de" : {
@@ -13972,6 +15560,12 @@
             "value" : "إظهار"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dangos"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14034,6 +15628,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إظهار في Finder"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dangos yn Finder"
           }
         },
         "de" : {
@@ -14100,6 +15700,12 @@
             "value" : "إظهار الشريحة %lld في المعاينات أعلاه"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dangos sleid %lld yn y rhagolygon uchod"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14162,6 +15768,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إظهار القائمة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dangos y rhestr"
           }
         },
         "de" : {
@@ -14228,6 +15840,12 @@
             "value" : "يُظهر القائمة."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn dangos y rhestr."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14290,6 +15908,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جنبًا إلى جنب"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ochr yn Ochr"
           }
         },
         "de" : {
@@ -14356,6 +15980,12 @@
             "value" : "الشريحة %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14418,6 +16048,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الشريحة %@: العنوان"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %@: teitl"
           }
         },
         "de" : {
@@ -14484,6 +16120,12 @@
             "value" : "الشريحة %lld"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14546,6 +16188,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الشريحة %lld من %lld"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %lld o %lld"
           }
         },
         "de" : {
@@ -14612,6 +16260,12 @@
             "value" : "الشريحة %lld: مخطط «%@»"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %lld: siart “%@”"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14674,6 +16328,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الشريحة %lld: صورة «%@»"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleid %lld: delwedd “%@”"
           }
         },
         "de" : {
@@ -14740,6 +16400,12 @@
             "value" : "تمت إضافة عناوين الشرائح"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teitlau sleidiau wedi’u hychwanegu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14802,6 +16468,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تم تأكيد عناوين الشرائح"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teitlau sleidiau wedi’u cadarnhau"
           }
         },
         "de" : {
@@ -14868,6 +16540,12 @@
             "value" : "الشرائح %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sleidiau %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -14930,6 +16608,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "المصادر"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffynonellau"
           }
         },
         "de" : {
@@ -14996,6 +16680,12 @@
             "value" : "المرحلة %lld من %lld: %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam %lld o %lld: %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15058,6 +16748,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "المعيار"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Safonol"
           }
         },
         "de" : {
@@ -15124,6 +16820,12 @@
             "value" : "البدء من جديد"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dechrau Eto"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15186,6 +16888,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الخطوة %lld، %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam %lld, %@"
           }
         },
         "de" : {
@@ -15252,6 +16960,12 @@
             "value" : "الخطوة 1 من 5"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam 1 o 5"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15314,6 +17028,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الخطوة 2 من 5"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam 2 o 5"
           }
         },
         "de" : {
@@ -15380,6 +17100,12 @@
             "value" : "الخطوة 3 من 5"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam 3 o 5"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15442,6 +17168,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الخطوة 4 من 5"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam 4 o 5"
           }
         },
         "de" : {
@@ -15508,6 +17240,12 @@
             "value" : "الخطوة 5 من 5"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cam 5 o 5"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15570,6 +17308,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الخطوات"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Camau"
           }
         },
         "de" : {
@@ -15636,6 +17380,12 @@
             "value" : "لا تزال تحتاج إلى مراجعتك"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Angen i chi adolygu o hyd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15698,6 +17448,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اقتراح"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrym"
           }
         },
         "de" : {
@@ -15764,6 +17520,12 @@
             "value" : "أُنشئت الاقتراحات على هذا الجهاز"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cafodd yr awgrymiadau eu gwneud ar y ddyfais hon"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15826,6 +17588,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الملخص"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crynodeb"
           }
         },
         "de" : {
@@ -15892,6 +17660,12 @@
             "value" : "الانتقال إلى %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newid i %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -15954,6 +17728,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الانتقال إلى الوضع %@؟"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Newid i’r modd %@?"
           }
         },
         "de" : {
@@ -16020,6 +17800,12 @@
             "value" : "النص في هذا التطبيق"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun yn yr ap hwn"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16082,6 +17868,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "حجم النص"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maint y testun"
           }
         },
         "de" : {
@@ -16148,6 +17940,12 @@
             "value" : "تم إصلاح النص والتباين والتخطيط"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun, cyferbyniad a gosodiad wedi’u trwsio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16210,6 +18008,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الحد الأدنى البالغ 24 نقطة وحد الأربعين كلمة قيم افتراضية اختيرت لهذه الأداة، وليست حدودًا منشورة."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r isafswm o 24 pt a’r trothwy o 40 gair yn werthoedd diofyn a ddewiswyd ar gyfer yr offeryn hwn, nid trothwyon cyhoeddedig."
           }
         },
         "de" : {
@@ -16276,6 +18080,12 @@
             "value" : "تعذّر حفظ النسخة الميسّرة: %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd dim modd cadw’r copi hygyrch: %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16338,6 +18148,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الملف"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "y ffeil"
           }
         },
         "de" : {
@@ -16404,6 +18220,12 @@
             "value" : "تتجاوز هذه التغييرات متطلبات WCAG. وهي تتبع إرشادات منشورة، ويمكن إيقاف كل منها."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r newidiadau hyn yn mynd y tu hwnt i WCAG. Maen nhw’n dilyn canllawiau cyhoeddedig, a gellir diffodd pob un."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16466,6 +18288,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يقرأ هذا الإصدار التجريبي ملفات PowerPoint (‎.pptx و‎.ppt) وKeynote (‎.key) وOpenDocument (‎.odp) وWPS Presentation (‎.dps و‎.dpt). يحوّل Keynote ملفات Keynote إلى ‎.pptx، ويجب أن يكون مثبتًا؛ ويطلب macOS الإذن مرة واحدة. تُحوَّل ملفات ‎.ppt و‎.odp وWPS إلى ‎.pptx على هذا الـ Mac باستخدام LibreOffice، وهو مجاني ويجب تثبيته بشكل منفصل. عند التصدير، تختار التنسيق: PowerPoint أو Keynote أو PDF أو OpenDocument. قد يغيّر كل تحويل بين Keynote وPowerPoint بعض الحركات والتأثيرات وترتيب القراءة، لذا تحقّق من النتيجة قبل مشاركتها."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r fersiwn beta hon yn darllen ffeiliau PowerPoint (.pptx a .ppt), Keynote (.key), OpenDocument (.odp) a WPS Presentation (.dps a .dpt). Mae ffeiliau Keynote yn cael eu trosi i .pptx gan Keynote, y mae’n rhaid ei osod; mae macOS yn gofyn am ganiatâd unwaith. Mae hen ffeiliau .ppt, .odp a WPS yn cael eu trosi i .pptx ar y Mac hwn gyda LibreOffice, sydd am ddim ac y mae’n rhaid ei osod ar wahân. Pan fyddwch chi’n allforio, chi sy’n dewis y fformat: PowerPoint, Keynote, PDF neu OpenDocument. Gall pob trosiad rhwng Keynote a PowerPoint newid rhai animeiddiadau, effeithiau a’r drefn darllen, felly gwiriwch y canlyniad cyn i chi ei rannu."
           }
         },
         "de" : {
@@ -16532,6 +18360,12 @@
             "value" : "سيؤدي هذا إلى إغلاق %@. لن يتغير ملفك الأصلي، ولن يُحفظ أي شيء لم تصدّره."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bydd hyn yn cau %@. Dydy’ch ffeil wreiddiol ddim yn newid, a does dim byd nad ydych chi wedi’i allforio yn cael ei gadw."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16594,6 +18428,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "هذا الملف"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Y ffeil hon"
           }
         },
         "de" : {
@@ -16660,6 +18500,12 @@
             "value" : "يتعذّر فتح هذا الملف"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Does dim modd agor y ffeil hon"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16722,6 +18568,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "هذه الصورة زخرفية (تتخطاها قارئات الشاشة)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delwedd addurniadol yw hon (mae darllenwyr sgrin yn ei hepgor)"
           }
         },
         "de" : {
@@ -16788,6 +18640,12 @@
             "value" : "تلميح: اسحب بإصبعين يمينًا أو يسارًا على الشرائح لتغيير الشريحة."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrym: llithrwch i’r chwith neu’r dde gyda dau fys ar y sleidiau i newid sleid."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16850,6 +18708,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "عنوان الشريحة %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teitl ar gyfer sleid %@"
           }
         },
         "de" : {
@@ -16916,6 +18780,12 @@
             "value" : "العنوان في الشريحة %@"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "teitl ar sleid %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -16978,6 +18848,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "شغّل كل تغيير أو أوقفه. التغييرات المعلَّمة بـ«يحتاج إلى مراجعتك» تنتظر قرارك في المعاينة. لا يُطبَّق شيء حتى تصدّر."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trowch bob newid ymlaen neu i ffwrdd. Mae newidiadau sydd wedi’u marcio “Angen i chi adolygu” yn aros am eich penderfyniad yn y Rhagolwg. Does dim yn cael ei roi ar waith nes i chi allforio."
           }
         },
         "de" : {
@@ -17044,6 +18920,12 @@
             "value" : "متوقف"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i ddiffodd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17106,6 +18988,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تراجع"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dadwneud"
           }
         },
         "de" : {
@@ -17172,6 +19060,12 @@
             "value" : "التراجع عن تغيير «%@» (%@)"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dadwneud newid %@ ar %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17234,6 +19128,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الإصدار %@ (تجريبي)، البنية %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fersiwn %@ (beta), adeiledd %@"
           }
         },
         "de" : {
@@ -17300,6 +19200,12 @@
             "value" : "في الانتظار"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn aros"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17362,6 +19268,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يتطلب WCAG 2.2 AA استيفاء كل معيار منطبق. إذا أوقفت أحد الفحوصات، يذكر تقرير التصدير ذلك."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae WCAG 2.2 AA angen pob maen prawf perthnasol. Os byddwch chi’n diffodd gwiriad, bydd yr adroddiad allforio yn dweud hynny."
           }
         },
         "de" : {
@@ -17428,6 +19340,12 @@
             "value" : "فحوصات WCAG المفعّلة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwiriadau WCAG ymlaen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17490,6 +19408,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ما لا تستطيع الفحوصات التلقائية فعله"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beth na all gwiriadau awtomatig ei wneud"
           }
         },
         "de" : {
@@ -17556,6 +19480,12 @@
             "value" : "ما يفعله هذا التطبيق"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beth mae’r ap hwn yn ei wneud"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17618,6 +19548,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ما الذي سيتغير"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beth fydd yn newid"
           }
         },
         "de" : {
@@ -17684,6 +19620,12 @@
             "value" : "العرض بالكامل"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Y dec cyfan"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17746,6 +19688,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مع الإصلاحات التي اخترتها"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gyda’r trwsiadau a ddewisoch"
           }
         },
         "de" : {
@@ -17812,6 +19760,12 @@
             "value" : "جارٍ العمل"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn gweithio"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -17874,6 +19828,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يعمل دون اتصال. لا تغادر ملفاتك هذا الجهاز أبدًا."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn gweithio all-lein. Dydy’ch ffeiliau byth yn gadael y ddyfais hon."
           }
         },
         "de" : {
@@ -17940,6 +19900,12 @@
             "value" : "جارٍ كتابة النص البديل"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ysgrifennu testun amgen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -18002,6 +19968,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "جارٍ كتابة النص البديل للصور (%lld)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ysgrifennu testun amgen ar gyfer %lld delwedd"
           }
         },
         "de" : {
@@ -18068,6 +20040,12 @@
             "value" : "جارٍ كتابة النص البديل لصورة واحدة"
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ysgrifennu testun amgen ar gyfer 1 ddelwedd"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -18130,6 +20108,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "نسختك الميسّرة جاهزة"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’ch copi hygyrch yn barod"
           }
         },
         "de" : {
@@ -18196,6 +20180,12 @@
             "value" : "نسختك الميسّرة جاهزة."
           }
         },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’ch copi hygyrch yn barod."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -18258,6 +20248,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ملفك"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eich ffeil"
           }
         },
         "de" : {

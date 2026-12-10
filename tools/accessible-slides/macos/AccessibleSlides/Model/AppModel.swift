@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // App state. Pro mode is the five-step flow (Import, Review issues, Choose
-// fixes, Preview, Export). Basic mode applies every fix with no decisions.
+// fixes, Preview, Export). Automatic mode applies every fix with no decisions.
 // The original file is never overwritten.
 
 import AppKit
@@ -9,9 +9,9 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum Mode: String, CaseIterable, Identifiable {
-    case basic, pro
+    case automatic, pro
     var id: String { rawValue }
-    var label: String { self == .basic ? String(localized: "Basic") : String(localized: "Pro") }
+    var label: String { self == .automatic ? String(localized: "Automatic") : String(localized: "Pro") }
 }
 
 enum ProStep: Int, CaseIterable, Identifiable, Comparable {
@@ -29,7 +29,7 @@ enum ProStep: Int, CaseIterable, Identifiable, Comparable {
     }
 }
 
-enum BasicStage: Equatable {
+enum AutomaticStage: Equatable {
     case upload
     case working(step: Int, detail: String) // step 1 to 4
     case ready
@@ -83,7 +83,7 @@ final class AppModel {
     }
     var step: ProStep = .importFile
     var furthestStep: ProStep = .importFile
-    var basicStage: BasicStage = .upload
+    var automaticStage: AutomaticStage = .upload
     var pendingMode: Mode?
     /// Changes when a mode switch is cancelled, so the Mode control redraws on the current mode.
     var modeControlVersion = 0
@@ -151,12 +151,15 @@ final class AppModel {
     var recents: [RecentFile] = []
 
     init() {
-        let stored = UserDefaults.standard.string(forKey: "mode")
-        mode = stored.flatMap(Mode.init(rawValue:)) ?? .basic // Basic is the first-run default
+        // Earlier builds stored "basic" for what is now Automatic mode.
+        let stored = UserDefaults.standard.string(forKey: "mode").map { $0 == "basic" ? Mode.automatic.rawValue : $0 }
+        mode = stored.flatMap(Mode.init(rawValue:)) ?? .automatic // Automatic is the first-run default
         if let data = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: data) {
             settings = value
         }
+        // Only languages the interface is translated into are offered.
+        settings.language = PresentationLanguages.supported(settings.language)
         if let data = UserDefaults.standard.data(forKey: "recents"),
            let value = try? JSONDecoder().decode([RecentFile].self, from: data) {
             recents = value
@@ -335,7 +338,7 @@ final class AppModel {
             return
         }
         resetFileState()
-        basicActive = false
+        automaticActive = false
         fileURL = original ?? url
         fileData = data
         exportFormat = defaultExportFormat
@@ -343,7 +346,7 @@ final class AppModel {
         outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
         switch mode {
         case .pro: Task { await analyse() }
-        case .basic: Task { await runBasic() }
+        case .automatic: Task { await runAutomatic() }
         }
     }
 
@@ -364,7 +367,7 @@ final class AppModel {
         fileData = nil
         step = .importFile
         furthestStep = .importFile
-        basicStage = .upload
+        automaticStage = .upload
     }
 
     private func resetFileState() {
@@ -419,12 +422,12 @@ final class AppModel {
         if let previous = ProStep(rawValue: step.rawValue - 1) { step = previous }
     }
 
-    /// True while Basic mode is processing: every change is on.
-    var basicActive = false
+    /// True while Automatic mode is processing: every change is on.
+    var automaticActive = false
 
     var options: RunOptions {
         var effective = enabled
-        if basicActive, let catalogue { for check in catalogue.checks { effective[check.id] = true } }
+        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = true } }
         return RunOptions(
             enabled: effective,
             settings: settings,
@@ -653,39 +656,39 @@ final class AppModel {
         return candidate
     }
 
-    // MARK: Basic flow
+    // MARK: Automatic flow
 
-    func runBasic() async {
+    func runAutomatic() async {
         guard let fileData else { return }
         isBusy = true
         defer { isBusy = false }
-        // Basic applies every change, including those Pro leaves off by default.
-        basicActive = true
+        // Automatic applies every change, including those Pro leaves off by default.
+        automaticActive = true
         do {
-            basicStage = .working(step: 1, detail: String(localized: "Checking slides"))
+            automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
             let result = try await Engine.shared.analyse(fileData, options: options)
             analysis = result
-            basicStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
+            automaticStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             let images = result.images.filter(\.needsAltText)
-            basicStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
+            automaticStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
-            basicStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
+            automaticStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
             await buildPreview()
-            exportFormat = Self.basicFormat(for: fileURL)
-            basicStage = .ready
+            exportFormat = Self.automaticFormat(for: fileURL)
+            automaticStage = .ready
             announce(String(localized: "Your accessible copy is ready."))
         } catch {
-            basicStage = .upload
+            automaticStage = .upload
             fail(error.localizedDescription)
         }
     }
 
-    /// Basic saves in the format the file came in, where it can: .pptx stays
+    /// Automatic saves in the format the file came in, where it can: .pptx stays
     /// .pptx, .odp stays .odp and .key stays .key (made by Keynote). Old .ppt
     /// and WPS (.dps, .dpt) files are saved as .pptx, the closest current
     /// format, because writing the old format back would lose more.
-    static func basicFormat(for url: URL?) -> ExportFormat {
+    static func automaticFormat(for url: URL?) -> ExportFormat {
         switch url?.pathExtension.lowercased() {
         case "odp": OfficeConverter.isAvailable ? .odp : .pptx
         case "key": KeynoteConverter.isAvailable ? .key : .pptx
@@ -693,12 +696,12 @@ final class AppModel {
         }
     }
 
-    /// Explains on the Basic ready screen when the copy is not saved in the
+    /// Explains on the Automatic ready screen when the copy is not saved in the
     /// same format as the original.
-    var basicFormatNote: String? {
+    var automaticFormatNote: String? {
         guard let fileURL else { return nil }
         let ext = "." + fileURL.pathExtension.lowercased()
-        guard Self.basicFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
+        guard Self.automaticFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
         if ["ppt", "dps", "dpt"].contains(fileURL.pathExtension.lowercased()) {
             return String(localized: "Your copy is saved as PowerPoint (.pptx), because \(ext) is an older format that would lose more of the fixes. PowerPoint, Keynote, LibreOffice and WPS Office all open .pptx.")
         }
@@ -723,12 +726,12 @@ final class AppModel {
         mode = newMode
         guard fileURL != nil else { return }
         if newMode == .pro {
-            basicActive = false
+            automaticActive = false
             preview = nil
             exportFormat = defaultExportFormat
             Task { await analyse() }
         } else {
-            Task { await runBasic() }
+            Task { await runAutomatic() }
         }
     }
 

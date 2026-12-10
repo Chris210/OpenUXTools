@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Basic mode: upload, working, ready. Every change is applied with no
+// Automatic mode: upload, working, ready. Every change is applied with no
 // decisions. Alt text and titles written automatically are still listed as
 // unreviewed in the report.
 
 import AppKit
 import SwiftUI
 
-struct BasicScreens: View {
+struct AutomaticScreens: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        switch model.basicStage {
-        case .upload: BasicUploadView()
-        case let .working(step, detail): BasicWorkingView(step: step, detail: detail)
-        case .ready: BasicReadyView()
+        switch model.automaticStage {
+        case .upload: AutomaticUploadView()
+        case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
+        case .ready: AutomaticReadyView()
         }
     }
 }
 
-private struct BasicUploadView: View {
+private struct AutomaticUploadView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -28,12 +28,12 @@ private struct BasicUploadView: View {
                 intro: String(localized: "Add a slide deck. Every WCAG 2.2 AA and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(text: String(localized: "Basic mode makes all \(model.catalogue?.checks.count ?? 24) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
+            Callout(text: String(localized: "Automatic mode makes all \(model.catalogue?.checks.count ?? 24) changes without asking. To check each change yourself, switch to Pro at the top right. The app remembers your choice next time you open it."))
         }
     }
 }
 
-private struct BasicWorkingView: View {
+private struct AutomaticWorkingView: View {
     @Environment(AppModel.self) private var model
     let step: Int
     let detail: String
@@ -45,7 +45,7 @@ private struct BasicWorkingView: View {
         String(localized: "Preparing your accessible copy"),
     ]
 
-    private var basicIntro: String {
+    private var automaticIntro: String {
         let name = model.fileURL?.lastPathComponent ?? String(localized: "Your file")
         if let count = model.analysis?.slideCount {
             return String(localized: "\(name) · \(count) slides. Your original file is not changed.")
@@ -57,7 +57,7 @@ private struct BasicWorkingView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Making your presentation accessible"),
-                intro: basicIntro
+                intro: automaticIntro
             )
             // A determinate bar with text, never motion alone.
             ProgressView(value: Double(step - 1), total: Double(stages.count)) {
@@ -83,7 +83,7 @@ private struct BasicWorkingView: View {
     }
 }
 
-private struct BasicReadyView: View {
+private struct AutomaticReadyView: View {
     @Environment(AppModel.self) private var model
 
     private func slides(_ checks: [String]) -> Int {
@@ -115,7 +115,7 @@ private struct BasicReadyView: View {
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if let note = model.basicFormatNote {
+            if let note = model.automaticFormatNote {
                 Callout(text: note)
             }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),

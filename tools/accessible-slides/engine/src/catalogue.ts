@@ -197,6 +197,9 @@ export interface Settings {
   language: string; // BCP 47, e.g. en-GB
 }
 
+/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
+export const ENGINE_TEXT_LANGUAGE = 'en-GB';
+
 export const DEFAULT_SETTINGS: Settings = {
   font: 'Atkinson Hyperlegible Next',
   minimumPointSize: 24,

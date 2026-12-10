@@ -12,6 +12,7 @@ import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { shapeBox } from './geometry.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -516,7 +517,7 @@ export function checkSlideNumbers(ctx: Context): void {
     const xml =
       `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
       `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
-      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
     const el = slide.doc.importNode(parseFragment(xml), true) as Element;
     const rPr = desc(el, NS.a, 'rPr')[0]!;
     const fill = kid(rPr, NS.a, 'solidFill')!;

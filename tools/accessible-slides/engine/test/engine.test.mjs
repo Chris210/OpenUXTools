@@ -228,3 +228,15 @@ test('small text in tables and footers is reported but not enlarged', () => {
   const slide = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
   assert.match(slide.slice(slide.indexOf('Footer 75')), /sz="1200"/);
 });
+
+test('the presentation language setting is written to text with no language, and added English text stays English', () => {
+  const options = { enabled: { 'slide-numbers': true }, settings: { language: 'cy-GB' } };
+  const result = call('apply', deck, JSON.stringify(options), names);
+  assert.match(result.items.find((i) => i.id === 'language:1').detail, /Language to use: cy-GB\./);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const slide1 = strFromU8(files['ppt/slides/slide1.xml']);
+  assert.match(slide1, /lang="cy-GB"/);
+  assert.match(slide1, /<a:rPr lang="en-GB"[^>]*>(?:(?!<\/a:r>).)*<a:t>Slide 1 of 5<\/a:t>/);
+  const presentation = strFromU8(files['ppt/presentation.xml']);
+  assert.doesNotMatch(presentation, /<a:defRPr(?![^>]*lang=)/);
+});

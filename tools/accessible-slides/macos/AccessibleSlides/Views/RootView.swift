@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Window layout: sidebar (app name, steps in Pro, privacy note, Settings,
-// Help) and the current screen. The Basic/Pro switch sits at the top right.
+// Help) and the current screen. The Automatic/Pro switch sits at the top right.
 
 import SwiftUI
 
@@ -21,7 +21,7 @@ struct RootView: View {
                     Group {
                         switch model.mode {
                         case .pro: ProScreens()
-                        case .basic: BasicScreens()
+                        case .automatic: AutomaticScreens()
                         }
                     }
                     .padding(.horizontal, OUX.space6)
@@ -32,7 +32,7 @@ struct RootView: View {
                 // Every new step or screen starts at the top, wherever the
                 // last one was scrolled to.
                 .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
-                .onChange(of: model.basicStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                 .pinnedStepActions()
             }
@@ -65,8 +65,8 @@ struct RootView: View {
             Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
             Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
         } message: {
-            Text(model.pendingMode == .basic
-                ? "Basic mode applies every change without asking. Your file stays open and the original is not changed."
+            Text(model.pendingMode == .automatic
+                ? "Automatic mode applies every change without asking. Your file stays open and the original is not changed."
                 : "Pro mode lets you check each change before you export. Your file stays open and the original is not changed.")
         }
         .confirmationDialog(
@@ -99,7 +99,7 @@ struct ModeSwitch: View {
             // it after a cancelled switch puts it back on the real mode.
             .id(model.modeControlVersion)
             .accessibilityLabel("Mode")
-            .help("Basic applies every fix for you. Pro lets you check each change.")
+            .help("Automatic applies every fix for you. Pro lets you check each change.")
         }
     }
 }
