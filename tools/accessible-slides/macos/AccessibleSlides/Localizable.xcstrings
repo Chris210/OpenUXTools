@@ -1093,6 +1093,70 @@
         }
       }
     },
+    "%@. Your original file is not changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. لن يتغيّر ملفك الأصلي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Ihre Originaldatei wird nicht verändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Tu archivo original no se modifica."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Votre fichier d’origine n’est pas modifié."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. File asli Anda tidak diubah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@。元のファイルは変更されません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Seu arquivo original não é alterado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Исходный файл не изменяется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@。你的原始文件不会被更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@。你的原始檔案不會被更改。"
+          }
+        }
+      }
+    },
     "%@: %@" : {},
     "%@: %@, slide %lld" : {
       "localizations" : {
@@ -3468,6 +3532,70 @@
         }
       }
     },
+    "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلب التصدير بتنسيقي PDF وODP برنامج LibreOffice، وهو مجاني. لا يزال بإمكانك اختيار تنسيق مختلف في كل مرة تصدّر فيها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für den PDF- und ODP-Export wird LibreOffice benötigt, das kostenlos ist. Sie können bei jedem Export trotzdem ein anderes Format wählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para exportar a PDF y ODP se necesita LibreOffice, que es gratuito. Puedes elegir otro formato cada vez que exportes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’exportation PDF et ODP nécessite LibreOffice, qui est gratuit. Vous pouvez toujours choisir un autre format à chaque exportation."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ekspor PDF dan ODP memerlukan LibreOffice, yang gratis. Anda tetap bisa memilih format lain setiap kali mengekspor."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF と ODP の書き出しには無料の LibreOffice が必要です。書き出すたびに別の形式を選ぶこともできます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A exportação para PDF e ODP requer o LibreOffice, que é gratuito. Você ainda pode escolher outro formato sempre que exportar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для экспорта в PDF и ODP нужен бесплатный LibreOffice. При каждом экспорте можно выбрать другой формат."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "导出为 PDF 和 ODP 需要免费的 LibreOffice。每次导出时，你仍然可以选择其他格式。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "輸出為 PDF 和 ODP 需要免費的 LibreOffice。每次輸出時，你仍然可以選擇其他格式。"
+          }
+        }
+      }
+    },
     "Saving a Keynote copy with Keynote." : {
       "localizations" : {
         "ar" : {
@@ -3528,6 +3656,70 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在用 Keynote 儲存 Keynote 副本。"
+          }
+        }
+      }
+    },
+    "You can still choose a different format, and whether to include the report, each time you export." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يزال بإمكانك في كل مرة تصدّر فيها اختيار تنسيق مختلف، وتحديد ما إذا كنت تريد تضمين التقرير."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sie können bei jedem Export trotzdem ein anderes Format wählen und entscheiden, ob der Bericht dabei sein soll."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada vez que exportes, puedes elegir otro formato y decidir si incluir el informe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À chaque exportation, vous pouvez toujours choisir un autre format et décider d’inclure ou non le rapport."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setiap kali mengekspor, Anda tetap bisa memilih format lain dan menentukan apakah laporan disertakan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "書き出すたびに、別の形式を選んだり、レポートを含めるかどうかを決めたりできます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempre que exportar, você ainda pode escolher outro formato e decidir se inclui o relatório."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "При каждом экспорте можно выбрать другой формат и решить, добавлять ли отчёт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每次导出时，你仍然可以选择其他格式，并决定是否包含报告。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每次輸出時，你仍然可以選擇其他格式，並決定是否包含報告。"
           }
         }
       }
@@ -6796,130 +6988,66 @@
         }
       }
     },
-    "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet." : {
+    "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet. LibreOffice and Keynote, when used to convert files, also run on this Mac." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتم كل المعالجة على هذا الـ Mac. لا يحتوي التطبيق على حسابات أو تتبّع أو تحليلات، ولا يتصل بالإنترنت."
+            "value" : "تتم كل المعالجة على هذا الـ Mac. لا يحتوي التطبيق على حسابات أو تتبّع أو تحليلات، ولا يتصل بالإنترنت. ويعمل LibreOffice وKeynote أيضًا على هذا الـ Mac عند استخدامهما لتحويل الملفات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alles läuft auf diesem Mac. Die App hat keine Accounts, kein Tracking und keine Analysen und verbindet sich nicht mit dem Internet."
+            "value" : "Alles läuft auf diesem Mac. Die App hat keine Konten, kein Tracking und keine Analysen und stellt keine Verbindung zum Internet her. Auch LibreOffice und Keynote laufen auf diesem Mac, wenn sie Dateien umwandeln."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todo se procesa en este Mac. La app no tiene cuentas, seguimiento ni analíticas, y no se conecta a internet."
+            "value" : "Todo se ejecuta en este Mac. La app no tiene cuentas, seguimiento ni análisis, y no se conecta a internet. LibreOffice y Keynote, cuando se usan para convertir archivos, también se ejecutan en este Mac."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tout se passe sur ce Mac. L’app n’a ni compte, ni suivi, ni statistiques, et ne se connecte pas à Internet."
+            "value" : "Tout s’exécute sur ce Mac. L’app n’a ni compte, ni suivi, ni analyse, et ne se connecte pas à Internet. LibreOffice et Keynote, lorsqu’ils servent à convertir des fichiers, s’exécutent aussi sur ce Mac."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua proses berjalan di Mac ini. Aplikasi ini tidak memiliki akun, pelacakan, atau analitik, dan tidak terhubung ke internet."
+            "value" : "Semuanya berjalan di Mac ini. App ini tidak memiliki akun, pelacakan, atau analitik, dan tidak terhubung ke internet. LibreOffice dan Keynote, saat digunakan untuk mengonversi file, juga berjalan di Mac ini."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "処理はすべてこの Mac 上で行われます。アカウント、トラッキング、分析はなく、インターネットにも接続しません。"
+            "value" : "すべてこの Mac 上で処理されます。このアプリにはアカウント、トラッキング、分析はなく、インターネットにも接続しません。ファイルの変換に LibreOffice や Keynote を使う場合も、この Mac 上で動作します。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo é feito neste Mac. O app não tem contas, rastreamento nem análises e não se conecta à internet."
+            "value" : "Tudo é executado neste Mac. O app não tem contas, rastreamento nem análises, e não se conecta à internet. O LibreOffice e o Keynote, quando usados para converter arquivos, também são executados neste Mac."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Вся обработка идёт на этом Mac. В программе нет учётных записей, отслеживания и аналитики, и она не подключается к интернету."
+            "value" : "Всё выполняется на этом Mac. В приложении нет учётных записей, отслеживания и аналитики, и оно не подключается к интернету. LibreOffice и Keynote, когда они преобразуют файлы, тоже работают на этом Mac."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "所有处理都在这台 Mac 上进行。本应用没有账户、跟踪或分析功能，也不会连接互联网。"
+            "value" : "一切都在这台 Mac 上运行。此 App 没有账户、跟踪或分析，也不连接互联网。用于转换文件时，LibreOffice 和 Keynote 也在这台 Mac 上运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "所有處理都在這台 Mac 上進行。此 App 沒有帳號、追蹤或分析功能，也不會連上網際網路。"
-          }
-        }
-      }
-    },
-    "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet. LibreOffice, when used for PDF and ODP, also runs on this Mac." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تتم كل المعالجة على هذا الـ Mac. لا يحتوي التطبيق على حسابات أو تتبّع أو تحليلات، ولا يتصل بالإنترنت. ويعمل LibreOffice أيضًا على هذا الـ Mac عند استخدامه لـ PDF وODP."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alles läuft auf diesem Mac. Die App hat keine Accounts, kein Tracking und keine Analysen und verbindet sich nicht mit dem Internet. Auch LibreOffice läuft für PDF und ODP auf diesem Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Todo se procesa en este Mac. La app no tiene cuentas, seguimiento ni analíticas, y no se conecta a internet. LibreOffice, cuando se usa para PDF y ODP, también se ejecuta en este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tout se passe sur ce Mac. L’app n’a ni compte, ni suivi, ni statistiques, et ne se connecte pas à Internet. LibreOffice, lorsqu’il sert au PDF et à l’ODP, s’exécute aussi sur ce Mac."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Semua proses berjalan di Mac ini. Aplikasi ini tidak memiliki akun, pelacakan, atau analitik, dan tidak terhubung ke internet. LibreOffice, jika digunakan untuk PDF dan ODP, juga berjalan di Mac ini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "処理はすべてこの Mac 上で行われます。アカウント、トラッキング、分析はなく、インターネットにも接続しません。PDF と ODP に使う LibreOffice も、この Mac 上で動作します。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tudo é feito neste Mac. O app não tem contas, rastreamento nem análises e não se conecta à internet. O LibreOffice, quando usado para PDF e ODP, também roda neste Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Вся обработка идёт на этом Mac. В программе нет учётных записей, отслеживания и аналитики, и она не подключается к интернету. LibreOffice, если он используется для PDF и ODP, тоже работает на этом Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "所有处理都在这台 Mac 上进行。本应用没有账户、跟踪或分析功能，也不会连接互联网。用于 PDF 和 ODP 导出的 LibreOffice 同样在这台 Mac 上运行。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "所有處理都在這台 Mac 上進行。此 App 沒有帳號、追蹤或分析功能，也不會連上網際網路。用於 PDF 和 ODP 輸出的 LibreOffice 同樣在這台 Mac 上執行。"
+            "value" : "一切都在這台 Mac 上執行。此 App 沒有帳號、追蹤或分析，也不連接網際網路。用於轉換檔案時，LibreOffice 和 Keynote 也在這台 Mac 上執行。"
           }
         }
       }

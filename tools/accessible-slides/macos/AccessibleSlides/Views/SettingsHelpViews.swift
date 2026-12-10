@@ -94,7 +94,7 @@ struct HelpView: View {
                         .accessibilityHint("Opens in your web browser.")
                     }
                 }
-                section(String(localized: "Privacy"), String(localized: "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet. LibreOffice, when used for PDF and ODP, also runs on this Mac."))
+                section(String(localized: "Privacy"), String(localized: "Everything runs on this Mac. The app has no accounts, tracking or analytics, and does not connect to the internet. LibreOffice and Keynote, when used to convert files, also run on this Mac."))
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Sources").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     ForEach(model.catalogue?.sources ?? []) { source in
