@@ -156,7 +156,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
   const before = snapshotText(ctx);
   for (const step of PIPELINE) step(ctx);
   const commented = keepTextOnSlide(ctx, before);
-  const slidesAddedAtStart = commented.length && addReviewSlide(pkg, commented, ctx.settings) ? 1 : 0;
+  pkg.saveAsPresentation();
+  const slidesAddedAtStart = commented.length ? addReviewSlide(pkg, commented, ctx.settings) : 0;
   const output = pkg.save();
   const items = ctx.items;
   const reportHtml = buildReport({

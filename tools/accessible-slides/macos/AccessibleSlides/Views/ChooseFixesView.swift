@@ -211,7 +211,7 @@ private struct Aside: View {
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "accessible-slides-profile.json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords, "language": model.settings.language]]
+        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords]]
         if let data = try? JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]) {
             try? data.write(to: url)
         }

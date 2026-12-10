@@ -1,34 +1,46 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Open UX Tools design tokens for SwiftUI. Values mirror
+// Open UX Tools design tokens for SwiftUI. Spacing, shape and type mirror
 // packages/common/src/tokens.css so the Mac app matches the rest of the
-// family. Where Apple's Human Interface Guidelines differ, Apple wins:
-// the focus ring and the primary accent use the system accent colour.
+// family. Colour does not: on the Mac every colour token maps to a macOS
+// system colour (Apple's Human Interface Guidelines win here), so the app
+// follows light and dark mode, the user's accent colour, Increase Contrast
+// and Reduce Transparency automatically. A system colour is used unchanged
+// wherever it already meets WCAG 2.2 AA; where it does not, it is moved
+// towards black or white only as far as needed (see `Contrast` below).
 
 import AppKit
 import CoreText
 import SwiftUI
 
 enum OUX {
-    // MARK: Colour (light / dark pairs from tokens.css)
+    // MARK: Colour (macOS system colours)
 
-    static let background = dynamic(light: 0xFAF8F3, dark: 0x16181C)
-    static let surface = dynamic(light: 0xFFFFFF, dark: 0x1F2227)
-    static let surfaceSunken = dynamic(light: 0xF1EEE6, dark: 0x111316)
-    static let text = dynamic(light: 0x1D1F23, dark: 0xEBE8E1)
-    static let textMuted = dynamic(light: 0x4D525A, dark: 0xB5B1A8)
-    static let border = dynamic(light: 0x8A8F98, dark: 0x7D828B)
-    static let borderSubtle = dynamic(light: 0xD9D5CC, dark: 0x34383F)
-    static let success = dynamic(light: 0x1D6B3A, dark: 0x7FD19B)
-    static let warning = dynamic(light: 0x8A5300, dark: 0xF2C46B)
-    static let danger = dynamic(light: 0xB0262B, dark: 0xFF9B95)
-
-    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
-        Color(nsColor: NSColor(name: nil) { appearance in
-            let isDark = appearance.bestMatch(from: [.darkAqua, .aqua, .accessibilityHighContrastDarkAqua, .accessibilityHighContrastAqua])
-                .map { $0 == .darkAqua || $0 == .accessibilityHighContrastDarkAqua } ?? false
-            return NSColor(hex: isDark ? dark : light)
-        })
-    }
+    /// Page background: the standard window background.
+    static let background = Color(nsColor: .windowBackgroundColor)
+    /// Cards and panels: the standard content background.
+    static let surface = Color(nsColor: .controlBackgroundColor)
+    /// Callouts and grouped boxes: the system fill used by grouped content.
+    static let surfaceSunken = Color(nsColor: .quaternarySystemFill)
+    static let text = Color(nsColor: .labelColor)
+    /// Secondary label, kept at 4.5:1 or more on every app background.
+    static let textMuted = Contrast.readable(.secondaryLabelColor)
+    /// Borders that identify a control (WCAG 1.4.11 asks for 3:1).
+    static let border = Contrast.readable(.tertiaryLabelColor, ratio: 3)
+    /// Decorative dividers and card edges.
+    static let borderSubtle = Color(nsColor: .separatorColor)
+    /// The user's accent colour for text and icons, at 4.5:1 or more.
+    static let accentText = Contrast.readable(.controlAccentColor)
+    /// The user's accent colour as a fill behind white text, at 4.5:1 or more.
+    static let accentFill = Contrast.fillBehindWhite(.controlAccentColor)
+    static let success = Contrast.readable(.systemGreen)
+    static let successFill = Contrast.fillBehindWhite(.systemGreen)
+    static let warning = Contrast.readable(.systemOrange)
+    static let danger = Contrast.readable(.systemRed)
+    /// The logo tile and current-step number when the window is not in use.
+    static let inactiveFill = Contrast.fillBehindWhite(.systemGray)
+    /// The current-step highlight when the window is not in use: the
+    /// system's own colour for a selection in an inactive window.
+    static let inactiveHighlight = Color(nsColor: .unemphasizedSelectedContentBackgroundColor)
 
     // MARK: Spacing (4 pt base)
 
@@ -61,14 +73,104 @@ enum OUX {
     }
 }
 
-extension NSColor {
-    convenience init(hex: UInt32) {
-        self.init(
-            srgbRed: CGFloat((hex >> 16) & 0xFF) / 255,
-            green: CGFloat((hex >> 8) & 0xFF) / 255,
-            blue: CGFloat(hex & 0xFF) / 255,
-            alpha: 1
+// MARK: - Contrast
+
+/// Keeps system colours at WCAG 2.2 AA contrast. Each colour is worked out
+/// again whenever the appearance changes (light, dark, Increase Contrast),
+/// so it always starts from the system colour the user would see.
+enum Contrast {
+    struct RGB { var r: CGFloat; var g: CGFloat; var b: CGFloat }
+
+    /// A system colour for text or icons. It is returned unchanged when it
+    /// reaches `ratio` on every background the app draws text on; otherwise
+    /// it is mixed towards black (light mode) or white (dark mode) just
+    /// far enough to reach it.
+    static func readable(_ base: NSColor, ratio: CGFloat = 4.5) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            var result = base
+            appearance.performAsCurrentDrawingAppearance {
+                let backgrounds = pageBackgrounds()
+                guard let window = backgrounds.first, let colour = rgb(base, over: window) else { return }
+                if backgrounds.allSatisfy({ contrast(colour, $0) >= ratio }) { return }
+                let target = isDark(appearance) ? RGB(r: 1, g: 1, b: 1) : RGB(r: 0, g: 0, b: 0)
+                result = nsColor(adjust(colour, towards: target, until: { c in backgrounds.allSatisfy { contrast(c, $0) >= ratio } }))
+            }
+            return result
+        })
+    }
+
+    /// A system colour used as a fill behind white text or symbols. It is
+    /// returned unchanged when white on it reaches 4.5:1; otherwise it is
+    /// darkened just far enough.
+    static func fillBehindWhite(_ base: NSColor) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            var result = base
+            appearance.performAsCurrentDrawingAppearance {
+                let white = RGB(r: 1, g: 1, b: 1)
+                guard let colour = rgb(base, over: white) else { return }
+                if contrast(colour, white) >= 4.5 { return }
+                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= 4.5 }))
+            }
+            return result
+        })
+    }
+
+    /// The opaque backgrounds text sits on, window background first.
+    private static func pageBackgrounds() -> [RGB] {
+        guard let window = rgb(.windowBackgroundColor, over: RGB(r: 1, g: 1, b: 1)) else { return [] }
+        return [
+            window,
+            rgb(.controlBackgroundColor, over: window),
+            rgb(.quaternarySystemFill, over: window),
+            rgb(.unemphasizedSelectedContentBackgroundColor, over: window),
+            // The current-step highlight in the sidebar.
+            rgb(.controlAccentColor.withAlphaComponent(0.12), over: window),
+        ].compactMap { $0 }
+    }
+
+    private static func isDark(_ appearance: NSAppearance) -> Bool {
+        let match = appearance.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])
+        return match == .darkAqua || match == .accessibilityHighContrastDarkAqua
+    }
+
+    private static func rgb(_ colour: NSColor, over background: RGB) -> RGB? {
+        guard let c = colour.usingColorSpace(.sRGB) else { return nil }
+        let a = c.alphaComponent
+        return RGB(
+            r: c.redComponent * a + background.r * (1 - a),
+            g: c.greenComponent * a + background.g * (1 - a),
+            b: c.blueComponent * a + background.b * (1 - a)
         )
+    }
+
+    private static func adjust(_ colour: RGB, towards target: RGB, until passes: (RGB) -> Bool) -> RGB {
+        var t: CGFloat = 0
+        var mixed = colour
+        while t < 1, !passes(mixed) {
+            t = min(1, t + 0.02)
+            mixed = RGB(
+                r: colour.r + (target.r - colour.r) * t,
+                g: colour.g + (target.g - colour.g) * t,
+                b: colour.b + (target.b - colour.b) * t
+            )
+        }
+        return mixed
+    }
+
+    private static func nsColor(_ c: RGB) -> NSColor {
+        NSColor(srgbRed: c.r, green: c.g, blue: c.b, alpha: 1)
+    }
+
+    /// WCAG 2.2 relative luminance.
+    static func luminance(_ c: RGB) -> CGFloat {
+        func channel(_ v: CGFloat) -> CGFloat { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b)
+    }
+
+    /// WCAG 2.2 contrast ratio, 1 to 21.
+    static func contrast(_ a: RGB, _ b: RGB) -> CGFloat {
+        let la = luminance(a), lb = luminance(b)
+        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
     }
 }
 

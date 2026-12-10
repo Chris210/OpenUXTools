@@ -128,7 +128,7 @@ export const CHECKS: CheckDefinition[] = [
   },
   {
     id: 'language', standard: 'wcag', group: 'Understandable', title: 'Language',
-    description: 'Sets the language on text that has none, so screen readers pronounce it correctly. Text already marked in another language is kept.',
+    description: 'Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.',
     reference: 'SC 3.1.1 and 3.1.2 Language · A, AA', behaviour: 'auto', defaultOn: true,
   },
   {
@@ -194,14 +194,15 @@ export interface Settings {
   font: 'Atkinson Hyperlegible Next' | 'Arial' | 'Verdana';
   minimumPointSize: number;
   busySlideWords: number;
-  language: string; // BCP 47, e.g. en-GB
 }
+
+/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
+export const ENGINE_TEXT_LANGUAGE = 'en-GB';
 
 export const DEFAULT_SETTINGS: Settings = {
   font: 'Atkinson Hyperlegible Next',
   minimumPointSize: 24,
   busySlideWords: 40,
-  language: 'en-GB',
 };
 
 /**

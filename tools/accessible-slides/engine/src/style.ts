@@ -14,7 +14,7 @@ import type { ShapeInfo, Slide } from './pptx.ts';
 export type RGB = [number, number, number];
 
 export type Fill =
-  | { kind: 'solid'; rgb: RGB }
+  | { kind: 'solid'; rgb: RGB; alpha?: number } // alpha only when asked for, below 1
   | { kind: 'none' }
   | { kind: 'complex'; type: string }; // gradient, picture, pattern
 
@@ -170,15 +170,43 @@ export function resolveColour(el: Element | null | undefined, slide: Slide, plac
   return base ? applyModifiers(base, el) : null;
 }
 
-/** Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. */
-export function fillOf(parent: Element | null | undefined, slide: Slide): Fill | undefined {
+/** Opacity of a colour choice element, from 0 to 1 (a:alpha, a:alphaMod, a:alphaOff). */
+export function opacity(colourEl: Element | null | undefined): number {
+  if (!colourEl) return 1;
+  let value = 1;
+  for (const mod of kids(colourEl, NS.a)) {
+    const val = Number(mod.getAttribute('val') ?? 100000) / 100000;
+    if (mod.localName === 'alpha') value = val;
+    else if (mod.localName === 'alphaMod') value *= val;
+    else if (mod.localName === 'alphaOff') value += val;
+  }
+  return Math.min(1, Math.max(0, value));
+}
+
+/** The colour seen when `top` is drawn at `alpha` over `under`. */
+export function blend(top: RGB, alpha: number, under: RGB): RGB {
+  return top.map((c, i) => Math.round(c * alpha + under[i]! * (1 - alpha))) as RGB;
+}
+
+/**
+ * Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. A
+ * see-through solid colour lets whatever is underneath show through, so it is
+ * 'complex' unless the caller asks for its opacity (`withAlpha`), as text
+ * colours do so that they can be blended with a known background.
+ */
+export function fillOf(parent: Element | null | undefined, slide: Slide, withAlpha = false): Fill | undefined {
   if (!parent) return undefined;
   for (const child of kids(parent, NS.a)) {
     if (!FILL.includes(child.localName ?? '')) continue;
     if (child.localName === 'noFill') return { kind: 'none' };
     if (child.localName === 'solidFill') {
-      const rgb = resolveColour(kids(child, NS.a)[0], slide);
-      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'unresolved' };
+      const choice = kids(child, NS.a)[0];
+      const rgb = resolveColour(choice, slide);
+      if (!rgb) return { kind: 'complex', type: 'unresolved' };
+      const alpha = opacity(choice);
+      if (alpha >= 1) return { kind: 'solid', rgb };
+      if (alpha <= 0) return { kind: 'none' };
+      return withAlpha ? { kind: 'solid', rgb, alpha } : { kind: 'complex', type: 'transparent' };
     }
     if (child.localName === 'grpFill') return undefined;
     return { kind: 'complex', type: child.localName ?? 'unknown' };
@@ -314,6 +342,8 @@ export interface RunStyle {
   sizeHundredths: number | null;
   bold: boolean;
   colour: RGB | null;
+  /** Opacity of the text colour, 1 for solid. */
+  alpha: number;
 }
 
 const DEFAULT_TEXT = parseXml(`<a:schemeClr xmlns:a="${NS.a}" val="tx1"/>`).documentElement!;
@@ -345,19 +375,27 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
   const fontRef = path(shape.el, NS.p, 'style', 'fontRef');
   const fontRefColour = fontRef ? kids(fontRef, NS.a)[0] : undefined;
   let colour: RGB | null | undefined;
+  let alpha = 1;
+  const take = (fill: Fill) => {
+    colour = fill.kind === 'solid' ? fill.rgb : null;
+    alpha = fill.kind === 'solid' ? (fill.alpha ?? 1) : 1;
+  };
   for (const { el } of near) {
-    const fill = fillOf(el, slide);
-    if (fill) { colour = fill.kind === 'solid' ? fill.rgb : null; break; }
+    const fill = fillOf(el, slide, true);
+    if (fill) { take(fill); break; }
   }
-  if (colour === undefined && fontRefColour) colour = resolveColour(fontRefColour, slide);
+  if (colour === undefined && fontRefColour) {
+    colour = resolveColour(fontRefColour, slide);
+    alpha = opacity(fontRefColour);
+  }
   if (colour === undefined) {
     for (const { el } of far) {
-      const fill = fillOf(el, slide);
-      if (fill) { colour = fill.kind === 'solid' ? fill.rgb : null; break; }
+      const fill = fillOf(el, slide, true);
+      if (fill) { take(fill); break; }
     }
   }
   if (colour === undefined) colour = resolveColour(DEFAULT_TEXT, slide);
-  return { sizeHundredths: size, bold: bold ?? false, colour };
+  return { sizeHundredths: size, bold: bold ?? false, colour, alpha };
 }
 
 export function isLargeText(style: RunStyle): boolean {

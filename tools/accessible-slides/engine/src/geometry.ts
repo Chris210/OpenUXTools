@@ -50,6 +50,20 @@ export function inGroup(el: Element): boolean {
   return false;
 }
 
+/**
+ * True when the shape's text runs across the slide the ordinary way: the box
+ * is not rotated (rot) and the text is not vertical or turned (bodyPr vert or
+ * rot). Room for text is only measured for upright text.
+ */
+export function isUpright(shape: ShapeInfo): boolean {
+  const rot = Number(xfrmOf(shape.el)?.getAttribute('rot') ?? 0);
+  if (rot % 21600000 !== 0) return false;
+  const bodyPr = kid(kid(shape.el, NS.p, 'txBody'), NS.a, 'bodyPr');
+  const vert = bodyPr?.getAttribute('vert');
+  if (vert && vert !== 'horz') return false;
+  return Number(bodyPr?.getAttribute('rot') ?? 0) % 21600000 === 0;
+}
+
 /** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 export function shapeBox(shape: ShapeInfo, slide: Slide): Box | null {
   if (inGroup(shape.el)) return null;
@@ -106,6 +120,9 @@ export function shapesBehind(shape: ShapeInfo, slide: Slide): { info: ShapeInfo;
  * for a photo, chart, gradient or anything that cannot be measured, or null
  * when nothing covers it (so the slide background shows).
  */
+/** Share of a text box a shape must cover to count as the whole background. */
+const FULLY_BEHIND = 0.9;
+
 export type Behind = { kind: 'solid'; el: Element } | { kind: 'complex' } | null;
 
 export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Element) => 'solid' | 'none' | 'complex'): Behind {
@@ -121,12 +138,16 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
       if (fillKind(info.el) === 'none') continue;
       return { kind: 'complex' };
     }
-    if (overlapShare(box, other) < 0.25) continue;
+    const share = overlapShare(box, other);
+    if (share < 0.25) continue;
     if (info.kind === 'pic' || info.kind === 'graphicFrame' || info.kind === 'grpSp') return { kind: 'complex' };
     if (info.kind === 'cxnSp') continue;
     const kind = fillKind(info.el);
     if (kind === 'none') continue;
     if (kind === 'complex') return { kind: 'complex' };
+    // A coloured shape under only part of the box: some of the text may sit
+    // on the shape and some beside it, so neither colour can be trusted.
+    if (share < FULLY_BEHIND) return { kind: 'complex' };
     return { kind: 'solid', el: info.el };
   }
   return null;
@@ -159,13 +180,23 @@ export function estimateText(txBody: Element, width: number, sizeOf: (run: Eleme
     const sizes = runs.map((r) => sizeOf(r, paragraph));
     const endSize = Number(kid(paragraph, NS.a, 'endParaRPr')?.getAttribute('sz') ?? 0) / 100;
     const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
-    let textWidth = 0;
-    for (let i = 0; i < runs.length; i++) {
-      const t = kid(runs[i]!, NS.a, 't')?.textContent ?? '';
-      textWidth += t.length * 0.6 * sizes[i]! * EMU_PER_POINT;
+    // A line break (a:br, Shift+Return) starts a new line within the
+    // paragraph, so each stretch between breaks wraps on its own.
+    const stretches: number[] = [0];
+    let i = 0;
+    for (const child of kids(paragraph, NS.a)) {
+      if (child.localName === 'br') stretches.push(0);
+      else if (child.localName === 'r' || child.localName === 'fld') {
+        const t = kid(child, NS.a, 't')?.textContent ?? '';
+        stretches[stretches.length - 1]! += t.length * 0.6 * sizes[i]! * EMU_PER_POINT;
+        i++;
+      }
     }
-    widest = Math.max(widest, textWidth + lIns + rIns);
-    const lines = wrap ? Math.max(1, Math.ceil(textWidth / usable)) : 1;
+    let lines = 0;
+    for (const textWidth of stretches) {
+      widest = Math.max(widest, textWidth + lIns + rIns);
+      lines += wrap ? Math.max(1, Math.ceil(textWidth / usable)) : 1;
+    }
     height += lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT;
   }
   return { height, widest };

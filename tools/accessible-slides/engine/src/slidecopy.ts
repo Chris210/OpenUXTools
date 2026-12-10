@@ -45,7 +45,10 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
     dropped.add(el.getAttributeNS(NS.r, 'id') ?? '');
     list.removeChild(el);
   });
-  root.setAttribute('firstSlideNum', String(number));
+  // Number the copy's one slide as it is numbered in the full deck, which
+  // may start from a number other than 1.
+  const first = Number(root.getAttribute('firstSlideNum') ?? 1);
+  root.setAttribute('firstSlideNum', String((Number.isFinite(first) ? first : 1) + number - 1));
   // Custom shows point at the removed slides; they are not needed for a preview.
   const shows = path(root, NS.p, 'custShowLst');
   if (shows) remove(shows);
