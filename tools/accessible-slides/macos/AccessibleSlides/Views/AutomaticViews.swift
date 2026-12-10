@@ -92,6 +92,14 @@ private struct AutomaticReadyView: View {
 
     private var autoAltCount: Int { model.altText.values.filter { !$0.reviewed && !$0.text.isEmpty }.count }
     private var autoTitleCount: Int { model.titles.values.filter { !$0.reviewed }.count }
+    /// Images that still have no alt text, because no suggestion could be made on this Mac.
+    private var missingAltCount: Int {
+        (model.analysis?.images ?? []).filter { image in
+            guard image.needsAltText else { return false }
+            guard let decision = model.altText[image.key] else { return true }
+            return !decision.decorative && decision.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }.count
+    }
 
     var body: some View {
         let counts = model.preview?.counts
@@ -117,6 +125,9 @@ private struct AutomaticReadyView: View {
             }
             if let note = model.automaticFormatNote {
                 Callout(text: note)
+            }
+            if missingAltCount > 0 {
+                Callout(symbol: "photo", text: String(localized: "\(missingAltCount) images still have no alt text, because no description could be suggested for them on this Mac. Add alt text in Pro Mode, or in PowerPoint or Keynote, before you share the file."))
             }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro Mode lets you approve each change."))

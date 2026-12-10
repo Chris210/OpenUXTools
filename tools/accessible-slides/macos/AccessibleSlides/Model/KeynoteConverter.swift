@@ -90,9 +90,17 @@ enum KeynoteConverter {
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
             process.arguments = ["-e", script, input.path, output.path]
-            let errorPipe = Pipe()
+            // Errors go to a file, not a pipe: a pipe that is only read after
+            // the process ends can fill up and stall it until the time limit.
+            let errorFile = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesKeynote-\(UUID().uuidString).txt")
+            FileManager.default.createFile(atPath: errorFile.path, contents: nil)
+            let errorHandle = try FileHandle(forWritingTo: errorFile)
+            defer {
+                try? errorHandle.close()
+                try? FileManager.default.removeItem(at: errorFile)
+            }
             process.standardOutput = FileHandle.nullDevice
-            process.standardError = errorPipe
+            process.standardError = errorHandle
             try process.run()
             // Keynote can take a while with large decks; give up after five minutes.
             let deadline = Date().addingTimeInterval(300)
@@ -101,7 +109,7 @@ enum KeynoteConverter {
                 process.terminate()
                 return (-1, "timeout")
             }
-            let data = errorPipe.fileHandleForReading.readDataToEndOfFile()
+            let data = (try? Data(contentsOf: errorFile)) ?? Data()
             return (process.terminationStatus, String(decoding: data, as: UTF8.self))
         }.value
 

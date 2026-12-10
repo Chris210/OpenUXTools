@@ -108,6 +108,9 @@ final class AppModel {
     private var afterVersion: String?
     private var afterData: Data?
     private var slideRequest = 0
+    private var previewRequest = 0
+    /// Changes whenever another file is opened or the file is closed.
+    private var fileGeneration = 0
     private var afterOffset: Int { preview?.slidesAddedAtStart ?? 0 }
     var thumbnails: [String: NSImage] = [:]
 
@@ -145,7 +148,12 @@ final class AppModel {
 
     // MARK: Status
 
-    var isBusy = false
+    /// How many tasks are working. The app is busy while any of them is, so
+    /// one task finishing does not hide the progress of another.
+    private var busyCount = 0
+    var isBusy: Bool { busyCount > 0 }
+    private func beginBusy() { busyCount += 1 }
+    private func endBusy() { busyCount = max(0, busyCount - 1) }
     var errorMessage: String?
     var saved: SavedCopy?
     var recents: [RecentFile] = []
@@ -163,6 +171,7 @@ final class AppModel {
             recents = value
         }
         Task { await loadCatalogue() }
+        Self.removeLeftoverTemporaryFiles()
     }
 
     var windowTitle: String { fileURL?.lastPathComponent ?? "Accessible Slides" }
@@ -234,7 +243,7 @@ final class AppModel {
         for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation", "com.adobe.pdf"] {
             if let type = UTType(identifier) { types.append(type) }
         }
-        for ext in ["pptx", "ppt", "key", "odp", "pdf", "dps", "dpt"] {
+        for ext in ["pptx", "ppsx", "potx", "pptm", "ppt", "key", "odp", "pdf", "dps", "dpt"] {
             if let type = UTType(filenameExtension: ext) { types.append(type) }
         }
         return types
@@ -264,8 +273,13 @@ final class AppModel {
             // text) that the checks depend on, so ask for the original deck.
             fail(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
             return
-        case "pptx":
+        case "pptx", "ppsx", "potx":
+            // A PowerPoint show or template is the same kind of file; the
+            // copy is saved as an ordinary presentation (.pptx).
             break
+        case "pptm", "ppsm", "potm":
+            fail(String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
+            return
         default:
             fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
             return
@@ -279,7 +293,7 @@ final class AppModel {
     /// the original file, which is never changed.
     private func convertAndLoad(_ url: URL, withKeynote: Bool = false) async {
         let name = url.lastPathComponent
-        isBusy = true
+        beginBusy()
         if withKeynote {
             announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with Keynote."))
         } else {
@@ -297,10 +311,13 @@ final class AppModel {
             } else {
                 converted = try await OfficeConverter.convertToPowerPoint(url)
             }
-            isBusy = false
+            endBusy()
             await load(converted, presentedAs: url)
+            // load() has read the converted copy into memory, so the
+            // temporary folder it was made in is no longer needed.
+            try? FileManager.default.removeItem(at: converted.deletingLastPathComponent())
         } catch {
-            isBusy = false
+            endBusy()
             fail(error.localizedDescription)
         }
     }
@@ -310,7 +327,7 @@ final class AppModel {
     /// `original` is the file the person chose, when `url` is a converted copy.
     private func load(_ url: URL, presentedAs original: URL? = nil) async {
         let name = (original ?? url).lastPathComponent
-        isBusy = true
+        beginBusy()
         let read = await Task.detached(priority: .userInitiated) { () -> Data? in
             var data: Data?
             var coordinationError: NSError?
@@ -319,7 +336,7 @@ final class AppModel {
             }
             return data ?? (try? Data(contentsOf: url))
         }.value
-        isBusy = false
+        endBusy()
         guard let data = read else {
             fail(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
             return
@@ -369,6 +386,9 @@ final class AppModel {
     }
 
     private func resetFileState() {
+        // Work still running for the previous file must not change this one.
+        fileGeneration += 1
+        removePreviewFiles()
         analysis = nil
         preview = nil
         previewFile = nil
@@ -400,8 +420,20 @@ final class AppModel {
         return name
     }
 
+    /// The name typed for the copy, made safe as a file name: no folder
+    /// separators, no leading dot (which would hide the file), never empty.
+    private var safeBaseName: String {
+        var base = Self.baseName(outputName)
+            .replacingOccurrences(of: "/", with: "-")
+            .replacingOccurrences(of: ":", with: "-")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        while base.hasPrefix(".") { base.removeFirst() }
+        if base.isEmpty, let fileURL { base = Self.baseName(Self.defaultOutputName(for: fileURL)) }
+        return base.isEmpty ? "presentation-accessible" : base
+    }
+
     /// The PowerPoint name, used for the preview and the report.
-    private var pptxName: String { Self.baseName(outputName) + ".pptx" }
+    private var pptxName: String { safeBaseName + ".pptx" }
 
     // MARK: Pro flow
 
@@ -439,10 +471,13 @@ final class AppModel {
 
     func analyse() async {
         guard let fileData else { return }
-        isBusy = true
-        defer { isBusy = false }
+        beginBusy()
+        defer { endBusy() }
+        let generation = fileGeneration
         do {
             let result = try await Engine.shared.analyse(fileData, options: options)
+            // A different file was opened while this one was being checked.
+            guard generation == fileGeneration else { return }
             analysis = result
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             step = .review
@@ -451,6 +486,7 @@ final class AppModel {
             addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
             await loadImages(suggest: true)
         } catch {
+            guard generation == fileGeneration else { return }
             fail(error.localizedDescription)
         }
     }
@@ -462,38 +498,98 @@ final class AppModel {
     /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
     func loadImages(suggest: Bool) async {
         guard let fileData, let analysis else { return }
+        let generation = fileGeneration
         let paths = analysis.images.compactMap(\.mediaPath)
         let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
         for image in analysis.images {
+            guard generation == fileGeneration else { return }
             if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
                 thumbnails[image.key] = picture
             }
             guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
             let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
-            if let text { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+            guard generation == fileGeneration else { return }
+            if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
         }
     }
 
-    func buildPreview() async {
-        guard let fileData, let fileURL else { return }
-        isBusy = true
-        defer { isBusy = false }
+    /// Makes the accessible copy with the current choices. Returns false if
+    /// it failed (the error is shown) or a newer request replaced it.
+    @discardableResult
+    func buildPreview() async -> Bool {
+        guard let fileData, let fileURL else { return false }
+        beginBusy()
+        defer { endBusy() }
+        previewRequest += 1
+        let request = previewRequest
+        let generation = fileGeneration
         do {
             let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today)
-            preview = result
-            if let data = result.fileData {
-                afterData = data
-                afterVersion = UUID().uuidString
-                let url = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
-                    .appendingPathComponent(pptxName)
-                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try data.write(to: url)
-                previewFile = url
-                await showSlide(previewSlide, announcing: false)
+            // Only the newest request for the file still open may change the
+            // preview; an older, slower one would show out-of-date choices.
+            guard request == previewRequest, generation == fileGeneration else { return false }
+            guard let data = result.fileData else {
+                fail(String(localized: "The accessible copy could not be made."))
+                return false
             }
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
+                .appendingPathComponent(pptxName)
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url)
+            preview = result
+            afterData = data
+            let oldVersion = afterVersion
+            afterVersion = UUID().uuidString
+            if let old = previewFile { try? FileManager.default.removeItem(at: old.deletingLastPathComponent()) }
+            previewFile = url
+            await showSlide(previewSlide, announcing: false)
+            if let oldVersion { discardSlideCopies(version: oldVersion) }
+            return true
         } catch {
+            guard request == previewRequest, generation == fileGeneration else { return false }
             fail(error.localizedDescription)
+            return false
+        }
+    }
+
+    // MARK: Temporary files
+
+    /// Deletes the one-slide copies of an out-of-date version of a deck.
+    private func discardSlideCopies(version: String) {
+        for (key, task) in slideCopies where key.contains("-\(version)-") {
+            slideCopies[key] = nil
+            Task { if let url = try? await task.value { try? FileManager.default.removeItem(at: url) } }
+        }
+    }
+
+    /// Deletes every preview file made for the open file.
+    private func removePreviewFiles() {
+        for task in slideCopies.values {
+            Task { if let url = try? await task.value { try? FileManager.default.removeItem(at: url) } }
+        }
+        if let previewFile { try? FileManager.default.removeItem(at: previewFile.deletingLastPathComponent()) }
+    }
+
+    /// Preview, slide, import and export files left in the temporary folder
+    /// by an earlier run (for example one that quit unexpectedly). They are
+    /// listed now, before any file is opened, so files this run is about to
+    /// make (a file opened from Finder at launch) are never in the list.
+    private static func removeLeftoverTemporaryFiles() {
+        let manager = FileManager.default
+        let temporary = manager.temporaryDirectory
+        var leftovers: [URL] = []
+        for folder in ["AccessibleSlidesSlides", "AccessibleSlidesImport"] {
+            let url = temporary.appendingPathComponent(folder, isDirectory: true)
+            leftovers += ((try? manager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? [])
+        }
+        let names = (try? manager.contentsOfDirectory(atPath: temporary.path)) ?? []
+        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-") {
+            leftovers.append(temporary.appendingPathComponent(name))
+        }
+        guard !leftovers.isEmpty else { return }
+        Task.detached(priority: .utility) {
+            for url in leftovers { try? FileManager.default.removeItem(at: url) }
         }
     }
 
@@ -588,12 +684,12 @@ final class AppModel {
 
     var outputURL: URL? {
         guard let fileURL else { return nil }
-        let name = Self.baseName(outputName) + "." + exportFormat.fileExtension
-        return fileURL.deletingLastPathComponent().appendingPathComponent(name)
+        return fileURL.deletingLastPathComponent().appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension)
     }
 
     func export() async {
-        await buildPreview()
+        // Never save an older copy: if the copy cannot be made now, stop.
+        guard await buildPreview() else { return }
         guard let preview, let data = preview.fileData, var destination = outputURL, let fileURL else { return }
         do {
             if destination.standardizedFileURL == fileURL.standardizedFileURL {
@@ -609,8 +705,8 @@ final class AppModel {
                 defer { try? FileManager.default.removeItem(at: work) }
                 let pptx = work.appendingPathComponent(pptxName)
                 try data.write(to: pptx, options: .atomic)
-                isBusy = true
-                defer { isBusy = false }
+                beginBusy()
+                defer { endBusy() }
                 let converted: URL
                 if exportFormat.needsKeynote {
                     announce(String(localized: "Saving a Keynote copy with Keynote."))
@@ -658,25 +754,34 @@ final class AppModel {
 
     func runAutomatic() async {
         guard let fileData else { return }
-        isBusy = true
-        defer { isBusy = false }
+        beginBusy()
+        defer { endBusy() }
+        let generation = fileGeneration
         // Automatic applies every change, including those Pro leaves off by default.
         automaticActive = true
         do {
             automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
             let result = try await Engine.shared.analyse(fileData, options: options)
+            guard generation == fileGeneration else { return }
             analysis = result
             automaticStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
             let images = result.images.filter(\.needsAltText)
             automaticStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
+            guard generation == fileGeneration else { return }
             automaticStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
-            await buildPreview()
+            // If the copy could not be made, the error is already shown: go
+            // back to the start rather than say the copy is ready.
+            guard await buildPreview() else {
+                if generation == fileGeneration { automaticStage = .upload }
+                return
+            }
             exportFormat = Self.automaticFormat(for: fileURL)
             automaticStage = .ready
             announce(String(localized: "Your accessible copy is ready."))
         } catch {
+            guard generation == fileGeneration else { return }
             automaticStage = .upload
             fail(error.localizedDescription)
         }
