@@ -12,6 +12,7 @@ import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { shapeBox } from './geometry.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -157,6 +158,24 @@ export function suggestTitle(slide: Slide): string {
 
 const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
+/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
+function mainLanguage(ctx: Context, slide: Slide): string {
+  const commonest = (docs: Slide[]) => {
+    const counts = new Map<string, number>();
+    for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
+      if (shape.name === ADDED_SLIDE_NUMBER) continue; // English whatever the deck
+      for (const rPr of desc(shape.el, NS.a, 'rPr')) {
+        const lang = rPr.getAttribute('lang');
+        if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+      }
+    }
+    return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
+  };
+  const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, 'defaultTextStyle') : null;
+  const fallback = defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '';
+  return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+}
+
 export function checkTitles(ctx: Context): void {
   const seen = new Map<string, number>();
   for (const slide of ctx.pkg.slides) {
@@ -189,7 +208,7 @@ export function checkTitles(ctx: Context): void {
     if (!fix) continue;
     if (shape) {
       const body = kid(shape.el, NS.p, 'txBody');
-      if (body) setBodyText(body, text, ctx.settings.language);
+      if (body) setBodyText(body, text, mainLanguage(ctx, slide));
     } else {
       insertHiddenTitle(ctx, slide, text);
     }
@@ -208,7 +227,7 @@ function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
   const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
   const fragment = slide.doc.importNode(parseFragment(xml), true) as Element;
   const body = kid(fragment, NS.p, 'txBody')!;
-  setBodyText(body, text, ctx.settings.language);
+  setBodyText(body, text, mainLanguage(ctx, slide));
   // The title is there for screen readers and the outline, not to be seen:
   // 8 pt, one line, anchored to the bottom of its box above the slide, so it
   // can never spill down onto the slide whatever the template's title size.
@@ -240,9 +259,9 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  * title: it goes first unless that would put it behind a shape it overlaps.
  */
 export function checkReadingOrder(ctx: Context): void {
-  const rtl = RTL_LANGUAGES.test(ctx.settings.language);
   const rowTolerance = ctx.pkg.slideHeight * 0.05;
   for (const slide of ctx.pkg.slides) {
+    const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
@@ -517,7 +536,7 @@ export function checkSlideNumbers(ctx: Context): void {
     const xml =
       `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
       `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
-      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+      `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
     const el = slide.doc.importNode(parseFragment(xml), true) as Element;
     const rPr = desc(el, NS.a, 'rPr')[0]!;
     const fill = kid(rPr, NS.a, 'solidFill')!;

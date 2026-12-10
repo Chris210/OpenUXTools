@@ -29,21 +29,41 @@ struct AccessibleSlidesApp: App {
 
     var body: some Scene {
         Window("Accessible Slides", id: "main") {
+            // Buttons and controls take the user's accent colour, darkened
+            // only when white text on it would fall below 4.5:1. The focus
+            // ring keeps the system's own accent colour.
             RootView()
+                .tint(OUX.accentFill)
                 .environment(model)
                 .onAppear { appDelegate.openFile = { url in model.open(url) } }
         }
         .defaultSize(width: 1200, height: 860)
+        // Icons on five key commands only, as the HIG asks ("sparingly and
+        // with purpose"); every item in those groups has one, and the text
+        // label is still what VoiceOver reads. Settings and Help use the same
+        // symbols as the sidebar.
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Accessible Slides") { AppInfo.showAboutPanel() }
+                Button { AppInfo.showAboutPanel() } label: {
+                    Label("About Accessible Slides", systemImage: "info.circle")
+                }
+            }
+            CommandGroup(replacing: .appSettings) {
+                SettingsLink {
+                    Label("Settings…", systemImage: "gearshape")
+                }
+                .keyboardShortcut(",")
             }
             CommandGroup(replacing: .newItem) {
-                Button("Open…") { model.chooseFile() }
-                    .keyboardShortcut("o")
-                Button("Close File") { model.closeFile() }
-                    .keyboardShortcut("w", modifiers: [.command, .shift])
-                    .disabled(model.fileURL == nil)
+                Button { model.chooseFile() } label: {
+                    Label("Open…", systemImage: "folder")
+                }
+                .keyboardShortcut("o")
+                Button { model.closeFile() } label: {
+                    Label("Close File", systemImage: "xmark")
+                }
+                .keyboardShortcut("w", modifiers: [.command, .shift])
+                .disabled(model.fileURL == nil)
             }
             CommandGroup(replacing: .help) {
                 HelpCommand()
@@ -52,12 +72,14 @@ struct AccessibleSlidesApp: App {
 
         Window("Help and Sources", id: "help") {
             HelpView()
+                .tint(OUX.accentFill)
                 .environment(model)
         }
         .defaultSize(width: 720, height: 760)
 
         Settings {
             SettingsView()
+                .tint(OUX.accentFill)
                 .environment(model)
         }
     }
@@ -67,7 +89,9 @@ private struct HelpCommand: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("Accessible Slides Help") { openWindow(id: "help") }
+        Button { openWindow(id: "help") } label: {
+            Label("Accessible Slides Help", systemImage: "questionmark.circle")
+        }
             .keyboardShortcut("?")
     }
 }

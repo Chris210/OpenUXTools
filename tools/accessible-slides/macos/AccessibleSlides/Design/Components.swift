@@ -25,7 +25,7 @@ enum BadgeKind {
 
     var colour: Color {
         switch self {
-        case .fixesAutomatically, .suggestion: .accentColor
+        case .fixesAutomatically, .suggestion: OUX.accentText
         case .needsReview, .review: OUX.warning
         case .fails: OUX.danger
         case .done: OUX.success
@@ -107,7 +107,7 @@ struct DisclosureHeader: View {
                 Spacer(minLength: OUX.space3)
                 Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
                     .ouxFont(.small)
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(OUX.accentText)
                 // chevron.forward mirrors in right-to-left languages, so it
                 // turns the other way to point down when expanded.
                 Image(systemName: "chevron.forward")
@@ -166,7 +166,7 @@ struct PageHeading: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             if let stepLabel {
-                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(Color.accentColor)
+                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.accentText)
             }
             Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
             Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
@@ -189,6 +189,11 @@ struct GroupHeading: View {
 }
 
 /// Back and forward buttons, primary last as on macOS.
+///
+/// On macOS 26 and later the buttons are not drawn here: they are handed up
+/// to the window, which pins them in a bar at the bottom (see
+/// `pinnedStepActions()`), so the way on is always in the same place. On
+/// macOS 14 and 15 they sit at the end of the page, as before.
 struct StepActions: View {
     var backTitle: String? = String(localized: "Back")
     let nextTitle: String
@@ -196,21 +201,98 @@ struct StepActions: View {
     var back: (() -> Void)?
     let next: () -> Void
 
+    private var spec: StepActionsSpec {
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, back: back, next: next)
+    }
+
+    var body: some View {
+        if #available(macOS 26.0, *) {
+            Color.clear
+                .frame(height: 0)
+                .accessibilityHidden(true)
+                .preference(key: StepActionsKey.self, value: spec)
+        } else {
+            StepActionButtons(spec: spec)
+                .padding(.top, OUX.space5)
+        }
+    }
+}
+
+/// What the current step's Back and primary buttons say and do.
+struct StepActionsSpec: Equatable {
+    let backTitle: String?
+    let nextTitle: String
+    let nextDisabled: Bool
+    let back: (() -> Void)?
+    let next: () -> Void
+
+    // The actions always call the same model methods for a given step, so
+    // the titles and state are enough to tell two specs apart.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
+    }
+}
+
+struct StepActionsKey: PreferenceKey {
+    static let defaultValue: StepActionsSpec? = nil
+    static func reduce(value: inout StepActionsSpec?, nextValue: () -> StepActionsSpec?) {
+        value = nextValue() ?? value
+    }
+}
+
+/// Back and the primary action, 12 pt apart at the trailing edge. Primary last.
+struct StepActionButtons: View {
+    let spec: StepActionsSpec
+
     var body: some View {
         HStack(spacing: OUX.space3) {
             Spacer()
-            if let backTitle, let back {
+            if let backTitle = spec.backTitle, let back = spec.back {
                 Button(backTitle, action: back)
                     .controlSize(.large)
                     .keyboardShortcut(.cancelAction)
             }
-            Button(nextTitle, action: next)
+            Button(spec.nextTitle, action: spec.next)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
-                .disabled(nextDisabled)
+                .disabled(spec.nextDisabled)
         }
-        .padding(.top, OUX.space5)
+    }
+}
+
+extension View {
+    /// macOS 26 and later: pins the current step's Back and primary buttons in
+    /// a bar at the bottom of the scroll view, with a hard scroll edge (an
+    /// opaque backing and a crisp line, not a blur), so the buttons stay
+    /// legible with Reduce Transparency on or off. safeAreaBar also insets the
+    /// scroll content, so a focused row is never hidden behind the bar (WCAG
+    /// 2.2 SC 2.4.11). Earlier systems keep the buttons at the end of the page.
+    @ViewBuilder
+    func pinnedStepActions() -> some View {
+        if #available(macOS 26.0, *) {
+            modifier(PinnedStepActions())
+        } else {
+            self
+        }
+    }
+}
+
+@available(macOS 26.0, *)
+private struct PinnedStepActions: ViewModifier {
+    @State private var spec: StepActionsSpec?
+
+    func body(content: Content) -> some View {
+        content
+            .onPreferenceChange(StepActionsKey.self) { spec = $0 }
+            .safeAreaBar(edge: .bottom) {
+                if let spec {
+                    StepActionButtons(spec: spec)
+                        .padding(.horizontal, OUX.space6)
+                        .padding(.vertical, OUX.space3)
+                }
+            }
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
     }
 }
 
@@ -226,7 +308,7 @@ struct DropZone: View {
         VStack(spacing: OUX.space4) {
             Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
                 .font(.system(size: 26, weight: .medium))
-                .foregroundStyle(error == nil ? Color.accentColor : OUX.danger)
+                .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
                 .frame(width: 72, height: 72)
                 .background(Circle().fill(OUX.surfaceSunken))
                 .accessibilityHidden(true)
@@ -245,9 +327,6 @@ struct DropZone: View {
                 .readableWidth()
                 .accessibilityElement(children: .combine)
             }
-            Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
-                .ouxFont(.body)
-                .foregroundStyle(OUX.textMuted)
             HStack(spacing: OUX.space3) {
                 Button("Choose File…", action: onChoose)
                     .buttonStyle(.borderedProminent)
@@ -255,6 +334,13 @@ struct DropZone: View {
                 Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
                     .accessibilityLabel("or press Command O")
             }
+            // Which files work goes last, under the action, so the box reads
+            // heading, action, details.
+            Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .multilineTextAlignment(.center)
+                .padding(.top, OUX.space2)
         }
         .padding(OUX.space7)
         .frame(maxWidth: .infinity)
@@ -262,7 +348,7 @@ struct DropZone: View {
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)
-                .strokeBorder(isTargeted ? Color.accentColor : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
         )
         // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in

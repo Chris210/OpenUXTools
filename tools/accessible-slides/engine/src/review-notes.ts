@@ -8,6 +8,7 @@ import type { Document } from './xml.ts';
 import type { Package, Slide } from './pptx.ts';
 import { DARK_TEXT, SOFT_BACKGROUND } from './style.ts';
 import type { RGB } from './style.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -113,7 +114,7 @@ function reviewLayout(pkg: Package): string | null {
  * The slide has its own plain background and dark text, so it always meets
  * contrast whatever the template looks like.
  */
-export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number; language: string }): boolean {
+export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): boolean {
   const layoutPath = reviewLayout(pkg);
   const presDoc = pkg.xml('ppt/presentation.xml');
   const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');
@@ -123,7 +124,7 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
   const height = pkg.slideHeight;
   const size = Math.max(24, settings.minimumPointSize) * 100;
   const run = (text: string, sz: number, bold = false) =>
-    `<a:r><a:rPr lang="${escape(settings.language)}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+    `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
   const para = (text: string, sz: number, bold = false) =>
     `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
   const box = (x: number, y: number, cx: number, cy: number) =>
@@ -134,7 +135,7 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>`
     + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from Accessible Slides.`, size, true)
-    + para('Larger text would not fit, so it was left at its original size.', size)
+    + para('Larger text or 1.5 line spacing would not fit, so that text was left as it was.', size)
     + para('Read each comment and decide whether to split the content over more slides.', size)
     + para('Delete this slide when you have finished.', size)
     + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;

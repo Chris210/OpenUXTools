@@ -163,7 +163,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "wcag",
 			group: "Understandable",
 			title: "Language",
-			description: "Sets the language on text that has none, so screen readers pronounce it correctly. Text already marked in another language is kept.",
+			description: "Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.",
 			reference: "SC 3.1.1 and 3.1.2 Language · A, AA",
 			behaviour: "auto",
 			defaultOn: true
@@ -280,11 +280,12 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 	];
 	var CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c]));
+	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
+	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
 		font: "Atkinson Hyperlegible Next",
 		minimumPointSize: 24,
-		busySlideWords: 40,
-		language: "en-GB"
+		busySlideWords: 40
 	};
 	/**
 	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
@@ -9201,7 +9202,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 <li>Font: ${escape$1(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words (a default chosen for this tool, not a published threshold).</li>
-<li>Language: ${escape$1(input.settings.language)}.</li>
+<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -10014,12 +10015,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
 		const size = Math.max(24, settings.minimumPointSize) * 100;
-		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${escape(settings.language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
 		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + 1);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
-		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from Accessible Slides.`, size, true) + para("Larger text would not fit, so it was left at its original size.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from Accessible Slides.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
 		pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative("ppt/slides", layoutPath));
@@ -10172,10 +10173,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const p = make(doc, NS.a, "a:p");
 		if (keepPPr) p.appendChild(keepPPr);
 		const r = make(doc, NS.a, "a:r");
-		r.appendChild(make(doc, NS.a, "a:rPr", {
+		r.appendChild(make(doc, NS.a, "a:rPr", lang ? {
 			lang,
 			dirty: "0"
-		}));
+		} : { dirty: "0" }));
 		const t = make(doc, NS.a, "a:t");
 		t.appendChild(doc.createTextNode(text));
 		r.appendChild(t);
@@ -10235,31 +10236,45 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji)$/i;
 	function checkFont(ctx) {
 		const font = ctx.settings.font;
-		const themes = ctx.pkg.templateParts().filter((p) => p.kind === "theme");
+		const replaceable = (latin) => {
+			const face = latin.getAttribute("typeface") ?? "";
+			return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+		};
+		const parts = ctx.pkg.templateParts();
+		const themes = parts.filter((p) => p.kind === "theme");
 		const wrong = [];
 		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
 			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
 			if (latin && latin.getAttribute("typeface") !== font) wrong.push(latin);
 		}
-		if (wrong.length) {
-			const names = [...new Set(wrong.map((l) => l.getAttribute("typeface")))].join(" and ");
+		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
+			part,
+			latins: desc(part.doc, NS.a, "latin").filter(replaceable)
+		}));
+		const templateLatins = inTemplates.flatMap((t) => t.latins);
+		if (wrong.length || templateLatins.length) {
+			const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute("typeface")))];
+			const where = wrong.length && templateLatins.length ? "The theme and slide master use" : wrong.length ? "The theme uses" : "The slide master uses";
+			const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
 			if (ctx.report("dyslexia-font", 0, {
-				count: wrong.length,
+				count: wrong.length + templateLatins.length,
 				severity: "suggestion",
-				detail: `The theme uses ${names}. Text that follows the theme will use ${font}.`
+				detail: `${where} ${list}. Text that follows them will use ${font}.`
 			})) {
 				for (const latin of wrong) {
 					latin.setAttribute("typeface", font);
 					latin.removeAttribute("panose");
 				}
-				for (const theme of themes) ctx.pkg.touch(theme.path);
+				for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
+				for (const { part, latins } of inTemplates) {
+					if (!latins.length) continue;
+					for (const latin of latins) setLatinFont(latin.parentNode, font);
+					ctx.pkg.touch(part.path);
+				}
 			}
 		}
 		for (const slide of ctx.pkg.slides) {
-			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => {
-				const face = latin.getAttribute("typeface") ?? "";
-				return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && latin.parentNode;
-			});
+			const targets = desc(slide.doc, NS.a, "latin").filter(replaceable);
 			if (!targets.length) continue;
 			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
 			if (ctx.report("dyslexia-font", slide.number, {
@@ -10540,39 +10555,77 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
+	/**
+	* Keeps every language the deck already uses. Text with no language takes
+	* the language of the text around it (its paragraph, then its text box, then
+	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
+	* one language. Where it uses several, nothing is guessed: the slide is
+	* listed for review instead. No language is ever imposed from outside the deck.
+	*/
 	function checkLanguage(ctx) {
-		const lang = ctx.settings.language;
-		const primary = lang.split("-")[0].toLowerCase();
-		for (const slide of ctx.pkg.slides) {
-			const missing = [];
-			const other = /* @__PURE__ */ new Set();
-			for (const { run } of slideRuns(slide)) {
-				const value = kid(run, NS.a, "rPr")?.getAttribute("lang");
-				if (!value) {
-					if (runText(run).trim()) missing.push(run);
-				} else if (value.split("-")[0].toLowerCase() !== primary) other.add(value);
-			}
-			if (!missing.length) continue;
-			const otherNote = other.size ? ` Text marked as ${[...other].join(", ")} is kept; check it is right.` : "";
-			if (ctx.report("language", slide.number, {
-				count: missing.length,
-				severity: "fail",
-				detail: `${plural(missing.length, "text run")} with no language. Language to use: ${lang}.${otherNote}`
-			})) {
-				for (const run of missing) ensureRunProps(run).setAttribute("lang", lang);
-				ctx.pkg.touch(slide.path);
-			}
-		}
+		const tagsOf = (els) => els.map((el) => el?.getAttribute("lang") || "").filter(Boolean);
+		/** The one language used, '' when none is, or null when there are several. */
+		const only = (tags) => {
+			const distinct = new Set(tags);
+			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
+		};
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
+		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
 		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
-		if (defaults) {
-			const missing = kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((def) => !!def && !def.getAttribute("lang"));
+		const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((d) => !!d) : [];
+		const defaultLanguage = only(tagsOf(defaultDefs));
+		ctx.pkg.slides.forEach((slide, index) => {
+			const all = runsBySlide[index];
+			const rPr = (run) => kid(run, NS.a, "rPr");
+			const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
+			const resolved = [];
+			let unresolved = 0;
+			for (const { run, paragraph, body } of all) {
+				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
+				const levels = [
+					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => slideLanguage,
+					() => deckLanguage,
+					() => defaultLanguage
+				];
+				let lang = "";
+				for (const level of levels) {
+					lang = level();
+					if (lang !== "") break;
+				}
+				if (lang) resolved.push({
+					run,
+					lang
+				});
+				else unresolved++;
+			}
+			const count = resolved.length + unresolved;
+			if (!count) return;
+			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
+			const parts = [];
+			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
+			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
+			if (ctx.report("language", slide.number, {
+				count,
+				severity: unresolved ? "review" : "fail",
+				canFix: resolved.length > 0,
+				detail: parts.join(" ")
+			}) && resolved.length) {
+				for (const { run, lang } of resolved) ensureRunProps(run).setAttribute("lang", lang);
+				ctx.pkg.touch(slide.path);
+			}
+		});
+		if (deckLanguage) {
+			const missing = defaultDefs.filter((def) => !def.getAttribute("lang"));
 			if (missing.length && ctx.report("language", 0, {
 				count: 1,
 				severity: "fail",
-				detail: `The deck has no default language. Language to use: ${lang}.`
+				detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.`
 			})) {
-				for (const def of missing) def.setAttribute("lang", lang);
+				for (const def of missing) def.setAttribute("lang", deckLanguage);
 				ctx.pkg.touch("ppt/presentation.xml");
 			}
 		}
@@ -10661,22 +10714,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	function restore(snap) {
+	function restoreSizes(snap) {
 		for (const [run, sz] of snap.sizes) {
 			const rPr = kid(run, NS.a, "rPr");
 			if (sz === null) rPr?.removeAttribute("sz");
 			else ensureRunProps(run).setAttribute("sz", sz);
 		}
+		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
+		if (normAutofit && snap.autofit) {
+			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
+		}
+	}
+	function restoreSpacing(snap) {
 		for (const [paragraph, original] of snap.spacing) {
 			const pPr = kid(paragraph, NS.a, "pPr");
 			const current = pPr ? kid(pPr, NS.a, "lnSpc") : null;
 			if (current) remove(current);
 			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
 		}
-		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
-		if (normAutofit && snap.autofit) {
-			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-		}
+	}
+	/** True when a fix changed the size of any run in this text. */
+	function wasEnlarged(snap) {
+		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
 	}
 	/** Returns the original slide numbers that were given a comment. */
 	function keepTextOnSlide(ctx, snapshots) {
@@ -10701,19 +10760,51 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					ctx.pkg.touch(slide.path);
 					continue;
 				}
-				restore(snap);
 				ctx.pkg.touch(slide.path);
-				kept.push(snap);
+				if (wasEnlarged(snap)) {
+					restoreSizes(snap);
+					const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
+					if (fits(smaller, box.cy)) {
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
+						setShapeBox(snap.shape, {
+							...box,
+							cy: Math.min(smaller.height, room)
+						});
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "nothing"
+					});
+				} else {
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "size"
+					});
+				}
 			}
 			if (!kept.length) continue;
 			flagged.push(slide.number);
 			const min = ctx.settings.minimumPointSize;
-			for (const snap of kept) {
+			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				addSlideComment(ctx.pkg, slide, `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				const text = what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
-			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit when larger, so it was left at its original size, with a comment on the slide explaining what to do.";
+			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
 		}
 		return flagged;
 	}
@@ -10864,6 +10955,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return `Slide ${slide.number}`;
 	}
 	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
+	function mainLanguage(ctx, slide) {
+		const commonest = (docs) => {
+			const counts = /* @__PURE__ */ new Map();
+			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
+				if (shape.name === "Slide number (Accessible Slides)") continue;
+				for (const rPr of desc(shape.el, NS.a, "rPr")) {
+					const lang = rPr.getAttribute("lang");
+					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+				}
+			}
+			return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+		};
+		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
+		const fallback = defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "";
+		return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
 		for (const slide of ctx.pkg.slides) {
@@ -10895,7 +11003,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) continue;
 			if (shape) {
 				const body = kid(shape.el, NS.p, "txBody");
-				if (body) setBodyText(body, text, ctx.settings.language);
+				if (body) setBodyText(body, text, mainLanguage(ctx, slide));
 			} else insertHiddenTitle(ctx, slide, text);
 			ctx.pkg.touch(slide.path);
 		}
@@ -10908,7 +11016,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
 		const fragment = slide.doc.importNode(parseFragment(xml), true);
 		const body = kid(fragment, NS.p, "txBody");
-		setBodyText(body, text, ctx.settings.language);
+		setBodyText(body, text, mainLanguage(ctx, slide));
 		const bodyPr = kid(body, NS.a, "bodyPr");
 		bodyPr.setAttribute("anchor", "b");
 		bodyPr.setAttribute("wrap", "square");
@@ -10933,9 +11041,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* title: it goes first unless that would put it behind a shape it overlaps.
 	*/
 	function checkReadingOrder(ctx) {
-		const rtl = RTL_LANGUAGES.test(ctx.settings.language);
 		const rowTolerance = ctx.pkg.slideHeight * .05;
 		for (const slide of ctx.pkg.slides) {
+			const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
 			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
@@ -11191,7 +11299,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
 			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
 			const font = ctx.enabled("dyslexia-font") ? `<a:latin typeface="${ctx.settings.font}"/>` : "";
-			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ctx.settings.language}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr><a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
 			const el = slide.doc.importNode(parseFragment(xml), true);
 			const rPr = desc(el, NS.a, "rPr")[0];
 			const fill = kid(rPr, NS.a, "solidFill");

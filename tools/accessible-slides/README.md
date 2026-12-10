@@ -26,9 +26,9 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 ## What it does
 
-Two modes, switched at the top right. The app remembers your last choice; Basic is the default the first time.
+Two modes, Automatic Mode and Pro Mode, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
 
-- **Basic:** add a deck, every change is applied, then save the accessible copy. No decisions needed.
+- **Automatic:** add a deck, every change is applied, then save the accessible copy. No decisions needed.
 - **Pro:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
 
 Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
@@ -55,7 +55,7 @@ The export saves, next to the original:
 | Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
 | Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
 | Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
-| Language | 3.1.1, 3.1.2 | Sets the language on text that has none; keeps text marked in other languages |
+| Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
 
 ### Neurodivergent-friendly changes (11)
 
@@ -66,7 +66,7 @@ The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for t
 ## Known limits of this beta
 
 - Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. PDF files are not read, because a PDF has lost the slide structure (titles, reading order) the checks need; the app asks for the original deck instead.
-- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; you choose the format on the Export step. Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
+- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Pro Mode you choose the format on the Export step (Settings sets the default), and Automatic Mode saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
 - Busy slides are flagged, not split.
 - Colours are worked out from the slide, layout, master and theme, and from table cell fills. Where a colour cannot be worked out with confidence (for example text over a picture, or table cells coloured by a table style), the text is left alone rather than guessed.
 - Small text in tables, groups and footers is reported but not enlarged, and table cells and grouped text keep their line spacing, so nothing is pushed off the slide.
@@ -110,6 +110,8 @@ To rebuild the sample deck: `pip install python-pptx pillow`, then `python3 engi
 
 UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The Mac app follows Apple's Human Interface Guidelines where they differ from the shared Open UX Tools style: the system accent colour is used for focus and primary buttons, and buttons use title case.
 
+Colours on the Mac are macOS system colours, not the shared Open UX Tools palette, so the app follows light and dark mode, your accent colour, Increase Contrast and Reduce Transparency. Where a system colour would fall below WCAG 2.2 AA contrast (for example grey secondary text, or white text on a light accent colour), the app darkens or lightens that colour just enough to pass. The page background is the standard macOS grey or white, not the cream background the British Dyslexia Association suggests; if you prefer a tinted background, macOS can add a colour filter (System Settings › Accessibility › Display › Colour Filters › Colour Tint).
+
 ## Sources
 
 Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.
@@ -122,8 +124,12 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Languages
 
-- **Interface:** the app follows the Mac's language. Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026) plus Traditional Chinese, because Apple publishes no figures on which languages Mac users choose. All translations are machine-written and marked “needs review” in the catalogue. Each must be checked by a native speaker before release. Check names and descriptions come from the engine and are English for now.
-- **Presentations:** Settings › Presentation language offers every language macOS is translated into, plus Welsh and Irish. This sets the language screen readers use for the slides. It is separate from the interface language.
+- **Interface:** the app follows the Mac's language automatically (System Settings › General › Language & Region), and switches when that changes. Regional variants use the nearest translation (for example, Canadian French uses French and Hong Kong Chinese uses Traditional Chinese); any language without a translation falls back to English (UK). Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Welsh, Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026), used because Apple publishes no figures on which languages Mac users choose, plus Traditional Chinese, and Welsh for use in Wales and UK universities. The interface is also translated into every other language macOS offers: Catalan, Croatian, Czech, Danish, Dutch, Finnish, Greek, Hebrew, Hindi, Hungarian, Italian, Korean, Malay, Norwegian (Bokmål), Polish, Portuguese (Portugal), Romanian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese. All translations are machine-written and marked “needs review” in the catalogue. Each must be checked by a native speaker before release. Check names and descriptions come from the engine and are English for now.
+- **Presentations:** there is no language setting. Exported files keep the languages of the original: English stays English, Traditional Chinese stays Traditional Chinese, and mixed-language decks stay mixed. Text the app adds itself (slide numbers and the review slide) is in English and marked as English (UK).
+
+## Free template and teaching deck
+
+An accessible slide template (.pptx, .odp) and a 44-slide teaching deck on making accessible and inclusive slide decks are in [resources/](resources/README.md), under CC BY 4.0.
 
 ## Author and version
 

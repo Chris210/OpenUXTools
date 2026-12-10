@@ -305,3 +305,62 @@ test('the overflow comment names the chosen minimum size, and the report uses th
   assert.match(result.reportHtml, /Slide 6: Larger text/, 'original slide 5 is slide 6 in the copy');
   assert.doesNotMatch(result.reportHtml, /Slide 5: Larger text/);
 });
+
+test('text with no language takes the language of the deck, and nothing already marked is changed', () => {
+  const result = call('apply', deck, JSON.stringify({ enabled: { 'slide-numbers': true } }), names);
+  // The test deck's text has no language of its own; its default text style is en-US.
+  const tags = ['en-US', 'en-GB'];
+  assert.equal(result.items.find((i) => i.id === 'language:1').status, 'fixed');
+  const slide1 = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide1.xml']);
+  assert.deepEqual([...new Set([...slide1.matchAll(/lang="([^"]+)"/g)].map((m) => m[1]))], tags);
+  // Slide numbers are English words, so they are marked as English.
+  assert.match(slide1, /<a:rPr lang="en-GB"[^>]*>(?:(?!<\/a:r>).)*<a:t>Slide 1 of 5<\/a:t>/);
+});
+
+test('a mixed-language deck keeps its languages, and unclear text is left for review', () => {
+  const run = (lang, text) => `<a:r><a:rPr${lang ? ` lang="${lang}"` : ''} sz="2800"/><a:t>${text}</a:t></a:r>`;
+  const box = (id, paragraphs) => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Box ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(400000, 400000 + id * 10000, 6000000, 600000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${paragraphs.map((p) => `<a:p>${p}</a:p>`).join('')}</p:txBody></p:sp>`;
+  const shapes = box(96, [run('zh-TW', '無障礙簡報') + run('', '指南')]) + box(97, [run('cy-GB', 'Sleidiau hygyrch')]) + box(98, [run('', 'Untagged')]);
+  const result = call('apply', deckWith(5, shapes), '{}', names);
+  const slide5 = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  assert.match(slide5, /<a:rPr sz="2800" lang="zh-TW"\/><a:t>指南<\/a:t>/, 'takes the language of its paragraph');
+  assert.match(slide5, /<a:rPr lang="cy-GB" sz="2800"\/><a:t>Sleidiau hygyrch/, 'Welsh is kept');
+  assert.match(slide5, /<a:rPr sz="2800"\/><a:t>Untagged<\/a:t>/, 'no language is guessed for a mixed slide');
+  const item = result.items.find((i) => i.id === 'language:5');
+  assert.equal(item.severity, 'review');
+  assert.match(item.detail, /Set the language yourself/);
+});
+
+test('fonts named in the slide master and layouts are replaced, so every slide changes', () => {
+  // Regression: a deck whose master text styles named American Typewriter
+  // kept that font on every slide, because only the theme and the slides
+  // themselves were changed.
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const master = 'ppt/slideMasters/slideMaster1.xml';
+  files[master] = strToU8(strFromU8(files[master]).replace(/<a:latin typeface="\+m[jn]-lt"\/>/g, '<a:latin typeface="American Typewriter"/>'));
+  const layout = 'ppt/slideLayouts/slideLayout2.xml';
+  files[layout] = strToU8(strFromU8(files[layout]).replace('<a:lstStyle/>', '<a:lstStyle><a:lvl1pPr><a:defRPr><a:latin typeface="Courier New"/></a:defRPr></a:lvl1pPr></a:lstStyle>'));
+  const input = Buffer.from(zipSync(files)).toString('base64');
+  const found = call('analyse', input, '{}').items.find((i) => i.id === 'dyslexia-font:0');
+  assert.match(found.detail, /American Typewriter/);
+  const out = unzipSync(Buffer.from(call('apply', input, '{}', names).fileBase64, 'base64'));
+  for (const part of Object.keys(out).filter((k) => /^ppt\/(slideMasters|slideLayouts|slides)\/[^/]+\.xml$/.test(k))) {
+    assert.doesNotMatch(strFromU8(out[part]), /American Typewriter|Courier New/, part);
+  }
+  assert.match(strFromU8(out[master]), /<a:latin typeface="Atkinson Hyperlegible Next"\/>/);
+});
+
+test('text that only needs more line spacing keeps its size, and the comment says it is the line spacing', () => {
+  // 32 pt text that fills a box at the bottom of the slide: 1.5 line spacing
+  // would push it off, and nothing was enlarged.
+  const lines = Array.from({ length: 3 }, (_, n) => `<a:p><a:r><a:rPr lang="en-GB" sz="3200"/><a:t>Line ${n + 1} of the closing note</a:t></a:r></a:p>`).join('');
+  const note = `<p:sp><p:nvSpPr><p:cNvPr id="93" name="Closing note"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="8"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, SLIDE_HEIGHT - 1700000, 11000000, 1700000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${lines}</p:txBody></p:sp>`;
+  const result = call('apply', deckWith(5, note), JSON.stringify({ commentDate: '2026-12-10T10:00:00.000' }), names);
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const shape = strFromU8(files['ppt/slides/slide5.xml']).split('name="Closing note"')[1];
+  assert.match(shape, /sz="3200"/);
+  const rels = strFromU8(files['ppt/slides/_rels/slide5.xml.rels']);
+  const comment = strFromU8(files[`ppt/comments/${rels.match(/Target="\.\.\/comments\/(comment\d+\.xml)"/)[1]}`]);
+  assert.match(comment, /keeps its original line spacing/);
+  assert.doesNotMatch(comment, /left at its original size/);
+});

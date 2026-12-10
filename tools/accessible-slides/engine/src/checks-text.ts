@@ -74,8 +74,13 @@ const SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambr
 
 export function checkFont(ctx: Context): void {
   const font = ctx.settings.font;
+  const replaceable = (latin: Element) => {
+    const face = latin.getAttribute('typeface') ?? '';
+    return face !== font && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+  };
   // Theme fonts (headings and body) apply to the whole deck.
-  const themes = ctx.pkg.templateParts().filter((p) => p.kind === 'theme');
+  const parts = ctx.pkg.templateParts();
+  const themes = parts.filter((p) => p.kind === 'theme');
   const wrong: Element[] = [];
   for (const theme of themes) {
     for (const which of ['majorFont', 'minorFont']) {
@@ -83,22 +88,33 @@ export function checkFont(ctx: Context): void {
       if (latin && latin.getAttribute('typeface') !== font) wrong.push(latin);
     }
   }
-  if (wrong.length) {
-    const names = [...new Set(wrong.map((l) => l.getAttribute('typeface')))].join(' and ');
-    if (ctx.report('dyslexia-font', 0, { count: wrong.length, severity: 'suggestion', detail: `The theme uses ${names}. Text that follows the theme will use ${font}.` })) {
+  // Slide masters and layouts can name a font outright (in their text
+  // styles, list styles or placeholder text) instead of following the
+  // theme. Every slide that uses them inherits that font, so they are
+  // changed too.
+  const templates = parts.filter((p) => p.kind === 'master' || p.kind === 'layout');
+  const inTemplates = templates.map((part) => ({ part, latins: desc(part.doc, NS.a, 'latin').filter(replaceable) }));
+  const templateLatins = inTemplates.flatMap((t) => t.latins);
+  if (wrong.length || templateLatins.length) {
+    const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute('typeface')))];
+    const where = wrong.length && templateLatins.length ? 'The theme and slide master use' : wrong.length ? 'The theme uses' : 'The slide master uses';
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    if (ctx.report('dyslexia-font', 0, { count: wrong.length + templateLatins.length, severity: 'suggestion', detail: `${where} ${list}. Text that follows them will use ${font}.` })) {
       for (const latin of wrong) {
         latin.setAttribute('typeface', font);
         latin.removeAttribute('panose');
       }
-      for (const theme of themes) ctx.pkg.touch(theme.path);
+      for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
+      for (const { part, latins } of inTemplates) {
+        if (!latins.length) continue;
+        for (const latin of latins) setLatinFont(latin.parentNode as Element, font);
+        ctx.pkg.touch(part.path);
+      }
     }
   }
 
   for (const slide of ctx.pkg.slides) {
-    const targets = desc(slide.doc, NS.a, 'latin').filter((latin) => {
-      const face = latin.getAttribute('typeface') ?? '';
-      return face !== font && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && latin.parentNode;
-    });
+    const targets = desc(slide.doc, NS.a, 'latin').filter(replaceable);
     if (!targets.length) continue;
     const faces = [...new Set(targets.map((t) => t.getAttribute('typeface')))];
     if (ctx.report('dyslexia-font', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} set in ${faces.slice(0, 3).join(', ')}.` })) {
@@ -403,37 +419,69 @@ export function checkTypedBullets(ctx: Context): void {
 
 // --- Language ----------------------------------------------------------------------------
 
+/**
+ * Keeps every language the deck already uses. Text with no language takes
+ * the language of the text around it (its paragraph, then its text box, then
+ * its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
+ * one language. Where it uses several, nothing is guessed: the slide is
+ * listed for review instead. No language is ever imposed from outside the deck.
+ */
 export function checkLanguage(ctx: Context): void {
-  const lang = ctx.settings.language;
-  const primary = lang.split('-')[0]!.toLowerCase();
-  for (const slide of ctx.pkg.slides) {
-    const missing: Element[] = [];
-    const other = new Set<string>();
-    for (const { run } of slideRuns(slide)) {
-      const rPr = kid(run, NS.a, 'rPr');
-      const value = rPr?.getAttribute('lang');
-      if (!value) {
-        if (runText(run).trim()) missing.push(run);
-      } else if (value.split('-')[0]!.toLowerCase() !== primary) {
-        other.add(value);
-      }
-    }
-    if (!missing.length) continue;
-    const otherNote = other.size ? ` Text marked as ${[...other].join(', ')} is kept; check it is right.` : '';
-    if (ctx.report('language', slide.number, { count: missing.length, severity: 'fail', detail: `${plural(missing.length, 'text run')} with no language. Language to use: ${lang}.${otherNote}` })) {
-      for (const run of missing) ensureRunProps(run).setAttribute('lang', lang);
-      ctx.pkg.touch(slide.path);
-    }
-  }
-  // Default language for new text in the deck.
+  const tagsOf = (els: (Element | null | undefined)[]) => els.map((el) => el?.getAttribute('lang') || '').filter(Boolean);
+  /** The one language used, '' when none is, or null when there are several. */
+  const only = (tags: string[]): string | null => {
+    const distinct = new Set(tags);
+    return distinct.size === 0 ? '' : distinct.size === 1 ? [...distinct][0]! : null;
+  };
+  // Slide numbers the app added are English whatever the deck, so they never decide a language.
+  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+  const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '').filter(Boolean);
+  const deckLanguage = only(deckTags);
+  // What PowerPoint itself falls back to: the deck's default text style.
   const pres = ctx.presentation;
   const defaults = pres ? path(pres.documentElement, NS.p, 'defaultTextStyle') : null;
-  if (defaults) {
-    const missing = kids(defaults, NS.a)
-      .map((lvl) => kid(lvl, NS.a, 'defRPr'))
-      .filter((def): def is Element => !!def && !def.getAttribute('lang'));
-    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The deck has no default language. Language to use: ${lang}.` })) {
-      for (const def of missing) def.setAttribute('lang', lang);
+  const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, 'defRPr')).filter((d): d is Element => !!d) : [];
+  const defaultLanguage = only(tagsOf(defaultDefs));
+  ctx.pkg.slides.forEach((slide, index) => {
+    const all = runsBySlide[index]!;
+    const rPr = (run: Element) => kid(run, NS.a, 'rPr');
+    const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
+    const resolved: { run: Element; lang: string }[] = [];
+    let unresolved = 0;
+    for (const { run, paragraph, body } of all) {
+      if (rPr(run)?.getAttribute('lang') || !runText(run).trim()) continue;
+      const levels = [
+        () => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, 'endParaRPr')])),
+        () => only(tagsOf(kids(body, NS.a, 'p').flatMap((p) => runs(p).map(rPr)))),
+        () => slideLanguage,
+        () => deckLanguage,
+        () => defaultLanguage,
+      ];
+      let lang: string | null = '';
+      for (const level of levels) {
+        lang = level();
+        if (lang !== '') break; // found one language, or found several
+      }
+      if (lang) resolved.push({ run, lang });
+      else unresolved++;
+    }
+    const count = resolved.length + unresolved;
+    if (!count) return;
+    const languages = [...new Set(resolved.map((r) => r.lang))].join(', ');
+    const parts: string[] = [];
+    if (resolved.length) parts.push(`${plural(resolved.length, 'text run')} with no language, given the language of the text around it (${languages}).`);
+    if (unresolved) parts.push(`${plural(unresolved, 'text run')} with no language where the text around it uses ${deckTags.length ? 'several languages' : 'no language'}. Set the language yourself in PowerPoint or Keynote.`);
+    const fix = ctx.report('language', slide.number, { count, severity: unresolved ? 'review' : 'fail', canFix: resolved.length > 0, detail: parts.join(' ') });
+    if (fix && resolved.length) {
+      for (const { run, lang } of resolved) ensureRunProps(run).setAttribute('lang', lang);
+      ctx.pkg.touch(slide.path);
+    }
+  });
+  // Default language for new text in the deck: set only when the deck uses one language.
+  if (deckLanguage) {
+    const missing = defaultDefs.filter((def) => !def.getAttribute('lang'));
+    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.` })) {
+      for (const def of missing) def.setAttribute('lang', deckLanguage);
       ctx.pkg.touch('ppt/presentation.xml');
     }
   }
@@ -538,22 +586,30 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
   return out;
 }
 
-function restore(snap: TextSnapshot): void {
+function restoreSizes(snap: TextSnapshot): void {
   for (const [run, sz] of snap.sizes) {
     const rPr = kid(run, NS.a, 'rPr');
     if (sz === null) rPr?.removeAttribute('sz');
     else ensureRunProps(run).setAttribute('sz', sz);
   }
+  const normAutofit = path(snap.body, NS.a, 'bodyPr', 'normAutofit');
+  if (normAutofit && snap.autofit) {
+    for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
+  }
+}
+
+function restoreSpacing(snap: TextSnapshot): void {
   for (const [paragraph, original] of snap.spacing) {
     const pPr = kid(paragraph, NS.a, 'pPr');
     const current = pPr ? kid(pPr, NS.a, 'lnSpc') : null;
     if (current) remove(current);
     if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
   }
-  const normAutofit = path(snap.body, NS.a, 'bodyPr', 'normAutofit');
-  if (normAutofit && snap.autofit) {
-    for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-  }
+}
+
+/** True when a fix changed the size of any run in this text. */
+function wasEnlarged(snap: TextSnapshot): boolean {
+  return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, 'rPr')?.getAttribute('sz') ?? null) !== sz);
 }
 
 /** Returns the original slide numbers that were given a comment. */
@@ -562,7 +618,10 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
   const { slideWidth, slideHeight } = ctx.pkg;
   const flagged: number[] = [];
   for (const slide of ctx.pkg.slides) {
-    const kept: TextSnapshot[] = [];
+    // What each text that could not fit still keeps: its 1.5 line spacing
+    // (only the larger size was given back), its size (it was never
+    // enlarged; only the line spacing was given back), or neither.
+    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' }[] = [];
     for (const snap of snapshots.get(slide) ?? []) {
       const box = shapeBox(snap.shape, slide);
       if (!box) continue;
@@ -580,26 +639,44 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         ctx.pkg.touch(slide.path);
         continue;
       }
-      // It cannot fit: leave the text as it was and explain instead.
-      restore(snap);
+      // It cannot fit. Give back the larger sizes first and keep the 1.5
+      // line spacing if the text then fits; otherwise give back the line
+      // spacing too. Explain on the slide either way.
       ctx.pkg.touch(slide.path);
-      kept.push(snap);
+      if (wasEnlarged(snap)) {
+        restoreSizes(snap);
+        const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
+        if (fits(smaller, box.cy)) {
+          kept.push({ snap, kept: 'spacing' });
+          continue;
+        }
+        if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
+          setShapeBox(snap.shape, { ...box, cy: Math.min(smaller.height, room) });
+          kept.push({ snap, kept: 'spacing' });
+          continue;
+        }
+        restoreSpacing(snap);
+        kept.push({ snap, kept: 'nothing' });
+      } else {
+        restoreSpacing(snap);
+        kept.push({ snap, kept: 'size' });
+      }
     }
     if (!kept.length) continue;
     flagged.push(slide.number);
     const min = ctx.settings.minimumPointSize;
-    for (const snap of kept) {
+    for (const { snap, kept: what } of kept) {
       const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : '';
       const where = snap.shape.name ? `"${snap.shape.name}"` : 'this text box';
-      addSlideComment(
-        ctx.pkg,
-        slide,
-        `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`,
-        ctx.options.commentDate ?? '2026-01-01T00:00:00.000',
-      );
+      const text = what === 'size'
+        ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.`
+        : what === 'spacing'
+          ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.`
+          : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+      addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
     }
     for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === 'larger-text' || i.checkId === 'line-spacing'))) {
-      if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit when larger, so it was left at its original size, with a comment on the slide explaining what to do.';
+      if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.';
     }
   }
   return flagged;

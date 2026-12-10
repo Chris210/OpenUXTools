@@ -47,9 +47,8 @@ struct EngineSettings: Codable, Equatable {
     var font: String
     var minimumPointSize: Int
     var busySlideWords: Int
-    var language: String
 
-    static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, language: "en-GB")
+    static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40)
 }
 
 struct Catalogue: Codable {

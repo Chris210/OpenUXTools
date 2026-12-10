@@ -13,47 +13,57 @@ import AppKit
 import Foundation
 
 enum KeynoteConverter {
-    static let bundleIdentifier = "com.apple.iWork.Keynote"
+    /// Keynote's bundle identifiers, newest first. Since the Apple Creator
+    /// Studio update (January 2026) Keynote is "Keynote Creator Studio.app"
+    /// with the identifier com.apple.Keynote; older copies use
+    /// com.apple.iWork.Keynote. Either may be installed, or both.
+    static let bundleIdentifiers = ["com.apple.Keynote", "com.apple.iWork.Keynote"]
 
-    static var isAvailable: Bool {
-        NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier) != nil
+    /// The identifier of the Keynote installed on this Mac, if any.
+    static var installedIdentifier: String? {
+        bundleIdentifiers.first { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil }
     }
+
+    static var isAvailable: Bool { installedIdentifier != nil }
 
     struct ConversionError: LocalizedError {
         let message: String
         var errorDescription: String? { message }
     }
 
-    /// Paths are passed as arguments, never pasted into the script text.
-    private static let toPowerPoint = """
+    /// Paths are passed as arguments, never pasted into the script text. The
+    /// bundle identifier is written into the script because AppleScript needs
+    /// to know the app when it compiles Keynote's commands; it only ever comes
+    /// from `bundleIdentifiers` above.
+    private static func toPowerPoint(_ app: String) -> String { """
     on run argv
         set inputFile to POSIX file (item 1 of argv)
         set outputFile to POSIX file (item 2 of argv)
-        tell application id "com.apple.iWork.Keynote"
+        tell application id "\(app)"
             set theDocument to open inputFile
             export theDocument to outputFile as Microsoft PowerPoint
             close theDocument saving no
         end tell
     end run
-    """
+    """ }
 
-    private static let toKeynote = """
+    private static func toKeynote(_ app: String) -> String { """
     on run argv
         set inputFile to POSIX file (item 1 of argv)
         set outputFile to POSIX file (item 2 of argv)
-        tell application id "com.apple.iWork.Keynote"
+        tell application id "\(app)"
             set theDocument to open inputFile
             save theDocument in outputFile
             close theDocument saving no
         end tell
     end run
-    """
+    """ }
 
     /// Asks Keynote to export `input` (.key) as a .pptx copy in a private
     /// temporary folder. The original is only read, never changed.
     static func convertToPowerPoint(_ input: URL) async throws -> URL {
         let name = input.lastPathComponent
-        guard isAvailable else {
+        guard let app = installedIdentifier else {
             throw ConversionError(message: String(localized: "\(name) is a Keynote file. To open it here, Keynote must be installed on this Mac. Or, on a Mac with Keynote, choose File > Export To > PowerPoint, then choose the new .pptx file here."))
         }
         let folder = FileManager.default.temporaryDirectory
@@ -61,17 +71,17 @@ enum KeynoteConverter {
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension("pptx")
-        try await run(toPowerPoint, input: input, output: output, name: name)
+        try await run(toPowerPoint(app), input: input, output: output, name: name)
         return output
     }
 
     /// Asks Keynote to open the fixed .pptx and save it as a Keynote file.
     static func convertToKeynote(_ input: URL) async throws -> URL {
-        guard isAvailable else {
+        guard let app = installedIdentifier else {
             throw ConversionError(message: String(localized: "Keynote export needs Keynote on this Mac. PowerPoint export works without it."))
         }
         let output = input.deletingPathExtension().appendingPathExtension("key")
-        try await run(toKeynote, input: input, output: output, name: input.lastPathComponent)
+        try await run(toKeynote(app), input: input, output: output, name: input.lastPathComponent)
         return output
     }
 

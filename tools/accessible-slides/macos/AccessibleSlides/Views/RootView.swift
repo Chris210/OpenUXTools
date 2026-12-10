@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Window layout: sidebar (app name, steps in Pro, privacy note, Settings,
-// Help) and the current screen. The Basic/Pro switch sits at the top right.
+// Help) and the current screen. The Automatic/Pro switch sits at the top right.
 
 import SwiftUI
 
@@ -21,7 +21,7 @@ struct RootView: View {
                     Group {
                         switch model.mode {
                         case .pro: ProScreens()
-                        case .basic: BasicScreens()
+                        case .automatic: AutomaticScreens()
                         }
                     }
                     .padding(.horizontal, OUX.space6)
@@ -32,8 +32,9 @@ struct RootView: View {
                 // Every new step or screen starts at the top, wherever the
                 // last one was scrolled to.
                 .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
-                .onChange(of: model.basicStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
+                .pinnedStepActions()
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
@@ -44,12 +45,6 @@ struct RootView: View {
         }
         .navigationTitle(model.windowTitle)
         .toolbar {
-            // "Mode" sits outside the switch, to its left. On macOS 26 and
-            // later it has no glass background, so it reads as a label.
-            ToolbarItem(placement: .primaryAction) {
-                Text("Mode").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-            }
-            .plainToolbarBackground()
             ToolbarItem(placement: .primaryAction) {
                 ModeSwitch()
             }
@@ -57,16 +52,16 @@ struct RootView: View {
         .environment(\.ouxTextScale, textScale)
         .frame(minWidth: 640, minHeight: 512)
         .confirmationDialog(
-            "Switch to \(model.pendingMode?.label ?? "") mode?",
+            "Switch to \(model.pendingMode?.label ?? "") Mode?",
             isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
             titleVisibility: .visible
         ) {
             Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
             Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
         } message: {
-            Text(model.pendingMode == .basic
-                ? "Basic mode applies every change without asking. Your file stays open and the original is not changed."
-                : "Pro mode lets you check each change before you export. Your file stays open and the original is not changed.")
+            Text(model.pendingMode == .automatic
+                ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
+                : "Pro Mode lets you check each change before you export. Your file stays open and the original is not changed.")
         }
         .confirmationDialog(
             "Go back to the start?",
@@ -98,7 +93,7 @@ struct ModeSwitch: View {
             // it after a cancelled switch puts it back on the real mode.
             .id(model.modeControlVersion)
             .accessibilityLabel("Mode")
-            .help("Basic applies every fix for you. Pro lets you check each change.")
+            .help("Automatic Mode applies every fix for you. Pro Mode lets you check each change.")
         }
     }
 }
@@ -109,12 +104,15 @@ struct Sidebar: View {
 
     private var logo: some View {
         HStack(spacing: OUX.space3) {
-            Text("Aa")
-                .ouxFont(.bodyLarge, weight: .bold)
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(Color.accentColor))
-                .accessibilityHidden(true)
+            // Goes grey with the traffic lights when the window is not in use.
+            WindowActive { active in
+                Text("Aa")
+                    .ouxFont(.bodyLarge, weight: .bold)
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(active ? OUX.accentFill : OUX.inactiveFill))
+            }
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Accessible Slides").ouxFont(.body, weight: .bold)
                 Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -162,7 +160,7 @@ struct Sidebar: View {
                 .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
 
             SettingsLink {
-                Label("Settings…", systemImage: "slider.horizontal.3")
+                Label("Settings…", systemImage: "gearshape")
                     .ouxFont(.body, weight: .semibold)
                     .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
                     .contentShape(Rectangle())
@@ -188,10 +186,23 @@ private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
 
+    var body: some View {
+        WindowActive { active in StepRowContent(step: step, windowActive: active) }
+    }
+}
+
+/// When the window is not in use, the current step's number and highlight go
+/// grey with the system chrome (no opacity fades, so contrast holds with
+/// Reduce Transparency). The words "Current step" still mark it.
+private struct StepRowContent: View {
+    @Environment(AppModel.self) private var model
+    let step: ProStep
+    let windowActive: Bool
+
     private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
 
     private var state: (label: String, colour: Color) {
-        if step == model.step { return (String(localized: "Current step"), .accentColor) }
+        if step == model.step { return (String(localized: "Current step"), windowActive ? OUX.accentText : OUX.textMuted) }
         if isDone { return (String(localized: "Done"), OUX.success) }
         return ("", OUX.textMuted)
     }
@@ -205,9 +216,9 @@ private struct StepRow: View {
             HStack(spacing: OUX.space3) {
                 ZStack {
                     if step == model.step {
-                        Circle().fill(Color.accentColor)
+                        Circle().fill(windowActive ? OUX.accentFill : OUX.inactiveFill)
                     } else if isDone {
-                        Circle().fill(OUX.success)
+                        Circle().fill(OUX.successFill)
                     } else {
                         Circle().strokeBorder(OUX.border, lineWidth: 1.5)
                     }
@@ -229,7 +240,7 @@ private struct StepRow: View {
             .frame(minHeight: OUX.targetMinimum)
             .background(
                 RoundedRectangle(cornerRadius: OUX.radiusMedium)
-                    .fill(step == model.step ? Color.accentColor.opacity(0.12) : .clear)
+                    .fill(step == model.step ? (windowActive ? Color.accentColor.opacity(0.12) : OUX.inactiveHighlight) : .clear)
             )
             .contentShape(Rectangle())
         }
@@ -241,15 +252,30 @@ private struct StepRow: View {
     }
 }
 
-private extension ToolbarContent {
-    /// Removes the shared glass background that macOS 26 and later put behind
-    /// toolbar items, so a text label does not look like a button.
-    @ToolbarContentBuilder
-    func plainToolbarBackground() -> some ToolbarContent {
-        if #available(macOS 26.0, *) {
-            self.sharedBackgroundVisibility(.hidden)
+/// Tells its content whether the window is in use (key or main), so custom
+/// colours can go quiet with the system chrome when it is not.
+struct WindowActive<Content: View>: View {
+    @ViewBuilder let content: (Bool) -> Content
+
+    var body: some View {
+        if #available(macOS 15.0, *) {
+            AppearsActiveReader(content: content)
         } else {
-            self
+            ControlActiveReader(content: content)
         }
     }
 }
+
+@available(macOS 15.0, *)
+private struct AppearsActiveReader<Content: View>: View {
+    @Environment(\.appearsActive) private var appearsActive
+    let content: (Bool) -> Content
+    var body: some View { content(appearsActive) }
+}
+
+private struct ControlActiveReader<Content: View>: View {
+    @Environment(\.controlActiveState) private var state
+    let content: (Bool) -> Content
+    var body: some View { content(state != .inactive) }
+}
+
