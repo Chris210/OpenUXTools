@@ -622,7 +622,7 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         ? `The text in "${snap.shape.name}" keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.`
         : what === 'spacing'
           ? `The text in "${snap.shape.name}" was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.`
-          : `The text in "${snap.shape.name}" was left at its original size${original} and line spacing, because larger text with 1.5 line spacing would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+          : `The text in "${snap.shape.name}" was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
       addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
     }
     for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === 'larger-text' || i.checkId === 'line-spacing'))) {
