@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Generate the three app icon directions as layered SVGs (1024 x 1024)."""
 import os, sys, json
 OUT = sys.argv[1]

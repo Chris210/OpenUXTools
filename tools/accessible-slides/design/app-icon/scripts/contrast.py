@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: GPL-3.0-or-later
 import json,sys
 P=json.load(open(sys.argv[1]))
 def L(h):

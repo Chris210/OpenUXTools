@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: CC-BY-4.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2], out = process.argv[3];

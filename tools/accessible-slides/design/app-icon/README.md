@@ -2,7 +2,7 @@
 
 Status: options for review. Nothing here is wired into the app yet.
 
-Licence: CC BY 4.0 (see [LICENSE-DOCS](../../../../LICENSE-DOCS)).
+Licence: designs and images CC BY 4.0 ([LICENSE-DOCS](../../../../LICENSE-DOCS)); scripts GPL 3.0 or later ([LICENSE](../../LICENSE)).
 
 ## The directions
 
