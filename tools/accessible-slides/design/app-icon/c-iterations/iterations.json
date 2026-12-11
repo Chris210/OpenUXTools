@@ -1,0 +1,162 @@
+{
+  "c1-diagonal": {
+    "title": "C1 \u00b7 Diagonal",
+    "note": "The split leans, so the icon feels like it is moving.",
+    "palette": {
+      "light": {
+        "dark": [
+          "#222A3A",
+          "#0B0E15"
+        ],
+        "light": [
+          "#FFFFFF",
+          "#E8ECF2"
+        ],
+        "on_dark": "#FFFFFF",
+        "on_light": "#1F56A8"
+      },
+      "dark": {
+        "dark": [
+          "#151A25",
+          "#06080C"
+        ],
+        "light": [
+          "#E2E7EF",
+          "#C9D0DB"
+        ],
+        "on_dark": "#E2E7EF",
+        "on_light": "#1A4A91"
+      }
+    }
+  },
+  "c2-paper-ink": {
+    "title": "C2 \u00b7 Paper and ink",
+    "note": "Warm paper and deep navy. Each side uses the other side's colour for its text.",
+    "palette": {
+      "light": {
+        "dark": [
+          "#1B2B4D",
+          "#0B1426"
+        ],
+        "light": [
+          "#FDF9F1",
+          "#EDE4D3"
+        ],
+        "on_dark": "#FDF9F1",
+        "on_light": "#14213D"
+      },
+      "dark": {
+        "dark": [
+          "#132038",
+          "#070C17"
+        ],
+        "light": [
+          "#DCD4C4",
+          "#C7BDA9"
+        ],
+        "on_dark": "#DCD4C4",
+        "on_light": "#101A30"
+      }
+    }
+  },
+  "c3-disc": {
+    "title": "C3 \u00b7 Disc",
+    "note": "A split disc on a blue field, like Apple's own centred-symbol icons. The blue keeps the outline clear on any Dock.",
+    "palette": {
+      "light": {
+        "bg": [
+          "#3B7DE3",
+          "#2A62C0"
+        ],
+        "dark": [
+          "#10141C",
+          "#10141C"
+        ],
+        "light": [
+          "#FFFFFF",
+          "#FFFFFF"
+        ],
+        "on_dark": "#FFFFFF",
+        "on_light": "#1F56A8"
+      },
+      "dark": {
+        "bg": [
+          "#3466BE",
+          "#2C5CB0"
+        ],
+        "dark": [
+          "#07090D",
+          "#07090D"
+        ],
+        "light": [
+          "#DCE3EE",
+          "#DCE3EE"
+        ],
+        "on_dark": "#DCE3EE",
+        "on_light": "#1F56A8"
+      }
+    }
+  },
+  "c4-slab": {
+    "title": "C4 \u00b7 Slab",
+    "note": "A light panel slides in over a dark field. Liquid Glass gives the panel real depth.",
+    "palette": {
+      "light": {
+        "dark": [
+          "#252D3E",
+          "#0B0E15"
+        ],
+        "light": [
+          "#FFFFFF",
+          "#E9EDF3"
+        ],
+        "on_dark": "#FFFFFF",
+        "on_light": "#1F56A8"
+      },
+      "dark": {
+        "dark": [
+          "#181D28",
+          "#06080C"
+        ],
+        "light": [
+          "#E2E7EF",
+          "#CBD2DD"
+        ],
+        "on_dark": "#E2E7EF",
+        "on_light": "#1A4A91"
+      }
+    }
+  },
+  "c5-two-lines": {
+    "title": "C5 \u00b7 Two lines",
+    "note": "Only two lines, larger, with a yellow heading. Fewest shapes; boldest at 16 px.",
+    "palette": {
+      "light": {
+        "dark": [
+          "#1E2534",
+          "#090C12"
+        ],
+        "light": [
+          "#FFFFFF",
+          "#E9EDF3"
+        ],
+        "on_dark": "#FFFFFF",
+        "on_light": "#1F56A8",
+        "accent": "#FFC940"
+      },
+      "dark": {
+        "dark": [
+          "#141923",
+          "#05070A"
+        ],
+        "light": [
+          "#E2E7EF",
+          "#CBD2DD"
+        ],
+        "on_dark": "#E2E7EF",
+        "on_light": "#1A4A91",
+        "accent": "#F0B429"
+      }
+    }
+  }
+}
