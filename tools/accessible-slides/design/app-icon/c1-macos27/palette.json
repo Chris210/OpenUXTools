@@ -1,0 +1,42 @@
+{
+  "light": {
+    "dark": [
+      "#1F2638",
+      "#05070B"
+    ],
+    "light": [
+      "#FFFFFF",
+      "#DCE2EB"
+    ],
+    "on_dark": "#FFFFFF",
+    "on_light": "#1D57C9",
+    "plate_dark": [
+      "#FFFFFF",
+      0.1
+    ],
+    "plate_light": [
+      "#0B2A66",
+      0.06
+    ]
+  },
+  "dark": {
+    "dark": [
+      "#121722",
+      "#030406"
+    ],
+    "light": [
+      "#D5DBE5",
+      "#B9C2CF"
+    ],
+    "on_dark": "#E6EAF0",
+    "on_light": "#1A47A3",
+    "plate_dark": [
+      "#FFFFFF",
+      0.08
+    ],
+    "plate_light": [
+      "#0B1A3A",
+      0.08
+    ]
+  }
+}
