@@ -38,21 +38,16 @@ struct AccessibleSlidesApp: App {
                 .onAppear { appDelegate.openFile = { url in model.open(url) } }
         }
         .defaultSize(width: 1200, height: 860)
-        // Icons on five key commands only, as the HIG asks ("sparingly and
-        // with purpose"); every item in those groups has one, and the text
-        // label is still what VoiceOver reads. Settings and Help use the same
-        // symbols as the sidebar.
+        // Icons on a few key commands only, as the HIG asks ("sparingly and
+        // with purpose"); the text label is still what VoiceOver reads.
+        // Settings… is the system's own item (from the Settings scene, with
+        // ⌘,), so there is no second one here. The sidebar uses the same
+        // "gear" symbol as that system item.
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button { AppInfo.showAboutPanel() } label: {
                     Label("About Accessible Slides", systemImage: "info.circle")
                 }
-            }
-            CommandGroup(replacing: .appSettings) {
-                SettingsLink {
-                    Label("Settings…", systemImage: "gearshape")
-                }
-                .keyboardShortcut(",")
             }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {

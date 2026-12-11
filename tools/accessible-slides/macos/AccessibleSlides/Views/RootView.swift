@@ -155,11 +155,7 @@ struct Sidebar: View {
 
             // Opens a sheet that explains how slides are kept private.
             Button { showPrivacy = true } label: {
-                HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
-                    Label("Works offline. Your files never leave this device.", systemImage: "lock")
-                    Spacer(minLength: 0)
-                    Image(systemName: "info.circle").accessibilityHidden(true)
-                }
+                Label("Works offline. Your files never leave this device.", systemImage: "lock")
                 .ouxFont(.small)
                 .foregroundStyle(OUX.textMuted)
                 .padding(OUX.space3)
@@ -174,7 +170,7 @@ struct Sidebar: View {
             .sheet(isPresented: $showPrivacy) { PrivacySheet() }
 
             SettingsLink {
-                Label("Settings…", systemImage: "gearshape")
+                Label("Settings…", systemImage: "gear")
                     .ouxFont(.body, weight: .semibold)
                     .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
                     .contentShape(Rectangle())
