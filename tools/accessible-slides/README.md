@@ -67,6 +67,8 @@ The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for t
 
 The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Suggested alt text and titles are marked for review, as in the app.
 
+Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
+
 Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
 ## Known limits of this beta

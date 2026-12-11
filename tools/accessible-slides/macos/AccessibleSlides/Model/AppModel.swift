@@ -335,6 +335,7 @@ final class AppModel {
         }
         resetFileState()
         automaticActive = false
+        noteRecentDocument(original ?? url)
         fileURL = original ?? url
         fileData = data
         exportFormat = defaultExportFormat
@@ -736,6 +737,28 @@ final class AppModel {
 
     func announce(_ message: String) {
         AccessibilityNotification.Announcement(message).post()
+    }
+
+    // MARK: Open Recent
+
+    /// The system's recent documents for this app: File › Open Recent and the
+    /// Dock menu. Kept in step with NSDocumentController, which macOS stores.
+    var recentDocuments: [URL] = NSDocumentController.shared.recentDocumentURLs
+
+    /// Adds a file the person opened to File › Open Recent and the Dock menu.
+    private func noteRecentDocument(_ url: URL) {
+        NSDocumentController.shared.noteNewRecentDocumentURL(url)
+        recentDocuments = NSDocumentController.shared.recentDocumentURLs
+    }
+
+    /// Clear Menu empties both the system list and the app's own Recent list
+    /// on the start page, so no recent file names are left anywhere.
+    func clearRecents() {
+        NSDocumentController.shared.clearRecentDocuments(nil)
+        recentDocuments = []
+        recents = []
+        UserDefaults.standard.removeObject(forKey: "recents")
+        announce(String(localized: "Recent files cleared."))
     }
 
     private func addRecent(note: String) {

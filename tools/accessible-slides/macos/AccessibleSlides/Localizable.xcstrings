@@ -6002,6 +6002,220 @@
         }
       }
     },
+    "A PowerPoint, Keynote, OpenDocument or WPS presentation." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض تقديمي بتنسيق PowerPoint أو Keynote أو OpenDocument أو WPS."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una presentació de PowerPoint, Keynote, OpenDocument o WPS."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentace PowerPoint, Keynote, OpenDocument nebo WPS."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cyflwyniad PowerPoint, Keynote, OpenDocument neu WPS."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PowerPoint-, Keynote-, OpenDocument- eller WPS-præsentation."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine PowerPoint-, Keynote-, OpenDocument- oder WPS-Präsentation."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παρουσίαση PowerPoint, Keynote, OpenDocument ή WPS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una presentación de PowerPoint, Keynote, OpenDocument o WPS."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint-, Keynote-, OpenDocument- tai WPS-esitys."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une présentation PowerPoint, Keynote, OpenDocument ou WPS."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מצגת PowerPoint‏, Keynote‏, OpenDocument או WPS."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint, Keynote, OpenDocument या WPS प्रेज़ेंटेशन।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentacija PowerPoint, Keynote, OpenDocument ili WPS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint-, Keynote-, OpenDocument- vagy WPS-bemutató."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentasi PowerPoint, Keynote, OpenDocument, atau WPS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una presentazione PowerPoint, Keynote, OpenDocument o WPS."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint、Keynote、OpenDocument、またはWPSのプレゼンテーション。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint, Keynote, OpenDocument 또는 WPS 프레젠테이션."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembentangan PowerPoint, Keynote, OpenDocument atau WPS."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PowerPoint-, Keynote-, OpenDocument- eller WPS-presentasjon."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Een PowerPoint-, Keynote-, OpenDocument- of WPS-presentatie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentacja PowerPoint, Keynote, OpenDocument lub WPS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma apresentação do PowerPoint, Keynote, OpenDocument ou WPS."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma apresentação do PowerPoint, Keynote, OpenDocument ou WPS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O prezentare PowerPoint, Keynote, OpenDocument sau WPS."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Презентация PowerPoint, Keynote, OpenDocument или WPS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentácia PowerPoint, Keynote, OpenDocument alebo WPS."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predstavitev PowerPoint, Keynote, OpenDocument ali WPS."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PowerPoint-, Keynote-, OpenDocument- eller WPS-presentation."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "งานนำเสนอ PowerPoint, Keynote, OpenDocument หรือ WPS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint, Keynote, OpenDocument veya WPS sunumu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Презентація PowerPoint, Keynote, OpenDocument або WPS."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bài thuyết trình PowerPoint, Keynote, OpenDocument hoặc WPS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint、Keynote、OpenDocument 或 WPS 演示文稿。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PowerPoint、Keynote、OpenDocument 或 WPS 簡報。"
+          }
+        }
+      }
+    },
     "Aa" : {},
     "About" : {
       "localizations" : {
@@ -6427,6 +6641,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "關於 Accessible Slides"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسهيلات الاستخدام"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessibilitat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zpřístupnění"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hygyrchedd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgængelighed"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreiheit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προσβασιμότητα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accesibilidad"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saavutettavuus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessibilité"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נגישות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुलभता"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pristupačnost"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kisegítő lehetőségek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aksesibilitas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessibilità"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシビリティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "손쉬운 사용"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kebolehcapaian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgjengelighet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toegankelijkheid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dostępność"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acessibilidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acessibilidade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accesibilitate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Универсальный доступ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prístupnosť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dostopnost"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillgänglighet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การช่วยการเข้าถึง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilirlik"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Доступність"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trợ năng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "辅助功能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "輔助使用"
           }
         }
       }
@@ -10926,6 +11354,220 @@
         }
       }
     },
+    "Alt text suggestions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اقتراحات النص البديل"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggeriments de text alternatiu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy alternativního textu"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymiadau testun amgen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forslag til alternativ tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschläge für Alternativtexte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτάσεις εναλλακτικού κειμένου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerencias de texto alternativo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaihtoehtoisen tekstin ehdotukset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggestions de texte alternatif"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצעות לטקסט חלופי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वैकल्पिक टेक्स्ट के सुझाव"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijedlozi zamjenskog teksta"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helyettesítő szöveg javaslatok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saran teks alternatif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerimenti di testo alternativo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "代替テキストの提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대체 텍스트 제안"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangan teks alternatif"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forslag til alternativ tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggesties voor alt-tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestie tekstu alternatywnego"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestões de texto alternativo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestões de texto alternativo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestii de text alternativ"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Варианты альтернативного текста"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy alternatívneho textu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlogi nadomestnega besedila"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förslag på alternativtext"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำแนะนำข้อความแสดงแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif metin önerileri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Варіанти альтернативного тексту"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đề xuất văn bản thay thế"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "替代文本建议"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "替代文字建議"
+          }
+        }
+      }
+    },
     "Automatic" : {
       "localizations" : {
         "ar" : {
@@ -12634,6 +13276,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "親自檢查"
+          }
+        }
+      }
+    },
+    "Clear Menu" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مسح القائمة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esborrar el menú"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vymazat nabídku"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clirio’r Ddewislen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ryd menu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menü löschen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Καθαρισμός μενού"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar menú"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tyhjennä valikko"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer le menu"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נקה תפריט"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मेनू साफ़ करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Očisti izbornik"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menü törlése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bersihkan Menu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancella menu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "メニューを消去"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "메뉴 지우기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kosongkan Menu"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tøm menyen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wis menu"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymaż menu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limpar Menu"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limpar menu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Golește meniul"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Очистить меню"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vymazať menu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Počisti meni"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rensa menyn"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ล้างเมนู"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menüyü Temizle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Очистити меню"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xóa menu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "清除菜单"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "清除選單"
           }
         }
       }
@@ -14778,6 +15634,648 @@
         }
       }
     },
+    "Make ${presentation} accessible" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جعل ${presentation} سهل الوصول"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fes accessible ${presentation}"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zpřístupnit ${presentation}"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwneud ${presentation} yn hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gør ${presentation} tilgængelig"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation} barrierefrei machen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κάνε την παρουσίαση ${presentation} προσβάσιμη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer accesible ${presentation}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tee kohteesta ${presentation} saavutettava"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendre ${presentation} accessible"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "להנגיש את ${presentation}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation} को सुलभ बनाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Učini ${presentation} pristupačnom"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation} akadálymentesítése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadikan ${presentation} aksesibel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendi accessibile ${presentation}"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation}をアクセシブルにする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation}을(를) 접근 가능하게 만들기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadikan ${presentation} boleh diakses"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjør ${presentation} tilgjengelig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maak ${presentation} toegankelijk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uczyń ${presentation} dostępną"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tornar ${presentation} acessível"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tornar ${presentation} acessível"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fă ${presentation} accesibilă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сделать ${presentation} доступной"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprístupniť ${presentation}"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naredi ${presentation} dostopno"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gör ${presentation} tillgänglig"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำให้ ${presentation} เข้าถึงได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${presentation} sunumunu erişilebilir yap"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зробити ${presentation} доступною"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Làm cho ${presentation} trợ năng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "让 ${presentation} 无障碍"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "讓 ${presentation} 無障礙"
+          }
+        }
+      }
+    },
+    "Make Slides Accessible" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جعل الشرائح سهلة الوصول"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fes accessibles les diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zpřístupnit snímky"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwneud Sleidiau’n Hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gør dias tilgængelige"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folien barrierefrei machen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κάνε τις διαφάνειες προσβάσιμες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer accesibles las diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tee dioista saavutettavia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendre les diapositives accessibles"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "להנגיש שקפים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड को सुलभ बनाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Učini slajdove pristupačnima"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diák akadálymentesítése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadikan Slide Aksesibel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendi accessibili le slide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドをアクセシブルにする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드를 손쉬운 사용에 맞게 만들기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadikan Slaid Boleh Diakses"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjør lysbilder tilgjengelige"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maak dia’s toegankelijk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uczyń slajdy dostępnymi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tornar Slides Acessíveis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tornar diapositivos acessíveis"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fă diapozitivele accesibile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сделать слайды доступными"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprístupniť snímky"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naredi diapozitive dostopne"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gör bilder tillgängliga"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำให้สไลด์เข้าถึงได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytları Erişilebilir Yap"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зробити слайди доступними"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Làm cho trang chiếu trợ năng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "让幻灯片无障碍"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "讓投影片無障礙"
+          }
+        }
+      }
+    },
+    "Makes an accessible copy of a presentation with every Automatic Mode fix, and saves it next to the original. Suggested alt text and slide titles are marked for you to review. Everything runs on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ينشئ نسخة سهلة الوصول من العرض التقديمي مع كل إصلاحات الوضع التلقائي ويحفظها بجانب الملف الأصلي. يتم تمييز النص البديل وعناوين الشرائح المقترحة لتراجعها. كل شيء يعمل على جهاز Mac هذا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crea una còpia accessible d’una presentació amb totes les correccions del mode automàtic i la desa al costat de l’original. El text alternatiu i els títols de diapositiva suggerits queden marcats perquè els revisis. Tot funciona en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytvoří přístupnou kopii prezentace se všemi opravami automatického režimu a uloží ji vedle originálu. Navržený alternativní text a nadpisy snímků jsou označeny ke kontrole. Vše probíhá na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn gwneud copi hygyrch o gyflwyniad gyda phob trwsiad Modd Awtomatig, ac yn ei gadw wrth ymyl y gwreiddiol. Mae testun amgen a theitlau sleidiau a awgrymir wedi’u marcio i chi eu hadolygu. Mae popeth yn rhedeg ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laver en tilgængelig kopi af en præsentation med alle rettelser fra automatisk tilstand og gemmer den ved siden af originalen. Foreslået alternativ tekst og diastitler er markeret, så du kan gennemgå dem. Alt foregår på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erstellt eine barrierefreie Kopie einer Präsentation mit allen Korrekturen des automatischen Modus und speichert sie neben dem Original. Vorgeschlagene Alternativtexte und Folientitel sind zur Prüfung markiert. Alles läuft auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δημιουργεί ένα προσβάσιμο αντίγραφο μιας παρουσίασης με όλες τις διορθώσεις της αυτόματης λειτουργίας και το αποθηκεύει δίπλα στο πρωτότυπο. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών επισημαίνονται για να τα ελέγξετε. Όλα εκτελούνται σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crea una copia accesible de una presentación con todas las correcciones del modo automático y la guarda junto al original. El texto alternativo y los títulos de diapositiva sugeridos quedan marcados para que los revises. Todo se ejecuta en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekee esityksestä saavutettavan kopion kaikilla automaattisen tilan korjauksilla ja tallentaa sen alkuperäisen viereen. Ehdotetut vaihtoehtoiset tekstit ja diojen otsikot on merkitty tarkistettaviksi. Kaikki tapahtuu tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crée une copie accessible d’une présentation avec toutes les corrections du mode automatique et l’enregistre à côté de l’original. Les textes alternatifs et titres de diapositive suggérés sont signalés pour que vous les vérifiiez. Tout se passe sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יוצר עותק נגיש של מצגת עם כל התיקונים של המצב האוטומטי ושומר אותו ליד המקור. טקסט חלופי וכותרות שקפים מוצעים מסומנים לבדיקה. הכול פועל ב‑Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक मोड के सभी सुधारों के साथ प्रेज़ेंटेशन की सुलभ कॉपी बनाता है और उसे मूल फ़ाइल के बगल में सहेजता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी समीक्षा के लिए चिह्नित होते हैं। सब कुछ इसी Mac पर चलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izrađuje pristupačnu kopiju prezentacije sa svim ispravcima automatskog načina i sprema je pokraj izvornika. Predloženi zamjenski tekst i naslovi slajdova označeni su kako biste ih pregledali. Sve se izvodi na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentes másolatot készít egy bemutatóról az automatikus mód összes javításával, és az eredeti mellé menti. A javasolt helyettesítő szövegek és diacímek ellenőrzésre vannak megjelölve. Minden ezen a Macen fut."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuat salinan presentasi yang aksesibel dengan semua perbaikan Mode Otomatis, lalu menyimpannya di sebelah file asli. Teks alternatif dan judul slide yang disarankan ditandai agar Anda tinjau. Semuanya berjalan di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crea una copia accessibile di una presentazione con tutte le correzioni della modalità automatica e la salva accanto all’originale. Il testo alternativo e i titoli delle slide suggeriti sono segnalati perché tu li controlli. Tutto avviene su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動モードのすべての修正を適用したアクセシブルなコピーを作成し、元のファイルの隣に保存します。提案された代替テキストとスライドタイトルには確認用の印が付きます。すべてこのMac上で実行されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동 모드의 모든 수정 사항을 적용한 프레젠테이션의 접근 가능한 사본을 만들어 원본 옆에 저장합니다. 제안된 대체 텍스트와 슬라이드 제목은 검토할 수 있도록 표시됩니다. 모든 작업은 이 Mac에서 실행됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuat salinan pembentangan yang boleh diakses dengan semua pembetulan Mod Automatik dan menyimpannya di sebelah fail asal. Teks alternatif dan tajuk slaid yang dicadangkan ditanda untuk anda semak. Semuanya berjalan pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lager en tilgjengelig kopi av en presentasjon med alle rettelser fra automatisk modus og arkiverer den ved siden av originalen. Foreslått alternativ tekst og lysbildetitler er merket slik at du kan gå gjennom dem. Alt skjer på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maakt een toegankelijke kopie van een presentatie met alle correcties van de automatische modus en bewaart die naast het origineel. Voorgestelde alt-tekst en diatitels zijn gemarkeerd zodat je ze kunt controleren. Alles gebeurt op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tworzy dostępną kopię prezentacji ze wszystkimi poprawkami trybu automatycznego i zachowuje ją obok oryginału. Sugerowany tekst alternatywny i tytuły slajdów są oznaczone do sprawdzenia. Wszystko działa na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e a salva ao lado do original. O texto alternativo e os títulos de slide sugeridos ficam marcados para você revisar. Tudo é executado neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e guarda-a ao lado do original. O texto alternativo e os títulos de diapositivo sugeridos ficam assinalados para os rever. Tudo é executado neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Creează o copie accesibilă a unei prezentări cu toate corecturile modului automat și o salvează lângă original. Textul alternativ și titlurile de diapozitiv sugerate sunt marcate ca să le verifici. Totul rulează pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Создаёт доступную копию презентации со всеми исправлениями автоматического режима и сохраняет её рядом с оригиналом. Предложенный альтернативный текст и заголовки слайдов отмечены, чтобы вы их проверили. Всё выполняется на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytvorí prístupnú kópiu prezentácie so všetkými opravami automatického režimu a uloží ju vedľa originálu. Navrhnutý alternatívny text a nadpisy snímok sú označené na kontrolu. Všetko prebieha na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ustvari dostopno kopijo predstavitve z vsemi popravki samodejnega načina in jo shrani poleg izvirnika. Predlagano nadomestno besedilo in naslovi diapozitivov so označeni, da jih pregledate. Vse poteka na tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skapar en tillgänglig kopia av en presentation med alla korrigeringar från automatiskt läge och sparar den bredvid originalet. Föreslagen alternativtext och bildrubriker är markerade så att du kan granska dem. Allt sker på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สร้างสำเนาของงานนำเสนอที่เข้าถึงได้ด้วยการแก้ไขทั้งหมดของโหมดอัตโนมัติ แล้วบันทึกไว้ข้างไฟล์ต้นฉบับ ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจะถูกทำเครื่องหมายให้คุณตรวจทาน ทุกอย่างทำงานบน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir sunumun, Otomatik Mod’un tüm düzeltmelerini içeren erişilebilir bir kopyasını oluşturur ve özgün dosyanın yanına kaydeder. Önerilen alternatif metinler ve slayt başlıkları incelemeniz için işaretlenir. Her şey bu Mac’te çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Створює доступну копію презентації з усіма виправленнями автоматичного режиму та зберігає її поруч з оригіналом. Запропонований альтернативний текст і заголовки слайдів позначено, щоб ви їх перевірили. Усе виконується на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tạo bản sao trợ năng của bài thuyết trình với mọi sửa đổi của Chế độ tự động và lưu cạnh tệp gốc. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được đánh dấu để bạn xem lại. Mọi thứ chạy trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "用自动模式的全部修正制作演示文稿的无障碍副本，并保存在原文件旁边。建议的替代文本和幻灯片标题会被标记，供你检查。一切都在这台 Mac 上运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以自動模式的所有修正製作簡報的無障礙副本，並儲存在原始檔案旁。建議的替代文字和投影片標題會加上標記，供你檢查。一切都在這台 Mac 上執行。"
+          }
+        }
+      }
+    },
     "Needs Keynote on this Mac." : {
       "localizations" : {
         "ar" : {
@@ -15420,216 +16918,216 @@
         }
       }
     },
-    "Nothing is used to train AI. Alt text suggestions come from Apple’s Vision framework, which runs on this Mac." : {
+    "Nothing is used to train AI. Alt text suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from Apple’s Vision framework. Both run on this Mac. The app never uses Apple’s Private Cloud Compute." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل من إطار Vision من Apple، الذي يعمل على جهاز Mac هذا."
+            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل من نموذج Apple Intelligence على الجهاز إذا كان متوفرًا على جهاز Mac، وإلا فمن إطار Vision من Apple. كلاهما يعمل على جهاز Mac هذا. لا يستخدم التطبيق أبدًا Private Cloud Compute من Apple."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu provenen del framework Vision d’Apple, que funciona en aquest Mac."
+            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu provenen del model al dispositiu d’Apple Intelligence si el teu Mac el té i, si no, del framework Vision d’Apple. Tots dos funcionen en aquest Mac. L’app no utilitza mai el Private Cloud Compute d’Apple."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic se nepoužívá k trénování AI. Návrhy alternativního textu pocházejí z frameworku Vision od Applu, který běží na tomto Macu."
+            "value" : "Nic se nepoužívá k trénování AI. Návrhy alternativního textu pocházejí z modelu Apple Intelligence v zařízení, pokud ho váš Mac má, jinak z frameworku Vision od Applu. Oba běží na tomto Macu. Aplikace nikdy nepoužívá Private Cloud Compute od Applu."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dydy dim yn cael ei ddefnyddio i hyfforddi AI. Mae awgrymiadau testun amgen yn dod o fframwaith Vision Apple, sy’n rhedeg ar y Mac hwn."
+            "value" : "Does dim yn cael ei ddefnyddio i hyfforddi AI. Daw awgrymiadau testun amgen o fodel ar-ddyfais Apple Intelligence lle mae gan eich Mac un, ac fel arall o fframwaith Vision Apple. Mae’r ddau’n rhedeg ar y Mac hwn. Dyw’r ap byth yn defnyddio Private Cloud Compute Apple."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst kommer fra Apples Vision-framework, som kører på denne Mac."
+            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst kommer fra Apple Intelligence’ model på enheden, hvis din Mac har den, og ellers fra Apples Vision-framework. Begge kører på denne Mac. Appen bruger aldrig Apples Private Cloud Compute."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte stammen von Apples Vision-Framework, das auf diesem Mac läuft."
+            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte kommen vom On-Device-Modell von Apple Intelligence, wenn Ihr Mac es hat, und sonst vom Vision-Framework von Apple. Beides läuft auf diesem Mac. Die App nutzt nie Private Cloud Compute von Apple."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Τίποτα δεν χρησιμοποιείται για την εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου προέρχονται από το πλαίσιο Vision της Apple, που εκτελείται σε αυτό το Mac."
+            "value" : "Τίποτα δεν χρησιμοποιείται για εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου προέρχονται από το μοντέλο της Apple Intelligence στη συσκευή, αν το διαθέτει το Mac σας, αλλιώς από το πλαίσιο Vision της Apple. Και τα δύο εκτελούνται σε αυτό το Mac. Η εφαρμογή δεν χρησιμοποιεί ποτέ το Private Cloud Compute της Apple."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada se usa para entrenar IA. Las sugerencias de texto alternativo vienen del framework Vision de Apple, que funciona en este Mac."
+            "value" : "No se usa nada para entrenar IA. Las sugerencias de texto alternativo proceden del modelo en el dispositivo de Apple Intelligence si tu Mac lo tiene y, si no, del framework Vision de Apple. Ambos se ejecutan en este Mac. La app nunca usa Private Cloud Compute de Apple."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisten tekstien ehdotukset tulevat Applen Vision-kehyksestä, joka toimii tällä Macilla."
+            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisen tekstin ehdotukset tulevat Apple Intelligencen laitteella toimivasta mallista, jos Macissasi on se, ja muuten Applen Vision-kehyksestä. Molemmat toimivat tällä Macilla. Appi ei koskaan käytä Applen Private Cloud Computea."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif viennent du framework Vision d’Apple, qui fonctionne sur ce Mac."
+            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif viennent du modèle sur l’appareil d’Apple Intelligence si votre Mac en dispose, sinon du framework Vision d’Apple. Les deux fonctionnent sur ce Mac. L’app n’utilise jamais Private Cloud Compute d’Apple."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי מגיעות מ-framework‏ Vision של Apple, שפועל ב-Mac הזה."
+            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי מגיעות מהמודל שבמכשיר של Apple Intelligence אם הוא קיים ב‑Mac, ואחרת ממסגרת Vision של Apple. שניהם פועלים ב‑Mac הזה. היישום לעולם לא משתמש ב‑Private Cloud Compute של Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI को ट्रेन करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट के सुझाव Apple के Vision फ़्रेमवर्क से आते हैं, जो इसी Mac पर चलता है।"
+            "value" : "AI को प्रशिक्षित करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट के सुझाव आपके Mac में होने पर Apple Intelligence के ऑन‑डिवाइस मॉडल से, और अन्यथा Apple के Vision फ़्रेमवर्क से आते हैं। दोनों इसी Mac पर चलते हैं। ऐप कभी भी Apple का Private Cloud Compute उपयोग नहीं करता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ništa se ne koristi za treniranje umjetne inteligencije. Prijedlozi alternativnog teksta dolaze iz Appleova okvira Vision, koji radi na ovom Macu."
+            "value" : "Ništa se ne koristi za treniranje UI-ja. Prijedlozi zamjenskog teksta dolaze iz modela Apple Intelligence na uređaju ako ga vaš Mac ima, a inače iz Appleova okvira Vision. Oba rade na ovom Macu. Aplikacija nikad ne koristi Appleov Private Cloud Compute."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semmit nem használunk MI tanítására. Az alternatív szöveg javaslatai az Apple Vision keretrendszeréből származnak, amely ezen a Macen fut."
+            "value" : "Semmit sem használunk MI tanítására. A helyettesítő szövegre vonatkozó javaslatok az Apple Intelligence eszközön futó modelljétől származnak, ha a Mac rendelkezik vele, egyébként az Apple Vision keretrendszerétől. Mindkettő ezen a Macen fut. Az app soha nem használja az Apple Private Cloud Compute szolgáltatását."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif berasal dari framework Vision milik Apple, yang berjalan di Mac ini."
+            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif berasal dari model di perangkat Apple Intelligence jika Mac Anda memilikinya, dan jika tidak, dari framework Vision Apple. Keduanya berjalan di Mac ini. App ini tidak pernah menggunakan Private Cloud Compute Apple."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo provengono dal framework Vision di Apple, che funziona su questo Mac."
+            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo provengono dal modello sul dispositivo di Apple Intelligence se il tuo Mac lo ha, altrimenti dal framework Vision di Apple. Entrambi funzionano su questo Mac. L’app non usa mai Private Cloud Compute di Apple."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AIの学習に使われるものは何もありません。代替テキストの候補は、このMac上で動作するAppleのVisionフレームワークによって作成されます。"
+            "value" : "AIの学習には何も使われません。代替テキストの提案は、お使いのMacにある場合はApple Intelligenceのデバイス上のモデルから、それ以外の場合はAppleのVisionフレームワークから得られます。どちらもこのMac上で動作します。このAppはAppleのPrivate Cloud Computeを使用しません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI 학습에 사용되는 것은 없습니다. 대체 텍스트 제안은 이 Mac에서 실행되는 Apple의 Vision 프레임워크에서 생성됩니다."
+            "value" : "AI 학습에는 아무것도 사용되지 않습니다. 대체 텍스트 제안은 Mac에 Apple Intelligence가 있으면 기기 내 모델에서, 그렇지 않으면 Apple의 Vision 프레임워크에서 나옵니다. 둘 다 이 Mac에서 실행됩니다. 이 앱은 Apple의 비공개 클라우드 컴퓨트를 사용하지 않습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif datang daripada rangka kerja Vision Apple, yang berjalan pada Mac ini."
+            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif datang daripada model pada peranti Apple Intelligence jika Mac anda mempunyainya, dan jika tidak, daripada rangka kerja Vision Apple. Kedua-duanya berjalan pada Mac ini. App ini tidak pernah menggunakan Private Cloud Compute Apple."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst kommer fra Apples Vision-rammeverk, som kjører på denne Macen."
+            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst kommer fra Apple Intelligence-modellen på enheten hvis Macen din har den, og ellers fra Apples Vision-rammeverk. Begge kjører på denne Macen. Appen bruker aldri Apples Private Cloud Compute."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niets wordt gebruikt om AI te trainen. Suggesties voor alternatieve tekst komen van Apples Vision-framework, dat op deze Mac draait."
+            "value" : "Niets wordt gebruikt om AI te trainen. Suggesties voor alt-tekst komen van het model op het apparaat van Apple Intelligence als je Mac dat heeft, en anders van het Vision-framework van Apple. Beide werken op deze Mac. De app gebruikt nooit Private Cloud Compute van Apple."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic nie jest używane do trenowania AI. Propozycje tekstu alternatywnego pochodzą z frameworka Vision firmy Apple, który działa na tym Macu."
+            "value" : "Nic nie jest używane do trenowania SI. Sugestie tekstu alternatywnego pochodzą z modelu Apple Intelligence działającego na urządzeniu, jeśli Twój Mac go ma, a w przeciwnym razie z frameworku Vision firmy Apple. Oba działają na tym Macu. Aplikacja nigdy nie używa Private Cloud Compute firmy Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do framework Vision da Apple, que funciona neste Mac."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do modelo no dispositivo da Apple Intelligence quando o seu Mac o tem e, caso contrário, do framework Vision da Apple. Ambos são executados neste Mac. O app nunca usa o Private Cloud Compute da Apple."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm da framework Vision da Apple, que funciona neste Mac."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do modelo no dispositivo do Apple Intelligence quando o seu Mac o tem e, caso contrário, do framework Vision da Apple. Ambos são executados neste Mac. A app nunca usa o Private Cloud Compute da Apple."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nimic nu este folosit pentru antrenarea AI. Sugestiile de text alternativ provin din cadrul Vision al Apple, care rulează pe acest Mac."
+            "value" : "Nimic nu este folosit pentru antrenarea IA. Sugestiile de text alternativ vin de la modelul pe dispozitiv al Apple Intelligence, dacă Mac-ul tău îl are, iar altfel de la framework-ul Vision al Apple. Ambele rulează pe acest Mac. Aplicația nu folosește niciodată Private Cloud Compute de la Apple."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ничто не используется для обучения ИИ. Предложения альтернативного текста создаёт фреймворк Apple Vision, который работает на этом Mac."
+            "value" : "Ничего не используется для обучения ИИ. Варианты альтернативного текста предлагает модель Apple Intelligence на устройстве, если она есть на вашем Mac, а иначе — фреймворк Vision от Apple. Оба работают на этом Mac. Приложение никогда не использует Private Cloud Compute от Apple."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič sa nepoužíva na trénovanie AI. Návrhy alternatívneho textu pochádzajú z frameworku Vision od Apple, ktorý beží na tomto Macu."
+            "value" : "Nič sa nepoužíva na trénovanie AI. Návrhy alternatívneho textu pochádzajú z modelu Apple Intelligence v zariadení, ak ho váš Mac má, inak z frameworku Vision od Applu. Oba bežia na tomto Macu. Aplikácia nikdy nepoužíva Private Cloud Compute od Applu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič se ne uporablja za učenje umetne inteligence. Predlogi nadomestnega besedila prihajajo iz Applovega ogrodja Vision, ki deluje v tem Macu."
+            "value" : "Nič se ne uporablja za učenje UI. Predlogi nadomestnega besedila prihajajo iz modela Apple Intelligence v napravi, če ga vaš Mac ima, sicer pa iz Applovega ogrodja Vision. Oba delujeta na tem Macu. Aplikacija nikoli ne uporablja Applovega Private Cloud Compute."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ingenting används för att träna AI. Förslag på alternativtext kommer från Apples ramverk Vision, som körs på den här datorn."
+            "value" : "Inget används för att träna AI. Förslag på alternativtext kommer från Apple Intelligence-modellen på enheten om din Mac har den, och annars från Apples Vision-ramverk. Båda körs på den här datorn. Appen använder aldrig Apples Private Cloud Compute."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทนมาจากเฟรมเวิร์ก Vision ของ Apple ซึ่งทำงานบน Mac เครื่องนี้"
+            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทนมาจากโมเดลบนอุปกรณ์ของ Apple Intelligence หาก Mac ของคุณมี มิฉะนั้นจะมาจากเฟรมเวิร์ก Vision ของ Apple ทั้งสองทำงานบน Mac เครื่องนี้ แอปไม่เคยใช้ Private Cloud Compute ของ Apple"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiçbir şey yapay zekâ eğitiminde kullanılmaz. Alternatif metin önerileri, bu Mac’te çalışan Apple Vision çerçevesinden gelir."
+            "value" : "Hiçbir şey yapay zekâ eğitmek için kullanılmaz. Alternatif metin önerileri, Mac’inizde varsa Apple Intelligence’ın aygıt üzerindeki modelinden, yoksa Apple’ın Vision çerçevesinden gelir. İkisi de bu Mac’te çalışır. Uygulama Apple’ın Private Cloud Compute hizmetini asla kullanmaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ніщо не використовується для навчання ШІ. Пропозиції альтернативного тексту надходять від фреймворку Apple Vision, який працює на цьому Mac."
+            "value" : "Ніщо не використовується для навчання ШІ. Варіанти альтернативного тексту пропонує модель Apple Intelligence на пристрої, якщо вона є на вашому Mac, а інакше — фреймворк Vision від Apple. Обидва працюють на цьому Mac. Програма ніколи не використовує Private Cloud Compute від Apple."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Không có gì được dùng để huấn luyện AI. Gợi ý văn bản thay thế đến từ framework Vision của Apple, chạy trên máy Mac này."
+            "value" : "Không có gì được dùng để huấn luyện AI. Đề xuất văn bản thay thế đến từ mô hình trên thiết bị của Apple Intelligence nếu máy Mac của bạn có, còn không thì từ framework Vision của Apple. Cả hai đều chạy trên máy Mac này. Ứng dụng không bao giờ dùng Private Cloud Compute của Apple."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不会将任何内容用于训练 AI。替代文本建议来自在这台 Mac 上运行的 Apple Vision 框架。"
+            "value" : "不会使用任何内容训练 AI。如果你的 Mac 支持，替代文本建议来自 Apple 智能的设备端模型，否则来自 Apple 的 Vision 框架。两者都在这台 Mac 上运行。本 App 从不使用 Apple 的私有云计算。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不會將任何內容用於訓練 AI。替代文字建議來自在這部 Mac 上執行的 Apple Vision 框架。"
+            "value" : "不會使用任何內容訓練 AI。若你的 Mac 支援，替代文字建議來自 Apple Intelligence 的裝置端模型，否則來自 Apple 的 Vision 框架。兩者都在這台 Mac 上執行。本 App 從不使用 Apple 的私密雲端運算。"
           }
         }
       }
@@ -15844,6 +17342,434 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "好"
+          }
+        }
+      }
+    },
+    "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "في macOS 27 مع تشغيل Apple Intelligence، يطلب التطبيق من نموذج Apple على الجهاز وصف كل صورة. على أجهزة Mac الأخرى يستخدم إطار Vision من Apple، الذي يقرأ النص في الصورة ويذكر ما قد تعرضه. كلاهما يعمل على جهاز Mac هذا. يتم تمييز كل اقتراح على أنه يحتاج إلى مراجعتك، لأنك وحدك تعرف الغرض من الصورة. %@"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al macOS 27 amb Apple Intelligence activat, l’app demana al model al dispositiu d’Apple que descrigui cada imatge. En altres Mac fa servir el framework Vision d’Apple, que llegeix el text de la imatge i anomena el que pot mostrar. Tots dos funcionen en aquest Mac. Cada suggeriment queda marcat per revisar, perquè només tu saps per a què serveix una imatge. %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V macOS 27 se zapnutou Apple Intelligence aplikace požádá model Applu v zařízení, aby popsal každý obrázek. Na jiných Macích používá framework Vision od Applu, který přečte text v obrázku a pojmenuje, co může zobrazovat. Oba běží na tomto Macu. Každý návrh je označen ke kontrole, protože jen vy víte, k čemu obrázek slouží. %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar macOS 27 gydag Apple Intelligence ymlaen, mae’r ap yn gofyn i fodel ar-ddyfais Apple ddisgrifio pob delwedd. Ar Macs eraill mae’n defnyddio fframwaith Vision Apple, sy’n darllen testun yn y ddelwedd ac yn enwi’r hyn y gallai ei ddangos. Mae’r ddau’n rhedeg ar y Mac hwn. Mae pob awgrym wedi’i farcio i chi ei adolygu, oherwydd dim ond chi sy’n gwybod beth yw pwrpas delwedd. %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "På macOS 27 med Apple Intelligence slået til beder appen Apples model på enheden om at beskrive hvert billede. På andre Mac-computere bruger den Apples Vision-framework, som læser tekst i billedet og nævner, hvad det måske viser. Begge kører på denne Mac. Alle forslag er markeret til gennemgang, fordi kun du ved, hvad et billede skal bruges til. %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unter macOS 27 mit aktivierter Apple Intelligence bittet die App das On-Device-Modell von Apple, jedes Bild zu beschreiben. Auf anderen Macs nutzt sie das Vision-Framework von Apple, das Text im Bild liest und benennt, was es zeigen könnte. Beides läuft auf diesem Mac. Jeder Vorschlag ist zur Prüfung markiert, denn nur Sie wissen, wozu ein Bild dient. %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Στο macOS 27 με ενεργή την Apple Intelligence, η εφαρμογή ζητά από το μοντέλο της Apple στη συσκευή να περιγράψει κάθε εικόνα. Σε άλλα Mac χρησιμοποιεί το πλαίσιο Vision της Apple, που διαβάζει το κείμενο της εικόνας και ονομάζει τι μπορεί να δείχνει. Και τα δύο εκτελούνται σε αυτό το Mac. Κάθε πρόταση επισημαίνεται για έλεγχο, γιατί μόνο εσείς ξέρετε σε τι χρησιμεύει μια εικόνα. %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En macOS 27 con Apple Intelligence activado, la app pide al modelo en el dispositivo de Apple que describa cada imagen. En otros Mac usa el framework Vision de Apple, que lee el texto de la imagen y nombra lo que puede mostrar. Ambos se ejecutan en este Mac. Cada sugerencia queda marcada para que la revises, porque solo tú sabes para qué sirve una imagen. %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kun macOS 27:ssä on Apple Intelligence päällä, appi pyytää Applen laitteella toimivaa mallia kuvailemaan jokaisen kuvan. Muissa Maceissa se käyttää Applen Vision-kehystä, joka lukee kuvan tekstin ja nimeää, mitä kuvassa voi olla. Molemmat toimivat tällä Macilla. Jokainen ehdotus on merkitty tarkistettavaksi, koska vain sinä tiedät, mihin kuvaa käytetään. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sous macOS 27 avec Apple Intelligence activé, l’app demande au modèle sur l’appareil d’Apple de décrire chaque image. Sur les autres Mac, elle utilise le framework Vision d’Apple, qui lit le texte de l’image et nomme ce qu’elle peut montrer. Les deux fonctionnent sur ce Mac. Chaque suggestion est signalée comme à vérifier, car vous seul savez à quoi sert une image. %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ב‑macOS 27 כש‑Apple Intelligence מופעל, היישום מבקש מהמודל שבמכשיר של Apple לתאר כל תמונה. במחשבי Mac אחרים הוא משתמש במסגרת Vision של Apple, שקוראת טקסט בתמונה ומציינת מה היא עשויה להראות. שניהם פועלים ב‑Mac הזה. כל הצעה מסומנת לבדיקה, כי רק המשתמש יודע מה מטרת התמונה. %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence चालू होने पर macOS 27 में, ऐप Apple के ऑन‑डिवाइस मॉडल से हर छवि का वर्णन करने को कहता है। दूसरे Mac पर यह Apple के Vision फ़्रेमवर्क का उपयोग करता है, जो छवि में टेक्स्ट पढ़ता है और बताता है कि उसमें क्या दिख सकता है। दोनों इसी Mac पर चलते हैं। हर सुझाव समीक्षा के लिए चिह्नित होता है, क्योंकि केवल आप जानते हैं कि छवि किस लिए है। %@"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na macOS-u 27 s uključenim Apple Intelligence aplikacija traži od Appleova modela na uređaju da opiše svaku sliku. Na drugim Macovima koristi Appleov okvir Vision, koji čita tekst na slici i navodi što bi slika mogla prikazivati. Oba rade na ovom Macu. Svaki prijedlog označen je za pregled jer samo vi znate čemu slika služi. %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A macOS 27-ben bekapcsolt Apple Intelligence mellett az app megkéri az Apple eszközön futó modelljét, hogy írja le az egyes képeket. Más Maceken az Apple Vision keretrendszerét használja, amely kiolvassa a képen lévő szöveget, és megnevezi, mit ábrázolhat. Mindkettő ezen a Macen fut. Minden javaslat ellenőrzésre van megjelölve, mert csak Ön tudja, mire szolgál egy kép. %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Di macOS 27 dengan Apple Intelligence dinyalakan, app meminta model di perangkat Apple untuk mendeskripsikan setiap gambar. Di Mac lain, app menggunakan framework Vision Apple, yang membaca teks di gambar dan menyebutkan apa yang mungkin ditampilkannya. Keduanya berjalan di Mac ini. Setiap saran ditandai perlu ditinjau, karena hanya Anda yang tahu fungsi sebuah gambar. %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Su macOS 27 con Apple Intelligence attivo, l’app chiede al modello sul dispositivo di Apple di descrivere ogni immagine. Sugli altri Mac usa il framework Vision di Apple, che legge il testo nell’immagine e nomina ciò che potrebbe mostrare. Entrambi funzionano su questo Mac. Ogni suggerimento è segnalato come da controllare, perché solo tu sai a cosa serve un’immagine. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple IntelligenceがオンになっているmacOS 27では、AppはAppleのデバイス上のモデルに各画像の説明を依頼します。ほかのMacでは、画像内のテキストを読み取り、写っている可能性があるものを挙げるAppleのVisionフレームワークを使用します。どちらもこのMac上で動作します。画像が何のためにあるかを知っているのはあなただけなので、すべての提案に確認用の印が付きます。%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence가 켜진 macOS 27에서는 앱이 Apple의 기기 내 모델에 각 이미지를 설명하도록 요청합니다. 다른 Mac에서는 이미지 속 텍스트를 읽고 이미지에 나타날 수 있는 것을 알려 주는 Apple의 Vision 프레임워크를 사용합니다. 둘 다 이 Mac에서 실행됩니다. 이미지의 목적은 사용자만 알기 때문에 모든 제안은 검토가 필요한 것으로 표시됩니다. %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pada macOS 27 dengan Apple Intelligence dihidupkan, app meminta model pada peranti Apple menerangkan setiap imej. Pada Mac lain, app menggunakan rangka kerja Vision Apple, yang membaca teks dalam imej dan menamakan apa yang mungkin ditunjukkannya. Kedua-duanya berjalan pada Mac ini. Setiap cadangan ditanda perlu disemak, kerana hanya anda yang tahu tujuan sesuatu imej. %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "På macOS 27 med Apple Intelligence slått på ber appen Apples modell på enheten om å beskrive hvert bilde. På andre Mac-maskiner bruker den Apples Vision-rammeverk, som leser tekst i bildet og nevner hva det kanskje viser. Begge kjører på denne Macen. Alle forslag er merket for gjennomgang, fordi bare du vet hva et bilde er til for. %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Op macOS 27 met Apple Intelligence aan vraagt de app het model op het apparaat van Apple om elke afbeelding te beschrijven. Op andere Macs gebruikt ze het Vision-framework van Apple, dat tekst in de afbeelding leest en benoemt wat erop te zien kan zijn. Beide werken op deze Mac. Elke suggestie is gemarkeerd om te controleren, want alleen jij weet waarvoor een afbeelding dient. %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W systemie macOS 27 z włączonym Apple Intelligence aplikacja prosi model Apple działający na urządzeniu o opisanie każdego obrazu. Na innych Macach używa frameworku Vision firmy Apple, który odczytuje tekst na obrazie i nazywa to, co obraz może przedstawiać. Oba działają na tym Macu. Każda sugestia jest oznaczona do sprawdzenia, bo tylko Ty wiesz, do czego służy obraz. %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No macOS 27 com a Apple Intelligence ativada, o app pede ao modelo no dispositivo da Apple que descreva cada imagem. Em outros Macs, usa o framework Vision da Apple, que lê o texto da imagem e nomeia o que ela pode mostrar. Ambos são executados neste Mac. Cada sugestão fica marcada para revisão, porque só você sabe para que serve uma imagem. %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No macOS 27 com o Apple Intelligence ativado, a app pede ao modelo no dispositivo da Apple que descreva cada imagem. Noutros Mac, usa o framework Vision da Apple, que lê o texto da imagem e indica o que ela pode mostrar. Ambos são executados neste Mac. Cada sugestão fica assinalada para revisão, porque só o utilizador sabe para que serve uma imagem. %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pe macOS 27 cu Apple Intelligence activat, aplicația cere modelului pe dispozitiv al Apple să descrie fiecare imagine. Pe alte Mac-uri folosește framework-ul Vision al Apple, care citește textul din imagine și numește ce ar putea arăta. Ambele rulează pe acest Mac. Fiecare sugestie este marcată pentru verificare, pentru că doar tu știi la ce servește o imagine. %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В macOS 27 с включённой Apple Intelligence приложение просит модель Apple на устройстве описать каждое изображение. На других Mac оно использует фреймворк Vision от Apple, который читает текст на изображении и называет, что на нём может быть. Оба работают на этом Mac. Каждый вариант отмечен для проверки, потому что только вы знаете, зачем нужно изображение. %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V macOS 27 so zapnutou Apple Intelligence aplikácia požiada model Applu v zariadení, aby opísal každý obrázok. Na iných Macoch používa framework Vision od Applu, ktorý prečíta text v obrázku a pomenuje, čo môže zobrazovať. Oba bežia na tomto Macu. Každý návrh je označený na kontrolu, pretože len vy viete, na čo obrázok slúži. %@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V macOS 27 z vklopljeno Apple Intelligence aplikacija prosi Applov model v napravi, da opiše vsako sliko. Na drugih Macih uporablja Applovo ogrodje Vision, ki prebere besedilo na sliki in poimenuje, kaj morda prikazuje. Oba delujeta na tem Macu. Vsak predlog je označen za pregled, ker samo vi veste, čemu slika služi. %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I macOS 27 med Apple Intelligence aktiverat ber appen Apples modell på enheten att beskriva varje bildobjekt. På andra datorer använder den Apples Vision-ramverk, som läser text i bildobjektet och nämner vad det kan visa. Båda körs på den här datorn. Alla förslag markeras för granskning, eftersom bara du vet vad ett bildobjekt är till för. %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บน macOS 27 ที่เปิด Apple Intelligence แอปจะขอให้โมเดลบนอุปกรณ์ของ Apple อธิบายภาพแต่ละภาพ บน Mac เครื่องอื่น แอปจะใช้เฟรมเวิร์ก Vision ของ Apple ซึ่งอ่านข้อความในภาพและบอกสิ่งที่ภาพอาจแสดง ทั้งสองทำงานบน Mac เครื่องนี้ ทุกคำแนะนำจะถูกทำเครื่องหมายว่าต้องตรวจทาน เพราะมีแต่คุณที่รู้ว่าภาพมีไว้เพื่ออะไร %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence açık olan macOS 27’de uygulama, Apple’ın aygıt üzerindeki modelinden her görüntüyü tanımlamasını ister. Diğer Mac’lerde Apple’ın Vision çerçevesini kullanır; bu çerçeve görüntüdeki metni okur ve görüntünün neyi gösteriyor olabileceğini söyler. İkisi de bu Mac’te çalışır. Bir görüntünün ne işe yaradığını yalnızca siz bildiğiniz için her öneri incelenmek üzere işaretlenir. %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У macOS 27 з увімкненою Apple Intelligence програма просить модель Apple на пристрої описати кожне зображення. На інших Mac вона використовує фреймворк Vision від Apple, який читає текст на зображенні та називає, що на ньому може бути. Обидва працюють на цьому Mac. Кожен варіант позначено для перевірки, бо лише ви знаєте, для чого зображення. %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trên macOS 27 khi bật Apple Intelligence, ứng dụng yêu cầu mô hình trên thiết bị của Apple mô tả từng hình ảnh. Trên các máy Mac khác, ứng dụng dùng framework Vision của Apple để đọc chữ trong hình ảnh và nêu những gì hình ảnh có thể thể hiện. Cả hai đều chạy trên máy Mac này. Mọi đề xuất đều được đánh dấu cần xem lại, vì chỉ bạn biết hình ảnh dùng để làm gì. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在开启了 Apple 智能的 macOS 27 上，本 App 会请 Apple 的设备端模型描述每张图像。在其他 Mac 上，它使用 Apple 的 Vision 框架，读取图像中的文字并说出图像可能显示的内容。两者都在这台 Mac 上运行。每条建议都标记为需要你检查，因为只有你知道图像的用途。%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在開啟 Apple Intelligence 的 macOS 27 上，本 App 會請 Apple 的裝置端模型描述每張影像。在其他 Mac 上，它會使用 Apple 的 Vision 框架，讀取影像中的文字並說出影像可能呈現的內容。兩者都在這台 Mac 上執行。每項建議都會標記為需要你檢查，因為只有你知道影像的用途。%@"
+          }
+        }
+      }
+    },
+    "Open Recent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح الأحدث"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrir recent"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřít nedávné"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor Diweddar"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åbn seneste"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Benutzte Dokumente"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Άνοιγμα πρόσφατου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir recientes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avaa viimeaikainen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir l’élément récent"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פתח אחרונים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हालिया खोलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvori nedavno"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legutóbbi megnyitása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka Terbaru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri recenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最近使った項目を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "최근 사용 열기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka Terkini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åpne nylig brukte"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open recent"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz ostatnie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir Recente"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir recente"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide recente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Открыть недавние"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvoriť nedávne"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpri nedavno"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öppna senaste"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปิดรายการล่าสุด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Son Kullanılanı Aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрити недавні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở gần đây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开最近使用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打開最近使用過的項目"
           }
         }
       }
@@ -16490,6 +18416,220 @@
         }
       }
     },
+    "Presentation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العرض التقديمي"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentació"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentace"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cyflwyniad"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Præsentation"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Präsentation"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παρουσίαση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esitys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Présentation"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מצגת"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रेज़ेंटेशन"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentacija"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bemutató"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プレゼンテーション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프레젠테이션"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembentangan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentasjon"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentatie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentacja"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apresentação"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apresentação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Презентация"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezentácia"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predstavitev"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentation"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "งานนำเสนอ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sunum"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Презентація"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bài thuyết trình"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "演示文稿"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "簡報"
+          }
+        }
+      }
+    },
     "Provide Feedback…" : {
       "localizations" : {
         "ar" : {
@@ -16704,6 +18844,648 @@
         }
       }
     },
+    "Recent files cleared." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم مسح الملفات الأخيرة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’han esborrat els fitxers recents."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nedávné soubory byly vymazány."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ffeiliau diweddar wedi’u clirio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De seneste filer er ryddet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die zuletzt benutzten Dateien wurden entfernt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα πρόσφατα αρχεία καθαρίστηκαν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se han borrado los archivos recientes."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viimeaikaiset tiedostot tyhjennettiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les fichiers récents ont été effacés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הקבצים האחרונים נוקו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हालिया फ़ाइलें साफ़ कर दी गईं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nedavne datoteke su očišćene."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A legutóbbi fájlok listája törölve."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File terbaru telah dibersihkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I file recenti sono stati cancellati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最近使ったファイルを消去しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "최근 파일을 지웠습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fail terkini telah dikosongkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De nylig brukte filene er tømt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De recente bestanden zijn gewist."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ostatnie pliki zostały wymazane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os arquivos recentes foram limpos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os ficheiros recentes foram limpos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fișierele recente au fost golite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Список недавних файлов очищен."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nedávne súbory boli vymazané."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nedavne datoteke so počiščene."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De senaste filerna har rensats."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ล้างไฟล์ล่าสุดแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Son kullanılan dosyalar temizlendi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Список недавніх файлів очищено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã xóa các tệp gần đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已清除最近使用的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已清除最近使用的檔案。"
+          }
+        }
+      }
+    },
+    "Saved %@. Items to review: %lld. Open it in Accessible Slides or PowerPoint to check them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم حفظ %@. عدد العناصر للمراجعة: %lld. افتحه في Accessible Slides أو PowerPoint لمراجعتها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ha desat %@. Elements per revisar: %lld. Obre’l a l’Accessible Slides o al PowerPoint per revisar-los."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubor %@ byl uložen. Položky ke kontrole: %lld. Otevřete ho v Accessible Slides nebo PowerPointu a zkontrolujte je."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi cadw %@. Eitemau i’w hadolygu: %lld. Agorwch ef yn Accessible Slides neu PowerPoint i’w gwirio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ er gemt. Punkter at gennemgå: %lld. Åbn den i Accessible Slides eller PowerPoint for at tjekke dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gesichert. Zu prüfende Punkte: %lld. Öffnen Sie die Datei in Accessible Slides oder PowerPoint, um sie zu prüfen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το %@ αποθηκεύτηκε. Στοιχεία για έλεγχο: %lld. Ανοίξτε το στο Accessible Slides ή στο PowerPoint για να τα ελέγξετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se ha guardado %@. Elementos que revisar: %lld. Ábrelo en Accessible Slides o PowerPoint para revisarlos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tallennettu. Tarkistettavia kohteita: %lld. Avaa se Accessible Slidesissa tai PowerPointissa tarkistaaksesi ne."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ enregistré. Éléments à vérifier : %lld. Ouvrez-le dans Accessible Slides ou PowerPoint pour les vérifier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הקובץ %@ נשמר. פריטים לבדיקה: %lld. יש לפתוח אותו ב‑Accessible Slides או ב‑PowerPoint כדי לבדוק אותם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ सहेजा गया। समीक्षा के लिए आइटम: %lld। उन्हें जाँचने के लिए इसे Accessible Slides या PowerPoint में खोलें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteka %@ spremljena je. Stavke za pregled: %lld. Otvorite je u Accessible Slides ili PowerPointu da biste ih provjerili."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ mentve. Ellenőrizendő elemek: %lld. Nyissa meg az Accessible Slidesban vagy a PowerPointban az ellenőrzésükhöz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ disimpan. Item untuk ditinjau: %lld. Buka di Accessible Slides atau PowerPoint untuk memeriksanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ salvato. Elementi da controllare: %lld. Aprilo in Accessible Slides o PowerPoint per controllarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@を保存しました。確認が必要な項目：%lld。Accessible SlidesまたはPowerPointで開いて確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@을(를) 저장했습니다. 검토할 항목: %lld. Accessible Slides 또는 PowerPoint에서 열어 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ disimpan. Item untuk disemak: %lld. Bukanya dalam Accessible Slides atau PowerPoint untuk menyemaknya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ er arkivert. Punkter å gå gjennom: %lld. Åpne den i Accessible Slides eller PowerPoint for å sjekke dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ bewaard. Te controleren onderdelen: %lld. Open het in Accessible Slides of PowerPoint om ze te controleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zachowano %@. Elementy do sprawdzenia: %lld. Otwórz plik w Accessible Slides lub PowerPoincie, aby je sprawdzić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ salvo. Itens para revisar: %lld. Abra-o no Accessible Slides ou no PowerPoint para verificá-los."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ guardado. Elementos a rever: %lld. Abra-o no Accessible Slides ou no PowerPoint para os verificar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a fost salvat. Elemente de verificat: %lld. Deschide-l în Accessible Slides sau PowerPoint ca să le verifici."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файл %@ сохранён. Пунктов для проверки: %lld. Откройте его в Accessible Slides или PowerPoint, чтобы проверить их."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbor %@ bol uložený. Položky na kontrolu: %lld. Otvorte ho v Accessible Slides alebo PowerPointe a skontrolujte ich."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteka %@ je shranjena. Elementi za pregled: %lld. Odprite jo v Accessible Slides ali PowerPointu, da jih preverite."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ har sparats. Objekt att granska: %lld. Öppna den i Accessible Slides eller PowerPoint för att kontrollera dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึก %@ แล้ว รายการที่ต้องตรวจทาน: %lld เปิดไฟล์ใน Accessible Slides หรือ PowerPoint เพื่อตรวจสอบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kaydedildi. İncelenecek öğe sayısı: %lld. Kontrol etmek için Accessible Slides veya PowerPoint’te açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файл %@ збережено. Пунктів для перевірки: %lld. Відкрийте його в Accessible Slides або PowerPoint, щоб перевірити їх."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã lưu %@. Mục cần xem lại: %lld. Mở tệp trong Accessible Slides hoặc PowerPoint để kiểm tra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已存储 %@。需检查的项目：%lld。请在 Accessible Slides 或 PowerPoint 中打开它进行检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已儲存 %@。待檢查的項目：%lld。請在 Accessible Slides 或 PowerPoint 中打開它進行檢查。"
+          }
+        }
+      }
+    },
+    "Saved %@. Nothing needs your review." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم حفظ %@. لا شيء يحتاج إلى مراجعتك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ha desat %@. No cal revisar res."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubor %@ byl uložen. Nic není třeba kontrolovat."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi cadw %@. Does dim angen adolygu dim."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ er gemt. Intet skal gennemgås."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gesichert. Nichts muss geprüft werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το %@ αποθηκεύτηκε. Δεν χρειάζεται έλεγχος."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se ha guardado %@. No hay nada que revisar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tallennettu. Mitään ei tarvitse tarkistaa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ enregistré. Rien n’est à vérifier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הקובץ %@ נשמר. אין מה לבדוק."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ सहेजा गया। किसी चीज़ की समीक्षा ज़रूरी नहीं है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteka %@ spremljena je. Ništa ne treba pregledati."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ mentve. Semmit sem kell ellenőrizni."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ disimpan. Tidak ada yang perlu Anda tinjau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ salvato. Non c’è niente da controllare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@を保存しました。確認が必要な項目はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@을(를) 저장했습니다. 검토할 항목이 없습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ disimpan. Tiada apa-apa yang perlu disemak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ er arkivert. Ingenting må gås gjennom."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ bewaard. Er hoeft niets gecontroleerd te worden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zachowano %@. Nie ma nic do sprawdzenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ salvo. Nada precisa da sua revisão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ guardado. Nada precisa de revisão."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a fost salvat. Nu trebuie verificat nimic."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файл %@ сохранён. Проверять ничего не нужно."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbor %@ bol uložený. Nič netreba kontrolovať."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteka %@ je shranjena. Ničesar ni treba pregledati."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ har sparats. Inget behöver granskas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึก %@ แล้ว ไม่มีรายการที่ต้องตรวจทาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kaydedildi. İncelemeniz gereken bir şey yok."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файл %@ збережено. Перевіряти нічого не потрібно."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã lưu %@. Không có gì cần bạn xem lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已存储 %@。没有需要你检查的内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已儲存 %@。沒有需要你檢查的項目。"
+          }
+        }
+      }
+    },
     "Saving a Keynote copy with Keynote." : {
       "localizations" : {
         "ar" : {
@@ -16914,6 +19696,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在用 Keynote 儲存 Keynote 副本。"
+          }
+        }
+      }
+    },
+    "Shortcuts, Siri, Spotlight and Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاختصارات وSiri وSpotlight وFinder"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dreceres, Siri, Spotlight i Finder"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkratky, Siri, Spotlight a Finder"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shortcuts, Siri, Spotlight a Finder"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Genveje, Siri, Spotlight og Finder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kurzbefehle, Siri, Spotlight und Finder"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Συντομεύσεις, Siri, Spotlight και Finder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atajos, Siri, Spotlight y Finder"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pikakomennot, Siri, Spotlight ja Finder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raccourcis, Siri, Spotlight et Finder"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קיצורים, Siri‏, Spotlight ו‑Finder"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शॉर्टकट, Siri, Spotlight और Finder"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prečaci, Siri, Spotlight i Finder"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parancsok, Siri, Spotlight és Finder"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pintasan, Siri, Spotlight, dan Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comandi Rapidi, Siri, Spotlight e Finder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ショートカット、Siri、Spotlight、Finder"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "단축어, Siri, Spotlight 및 Finder"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pintasan, Siri, Spotlight dan Finder"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Snarveier, Siri, Spotlight og Finder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opdrachten, Siri, Spotlight en Finder"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skróty, Siri, Spotlight i Finder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atalhos, Siri, Spotlight e Finder"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atalhos, Siri, Spotlight e Finder"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scurtături, Siri, Spotlight și Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Быстрые команды, Siri, Spotlight и Finder"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skratky, Siri, Spotlight a Finder"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bližnjice, Siri, Spotlight in Finder"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Genvägar, Siri, Spotlight och Finder"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำสั่งลัด, Siri, Spotlight และ Finder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kestirmeler, Siri, Spotlight ve Finder"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Швидкі команди, Siri, Spotlight і Finder"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phím tắt, Siri, Spotlight và Finder"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "快捷指令、Siri、聚焦和访达"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "捷徑、Siri、Spotlight 和 Finder"
           }
         }
       }
@@ -17556,6 +20552,1290 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已拷貝意見回饋地址：%@。請將其貼到電子郵件中，主旨為「%@」。"
+          }
+        }
+      }
+    },
+    "The fixed file was empty." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان الملف المُصلح فارغًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El fitxer corregit era buit."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opravený soubor byl prázdný."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Roedd y ffeil wedi’i thrwsio yn wag."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den rettede fil var tom."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die korrigierte Datei war leer."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το διορθωμένο αρχείο ήταν κενό."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El archivo corregido estaba vacío."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Korjattu tiedosto oli tyhjä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le fichier corrigé était vide."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הקובץ המתוקן היה ריק."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुधारी गई फ़ाइल खाली थी।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ispravljena datoteka bila je prazna."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A javított fájl üres volt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File yang diperbaiki kosong."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il file corretto era vuoto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修正したファイルが空でした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "수정된 파일이 비어 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fail yang dibetulkan kosong."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den rettede filen var tom."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het gecorrigeerde bestand was leeg."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poprawiony plik był pusty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O arquivo corrigido estava vazio."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O ficheiro corrigido estava vazio."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fișierul corectat era gol."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Исправленный файл оказался пустым."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opravený súbor bol prázdny."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Popravljena datoteka je bila prazna."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den korrigerade filen var tom."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไฟล์ที่แก้ไขแล้วว่างเปล่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Düzeltilen dosya boştu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Виправлений файл виявився порожнім."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tệp đã sửa bị trống."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修正后的文件是空的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修正後的檔案是空的。"
+          }
+        }
+      }
+    },
+    "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with Accessible Slides”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يطبّق إجراء «جعل الشرائح سهلة الوصول» كل إصلاحات الوضع التلقائي على العرض التقديمي دون فتح نافذة، ويحفظ النسخة بجانب الملف الأصلي. ستجده في تطبيق الاختصارات، أو اطلب من Siri «اجعل الشرائح سهلة الوصول باستخدام Accessible Slides»، أو ابحث عنه في Spotlight. لاستخدامه في Finder، أنشئ اختصارًا بهذا الإجراء، ثم شغّل «استخدام كإجراء سريع» و«Finder» في تفاصيل الاختصار. بعد ذلك يمكنك النقر على العرض التقديمي مع الضغط على Control واختيار الإجراءات السريعة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’acció «Fes accessibles les diapositives» aplica totes les correccions del mode automàtic a una presentació sense obrir cap finestra i desa la còpia al costat de l’original. La trobaràs a l’app Dreceres, pots demanar a Siri «Fes accessibles les diapositives amb Accessible Slides» o cercar-la a Spotlight. Per fer-la servir al Finder, crea una drecera amb aquesta acció i, als detalls de la drecera, activa «Utilitzar com a acció ràpida» i «Finder». Després podràs fer clic amb la tecla Control premuda en una presentació i triar Accions ràpides."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akce Zpřístupnit snímky použije na prezentaci všechny opravy automatického režimu bez otevření okna a uloží kopii vedle originálu. Najdete ji v aplikaci Zkratky, můžete Siri požádat „Zpřístupni snímky pomocí Accessible Slides“ nebo ji vyhledat ve Spotlightu. Chcete‑li ji použít ve Finderu, vytvořte zkratku s touto akcí a v jejích podrobnostech zapněte „Použít jako rychlou akci“ a „Finder“. Pak můžete na prezentaci kliknout s klávesou Control a vybrat Rychlé akce."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r weithred Gwneud Sleidiau’n Hygyrch yn rhoi pob trwsiad Modd Awtomatig ar waith ar gyflwyniad heb agor ffenestr, ac yn cadw’r copi wrth ymyl y gwreiddiol. Dewch o hyd iddi yn yr ap Shortcuts, gofynnwch i Siri “Make slides accessible with Accessible Slides”, neu chwiliwch amdani yn Spotlight. I’w defnyddio yn Finder, gwnewch lwybr byr gyda’r weithred hon, yna ym manylion y llwybr byr trowch Use as Quick Action a Finder ymlaen. Wedyn gallwch glicio ar gyflwyniad gan ddal Control a dewis Quick Actions."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Handlingen “Gør dias tilgængelige” anvender alle rettelser fra automatisk tilstand på en præsentation uden at åbne et vindue og gemmer kopien ved siden af originalen. Find den i appen Genveje, bed Siri om at “Gøre dias tilgængelige med Accessible Slides”, eller søg efter den i Spotlight. For at bruge den i Finder skal du lave en genvej med handlingen og slå “Brug som hurtig handling” og “Finder” til i genvejens detaljer. Derefter kan du ctrl-klikke på en præsentation og vælge Hurtige handlinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Aktion „Folien barrierefrei machen“ wendet alle Korrekturen des automatischen Modus auf eine Präsentation an, ohne ein Fenster zu öffnen, und sichert die Kopie neben dem Original. Sie finden sie in der App „Kurzbefehle“, können Siri bitten: „Mache Folien barrierefrei mit Accessible Slides“, oder in Spotlight danach suchen. Für den Finder erstellen Sie einen Kurzbefehl mit dieser Aktion und aktivieren in seinen Details „Als Schnellaktion verwenden“ und „Finder“. Dann können Sie bei gedrückter Ctrl-Taste auf eine Präsentation klicken und „Schnellaktionen“ wählen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η ενέργεια «Κάνε τις διαφάνειες προσβάσιμες» εφαρμόζει σε μια παρουσίαση όλες τις διορθώσεις της αυτόματης λειτουργίας χωρίς να ανοίξει παράθυρο και αποθηκεύει το αντίγραφο δίπλα στο πρωτότυπο. Θα τη βρείτε στην εφαρμογή Συντομεύσεις, μπορείτε να ζητήσετε από τη Siri «Κάνε τις διαφάνειες προσβάσιμες με το Accessible Slides» ή να την αναζητήσετε στο Spotlight. Για να τη χρησιμοποιήσετε στο Finder, δημιουργήστε μια συντόμευση με αυτή την ενέργεια και, στις λεπτομέρειές της, ενεργοποιήστε τα «Χρήση ως Γρήγορη ενέργεια» και «Finder». Έπειτα μπορείτε να κάνετε Control-κλικ σε μια παρουσίαση και να επιλέξετε Γρήγορες ενέργειες."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La acción «Hacer accesibles las diapositivas» aplica todas las correcciones del modo automático a una presentación sin abrir ninguna ventana y guarda la copia junto al original. Búscala en la app Atajos, pide a Siri «Haz accesibles las diapositivas con Accessible Slides» o búscala en Spotlight. Para usarla en el Finder, crea un atajo con esta acción y, en sus detalles, activa «Usar como acción rápida» y «Finder». Después podrás hacer clic con la tecla Control pulsada en una presentación y elegir Acciones rápidas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tee dioista saavutettavia -toiminto tekee esitykseen kaikki automaattisen tilan korjaukset avaamatta ikkunaa ja tallentaa kopion alkuperäisen viereen. Löydät sen Pikakomennot-apista, voit pyytää Siriä ”Tee dioista saavutettavia Accessible Slidesilla” tai etsiä sitä Spotlightilla. Jos haluat käyttää sitä Finderissa, tee pikakomento tällä toiminnolla ja laita sen tiedoissa päälle ”Käytä pikatoimintona” ja ”Finder”. Sen jälkeen voit ctrl-osoittaa esitystä ja valita Pikatoiminnot."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’action « Rendre les diapositives accessibles » applique toutes les corrections du mode automatique à une présentation sans ouvrir de fenêtre, et enregistre la copie à côté de l’original. Trouvez-la dans l’app Raccourcis, demandez à Siri « Rends les diapositives accessibles avec Accessible Slides », ou cherchez-la dans Spotlight. Pour l’utiliser dans le Finder, créez un raccourci avec cette action, puis dans ses détails activez « Utiliser comme action rapide » et « Finder ». Vous pourrez alors cliquer sur une présentation en maintenant la touche Contrôle et choisir Actions rapides."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הפעולה ״להנגיש שקפים״ מחילה על מצגת את כל התיקונים של המצב האוטומטי בלי לפתוח חלון, ושומרת את העותק ליד המקור. אפשר למצוא אותה ביישום ״קיצורים״, לבקש מ‑Siri ״להנגיש שקפים עם Accessible Slides״ או לחפש אותה ב‑Spotlight. כדי להשתמש בה ב‑Finder, יש ליצור קיצור עם הפעולה הזו ולהפעיל בפרטי הקיצור את ״שימוש כפעולה מהירה״ ואת ״Finder״. לאחר מכן אפשר ללחוץ על מצגת תוך החזקת Control ולבחור ״פעולות מהירות״."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“स्लाइड को सुलभ बनाएँ” क्रिया बिना कोई विंडो खोले प्रेज़ेंटेशन पर ऑटोमैटिक मोड के सभी सुधार लागू करती है और कॉपी को मूल फ़ाइल के बगल में सहेजती है। इसे शॉर्टकट ऐप में ढूँढें, Siri से कहें “Accessible Slides से स्लाइड को सुलभ बनाओ”, या Spotlight में खोजें। Finder में उपयोग करने के लिए, इस क्रिया से एक शॉर्टकट बनाएँ, फिर शॉर्टकट के विवरण में “क्विक ऐक्शन के रूप में उपयोग करें” और “Finder” चालू करें। इसके बाद आप किसी प्रेज़ेंटेशन पर Control‑क्लिक करके क्विक ऐक्शन चुन सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Radnja Učini slajdove pristupačnima primjenjuje sve ispravke automatskog načina na prezentaciju bez otvaranja prozora i sprema kopiju pokraj izvornika. Pronađite je u aplikaciji Prečaci, zamolite Siri „Učini slajdove pristupačnima s Accessible Slides” ili je potražite u Spotlightu. Za upotrebu u Finderu izradite prečac s ovom radnjom, a zatim u pojedinostima prečaca uključite „Upotrijebi kao brzu radnju” i „Finder”. Nakon toga možete kliknuti prezentaciju uz tipku Control i odabrati Brze radnje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A „Diák akadálymentesítése” művelet ablak megnyitása nélkül alkalmazza egy bemutatóra az automatikus mód összes javítását, és a másolatot az eredeti mellé menti. Megtalálja a Parancsok appban, megkérheti Sirit: „Akadálymentesítsd a diákat az Accessible Slidesszal”, vagy rákereshet a Spotlightban. A Finderben való használathoz hozzon létre egy parancsot ezzel a művelettel, majd a parancs részleteiben kapcsolja be a „Használat gyorsműveletként” és a „Finder” lehetőséget. Ezután a Control billentyűt nyomva tartva rákattinthat egy bemutatóra, és kiválaszthatja a Gyorsműveletek lehetőséget."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindakan Jadikan Slide Aksesibel menerapkan semua perbaikan Mode Otomatis pada presentasi tanpa membuka jendela, lalu menyimpan salinannya di sebelah file asli. Temukan di app Pintasan, minta Siri “Jadikan slide aksesibel dengan Accessible Slides”, atau cari di Spotlight. Untuk menggunakannya di Finder, buat pintasan dengan tindakan ini, lalu di detail pintasan nyalakan Gunakan sebagai Tindakan Cepat dan Finder. Setelah itu, Anda dapat Control-klik presentasi dan memilih Tindakan Cepat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’azione “Rendi accessibili le slide” applica tutte le correzioni della modalità automatica a una presentazione senza aprire finestre e salva la copia accanto all’originale. La trovi nell’app Comandi Rapidi, puoi chiedere a Siri “Rendi accessibili le slide con Accessible Slides” o cercarla in Spotlight. Per usarla nel Finder, crea un comando rapido con questa azione e nei suoi dettagli attiva “Usa come azione rapida” e “Finder”. Potrai poi fare clic su una presentazione tenendo premuto Ctrl e scegliere Azioni rapide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「スライドをアクセシブルにする」アクションは、ウインドウを開かずにプレゼンテーションに自動モードのすべての修正を適用し、コピーを元のファイルの隣に保存します。ショートカットAppで見つけるか、Siriに「Accessible Slidesでスライドをアクセシブルにして」と頼むか、Spotlightで検索してください。Finderで使うには、このアクションでショートカットを作成し、ショートカットの詳細で「クイックアクションとして使用」と「Finder」をオンにします。その後、プレゼンテーションをControlキーを押しながらクリックし、「クイックアクション」を選択できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "‘슬라이드를 손쉬운 사용에 맞게 만들기’ 동작은 윈도우를 열지 않고 프레젠테이션에 자동 모드의 모든 수정 사항을 적용하고 사본을 원본 옆에 저장합니다. 단축어 앱에서 찾거나, Siri에게 “Accessible Slides로 슬라이드를 접근 가능하게 만들어 줘”라고 요청하거나, Spotlight에서 검색하십시오. Finder에서 사용하려면 이 동작으로 단축어를 만든 다음 단축어 세부사항에서 ‘빠른 동작으로 사용’과 ‘Finder’를 켜십시오. 그런 다음 프레젠테이션을 Control-클릭하고 빠른 동작을 선택할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindakan Jadikan Slaid Boleh Diakses menggunakan semua pembetulan Mod Automatik pada pembentangan tanpa membuka tetingkap dan menyimpan salinan di sebelah fail asal. Cari dalam app Pintasan, minta Siri “Jadikan slaid boleh diakses dengan Accessible Slides”, atau cari dalam Spotlight. Untuk menggunakannya dalam Finder, buat pintasan dengan tindakan ini, kemudian dalam butiran pintasan hidupkan Guna sebagai Tindakan Pantas dan Finder. Selepas itu anda boleh Control-klik pembentangan dan pilih Tindakan Pantas."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Handlingen «Gjør lysbilder tilgjengelige» bruker alle rettelser fra automatisk modus på en presentasjon uten å åpne et vindu, og arkiverer kopien ved siden av originalen. Finn den i Snarveier-appen, be Siri om å «Gjøre lysbilder tilgjengelige med Accessible Slides», eller søk etter den i Spotlight. For å bruke den i Finder lager du en snarvei med handlingen og slår på «Bruk som hurtighandling» og «Finder» i detaljene til snarveien. Deretter kan du kontroll-klikke på en presentasjon og velge Hurtighandlinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De actie ‘Maak dia’s toegankelijk’ past alle correcties van de automatische modus toe op een presentatie zonder een venster te openen, en bewaart de kopie naast het origineel. Je vindt haar in de app Opdrachten, je kunt Siri vragen ‘Maak dia’s toegankelijk met Accessible Slides’, of je zoekt haar in Spotlight. Om haar in de Finder te gebruiken, maak je een opdracht met deze actie en zet je in de details ‘Gebruik als snelle taak’ en ‘Finder’ aan. Daarna kun je met de Control-toets ingedrukt op een presentatie klikken en ‘Snelle taken’ kiezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Czynność „Uczyń slajdy dostępnymi” stosuje w prezentacji wszystkie poprawki trybu automatycznego bez otwierania okna i zachowuje kopię obok oryginału. Znajdziesz ją w aplikacji Skróty, możesz poprosić Siri „Uczyń slajdy dostępnymi za pomocą Accessible Slides” lub wyszukać ją w Spotlight. Aby używać jej w Finderze, utwórz skrót z tą czynnością, a następnie w szczegółach skrótu włącz „Użyj jako szybkiej czynności” i „Finder”. Potem możesz kliknąć prezentację z klawiszem Control i wybrać Szybkie czynności."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ação “Tornar Slides Acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e salva a cópia ao lado do original. Encontre-a no app Atalhos, peça à Siri “Torne os slides acessíveis com o Accessible Slides” ou procure-a no Spotlight. Para usá-la no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como Ação Rápida” e “Finder”. Depois, clique com a tecla Control pressionada numa apresentação e escolha Ações Rápidas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ação “Tornar diapositivos acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e guarda a cópia ao lado do original. Encontre-a na app Atalhos, peça à Siri “Torna os diapositivos acessíveis com o Accessible Slides” ou procure-a no Spotlight. Para a usar no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como ação rápida” e “Finder”. Depois, pode clicar com a tecla Control premida numa apresentação e escolher Ações rápidas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acțiunea „Fă diapozitivele accesibile” aplică toate corecturile modului automat unei prezentări fără să deschidă o fereastră și salvează copia lângă original. O găsești în aplicația Scurtături, îi poți cere lui Siri „Fă diapozitivele accesibile cu Accessible Slides” sau o poți căuta în Spotlight. Ca s-o folosești în Finder, creează o scurtătură cu această acțiune, apoi în detaliile ei activează „Utilizează ca acțiune rapidă” și „Finder”. Apoi poți face clic cu tasta Control apăsată pe o prezentare și alege Acțiuni rapide."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Действие «Сделать слайды доступными» применяет к презентации все исправления автоматического режима, не открывая окна, и сохраняет копию рядом с оригиналом. Найдите его в приложении «Быстрые команды», попросите Siri «Сделай слайды доступными с Accessible Slides» или найдите его в Spotlight. Чтобы использовать его в Finder, создайте быструю команду с этим действием и в её сведениях включите «Использовать как быстрое действие» и «Finder». Затем можно нажать на презентацию, удерживая Control, и выбрать «Быстрые действия»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akcia Sprístupniť snímky použije na prezentáciu všetky opravy automatického režimu bez otvorenia okna a uloží kópiu vedľa originálu. Nájdete ju v aplikácii Skratky, môžete Siri požiadať „Sprístupni snímky pomocou Accessible Slides“ alebo ju vyhľadať v Spotlighte. Ak ju chcete použiť vo Finderi, vytvorte skratku s touto akciou a v jej podrobnostiach zapnite „Použiť ako rýchlu akciu“ a „Finder“. Potom môžete kliknúť na prezentáciu s klávesom Control a vybrať Rýchle akcie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dejanje Naredi diapozitive dostopne uporabi vse popravke samodejnega načina na predstavitvi, ne da bi odprlo okno, in shrani kopijo poleg izvirnika. Najdete ga v aplikaciji Bližnjice, Siri lahko prosite »Naredi diapozitive dostopne z Accessible Slides« ali ga poiščete v Spotlightu. Če ga želite uporabiti v Finderju, ustvarite bližnjico s tem dejanjem in v njenih podrobnostih vklopite »Uporabi kot hitro dejanje« in »Finder«. Nato lahko kliknete predstavitev s tipko Control in izberete Hitra dejanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åtgärden ”Gör bilder tillgängliga” tillämpar alla korrigeringar från automatiskt läge på en presentation utan att öppna något fönster och sparar kopian bredvid originalet. Du hittar den i appen Genvägar, kan be Siri att ”Göra bilder tillgängliga med Accessible Slides” eller söka efter den i Spotlight. Om du vill använda den i Finder skapar du en genväg med åtgärden och slår på ”Använd som snabbåtgärd” och ”Finder” i genvägens detaljer. Sedan kan du kontrollklicka på en presentation och välja Snabbåtgärder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การทำงาน ทำให้สไลด์เข้าถึงได้ จะใช้การแก้ไขทั้งหมดของโหมดอัตโนมัติกับงานนำเสนอโดยไม่เปิดหน้าต่าง และบันทึกสำเนาไว้ข้างไฟล์ต้นฉบับ ค้นหาได้ในแอปคำสั่งลัด ขอให้ Siri “ทำให้สไลด์เข้าถึงได้ด้วย Accessible Slides” หรือค้นหาใน Spotlight หากต้องการใช้ใน Finder ให้สร้างคำสั่งลัดด้วยการทำงานนี้ แล้วเปิด ใช้เป็นการทำงานด่วน และ Finder ในรายละเอียดของคำสั่งลัด จากนั้นคุณสามารถกด Control ค้างแล้วคลิกงานนำเสนอ และเลือก การทำงานด่วน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytları Erişilebilir Yap eylemi, pencere açmadan bir sunuma Otomatik Mod’un tüm düzeltmelerini uygular ve kopyayı özgün dosyanın yanına kaydeder. Eylemi Kestirmeler uygulamasında bulabilir, Siri’den “Accessible Slides ile slaytları erişilebilir yap” isteyebilir ya da Spotlight’ta arayabilirsiniz. Finder’da kullanmak için bu eylemle bir kestirme oluşturun, ardından kestirmenin ayrıntılarında “Hızlı Eylem Olarak Kullan” ve “Finder” seçeneklerini açın. Sonra bir sunuma Control tuşuyla tıklayıp Hızlı Eylemler’i seçebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дія «Зробити слайди доступними» застосовує до презентації всі виправлення автоматичного режиму, не відкриваючи вікна, і зберігає копію поруч з оригіналом. Знайдіть її в програмі «Швидкі команди», попросіть Siri «Зроби слайди доступними з Accessible Slides» або знайдіть її в Spotlight. Щоб використовувати її у Finder, створіть швидку команду з цією дією та в її відомостях увімкніть «Використовувати як швидку дію» і «Finder». Після цього можна клацнути презентацію, утримуючи Control, і вибрати «Швидкі дії»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tác vụ Làm cho trang chiếu trợ năng áp dụng mọi sửa đổi của Chế độ tự động cho bài thuyết trình mà không mở cửa sổ, và lưu bản sao cạnh tệp gốc. Hãy tìm tác vụ trong ứng dụng Phím tắt, yêu cầu Siri “Làm cho trang chiếu trợ năng bằng Accessible Slides”, hoặc tìm trong Spotlight. Để dùng trong Finder, hãy tạo một phím tắt với tác vụ này, sau đó trong chi tiết phím tắt, bật Sử dụng làm Tác vụ nhanh và Finder. Sau đó bạn có thể Control-bấm vào bài thuyết trình và chọn Tác vụ nhanh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“让幻灯片无障碍”操作无需打开窗口即可对演示文稿应用自动模式的全部修正，并将副本保存在原文件旁边。你可以在“快捷指令” App 中找到它，对 Siri 说“用 Accessible Slides 让幻灯片无障碍”，或在聚焦中搜索它。要在访达中使用，请用此操作创建一个快捷指令，然后在快捷指令详细信息中打开“用作快速操作”和“访达”。之后，你可以按住 Control 键点按演示文稿并选取“快速操作”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「讓投影片無障礙」動作不需打開視窗即可對簡報套用自動模式的所有修正，並將副本儲存在原始檔案旁。你可以在「捷徑」App 中找到它、對 Siri 說「用 Accessible Slides 讓投影片無障礙」，或在 Spotlight 中搜尋它。若要在 Finder 中使用，請用此動作建立捷徑，然後在捷徑詳細資訊中開啟「作為快速動作使用」和「Finder」。之後，你可以按住 Control 鍵並按一下簡報，然後選擇「快速動作」。"
+          }
+        }
+      }
+    },
+    "The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعمل إجراء «جعل الشرائح سهلة الوصول» في الاختصارات وSiri وSpotlight بالطريقة نفسها، على جهاز Mac هذا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’acció «Fes accessibles les diapositives» de Dreceres, Siri i Spotlight funciona igual, en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akce Zpřístupnit snímky ve Zkratkách, Siri a Spotlightu funguje stejně, na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r weithred Gwneud Sleidiau’n Hygyrch yn Shortcuts, Siri a Spotlight yn gweithio yn yr un ffordd, ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Handlingen “Gør dias tilgængelige” i Genveje, Siri og Spotlight virker på samme måde, på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Aktion „Folien barrierefrei machen“ in Kurzbefehle, Siri und Spotlight arbeitet genauso, auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η ενέργεια «Κάνε τις διαφάνειες προσβάσιμες» στις Συντομεύσεις, στη Siri και στο Spotlight λειτουργεί με τον ίδιο τρόπο, σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La acción «Hacer accesibles las diapositivas» de Atajos, Siri y Spotlight funciona igual, en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tee dioista saavutettavia -toiminto Pikakomennoissa, Sirissä ja Spotlightissa toimii samoin, tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’action « Rendre les diapositives accessibles » dans Raccourcis, Siri et Spotlight fonctionne de la même façon, sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הפעולה ״להנגיש שקפים״ בקיצורים, ב‑Siri וב‑Spotlight פועלת באותו אופן, ב‑Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शॉर्टकट, Siri और Spotlight में “स्लाइड को सुलभ बनाएँ” क्रिया भी इसी तरह, इसी Mac पर काम करती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Radnja Učini slajdove pristupačnima u Prečacima, Siriju i Spotlightu radi na isti način, na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Parancsokban, a Siriben és a Spotlightban elérhető „Diák akadálymentesítése” művelet ugyanígy működik, ezen a Macen."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindakan Jadikan Slide Aksesibel di Pintasan, Siri, dan Spotlight bekerja dengan cara yang sama, di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’azione “Rendi accessibili le slide” in Comandi Rapidi, Siri e Spotlight funziona allo stesso modo, su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ショートカット、Siri、Spotlightの「スライドをアクセシブルにする」アクションも、同じようにこのMac上で動作します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "단축어, Siri, Spotlight의 ‘슬라이드를 손쉬운 사용에 맞게 만들기’ 동작도 이 Mac에서 같은 방식으로 작동합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindakan Jadikan Slaid Boleh Diakses dalam Pintasan, Siri dan Spotlight berfungsi dengan cara yang sama, pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Handlingen «Gjør lysbilder tilgjengelige» i Snarveier, Siri og Spotlight virker på samme måte, på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De actie ‘Maak dia’s toegankelijk’ in Opdrachten, Siri en Spotlight werkt op dezelfde manier, op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Czynność „Uczyń slajdy dostępnymi” w Skrótach, Siri i Spotlight działa tak samo, na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ação “Tornar Slides Acessíveis” no Atalhos, na Siri e no Spotlight funciona da mesma forma, neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ação “Tornar diapositivos acessíveis” na app Atalhos, na Siri e no Spotlight funciona da mesma forma, neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acțiunea „Fă diapozitivele accesibile” din Scurtături, Siri și Spotlight funcționează la fel, pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Действие «Сделать слайды доступными» в Быстрых командах, Siri и Spotlight работает так же, на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akcia Sprístupniť snímky v Skratkách, Siri a Spotlighte funguje rovnako, na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dejanje Naredi diapozitive dostopne v Bližnjicah, Siri in Spotlightu deluje enako, na tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åtgärden ”Gör bilder tillgängliga” i Genvägar, Siri och Spotlight fungerar på samma sätt, på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การทำงาน ทำให้สไลด์เข้าถึงได้ ในคำสั่งลัด, Siri และ Spotlight ทำงานแบบเดียวกันบน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kestirmeler, Siri ve Spotlight’taki Slaytları Erişilebilir Yap eylemi de aynı şekilde bu Mac’te çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дія «Зробити слайди доступними» у Швидких командах, Siri та Spotlight працює так само, на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tác vụ Làm cho trang chiếu trợ năng trong Phím tắt, Siri và Spotlight hoạt động theo cách tương tự, trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "快捷指令、Siri 和聚焦中的“让幻灯片无障碍”操作也以同样方式在这台 Mac 上运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「捷徑」、Siri 和 Spotlight 中的「讓投影片無障礙」動作也以相同方式在這台 Mac 上執行。"
+          }
+        }
+      }
+    },
+    "The names of files you open also appear in File › Open Recent and in the app’s Dock menu, as with other Mac apps. To remove them, choose File › Open Recent › Clear Menu." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تظهر أسماء الملفات التي تفتحها أيضًا في ملف › فتح الأحدث وفي قائمة التطبيق في Dock، كما في تطبيقات Mac الأخرى. لإزالتها، اختر ملف › فتح الأحدث › مسح القائمة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els noms dels fitxers que obres també apareixen a Fitxer › Obrir recent i al menú de l’app al Dock, com en altres apps del Mac. Per eliminar-los, tria Fitxer › Obrir recent › Esborrar el menú."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Názvy otevřených souborů se zobrazují také v nabídce Soubor › Otevřít nedávné a v nabídce aplikace v Docku, stejně jako u jiných aplikací pro Mac. Chcete‑li je odstranit, vyberte Soubor › Otevřít nedávné › Vymazat nabídku."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae enwau’r ffeiliau rydych chi’n eu hagor hefyd yn ymddangos yn Ffeil › Agor Diweddar ac yn newislen yr ap yn y Doc, fel gydag apiau Mac eraill. I’w tynnu, dewiswch Ffeil › Agor Diweddar › Clirio’r Ddewislen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navnene på de filer, du åbner, vises også i Arkiv › Åbn seneste og i appens Dock-menu, ligesom i andre Mac-apps. Du fjerner dem ved at vælge Arkiv › Åbn seneste › Ryd menu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Namen geöffneter Dateien erscheinen wie bei anderen Mac-Apps auch unter „Ablage“ › „Benutzte Dokumente“ und im Dock-Menü der App. Zum Entfernen wählen Sie „Ablage“ › „Benutzte Dokumente“ › „Menü löschen“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα ονόματα των αρχείων που ανοίγετε εμφανίζονται επίσης στο Αρχείο › Άνοιγμα πρόσφατου και στο μενού της εφαρμογής στο Dock, όπως και σε άλλες εφαρμογές Mac. Για να τα αφαιρέσετε, επιλέξτε Αρχείο › Άνοιγμα πρόσφατου › Καθαρισμός μενού."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los nombres de los archivos que abres también aparecen en Archivo › Abrir recientes y en el menú de la app en el Dock, como en otras apps del Mac. Para eliminarlos, selecciona Archivo › Abrir recientes › Borrar menú."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avaamiesi tiedostojen nimet näkyvät myös kohdassa Arkisto › Avaa viimeaikainen ja apin Dock-valikossa, kuten muissakin Mac-apeissa. Voit poistaa ne valitsemalla Arkisto › Avaa viimeaikainen › Tyhjennä valikko."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les noms des fichiers que vous ouvrez apparaissent aussi dans Fichier › Ouvrir l’élément récent et dans le menu de l’app dans le Dock, comme pour les autres apps Mac. Pour les supprimer, choisissez Fichier › Ouvrir l’élément récent › Effacer le menu."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שמות הקבצים שפותחים מופיעים גם בקובץ › פתח אחרונים ובתפריט של היישום ב‑Dock, כמו ביישומי Mac אחרים. כדי להסיר אותם, יש לבחור קובץ › פתח אחרונים › נקה תפריט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी खोली गई फ़ाइलों के नाम दूसरे Mac ऐप की तरह फ़ाइल › हालिया खोलें में और Dock में ऐप के मेनू में भी दिखते हैं। उन्हें हटाने के लिए फ़ाइल › हालिया खोलें › मेनू साफ़ करें चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nazivi datoteka koje otvorite pojavljuju se i u Datoteka › Otvori nedavno te u izborniku aplikacije u Docku, kao i kod drugih aplikacija za Mac. Da biste ih uklonili, odaberite Datoteka › Otvori nedavno › Očisti izbornik."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A megnyitott fájlok neve más Mac appokhoz hasonlóan a Fájl › Legutóbbi megnyitása menüben és az app Dock-menüjében is megjelenik. Eltávolításukhoz válassza a Fájl › Legutóbbi megnyitása › Menü törlése lehetőséget."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama file yang Anda buka juga muncul di File › Buka Terbaru dan di menu Dock app, seperti app Mac lainnya. Untuk menghapusnya, pilih File › Buka Terbaru › Bersihkan Menu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I nomi dei file che apri compaiono anche in File › Apri recenti e nel menu dell’app nel Dock, come per le altre app Mac. Per rimuoverli, scegli File › Apri recenti › Cancella menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "開いたファイルの名前は、ほかのMac Appと同様に「ファイル」›「最近使った項目を開く」とDockのAppメニューにも表示されます。削除するには、「ファイル」›「最近使った項目を開く」›「メニューを消去」を選択します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "연 파일의 이름은 다른 Mac 앱과 마찬가지로 파일 › 최근 사용 열기와 Dock의 앱 메뉴에도 나타납니다. 이름을 제거하려면 파일 › 최근 사용 열기 › 메뉴 지우기를 선택하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama fail yang anda buka juga muncul dalam Fail › Buka Terkini dan dalam menu Dock app, seperti app Mac lain. Untuk mengeluarkannya, pilih Fail › Buka Terkini › Kosongkan Menu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navnene på filer du åpner, vises også i Arkiv › Åpne nylig brukte og i appens Dock-meny, som i andre Mac-apper. Du fjerner dem ved å velge Arkiv › Åpne nylig brukte › Tøm menyen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De namen van bestanden die je opent, verschijnen ook in Archief › Open recent en in het Dock-menu van de app, net als bij andere Mac-apps. Kies Archief › Open recent › Wis menu om ze te verwijderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nazwy otwieranych plików pojawiają się też w menu Plik › Otwórz ostatnie oraz w menu aplikacji w Docku, tak jak w innych aplikacjach na Maca. Aby je usunąć, wybierz Plik › Otwórz ostatnie › Wymaż menu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os nomes dos arquivos que você abre também aparecem em Arquivo › Abrir Recente e no menu do app no Dock, como em outros apps do Mac. Para removê-los, escolha Arquivo › Abrir Recente › Limpar Menu."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os nomes dos ficheiros que abre também aparecem em Ficheiro › Abrir recente e no menu da app na Dock, como noutras apps do Mac. Para os remover, escolha Ficheiro › Abrir recente › Limpar menu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numele fișierelor pe care le deschizi apar și în Fișier › Deschide recente și în meniul aplicației din Dock, ca la alte aplicații Mac. Ca să le elimini, alege Fișier › Deschide recente › Golește meniul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Названия открытых файлов также появляются в меню «Файл» › «Открыть недавние» и в меню приложения в Dock, как у других приложений для Mac. Чтобы удалить их, выберите «Файл» › «Открыть недавние» › «Очистить меню»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Názvy otvorených súborov sa zobrazujú aj v menu Súbor › Otvoriť nedávne a v menu aplikácie v Docku, rovnako ako pri iných aplikáciách pre Mac. Ak ich chcete odstrániť, vyberte Súbor › Otvoriť nedávne › Vymazať menu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imena datotek, ki jih odprete, so prikazana tudi v Datoteka › Odpri nedavno in v meniju aplikacije v Docku, tako kot pri drugih aplikacijah za Mac. Če jih želite odstraniti, izberite Datoteka › Odpri nedavno › Počisti meni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Namnen på filer du öppnar visas också i Arkiv › Öppna senaste och i appens Dock-meny, precis som i andra Mac-appar. Ta bort dem genom att välja Arkiv › Öppna senaste › Rensa menyn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ชื่อไฟล์ที่คุณเปิดจะแสดงใน ไฟล์ › เปิดรายการล่าสุด และในเมนูของแอปบน Dock ด้วย เช่นเดียวกับแอป Mac อื่นๆ หากต้องการลบ ให้เลือก ไฟล์ › เปิดรายการล่าสุด › ล้างเมนู"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Açtığınız dosyaların adları, diğer Mac uygulamalarında olduğu gibi Dosya › Son Kullanılanı Aç menüsünde ve uygulamanın Dock menüsünde de görünür. Bunları kaldırmak için Dosya › Son Kullanılanı Aç › Menüyü Temizle’yi seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Назви відкритих файлів також з’являються в меню «Файл» › «Відкрити недавні» та в меню програми на Dock, як і в інших програмах для Mac. Щоб вилучити їх, виберіть «Файл» › «Відкрити недавні» › «Очистити меню»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tên các tệp bạn mở cũng xuất hiện trong Tệp › Mở gần đây và trong menu của ứng dụng trên Dock, giống như các ứng dụng Mac khác. Để xóa chúng, hãy chọn Tệp › Mở gần đây › Xóa menu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "与其他 Mac App 一样，你打开过的文件名也会显示在“文件”›“打开最近使用”和程序坞中本 App 的菜单里。要移除它们，请选取“文件”›“打开最近使用”›“清除菜单”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "與其他 Mac App 一樣，你打開過的檔案名稱也會顯示在「檔案」›「打開最近使用過的項目」和 Dock 中本 App 的選單裡。若要移除，請選擇「檔案」›「打開最近使用過的項目」›「清除選單」。"
+          }
+        }
+      }
+    },
+    "This Mac is using Apple Intelligence." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يستخدم جهاز Mac هذا Apple Intelligence."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aquest Mac fa servir Apple Intelligence."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento Mac používá Apple Intelligence."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r Mac hwn yn defnyddio Apple Intelligence."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne Mac bruger Apple Intelligence."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Mac verwendet Apple Intelligence."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτό το Mac χρησιμοποιεί την Apple Intelligence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac usa Apple Intelligence."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tämä Mac käyttää Apple Intelligencea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce Mac utilise Apple Intelligence."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ה‑Mac הזה משתמש ב‑Apple Intelligence."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह Mac Apple Intelligence का उपयोग कर रहा है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj Mac koristi Apple Intelligence."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a Mac az Apple Intelligence-t használja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac ini menggunakan Apple Intelligence."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo Mac usa Apple Intelligence."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacはApple Intelligenceを使用しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac은 Apple Intelligence를 사용하고 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac ini menggunakan Apple Intelligence."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne Macen bruker Apple Intelligence."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deze Mac gebruikt Apple Intelligence."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten Mac używa Apple Intelligence."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac está usando a Apple Intelligence."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac está a usar o Apple Intelligence."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest Mac folosește Apple Intelligence."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Этот Mac использует Apple Intelligence."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento Mac používa Apple Intelligence."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta Mac uporablja Apple Intelligence."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den här datorn använder Apple Intelligence."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac เครื่องนี้กำลังใช้ Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac, Apple Intelligence kullanıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей Mac використовує Apple Intelligence."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Máy Mac này đang dùng Apple Intelligence."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这台 Mac 正在使用 Apple 智能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這台 Mac 正在使用 Apple Intelligence。"
+          }
+        }
+      }
+    },
+    "This Mac is using the Vision framework." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يستخدم جهاز Mac هذا إطار Vision."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aquest Mac fa servir el framework Vision."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento Mac používá framework Vision."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r Mac hwn yn defnyddio fframwaith Vision."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne Mac bruger Vision-frameworket."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Mac verwendet das Vision-Framework."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτό το Mac χρησιμοποιεί το πλαίσιο Vision."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac usa el framework Vision."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tämä Mac käyttää Vision-kehystä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce Mac utilise le framework Vision."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ה‑Mac הזה משתמש במסגרת Vision."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह Mac Vision फ़्रेमवर्क का उपयोग कर रहा है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj Mac koristi okvir Vision."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a Mac a Vision keretrendszert használja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac ini menggunakan framework Vision."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo Mac usa il framework Vision."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacはVisionフレームワークを使用しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac은 Vision 프레임워크를 사용하고 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac ini menggunakan rangka kerja Vision."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne Macen bruker Vision-rammeverket."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deze Mac gebruikt het Vision-framework."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten Mac używa frameworku Vision."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac está usando o framework Vision."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este Mac está a usar o framework Vision."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest Mac folosește framework-ul Vision."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Этот Mac использует фреймворк Vision."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento Mac používa framework Vision."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta Mac uporablja ogrodje Vision."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den här datorn använder Vision-ramverket."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac เครื่องนี้กำลังใช้เฟรมเวิร์ก Vision"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac, Vision çerçevesini kullanıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей Mac використовує фреймворк Vision."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Máy Mac này đang dùng framework Vision."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这台 Mac 正在使用 Vision 框架。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這台 Mac 正在使用 Vision 框架。"
           }
         }
       }

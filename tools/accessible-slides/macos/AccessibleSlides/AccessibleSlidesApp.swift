@@ -57,6 +57,16 @@ struct AccessibleSlidesApp: App {
                     Label("Open…", systemImage: "folder")
                 }
                 .keyboardShortcut("o")
+                // The same list as the Dock menu. File names are shown as
+                // they are, not translated.
+                Menu("Open Recent") {
+                    ForEach(model.recentDocuments, id: \.self) { url in
+                        Button(url.lastPathComponent) { model.open(url) }
+                    }
+                    if !model.recentDocuments.isEmpty { Divider() }
+                    Button("Clear Menu") { model.clearRecents() }
+                        .disabled(model.recentDocuments.isEmpty && model.recents.isEmpty)
+                }
                 Button { model.closeFile() } label: {
                     Label("Close File", systemImage: "xmark")
                 }

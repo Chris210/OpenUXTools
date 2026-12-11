@@ -5,7 +5,6 @@
 // copy, which is saved next to the original. Everything runs on this Mac.
 
 import AppIntents
-import UniformTypeIdentifiers
 
 struct MakeSlidesAccessibleIntent: AppIntent {
     static let title: LocalizedStringResource = "Make Slides Accessible"
@@ -19,22 +18,21 @@ struct MakeSlidesAccessibleIntent: AppIntent {
     @Parameter(
         title: "Presentation",
         description: "A PowerPoint, Keynote, OpenDocument or WPS presentation.",
-        supportedContentTypes: MakeSlidesAccessibleIntent.fileTypes
+        supportedTypeIdentifiers: MakeSlidesAccessibleIntent.fileTypes
     )
     var presentation: IntentFile
 
     /// The same presentation types the app opens. PDFs are left out: they have
-    /// lost the structure the fixes need.
-    static let fileTypes: [UTType] = {
-        var types: [UTType] = []
-        for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation"] {
-            if let type = UTType(identifier) { types.append(type) }
-        }
-        for ext in ["pptx", "ppt", "key", "odp", "dps", "dpt"] {
-            if let type = UTType(filenameExtension: ext), !types.contains(type) { types.append(type) }
-        }
-        return types
-    }()
+    /// lost the structure the fixes need. (Type identifiers, not UTTypes, so
+    /// that the action also works on macOS 14.) WPS files (.dps, .dpt) are
+    /// covered by the general presentation type.
+    static let fileTypes: [String] = [
+        "org.openxmlformats.presentationml.presentation",
+        "com.microsoft.powerpoint.ppt",
+        "com.apple.keynote.key",
+        "org.oasis-open.opendocument.presentation",
+        "public.presentation",
+    ]
 
     static var parameterSummary: some ParameterSummary {
         Summary("Make \(\.$presentation) accessible")

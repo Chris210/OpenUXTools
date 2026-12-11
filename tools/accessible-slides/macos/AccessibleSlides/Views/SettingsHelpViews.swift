@@ -145,6 +145,7 @@ struct PrivacySheet: View {
                     paragraph("Nothing is used to train AI. Alt text suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from Apple’s Vision framework. Both run on this Mac. The app never uses Apple’s Private Cloud Compute.")
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
                     paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
+                    paragraph("The names of files you open also appear in File › Open Recent and in the app’s Dock menu, as with other Mac apps. To remove them, choose File › Open Recent › Clear Menu.")
                     paragraph("Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")
                     Text("Check for yourself")
                         .ouxFont(.bodyLarge, weight: .bold)
