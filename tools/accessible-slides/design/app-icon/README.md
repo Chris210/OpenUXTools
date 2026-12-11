@@ -14,6 +14,7 @@ Licence: designs and images CC BY 4.0 ([LICENSE-DOCS](../../../../LICENSE-DOCS))
 
 - `overview.png`: each direction large, light and dark.
 - `sizes-true-pixels.png`: 128, 64, 32 and 16 px at real pixel size, light and dark.
+- `dock-*.png`: each option in a mock macOS desktop and Dock, light and dark. The other Dock apps are neutral placeholders, not real apps.
 - `<direction>/light` and `<direction>/dark`: one SVG per layer, 1024 x 1024, unmasked, for Icon Composer.
 - `<direction>/preview-*.svg`: flattened previews with the background gradient. Not for import.
 
