@@ -100,7 +100,6 @@ struct ModeSwitch: View {
 
 struct Sidebar: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openWindow) private var openWindow
     @State private var showPrivacy = false
 
     private var logo: some View {
@@ -168,25 +167,10 @@ struct Sidebar: View {
             .accessibilityHint(Text("Shows how your slides are kept private"))
             .help(Text("How your slides are kept private"))
             .sheet(isPresented: $showPrivacy) { PrivacySheet() }
-
-            SettingsLink {
-                Label("Settings…", systemImage: "gear")
-                    .ouxFont(.body, weight: .semibold)
-                    .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            // Same place on every screen (WCAG 2.2 SC 3.2.6 Consistent Help).
-            Button {
-                openWindow(id: "help")
-            } label: {
-                Label("Help and Sources", systemImage: "questionmark.circle")
-                    .ouxFont(.body, weight: .semibold)
-                    .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
+            // Settings and Help are in the menu bar only (Chris's choice):
+            // Accessible Slides > Settings… (⌘,) and Help > Accessible Slides
+            // Help (⌘?). The Help menu is in the same place on every screen
+            // (WCAG 2.2 SC 3.2.6 Consistent Help).
         }
         .padding(OUX.space3)
     }

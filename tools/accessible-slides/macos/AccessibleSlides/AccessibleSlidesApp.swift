@@ -38,6 +38,9 @@ struct AccessibleSlidesApp: App {
                 .onAppear { appDelegate.openFile = { url in model.open(url) } }
         }
         .defaultSize(width: 1200, height: 860)
+        // No title text in the toolbar (Chris's choice). The window keeps its
+        // title, so VoiceOver and the Window menu still name it.
+        .windowToolbarStyle(.unified(showsTitle: false))
         // Icons on a few key commands only, as the HIG asks ("sparingly and
         // with purpose"); the text label is still what VoiceOver reads.
         // Settings… is the system's own item (from the Settings scene, with
