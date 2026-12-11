@@ -46,7 +46,7 @@ The export saves, next to the original:
 | Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
-| Alternative text | 1.1.1 | Suggests alt text (on this Mac, using Apple's Vision framework) for you to check; marks decorative images |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple Intelligence's on-device model on macOS 27, otherwise Apple's Vision framework) for you to check; marks decorative images |
 | Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden |
 | Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
@@ -62,6 +62,12 @@ The export saves, next to the original:
 Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger text (default 24 pt), line spacing 1.5, left-aligned text, bold instead of italics and underlining, no continuous capitals, soft off-white background, plain backgrounds behind text, reduce motion, busy-slide flag (default 40 words, off by default) and "Slide 3 of 24" numbers (off by default).
 
 The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
+
+## Shortcuts, Siri, Spotlight and Finder
+
+The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Suggested alt text and titles are marked for review, as in the app.
+
+Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
 ## Known limits of this beta
 
@@ -90,7 +96,7 @@ The checks and fixes live in one TypeScript engine. The Mac app runs it inside J
 
 **Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. CI checks that.
 
-Dependencies (all MIT, compatible with GPL 3.0): [fflate](https://github.com/101arrowz/fflate) for ZIP files and [@xmldom/xmldom](https://github.com/xmldom/xmldom) for XML. The Mac app uses only Apple frameworks (SwiftUI, JavaScriptCore, Vision, Quick Look).
+Dependencies (all MIT, compatible with GPL 3.0): [fflate](https://github.com/101arrowz/fflate) for ZIP files and [@xmldom/xmldom](https://github.com/xmldom/xmldom) for XML. The Mac app uses only Apple frameworks (SwiftUI, JavaScriptCore, Vision, Quick Look, App Intents, and Foundation Models on macOS 27).
 
 ### Changing the engine
 

@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Automatic mode with no window: used by the Make Slides Accessible action in
+// Shortcuts, Siri, Spotlight and Finder Quick Actions. It applies every fix,
+// writes suggested alt text and slide titles marked "needs your review", and
+// saves the accessible copy next to the original in the same format that
+// Automatic mode uses. The original is never changed. Nothing leaves the Mac.
+
+import Foundation
+
+enum AutomaticPipeline {
+    struct Output {
+        let file: URL
+        let changes: Int
+        let needsReview: Int
+    }
+
+    struct Failure: LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
+
+    /// Makes an accessible copy of the presentation at `url`.
+    @MainActor
+    static func makeAccessible(_ url: URL) async throws -> Output {
+        let name = url.lastPathComponent
+        let ext = url.pathExtension.lowercased()
+
+        // 1. Get a .pptx to work on, converting other formats on this Mac.
+        let pptxURL: URL
+        switch ext {
+        case "pptx":
+            pptxURL = url
+        case "key":
+            pptxURL = try await KeynoteConverter.convertToPowerPoint(url)
+        case "ppt", "odp", "dps", "dpt":
+            pptxURL = try await OfficeConverter.convertToPowerPoint(url)
+        case "pdf":
+            throw Failure(message: String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
+        default:
+            throw Failure(message: String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
+        }
+
+        let read = await Task.detached(priority: .userInitiated) { () -> Data? in
+            var data: Data?
+            var coordinationError: NSError?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: pptxURL, options: [], error: &coordinationError) { readable in
+                data = try? Data(contentsOf: readable)
+            }
+            return data ?? (try? Data(contentsOf: pptxURL))
+        }.value
+        guard let data = read else {
+            throw Failure(message: String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+        }
+        let signature = [UInt8](data.prefix(4))
+        if signature == [0xD0, 0xCF, 0x11, 0xE0] {
+            throw Failure(message: String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
+        }
+        guard signature == [0x50, 0x4B, 0x03, 0x04] else {
+            throw Failure(message: String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
+        }
+
+        // 2. Every fix on, as in Automatic mode, with the person's own settings.
+        let catalogue = try await Engine.shared.catalogue()
+        var enabled: [String: Bool] = [:]
+        for check in catalogue.checks { enabled[check.id] = true }
+        var settings = EngineSettings.defaults
+        if let stored = UserDefaults.standard.data(forKey: "settings"),
+           let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
+            settings = value
+        }
+        var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
+                                 altText: [:], titles: [:], commentDate: commentDate())
+
+        // 3. Check, then suggest titles and alt text (all unreviewed).
+        let analysis = try await Engine.shared.analyse(data, options: options)
+        for title in analysis.titles {
+            options.titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false)
+        }
+        let images = analysis.images.filter(\.needsAltText)
+        let media = (try? await Engine.shared.media(data, paths: images.compactMap(\.mediaPath))) ?? [:]
+        for image in images {
+            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
+            if let text { options.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+        }
+
+        // 4. Apply and save next to the original.
+        let format = AppModel.automaticFormat(for: url)
+        let outputName = AppModel.defaultOutputName(for: url, format: format)
+        let pptxName = AppModel.baseName(outputName) + ".pptx"
+        let result = try await Engine.shared.apply(data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
+        guard let fixed = result.fileData else {
+            let detail = String(localized: "The fixed file was empty.")
+            throw Failure(message: String(localized: "The accessible copy could not be saved: \(detail)"))
+        }
+        let destination = AppModel.unusedURL(url.deletingLastPathComponent().appendingPathComponent(outputName))
+        if format.needsKeynote || format.needsLibreOffice {
+            let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
+            try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: work) }
+            let pptx = work.appendingPathComponent(pptxName)
+            try fixed.write(to: pptx, options: .atomic)
+            let converted = format.needsKeynote
+                ? try await KeynoteConverter.convertToKeynote(pptx)
+                : try await OfficeConverter.convert(pptx, to: format)
+            try FileManager.default.moveItem(at: converted, to: destination)
+        } else {
+            try fixed.write(to: destination, options: .atomic)
+        }
+        return Output(file: destination, changes: result.counts.changesApplied, needsReview: result.counts.needsReview)
+    }
+
+    private static func commentDate() -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+        return formatter.string(from: Date())
+    }
+}

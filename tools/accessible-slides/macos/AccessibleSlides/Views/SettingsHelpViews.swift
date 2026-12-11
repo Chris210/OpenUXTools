@@ -80,6 +80,8 @@ struct HelpView: View {
                 section(String(localized: "Automatic Mode and Pro Mode"), String(localized: "Automatic Mode applies every change for you. Pro Mode lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice."))
                 section(String(localized: "What automatic checks cannot do"), String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles written by the app are marked as unreviewed until you check them. Charts, video and links are listed for you to check."))
                 section(String(localized: "Keynote and OpenDocument"), String(localized: "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it."))
+                section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with Accessible Slides”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
+                section(String(localized: "Alt text suggestions"), String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))"))
                 VStack(alignment: .leading, spacing: OUX.space2) {
                     Text("Saving as PDF or ODP").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     Text("PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))")
@@ -121,7 +123,8 @@ struct HelpView: View {
 
 /// Explains, in plain language, how slides are kept private. Every claim
 /// here must stay true of the code: no networking, no accounts, no
-/// analytics, alt text suggestions from Apple's on-device Vision framework.
+/// analytics, alt text suggestions from Apple Intelligence's on-device model
+/// or Apple's Vision framework, both on this Mac.
 struct PrivacySheet: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -139,7 +142,8 @@ struct PrivacySheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: OUX.space4) {
                     paragraph("Accessible Slides checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics.")
-                    paragraph("Nothing is used to train AI. Alt text suggestions come from Apple’s Vision framework, which runs on this Mac.")
+                    paragraph("Nothing is used to train AI. Alt text suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from Apple’s Vision framework. Both run on this Mac. The app never uses Apple’s Private Cloud Compute.")
+                    paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
                     paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
                     paragraph("Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")
                     Text("Check for yourself")
