@@ -110,6 +110,8 @@ UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The M
 
 Colours on the Mac are macOS system colours, not the shared Open UX Tools palette, so the app follows light and dark mode, your accent colour, Increase Contrast and Reduce Transparency. Where a system colour would fall below WCAG 2.2 AA contrast (for example grey secondary text, or white text on a light accent colour), the app darkens or lightens that colour just enough to pass. The page background is the standard macOS grey or white, not the cream background the British Dyslexia Association suggests; if you prefer a tinted background, macOS can add a colour filter (System Settings › Accessibility › Display › Colour Filters › Colour Tint).
 
+The app icon is an Icon Composer file (`macos/AccessibleSlides/AppIcon.icon`): a slide card split diagonally into a dark part and a light part, with three text lines on top, on a blue background (dark grey in dark mode). macOS draws the shadows, glass edges and the clear and tinted versions, and Xcode makes the images older versions of macOS need. The main window shows no app name or logo; the window title is still there for VoiceOver. The icon design is licensed CC BY 4.0.
+
 ## Sources
 
 Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.

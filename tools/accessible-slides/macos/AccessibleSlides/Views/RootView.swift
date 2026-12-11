@@ -73,16 +73,6 @@ struct RootView: View {
                 ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
                 : "Pro Mode lets you check each change before you export. Your file stays open and the original is not changed.")
         }
-        .confirmationDialog(
-            "Go back to the start?",
-            isPresented: $model.confirmingGoHome,
-            titleVisibility: .visible
-        ) {
-            Button("Close File and Go to Start") { model.closeFile() }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This closes \(model.fileURL?.lastPathComponent ?? String(localized: "the file")). Your original file is not changed, and nothing you have not exported is saved.")
-        }
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)
         }
@@ -112,46 +102,8 @@ struct Sidebar: View {
     @Environment(AppModel.self) private var model
     @State private var showPrivacy = false
 
-    private var logo: some View {
-        HStack(spacing: OUX.space3) {
-            // Goes grey with the traffic lights when the window is not in use.
-            WindowActive { active in
-                Text("Aa")
-                    .ouxFont(.bodyLarge, weight: .bold)
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(active ? OUX.accentFill : OUX.inactiveFill))
-            }
-            .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Accessible Slides").ouxFont(.body, weight: .bold)
-                Text("(beta)").ouxFont(.small).foregroundStyle(OUX.textMuted)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
-        .contentShape(Rectangle())
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            // On the start page the logo is just a heading: there is nowhere
-            // to go back to, so it neither presses nor reads as a button.
-            if model.fileURL == nil {
-                logo
-                    .padding(.bottom, OUX.space5)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Accessible Slides (beta)")
-            } else {
-                Button(action: model.requestGoHome) { logo }
-                    .buttonStyle(.plain)
-                    .padding(.bottom, OUX.space5)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Accessible Slides (beta)")
-                    .accessibilityHint("Goes back to the start page.")
-                    .accessibilityAddTraits(.isButton)
-                    .help("Go back to the start page")
-            }
-
             if model.mode == .pro {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
                     .accessibilityAddTraits(.isHeader)

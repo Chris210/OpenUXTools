@@ -87,8 +87,6 @@ final class AppModel {
     var pendingMode: Mode?
     /// Changes when a mode switch is cancelled, so the Mode control redraws on the current mode.
     var modeControlVersion = 0
-    /// True while asking whether to close the open file and go back to the start.
-    var confirmingGoHome = false
 
     // MARK: The open file
 
@@ -351,12 +349,6 @@ final class AppModel {
     private func fail(_ message: String) {
         errorMessage = message
         announce(message)
-    }
-
-    /// The logo and app name go back to the start page. With a file open,
-    /// ask first, because going back closes it.
-    func requestGoHome() {
-        if fileURL != nil { confirmingGoHome = true } else { closeFile() }
     }
 
     func closeFile() {

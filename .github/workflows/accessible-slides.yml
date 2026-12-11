@@ -48,6 +48,12 @@ jobs:
           -destination 'platform=macOS'
           CODE_SIGNING_ALLOWED=NO
           build
+      - name: Check the app icon was built
+        run: |
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/AccessibleSlides.app' -maxdepth 6 | head -1)
+          ls "$app/Contents/Resources"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"
+          test -f "$app/Contents/Resources/AppIcon.icns"
       - name: Export interface strings for translation
         run: >
           xcodebuild -exportLocalizations

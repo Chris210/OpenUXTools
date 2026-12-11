@@ -1,0 +1,148 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.30196,0.56078,0.96078,1.00000",
+          "srgb:0.16863,0.40784,0.87843,1.00000"
+        ],
+        "orientation" : {
+          "start" : {
+            "x" : 0.5,
+            "y" : 0
+          },
+          "stop" : {
+            "x" : 0.5,
+            "y" : 1
+          }
+        }
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.12157,0.13333,0.15686,1.00000",
+          "srgb:0.05490,0.06275,0.07451,1.00000"
+        ],
+        "orientation" : {
+          "start" : {
+            "x" : 0.5,
+            "y" : 0
+          },
+          "stop" : {
+            "x" : 0.5,
+            "y" : 1
+          }
+        }
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "name" : "Text",
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "4-text-on-light.svg",
+          "name" : "4-text-on-light",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.11373,0.34118,0.78824,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.07059,0.18824,0.43137,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "glass" : false,
+          "image-name" : "3-text-on-dark.svg",
+          "name" : "3-text-on-dark",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    },
+    {
+      "name" : "Card",
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "2-card-light-part.svg",
+          "name" : "2-card-light-part",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.89020,0.90980,0.94118,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "glass" : false,
+          "image-name" : "1-card-dark-part.svg",
+          "name" : "1-card-dark-part",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.06275,0.07843,0.11373,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.16471,0.41961,0.94118,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.8
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}
