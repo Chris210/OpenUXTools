@@ -21,6 +21,13 @@ The diagonal contrast idea now lives on the card. The blue field keeps the outli
 
 Dark appearance: a dark neutral background with a coloured foreground, as Apple's dark icons have. The card's dark part turns brand blue so it stays visible.
 
+## Update, 11 December 2026 (evening)
+
+Chris asked for equal line heights and more drop shadow.
+
+- All three text lines are now 76 px tall at 1024 px, evenly spaced.
+- **Shadow is not drawn into the layer files.** Apple says to "let the system handle blurring and other visual effects… there's no need to include… drop shadows between layers", and in 2026 Apple gave its shadows "a bit more definition around the edges" (WWDC 8012). In Icon Composer, turn Shadow on for the card group and the text group, and raise it until it matches \`overview.png\`. The previews fake roughly the look we want.
+
 ## Layers (back to front)
 
 Background: Icon Composer gradient (light #4D8FF5 to #2B68E0; dark #1F2228 to #0E1013).

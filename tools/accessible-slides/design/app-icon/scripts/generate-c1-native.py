@@ -17,7 +17,7 @@ def lg(i, a, b, x2=0, y2=1, o0=1, o1=1):
 CARD = (128, 244, 768, 536, 104)
 DARKCUT = '60,160 631,160 393,864 60,864'   # left of the diagonal (618,200)-(406,824)
 LIGHTCUT = '631,160 980,160 980,864 393,864'
-BARS = [(216, 348, 488, 96, 48), (216, 488, 424, 68, 34), (216, 600, 336, 68, 34)]
+BARS = [(216, 358, 488, 76, 38), (216, 474, 424, 76, 38), (216, 590, 336, 76, 38)]   # equal heights
 
 PAL = {
  'light': dict(bg=('#4D8FF5', '#2B68E0'), card_dark='#10141D', card_light='#FFFFFF',
@@ -42,10 +42,10 @@ def preview(p, native):
     if native:
         d += (lg('rimT', '#FFFFFF', '#FFFFFF', 0, 1, 0.9, 0) + lg('rimB', '#000000', '#000000', 0, 1, 0, 0.35) +
               '<filter id="sh" x="-20%" y="-20%" width="140%" height="160%">'
-              '<feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.30"/>'
-              '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/></filter>'
+              '<feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity="0.40"/>'
+              '<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.28"/></filter>'
               '<filter id="shs" x="-10%" y="-40%" width="120%" height="200%">'
-              '<feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.22"/></filter>')
+              '<feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity="0.32"/></filter>')
     d += f'</defs><rect width="1024" height="1024" fill="url(#bg)"/>'
     f = ' filter="url(#sh)"' if native else ''
     d += f'<g{f}><g clip-path="url(#a)">{card(p["card_dark"])}</g><g clip-path="url(#b)">{card(p["card_light"])}</g></g>'
