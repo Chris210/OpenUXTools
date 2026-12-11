@@ -91,5 +91,11 @@ private struct HelpCommand: View {
             Label("Accessible Slides Help", systemImage: "questionmark.circle")
         }
             .keyboardShortcut("?")
+        Divider()
+        // Opens a new email in the person's own mail app. The app itself
+        // sends nothing; the person decides whether to send it.
+        Button { AppInfo.provideFeedback() } label: {
+            Label("Provide Feedback…", systemImage: "envelope")
+        }
     }
 }
