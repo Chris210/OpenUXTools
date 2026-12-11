@@ -1,0 +1,26 @@
+{
+  "light": {
+    "bg": [
+      "#2C6BD0",
+      "#1A4A99"
+    ],
+    "paper": "#FFFFFF",
+    "ink": "#1F56A8",
+    "back": "#FFC940",
+    "dark": "#14181F",
+    "light": "#FFFFFF",
+    "ring": "#FFC940"
+  },
+  "dark": {
+    "bg": [
+      "#1D3A6B",
+      "#0E1D38"
+    ],
+    "paper": "#DCE3EE",
+    "ink": "#1F56A8",
+    "back": "#E0952B",
+    "dark": "#0B0D11",
+    "light": "#DCE3EE",
+    "ring": "#F0B429"
+  }
+}
