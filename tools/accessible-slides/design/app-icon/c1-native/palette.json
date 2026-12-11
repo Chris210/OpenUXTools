@@ -1,0 +1,22 @@
+{
+  "light": {
+    "bg": [
+      "#4D8FF5",
+      "#2B68E0"
+    ],
+    "card_dark": "#10141D",
+    "card_light": "#FFFFFF",
+    "on_dark": "#FFFFFF",
+    "on_light": "#1D57C9"
+  },
+  "dark": {
+    "bg": [
+      "#1F2228",
+      "#0E1013"
+    ],
+    "card_dark": "#2A6BF0",
+    "card_light": "#E3E8F0",
+    "on_dark": "#FFFFFF",
+    "on_light": "#12306E"
+  }
+}
