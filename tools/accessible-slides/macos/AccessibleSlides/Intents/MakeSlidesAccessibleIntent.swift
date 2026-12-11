@@ -18,21 +18,19 @@ struct MakeSlidesAccessibleIntent: AppIntent {
     @Parameter(
         title: "Presentation",
         description: "A PowerPoint, Keynote, OpenDocument or WPS presentation.",
-        supportedTypeIdentifiers: MakeSlidesAccessibleIntent.fileTypes
+        // The presentation types the app opens, as a literal list (App Intents
+        // needs a constant). PDFs are left out: they have lost the structure
+        // the fixes need. WPS files are covered by public.presentation.
+        // Type identifiers, not UTTypes, so the action also works on macOS 14.
+        supportedTypeIdentifiers: [
+            "org.openxmlformats.presentationml.presentation",
+            "com.microsoft.powerpoint.ppt",
+            "com.apple.keynote.key",
+            "org.oasis-open.opendocument.presentation",
+            "public.presentation",
+        ]
     )
     var presentation: IntentFile
-
-    /// The same presentation types the app opens. PDFs are left out: they have
-    /// lost the structure the fixes need. (Type identifiers, not UTTypes, so
-    /// that the action also works on macOS 14.) WPS files (.dps, .dpt) are
-    /// covered by the general presentation type.
-    static let fileTypes: [String] = [
-        "org.openxmlformats.presentationml.presentation",
-        "com.microsoft.powerpoint.ppt",
-        "com.apple.keynote.key",
-        "org.oasis-open.opendocument.presentation",
-        "public.presentation",
-    ]
 
     static var parameterSummary: some ParameterSummary {
         Summary("Make \(\.$presentation) accessible")
