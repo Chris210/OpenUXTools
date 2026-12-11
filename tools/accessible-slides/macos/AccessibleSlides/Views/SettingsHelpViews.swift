@@ -116,3 +116,61 @@ struct HelpView: View {
         }
     }
 }
+
+// MARK: - Privacy
+
+/// Explains, in plain language, how slides are kept private. Every claim
+/// here must stay true of the code: no networking, no accounts, no
+/// analytics, alt text suggestions from Apple's on-device Vision framework.
+struct PrivacySheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space4) {
+            HStack(spacing: OUX.space3) {
+                Image(systemName: "lock.shield")
+                    .font(.system(size: 32))
+                    .foregroundStyle(OUX.accentText)
+                    .accessibilityHidden(true)
+                Text("Your slides stay private")
+                    .ouxFont(.heading)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: OUX.space4) {
+                    paragraph("Accessible Slides checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics.")
+                    paragraph("Nothing is used to train AI. Alt text suggestions come from Apple’s Vision framework, which runs on this Mac.")
+                    paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
+                    paragraph("Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")
+                    Text("Check for yourself")
+                        .ouxFont(.bodyLarge, weight: .bold)
+                        .accessibilityAddTraits(.isHeader)
+                    paragraph("Accessible Slides is free and open source under the GNU General Public License version 3.0 (GPL 3.0). Anyone can read and inspect the code to confirm that it works as described here.")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            HStack(spacing: OUX.space3) {
+                Link(destination: AppInfo.sourceCode) {
+                    Text("View the Source Code")
+                }
+                .accessibilityHint(Text("Opens the project on GitHub in your web browser"))
+                Spacer()
+                Button("Done") { dismiss() }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
+            }
+            .controlSize(.large)
+        }
+        .padding(OUX.space6)
+        .frame(width: 560)
+        .frame(minHeight: 480, idealHeight: 560)
+    }
+
+    private func paragraph(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .ouxFont(.body)
+            .foregroundStyle(OUX.text)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}

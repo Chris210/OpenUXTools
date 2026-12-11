@@ -7287,6 +7287,434 @@
         }
       }
     },
+    "Accessible Slides checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفحص Accessible Slides عرضك التقديمي ويصلحه على جهاز Mac هذا. لا يحتوي على أي ميزات إنترنت. لا يرفع شرائحك ولا يشاركها ولا يحتفظ بها في أي مكان آخر، ولا توجد فيه حسابات أو تتبّع أو تحليلات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides revisa i corregeix la teva presentació en aquest Mac. No té cap funció d’internet. No penja, no comparteix ni desa les teves diapositives enlloc més, i no té comptes, seguiment ni analítiques."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kontroluje a opravuje vaši prezentaci na tomto Macu. Nemá žádné internetové funkce. Vaše snímky nikam nenahrává, nesdílí ani je neuchovává jinde a nemá žádné účty, sledování ani analytiku."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Accessible Slides yn gwirio ac yn trwsio’ch cyflwyniad ar y Mac hwn. Does ganddo ddim nodweddion rhyngrwyd. Dydy e ddim yn uwchlwytho, yn rhannu nac yn cadw’ch sleidiau yn unman arall, a does ganddo ddim cyfrifon, tracio na dadansoddeg."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kontrollerer og retter din præsentation på denne Mac. Appen har ingen internetfunktioner. Den uploader, deler eller gemmer ikke dine slides andre steder, og den har ingen konti, sporing eller analyser."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides prüft und korrigiert Ihre Präsentation auf diesem Mac. Die App hat keine Internetfunktionen. Sie lädt Ihre Folien nicht hoch, teilt sie nicht und speichert sie nirgendwo anders. Es gibt keine Konten, kein Tracking und keine Analysen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Accessible Slides ελέγχει και διορθώνει την παρουσίασή σας σε αυτό το Mac. Δεν έχει λειτουργίες διαδικτύου. Δεν ανεβάζει, δεν μοιράζεται και δεν φυλάσσει τις διαφάνειές σας πουθενά αλλού, και δεν έχει λογαριασμούς, παρακολούθηση ή αναλύσεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides revisa y corrige tu presentación en este Mac. No tiene funciones de internet. No sube, comparte ni guarda tus diapositivas en ningún otro sitio, y no tiene cuentas, seguimiento ni analíticas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides tarkistaa ja korjaa esityksesi tällä Macilla. Sovelluksessa ei ole internet-toimintoja. Se ei lähetä, jaa eikä säilytä diojasi missään muualla, eikä siinä ole tilejä, seurantaa tai analytiikkaa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides vérifie et corrige votre présentation sur ce Mac. L’app n’a aucune fonction Internet. Elle n’envoie pas vos diapositives, ne les partage pas et ne les conserve nulle part ailleurs. Elle n’a ni compte, ni suivi, ni statistiques."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides בודקת ומתקנת את המצגת שלך ב-Mac הזה. אין בה תכונות אינטרנט. היא לא מעלה, לא משתפת ולא שומרת את השקפים שלך בשום מקום אחר, ואין בה חשבונות, מעקב או ניתוח נתונים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides इसी Mac पर आपकी प्रेज़ेंटेशन जाँचता और ठीक करता है। इसमें कोई इंटरनेट सुविधा नहीं है। यह आपकी स्लाइड अपलोड, शेयर या कहीं और सेव नहीं करता, और इसमें कोई खाता, ट्रैकिंग या एनालिटिक्स नहीं है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides provjerava i ispravlja vašu prezentaciju na ovom Macu. Nema internetskih značajki. Ne prenosi, ne dijeli i ne čuva vaše slajdove nigdje drugdje te nema račune, praćenje ni analitiku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Accessible Slides ezen a Macen ellenőrzi és javítja a bemutatóját. Nincsenek internetes funkciói. Nem tölti fel, nem osztja meg és nem tárolja máshol a diáit, és nincsenek fiókok, követés vagy elemzés."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides memeriksa dan memperbaiki presentasi Anda di Mac ini. Aplikasi ini tidak memiliki fitur internet. Aplikasi ini tidak mengunggah, membagikan, atau menyimpan slide Anda di tempat lain, dan tidak memiliki akun, pelacakan, atau analitik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides controlla e corregge la tua presentazione su questo Mac. Non ha funzioni internet. Non carica, non condivide e non conserva le tue slide da nessun’altra parte, e non ha account, tracciamento o statistiche."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides は、このMac上でプレゼンテーションをチェックして修正します。インターネット機能はありません。スライドをアップロード、共有したり、ほかの場所に保存したりすることはなく、アカウント、トラッキング、解析もありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides는 이 Mac에서 프레젠테이션을 검사하고 수정합니다. 인터넷 기능이 없습니다. 슬라이드를 업로드하거나 공유하거나 다른 곳에 보관하지 않으며, 계정, 추적 또는 분석 기능도 없습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides menyemak dan membetulkan persembahan anda pada Mac ini. Ia tiada ciri internet. Ia tidak memuat naik, berkongsi atau menyimpan slaid anda di tempat lain, dan tiada akaun, penjejakan atau analitik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kontrollerer og retter presentasjonen din på denne Macen. Appen har ingen internettfunksjoner. Den laster ikke opp, deler eller lagrer lysbildene dine noe annet sted, og den har ingen kontoer, sporing eller analyse."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides controleert en verbetert je presentatie op deze Mac. De app heeft geen internetfuncties. Hij uploadt, deelt of bewaart je dia’s nergens anders, en heeft geen accounts, tracking of analyses."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides sprawdza i poprawia prezentację na tym Macu. Aplikacja nie ma funkcji internetowych. Nie wysyła, nie udostępnia i nie przechowuje slajdów nigdzie indziej. Nie ma kont, śledzenia ani analityki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Accessible Slides verifica e corrige sua apresentação neste Mac. Ele não tem recursos de internet. Não envia, não compartilha e não guarda seus slides em nenhum outro lugar, e não tem contas, rastreamento nem análises."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Accessible Slides verifica e corrige a sua apresentação neste Mac. Não tem funcionalidades de internet. Não envia, não partilha e não guarda os seus diapositivos em nenhum outro local, e não tem contas, rastreio nem análises."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides verifică și corectează prezentarea pe acest Mac. Nu are funcții de internet. Nu încarcă, nu partajează și nu păstrează diapozitivele în altă parte și nu are conturi, urmărire sau analize."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides проверяет и исправляет презентацию на этом Mac. У приложения нет интернет-функций. Оно не загружает, не передаёт и не хранит ваши слайды где-либо ещё. В нём нет учётных записей, отслеживания и аналитики."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kontroluje a opravuje vašu prezentáciu na tomto Macu. Nemá žiadne internetové funkcie. Vaše snímky nikam nenahráva, nezdieľa ani ich neuchováva inde a nemá žiadne účty, sledovanie ani analytiku."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides preveri in popravi vašo predstavitev v tem Macu. Nima internetnih funkcij. Vaših diapozitivov ne naloži, ne deli in jih ne hrani nikjer drugje, nima pa niti računov, sledenja ali analitike."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kontrollerar och åtgärdar din presentation på den här datorn. Appen har inga internetfunktioner. Den laddar inte upp, delar inte och sparar inte dina bilder någon annanstans, och den har inga konton, ingen spårning och ingen analys."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides ตรวจสอบและแก้ไขงานนำเสนอของคุณบน Mac เครื่องนี้ แอปไม่มีคุณสมบัติด้านอินเทอร์เน็ต แอปไม่อัปโหลด ไม่แชร์ และไม่เก็บสไลด์ของคุณไว้ที่อื่น และไม่มีบัญชี การติดตาม หรือการวิเคราะห์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides sununuzu bu Mac’te denetler ve düzeltir. İnternet özelliği yoktur. Slaytlarınızı yüklemez, paylaşmaz veya başka bir yerde saklamaz; hesap, izleme ya da analiz yoktur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides перевіряє та виправляє презентацію на цьому Mac. Застосунок не має інтернет-функцій. Він не завантажує, не поширює й не зберігає ваші слайди деінде. У ньому немає облікових записів, стеження чи аналітики."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides kiểm tra và sửa bản trình bày của bạn trên máy Mac này. Ứng dụng không có tính năng internet. Ứng dụng không tải lên, không chia sẻ và không lưu trang chiếu của bạn ở nơi nào khác, đồng thời không có tài khoản, theo dõi hay phân tích."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 在这台 Mac 上检查并修复你的演示文稿。它没有任何联网功能。它不会上传、共享你的幻灯片，也不会将其保存在其他任何地方，并且没有账户、跟踪或分析。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 會在這部 Mac 上檢查並修正你的簡報。它沒有任何網路功能。它不會上傳、分享你的投影片，也不會將其保存在其他任何地方，而且沒有帳號、追蹤或分析。"
+          }
+        }
+      }
+    },
+    "Accessible Slides is free and open source under the GNU General Public License version 3.0 (GPL 3.0). Anyone can read and inspect the code to confirm that it works as described here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides مجاني ومفتوح المصدر بموجب رخصة GNU General Public License الإصدار 3.0 (GPL 3.0). يمكن لأي شخص قراءة الشيفرة وفحصها للتأكد من أنه يعمل كما هو موضح هنا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides és gratuït i de codi obert, amb la llicència GNU General Public License versió 3.0 (GPL 3.0). Qualsevol persona pot llegir i inspeccionar el codi per confirmar que funciona tal com es descriu aquí."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides je zdarma a s otevřeným zdrojovým kódem pod licencí GNU General Public License verze 3.0 (GPL 3.0). Kdokoli si může kód přečíst a prověřit, že funguje tak, jak je zde popsáno."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Accessible Slides am ddim ac yn ffynhonnell agored o dan y GNU General Public License fersiwn 3.0 (GPL 3.0). Gall unrhyw un ddarllen ac archwilio’r cod i gadarnhau ei fod yn gweithio fel y disgrifir yma."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides er gratis og open source under GNU General Public License version 3.0 (GPL 3.0). Alle kan læse og gennemgå koden for at bekræfte, at appen fungerer som beskrevet her."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides ist kostenlos und Open Source unter der GNU General Public License Version 3.0 (GPL 3.0). Alle können den Code lesen und prüfen, um zu bestätigen, dass die App wie hier beschrieben funktioniert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Accessible Slides είναι δωρεάν και ανοιχτού κώδικα με την άδεια GNU General Public License έκδοση 3.0 (GPL 3.0). Οποιοσδήποτε μπορεί να διαβάσει και να ελέγξει τον κώδικα για να επιβεβαιώσει ότι λειτουργεί όπως περιγράφεται εδώ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides es gratuito y de código abierto, con la licencia GNU General Public License versión 3.0 (GPL 3.0). Cualquiera puede leer e inspeccionar el código para confirmar que funciona como se describe aquí."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides on maksuton ja avointa lähdekoodia GNU General Public License -lisenssin version 3.0 (GPL 3.0) mukaisesti. Kuka tahansa voi lukea ja tarkastaa koodin varmistaakseen, että se toimii tässä kuvatulla tavalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides est gratuit et open source, sous licence GNU General Public License version 3.0 (GPL 3.0). Tout le monde peut lire et examiner le code pour confirmer qu’il fonctionne comme décrit ici."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides חינמית וקוד פתוח לפי רישיון GNU General Public License גרסה 3.0 (GPL 3.0). כל אחד יכול לקרוא ולבדוק את הקוד כדי לוודא שהיא פועלת כפי שמתואר כאן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides, GNU General Public License संस्करण 3.0 (GPL 3.0) के तहत मुफ़्त और ओपन सोर्स है। कोई भी कोड पढ़कर और जाँचकर पुष्टि कर सकता है कि यह यहाँ बताए अनुसार काम करता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides besplatan je i otvorenog koda pod licencom GNU General Public License verzije 3.0 (GPL 3.0). Svatko može pročitati i pregledati kod kako bi potvrdio da radi kako je ovdje opisano."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Accessible Slides ingyenes és nyílt forráskódú, a GNU General Public License 3.0-s verziója (GPL 3.0) alatt. Bárki elolvashatja és átvizsgálhatja a kódot, hogy meggyőződjön arról, hogy az itt leírtak szerint működik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides gratis dan bersumber terbuka di bawah GNU General Public License versi 3.0 (GPL 3.0). Siapa pun dapat membaca dan memeriksa kodenya untuk memastikan aplikasi ini bekerja seperti yang dijelaskan di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides è gratuito e open source con licenza GNU General Public License versione 3.0 (GPL 3.0). Chiunque può leggere ed esaminare il codice per confermare che funziona come descritto qui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides は、GNU General Public License バージョン3.0（GPL 3.0）に基づく無料のオープンソースです。誰でもコードを読んで調べ、ここに書かれているとおりに動作することを確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides는 GNU General Public License 버전 3.0(GPL 3.0)에 따른 무료 오픈 소스입니다. 누구나 코드를 읽고 검사하여 여기에 설명된 대로 작동하는지 확인할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides adalah percuma dan sumber terbuka di bawah GNU General Public License versi 3.0 (GPL 3.0). Sesiapa sahaja boleh membaca dan memeriksa kodnya untuk mengesahkan ia berfungsi seperti yang diterangkan di sini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides er gratis og åpen kildekode under GNU General Public License versjon 3.0 (GPL 3.0). Alle kan lese og undersøke koden for å bekrefte at appen fungerer slik det er beskrevet her."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides is gratis en open source onder de GNU General Public License versie 3.0 (GPL 3.0). Iedereen kan de code lezen en controleren om te bevestigen dat de app werkt zoals hier beschreven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides jest bezpłatny i otwartoźródłowy na licencji GNU General Public License w wersji 3.0 (GPL 3.0). Każdy może przeczytać i sprawdzić kod, aby potwierdzić, że działa tak, jak opisano tutaj."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Accessible Slides é gratuito e de código aberto, sob a GNU General Public License versão 3.0 (GPL 3.0). Qualquer pessoa pode ler e inspecionar o código para confirmar que ele funciona como descrito aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Accessible Slides é gratuita e de código aberto, ao abrigo da GNU General Public License versão 3.0 (GPL 3.0). Qualquer pessoa pode ler e analisar o código para confirmar que funciona como aqui descrito."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides este gratuit și open source, sub licența GNU General Public License versiunea 3.0 (GPL 3.0). Oricine poate citi și inspecta codul pentru a confirma că funcționează așa cum este descris aici."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides — бесплатное приложение с открытым исходным кодом по лицензии GNU General Public License версии 3.0 (GPL 3.0). Любой может прочитать и проверить код, чтобы убедиться, что оно работает так, как описано здесь."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides je zadarmo a s otvoreným zdrojovým kódom pod licenciou GNU General Public License verzie 3.0 (GPL 3.0). Ktokoľvek si môže kód prečítať a preveriť, že funguje tak, ako je tu opísané."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides je brezplačen in odprtokoden pod licenco GNU General Public License različice 3.0 (GPL 3.0). Vsakdo lahko prebere in pregleda kodo ter potrdi, da deluje, kot je opisano tukaj."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides är gratis och öppen källkod under GNU General Public License version 3.0 (GPL 3.0). Vem som helst kan läsa och granska koden för att bekräfta att appen fungerar som beskrivs här."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides ใช้งานได้ฟรีและเป็นโอเพนซอร์สภายใต้ GNU General Public License เวอร์ชัน 3.0 (GPL 3.0) ทุกคนสามารถอ่านและตรวจสอบโค้ดเพื่อยืนยันว่าแอปทำงานตามที่อธิบายไว้ที่นี่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides, GNU General Public License sürüm 3.0 (GPL 3.0) kapsamında ücretsiz ve açık kaynaklıdır. Herkes kodu okuyup inceleyerek burada anlatıldığı gibi çalıştığını doğrulayabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides — безкоштовний застосунок із відкритим кодом за ліцензією GNU General Public License версії 3.0 (GPL 3.0). Будь-хто може прочитати й перевірити код, щоб переконатися, що він працює, як описано тут."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides miễn phí và là mã nguồn mở theo giấy phép GNU General Public License phiên bản 3.0 (GPL 3.0). Bất kỳ ai cũng có thể đọc và kiểm tra mã để xác nhận ứng dụng hoạt động như mô tả ở đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 是免费开源软件，采用 GNU General Public License 第 3.0 版（GPL 3.0）。任何人都可以阅读和检查代码，以确认它的运行方式与此处描述一致。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessible Slides 是免費的開放原始碼軟體，採用 GNU General Public License 第 3.0 版（GPL 3.0）。任何人都可以閱讀和檢查程式碼，以確認它的運作方式與此處說明一致。"
+          }
+        }
+      }
+    },
     "Accessible Slides is not allowed to control Keynote. Open System Settings > Privacy & Security > Automation, turn on Keynote under Accessible Slides, then try again." : {
       "localizations" : {
         "ar" : {
@@ -11996,6 +12424,434 @@
         }
       }
     },
+    "Check for yourself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحقّق بنفسك"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprova-ho tu mateix"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ověřte si to sami"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwiriwch drosoch eich hun"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tjek selv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selbst überprüfen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ελέγξτε το μόνοι σας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compruébalo tú mismo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tarkista itse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifiez par vous-même"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אפשר לבדוק בעצמך"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ख़ुद जाँचें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Provjerite sami"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ellenőrizze maga"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Periksa sendiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifica di persona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ご自身で確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "직접 확인하기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semak sendiri"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sjekk selv"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controleer het zelf"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprawdź sam"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Confira você mesmo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Confirme por si"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificați singur"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Проверьте сами"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Overte si to sami"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preverite sami"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrollera själv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ตรวจสอบด้วยตัวเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kendiniz denetleyin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перевірте самі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tự kiểm tra"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "亲自检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "親自檢查"
+          }
+        }
+      }
+    },
+    "Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تبقى المعلومات السرية في شرائحك سرية. يقرأ التطبيق ملفك ويحفظ بجانبه نسخة ميسّرة جديدة، ولا يغيّر الملف الأصلي أبدًا. على جهاز Mac هذا، يحتفظ فقط بإعداداتك وقائمة بالملفات الأخيرة ونسخ معاينة مؤقتة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La informació confidencial de les teves diapositives continua sent confidencial. L’app llegeix el teu fitxer i desa una nova còpia accessible al costat. Mai no canvia l’original. En aquest Mac només desa la teva configuració, una llista de fitxers recents i còpies temporals de la previsualització."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Důvěrné informace ve vašich snímcích zůstávají důvěrné. Aplikace přečte váš soubor a vedle něj uloží novou přístupnou kopii. Originál nikdy nemění. Na tomto Macu uchovává jen vaše nastavení, seznam nedávných souborů a dočasné kopie náhledu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae gwybodaeth gyfrinachol yn eich sleidiau’n aros yn gyfrinachol. Mae’r ap yn darllen eich ffeil ac yn cadw copi hygyrch newydd wrth ei hymyl. Dydy e byth yn newid y gwreiddiol. Ar y Mac hwn, dim ond eich gosodiadau, rhestr o ffeiliau diweddar a chopïau rhagolwg dros dro y mae’n eu cadw."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fortrolige oplysninger i dine slides forbliver fortrolige. Appen læser din fil og gemmer en ny tilgængelig kopi ved siden af den. Originalen ændres aldrig. På denne Mac gemmer den kun dine indstillinger, en liste over seneste filer og midlertidige eksempelkopier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vertrauliche Informationen in Ihren Folien bleiben vertraulich. Die App liest Ihre Datei und sichert daneben eine neue barrierefreie Kopie. Das Original wird nie verändert. Auf diesem Mac speichert sie nur Ihre Einstellungen, eine Liste zuletzt verwendeter Dateien und temporäre Vorschaukopien."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι εμπιστευτικές πληροφορίες στις διαφάνειές σας παραμένουν εμπιστευτικές. Η εφαρμογή διαβάζει το αρχείο σας και αποθηκεύει δίπλα του ένα νέο προσβάσιμο αντίγραφο. Δεν αλλάζει ποτέ το πρωτότυπο. Σε αυτό το Mac κρατά μόνο τις ρυθμίσεις σας, μια λίστα πρόσφατων αρχείων και προσωρινά αντίγραφα προεπισκόπησης."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La información confidencial de tus diapositivas sigue siendo confidencial. La app lee tu archivo y guarda una nueva copia accesible a su lado. Nunca cambia el original. En este Mac solo guarda tus ajustes, una lista de archivos recientes y copias temporales de la vista previa."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diojesi luottamukselliset tiedot pysyvät luottamuksellisina. Sovellus lukee tiedostosi ja tallentaa sen viereen uuden saavutettavan kopion. Alkuperäistä ei koskaan muuteta. Tällä Macilla se säilyttää vain asetuksesi, luettelon viimeksi käytetyistä tiedostoista ja väliaikaiset esikatselukopiot."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les informations confidentielles de vos diapositives restent confidentielles. L’app lit votre fichier et enregistre une nouvelle copie accessible à côté. Elle ne modifie jamais l’original. Sur ce Mac, elle conserve uniquement vos réglages, une liste de fichiers récents et des copies d’aperçu temporaires."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מידע סודי בשקפים שלך נשאר סודי. היישום קורא את הקובץ ושומר לידו עותק נגיש חדש. הוא אף פעם לא משנה את המקור. ב-Mac הזה נשמרים רק ההגדרות, רשימת קבצים אחרונים ועותקי תצוגה מקדימה זמניים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी स्लाइड में मौजूद गोपनीय जानकारी गोपनीय रहती है। ऐप आपकी फ़ाइल पढ़ता है और उसके पास एक नई ऐक्सेसिबल कॉपी सेव करता है। यह मूल फ़ाइल को कभी नहीं बदलता। इस Mac पर यह केवल आपकी सेटिंग्स, हाल की फ़ाइलों की सूची और अस्थायी प्रीव्यू कॉपी रखता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povjerljive informacije u vašim slajdovima ostaju povjerljive. Aplikacija čita vašu datoteku i pokraj nje sprema novu pristupačnu kopiju. Nikad ne mijenja izvornik. Na ovom Macu čuva samo vaše postavke, popis nedavnih datoteka i privremene kopije pregleda."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A diákban lévő bizalmas információk bizalmasak maradnak. Az app beolvassa a fájlt, és mellé ment egy új akadálymentes másolatot. Az eredetit soha nem módosítja. Ezen a Macen csak a beállításait, a legutóbbi fájlok listáját és ideiglenes előnézeti másolatokat tárol."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Informasi rahasia dalam slide Anda tetap rahasia. Aplikasi membaca file Anda dan menyimpan salinan aksesibel baru di sebelahnya. Aplikasi tidak pernah mengubah file asli. Di Mac ini, aplikasi hanya menyimpan pengaturan Anda, daftar file terbaru, dan salinan pratinjau sementara."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le informazioni riservate nelle tue slide restano riservate. L’app legge il tuo file e salva accanto una nuova copia accessibile. Non modifica mai l’originale. Su questo Mac conserva solo le tue impostazioni, un elenco di file recenti e copie temporanee dell’anteprima."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライド内の機密情報は機密のままです。アプリはファイルを読み込み、その隣に新しいアクセシブルなコピーを保存します。元のファイルが変更されることはありません。このMacに保存されるのは、設定、最近使ったファイルのリスト、一時的なプレビュー用コピーだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드에 있는 기밀 정보는 기밀로 유지됩니다. 앱은 파일을 읽고 그 옆에 새로운 접근 가능한 사본을 저장합니다. 원본은 절대 변경하지 않습니다. 이 Mac에는 설정, 최근 파일 목록, 임시 미리보기 사본만 보관합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maklumat sulit dalam slaid anda kekal sulit. Apl membaca fail anda dan menyimpan salinan boleh capai baharu di sebelahnya. Ia tidak pernah mengubah fail asal. Pada Mac ini, ia hanya menyimpan tetapan anda, senarai fail terkini dan salinan pratonton sementara."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konfidensiell informasjon i lysbildene dine forblir konfidensiell. Appen leser filen din og lagrer en ny tilgjengelig kopi ved siden av den. Originalen endres aldri. På denne Macen lagrer den bare innstillingene dine, en liste over nylige filer og midlertidige forhåndsvisningskopier."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vertrouwelijke informatie in je dia’s blijft vertrouwelijk. De app leest je bestand en bewaart er een nieuwe toegankelijke kopie naast. Het origineel wordt nooit gewijzigd. Op deze Mac bewaart de app alleen je instellingen, een lijst met recente bestanden en tijdelijke voorvertoningskopieën."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poufne informacje na slajdach pozostają poufne. Aplikacja odczytuje plik i zapisuje obok niego nową dostępną kopię. Nigdy nie zmienia oryginału. Na tym Macu przechowuje tylko ustawienia, listę ostatnich plików i tymczasowe kopie podglądu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As informações confidenciais dos seus slides continuam confidenciais. O app lê seu arquivo e salva uma nova cópia acessível ao lado dele. Ele nunca altera o original. Neste Mac, guarda apenas seus ajustes, uma lista de arquivos recentes e cópias temporárias de pré-visualização."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As informações confidenciais dos seus diapositivos continuam confidenciais. A app lê o seu ficheiro e guarda uma nova cópia acessível ao lado. Nunca altera o original. Neste Mac, guarda apenas as suas definições, uma lista de ficheiros recentes e cópias temporárias de pré-visualização."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Informațiile confidențiale din diapozitive rămân confidențiale. Aplicația citește fișierul și salvează lângă el o copie accesibilă nouă. Nu modifică niciodată originalul. Pe acest Mac păstrează doar setările dvs., o listă de fișiere recente și copii temporare de previzualizare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Конфиденциальная информация на ваших слайдах остаётся конфиденциальной. Приложение читает ваш файл и сохраняет рядом новую доступную копию. Оригинал никогда не изменяется. На этом Mac хранятся только ваши настройки, список недавних файлов и временные копии для предпросмотра."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dôverné informácie vo vašich snímkach zostávajú dôverné. Aplikácia prečíta váš súbor a vedľa neho uloží novú prístupnú kópiu. Originál nikdy nemení. Na tomto Macu uchováva len vaše nastavenia, zoznam nedávnych súborov a dočasné kópie náhľadu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaupni podatki v vaših diapozitivih ostanejo zaupni. Aplikacija prebere vašo datoteko in poleg nje shrani novo dostopno kopijo. Izvirnika nikoli ne spremeni. V tem Macu hrani le vaše nastavitve, seznam nedavnih datotek in začasne kopije predogleda."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konfidentiell information i dina bilder förblir konfidentiell. Appen läser din fil och sparar en ny tillgänglig kopia bredvid den. Originalet ändras aldrig. På den här datorn sparar den bara dina inställningar, en lista över senaste filer och tillfälliga förhandsvisningskopior."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ข้อมูลที่เป็นความลับในสไลด์ของคุณยังคงเป็นความลับ แอปอ่านไฟล์ของคุณและบันทึกสำเนาที่เข้าถึงได้ฉบับใหม่ไว้ข้างกัน แอปไม่เปลี่ยนแปลงต้นฉบับเลย บน Mac เครื่องนี้ แอปเก็บไว้เพียงการตั้งค่าของคุณ รายการไฟล์ล่าสุด และสำเนาตัวอย่างชั่วคราว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytlarınızdaki gizli bilgiler gizli kalır. Uygulama dosyanızı okur ve yanına yeni bir erişilebilir kopya kaydeder. Orijinali asla değiştirmez. Bu Mac’te yalnızca ayarlarınızı, son dosyaların listesini ve geçici önizleme kopyalarını saklar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Конфіденційна інформація на ваших слайдах залишається конфіденційною. Застосунок читає ваш файл і зберігає поруч нову доступну копію. Оригінал ніколи не змінюється. На цьому Mac зберігаються лише ваші налаштування, список нещодавніх файлів і тимчасові копії для попереднього перегляду."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thông tin mật trong trang chiếu của bạn vẫn được giữ bí mật. Ứng dụng đọc tệp của bạn và lưu một bản sao dễ tiếp cận mới bên cạnh. Ứng dụng không bao giờ thay đổi bản gốc. Trên máy Mac này, ứng dụng chỉ lưu cài đặt của bạn, danh sách tệp gần đây và bản sao xem trước tạm thời."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "幻灯片中的机密信息仍然保密。App 读取你的文件，并在旁边存储一份新的无障碍副本，从不更改原始文件。在这台 Mac 上，它只保留你的设置、最近使用的文件列表和临时预览副本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "投影片中的機密資訊仍會保密。App 會讀取你的檔案，並在旁邊儲存一份新的無障礙副本，絕不更改原始檔案。在這部 Mac 上，它只會保留你的設定、最近使用的檔案列表和暫時預覽副本。"
+          }
+        }
+      }
+    },
     "Converting %@ to PowerPoint (.pptx) with Keynote." : {
       "localizations" : {
         "ar" : {
@@ -12634,6 +13490,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "可在 Keynote 中編輯。由 Keynote 根據修正後的 PowerPoint 檔案建立。部分動畫、效果和閱讀順序可能改變，因此請在分享前檢查。"
+          }
+        }
+      }
+    },
+    "How your slides are kept private" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كيف تبقى شرائحك خاصة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com es mantenen privades les teves diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jak zůstávají vaše snímky soukromé"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sut mae’ch sleidiau’n cael eu cadw’n breifat"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sådan holdes dine slides private"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wie Ihre Folien privat bleiben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Πώς οι διαφάνειές σας παραμένουν ιδιωτικές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo se mantienen privadas tus diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Miten diasi pidetään yksityisinä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comment vos diapositives restent privées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "איך השקפים נשמרים פרטיים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी स्लाइड कैसे निजी रखी जाती हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kako vaši slajdovi ostaju privatni"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hogyan maradnak privátok a diái"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cara slide Anda dijaga tetap pribadi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come le tue slide restano private"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドを非公開に保つしくみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드가 비공개로 유지되는 방식"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cara slaid anda dikekalkan peribadi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slik holdes lysbildene dine private"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoe je dia’s privé blijven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jak slajdy pozostają prywatne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como seus slides são mantidos privados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como os seus diapositivos são mantidos privados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cum rămân private diapozitivele dvs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Как обеспечивается конфиденциальность слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ako zostávajú vaše snímky súkromné"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kako vaši diapozitivi ostanejo zasebni"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hur dina bilder hålls privata"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "วิธีที่สไลด์ของคุณถูกเก็บเป็นส่วนตัว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytlarınız nasıl gizli tutulur"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Як ваші слайди залишаються приватними"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cách trang chiếu của bạn được giữ riêng tư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如何保持你的幻灯片私密"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如何讓你的投影片保持私密"
           }
         }
       }
@@ -13494,6 +14564,220 @@
         }
       }
     },
+    "Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُفتح ملفات Keynote وPowerPoint القديمة وOpenDocument وWPS باستخدام Keynote أو LibreOffice على جهاز Mac هذا. إذا حفظت النسخة في مجلد تتم مزامنته، مثل iCloud Drive أو OneDrive، فإن تلك الخدمة تنسخها مثل أي ملف آخر."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els fitxers de Keynote, PowerPoint antic, OpenDocument i WPS s’obren amb Keynote o LibreOffice en aquest Mac. Si deses la còpia en una carpeta que se sincronitza, com ara iCloud Drive o OneDrive, aquest servei la copia com qualsevol altre fitxer."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubory Keynote, starší PowerPoint, OpenDocument a WPS se otevírají v Keynote nebo LibreOffice na tomto Macu. Pokud kopii uložíte do synchronizované složky, například na iCloud Drive nebo OneDrive, tato služba ji zkopíruje jako jakýkoli jiný soubor."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae ffeiliau Keynote, PowerPoint hŷn, OpenDocument a WPS yn cael eu hagor gyda Keynote neu LibreOffice ar y Mac hwn. Os ydych chi’n cadw’r copi mewn ffolder sy’n cysoni, fel iCloud Drive neu OneDrive, mae’r gwasanaeth hwnnw’n ei gopïo fel unrhyw ffeil arall."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, ældre PowerPoint-, OpenDocument- og WPS-filer åbnes med Keynote eller LibreOffice på denne Mac. Hvis du gemmer kopien i en mappe, der synkroniseres, f.eks. iCloud Drive eller OneDrive, kopierer den tjeneste den som enhver anden fil."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, ältere PowerPoint-, OpenDocument- und WPS-Dateien werden mit Keynote oder LibreOffice auf diesem Mac geöffnet. Wenn Sie die Kopie in einem synchronisierten Ordner wie iCloud Drive oder OneDrive sichern, kopiert dieser Dienst sie wie jede andere Datei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα αρχεία Keynote, παλαιότερου PowerPoint, OpenDocument και WPS ανοίγουν με το Keynote ή το LibreOffice σε αυτό το Mac. Αν αποθηκεύσετε το αντίγραφο σε φάκελο που συγχρονίζεται, όπως το iCloud Drive ή το OneDrive, η υπηρεσία αυτή το αντιγράφει όπως κάθε άλλο αρχείο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los archivos de Keynote, PowerPoint antiguos, OpenDocument y WPS se abren con Keynote o LibreOffice en este Mac. Si guardas la copia en una carpeta que se sincroniza, como iCloud Drive u OneDrive, ese servicio la copia como cualquier otro archivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, vanhemmat PowerPoint-, OpenDocument- ja WPS-tiedostot avataan Keynotella tai LibreOfficella tällä Macilla. Jos tallennat kopion synkronoitavaan kansioon, kuten iCloud Driveen tai OneDriveen, palvelu kopioi sen kuten minkä tahansa muun tiedoston."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les fichiers Keynote, PowerPoint anciens, OpenDocument et WPS sont ouverts avec Keynote ou LibreOffice sur ce Mac. Si vous enregistrez la copie dans un dossier synchronisé, comme iCloud Drive ou OneDrive, ce service la copie comme n’importe quel autre fichier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קובצי Keynote,‏ PowerPoint ישנים, OpenDocument ו-WPS נפתחים באמצעות Keynote או LibreOffice ב-Mac הזה. שמירת העותק בתיקייה שמסתנכרנת, כמו iCloud Drive או OneDrive, תגרום לשירות הזה להעתיק אותו כמו כל קובץ אחר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote, पुराने PowerPoint, OpenDocument और WPS फ़ाइलें इसी Mac पर Keynote या LibreOffice से खोली जाती हैं। अगर आप कॉपी को iCloud Drive या OneDrive जैसे सिंक होने वाले फ़ोल्डर में सेव करते हैं, तो वह सेवा उसे किसी भी दूसरी फ़ाइल की तरह कॉपी करती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteke Keynotea, starijeg PowerPointa, OpenDocumenta i WPS-a otvaraju se pomoću Keynotea ili LibreOfficea na ovom Macu. Ako kopiju spremite u mapu koja se sinkronizira, primjerice iCloud Drive ili OneDrive, ta je usluga kopira kao i svaku drugu datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Keynote-, régebbi PowerPoint-, OpenDocument- és WPS-fájlokat a Keynote vagy a LibreOffice nyitja meg ezen a Macen. Ha a másolatot szinkronizált mappába menti, például az iCloud Drive-ba vagy a OneDrive-ba, az a szolgáltatás bármely más fájlhoz hasonlóan másolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File Keynote, PowerPoint lama, OpenDocument, dan WPS dibuka dengan Keynote atau LibreOffice di Mac ini. Jika Anda menyimpan salinan di folder yang disinkronkan, seperti iCloud Drive atau OneDrive, layanan tersebut menyalinnya seperti file lainnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I file Keynote, PowerPoint meno recenti, OpenDocument e WPS vengono aperti con Keynote o LibreOffice su questo Mac. Se salvi la copia in una cartella sincronizzata, come iCloud Drive o OneDrive, quel servizio la copia come qualsiasi altro file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote、古いPowerPoint、OpenDocument、WPSのファイルは、このMac上のKeynoteまたはLibreOfficeで開かれます。iCloud DriveやOneDriveなど同期されるフォルダにコピーを保存した場合は、そのサービスがほかのファイルと同様にコピーします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote, 이전 PowerPoint, OpenDocument 및 WPS 파일은 이 Mac의 Keynote 또는 LibreOffice로 엽니다. iCloud Drive나 OneDrive처럼 동기화되는 폴더에 사본을 저장하면 해당 서비스가 다른 파일처럼 복사합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fail Keynote, PowerPoint lama, OpenDocument dan WPS dibuka dengan Keynote atau LibreOffice pada Mac ini. Jika anda menyimpan salinan dalam folder yang disegerakkan, seperti iCloud Drive atau OneDrive, perkhidmatan itu menyalinnya seperti fail lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, eldre PowerPoint-, OpenDocument- og WPS-filer åpnes med Keynote eller LibreOffice på denne Macen. Hvis du lagrer kopien i en mappe som synkroniseres, for eksempel iCloud Drive eller OneDrive, kopierer den tjenesten den som enhver annen fil."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, oudere PowerPoint-, OpenDocument- en WPS-bestanden worden geopend met Keynote of LibreOffice op deze Mac. Als je de kopie bewaart in een map die synchroniseert, zoals iCloud Drive of OneDrive, kopieert die dienst hem zoals elk ander bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pliki Keynote, starszego PowerPointa, OpenDocument i WPS są otwierane w Keynote lub LibreOffice na tym Macu. Jeśli zapiszesz kopię w folderze synchronizowanym, takim jak iCloud Drive lub OneDrive, ta usługa skopiuje ją jak każdy inny plik."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arquivos do Keynote, de versões antigas do PowerPoint, OpenDocument e WPS são abertos com o Keynote ou o LibreOffice neste Mac. Se você salvar a cópia em uma pasta sincronizada, como o iCloud Drive ou o OneDrive, esse serviço a copia como qualquer outro arquivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os ficheiros Keynote, PowerPoint antigos, OpenDocument e WPS são abertos com o Keynote ou o LibreOffice neste Mac. Se guardar a cópia numa pasta sincronizada, como o iCloud Drive ou o OneDrive, esse serviço copia-a como qualquer outro ficheiro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fișierele Keynote, PowerPoint mai vechi, OpenDocument și WPS sunt deschise cu Keynote sau LibreOffice pe acest Mac. Dacă salvați copia într-un dosar sincronizat, cum ar fi iCloud Drive sau OneDrive, serviciul respectiv o copiază ca pe orice alt fișier."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файлы Keynote, старых версий PowerPoint, OpenDocument и WPS открываются с помощью Keynote или LibreOffice на этом Mac. Если сохранить копию в синхронизируемую папку, например iCloud Drive или OneDrive, этот сервис скопирует её, как любой другой файл."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbory Keynote, staršieho PowerPointu, OpenDocument a WPS sa otvárajú v Keynote alebo LibreOffice na tomto Macu. Ak kópiu uložíte do synchronizovaného priečinka, napríklad na iCloud Drive alebo OneDrive, táto služba ju skopíruje ako akýkoľvek iný súbor."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteke Keynote, starejšega PowerPointa, OpenDocument in WPS se odprejo s programom Keynote ali LibreOffice v tem Macu. Če kopijo shranite v mapo, ki se sinhronizira, na primer iCloud Drive ali OneDrive, jo ta storitev kopira kot vsako drugo datoteko."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote-, äldre PowerPoint-, OpenDocument- och WPS-filer öppnas med Keynote eller LibreOffice på den här datorn. Om du sparar kopian i en mapp som synkroniseras, till exempel iCloud Drive eller OneDrive, kopierar den tjänsten den som vilken fil som helst."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไฟล์ Keynote, PowerPoint รุ่นเก่า, OpenDocument และ WPS จะเปิดด้วย Keynote หรือ LibreOffice บน Mac เครื่องนี้ หากคุณบันทึกสำเนาไว้ในโฟลเดอร์ที่ซิงค์ เช่น iCloud Drive หรือ OneDrive บริการนั้นจะคัดลอกสำเนาเหมือนไฟล์อื่นๆ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote, eski PowerPoint, OpenDocument ve WPS dosyaları bu Mac’te Keynote veya LibreOffice ile açılır. Kopyayı iCloud Drive veya OneDrive gibi eşzamanlanan bir klasöre kaydederseniz o hizmet onu diğer dosyalar gibi kopyalar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файли Keynote, старіших версій PowerPoint, OpenDocument і WPS відкриваються за допомогою Keynote або LibreOffice на цьому Mac. Якщо зберегти копію в папку, що синхронізується, наприклад iCloud Drive чи OneDrive, цей сервіс скопіює її, як будь-який інший файл."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tệp Keynote, PowerPoint cũ, OpenDocument và WPS được mở bằng Keynote hoặc LibreOffice trên máy Mac này. Nếu bạn lưu bản sao vào thư mục được đồng bộ, chẳng hạn iCloud Drive hoặc OneDrive, dịch vụ đó sẽ sao chép nó như mọi tệp khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote、旧版 PowerPoint、OpenDocument 和 WPS 文件会在这台 Mac 上用 Keynote 或 LibreOffice 打开。如果你将副本存储在会同步的文件夹中（例如 iCloud 云盘或 OneDrive），该服务会像其他文件一样复制它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keynote、舊版 PowerPoint、OpenDocument 和 WPS 檔案會在這部 Mac 上以 Keynote 或 LibreOffice 打開。如果你將副本儲存在會同步的檔案夾中（例如 iCloud 雲碟或 OneDrive），該服務會像其他檔案一樣拷貝它。"
+          }
+        }
+      }
+    },
     "Needs Keynote on this Mac." : {
       "localizations" : {
         "ar" : {
@@ -13918,6 +15202,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "這部 Mac 上沒有 App 能打開%@。請安裝能打開此格式的 App，或使用「在 Finder 中顯示」找到該檔案。"
+          }
+        }
+      }
+    },
+    "Nothing is used to train AI. Alt text suggestions come from Apple’s Vision framework, which runs on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل من إطار Vision من Apple، الذي يعمل على جهاز Mac هذا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu provenen del framework Vision d’Apple, que funciona en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nic se nepoužívá k trénování AI. Návrhy alternativního textu pocházejí z frameworku Vision od Applu, který běží na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy dim yn cael ei ddefnyddio i hyfforddi AI. Mae awgrymiadau testun amgen yn dod o fframwaith Vision Apple, sy’n rhedeg ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst kommer fra Apples Vision-framework, som kører på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte stammen von Apples Vision-Framework, das auf diesem Mac läuft."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τίποτα δεν χρησιμοποιείται για την εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου προέρχονται από το πλαίσιο Vision της Apple, που εκτελείται σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada se usa para entrenar IA. Las sugerencias de texto alternativo vienen del framework Vision de Apple, que funciona en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisten tekstien ehdotukset tulevat Applen Vision-kehyksestä, joka toimii tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif viennent du framework Vision d’Apple, qui fonctionne sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי מגיעות מ-framework‏ Vision של Apple, שפועל ב-Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AI को ट्रेन करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट के सुझाव Apple के Vision फ़्रेमवर्क से आते हैं, जो इसी Mac पर चलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ništa se ne koristi za treniranje umjetne inteligencije. Prijedlozi alternativnog teksta dolaze iz Appleova okvira Vision, koji radi na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semmit nem használunk MI tanítására. Az alternatív szöveg javaslatai az Apple Vision keretrendszeréből származnak, amely ezen a Macen fut."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif berasal dari framework Vision milik Apple, yang berjalan di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo provengono dal framework Vision di Apple, che funziona su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AIの学習に使われるものは何もありません。代替テキストの候補は、このMac上で動作するAppleのVisionフレームワークによって作成されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AI 학습에 사용되는 것은 없습니다. 대체 텍스트 제안은 이 Mac에서 실행되는 Apple의 Vision 프레임워크에서 생성됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif datang daripada rangka kerja Vision Apple, yang berjalan pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst kommer fra Apples Vision-rammeverk, som kjører på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niets wordt gebruikt om AI te trainen. Suggesties voor alternatieve tekst komen van Apples Vision-framework, dat op deze Mac draait."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nic nie jest używane do trenowania AI. Propozycje tekstu alternatywnego pochodzą z frameworka Vision firmy Apple, który działa na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do framework Vision da Apple, que funciona neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm da framework Vision da Apple, que funciona neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nimic nu este folosit pentru antrenarea AI. Sugestiile de text alternativ provin din cadrul Vision al Apple, care rulează pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ничто не используется для обучения ИИ. Предложения альтернативного текста создаёт фреймворк Apple Vision, который работает на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nič sa nepoužíva na trénovanie AI. Návrhy alternatívneho textu pochádzajú z frameworku Vision od Apple, ktorý beží na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nič se ne uporablja za učenje umetne inteligence. Predlogi nadomestnega besedila prihajajo iz Applovega ogrodja Vision, ki deluje v tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingenting används för att träna AI. Förslag på alternativtext kommer från Apples ramverk Vision, som körs på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทนมาจากเฟรมเวิร์ก Vision ของ Apple ซึ่งทำงานบน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hiçbir şey yapay zekâ eğitiminde kullanılmaz. Alternatif metin önerileri, bu Mac’te çalışan Apple Vision çerçevesinden gelir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ніщо не використовується для навчання ШІ. Пропозиції альтернативного тексту надходять від фреймворку Apple Vision, який працює на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không có gì được dùng để huấn luyện AI. Gợi ý văn bản thay thế đến từ framework Vision của Apple, chạy trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不会将任何内容用于训练 AI。替代文本建议来自在这台 Mac 上运行的 Apple Vision 框架。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不會將任何內容用於訓練 AI。替代文字建議來自在這部 Mac 上執行的 Apple Vision 框架。"
           }
         }
       }
@@ -14350,6 +15848,220 @@
         }
       }
     },
+    "Opens the project on GitHub in your web browser" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح المشروع على GitHub في متصفح الويب"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obre el projecte a GitHub al navegador web"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevře projekt na GitHubu ve webovém prohlížeči"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn agor y prosiect ar GitHub yn eich porwr gwe"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åbner projektet på GitHub i din webbrowser"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet das Projekt auf GitHub in Ihrem Webbrowser"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ανοίγει το έργο στο GitHub στο πρόγραμμα περιήγησης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre el proyecto en GitHub en tu navegador web"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avaa projektin GitHubissa verkkoselaimessa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre le projet sur GitHub dans votre navigateur web"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פתיחת הפרויקט ב-GitHub בדפדפן האינטרנט"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके वेब ब्राउज़र में GitHub पर प्रोजेक्ट खोलता है"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvara projekt na GitHubu u web-pregledniku"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megnyitja a projektet a GitHubon a webböngészőben"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuka proyek di GitHub pada browser web Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre il progetto su GitHub nel browser web"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WebブラウザでGitHubのプロジェクトを開きます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "웹 브라우저에서 GitHub의 프로젝트를 엽니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuka projek di GitHub dalam pelayar web anda"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åpner prosjektet på GitHub i nettleseren din"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opent het project op GitHub in je webbrowser"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwiera projekt na GitHubie w przeglądarce"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre o projeto no GitHub no seu navegador"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre o projeto no GitHub no seu navegador"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide proiectul pe GitHub în browserul web"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Открывает проект на GitHub в веб-браузере"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorí projekt na GitHube vo webovom prehliadači"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpre projekt na GitHubu v spletnem brskalniku"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öppnar projektet på GitHub i din webbläsare"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปิดโครงการบน GitHub ในเว็บเบราว์เซอร์ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Projeyi web tarayıcınızda GitHub’da açar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкриває проєкт на GitHub у веб-браузері"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở dự án trên GitHub trong trình duyệt web"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在网页浏览器中打开 GitHub 上的项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在網頁瀏覽器中打開 GitHub 上的專案"
+          }
+        }
+      }
+    },
     "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export." : {
       "localizations" : {
         "ar" : {
@@ -14778,6 +16490,220 @@
         }
       }
     },
+    "Shows how your slides are kept private" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوضح كيف تبقى شرائحك خاصة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra com es mantenen privades les teves diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukáže, jak zůstávají vaše snímky soukromé"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn dangos sut mae’ch sleidiau’n cael eu cadw’n breifat"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser, hvordan dine slides holdes private"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeigt, wie Ihre Folien privat bleiben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δείχνει πώς οι διαφάνειές σας παραμένουν ιδιωτικές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muestra cómo se mantienen privadas tus diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Näyttää, miten diasi pidetään yksityisinä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indique comment vos diapositives restent privées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הסבר על שמירת הפרטיות של השקפים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिखाता है कि आपकी स्लाइड कैसे निजी रखी जाती हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokazuje kako vaši slajdovi ostaju privatni"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megmutatja, hogyan maradnak privátok a diái"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunjukkan cara slide Anda dijaga tetap pribadi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra come le tue slide restano private"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドがどのように非公開に保たれるかを表示します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드가 비공개로 유지되는 방식을 보여 줍니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunjukkan cara slaid anda dikekalkan peribadi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser hvordan lysbildene dine holdes private"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laat zien hoe je dia’s privé blijven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokazuje, jak slajdy pozostają prywatne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra como seus slides são mantidos privados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra como os seus diapositivos são mantidos privados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arată cum rămân private diapozitivele dvs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Показывает, как обеспечивается конфиденциальность слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukáže, ako zostávajú vaše snímky súkromné"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokaže, kako vaši diapozitivi ostanejo zasebni"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visar hur dina bilder hålls privata"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงวิธีที่สไลด์ของคุณถูกเก็บเป็นส่วนตัว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytlarınızın nasıl gizli tutulduğunu gösterir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Показує, як ваші слайди залишаються приватними"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cho biết cách trang chiếu của bạn được giữ riêng tư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "显示如何保持你的幻灯片私密"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "顯示如何讓你的投影片保持私密"
+          }
+        }
+      }
+    },
     "The accessible copy can’t be opened" : {
       "localizations" : {
         "ar" : {
@@ -14988,6 +16914,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "無法打開無障礙副本"
+          }
+        }
+      }
+    },
+    "View the Source Code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض الشيفرة المصدرية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra el codi font"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobrazit zdrojový kód"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gweld y Cod Ffynhonnell"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vis kildekoden"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quellcode ansehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προβολή πηγαίου κώδικα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver el código fuente"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Näytä lähdekoodi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voir le code source"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצגת קוד המקור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सोर्स कोड देखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prikaži izvorni kod"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forráskód megtekintése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lihat Kode Sumber"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visualizza il codice sorgente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ソースコードを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "소스 코드 보기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lihat Kod Sumber"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vis kildekoden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bekijk de broncode"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokaż kod źródłowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver o Código-fonte"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver o código-fonte"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedeți codul sursă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Посмотреть исходный код"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobraziť zdrojový kód"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prikaži izvorno kodo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visa källkoden"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ดูซอร์สโค้ด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaynak Kodunu Görüntüle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Переглянути вихідний код"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xem mã nguồn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看源代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "檢視原始碼"
           }
         }
       }
@@ -61854,6 +63994,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的檔案"
+          }
+        }
+      }
+    },
+    "Your slides stay private" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تبقى شرائحك خاصة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les teves diapositives continuen sent privades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše snímky zůstávají soukromé"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’ch sleidiau’n aros yn breifat"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dine slides forbliver private"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ihre Folien bleiben privat"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι διαφάνειές σας παραμένουν ιδιωτικές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus diapositivas siguen siendo privadas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diasi pysyvät yksityisinä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos diapositives restent privées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "השקפים שלך נשארים פרטיים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी स्लाइड निजी रहती हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaši slajdovi ostaju privatni"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A diái privátok maradnak"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slide Anda tetap pribadi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le tue slide restano private"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドは非公開のままです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드는 비공개로 유지됩니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaid anda kekal peribadi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lysbildene dine forblir private"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je dia’s blijven privé"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoje slajdy pozostają prywatne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus slides continuam privados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus diapositivos continuam privados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diapozitivele dvs. rămân private"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваши слайды остаются конфиденциальными"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše snímky zostávajú súkromné"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaši diapozitivi ostanejo zasebni"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dina bilder förblir privata"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สไลด์ของคุณยังคงเป็นส่วนตัว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytlarınız gizli kalır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваші слайди залишаються приватними"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trang chiếu của bạn luôn riêng tư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的幻灯片保持私密"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的簡報保持私密"
           }
         }
       }

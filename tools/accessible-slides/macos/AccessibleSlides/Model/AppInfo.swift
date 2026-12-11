@@ -17,6 +17,8 @@ enum AppInfo {
     static let author = "Christopher J. Parker"
     static let authorRole = "Author and developer"
     static let orcid = URL(string: "https://orcid.org/0000-0002-3435-1883")!
+    /// The public source code, so anyone can check what the app does.
+    static let sourceCode = URL(string: "https://github.com/Chris210/OpenUXTools")!
 
     /// Opens the standard macOS About panel with the author credit added.
     @MainActor

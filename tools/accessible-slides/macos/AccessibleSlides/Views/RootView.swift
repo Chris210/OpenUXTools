@@ -101,6 +101,7 @@ struct ModeSwitch: View {
 struct Sidebar: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
+    @State private var showPrivacy = false
 
     private var logo: some View {
         HStack(spacing: OUX.space3) {
@@ -152,12 +153,25 @@ struct Sidebar: View {
 
             Spacer(minLength: OUX.space5)
 
-            Label("Works offline. Your files never leave this device.", systemImage: "lock")
+            // Opens a sheet that explains how slides are kept private.
+            Button { showPrivacy = true } label: {
+                HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+                    Label("Works offline. Your files never leave this device.", systemImage: "lock")
+                    Spacer(minLength: 0)
+                    Image(systemName: "info.circle").accessibilityHidden(true)
+                }
                 .ouxFont(.small)
                 .foregroundStyle(OUX.textMuted)
                 .padding(OUX.space3)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
+                .contentShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Works offline. Your files never leave this device."))
+            .accessibilityHint(Text("Shows how your slides are kept private"))
+            .help(Text("How your slides are kept private"))
+            .sheet(isPresented: $showPrivacy) { PrivacySheet() }
 
             SettingsLink {
                 Label("Settings…", systemImage: "gearshape")
