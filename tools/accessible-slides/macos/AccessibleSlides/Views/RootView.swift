@@ -45,8 +45,18 @@ struct RootView: View {
         }
         .navigationTitle(model.windowTitle)
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                ModeSwitch()
+            // With the window title hidden, the toolbar has no flexible
+            // title area to push items right, so the mode switch moved to the
+            // left. A flexible spacer puts it back at the top right.
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.flexible)
+                ToolbarItem(placement: .primaryAction) {
+                    ModeSwitch()
+                }
+            } else {
+                ToolbarItem(placement: .primaryAction) {
+                    ModeSwitch()
+                }
             }
         }
         .environment(\.ouxTextScale, textScale)
