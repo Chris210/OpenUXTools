@@ -8,12 +8,18 @@ struct RootView: View {
     private static let top = "top-of-screen"
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
+    // Automatic starts with the sidebar hidden. If it is opened there, it
+    // stays open for the rest of the session (not saved between launches).
+    // Review Each Change always shows it, because it lists the steps.
+    @State private var columns: NavigationSplitViewVisibility = .all
+    @State private var automaticSidebarOpen = false
 
     var body: some View {
         @Bindable var model = model
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columns) {
             Sidebar()
                 .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
+                .toolbar(removing: model.mode == .pro ? .sidebarToggle : nil)
         } detail: {
             ScrollViewReader { proxy in
                 ScrollView {
@@ -55,6 +61,14 @@ struct RootView: View {
                 }
             }
         }
+        .onAppear { columns = visibility(for: model.mode) }
+        .onChange(of: model.mode) { columns = visibility(for: model.mode) }
+        .onChange(of: columns) {
+            switch model.mode {
+            case .pro: if columns == .detailOnly { columns = .all }
+            case .automatic: automaticSidebarOpen = columns != .detailOnly
+            }
+        }
         .navigationTitle(model.windowTitle)
         .environment(\.ouxTextScale, textScale)
         .frame(minWidth: 640, minHeight: 512)
@@ -73,6 +87,10 @@ struct RootView: View {
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)
         }
+    }
+
+    private func visibility(for mode: Mode) -> NavigationSplitViewVisibility {
+        mode == .automatic && !automaticSidebarOpen ? .detailOnly : .all
     }
 }
 

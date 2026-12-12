@@ -132,6 +132,10 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’, Accessibility in government, 2 September. Available at: [https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/) (Accessed: 9 December 2026).
 - W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note. Available at: [https://www.w3.org/TR/coga-usable/](https://www.w3.org/TR/coga-usable/) (Accessed: 9 December 2026).
 
+## Sidebar
+
+In Automatic the sidebar starts hidden. If you open it, it stays open until you quit the app. In Review Each Change the sidebar is always shown, because it lists the steps.
+
 ## Fix profiles
 
 In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the HTML report file) without saving anything.
