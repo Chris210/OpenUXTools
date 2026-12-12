@@ -81,6 +81,8 @@ struct IssueGroup: Identifiable {
     var id: String { check.id }
     var slides: [Int] { items.map(\.slide) }
     var severity: Severity { items.first?.severity ?? .suggestion }
+    /// Neurodivergent-friendly changes are suggestions, whatever the engine says.
+    var level: Severity { check.standard == .neurodivergent ? .suggestion : severity }
 }
 
 struct ReviewView: View {
@@ -109,9 +111,9 @@ struct ReviewView: View {
                 PageHeading(
                     stepLabel: String(localized: "Step 2 of 5"),
                     title: String(localized: "Review issues"),
-                    intro: String(localized: "\(model.fileURL?.lastPathComponent ?? String(localized: "This file")) has \(analysis.slideCount) slides. We found \(groups.count) issues on \(analysis.summary.slidesWithIssues) of them. Nothing has been changed yet.")
+                    intro: verdict(analysis)
                 )
-                summaryCards(analysis.summary)
+                if !groups.isEmpty { summary }
                 HStack(spacing: OUX.space3) {
                     Text("Show").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
                     Picker("Show", selection: $filter) {
@@ -145,56 +147,132 @@ struct ReviewView: View {
         }
     }
 
-    private func summaryCards(_ summary: Summary) -> some View {
-        let cards: [(Int, String, Color)] = [
-            (summary.wcagFail, String(localized: "Accessibility criteria fail"), OUX.danger),
-            (summary.wcagReview, String(localized: "Accessibility items need review"), OUX.warning),
-            (summary.neurodivergent, String(localized: "Neurodivergent suggestions"), OUX.accentText),
-            (summary.autoFixable, String(localized: "Can be fixed automatically"), OUX.success),
-        ]
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: OUX.space4) { ForEach(cards.indices, id: \.self) { summaryCard(cards[$0]) } }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: OUX.space4)], spacing: OUX.space4) {
-                ForEach(cards.indices, id: \.self) { summaryCard(cards[$0]) }
-            }
+    private func count(_ severity: Severity) -> Int { groups.filter { $0.level == severity }.count }
+    private func count(_ behaviour: Behaviour) -> Int { groups.filter { $0.check.behaviour == behaviour }.count }
+
+    /// One plain sentence: does the deck pass, and how much of it is affected.
+    /// Counts are kinds of issue and slides, never one passed off as the other.
+    private func verdict(_ analysis: AnalysisResult) -> String {
+        let slides = analysis.summary.slidesWithIssues
+        let total = analysis.slideCount
+        if groups.isEmpty {
+            return String(localized: "No issues found on any of the \(total) slides. Nothing has been changed.")
+        }
+        if count(.fail) > 0 {
+            return String(localized: "This deck does not yet meet WCAG 2.2 AA. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
+        }
+        return String(localized: "No automatic check fails, but some items need checking. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
+    }
+
+    /// How serious each kind of issue is (the only thing shown in colour),
+    /// kept apart from who fixes it.
+    private var summary: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: OUX.space4) { severityCard; fixerCard }
+            VStack(alignment: .leading, spacing: OUX.space4) { severityCard; fixerCard }
         }
     }
 
-    private func summaryCard(_ card: (Int, String, Color)) -> some View {
-        HStack(spacing: 0) {
-            Rectangle().fill(card.2).frame(width: 4)
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Text("\(card.0)").ouxFont(.title)
-                Text(card.1).ouxFont(.small).foregroundStyle(OUX.textMuted)
+    private var severityCard: some View {
+        summaryCard(title: String(localized: "How serious"), rows: [Severity.fail, .review, .suggestion].map { level in
+            (count(level), level.label, level.symbol, level.colour)
+        })
+    }
+
+    private var fixerCard: some View {
+        summaryCard(title: String(localized: "Who fixes it"), rows: [Behaviour.auto, .review, .flag].map { behaviour in
+            (count(behaviour), behaviour.fixerLabel, behaviour.fixerSymbol, OUX.text)
+        })
+    }
+
+    private func summaryCard(title: String, rows: [(Int, String, String, Color)]) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            Text(title).ouxFont(.body, weight: .bold).accessibilityAddTraits(.isHeader)
+            ForEach(rows.indices, id: \.self) { index in
+                let row = rows[index]
+                HStack(spacing: OUX.space3) {
+                    Image(systemName: row.2).foregroundStyle(row.3).frame(width: 20).accessibilityHidden(true)
+                    Text(row.1).ouxFont(.body)
+                    Spacer(minLength: OUX.space4)
+                    Text("\(row.0)").ouxFont(.bodyLarge, weight: .bold)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(String(localized: "\(row.1): \(row.0)"))
             }
-            .padding(OUX.space4)
-            Spacer(minLength: 0)
+            Text("Counts are kinds of issue. One kind can appear on many slides.")
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
         }
-        .frame(minWidth: 200)
+        .padding(OUX.space5)
+        .frame(minWidth: 280, maxWidth: .infinity, alignment: .leading)
         .background(OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
-        .accessibilityElement(children: .combine)
+    }
+}
+
+extension Severity {
+    /// One severity scale: red, orange, grey.
+    var label: String {
+        switch self {
+        case .fail: String(localized: "Fails WCAG 2.2 AA")
+        case .review: String(localized: "Needs checking")
+        case .suggestion: String(localized: "Suggestion")
+        }
+    }
+    var colour: Color {
+        switch self {
+        case .fail: OUX.danger
+        case .review: OUX.warning
+        case .suggestion: OUX.textMuted
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .fail: "xmark.circle"
+        case .review: "eye"
+        case .suggestion: "lightbulb"
+        }
+    }
+}
+
+extension Behaviour {
+    var fixerLabel: String {
+        switch self {
+        case .auto: String(localized: "The app fixes it")
+        case .review: String(localized: "The app suggests, you check")
+        case .flag: String(localized: "You fix it")
+        }
+    }
+    var fixerSymbol: String {
+        switch self {
+        case .auto: "wand.and.stars"
+        case .review: "person.crop.circle.badge.checkmark"
+        case .flag: "hand.raised"
+        }
     }
 }
 
 private struct IssueRow: View {
     let group: IssueGroup
 
-    private var badge: BadgeKind {
-        if group.check.standard == .neurodivergent { return .suggestion }
-        return group.severity == .fail ? .fails : .review
-    }
-
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
-            Badge(kind: badge)
+            Label(group.level.label, systemImage: group.level.symbol)
+                .labelStyle(.iconOnly)
+                .foregroundStyle(group.level.colour)
+                .frame(width: 20)
             VStack(alignment: .leading, spacing: OUX.space1) {
                 Text(group.check.title).ouxFont(.bodyLarge, weight: .semibold)
                 Text("\(group.check.reference). \(group.items.first?.detail ?? "")")
                     .ouxFont(.body)
                     .foregroundStyle(OUX.textMuted)
                     .readableWidth()
+                HStack(spacing: OUX.space3) {
+                    Text(group.level.label).ouxFont(.small, weight: .bold).foregroundStyle(group.level.colour)
+                    Label(group.check.behaviour.fixerLabel, systemImage: group.check.behaviour.fixerSymbol)
+                        .ouxFont(.small)
+                        .foregroundStyle(OUX.textMuted)
+                }
             }
             Spacer(minLength: OUX.space4)
             Text(slideList(group.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)

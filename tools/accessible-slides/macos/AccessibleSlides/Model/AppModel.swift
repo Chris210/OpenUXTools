@@ -11,7 +11,7 @@ import UniformTypeIdentifiers
 enum Mode: String, CaseIterable, Identifiable {
     case automatic, pro
     var id: String { rawValue }
-    var label: String { self == .automatic ? String(localized: "Automatic") : String(localized: "Pro") }
+    var label: String { self == .automatic ? String(localized: "Automatic") : String(localized: "Review Each Change") }
 }
 
 enum ProStep: Int, CaseIterable, Identifiable, Comparable {
@@ -32,6 +32,8 @@ enum ProStep: Int, CaseIterable, Identifiable, Comparable {
 enum AutomaticStage: Equatable {
     case upload
     case working(step: Int, detail: String) // step 1 to 4
+    /// A quick check of alt text and titles the app wrote, before saving.
+    case check
     case ready
 }
 
@@ -159,6 +161,14 @@ final class AppModel {
         if let data = UserDefaults.standard.data(forKey: "recents"),
            let value = try? JSONDecoder().decode([RecentFile].self, from: data) {
             recents = value
+        }
+        // Files opened before Open Recent existed go into it too, oldest
+        // first, so the menu and the Dock are not empty after an update.
+        if NSDocumentController.shared.recentDocumentURLs.isEmpty {
+            for recent in recents.reversed() where FileManager.default.fileExists(atPath: recent.path) {
+                NSDocumentController.shared.noteNewRecentDocumentURL(URL(fileURLWithPath: recent.path))
+            }
+            recentDocuments = NSDocumentController.shared.recentDocumentURLs
         }
         Task { await loadCatalogue() }
     }
@@ -667,12 +677,53 @@ final class AppModel {
             automaticStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
             await buildPreview()
             exportFormat = Self.automaticFormat(for: fileURL)
-            automaticStage = .ready
-            announce(String(localized: "Your accessible copy is ready."))
+            // Written alt text and titles are read out by screen readers as
+            // if they were true, so they get a quick check before saving.
+            if uncheckedAltKeys.isEmpty && uncheckedTitleSlides.isEmpty {
+                automaticStage = .ready
+                announce(String(localized: "Your accessible copy is ready."))
+            } else {
+                automaticStage = .check
+                announce(String(localized: "Your copy is almost ready. Check the alt text and titles the app wrote."))
+            }
         } catch {
             automaticStage = .upload
             fail(error.localizedDescription)
         }
+    }
+
+    /// Images whose alt text the app wrote and nobody has checked yet.
+    var uncheckedAltKeys: [String] {
+        (analysis?.images ?? []).map(\.key).filter { key in
+            guard let decision = altText[key] else { return false }
+            return !decision.reviewed && !decision.text.isEmpty
+        }
+    }
+
+    /// Slides whose title the app wrote and nobody has checked yet, in order.
+    var uncheckedTitleSlides: [Int] {
+        titles.filter { !$0.value.reviewed }.compactMap { Int($0.key) }.sorted()
+    }
+
+    /// Alt text that only names what the picture may contain ("may show
+    /// indoor, furniture"). It can mislead, so it is never saved unchecked.
+    var guessedAltKeys: [String] {
+        uncheckedAltKeys.filter { AltTextSuggester.isLabelGuess(altText[$0]?.text ?? "") }
+    }
+
+    /// Leaves the check step. With `confirmed`, everything shown counts as
+    /// checked by the person. Without it, written text stays marked for
+    /// review in the file, and label-only guesses are left out entirely.
+    func finishCheck(confirmed: Bool) async {
+        if confirmed {
+            for key in uncheckedAltKeys { altText[key]?.reviewed = true }
+            for slide in uncheckedTitleSlides { titles[String(slide)]?.reviewed = true }
+        } else {
+            for key in guessedAltKeys { altText[key] = nil }
+        }
+        await buildPreview()
+        automaticStage = .ready
+        announce(String(localized: "Your accessible copy is ready."))
     }
 
     /// Automatic saves in the format the file came in, where it can: .pptx stays

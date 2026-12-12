@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Automatic mode: upload, working, ready. Every change is applied with no
-// decisions. Alt text and titles written automatically are still listed as
-// unreviewed in the report.
+// Automatic mode: upload, working, a quick check of written alt text and
+// titles, ready. Every change the app can make is made; alt text and titles
+// it wrote are checked by the person or stay marked for review in the file.
 
 import AppKit
 import SwiftUI
@@ -13,6 +13,7 @@ struct AutomaticScreens: View {
         switch model.automaticStage {
         case .upload: AutomaticUploadView()
         case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
+        case .check: AutomaticCheckView()
         case .ready: AutomaticReadyView()
         }
     }
@@ -25,10 +26,10 @@ private struct AutomaticUploadView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Make a presentation accessible"),
-                intro: String(localized: "Add a slide deck. Every accessibility and neurodivergent-friendly fix is applied for you, then your accessible copy is ready to save. No decisions needed.")
+                intro: String(localized: "Add a slide deck. The app makes every accessibility and neurodivergent-friendly change it can, then asks you to check any alt text and titles it wrote.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(text: String(localized: "Automatic Mode makes all changes without asking. To check each change yourself, switch to Pro Mode at the top right. The app remembers your choice next time you open it."))
+            Callout(text: String(localized: "Automatic makes all changes without asking, except that you check the alt text and titles it wrote. Some issues can only be listed for you to fix. To check each change yourself, choose Review Each Change at the top right."))
         }
     }
 }
@@ -83,6 +84,120 @@ private struct AutomaticWorkingView: View {
     }
 }
 
+/// One screen between processing and saving: the alt text and titles the app
+/// wrote, which screen readers read out as fact. The person checks them now,
+/// or saves and leaves them marked for review.
+private struct AutomaticCheckView: View {
+    @Environment(AppModel.self) private var model
+    @State private var reviewing = false
+    // Captured once, so rows do not vanish while they are being edited.
+    @State private var altKeys: [String] = []
+    @State private var titleSlides: [Int] = []
+    @State private var guessCount = 0
+
+    private func image(_ key: String) -> ImageInfo? { model.analysis?.images.first { $0.key == key } }
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            PageHeading(
+                title: String(localized: "Check what the app wrote"),
+                intro: String(localized: "Alt text written: \(altKeys.count). Slide titles written: \(titleSlides.count). Screen readers read these out as if they were true, so check them before you save.")
+            )
+            if guessCount > 0 {
+                Callout(symbol: "exclamationmark.triangle",
+                        text: String(localized: "Some descriptions are only guesses at what a picture contains, such as “may show indoor, furniture”. Guesses: \(guessCount). They are left out of the file unless you check them here."))
+            }
+            if reviewing {
+                if !altKeys.isEmpty {
+                    VStack(alignment: .leading, spacing: OUX.space3) {
+                        GroupHeading(title: String(localized: "Alt text"))
+                        Card {
+                            ForEach(altKeys, id: \.self) { key in
+                                altRow(key)
+                                if key != altKeys.last { Divider() }
+                            }
+                        }
+                    }
+                }
+                if !titleSlides.isEmpty {
+                    VStack(alignment: .leading, spacing: OUX.space3) {
+                        GroupHeading(title: String(localized: "Slide titles"))
+                        Card {
+                            ForEach(titleSlides, id: \.self) { slide in
+                                titleRow(slide)
+                                if slide != titleSlides.last { Divider() }
+                            }
+                        }
+                    }
+                }
+            }
+            HStack(spacing: OUX.space3) {
+                Spacer()
+                Button("Save and Mark for Later") { Task { await model.finishCheck(confirmed: false) } }
+                    .controlSize(.large)
+                    .help("Saves the copy. Text you have not checked stays marked for review in the file, and guesses are left out.")
+                if reviewing {
+                    Button("Confirm and Continue") { Task { await model.finishCheck(confirmed: true) } }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .keyboardShortcut(.defaultAction)
+                } else {
+                    Button("Review Now") { reviewing = true }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .keyboardShortcut(.defaultAction)
+                }
+            }
+            .disabled(model.isBusy)
+        }
+        .onAppear {
+            altKeys = model.uncheckedAltKeys
+            titleSlides = model.uncheckedTitleSlides
+            guessCount = model.guessedAltKeys.count
+        }
+    }
+
+    private func altRow(_ key: String) -> some View {
+        let slide = image(key)?.slide ?? 0
+        let text = Binding(get: { model.altText[key]?.text ?? "" }, set: { model.altText[key]?.text = $0 })
+        let decorative = Binding(get: { model.altText[key]?.decorative ?? false }, set: { model.altText[key]?.decorative = $0 })
+        return HStack(alignment: .top, spacing: OUX.space4) {
+            Group {
+                if let picture = model.thumbnails[key] {
+                    Image(nsImage: picture).resizable().scaledToFit()
+                } else {
+                    Image(systemName: "photo").foregroundStyle(OUX.textMuted)
+                }
+            }
+            .frame(width: 96, height: 72)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Text("Slide \(slide)").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
+                TextField("Alt text for the image on slide \(slide)", text: text, axis: .vertical)
+                    .ouxFont(.body)
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(decorative.wrappedValue)
+                Toggle("Decorative (screen readers skip it)", isOn: decorative)
+                    .ouxFont(.small)
+            }
+        }
+        .padding(OUX.space4)
+    }
+
+    private func titleRow(_ slide: Int) -> some View {
+        let text = Binding(get: { model.titles[String(slide)]?.text ?? "" }, set: { model.titles[String(slide)]?.text = $0 })
+        return HStack(spacing: OUX.space4) {
+            Text("Slide \(slide)").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
+                .frame(width: 96, alignment: .leading)
+            TextField("Title for slide \(slide)", text: text)
+                .ouxFont(.body)
+                .textFieldStyle(.roundedBorder)
+        }
+        .padding(OUX.space4)
+    }
+}
+
 private struct AutomaticReadyView: View {
     @Environment(AppModel.self) private var model
 
@@ -107,8 +222,8 @@ private struct AutomaticReadyView: View {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides").ouxFont(.heading)
                     row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
-                    row(String(localized: "Alt text written automatically"), String(localized: "\(autoAltCount) images"))
-                    row(String(localized: "Slide titles added"), String(localized: "\(autoTitleCount) slides"))
+                    row(String(localized: "Alt text not yet checked"), String(localized: "\(autoAltCount) images"))
+                    row(String(localized: "Slide titles not yet checked"), String(localized: "\(autoTitleCount) slides"))
                     row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
                     row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
                 }
@@ -119,7 +234,9 @@ private struct AutomaticReadyView: View {
                 Callout(text: note)
             }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. The \(autoAltCount) alt texts and \(autoTitleCount) slide titles were written without your review, so check them before you share the file. Pro Mode lets you approve each change."))
+                    text: autoAltCount + autoTitleCount > 0
+                        ? String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Alt text and titles you have not checked are marked for review in the file. Open it in PowerPoint or Keynote to check them before you share it.")
+                        : String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Check the file with a screen reader before you share it."))
             HStack(spacing: OUX.space3) {
                 Spacer()
                 Button("Start Again") { model.closeFile() }

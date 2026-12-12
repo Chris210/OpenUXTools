@@ -56,6 +56,9 @@ enum Diagnostics {
         log("CFBundleIconName \(Bundle.main.object(forInfoDictionaryKey: "CFBundleIconName") ?? "none"), CFBundleIconFile \(Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") ?? "none")")
         write(NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath), to: "/tmp/oux-icon-workspace.png")
         write(NSApp.applicationIconImage, to: "/tmp/oux-icon-app.png")
+        if let rep = NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath).bestRepresentation(for: NSRect(x: 0, y: 0, width: 32, height: 32), context: nil, hints: nil) {
+            log("workspace icon best rep \(rep.pixelsWide)x\(rep.pixelsHigh) \(type(of: rep))")
+        }
 
         try? lines.joined(separator: "\n").write(toFile: "/tmp/oux-diagnostics.txt", atomically: true, encoding: .utf8)
         print(lines.joined(separator: "\n"))
@@ -68,8 +71,8 @@ enum Diagnostics {
 
     private static func write(_ image: NSImage?, to path: String) {
         guard let image else { return }
-        let size = NSSize(width: 256, height: 256)
-        let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 256, pixelsHigh: 256, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+        let size = NSSize(width: 48, height: 48)
+        let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 48, pixelsHigh: 48, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
         guard let bitmap else { return }
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)

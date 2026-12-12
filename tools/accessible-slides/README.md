@@ -26,10 +26,10 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 ## What it does
 
-Two modes, Automatic Mode and Pro Mode, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
+Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
 
-- **Automatic:** add a deck, every change is applied, then save the accessible copy. No decisions needed.
-- **Pro:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
+- **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Review Now**) or **Save and Mark for Later**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Review Each Change:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
 
 Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
 
@@ -63,9 +63,11 @@ Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger te
 
 The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
 
+**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. Two short lists keep apart how serious each kind of issue is (fails WCAG 2.2 AA, needs checking, suggestion; the only use of colour) and who fixes it (the app, the app with your check, or you). Counts are kinds of issue, not slides.
+
 ## Shortcuts, Siri, Spotlight and Finder
 
-The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Suggested alt text and titles are marked for review, as in the app.
+The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Suggested alt text and titles are marked for review in the file; label-only image guesses are left out.
 
 Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
 
@@ -74,7 +76,7 @@ Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app use
 ## Known limits of this beta
 
 - Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. PDF files are not read, because a PDF has lost the slide structure (titles, reading order) the checks need; the app asks for the original deck instead.
-- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Pro Mode you choose the format on the Export step (Settings sets the default), and Automatic Mode saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
+- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
 - Busy slides are flagged, not split.
 - Colours are worked out from the slide, layout, master and theme. Where a colour cannot be worked out with confidence (for example text over a picture), the text is left alone rather than guessed.
 - Small text in tables and footers is reported but not enlarged, to avoid pushing tables off the slide.

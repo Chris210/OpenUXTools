@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Window layout: sidebar (app name, steps in Pro, privacy note, Settings,
-// Help) and the current screen. The Automatic/Pro switch sits at the top right.
+// Window layout: sidebar (steps in Review Each Change, privacy note) and the
+// current screen. The mode switch sits at the top right.
 
 import SwiftUI
 
@@ -36,6 +36,18 @@ struct RootView: View {
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                 .pinnedStepActions()
             }
+            // The toolbar belongs to the detail column, so a flexible space
+            // after the sidebar puts the mode switch at the top right. (On
+            // the whole split view, the space landed before the sidebar
+            // button and the switch stayed on the left.)
+            .toolbar {
+                if #available(macOS 26.0, *) {
+                    ToolbarSpacer(.flexible)
+                    ToolbarItem(placement: .automatic) { ModeSwitch() }
+                } else {
+                    ToolbarItem(placement: .primaryAction) { ModeSwitch() }
+                }
+            }
             .background(OUX.background)
             .overlay(alignment: .top) {
                 if model.isBusy {
@@ -44,25 +56,10 @@ struct RootView: View {
             }
         }
         .navigationTitle(model.windowTitle)
-        .toolbar {
-            // On macOS, .primaryAction sits at the leading (left) edge of the
-            // toolbar; with the window title hidden nothing pushed it right.
-            // .automatic items sit at the trailing (right) edge.
-            if #available(macOS 26.0, *) {
-                ToolbarSpacer(.flexible)
-                ToolbarItem(placement: .automatic) {
-                    ModeSwitch()
-                }
-            } else {
-                ToolbarItem(placement: .automatic) {
-                    ModeSwitch()
-                }
-            }
-        }
         .environment(\.ouxTextScale, textScale)
         .frame(minWidth: 640, minHeight: 512)
         .confirmationDialog(
-            "Switch to \(model.pendingMode?.label ?? "") Mode?",
+            "Switch to \(model.pendingMode?.label ?? "")?",
             isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
             titleVisibility: .visible
         ) {
@@ -71,7 +68,7 @@ struct RootView: View {
         } message: {
             Text(model.pendingMode == .automatic
                 ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
-                : "Pro Mode lets you check each change before you export. Your file stays open and the original is not changed.")
+                : "Review Each Change lets you check each change before you export. Your file stays open and the original is not changed.")
         }
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)
@@ -93,7 +90,7 @@ struct ModeSwitch: View {
             // it after a cancelled switch puts it back on the real mode.
             .id(model.modeControlVersion)
             .accessibilityLabel("Mode")
-            .help("Automatic Mode applies every fix for you. Pro Mode lets you check each change.")
+            .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
     }
 }

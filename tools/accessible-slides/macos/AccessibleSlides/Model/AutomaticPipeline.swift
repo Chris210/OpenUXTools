@@ -80,7 +80,11 @@ enum AutomaticPipeline {
         let media = (try? await Engine.shared.media(data, paths: images.compactMap(\.mediaPath))) ?? [:]
         for image in images {
             let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
-            if let text { options.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+            // With no one to check them here, label-only guesses ("may show
+            // indoor, furniture") are left out; the image is listed for review.
+            if let text, !AltTextSuggester.isLabelGuess(text) {
+                options.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false)
+            }
         }
 
         // 4. Apply and save next to the original.

@@ -34,6 +34,13 @@ enum AltTextSuggester {
         }
     }
 
+    /// True for a suggestion that only lists what the picture may contain,
+    /// with no words read from it. These can mislead a screen-reader user, so
+    /// they are never saved without a person checking them.
+    static func isLabelGuess(_ text: String) -> Bool {
+        text.hasPrefix("Image that may show") && !text.contains("with the text")
+    }
+
     /// True when suggestions can come from Apple Intelligence on this Mac.
     static var usesAppleIntelligence: Bool {
         #if canImport(FoundationModels) && compiler(>=6.4)
