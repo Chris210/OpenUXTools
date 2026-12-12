@@ -86,10 +86,12 @@ struct Card<Content: View>: View {
     }
 }
 
-/// A full-width row that opens and closes a section, in the style of macOS
-/// System Settings: the title on the left, then "Show" or "Hide" and a
-/// chevron on the right that points up when the section is closed and down when it is open. The whole
-/// row is one button, highlights on hover and takes the system focus ring.
+/// A full-width row that opens and closes a section. It follows Apple's
+/// Human Interface Guidelines for disclosure triangles: the chevron sits on
+/// the leading edge and points inward (right, or left in right-to-left
+/// languages) when the section is closed, and down when it is open. "Show" or
+/// "Hide" on the trailing edge says what clicking does. The whole row is one
+/// button, highlights on hover and takes the system focus ring.
 struct DisclosureHeader: View {
     let title: String
     var count: Int?
@@ -100,6 +102,13 @@ struct DisclosureHeader: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: OUX.space3) {
+                // chevron.forward mirrors itself in right-to-left languages.
+                // The symbol is swapped, not rotated, so it never points up.
+                Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 16)
+                    .accessibilityHidden(true)
                 Text(title).ouxFont(.heading)
                 if let count {
                     Text(verbatim: "\(count)")
@@ -113,11 +122,6 @@ struct DisclosureHeader: View {
                 Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
                     .ouxFont(.small)
                     .foregroundStyle(OUX.accentText)
-                // Up when the section is closed, down when it is open.
-                Image(systemName: isExpanded ? "chevron.down" : "chevron.up")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
             }
             .padding(.horizontal, OUX.space3)
             .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)

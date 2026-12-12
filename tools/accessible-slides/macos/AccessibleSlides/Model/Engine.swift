@@ -104,6 +104,11 @@ struct Summary: Codable, Hashable {
 
 struct SlideText: Codable, Hashable {
     let slide: Int
+    /// The slide's title as written, empty when it has none.
+    var title: String? = nil
+    /// The language the deck gives the slide's text (its own tags, then the
+    /// deck's, then the default text style). Empty when unknown or mixed.
+    var lang: String? = nil
     let paragraphs: [String]
 }
 

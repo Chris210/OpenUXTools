@@ -551,11 +551,12 @@ final class AppModel {
     func improveTitles(_ result: AnalysisResult) async {
         guard OnDeviceIntelligence.isOn else { return }
         let slides = Dictionary((result.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
+        let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
         for title in result.titles {
             if Task.isCancelled { return }
             let key = String(title.slide)
             guard let paragraphs = slides[title.slide],
-                  let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs) else { continue }
+                  let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
             if let current = titles[key], !current.reviewed, current.text == title.suggestion {
                 titles[key] = TitleDecision(text: better, reviewed: false)
             }
@@ -568,10 +569,13 @@ final class AppModel {
         plainEnglish = []
         guard OnDeviceIntelligence.isOn, IntelligenceSettings.suggestPlainEnglish else { return }
         var found = 0
+        let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
         for slide in result.slides ?? [] {
             for paragraph in slide.paragraphs where paragraph.split(separator: " ").count >= 25 {
                 if Task.isCancelled || found >= 12 { return }
-                if let text = await OnDeviceIntelligence.plainEnglish(paragraph) {
+                // The paragraph's own language where it is clear, else the slide's.
+                let language = SlideLanguage.detect(paragraph) ?? languages[slide.slide]?.language
+                if let text = await OnDeviceIntelligence.plainEnglish(paragraph, language: language) {
                     plainEnglish.append(PlainEnglishSuggestion(slide: slide.slide, original: paragraph, suggestion: text))
                     found += 1
                 }
@@ -618,12 +622,13 @@ final class AppModel {
         guard let fileData, let analysis else { return }
         let paths = analysis.images.compactMap(\.mediaPath)
         let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
+        let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
         for image in analysis.images {
             if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
                 thumbnails[image.key] = picture
             }
             guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
-            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
+            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
             if let text { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
         }
     }

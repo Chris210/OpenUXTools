@@ -28,6 +28,7 @@ import {
   checkEmphasis,
   checkFont,
   checkLanguage,
+  slideLanguages,
   checkLineSpacing,
   checkTextContrast,
   checkTextSize,
@@ -137,8 +138,16 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
       const slide = pkg.slides.find((s) => s.number === i.slide)!;
       return { slide: i.slide, current: '', suggestion: i.suggestion ?? suggestTitle(slide) };
     });
+  const languages = slideLanguages(ctx);
   const slides = pkg.slides.map((slide) => ({
     slide: slide.number,
+    // The slide's title as written, '' when it has none.
+    title: textBodies(slide.doc)
+      .filter(({ shape }) => shape.role === 'title')
+      .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))
+      .join(' ').trim(),
+    // The language the deck gives this slide's text, '' when unknown or mixed.
+    lang: languages[slide.number] ?? '',
     paragraphs: textBodies(slide.doc)
       .filter(({ shape }) => !isAddedSlideNumber(shape.name))
       .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))

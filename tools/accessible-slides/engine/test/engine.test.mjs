@@ -316,6 +316,12 @@ test('analysis lists each slide’s paragraphs for the Mac’s on-device feature
   assert.equal(result.slides.length, 5);
   assert.ok(result.slides.every((s) => Array.isArray(s.paragraphs)));
   assert.ok(result.slides.some((s) => s.paragraphs.length > 0));
+  // Each slide's title and the language the deck gives it, for alt text and title suggestions.
+  assert.equal(result.slides[0].title, 'RESEARCH METHODS: INTERVIEWS');
+  assert.equal(result.slides[1].title, '');
+  assert.ok(result.slides.every((s) => s.lang === 'en-US'));
+  const untagged = call('analyse', untaggedDeck(), '{}');
+  assert.ok(untagged.slides.every((s) => s.lang === ''), 'no language is made up');
 });
 
 /** The test deck with every language tag removed, so nothing in it says which language it is. */

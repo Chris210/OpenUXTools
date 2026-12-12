@@ -81,9 +81,10 @@ enum AutomaticPipeline {
             analysis = try await Engine.shared.analyse(data, options: options)
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
+        let slides = SlideContext.all(analysis.slides ?? [], hints: options.languageHints ?? [:])
         for title in analysis.titles {
             var text = title.suggestion
-            if let paragraphs = slideText[title.slide], let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs) {
+            if let paragraphs = slideText[title.slide], let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: slides[title.slide]?.language) {
                 text = better
             }
             options.titles[String(title.slide)] = TitleDecision(text: text, reviewed: false)
@@ -91,7 +92,7 @@ enum AutomaticPipeline {
         let images = analysis.images.filter(\.needsAltText)
         let media = (try? await Engine.shared.media(data, paths: images.compactMap(\.mediaPath))) ?? [:]
         for image in images {
-            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] })
+            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
             // With no one to check them here, label-only guesses ("may show
             // indoor, furniture") are left out; the image is listed for review.
             if let text, !AltTextSuggester.isLabelGuess(text) {

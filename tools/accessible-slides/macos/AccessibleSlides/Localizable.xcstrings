@@ -9427,6 +9427,220 @@
         }
       }
     },
+    "Apple Intelligence reads a slide’s title and text when it writes alt text only if you turn that on in Settings. It still runs on this Mac only." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يقرأ Apple Intelligence عنوان الشريحة ونصها عند كتابة النص البديل إلا إذا شغّلت ذلك في الإعدادات. ويظل يعمل على جهاز Mac هذا فقط."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence només llegeix el títol i el text d’una diapositiva quan escriu el text alternatiu si ho actives a Configuració. Igualment, funciona només en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence čte nadpis a text snímku při psaní alternativního textu, jen pokud to zapnete v Nastavení. I tak běží jen na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dim ond os ydych chi’n troi hynny ymlaen yn y Gosodiadau y bydd Apple Intelligence yn darllen teitl a thestun sleid wrth ysgrifennu testun amgen. Mae’n dal i redeg ar y Mac hwn yn unig."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence læser kun et dias’ titel og tekst, når den skriver alternativ tekst, hvis du slår det til i Indstillinger. Den kører stadig kun på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence liest Titel und Text einer Folie beim Schreiben von Alternativtexten nur, wenn Sie das in den Einstellungen einschalten. Es läuft weiterhin nur auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Apple Intelligence διαβάζει τον τίτλο και το κείμενο μιας διαφάνειας όταν γράφει εναλλακτικό κείμενο μόνο αν το ενεργοποιήσετε στις Ρυθμίσεις. Εξακολουθεί να λειτουργεί μόνο σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence solo lee el título y el texto de una diapositiva al escribir el texto alternativo si lo activas en Ajustes. Aun así, funciona solo en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence lukee dian otsikon ja tekstin vaihtoehtoista tekstiä kirjoittaessaan vain, jos laitat sen päälle asetuksista. Se toimii silti vain tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ne lit le titre et le texte d’une diapositive pour écrire le texte alternatif que si vous l’activez dans les Réglages. Il fonctionne toujours uniquement sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence קורא את הכותרת והטקסט של שקופית כשהוא כותב טקסט חלופי רק אם הפעלת זאת בהגדרות. הוא עדיין פועל רק ב‑Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence वैकल्पिक टेक्स्ट लिखते समय स्लाइड का शीर्षक और टेक्स्ट तभी पढ़ता है जब आप इसे सेटिंग्ज़ में चालू करें। यह फिर भी केवल इसी Mac पर चलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence čita naslov i tekst slajda kad piše alternativni tekst samo ako to uključite u Postavkama. I dalje radi samo na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence csak akkor olvassa el a dia címét és szövegét helyettesítő szöveg írásakor, ha ezt bekapcsolja a Beállításokban. Ekkor is csak ezen a Macen fut."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence hanya membaca judul dan teks slide saat menulis teks alternatif jika Anda menyalakannya di Pengaturan. Tetap berjalan hanya di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence legge il titolo e il testo di una slide quando scrive il testo alternativo solo se lo attivi in Impostazioni. Funziona comunque solo su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligenceが代替テキストを書くときにスライドのタイトルとテキストを読むのは、設定でオンにした場合だけです。その場合も、このMac上でのみ動作します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence는 설정에서 켠 경우에만 대체 텍스트를 작성할 때 슬라이드의 제목과 텍스트를 읽습니다. 이때도 이 Mac에서만 실행됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence membaca tajuk dan teks slaid semasa menulis teks alternatif hanya jika anda menghidupkannya dalam Seting. Ia tetap berjalan pada Mac ini sahaja."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence leser tittelen og teksten på et lysbilde når den skriver alternativ tekst, bare hvis du slår det på i Innstillinger. Den kjører fortsatt bare på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence leest de titel en tekst van een dia bij het schrijven van alternatieve tekst alleen als je dat aanzet in Instellingen. Het werkt nog steeds alleen op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence czyta tytuł i tekst slajdu podczas pisania tekstu alternatywnego tylko wtedy, gdy włączysz to w Ustawieniach. Nadal działa tylko na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Apple Intelligence só lê o título e o texto de um slide ao escrever o texto alternativo se você ativar isso nos Ajustes. Mesmo assim, funciona apenas neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Apple Intelligence só lê o título e o texto de um diapositivo ao escrever o texto alternativo se ativar essa opção nas Definições. Continua a funcionar apenas neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence citește titlul și textul unui diapozitiv când scrie textul alternativ doar dacă activezi asta în Configurări. Rulează în continuare doar pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence читает заголовок и текст слайда при написании альтернативного текста, только если вы включите это в Настройках. Всё по-прежнему работает только на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence číta nadpis a text snímky pri písaní alternatívneho textu, len ak to zapnete v Nastaveniach. Aj tak beží len na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence prebere naslov in besedilo diapozitiva, ko piše nadomestno besedilo, samo če to vklopite v Nastavitvah. Še vedno deluje samo v tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence läser en bilds rubrik och text när den skriver alternativ text bara om du slår på det i Inställningar. Den körs fortfarande bara på den här Macen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence จะอ่านชื่อและข้อความของสไลด์เมื่อเขียนข้อความแสดงแทนก็ต่อเมื่อคุณเปิดใช้ในการตั้งค่าเท่านั้น และยังคงทำงานบน Mac เครื่องนี้เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence, alternatif metin yazarken bir slaydın başlığını ve metnini yalnızca bunu Ayarlar’da açarsanız okur. Yine yalnızca bu Mac’te çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence читає заголовок і текст слайда під час написання альтернативного тексту, лише якщо ви ввімкнете це в Параметрах. Усе й далі працює лише на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence chỉ đọc tiêu đề và văn bản của trang chiếu khi viết văn bản thay thế nếu bạn bật tùy chọn đó trong Cài đặt. Nó vẫn chỉ chạy trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "只有在“设置”中打开此项后，Apple 智能才会在编写替代文本时读取幻灯片的标题和文本。它仍然只在这台 Mac 上运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "只有在「設定」中開啟此項後，Apple Intelligence 才會在撰寫替代文字時讀取投影片的標題和文字。它仍然只在這部 Mac 上執行。"
+          }
+        }
+      }
+    },
     "EverySlide checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics." : {
       "localizations" : {
         "ar" : {
@@ -22078,6 +22292,220 @@
         }
       }
     },
+    "Let Apple Intelligence read each slide’s title and text when it writes alt text" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السماح لـ Apple Intelligence بقراءة عنوان كل شريحة ونصها عند كتابة النص البديل"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permetre que Apple Intelligence llegeixi el títol i el text de cada diapositiva quan escriu el text alternatiu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povolit Apple Intelligence číst nadpis a text každého snímku při psaní alternativního textu"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gadael i Apple Intelligence ddarllen teitl a thestun pob sleid pan fydd yn ysgrifennu testun amgen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lad Apple Intelligence læse hvert dias’ titel og tekst, når den skriver alternativ tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence beim Schreiben von Alternativtexten Titel und Text jeder Folie lesen lassen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Να επιτρέπεται στο Apple Intelligence να διαβάζει τον τίτλο και το κείμενο κάθε διαφάνειας όταν γράφει εναλλακτικό κείμενο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir que Apple Intelligence lea el título y el texto de cada diapositiva al escribir el texto alternativo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anna Apple Intelligencen lukea kunkin dian otsikko ja teksti, kun se kirjoittaa vaihtoehtoista tekstiä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autoriser Apple Intelligence à lire le titre et le texte de chaque diapositive pour écrire le texte alternatif"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לאפשר ל‑Apple Intelligence לקרוא את הכותרת והטקסט של כל שקופית כשהוא כותב טקסט חלופי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वैकल्पिक टेक्स्ट लिखते समय Apple Intelligence को हर स्लाइड का शीर्षक और टेक्स्ट पढ़ने दें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dopusti da Apple Intelligence čita naslov i tekst svakog slajda kad piše alternativni tekst"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence elolvashatja minden dia címét és szövegét, amikor helyettesítő szöveget ír"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izinkan Apple Intelligence membaca judul dan teks setiap slide saat menulis teks alternatif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consenti ad Apple Intelligence di leggere il titolo e il testo di ogni slide quando scrive il testo alternativo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "代替テキストを書くときに、Apple Intelligenceが各スライドのタイトルとテキストを読むことを許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대체 텍스트를 작성할 때 Apple Intelligence가 각 슬라이드의 제목과 텍스트를 읽도록 허용"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Benarkan Apple Intelligence membaca tajuk dan teks setiap slaid semasa menulis teks alternatif"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La Apple Intelligence lese tittelen og teksten på hvert lysbilde når den skriver alternativ tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence de titel en tekst van elke dia laten lezen bij het schrijven van alternatieve tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pozwól Apple Intelligence czytać tytuł i tekst każdego slajdu podczas pisania tekstu alternatywnego"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir que a Apple Intelligence leia o título e o texto de cada slide ao escrever o texto alternativo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir que o Apple Intelligence leia o título e o texto de cada diapositivo ao escrever o texto alternativo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite ca Apple Intelligence să citească titlul și textul fiecărui diapozitiv când scrie textul alternativ"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Разрешить Apple Intelligence читать заголовок и текст каждого слайда при написании альтернативного текста"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povoliť Apple Intelligence čítať nadpis a text každej snímky pri písaní alternatívneho textu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dovoli, da Apple Intelligence prebere naslov in besedilo vsakega diapozitiva, ko piše nadomestno besedilo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Låt Apple Intelligence läsa varje bilds rubrik och text när den skriver alternativ text"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อนุญาตให้ Apple Intelligence อ่านชื่อและข้อความของแต่ละสไลด์เมื่อเขียนข้อความแสดงแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif metin yazarken Apple Intelligence’ın her slaydın başlığını ve metnini okumasına izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дозволити Apple Intelligence читати заголовок і текст кожного слайда під час написання альтернативного тексту"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cho phép Apple Intelligence đọc tiêu đề và văn bản của từng trang chiếu khi viết văn bản thay thế"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许 Apple 智能在编写替代文本时读取每张幻灯片的标题和文本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允許 Apple Intelligence 在撰寫替代文字時讀取每張投影片的標題和文字"
+          }
+        }
+      }
+    },
     "Load from File…" : {
       "localizations" : {
         "ar" : {
@@ -33420,6 +33848,220 @@
         }
       }
     },
+    "Suggestions are written in each slide’s own language. Where that is unclear, or Apple Intelligence cannot write it, the app’s own suggestion is used instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُكتب الاقتراحات بلغة كل شريحة. وعندما تكون اللغة غير واضحة، أو لا يستطيع Apple Intelligence الكتابة بها، يُستخدم اقتراح التطبيق نفسه بدلًا من ذلك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els suggeriments s’escriuen en la llengua de cada diapositiva. Si no és clara, o Apple Intelligence no hi pot escriure, s’utilitza el suggeriment de l’app."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy se píší v jazyce daného snímku. Pokud jazyk není jasný nebo v něm Apple Intelligence neumí psát, použije se návrh samotné aplikace."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae awgrymiadau’n cael eu hysgrifennu yn iaith pob sleid. Lle nad yw hynny’n glir, neu lle na all Apple Intelligence ei hysgrifennu, defnyddir awgrym yr ap ei hun yn lle hynny."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forslag skrives på hvert dias’ eget sprog. Hvis sproget er uklart, eller Apple Intelligence ikke kan skrive det, bruges appens eget forslag i stedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschläge werden in der Sprache der jeweiligen Folie geschrieben. Ist sie unklar oder kann Apple Intelligence sie nicht schreiben, wird stattdessen der Vorschlag der App verwendet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι προτάσεις γράφονται στη γλώσσα κάθε διαφάνειας. Όταν η γλώσσα δεν είναι σαφής ή το Apple Intelligence δεν μπορεί να γράψει σε αυτή, χρησιμοποιείται η πρόταση της ίδιας της εφαρμογής."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las sugerencias se escriben en el idioma de cada diapositiva. Si no está claro, o Apple Intelligence no puede escribir en él, se usa la sugerencia de la propia app."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehdotukset kirjoitetaan kunkin dian omalla kielellä. Jos kieli on epäselvä tai Apple Intelligence ei osaa kirjoittaa sitä, käytetään sovelluksen omaa ehdotusta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les suggestions sont écrites dans la langue de chaque diapositive. Si elle n’est pas claire, ou si Apple Intelligence ne peut pas l’écrire, la suggestion de l’app est utilisée à la place."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ההצעות נכתבות בשפה של כל שקופית. כשהשפה לא ברורה, או ש‑Apple Intelligence לא יכול לכתוב בה, נעשה שימוש בהצעה של האפליקציה עצמה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाव हर स्लाइड की अपनी भाषा में लिखे जाते हैं। जहाँ भाषा स्पष्ट न हो, या Apple Intelligence उसमें न लिख सके, वहाँ ऐप का अपना सुझाव इस्तेमाल होता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijedlozi se pišu na jeziku svakog slajda. Ako jezik nije jasan ili Apple Intelligence ne može pisati na njemu, koristi se prijedlog same aplikacije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A javaslatok az adott dia nyelvén készülnek. Ha a nyelv nem egyértelmű, vagy az Apple Intelligence nem tud azon a nyelven írni, az app saját javaslata kerül a helyére."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saran ditulis dalam bahasa setiap slide. Jika bahasanya tidak jelas, atau Apple Intelligence tidak dapat menulis dalam bahasa itu, saran dari app sendiri yang digunakan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I suggerimenti sono scritti nella lingua di ogni slide. Se la lingua non è chiara, o Apple Intelligence non sa scriverla, viene usato il suggerimento dell’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "提案は各スライドの言語で書かれます。言語がはっきりしない場合や、Apple Intelligenceがその言語で書けない場合は、アプリ独自の提案が使われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "제안은 각 슬라이드의 언어로 작성됩니다. 언어가 분명하지 않거나 Apple Intelligence가 그 언어로 작성할 수 없으면 앱 자체 제안이 대신 사용됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangan ditulis dalam bahasa setiap slaid. Jika bahasanya tidak jelas, atau Apple Intelligence tidak dapat menulisnya, cadangan app sendiri digunakan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forslag skrives på språket til hvert lysbilde. Der språket er uklart, eller Apple Intelligence ikke kan skrive det, brukes appens eget forslag i stedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggesties worden geschreven in de taal van elke dia. Als die niet duidelijk is, of Apple Intelligence die taal niet kan schrijven, wordt de eigen suggestie van de app gebruikt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestie są pisane w języku danego slajdu. Gdy język jest niejasny lub Apple Intelligence nie umie w nim pisać, używana jest sugestia samej aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As sugestões são escritas no idioma de cada slide. Quando o idioma não está claro, ou a Apple Intelligence não consegue escrevê-lo, é usada a sugestão do próprio app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As sugestões são escritas na língua de cada diapositivo. Quando a língua não é clara, ou o Apple Intelligence não a consegue escrever, é usada a sugestão da própria app."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestiile sunt scrise în limba fiecărui diapozitiv. Când limba nu este clară sau Apple Intelligence nu o poate scrie, se folosește sugestia aplicației."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предложения пишутся на языке каждого слайда. Если язык неясен или Apple Intelligence не умеет на нём писать, используется собственное предложение приложения."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy sa píšu v jazyku danej snímky. Ak jazyk nie je jasný alebo v ňom Apple Intelligence nevie písať, použije sa návrh samotnej aplikácie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlogi so napisani v jeziku posameznega diapozitiva. Če jezik ni jasen ali ga Apple Intelligence ne zna pisati, se uporabi predlog same aplikacije."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förslag skrivs på varje bilds eget språk. Om språket är oklart, eller om Apple Intelligence inte kan skriva det, används appens eget förslag i stället."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำแนะนำจะเขียนเป็นภาษาของแต่ละสไลด์ หากภาษาไม่ชัดเจน หรือ Apple Intelligence เขียนภาษานั้นไม่ได้ จะใช้คำแนะนำของแอปแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öneriler her slaydın kendi dilinde yazılır. Dil net değilse veya Apple Intelligence o dilde yazamıyorsa, uygulamanın kendi önerisi kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пропозиції пишуться мовою кожного слайда. Якщо мова незрозуміла або Apple Intelligence не вміє нею писати, використовується власна пропозиція програми."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gợi ý được viết bằng ngôn ngữ của từng trang chiếu. Khi ngôn ngữ không rõ, hoặc Apple Intelligence không viết được ngôn ngữ đó, gợi ý của chính ứng dụng sẽ được dùng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "建议会以每张幻灯片自己的语言编写。如果语言不明确，或 Apple 智能无法用该语言编写，则改用 App 自己的建议。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "建議會以每張投影片本身的語言撰寫。若語言不明確，或 Apple Intelligence 無法以該語言撰寫，則改用 App 本身的建議。"
+          }
+        }
+      }
+    },
     "Support EverySlide" : {
       "localizations" : {
         "ar" : {
@@ -36840,6 +37482,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "此簡報尚未完全無障礙。有問題的投影片：%lld（共 %lld 張）。尚未做任何修改。"
+          }
+        }
+      }
+    },
+    "This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. Off unless you turn it on. Title and plain-English suggestions always read the slide’s text, because they are made from it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يساعده هذا على توضيح الغرض من الصورة، لا ما تُظهره فقط. يقرأ النموذج الشريحة على جهاز Mac هذا فقط، ولا يغادر أي شيء جهاز Mac هذا. يبقى هذا الخيار متوقفًا ما لم تشغّله. تقرأ اقتراحات العناوين والصياغة المبسطة نص الشريحة دائمًا، لأنها تُبنى عليه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Això l’ajuda a dir per a què serveix una imatge, no només què mostra. El model llegeix la diapositiva només en aquest Mac; res no surt d’aquest Mac. Està desactivat si no l’actives. Els suggeriments de títols i de llenguatge planer sempre llegeixen el text de la diapositiva, perquè es fan a partir d’aquest text."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Díky tomu může říct, k čemu obrázek slouží, nejen co ukazuje. Model čte snímek jen na tomto Macu; nic tento Mac neopouští. Je vypnuto, dokud to nezapnete. Návrhy nadpisů a jednodušší češtiny čtou text snímku vždy, protože z něj vycházejí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae hyn yn ei helpu i ddweud beth yw pwrpas delwedd, nid dim ond beth mae’n ei ddangos. Mae’r model yn darllen y sleid ar y Mac hwn yn unig; does dim yn gadael y Mac hwn. Mae i ffwrdd oni bai eich bod yn ei droi ymlaen. Mae awgrymiadau teitlau ac iaith glir bob amser yn darllen testun y sleid, oherwydd cânt eu gwneud ohono."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det hjælper den med at sige, hvad et billede er til, ikke kun hvad det viser. Modellen læser diasset på denne Mac alene; intet forlader denne Mac. Slået fra, medmindre du slår det til. Forslag til titler og klart sprog læser altid diassets tekst, fordi de laves ud fra den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "So kann es sagen, wozu ein Bild dient, nicht nur, was es zeigt. Das Modell liest die Folie nur auf diesem Mac; nichts verlässt diesen Mac. Aus, bis Sie es einschalten. Vorschläge für Titel und einfache Sprache lesen den Folientext immer, weil sie daraus entstehen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτό το βοηθά να λέει σε τι χρησιμεύει μια εικόνα, όχι μόνο τι δείχνει. Το μοντέλο διαβάζει τη διαφάνεια μόνο σε αυτό το Mac· τίποτα δεν φεύγει από αυτό το Mac. Είναι απενεργοποιημένο, εκτός αν το ενεργοποιήσετε. Οι προτάσεις τίτλων και απλής γλώσσας διαβάζουν πάντα το κείμενο της διαφάνειας, γιατί βασίζονται σε αυτό."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Así puede decir para qué sirve una imagen, no solo qué muestra. El modelo lee la diapositiva solo en este Mac; nada sale de este Mac. Desactivado salvo que lo actives. Las sugerencias de títulos y de lenguaje claro siempre leen el texto de la diapositiva, porque se crean a partir de él."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Näin se voi kertoa, mihin kuva on tarkoitettu, eikä vain sitä, mitä siinä näkyy. Malli lukee dian vain tällä Macilla; mikään ei lähde tältä Macilta. Pois päältä, ellei sitä laiteta päälle. Otsikko- ja selkokieliehdotukset lukevat aina dian tekstin, koska ne tehdään siitä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cela l’aide à dire à quoi sert une image, et pas seulement ce qu’elle montre. Le modèle lit la diapositive sur ce Mac uniquement ; rien ne quitte ce Mac. Désactivé tant que vous ne l’activez pas. Les suggestions de titres et de langage clair lisent toujours le texte de la diapositive, car elles en sont tirées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כך הוא יכול לומר למה התמונה משמשת, ולא רק מה היא מציגה. המודל קורא את השקופית רק ב‑Mac הזה; שום דבר לא יוצא מה‑Mac הזה. כבוי אלא אם תפעיל אותו. הצעות לכותרות ולשפה פשוטה תמיד קוראות את טקסט השקופית, כי הן נוצרות ממנו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इससे यह बता पाता है कि इमेज किस लिए है, सिर्फ़ यह नहीं कि उसमें क्या दिखता है। मॉडल स्लाइड को केवल इसी Mac पर पढ़ता है; कुछ भी इस Mac से बाहर नहीं जाता। जब तक आप इसे चालू न करें, यह बंद रहता है। शीर्षक और सरल भाषा के सुझाव हमेशा स्लाइड का टेक्स्ट पढ़ते हैं, क्योंकि वे उसी से बनते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tako može reći čemu slika služi, a ne samo što prikazuje. Model čita slajd samo na ovom Macu; ništa ne napušta ovaj Mac. Isključeno je dok to ne uključite. Prijedlozi naslova i jednostavnog jezika uvijek čitaju tekst slajda jer nastaju iz njega."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Így meg tudja mondani, mire szolgál egy kép, nem csak azt, hogy mit mutat. A modell csak ezen a Macen olvassa a diát; semmi sem hagyja el ezt a Macet. Ki van kapcsolva, amíg be nem kapcsolja. A cím- és a közérthető nyelvi javaslatok mindig olvassák a dia szövegét, mert abból készülnek."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini membantunya menjelaskan untuk apa sebuah gambar, bukan hanya apa yang ditampilkannya. Model membaca slide hanya di Mac ini; tidak ada yang meninggalkan Mac ini. Mati kecuali Anda menyalakannya. Saran judul dan bahasa sederhana selalu membaca teks slide, karena dibuat dari teks itu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Così può dire a cosa serve un’immagine, non solo cosa mostra. Il modello legge la slide solo su questo Mac; nulla esce da questo Mac. Disattivato finché non lo attivi. I suggerimenti di titoli e di linguaggio semplice leggono sempre il testo della slide, perché nascono da quel testo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "画像が何を示しているかだけでなく、何のための画像かを伝えやすくなります。モデルはこのMac上でのみスライドを読み、何もこのMacの外に出ません。オンにしない限りオフです。タイトルとわかりやすい言葉の提案は、スライドのテキストから作るため、常にそのテキストを読みます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이렇게 하면 이미지가 무엇을 보여 주는지뿐 아니라 무엇을 위한 것인지 말할 수 있습니다. 모델은 이 Mac에서만 슬라이드를 읽으며, 어떤 것도 이 Mac 밖으로 나가지 않습니다. 직접 켜지 않으면 꺼져 있습니다. 제목과 쉬운 말 제안은 슬라이드 텍스트로 만들어지므로 항상 그 텍스트를 읽습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini membantunya menyatakan tujuan sesuatu imej, bukan sekadar apa yang ditunjukkannya. Model membaca slaid pada Mac ini sahaja; tiada apa-apa yang meninggalkan Mac ini. Dimatikan melainkan anda menghidupkannya. Cadangan tajuk dan bahasa mudah sentiasa membaca teks slaid kerana ia dibuat daripadanya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da kan den si hva et bilde er til, ikke bare hva det viser. Modellen leser lysbildet bare på denne Macen; ingenting forlater denne Macen. Av med mindre du slår det på. Forslag til titler og klarspråk leser alltid teksten på lysbildet, fordi de lages ut fra den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zo kan het zeggen waarvoor een afbeelding dient, niet alleen wat erop staat. Het model leest de dia alleen op deze Mac; niets verlaat deze Mac. Uit, tenzij je het aanzet. Suggesties voor titels en eenvoudige taal lezen altijd de tekst van de dia, omdat ze daarop gebaseerd zijn."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dzięki temu może powiedzieć, do czego służy obraz, a nie tylko co pokazuje. Model czyta slajd tylko na tym Macu; nic nie opuszcza tego Maca. Wyłączone, dopóki tego nie włączysz. Sugestie tytułów i prostego języka zawsze czytają tekst slajdu, bo powstają na jego podstawie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isso a ajuda a dizer para que serve uma imagem, e não só o que ela mostra. O modelo lê o slide apenas neste Mac; nada sai deste Mac. Desativado, a menos que você ative. As sugestões de títulos e de linguagem simples sempre leem o texto do slide, porque são criadas a partir dele."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assim pode dizer para que serve uma imagem, e não apenas o que mostra. O modelo lê o diapositivo apenas neste Mac; nada sai deste Mac. Desativado, a menos que o ative. As sugestões de títulos e de linguagem simples leem sempre o texto do diapositivo, porque são feitas a partir dele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Astfel poate spune la ce folosește o imagine, nu doar ce arată. Modelul citește diapozitivul doar pe acest Mac; nimic nu părăsește acest Mac. Dezactivat dacă nu îl activezi. Sugestiile de titluri și de limbaj simplu citesc mereu textul diapozitivului, pentru că sunt create din el."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Так модель может сказать, для чего нужно изображение, а не только что на нём. Модель читает слайд только на этом Mac; ничто не покидает этот Mac. Выключено, пока вы это не включите. Предложения заголовков и простого языка всегда читают текст слайда, потому что создаются из него."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vďaka tomu môže povedať, na čo obrázok slúži, nielen čo ukazuje. Model číta snímku len na tomto Macu; nič tento Mac neopúšťa. Vypnuté, kým to nezapnete. Návrhy nadpisov a jednoduchšieho jazyka čítajú text snímky vždy, pretože z neho vychádzajú."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tako lahko pove, čemu slika služi, ne le, kaj prikazuje. Model prebere diapozitiv samo v tem Macu; nič ne zapusti tega Maca. Izklopljeno, dokler tega ne vklopite. Predlogi naslovov in preprostega jezika vedno preberejo besedilo diapozitiva, ker nastanejo iz njega."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det hjälper den att säga vad en bild är till för, inte bara vad den visar. Modellen läser bilden bara på den här Macen; inget lämnar den här Macen. Av om du inte slår på det. Förslag på rubriker och klarspråk läser alltid bildens text, eftersom de görs utifrån den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ช่วยให้บอกได้ว่ารูปภาพมีไว้เพื่ออะไร ไม่ใช่แค่ว่ามีอะไรอยู่ในภาพ โมเดลอ่านสไลด์บน Mac เครื่องนี้เท่านั้น ไม่มีสิ่งใดออกจาก Mac เครื่องนี้ ปิดอยู่จนกว่าคุณจะเปิด คำแนะนำชื่อและภาษาที่เข้าใจง่ายจะอ่านข้อความของสไลด์เสมอ เพราะสร้างขึ้นจากข้อความนั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Böylece bir görselin yalnızca neyi gösterdiğini değil, ne işe yaradığını da söyleyebilir. Model slaydı yalnızca bu Mac’te okur; hiçbir şey bu Mac’ten çıkmaz. Siz açmadıkça kapalıdır. Başlık ve sade dil önerileri slayt metninden üretildiği için her zaman bu metni okur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Так модель може сказати, для чого зображення, а не лише що на ньому. Модель читає слайд лише на цьому Mac; ніщо не залишає цей Mac. Вимкнено, доки ви це не ввімкнете. Пропозиції заголовків і простої мови завжди читають текст слайда, бо створюються з нього."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Điều này giúp nó cho biết hình ảnh dùng để làm gì, chứ không chỉ hình ảnh có gì. Mô hình chỉ đọc trang chiếu trên máy Mac này; không có gì rời khỏi máy Mac này. Tắt trừ khi bạn bật. Gợi ý tiêu đề và ngôn ngữ dễ hiểu luôn đọc văn bản của trang chiếu, vì chúng được tạo từ văn bản đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这有助于它说明图像的用途，而不只是图像中有什么。模型仅在这台 Mac 上读取幻灯片，任何内容都不会离开这台 Mac。除非你打开，否则此项保持关闭。标题建议和浅白语言建议始终会读取幻灯片文本，因为它们由这些文本生成。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這有助於說明圖片的用途，而不只是圖片中有什麼。模型只會在這部 Mac 上讀取投影片，任何內容都不會離開這部 Mac。除非你開啟，否則保持關閉。標題建議和淺白語言建議一律會讀取投影片文字，因為它們由這些文字產生。"
           }
         }
       }

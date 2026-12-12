@@ -20,7 +20,10 @@ import FoundationModels
 #endif
 
 enum AltTextSuggester {
-    static func suggestion(for image: ImageInfo, data: Data?) async -> String? {
+    /// `context` is the slide the image is on: its language decides the
+    /// language of Apple Intelligence's alt text, and its title and text are
+    /// shown to the model only when the person has turned that on.
+    static func suggestion(for image: ImageInfo, data: Data?, context: SlideContext? = nil) async -> String? {
         switch image.kind {
         case "chart":
             if let title = image.chartTitle, !title.isEmpty { return "Chart: \(title)." }
@@ -29,7 +32,7 @@ enum AltTextSuggester {
             return nil
         default:
             guard let data, let cgImage = cgImage(from: data) else { return nil }
-            if let text = await intelligenceDescription(cgImage) { return text }
+            if let text = await intelligenceDescription(cgImage, context: context) { return text }
             return await Task.detached(priority: .userInitiated) { describe(cgImage) }.value
         }
     }
@@ -55,25 +58,37 @@ enum AltTextSuggester {
 
     // MARK: Apple Intelligence (on-device only)
 
-    private static func intelligenceDescription(_ cgImage: CGImage) async -> String? {
+    private static func intelligenceDescription(_ cgImage: CGImage, context: SlideContext?) async -> String? {
         #if canImport(FoundationModels) && compiler(>=6.4)
         if #available(macOS 27.0, *) {
             // SystemLanguageModel is the model on this Mac. Do not change this to
             // PrivateCloudComputeLanguageModel: that sends the image to Apple's servers.
             let model = SystemLanguageModel.default
             guard model.isAvailable, IntelligenceSettings.useAppleIntelligence else { return nil }
+            // Write in the slide's language. When it is unclear, or the model
+            // cannot write it, Vision's draft is used instead, for review.
+            guard let language = OnDeviceIntelligence.writingLanguage(context?.language) else { return nil }
+            // The slide's title and text, only when the person has allowed it.
+            var slide = ""
+            if IntelligenceSettings.readSlideText, let context {
+                let text = context.paragraphs.joined(separator: "\n")
+                if !context.title.isEmpty { slide += "Slide title: \(context.title.prefix(200))\n" }
+                if !text.isEmpty { slide += "Text on the slide:\n\(text.prefix(1200))\n" }
+            }
             let session = LanguageModelSession(model: model, instructions: """
                 You write alternative text for images in presentation slides, for people \
-                who use screen readers. Write in UK English. Write one or two plain \
+                who use screen readers. Write in \(language). Write one or two plain \
                 sentences, no more than 150 characters in all. Say what the image shows \
                 and anything a viewer needs from it. If the image contains words that \
                 matter, include them. Do not start with "Image of" or "Picture of". Do not \
-                guess names of people, or anything you cannot see. Reply with the alt \
-                text only.
+                guess names of people, or anything you cannot see. If you are given the \
+                slide's title and text, use them only to understand what the image is \
+                for, and do not repeat them. Reply with the alt text only.
                 """)
+            let request = slide.isEmpty ? "Write alt text for this image from a slide." : "\(slide)\nWrite alt text for this image from this slide."
             do {
                 let response = try await session.respond {
-                    "Write alt text for this image from a slide."
+                    request
                     Attachment(cgImage)
                 }
                 return tidy(response.content)

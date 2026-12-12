@@ -24,6 +24,7 @@ enum IntelligenceSettings {
     static let useAppleIntelligenceKey = "useAppleIntelligence"
     static let suggestPlainEnglishKey = "suggestPlainEnglish"
     static let allowWritingToolsKey = "allowWritingTools"
+    static let readSlideTextKey = "appleIntelligenceReadsSlideText"
 
     /// On by default: alt text and title suggestions, on this Mac only.
     static var useAppleIntelligence: Bool {
@@ -32,6 +33,31 @@ enum IntelligenceSettings {
     /// Off by default.
     static var suggestPlainEnglish: Bool {
         UserDefaults.standard.bool(forKey: suggestPlainEnglishKey)
+    }
+    /// Off by default (opt-in): lets the on-device model read a slide's title
+    /// and text when it writes alt text for an image on that slide.
+    static var readSlideText: Bool {
+        UserDefaults.standard.bool(forKey: readSlideTextKey)
+    }
+}
+
+/// What Apple Intelligence may know about the slide an image or title is on.
+struct SlideContext: Sendable {
+    /// The language to write in, as a tag such as cy-GB, or nil when unclear.
+    var language: String?
+    var title: String = ""
+    var paragraphs: [String] = []
+
+    /// The context for each slide: the language from the slide's own text
+    /// where Natural Language is sure of it, then the deck's language tags.
+    static func all(_ slides: [SlideText], hints: [String: String]) -> [Int: SlideContext] {
+        var out: [Int: SlideContext] = [:]
+        for slide in slides {
+            let tagged = (slide.lang ?? "").isEmpty ? nil : slide.lang
+            out[slide.slide] = SlideContext(language: hints[String(slide.slide)] ?? tagged,
+                                            title: slide.title ?? "", paragraphs: slide.paragraphs)
+        }
+        return out
     }
 }
 
@@ -47,14 +73,31 @@ enum OnDeviceIntelligence {
     /// True when the model is ready and the person has not turned it off.
     static var isOn: Bool { isSupported && IntelligenceSettings.useAppleIntelligence }
 
-    /// A short slide title from the slide's own text, or nil.
-    static func suggestTitle(paragraphs: [String]) async -> String? {
+    /// The language to write in, named in English for the model, or nil when
+    /// the language is unclear or the model on this Mac cannot write it. Then
+    /// no suggestion is made, and the app's own one stays for review.
+    static func writingLanguage(_ tag: String?) -> String? {
+        guard let tag, !tag.isEmpty, supports(tag) else { return nil }
+        return Locale(identifier: "en").localizedString(forIdentifier: tag) ?? tag
+    }
+
+    /// True when the on-device model can write the given language.
+    static func supports(_ tag: String) -> Bool {
+        #if canImport(FoundationModels)
+        if #available(macOS 26.0, *) { return SystemLanguageModel.default.supportsLocale(Locale(identifier: tag)) }
+        #endif
+        return false
+    }
+
+    /// A short slide title from the slide's own text, in the slide's
+    /// language, or nil.
+    static func suggestTitle(paragraphs: [String], language: String?) async -> String? {
         let text = paragraphs.joined(separator: "\n").prefix(1500)
-        guard isOn, text.split(separator: " ").count >= 3 else { return nil }
+        guard isOn, text.split(separator: " ").count >= 3, let name = writingLanguage(language) else { return nil }
         let reply = await respond(
             instructions: """
                 You write titles for presentation slides, so screen-reader users can find \
-                each slide. Write in the same language as the slide text. Write one short \
+                each slide. Write in \(name), the language of the slide. Write one short \
                 title of no more than 8 words that says what the slide is about. Use \
                 sentence case. Do not add facts that are not in the text. Reply with the \
                 title only.
@@ -67,14 +110,14 @@ enum OnDeviceIntelligence {
         return title
     }
 
-    /// A plainer version of a long paragraph, or nil.
-    static func plainEnglish(_ paragraph: String) async -> String? {
-        guard isOn, IntelligenceSettings.suggestPlainEnglish else { return nil }
+    /// A plainer version of a long paragraph, in the same language, or nil.
+    static func plainEnglish(_ paragraph: String, language: String?) async -> String? {
+        guard isOn, IntelligenceSettings.suggestPlainEnglish, let name = writingLanguage(language) else { return nil }
         let reply = await respond(
             instructions: """
                 You rewrite text from presentation slides in plain language, for readers \
-                with dyslexia and other reading difficulties. Keep the same language as \
-                the text and keep every fact. Use short sentences, common words and the \
+                with dyslexia and other reading difficulties. Write in \(name), the \
+                language of the text, and keep every fact. Use short sentences, common words and the \
                 active voice. Do not add anything new. Reply with the rewritten text only.
                 """,
             prompt: String(paragraph.prefix(1500))

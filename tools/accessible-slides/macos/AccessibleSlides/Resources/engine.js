@@ -10504,6 +10504,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* one language. Where it uses several, nothing is guessed: the slide is
 	* listed for review instead. No language is ever imposed from outside the deck.
 	*/
+	/**
+	* The language the deck itself gives each slide's text, by slide number: the
+	* one language its text runs are tagged with, else the one language of the
+	* whole deck, else the deck's default text style. '' where none is given or
+	* where several are used. Used to choose the language of suggested alt text
+	* and titles when the text is too short to detect.
+	*/
+	function slideLanguages(ctx) {
+		const only = (tags) => {
+			const distinct = new Set(tags.filter(Boolean));
+			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
+		};
+		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
+		const pres = ctx.presentation;
+		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
+		const fallback = only(defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")?.getAttribute("lang") || "") : []);
+		const out = {};
+		ctx.pkg.slides.forEach((slide, index) => {
+			const own = only(runsBySlide[index].map(({ run }) => langOf(run)));
+			const lang = own === null ? "" : own || deck || fallback || "";
+			out[slide.number] = lang;
+		});
+		return out;
+	}
 	function checkLanguage(ctx) {
 		const tagsOf = (els) => els.map((el) => el?.getAttribute("lang") || "").filter(Boolean);
 		/** The one language used, '' when none is, or null when there are several. */
@@ -11402,8 +11428,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				suggestion: i.suggestion ?? suggestTitle(slide)
 			};
 		});
+		const languages = slideLanguages(ctx);
 		const slides = pkg.slides.map((slide) => ({
 			slide: slide.number,
+			title: textBodies(slide.doc).filter(({ shape }) => shape.role === "title").flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).join(" ").trim(),
+			lang: languages[slide.number] ?? "",
 			paragraphs: textBodies(slide.doc).filter(({ shape }) => !isAddedSlideNumber(shape.name)).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean)
 		}));
 		return {

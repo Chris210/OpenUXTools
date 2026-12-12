@@ -377,6 +377,34 @@ export function checkTypedBullets(ctx: Context): void {
  * one language. Where it uses several, nothing is guessed: the slide is
  * listed for review instead. No language is ever imposed from outside the deck.
  */
+/**
+ * The language the deck itself gives each slide's text, by slide number: the
+ * one language its text runs are tagged with, else the one language of the
+ * whole deck, else the deck's default text style. '' where none is given or
+ * where several are used. Used to choose the language of suggested alt text
+ * and titles when the text is too short to detect.
+ */
+export function slideLanguages(ctx: Context): Record<number, string> {
+  const only = (tags: string[]) => {
+    const distinct = new Set(tags.filter(Boolean));
+    return distinct.size === 1 ? [...distinct][0]! : distinct.size === 0 ? '' : null;
+  };
+  const langOf = (run: Element) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '';
+  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+  const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
+  const pres = ctx.presentation;
+  const defaults = pres ? path(pres.documentElement, NS.p, 'defaultTextStyle') : null;
+  const fallback = only(defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, 'defRPr')?.getAttribute('lang') || '') : []);
+  const out: Record<number, string> = {};
+  ctx.pkg.slides.forEach((slide, index) => {
+    const own = only(runsBySlide[index]!.map(({ run }) => langOf(run)));
+    // A slide in several languages gets none: the person checks it.
+    const lang = own === null ? '' : own || deck || fallback || '';
+    out[slide.number] = lang;
+  });
+  return out;
+}
+
 export function checkLanguage(ctx: Context): void {
   const tagsOf = (els: (Element | null | undefined)[]) => els.map((el) => el?.getAttribute('lang') || '').filter(Boolean);
   /** The one language used, '' when none is, or null when there are several. */
