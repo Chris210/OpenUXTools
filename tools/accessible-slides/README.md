@@ -63,7 +63,7 @@ Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger te
 
 The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
 
-**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. Two short lists keep apart how serious each kind of issue is (fails WCAG 2.2 AA, needs checking, suggestion; the only use of colour) and who fixes it (the app, the app with your check, or you). Counts are kinds of issue, not slides.
+**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it. Counts are kinds of issue, not slides.
 
 ## Shortcuts, Siri, Spotlight and Finder
 
@@ -134,7 +134,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Fix profiles
 
-In Review Each Change, the Fix profile menu sets which fixes are on. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). **Custom** is shown when the switches match no profile. Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only.
+In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the HTML report file) without saving anything.
 
 ## Languages
 

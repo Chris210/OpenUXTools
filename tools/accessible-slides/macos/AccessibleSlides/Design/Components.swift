@@ -88,7 +88,7 @@ struct Card<Content: View>: View {
 
 /// A full-width row that opens and closes a section, in the style of macOS
 /// System Settings: the title on the left, then "Show" or "Hide" and a
-/// chevron on the right that turns down when the section is open. The whole
+/// chevron on the right that points up when the section is closed and down when it is open. The whole
 /// row is one button, highlights on hover and takes the system focus ring.
 struct DisclosureHeader: View {
     let title: String
@@ -96,7 +96,6 @@ struct DisclosureHeader: View {
     let isExpanded: Bool
     let action: () -> Void
     @State private var hovering = false
-    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         Button(action: action) {
@@ -114,12 +113,10 @@ struct DisclosureHeader: View {
                 Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
                     .ouxFont(.small)
                     .foregroundStyle(OUX.accentText)
-                // chevron.forward mirrors in right-to-left languages, so it
-                // turns the other way to point down when expanded.
-                Image(systemName: "chevron.forward")
+                // Up when the section is closed, down when it is open.
+                Image(systemName: isExpanded ? "chevron.down" : "chevron.up")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.secondary)
-                    .rotationEffect(.degrees(isExpanded ? (layoutDirection == .rightToLeft ? -90 : 90) : 0))
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, OUX.space3)

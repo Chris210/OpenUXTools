@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pro mode, step 3: Choose fixes. Two tabs (WCAG 2.2 AA and
-// Neurodivergent-friendly), a switch per change, and a profile summary.
+// Neurodivergent-friendly), a switch per change, the fix profile at the
+// top and a summary.
 
 import AppKit
 import SwiftUI
@@ -19,6 +20,7 @@ struct ChooseFixesView: View {
                     title: String(localized: "Choose fixes"),
                     intro: String(localized: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export.")
                 )
+                ProfileBox()
                 Picker("Standard", selection: $tab) {
                     Text("Accessibility (\(catalogue.checks.filter { $0.standard == .wcag }.count))").tag(Standard.wcag)
                     Text("Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))").tag(Standard.neurodivergent)
@@ -65,23 +67,27 @@ private struct SettingRow: View {
     let check: CheckDefinition
 
     var body: some View {
-        HStack(alignment: .center, spacing: OUX.space5) {
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Text(check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
-                Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
-                HStack(spacing: OUX.space3) {
-                    Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
-                    Badge(kind: BadgeKind(check.behaviour))
+        VStack(alignment: .leading, spacing: OUX.space1) {
+            HStack(alignment: .center, spacing: OUX.space5) {
+                VStack(alignment: .leading, spacing: OUX.space1) {
+                    Text(check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
+                    Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
                 }
-                .padding(.top, OUX.space1)
-                if model.isOn(check.id) { extraControl }
+                Spacer(minLength: 0)
+                Toggle(check.displayTitle, isOn: model.binding(for: check.id))
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+                    .accessibilityLabel(check.displayTitle)
+                    .accessibilityHint(check.displayDescription)
             }
-            Spacer(minLength: 0)
-            Toggle(check.displayTitle, isOn: model.binding(for: check.id))
-                .toggleStyle(.switch)
-                .labelsHidden()
-                .accessibilityLabel(check.displayTitle)
-                .accessibilityHint(check.displayDescription)
+            // The reference on the left, the flag on the right edge of the box.
+            HStack(alignment: .center, spacing: OUX.space3) {
+                Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
+                Spacer(minLength: OUX.space3)
+                Badge(kind: BadgeKind(check.behaviour)).fixedSize()
+            }
+            .padding(.top, OUX.space1)
+            if model.isOn(check.id) { extraControl }
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)
@@ -128,22 +134,6 @@ private struct Aside: View {
     var body: some View {
         let on = checks.filter { model.isOn($0.id) }
         VStack(alignment: .leading, spacing: OUX.space5) {
-            Card {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    Text("Profile").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                    ProfilePicker()
-                    SaveProfileButton()
-                        .controlSize(.large)
-                    // Files, so colleagues can share a profile.
-                    HStack {
-                        Button("Load from File…", action: loadProfile)
-                        Button("Save to File…", action: saveProfile)
-                    }
-                    .controlSize(.large)
-                }
-                .padding(OUX.space5)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Summary").ouxFont(.heading).accessibilityAddTraits(.isHeader)
@@ -203,6 +193,66 @@ private struct Aside: View {
             Text(value).ouxFont(.body, weight: .bold)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The fix profile, at the top of Choose fixes, where it is applied.
+/// Changing any switch makes the menu show Custom (or a saved profile
+/// that matches exactly).
+private struct ProfileBox: View {
+    @Environment(AppModel.self) private var model
+
+    private var catalogue: [CheckDefinition] { model.catalogue?.checks ?? [] }
+    private var wcagTotal: Int { catalogue.filter { $0.standard == .wcag }.count }
+    private var wcagOn: Int { catalogue.filter { $0.standard == .wcag && model.isOn($0.id) }.count }
+    private var ndTotal: Int { catalogue.filter { $0.standard == .neurodivergent }.count }
+    private var ndOn: Int { catalogue.filter { $0.standard == .neurodivergent && model.isOn($0.id) }.count }
+
+    var body: some View {
+        Card {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: OUX.space3) {
+                        picker
+                        Spacer(minLength: OUX.space4)
+                        buttons
+                    }
+                    VStack(alignment: .leading, spacing: OUX.space3) {
+                        picker
+                        buttons
+                    }
+                }
+                Text(wcagOn == wcagTotal
+                     ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                     : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
+                    .readableWidth()
+            }
+            .padding(OUX.space5)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var picker: some View {
+        HStack(spacing: OUX.space3) {
+            Image(systemName: "slider.horizontal.3")
+                .foregroundStyle(OUX.textMuted)
+                .accessibilityHidden(true)
+            ProfilePicker()
+                .controlSize(.large)
+        }
+    }
+
+    // Files, so colleagues can share a profile.
+    private var buttons: some View {
+        HStack(spacing: OUX.space2) {
+            SaveProfileButton()
+            Button("Load from File…", action: loadProfile)
+            Button("Save to File…", action: saveProfile)
+        }
+        .controlSize(.large)
+        .fixedSize()
     }
 
     private func saveProfile() {

@@ -22,11 +22,6 @@ struct ProScreens: View {
 struct ImportView: View {
     @Environment(AppModel.self) private var model
 
-    private var wcagOn: Int { model.catalogue?.checks.filter { $0.standard == .wcag && model.isOn($0.id) }.count ?? 0 }
-    private var ndOn: Int { model.catalogue?.checks.filter { $0.standard == .neurodivergent && model.isOn($0.id) }.count ?? 0 }
-    private var ndTotal: Int { model.catalogue?.checks.filter { $0.standard == .neurodivergent }.count ?? 11 }
-    private var wcagTotal: Int { model.catalogue?.checks.filter { $0.standard == .wcag }.count ?? 12 }
-
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
@@ -35,27 +30,6 @@ struct ImportView: View {
                 intro: String(localized: "Add a slide deck. Accessible Slides checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
-            // The profile is a pop-up menu with one line of counts under it.
-            VStack(alignment: .leading, spacing: OUX.space2) {
-                HStack(spacing: OUX.space3) {
-                    Image(systemName: "slider.horizontal.3")
-                        .foregroundStyle(OUX.textMuted)
-                        .accessibilityHidden(true)
-                    ProfilePicker()
-                        .controlSize(.large)
-                }
-                Text(wcagOn == wcagTotal
-                     ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
-                     : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
-                    .ouxFont(.small)
-                    .foregroundStyle(OUX.textMuted)
-                    .readableWidth()
-            }
-            .padding(.horizontal, OUX.space4)
-            .padding(.vertical, OUX.space3)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(OUX.surfaceSunken)
-            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     GroupHeading(title: String(localized: "Recent"))
@@ -163,7 +137,6 @@ struct ReviewView: View {
     }
 
     private func count(_ severity: Severity) -> Int { groups.filter { $0.level == severity }.count }
-    private func count(_ behaviour: Behaviour) -> Int { groups.filter { $0.check.behaviour == behaviour }.count }
 
     /// One plain sentence: does the deck pass, and how much of it is affected.
     /// Counts are kinds of issue and slides, never one passed off as the other.
@@ -179,24 +152,14 @@ struct ReviewView: View {
         return String(localized: "No automatic check fails, but some items need checking. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
     }
 
-    /// How serious each kind of issue is (the only thing shown in colour),
-    /// kept apart from who fixes it.
+    /// How serious each kind of issue is (the only thing shown in colour).
     private var summary: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: OUX.space4) { severityCard; fixerCard }
-            VStack(alignment: .leading, spacing: OUX.space4) { severityCard; fixerCard }
-        }
+        severityCard.frame(maxWidth: 560, alignment: .leading)
     }
 
     private var severityCard: some View {
         summaryCard(title: String(localized: "How serious"), rows: [Severity.fail, .review, .suggestion].map { level in
-            (count(level), level.label, level.symbol, level.colour)
-        })
-    }
-
-    private var fixerCard: some View {
-        summaryCard(title: String(localized: "Who fixes it"), rows: [Behaviour.auto, .review, .flag].map { behaviour in
-            (count(behaviour), behaviour.fixerLabel, behaviour.fixerSymbol, OUX.text)
+            (count(level), level.pluralLabel, level.symbol, level.colour)
         })
     }
 
@@ -232,6 +195,14 @@ extension Severity {
         case .fail: String(localized: "Accessibility failure")
         case .review: String(localized: "Needs checking")
         case .suggestion: String(localized: "Suggestion")
+        }
+    }
+    /// The plural form, for the "How serious" table on Review issues.
+    var pluralLabel: String {
+        switch self {
+        case .fail: String(localized: "Accessibility failures")
+        case .review: String(localized: "Items to check")
+        case .suggestion: String(localized: "Suggestions")
         }
     }
     var colour: Color {

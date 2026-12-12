@@ -4,6 +4,7 @@
 import AppKit
 import Quartz
 import SwiftUI
+import WebKit
 
 // MARK: - Quick Look
 
@@ -370,6 +371,7 @@ private struct ChangeRow: View {
 
 struct ExportView: View {
     @Environment(AppModel.self) private var model
+    @State private var showingReport = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
@@ -473,11 +475,20 @@ struct ExportView: View {
                     row(String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
                     row(String(localized: "Still need your review"), counts.needsReview)
                     row(String(localized: "Turned off"), counts.turnedOff)
+                    Button("View Report") { showingReport = true }
+                        .buttonStyle(.link)
+                        .ouxFont(.body)
+                        .foregroundStyle(OUX.accentText)
+                        .frame(minHeight: OUX.targetMinimum)
+                        .accessibilityHint(String(localized: "Opens a summary of the issues found and the fixes made."))
                 } else {
                     Text("Preparing…").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }
             }
             .padding(OUX.space5)
+        }
+        .sheet(isPresented: $showingReport) {
+            if let html = model.preview?.reportHtml { ReportSheet(html: html) }
         }
     }
 
@@ -489,6 +500,47 @@ struct ExportView: View {
         }
         .accessibilityElement(children: .combine)
     }
+}
+
+// MARK: - Report
+
+/// The accessibility report (the same page as the HTML file) in a sheet.
+struct ReportSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let html: String
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ReportWebView(html: html)
+                .accessibilityLabel(String(localized: "Accessibility report"))
+            Divider()
+            HStack {
+                Spacer()
+                Button("Done") { dismiss() }
+                    .keyboardShortcut(.defaultAction)
+                    .controlSize(.large)
+            }
+            .padding(OUX.space4)
+        }
+        .frame(minWidth: 640, idealWidth: 760, minHeight: 520, idealHeight: 720)
+    }
+}
+
+/// Shows the report with JavaScript off and no stored website data. The
+/// report is one self-contained page, so nothing is loaded from the network.
+private struct ReportWebView: NSViewRepresentable {
+    let html: String
+
+    func makeNSView(context: Context) -> WKWebView {
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = .nonPersistent()
+        configuration.defaultWebpagePreferences.allowsContentJavaScript = false
+        let view = WKWebView(frame: .zero, configuration: configuration)
+        view.loadHTMLString(html, baseURL: nil)
+        return view
+    }
+
+    func updateNSView(_ view: WKWebView, context: Context) {}
 }
 
 // MARK: - Saved
