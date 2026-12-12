@@ -134,7 +134,15 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Sidebar
 
-When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes.
+When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes. In a narrow window (under 900 points wide, for example in split screen) the sidebar hides itself until you open it; when the window is wide again, each mode's own choice comes back. The Dock icon's menu has Choose File…, as well as recent files.
+
+## On-device suggestions
+
+- **Apple Intelligence** (macOS 26 or later, on Macs that support it): suggests slide titles from each slide's text and, if you turn it on in Settings (off by default), plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. On other Macs these features stay off. Settings › Apple Intelligence turns them off.
+- **Vision**: reads text in pictures. For a picture that looks like a chart, it drafts alt text from the title, the labels along the bottom and the range of values on the left. Every suggestion is marked for review.
+- **Natural Language**: detects the language of each slide's text. Text with no language tag is given that language only when nothing in the deck says which language it is, the detection is confident and the slide is not mixed. Otherwise the slide stays listed for review. Detected languages are always marked for review.
+- **Alt text checks**: alt text over 250 characters, or that repeats words already on the slide, is listed for review. It is never changed automatically.
+- **Writing Tools**: Apple's Writing Tools are off in the app's text boxes unless you turn them on in Settings › Writing Tools, because they can send the selected text to Apple's Private Cloud Compute servers, or to ChatGPT if you have turned that on.
 
 ## Fix profiles
 

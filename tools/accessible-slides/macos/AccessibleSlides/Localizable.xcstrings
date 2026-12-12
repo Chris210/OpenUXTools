@@ -12424,6 +12424,220 @@
         }
       }
     },
+    "Allow Apple’s Writing Tools in text boxes" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السماح بأدوات الكتابة من Apple في مربعات النص"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permetre les Eines d’escriptura d’Apple als quadres de text"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povolit nástroje pro psaní od Applu v textových polích"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caniatáu Offer Ysgrifennu Apple mewn blychau testun"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillad Apples skriveværktøjer i tekstfelter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schreibtools von Apple in Textfeldern erlauben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Να επιτρέπονται τα Εργαλεία γραφής της Apple στα πλαίσια κειμένου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir las Herramientas de escritura de Apple en los cuadros de texto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salli Applen kirjoitustyökalut tekstikentissä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autoriser les Outils d’écriture d’Apple dans les zones de texte"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לאפשר את כלי הכתיבה של Apple בתיבות טקסט"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेक्स्ट बॉक्स में Apple के लेखन टूल की अनुमति दें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dopusti Appleove alate za pisanje u tekstnim okvirima"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Íróeszközeinek engedélyezése a szövegmezőkben"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izinkan Alat Penulisan Apple di kotak teks"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consenti gli Strumenti di scrittura di Apple nei campi di testo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "テキストボックスでAppleの作文ツールを許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "텍스트 상자에서 Apple 글쓰기 도구 허용"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Benarkan Alat Penulisan Apple dalam kotak teks"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillat Apples skriveverktøy i tekstfelt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schrijfhulp van Apple toestaan in tekstvakken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zezwalaj na narzędzia pisania Apple w polach tekstowych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir as Ferramentas de Escrita da Apple nas caixas de texto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permitir as Ferramentas de escrita da Apple nas caixas de texto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite instrumentele de scriere Apple în casetele de text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Разрешить инструменты для текста Apple в текстовых полях"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povoliť nástroje na písanie od Applu v textových poliach"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dovoli Applova orodja za pisanje v besedilnih poljih"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillåt Apples skrivverktyg i textrutor"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อนุญาตเครื่องมือการเขียนของ Apple ในกล่องข้อความ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Metin kutularında Apple’ın Yazma Araçları’na izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дозволити інструменти письма Apple у текстових полях"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cho phép Công cụ viết của Apple trong ô văn bản"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许在文本框中使用 Apple 写作工具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允許在文字框中使用 Apple 書寫工具"
+          }
+        }
+      }
+    },
     "Alt text" : {
       "localizations" : {
         "ar" : {
@@ -13918,6 +14132,648 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已寫替代文字：%lld。已寫投影片標題：%lld。螢幕閱讀器會把它們當作真實內容讀出，所以請在儲存前檢查。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple 智能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is not available on this Mac, so suggestions come from the app’s own rules and Apple’s Vision framework, on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence غير متاح على هذا الـ Mac، لذلك تأتي الاقتراحات من قواعد التطبيق وإطار Vision من Apple، على هذا الـ Mac."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence no està disponible en aquest Mac, així que els suggeriments vénen de les regles de l’app i del framework Vision d’Apple, en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence na tomto Macu není k dispozici, takže návrhy pocházejí z pravidel aplikace a z frameworku Vision od Applu, na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy Apple Intelligence ddim ar gael ar y Mac hwn, felly mae awgrymiadau’n dod o reolau’r ap a fframwaith Vision Apple, ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence er ikke tilgængelig på denne Mac, så forslag kommer fra appens regler og Apples Vision-framework, på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ist auf diesem Mac nicht verfügbar. Vorschläge kommen daher von den Regeln der App und vom Vision-Framework von Apple, auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Apple Intelligence δεν είναι διαθέσιμο σε αυτό το Mac, οπότε οι προτάσεις προέρχονται από τους κανόνες της εφαρμογής και το πλαίσιο Vision της Apple, σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence no está disponible en este Mac, así que las sugerencias vienen de las reglas de la app y del framework Vision de Apple, en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ei ole käytettävissä tässä Macissa, joten ehdotukset tulevat apin omista säännöistä ja Applen Vision-kehyksestä, tässä Macissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence n’est pas disponible sur ce Mac. Les suggestions viennent donc des règles de l’app et du framework Vision d’Apple, sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence לא זמין ב‑Mac הזה, ולכן ההצעות מגיעות מהכללים של היישום ומהמסגרת Vision של Apple, ב‑Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर Apple Intelligence उपलब्ध नहीं है, इसलिए सुझाव ऐप के अपने नियमों और Apple के Vision फ़्रेमवर्क से, इसी Mac पर आते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nije dostupan na ovom Macu pa prijedlozi dolaze iz pravila aplikacije i Appleova okvira Vision, na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezen a Macen nem érhető el az Apple Intelligence, ezért a javaslatok az app szabályaiból és az Apple Vision keretrendszeréből származnak, ezen a Macen."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tidak tersedia di Mac ini, jadi saran berasal dari aturan app dan framework Vision dari Apple, di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence non è disponibile su questo Mac, quindi i suggerimenti vengono dalle regole dell’app e dal framework Vision di Apple, su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacではApple Intelligenceを使用できないため、提案はアプリのルールとAppleのVisionフレームワークから、このMac上で作られます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에서는 Apple Intelligence를 사용할 수 없으므로, 제안은 앱의 규칙과 Apple의 Vision 프레임워크로 이 Mac에서 만들어집니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tidak tersedia pada Mac ini, jadi cadangan datang daripada peraturan app dan rangka kerja Vision Apple, pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence er ikke tilgjengelig på denne Macen, så forslagene kommer fra appens regler og Apples Vision-rammeverk, på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence is niet beschikbaar op deze Mac, dus voorstellen komen van de regels van de app en het Vision-framework van Apple, op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nie jest dostępne na tym Macu, więc propozycje pochodzą z reguł aplikacji i frameworku Vision firmy Apple, na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Apple Intelligence não está disponível neste Mac, então as sugestões vêm das regras do app e do framework Vision da Apple, neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Apple Intelligence não está disponível neste Mac, por isso as sugestões vêm das regras da app e da framework Vision da Apple, neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nu este disponibil pe acest Mac, așa că sugestiile vin din regulile aplicației și din frameworkul Vision de la Apple, pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence недоступен на этом Mac, поэтому предложения создаются по правилам приложения и с помощью фреймворка Vision от Apple на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence na tomto Macu nie je k dispozícii, takže návrhy pochádzajú z pravidiel aplikácie a z frameworku Vision od Applu, na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence na tem Macu ni na voljo, zato predlogi prihajajo iz pravil aplikacije in Applovega ogrodja Vision, na tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence är inte tillgängligt på den här datorn, så förslagen kommer från appens regler och Apples Vision-ramverk, på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac เครื่องนี้ใช้ Apple Intelligence ไม่ได้ คำแนะนำจึงมาจากกฎของแอปและเฟรมเวิร์ก Vision ของ Apple บน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac’te Apple Intelligence kullanılamıyor; bu yüzden öneriler uygulamanın kurallarından ve Apple’ın Vision çerçevesinden, bu Mac’te gelir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence недоступний на цьому Mac, тож пропозиції створюються за правилами програми та за допомогою фреймворку Vision від Apple на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Máy Mac này không có Apple Intelligence, vì vậy gợi ý đến từ quy tắc của ứng dụng và framework Vision của Apple, trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这台 Mac 不支持 Apple 智能，因此建议来自 App 自身的规则和 Apple 的 Vision 框架，在这台 Mac 上生成。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這台 Mac 無法使用 Apple Intelligence，因此建議來自 App 本身的規則和 Apple 的 Vision 框架，在這台 Mac 上產生。"
+          }
+        }
+      }
+    },
+    "Apple’s Writing Tools are off in this app unless you turn them on in Settings. Writing Tools can send the text you select to Apple’s Private Cloud Compute servers, or to ChatGPT if you have turned that on." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أدوات الكتابة من Apple متوقفة في هذا التطبيق ما لم تشغّلها من الإعدادات. يمكن لأدوات الكتابة إرسال النص الذي تحدده إلى خوادم Private Cloud Compute من Apple، أو إلى ChatGPT إذا كنت قد شغّلته."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les Eines d’escriptura d’Apple estan desactivades en aquesta app tret que les activis a la configuració. Poden enviar el text seleccionat als servidors de Private Cloud Compute d’Apple, o a ChatGPT si l’has activat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje pro psaní od Applu jsou v této aplikaci vypnuté, dokud je nezapnete v nastavení. Mohou poslat vybraný text na servery Private Cloud Compute od Applu, nebo do ChatGPT, pokud ho máte zapnutý."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Offer Ysgrifennu Apple i ffwrdd yn yr ap hwn oni bai eich bod chi’n eu troi ymlaen yn y Gosodiadau. Gall yr Offer Ysgrifennu anfon y testun rydych chi’n ei ddewis at weinyddion Private Cloud Compute Apple, neu at ChatGPT os ydych chi wedi troi hwnnw ymlaen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apples skriveværktøjer er slået fra i denne app, medmindre du slår dem til i Indstillinger. De kan sende markeret tekst til Apples Private Cloud Compute-servere eller til ChatGPT, hvis du har slået det til."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schreibtools von Apple sind in dieser App aus, außer Sie schalten sie in den Einstellungen ein. Die Schreibtools können ausgewählten Text an die Private-Cloud-Compute-Server von Apple senden oder an ChatGPT, wenn Sie das eingeschaltet haben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα Εργαλεία γραφής της Apple είναι απενεργοποιημένα σε αυτή την εφαρμογή, εκτός αν τα ενεργοποιήσετε στις Ρυθμίσεις. Μπορούν να στείλουν το επιλεγμένο κείμενο στους διακομιστές Private Cloud Compute της Apple ή στο ChatGPT, αν το έχετε ενεργοποιήσει."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las Herramientas de escritura de Apple están desactivadas en esta app salvo que las actives en Ajustes. Pueden enviar el texto que selecciones a los servidores de Private Cloud Compute de Apple, o a ChatGPT si lo has activado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Applen kirjoitustyökalut ovat tässä apissa pois päältä, ellet laita niitä päälle asetuksissa. Ne voivat lähettää valitun tekstin Applen Private Cloud Compute ‑palvelimille tai ChatGPT:lle, jos olet laittanut sen päälle."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les Outils d’écriture d’Apple sont désactivés dans cette app, sauf si vous les activez dans les réglages. Ils peuvent envoyer le texte sélectionné aux serveurs Private Cloud Compute d’Apple, ou à ChatGPT si vous l’avez activé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כלי הכתיבה של Apple כבויים ביישום הזה, אלא אם מפעילים אותם בהגדרות. כלי הכתיבה יכולים לשלוח את הטקסט שנבחר לשרתי Private Cloud Compute של Apple, או ל‑ChatGPT אם הוא מופעל."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस ऐप में Apple के लेखन टूल तब तक बंद रहते हैं, जब तक आप उन्हें सेटिंग्ज़ में चालू नहीं करते। लेखन टूल आपके चुने हुए टेक्स्ट को Apple के Private Cloud Compute सर्वर पर, या चालू होने पर ChatGPT को भेज सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appleovi alati za pisanje isključeni su u ovoj aplikaciji, osim ako ih ne uključite u postavkama. Mogu poslati odabrani tekst na Appleove poslužitelje Private Cloud Compute ili u ChatGPT ako ste ga uključili."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Íróeszközei ebben az appban ki vannak kapcsolva, hacsak be nem kapcsolja őket a beállításokban. A kijelölt szöveget elküldhetik az Apple Private Cloud Compute szervereire, vagy a ChatGPT-nek, ha bekapcsolta."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat Penulisan Apple mati di app ini kecuali Anda menyalakannya di Pengaturan. Alat Penulisan bisa mengirim teks yang Anda pilih ke server Private Cloud Compute Apple, atau ke ChatGPT jika Anda menyalakannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gli Strumenti di scrittura di Apple sono disattivati in questa app, a meno che tu non li attivi nelle impostazioni. Possono inviare il testo selezionato ai server Private Cloud Compute di Apple, o a ChatGPT se lo hai attivato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアプリでは、設定でオンにしない限りAppleの作文ツールはオフです。作文ツールは、選択したテキストをAppleのPrivate Cloud Computeサーバに、またはオンにしている場合はChatGPTに送ることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 앱에서는 설정에서 켜지 않는 한 Apple 글쓰기 도구가 꺼져 있습니다. 글쓰기 도구는 선택한 텍스트를 Apple의 Private Cloud Compute 서버로, 또는 ChatGPT를 켠 경우 ChatGPT로 보낼 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat Penulisan Apple dimatikan dalam app ini melainkan anda menghidupkannya dalam Seting. Alat Penulisan boleh menghantar teks yang anda pilih ke pelayan Private Cloud Compute Apple, atau ke ChatGPT jika anda telah menghidupkannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apples skriveverktøy er slått av i denne appen med mindre du slår dem på i innstillingene. De kan sende markert tekst til Apples Private Cloud Compute-servere, eller til ChatGPT hvis du har slått det på."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schrijfhulp van Apple staat uit in deze app, tenzij je het inschakelt in Instellingen. Schrijfhulp kan geselecteerde tekst naar de Private Cloud Compute-servers van Apple sturen, of naar ChatGPT als je dat hebt ingeschakeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Narzędzia pisania Apple są w tej aplikacji wyłączone, chyba że włączysz je w ustawieniach. Mogą one wysłać zaznaczony tekst na serwery Private Cloud Compute firmy Apple lub do ChatGPT, jeśli go włączono."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As Ferramentas de Escrita da Apple ficam desativadas neste app, a menos que você as ative nos Ajustes. Elas podem enviar o texto selecionado aos servidores do Private Cloud Compute da Apple, ou ao ChatGPT se você o tiver ativado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As Ferramentas de escrita da Apple estão desativadas nesta app, a menos que as ative nas definições. Podem enviar o texto selecionado para os servidores do Private Cloud Compute da Apple, ou para o ChatGPT se o tiver ativado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instrumentele de scriere Apple sunt dezactivate în această aplicație, dacă nu le activezi în configurări. Ele pot trimite textul selectat la serverele Private Cloud Compute de la Apple sau la ChatGPT, dacă l-ai activat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Инструменты для текста Apple в этом приложении выключены, пока вы не включите их в настройках. Они могут отправлять выделенный текст на серверы Private Cloud Compute от Apple или в ChatGPT, если он включён."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje na písanie od Applu sú v tejto aplikácii vypnuté, kým ich nezapnete v nastaveniach. Môžu poslať vybraný text na servery Private Cloud Compute od Applu alebo do ChatGPT, ak ho máte zapnutý."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Applova orodja za pisanje so v tej aplikaciji izklopljena, razen če jih vklopite v nastavitvah. Izbrano besedilo lahko pošljejo na Applove strežnike Private Cloud Compute ali v ChatGPT, če ste ga vklopili."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apples skrivverktyg är avstängda i den här appen om du inte slår på dem i inställningarna. De kan skicka markerad text till Apples Private Cloud Compute-servrar, eller till ChatGPT om du har slagit på det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เครื่องมือการเขียนของ Apple ปิดอยู่ในแอปนี้ เว้นแต่คุณจะเปิดในการตั้งค่า เครื่องมือการเขียนอาจส่งข้อความที่คุณเลือกไปยังเซิร์ฟเวอร์ Private Cloud Compute ของ Apple หรือไปยัง ChatGPT หากคุณเปิดไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple’ın Yazma Araçları, Ayarlar’da açmadığınız sürece bu uygulamada kapalıdır. Yazma Araçları seçtiğiniz metni Apple’ın Private Cloud Compute sunucularına veya açtıysanız ChatGPT’ye gönderebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Інструменти письма Apple у цій програмі вимкнено, доки ви не ввімкнете їх у налаштуваннях. Вони можуть надсилати виділений текст на сервери Private Cloud Compute від Apple або в ChatGPT, якщо його ввімкнено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Công cụ viết của Apple bị tắt trong ứng dụng này trừ khi bạn bật trong Cài đặt. Công cụ viết có thể gửi văn bản bạn chọn tới máy chủ Private Cloud Compute của Apple, hoặc tới ChatGPT nếu bạn đã bật."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "除非你在设置中打开，否则 Apple 写作工具在此 App 中处于关闭状态。写作工具可能会将你选择的文本发送到 Apple 的私有云计算服务器，或在你打开 ChatGPT 时发送给 ChatGPT。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "除非你在設定中開啟，否則 Apple 書寫工具在此 App 中為關閉狀態。書寫工具可能會將你選取的文字傳送到 Apple 的私密雲端運算伺服器，或在你開啟 ChatGPT 時傳送給 ChatGPT。"
           }
         }
       }
@@ -17584,6 +18440,220 @@
         }
       }
     },
+    "Copy Suggestion" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نسخ الاقتراح"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiar el suggeriment"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopírovat návrh"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copïo’r Awgrym"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiér forslag"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschlag kopieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αντιγραφή πρότασης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiar sugerencia"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopioi ehdotus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copier la suggestion"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "העתקת ההצעה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाव कॉपी करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiraj prijedlog"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Javaslat másolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salin Saran"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copia suggerimento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "提案をコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "제안 복사"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salin Cadangan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopier forslag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopieer voorstel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiuj propozycję"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiar Sugestão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiar sugestão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiază sugestia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопировать вариант"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopírovať návrh"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiraj predlog"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiera förslag"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คัดลอกคำแนะนำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öneriyi Kopyala"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопіювати варіант"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sao chép gợi ý"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "拷贝建议"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "拷貝建議"
+          }
+        }
+      }
+    },
     "Decorative (screen readers skip it)" : {
       "localizations" : {
         "ar" : {
@@ -19082,6 +20152,220 @@
         }
       }
     },
+    "If you turn this on, text you select and send to Writing Tools may leave this Mac. Apple can process it on its Private Cloud Compute servers, and, if you have turned on ChatGPT in System Settings, OpenAI can receive it. There it is processed by AI models. Keep this off to keep all text on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إذا شغّلت هذا الخيار، فقد يغادر النص الذي تحدده وترسله إلى أدوات الكتابة هذا الـ Mac. قد تعالجه Apple على خوادم Private Cloud Compute، وإذا كنت قد شغّلت ChatGPT في إعدادات النظام، فقد تتلقاه OpenAI. وهناك تعالجه نماذج ذكاء اصطناعي. أبقِ هذا الخيار متوقفًا لإبقاء كل النص على هذا الـ Mac."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si actives aquesta opció, el text que seleccionis i enviïs a les Eines d’escriptura pot sortir d’aquest Mac. Apple el pot processar als servidors de Private Cloud Compute i, si has activat ChatGPT a la Configuració del Sistema, OpenAI el pot rebre. Allà el processen models d’IA. Deixa-la desactivada perquè tot el text es quedi en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokud tuto volbu zapnete, text, který vyberete a pošlete do nástrojů pro psaní, může opustit tento Mac. Apple ho může zpracovat na serverech Private Cloud Compute, a pokud máte v Nastavení systému zapnutý ChatGPT, může ho dostat OpenAI. Tam ho zpracují modely AI. Nechte volbu vypnutou, aby veškerý text zůstal na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os byddwch chi’n troi hwn ymlaen, gall testun y byddwch chi’n ei ddewis a’i anfon at yr Offer Ysgrifennu adael y Mac hwn. Gall Apple ei brosesu ar ei weinyddion Private Cloud Compute, ac os ydych chi wedi troi ChatGPT ymlaen yng Ngosodiadau’r System, gall OpenAI ei dderbyn. Yno, mae modelau AI yn ei brosesu. Cadwch hwn i ffwrdd i gadw pob testun ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du slår dette til, kan tekst, du vælger og sender til skriveværktøjerne, forlade denne Mac. Apple kan behandle den på sine Private Cloud Compute-servere, og hvis du har slået ChatGPT til i Systemindstillinger, kan OpenAI modtage den. Der behandles den af AI-modeller. Lad det være slået fra for at holde al tekst på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn Sie dies einschalten, kann Text, den Sie auswählen und an die Schreibtools senden, diesen Mac verlassen. Apple kann ihn auf seinen Private-Cloud-Compute-Servern verarbeiten, und wenn Sie ChatGPT in den Systemeinstellungen eingeschaltet haben, kann OpenAI ihn erhalten. Dort wird er von KI-Modellen verarbeitet. Lassen Sie dies aus, damit aller Text auf diesem Mac bleibt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αν το ενεργοποιήσετε, κείμενο που επιλέγετε και στέλνετε στα Εργαλεία γραφής μπορεί να φύγει από αυτό το Mac. Η Apple μπορεί να το επεξεργαστεί στους διακομιστές Private Cloud Compute και, αν έχετε ενεργοποιήσει το ChatGPT στις Ρυθμίσεις συστήματος, μπορεί να το λάβει η OpenAI. Εκεί το επεξεργάζονται μοντέλα ΤΝ. Αφήστε το απενεργοποιημένο για να μένει όλο το κείμενο σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si activas esta opción, el texto que selecciones y envíes a las Herramientas de escritura puede salir de este Mac. Apple puede procesarlo en sus servidores de Private Cloud Compute y, si has activado ChatGPT en Ajustes del Sistema, OpenAI puede recibirlo. Allí lo procesan modelos de IA. Déjala desactivada para que todo el texto se quede en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jos laitat tämän päälle, valitsemasi ja kirjoitustyökaluille lähettämäsi teksti voi poistua tästä Macista. Apple voi käsitellä sitä Private Cloud Compute ‑palvelimillaan, ja jos olet laittanut ChatGPT:n päälle Järjestelmäasetuksissa, OpenAI voi vastaanottaa sen. Siellä sitä käsittelevät tekoälymallit. Pidä tämä pois päältä, jotta kaikki teksti pysyy tässä Macissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si vous activez cette option, le texte que vous sélectionnez et envoyez aux Outils d’écriture peut quitter ce Mac. Apple peut le traiter sur ses serveurs Private Cloud Compute et, si vous avez activé ChatGPT dans Réglages Système, OpenAI peut le recevoir. Il y est traité par des modèles d’IA. Laissez cette option désactivée pour garder tout le texte sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אם מפעילים את האפשרות, טקסט שבוחרים ושולחים לכלי הכתיבה עלול לצאת מה‑Mac הזה. Apple עשויה לעבד אותו בשרתי Private Cloud Compute, ואם ChatGPT מופעל בהגדרות המערכת, OpenAI עשויה לקבל אותו. שם הוא מעובד על ידי מודלים של בינה מלאכותית. יש להשאיר את האפשרות כבויה כדי שכל הטקסט יישאר ב‑Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर आप इसे चालू करते हैं, तो जो टेक्स्ट आप चुनकर लेखन टूल को भेजते हैं, वह इस Mac से बाहर जा सकता है। Apple उसे अपने Private Cloud Compute सर्वर पर प्रोसेस कर सकता है, और अगर आपने सिस्टम सेटिंग्ज़ में ChatGPT चालू किया है, तो OpenAI उसे प्राप्त कर सकता है। वहाँ उसे AI मॉडल प्रोसेस करते हैं। सारा टेक्स्ट इसी Mac पर रखने के लिए इसे बंद रखें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ako ovo uključite, tekst koji odaberete i pošaljete alatima za pisanje može napustiti ovaj Mac. Apple ga može obraditi na poslužiteljima Private Cloud Compute, a ako ste u Postavkama sustava uključili ChatGPT, može ga primiti OpenAI. Tamo ga obrađuju modeli umjetne inteligencije. Ostavite ovo isključeno kako bi sav tekst ostao na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ha bekapcsolja, a kijelölt és az Íróeszközöknek elküldött szöveg elhagyhatja ezt a Macet. Az Apple a Private Cloud Compute szerverein dolgozhatja fel, és ha a Rendszerbeállításokban bekapcsolta a ChatGPT-t, az OpenAI is megkaphatja. Ott MI-modellek dolgozzák fel. Hagyja kikapcsolva, hogy minden szöveg ezen a Macen maradjon."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika Anda menyalakan ini, teks yang Anda pilih dan kirim ke Alat Penulisan bisa keluar dari Mac ini. Apple bisa memprosesnya di server Private Cloud Compute, dan jika Anda menyalakan ChatGPT di Pengaturan Sistem, OpenAI bisa menerimanya. Di sana teks diproses oleh model AI. Biarkan mati agar semua teks tetap di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se attivi questa opzione, il testo che selezioni e invii agli Strumenti di scrittura può lasciare questo Mac. Apple può elaborarlo sui suoi server Private Cloud Compute e, se hai attivato ChatGPT in Impostazioni di Sistema, OpenAI può riceverlo. Lì viene elaborato da modelli di IA. Lasciala disattivata per tenere tutto il testo su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "これをオンにすると、選択して作文ツールに送ったテキストがこのMacの外に出る場合があります。AppleがPrivate Cloud Computeサーバで処理することがあり、システム設定でChatGPTをオンにしている場合はOpenAIに送られることがあります。そこでAIモデルによって処理されます。すべてのテキストをこのMacに留めるには、オフのままにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 옵션을 켜면, 선택하여 글쓰기 도구로 보낸 텍스트가 이 Mac을 벗어날 수 있습니다. Apple이 Private Cloud Compute 서버에서 처리할 수 있으며, 시스템 설정에서 ChatGPT를 켰다면 OpenAI가 받을 수 있습니다. 그곳에서 AI 모델이 처리합니다. 모든 텍스트를 이 Mac에 두려면 끈 상태로 두십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika anda menghidupkan ini, teks yang anda pilih dan hantar ke Alat Penulisan mungkin keluar dari Mac ini. Apple boleh memprosesnya pada pelayan Private Cloud Compute, dan jika anda telah menghidupkan ChatGPT dalam Seting Sistem, OpenAI boleh menerimanya. Di sana ia diproses oleh model AI. Biarkan ini dimatikan supaya semua teks kekal pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du slår på dette, kan tekst du markerer og sender til skriveverktøyene, forlate denne Macen. Apple kan behandle den på Private Cloud Compute-serverne sine, og hvis du har slått på ChatGPT i Systeminnstillinger, kan OpenAI motta den. Der behandles den av KI-modeller. La dette være av for å holde all tekst på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als je dit inschakelt, kan tekst die je selecteert en naar Schrijfhulp stuurt deze Mac verlaten. Apple kan hem verwerken op de Private Cloud Compute-servers en, als je ChatGPT hebt ingeschakeld in Systeeminstellingen, kan OpenAI hem ontvangen. Daar wordt hij verwerkt door AI-modellen. Laat dit uit om alle tekst op deze Mac te houden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeśli to włączysz, tekst zaznaczony i wysłany do narzędzi pisania może opuścić tego Maca. Apple może go przetwarzać na serwerach Private Cloud Compute, a jeśli włączono ChatGPT w Ustawieniach systemowych, może go otrzymać OpenAI. Tam przetwarzają go modele AI. Zostaw to wyłączone, aby cały tekst pozostał na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se você ativar isso, o texto que você selecionar e enviar às Ferramentas de Escrita pode sair deste Mac. A Apple pode processá-lo nos servidores do Private Cloud Compute e, se você tiver ativado o ChatGPT nos Ajustes do Sistema, a OpenAI pode recebê-lo. Lá ele é processado por modelos de IA. Deixe desativado para manter todo o texto neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se ativar esta opção, o texto que selecionar e enviar às Ferramentas de escrita pode sair deste Mac. A Apple pode processá-lo nos servidores do Private Cloud Compute e, se tiver ativado o ChatGPT nas Definições do Sistema, a OpenAI pode recebê-lo. Aí é processado por modelos de IA. Deixe-a desativada para manter todo o texto neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dacă activezi această opțiune, textul pe care îl selectezi și îl trimiți la instrumentele de scriere poate părăsi acest Mac. Apple îl poate procesa pe serverele Private Cloud Compute, iar dacă ai activat ChatGPT în Configurări sistem, OpenAI îl poate primi. Acolo este procesat de modele AI. Las-o dezactivată ca tot textul să rămână pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Если включить этот параметр, текст, который вы выделяете и отправляете в инструменты для текста, может покинуть этот Mac. Apple может обрабатывать его на серверах Private Cloud Compute, а если в Системных настройках включён ChatGPT, его может получить OpenAI. Там его обрабатывают модели ИИ. Оставьте параметр выключенным, чтобы весь текст оставался на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak túto voľbu zapnete, text, ktorý vyberiete a pošlete do nástrojov na písanie, môže opustiť tento Mac. Apple ho môže spracovať na serveroch Private Cloud Compute, a ak máte v Nastaveniach systému zapnutý ChatGPT, môže ho dostať OpenAI. Tam ho spracujú modely AI. Nechajte voľbu vypnutú, aby všetok text zostal na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Če to vklopite, lahko besedilo, ki ga izberete in pošljete orodjem za pisanje, zapusti ta Mac. Apple ga lahko obdela na strežnikih Private Cloud Compute, in če ste v Sistemskih nastavitvah vklopili ChatGPT, ga lahko prejme OpenAI. Tam ga obdelajo modeli umetne inteligence. Pustite izklopljeno, da vse besedilo ostane na tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Om du slår på detta kan text som du markerar och skickar till skrivverktygen lämna den här datorn. Apple kan behandla den på sina Private Cloud Compute-servrar, och om du har slagit på ChatGPT i Systeminställningar kan OpenAI ta emot den. Där behandlas den av AI-modeller. Låt detta vara avstängt för att hålla all text på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "หากคุณเปิดตัวเลือกนี้ ข้อความที่คุณเลือกและส่งให้เครื่องมือการเขียนอาจออกจาก Mac เครื่องนี้ Apple อาจประมวลผลบนเซิร์ฟเวอร์ Private Cloud Compute และหากคุณเปิด ChatGPT ในการตั้งค่าระบบ OpenAI อาจได้รับข้อความนั้น ที่นั่นข้อความจะถูกประมวลผลโดยโมเดล AI ปิดไว้เพื่อเก็บข้อความทั้งหมดไว้บน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bunu açarsanız seçip Yazma Araçları’na gönderdiğiniz metin bu Mac’ten çıkabilir. Apple onu Private Cloud Compute sunucularında işleyebilir ve Sistem Ayarları’nda ChatGPT’yi açtıysanız OpenAI onu alabilir. Orada yapay zekâ modelleri tarafından işlenir. Tüm metni bu Mac’te tutmak için kapalı bırakın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Якщо ввімкнути цей параметр, текст, який ви виділяєте й надсилаєте в інструменти письма, може залишити цей Mac. Apple може обробляти його на серверах Private Cloud Compute, а якщо в Системних параметрах увімкнено ChatGPT, його може отримати OpenAI. Там його обробляють моделі ШІ. Залиште параметр вимкненим, щоб увесь текст залишався на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nếu bạn bật tùy chọn này, văn bản bạn chọn và gửi tới Công cụ viết có thể rời khỏi máy Mac này. Apple có thể xử lý văn bản trên máy chủ Private Cloud Compute, và nếu bạn đã bật ChatGPT trong Cài đặt hệ thống, OpenAI có thể nhận văn bản. Ở đó văn bản được các mô hình AI xử lý. Hãy để tắt để giữ mọi văn bản trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果打开此选项，你选择并发送给写作工具的文本可能会离开这台 Mac。Apple 可能会在其私有云计算服务器上处理这些文本；如果你在系统设置中打开了 ChatGPT，OpenAI 也可能会收到这些文本。在那里，文本会由 AI 模型处理。保持关闭可让所有文本留在这台 Mac 上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果開啟此選項，你選取並傳送給書寫工具的文字可能會離開這台 Mac。Apple 可能會在其私密雲端運算伺服器上處理這些文字；如果你在系統設定中開啟了 ChatGPT，OpenAI 也可能會收到。文字會在那裡由 AI 模型處理。保持關閉可讓所有文字留在這台 Mac 上。"
+          }
+        }
+      }
+    },
     "Items to check" : {
       "localizations" : {
         "ar" : {
@@ -20576,6 +21860,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "從檔案載入⋯"
+          }
+        }
+      }
+    },
+    "Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنشأها Apple Intelligence على هذا الـ Mac. لم تُضَف إلى ملفك. انسخ اقتراحًا إلى PowerPoint أو Keynote إذا أردت استخدامه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fets en aquest Mac per Apple Intelligence. No s’afegeixen al fitxer. Copia’n un al PowerPoint o al Keynote si el vols fer servir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytvořeno na tomto Macu pomocí Apple Intelligence. Nepřidáno do souboru. Pokud chcete návrh použít, zkopírujte ho do PowerPointu nebo Keynote."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’u gwneud ar y Mac hwn gan Apple Intelligence. Heb eu hychwanegu at eich ffeil. Copïwch un i PowerPoint neu Keynote os ydych chi am ei ddefnyddio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lavet på denne Mac af Apple Intelligence. Ikke føjet til din fil. Kopiér et forslag til PowerPoint eller Keynote, hvis du vil bruge det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem Mac von Apple Intelligence erstellt. Nicht in Ihre Datei übernommen. Kopieren Sie einen Vorschlag in PowerPoint oder Keynote, wenn Sie ihn verwenden möchten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δημιουργήθηκαν σε αυτό το Mac από το Apple Intelligence. Δεν προστέθηκαν στο αρχείο σας. Αντιγράψτε μία στο PowerPoint ή στο Keynote, αν θέλετε να τη χρησιμοποιήσετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hechas en este Mac por Apple Intelligence. No se añaden a tu archivo. Copia una en PowerPoint o Keynote si quieres usarla."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence teki nämä tässä Macissa. Niitä ei lisätty tiedostoosi. Kopioi ehdotus PowerPointiin tai Keynoteen, jos haluat käyttää sitä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Créées sur ce Mac par Apple Intelligence. Non ajoutées à votre fichier. Copiez-en une dans PowerPoint ou Keynote si vous voulez l’utiliser."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נוצרו ב‑Mac הזה על ידי Apple Intelligence. לא נוספו לקובץ. אפשר להעתיק הצעה ל‑PowerPoint או ל‑Keynote כדי להשתמש בה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर Apple Intelligence द्वारा बनाए गए। आपकी फ़ाइल में नहीं जोड़े गए। इस्तेमाल करना हो तो किसी सुझाव को PowerPoint या Keynote में कॉपी करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izradio Apple Intelligence na ovom Macu. Nije dodano u datoteku. Kopirajte prijedlog u PowerPoint ili Keynote ako ga želite koristiti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence készítette ezen a Macen. Nem kerültek a fájlba. Ha használni szeretne egyet, másolja be a PowerPointba vagy a Keynote-ba."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dibuat di Mac ini oleh Apple Intelligence. Tidak ditambahkan ke file Anda. Salin satu ke PowerPoint atau Keynote jika ingin menggunakannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Creati su questo Mac da Apple Intelligence. Non aggiunti al file. Copiane uno in PowerPoint o Keynote se vuoi usarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMac上でApple Intelligenceが作成しました。ファイルには追加されません。使いたい場合はPowerPointまたはKeynoteにコピーしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에서 Apple Intelligence가 만들었습니다. 파일에는 추가되지 않습니다. 사용하려면 PowerPoint나 Keynote로 복사하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dibuat pada Mac ini oleh Apple Intelligence. Tidak ditambah pada fail anda. Salin satu ke PowerPoint atau Keynote jika anda mahu menggunakannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laget på denne Macen av Apple Intelligence. Ikke lagt til i filen. Kopier et forslag til PowerPoint eller Keynote hvis du vil bruke det."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Op deze Mac gemaakt door Apple Intelligence. Niet aan je bestand toegevoegd. Kopieer er een naar PowerPoint of Keynote als je hem wilt gebruiken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utworzone na tym Macu przez Apple Intelligence. Nie dodano ich do pliku. Skopiuj propozycję do PowerPointa lub Keynote, jeśli chcesz jej użyć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feitas neste Mac pela Apple Intelligence. Não são adicionadas ao seu arquivo. Copie uma para o PowerPoint ou o Keynote se quiser usá-la."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feitas neste Mac pelo Apple Intelligence. Não são adicionadas ao seu ficheiro. Copie uma para o PowerPoint ou o Keynote se a quiser usar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Create pe acest Mac de Apple Intelligence. Nu sunt adăugate în fișier. Copiază una în PowerPoint sau Keynote dacă vrei să o folosești."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Созданы на этом Mac с помощью Apple Intelligence. Не добавлены в ваш файл. Скопируйте вариант в PowerPoint или Keynote, если хотите его использовать."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytvorené na tomto Macu pomocou Apple Intelligence. Nepridané do súboru. Ak chcete návrh použiť, skopírujte ho do PowerPointu alebo Keynote."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ustvaril Apple Intelligence na tem Macu. Ni dodano v datoteko. Če želite predlog uporabiti, ga kopirajte v PowerPoint ali Keynote."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjorda på den här datorn av Apple Intelligence. Inte tillagda i filen. Kopiera ett förslag till PowerPoint eller Keynote om du vill använda det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สร้างบน Mac เครื่องนี้โดย Apple Intelligence ไม่ได้เพิ่มลงในไฟล์ของคุณ คัดลอกไปยัง PowerPoint หรือ Keynote หากต้องการใช้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac’te Apple Intelligence tarafından oluşturuldu. Dosyanıza eklenmedi. Kullanmak isterseniz bir öneriyi PowerPoint’e veya Keynote’a kopyalayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Створено на цьому Mac за допомогою Apple Intelligence. Не додано до вашого файлу. Скопіюйте варіант у PowerPoint або Keynote, якщо хочете ним скористатися."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Được Apple Intelligence tạo trên máy Mac này. Không được thêm vào tệp của bạn. Sao chép một gợi ý vào PowerPoint hoặc Keynote nếu bạn muốn dùng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "由 Apple 智能在这台 Mac 上生成。不会添加到你的文件中。如果想使用，请将建议复制到 PowerPoint 或 Keynote。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "由 Apple Intelligence 在這台 Mac 上產生。不會加入你的檔案。如果想使用，請將建議拷貝到 PowerPoint 或 Keynote。"
           }
         }
       }
@@ -23148,216 +24646,216 @@
         }
       }
     },
-    "Nothing is used to train AI. Alt text suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from Apple’s Vision framework. Both run on this Mac. The app never uses Apple’s Private Cloud Compute." : {
+    "Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. You can turn Apple Intelligence suggestions off in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل من نموذج Apple Intelligence على الجهاز إذا كان متوفرًا على جهاز Mac، وإلا فمن إطار Vision من Apple. كلاهما يعمل على جهاز Mac هذا. لا يستخدم التطبيق أبدًا Private Cloud Compute من Apple."
+            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل وعناوين الشرائح واللغة البسيطة من نموذج Apple Intelligence على الجهاز إذا كان متاحًا على جهاز الـ Mac، وإلا فمن قواعد التطبيق وإطاري Vision وNatural Language من Apple. كل ذلك يعمل على هذا الـ Mac. لا يستخدم التطبيق أبدًا Private Cloud Compute من Apple. يمكنك إيقاف اقتراحات Apple Intelligence من الإعدادات."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu provenen del model al dispositiu d’Apple Intelligence si el teu Mac el té i, si no, del framework Vision d’Apple. Tots dos funcionen en aquest Mac. L’app no utilitza mai el Private Cloud Compute d’Apple."
+            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu, títols de diapositiva i llenguatge planer vénen del model al dispositiu d’Apple Intelligence si el teu Mac en té i, si no, de les regles de l’app i dels frameworks Vision i Natural Language d’Apple. Tot funciona en aquest Mac. L’app no fa servir mai Private Cloud Compute d’Apple. Pots desactivar els suggeriments d’Apple Intelligence a la configuració."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic se nepoužívá k trénování AI. Návrhy alternativního textu pocházejí z modelu Apple Intelligence v zařízení, pokud ho váš Mac má, jinak z frameworku Vision od Applu. Oba běží na tomto Macu. Aplikace nikdy nepoužívá Private Cloud Compute od Applu."
+            "value" : "K trénování AI se nic nepoužívá. Návrhy alternativního textu, nadpisů snímků a jednodušších formulací pocházejí z modelu Apple Intelligence v zařízení, pokud ho váš Mac má, jinak z pravidel aplikace a z frameworků Vision a Natural Language od Applu. Vše běží na tomto Macu. Aplikace nikdy nepoužívá Private Cloud Compute od Applu. Návrhy Apple Intelligence můžete vypnout v nastavení."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Does dim yn cael ei ddefnyddio i hyfforddi AI. Daw awgrymiadau testun amgen o fodel ar-ddyfais Apple Intelligence lle mae gan eich Mac un, ac fel arall o fframwaith Vision Apple. Mae’r ddau’n rhedeg ar y Mac hwn. Dyw’r ap byth yn defnyddio Private Cloud Compute Apple."
+            "value" : "Does dim yn cael ei ddefnyddio i hyfforddi AI. Mae awgrymiadau testun amgen, teitlau sleidiau ac iaith glir yn dod o fodel ar-ddyfais Apple Intelligence os oes gan eich Mac un, ac fel arall o reolau’r ap a fframweithiau Vision a Natural Language Apple. Mae’r rhain i gyd yn rhedeg ar y Mac hwn. Dydy’r ap byth yn defnyddio Private Cloud Compute Apple. Gallwch chi droi awgrymiadau Apple Intelligence i ffwrdd yn y Gosodiadau."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst kommer fra Apple Intelligence’ model på enheden, hvis din Mac har den, og ellers fra Apples Vision-framework. Begge kører på denne Mac. Appen bruger aldrig Apples Private Cloud Compute."
+            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst, diastitler og klart sprog kommer fra Apple Intelligences model på enheden, hvis din Mac har den, og ellers fra appens regler og Apples Vision- og Natural Language-frameworks. Alt kører på denne Mac. Appen bruger aldrig Apples Private Cloud Compute. Du kan slå forslag fra Apple Intelligence fra i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte kommen vom On-Device-Modell von Apple Intelligence, wenn Ihr Mac es hat, und sonst vom Vision-Framework von Apple. Beides läuft auf diesem Mac. Die App nutzt nie Private Cloud Compute von Apple."
+            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte, Folientitel und einfache Sprache kommen vom On-Device-Modell von Apple Intelligence, wenn Ihr Mac es hat, und sonst von den Regeln der App und den Frameworks Vision und Natural Language von Apple. All das läuft auf diesem Mac. Die App nutzt nie Private Cloud Compute von Apple. Sie können Vorschläge von Apple Intelligence in den Einstellungen ausschalten."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Τίποτα δεν χρησιμοποιείται για εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου προέρχονται από το μοντέλο της Apple Intelligence στη συσκευή, αν το διαθέτει το Mac σας, αλλιώς από το πλαίσιο Vision της Apple. Και τα δύο εκτελούνται σε αυτό το Mac. Η εφαρμογή δεν χρησιμοποιεί ποτέ το Private Cloud Compute της Apple."
+            "value" : "Τίποτα δεν χρησιμοποιείται για εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου, τίτλων διαφανειών και απλής γλώσσας προέρχονται από το μοντέλο του Apple Intelligence στη συσκευή, αν το έχει το Mac σας, αλλιώς από τους κανόνες της εφαρμογής και τα πλαίσια Vision και Natural Language της Apple. Όλα λειτουργούν σε αυτό το Mac. Η εφαρμογή δεν χρησιμοποιεί ποτέ το Private Cloud Compute της Apple. Μπορείτε να απενεργοποιήσετε τις προτάσεις του Apple Intelligence στις Ρυθμίσεις."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se usa nada para entrenar IA. Las sugerencias de texto alternativo proceden del modelo en el dispositivo de Apple Intelligence si tu Mac lo tiene y, si no, del framework Vision de Apple. Ambos se ejecutan en este Mac. La app nunca usa Private Cloud Compute de Apple."
+            "value" : "Nada se usa para entrenar IA. Las sugerencias de texto alternativo, títulos de diapositiva y lenguaje claro vienen del modelo en el dispositivo de Apple Intelligence si tu Mac lo tiene y, si no, de las reglas de la app y de los frameworks Vision y Natural Language de Apple. Todo esto funciona en este Mac. La app nunca usa Private Cloud Compute de Apple. Puedes desactivar las sugerencias de Apple Intelligence en Ajustes."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisen tekstin ehdotukset tulevat Apple Intelligencen laitteella toimivasta mallista, jos Macissasi on se, ja muuten Applen Vision-kehyksestä. Molemmat toimivat tällä Macilla. Appi ei koskaan käytä Applen Private Cloud Computea."
+            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisen tekstin, diojen otsikoiden ja selkokielen ehdotukset tulevat Apple Intelligencen laitteella toimivasta mallista, jos Macissasi on se, ja muuten apin omista säännöistä sekä Applen Vision- ja Natural Language ‑kehyksistä. Kaikki toimii tässä Macissa. Appi ei koskaan käytä Applen Private Cloud Computea. Voit laittaa Apple Intelligencen ehdotukset pois päältä asetuksissa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif viennent du modèle sur l’appareil d’Apple Intelligence si votre Mac en dispose, sinon du framework Vision d’Apple. Les deux fonctionnent sur ce Mac. L’app n’utilise jamais Private Cloud Compute d’Apple."
+            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif, de titres de diapositives et de langage clair viennent du modèle sur l’appareil d’Apple Intelligence si votre Mac en dispose, et sinon des règles de l’app et des frameworks Vision et Natural Language d’Apple. Tout cela s’exécute sur ce Mac. L’app n’utilise jamais Private Cloud Compute d’Apple. Vous pouvez désactiver les suggestions d’Apple Intelligence dans les réglages."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי מגיעות מהמודל שבמכשיר של Apple Intelligence אם הוא קיים ב‑Mac, ואחרת ממסגרת Vision של Apple. שניהם פועלים ב‑Mac הזה. היישום לעולם לא משתמש ב‑Private Cloud Compute של Apple."
+            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי, לכותרות שקופיות ולשפה פשוטה מגיעות מהמודל של Apple Intelligence במכשיר אם הוא קיים ב‑Mac, ואחרת מהכללים של היישום ומהמסגרות Vision ו‑Natural Language של Apple. כל אלה פועלים ב‑Mac הזה. היישום אף פעם לא משתמש ב‑Private Cloud Compute של Apple. אפשר לכבות את ההצעות של Apple Intelligence בהגדרות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI को प्रशिक्षित करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट के सुझाव आपके Mac में होने पर Apple Intelligence के ऑन‑डिवाइस मॉडल से, और अन्यथा Apple के Vision फ़्रेमवर्क से आते हैं। दोनों इसी Mac पर चलते हैं। ऐप कभी भी Apple का Private Cloud Compute उपयोग नहीं करता।"
+            "value" : "AI को प्रशिक्षित करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट, स्लाइड शीर्षक और सरल भाषा के सुझाव, अगर आपके Mac में है तो Apple Intelligence के ऑन-डिवाइस मॉडल से आते हैं, नहीं तो ऐप के अपने नियमों और Apple के Vision और Natural Language फ़्रेमवर्क से। ये सभी इसी Mac पर चलते हैं। ऐप कभी भी Apple के Private Cloud Compute का उपयोग नहीं करता। आप सेटिंग्ज़ में Apple Intelligence सुझाव बंद कर सकते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ništa se ne koristi za treniranje UI-ja. Prijedlozi zamjenskog teksta dolaze iz modela Apple Intelligence na uređaju ako ga vaš Mac ima, a inače iz Appleova okvira Vision. Oba rade na ovom Macu. Aplikacija nikad ne koristi Appleov Private Cloud Compute."
+            "value" : "Ništa se ne koristi za treniranje umjetne inteligencije. Prijedlozi alternativnog teksta, naslova slajdova i jednostavnijeg jezika dolaze iz modela Apple Intelligencea na uređaju ako ga vaš Mac ima, a inače iz pravila aplikacije i Appleovih okvira Vision i Natural Language. Sve to radi na ovom Macu. Aplikacija nikad ne koristi Appleov Private Cloud Compute. Prijedloge Apple Intelligencea možete isključiti u postavkama."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semmit sem használunk MI tanítására. A helyettesítő szövegre vonatkozó javaslatok az Apple Intelligence eszközön futó modelljétől származnak, ha a Mac rendelkezik vele, egyébként az Apple Vision keretrendszerétől. Mindkettő ezen a Macen fut. Az app soha nem használja az Apple Private Cloud Compute szolgáltatását."
+            "value" : "Semmit sem használunk MI tanítására. A helyettesítő szöveg, a diacímek és az egyszerűbb megfogalmazás javaslatai az Apple Intelligence eszközön futó modelljéből származnak, ha a Macen elérhető, egyébként az app szabályaiból és az Apple Vision és Natural Language keretrendszeréből. Mindez ezen a Macen fut. Az app soha nem használja az Apple Private Cloud Compute szolgáltatását. Az Apple Intelligence javaslatai a beállításokban kikapcsolhatók."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif berasal dari model di perangkat Apple Intelligence jika Mac Anda memilikinya, dan jika tidak, dari framework Vision Apple. Keduanya berjalan di Mac ini. App ini tidak pernah menggunakan Private Cloud Compute Apple."
+            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif, judul slide, dan bahasa sederhana berasal dari model di perangkat Apple Intelligence jika Mac Anda memilikinya, dan jika tidak, dari aturan app serta framework Vision dan Natural Language dari Apple. Semuanya berjalan di Mac ini. App tidak pernah menggunakan Private Cloud Compute dari Apple. Anda bisa mematikan saran Apple Intelligence di Pengaturan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo provengono dal modello sul dispositivo di Apple Intelligence se il tuo Mac lo ha, altrimenti dal framework Vision di Apple. Entrambi funzionano su questo Mac. L’app non usa mai Private Cloud Compute di Apple."
+            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo, titoli delle slide e linguaggio semplice vengono dal modello sul dispositivo di Apple Intelligence se il tuo Mac lo ha, altrimenti dalle regole dell’app e dai framework Vision e Natural Language di Apple. Tutto funziona su questo Mac. L’app non usa mai Private Cloud Compute di Apple. Puoi disattivare i suggerimenti di Apple Intelligence nelle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AIの学習には何も使われません。代替テキストの提案は、お使いのMacにある場合はApple Intelligenceのデバイス上のモデルから、それ以外の場合はAppleのVisionフレームワークから得られます。どちらもこのMac上で動作します。このAppはAppleのPrivate Cloud Computeを使用しません。"
+            "value" : "AIの学習には何も使われません。代替テキスト、スライドタイトル、わかりやすい表現の提案は、MacにApple Intelligenceのデバイス上のモデルがあればそこから、なければアプリのルールとAppleのVisionおよびNatural Languageフレームワークから作られます。すべてこのMac上で動作します。アプリがAppleのPrivate Cloud Computeを使うことはありません。Apple Intelligenceの提案は設定でオフにできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI 학습에는 아무것도 사용되지 않습니다. 대체 텍스트 제안은 Mac에 Apple Intelligence가 있으면 기기 내 모델에서, 그렇지 않으면 Apple의 Vision 프레임워크에서 나옵니다. 둘 다 이 Mac에서 실행됩니다. 이 앱은 Apple의 비공개 클라우드 컴퓨트를 사용하지 않습니다."
+            "value" : "어떤 것도 AI 학습에 사용되지 않습니다. 대체 텍스트, 슬라이드 제목, 쉬운 말 제안은 Mac에 Apple Intelligence의 기기 내 모델이 있으면 그 모델에서, 없으면 앱의 규칙과 Apple의 Vision 및 Natural Language 프레임워크에서 만들어집니다. 모두 이 Mac에서 실행됩니다. 앱은 Apple의 Private Cloud Compute를 절대 사용하지 않습니다. 설정에서 Apple Intelligence 제안을 끌 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif datang daripada model pada peranti Apple Intelligence jika Mac anda mempunyainya, dan jika tidak, daripada rangka kerja Vision Apple. Kedua-duanya berjalan pada Mac ini. App ini tidak pernah menggunakan Private Cloud Compute Apple."
+            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif, tajuk slaid dan bahasa mudah datang daripada model pada peranti Apple Intelligence jika Mac anda mempunyainya, dan jika tidak, daripada peraturan app serta rangka kerja Vision dan Natural Language Apple. Semua ini berjalan pada Mac ini. App tidak pernah menggunakan Private Cloud Compute Apple. Anda boleh mematikan cadangan Apple Intelligence dalam Seting."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst kommer fra Apple Intelligence-modellen på enheten hvis Macen din har den, og ellers fra Apples Vision-rammeverk. Begge kjører på denne Macen. Appen bruker aldri Apples Private Cloud Compute."
+            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst, lysbildetitler og klarspråk kommer fra Apple Intelligences modell på enheten hvis Macen din har den, og ellers fra appens regler og Apples Vision- og Natural Language-rammeverk. Alt kjører på denne Macen. Appen bruker aldri Apples Private Cloud Compute. Du kan slå av forslag fra Apple Intelligence i innstillingene."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niets wordt gebruikt om AI te trainen. Suggesties voor alt-tekst komen van het model op het apparaat van Apple Intelligence als je Mac dat heeft, en anders van het Vision-framework van Apple. Beide werken op deze Mac. De app gebruikt nooit Private Cloud Compute van Apple."
+            "value" : "Niets wordt gebruikt om AI te trainen. Voorstellen voor alternatieve tekst, diatitels en eenvoudige taal komen van het model op het apparaat van Apple Intelligence als je Mac dat heeft, en anders van de regels van de app en de Vision- en Natural Language-frameworks van Apple. Dit werkt allemaal op deze Mac. De app gebruikt nooit Private Cloud Compute van Apple. Je kunt voorstellen van Apple Intelligence uitschakelen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic nie jest używane do trenowania SI. Sugestie tekstu alternatywnego pochodzą z modelu Apple Intelligence działającego na urządzeniu, jeśli Twój Mac go ma, a w przeciwnym razie z frameworku Vision firmy Apple. Oba działają na tym Macu. Aplikacja nigdy nie używa Private Cloud Compute firmy Apple."
+            "value" : "Nic nie jest używane do trenowania AI. Propozycje tekstu alternatywnego, tytułów slajdów i prostszego języka pochodzą z modelu Apple Intelligence na urządzeniu, jeśli Twój Mac go ma, a w przeciwnym razie z reguł aplikacji oraz frameworków Vision i Natural Language firmy Apple. Wszystko działa na tym Macu. Aplikacja nigdy nie używa Private Cloud Compute firmy Apple. Propozycje Apple Intelligence możesz wyłączyć w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do modelo no dispositivo da Apple Intelligence quando o seu Mac o tem e, caso contrário, do framework Vision da Apple. Ambos são executados neste Mac. O app nunca usa o Private Cloud Compute da Apple."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de slides e linguagem simples vêm do modelo no dispositivo da Apple Intelligence quando o seu Mac tem esse recurso e, se não, das regras do app e dos frameworks Vision e Natural Language da Apple. Tudo isso funciona neste Mac. O app nunca usa o Private Cloud Compute da Apple. Você pode desativar as sugestões da Apple Intelligence nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo vêm do modelo no dispositivo do Apple Intelligence quando o seu Mac o tem e, caso contrário, do framework Vision da Apple. Ambos são executados neste Mac. A app nunca usa o Private Cloud Compute da Apple."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de diapositivos e linguagem simples vêm do modelo no dispositivo do Apple Intelligence quando o seu Mac o tem e, caso contrário, das regras da app e das frameworks Vision e Natural Language da Apple. Tudo isto funciona neste Mac. A app nunca usa o Private Cloud Compute da Apple. Pode desativar as sugestões do Apple Intelligence nas definições."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nimic nu este folosit pentru antrenarea IA. Sugestiile de text alternativ vin de la modelul pe dispozitiv al Apple Intelligence, dacă Mac-ul tău îl are, iar altfel de la framework-ul Vision al Apple. Ambele rulează pe acest Mac. Aplicația nu folosește niciodată Private Cloud Compute de la Apple."
+            "value" : "Nimic nu este folosit pentru antrenarea AI. Sugestiile de text alternativ, titluri de diapozitive și limbaj simplu vin de la modelul Apple Intelligence de pe dispozitiv dacă Mac-ul tău îl are, altfel din regulile aplicației și din frameworkurile Vision și Natural Language de la Apple. Totul rulează pe acest Mac. Aplicația nu folosește niciodată Private Cloud Compute de la Apple. Poți dezactiva sugestiile Apple Intelligence în configurări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ничего не используется для обучения ИИ. Варианты альтернативного текста предлагает модель Apple Intelligence на устройстве, если она есть на вашем Mac, а иначе — фреймворк Vision от Apple. Оба работают на этом Mac. Приложение никогда не использует Private Cloud Compute от Apple."
+            "value" : "Ничто не используется для обучения ИИ. Предложения альтернативного текста, заголовков слайдов и простых формулировок создаются моделью Apple Intelligence на устройстве, если она есть на вашем Mac, а иначе — по правилам приложения и с помощью фреймворков Vision и Natural Language от Apple. Всё это работает на этом Mac. Приложение никогда не использует Private Cloud Compute от Apple. Предложения Apple Intelligence можно выключить в настройках."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič sa nepoužíva na trénovanie AI. Návrhy alternatívneho textu pochádzajú z modelu Apple Intelligence v zariadení, ak ho váš Mac má, inak z frameworku Vision od Applu. Oba bežia na tomto Macu. Aplikácia nikdy nepoužíva Private Cloud Compute od Applu."
+            "value" : "Na trénovanie AI sa nič nepoužíva. Návrhy alternatívneho textu, nadpisov snímok a jednoduchších formulácií pochádzajú z modelu Apple Intelligence v zariadení, ak ho váš Mac má, inak z pravidiel aplikácie a z frameworkov Vision a Natural Language od Applu. Všetko beží na tomto Macu. Aplikácia nikdy nepoužíva Private Cloud Compute od Applu. Návrhy Apple Intelligence môžete vypnúť v nastaveniach."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič se ne uporablja za učenje UI. Predlogi nadomestnega besedila prihajajo iz modela Apple Intelligence v napravi, če ga vaš Mac ima, sicer pa iz Applovega ogrodja Vision. Oba delujeta na tem Macu. Aplikacija nikoli ne uporablja Applovega Private Cloud Compute."
+            "value" : "Nič se ne uporablja za učenje umetne inteligence. Predlogi nadomestnega besedila, naslovov diapozitivov in preprostejšega jezika prihajajo iz modela Apple Intelligence v napravi, če ga vaš Mac ima, sicer pa iz pravil aplikacije ter Applovih ogrodij Vision in Natural Language. Vse to deluje na tem Macu. Aplikacija nikoli ne uporablja Applovega Private Cloud Compute. Predloge Apple Intelligence lahko izklopite v nastavitvah."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inget används för att träna AI. Förslag på alternativtext kommer från Apple Intelligence-modellen på enheten om din Mac har den, och annars från Apples Vision-ramverk. Båda körs på den här datorn. Appen använder aldrig Apples Private Cloud Compute."
+            "value" : "Inget används för att träna AI. Förslag på alternativ text, bildrubriker och klarspråk kommer från Apple Intelligences modell på enheten om din dator har den, annars från appens regler och Apples ramverk Vision och Natural Language. Allt körs på den här datorn. Appen använder aldrig Apples Private Cloud Compute. Du kan stänga av förslag från Apple Intelligence i inställningarna."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทนมาจากโมเดลบนอุปกรณ์ของ Apple Intelligence หาก Mac ของคุณมี มิฉะนั้นจะมาจากเฟรมเวิร์ก Vision ของ Apple ทั้งสองทำงานบน Mac เครื่องนี้ แอปไม่เคยใช้ Private Cloud Compute ของ Apple"
+            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทน ชื่อสไลด์ และภาษาที่เข้าใจง่าย มาจากโมเดลบนอุปกรณ์ของ Apple Intelligence หาก Mac ของคุณมี มิฉะนั้นมาจากกฎของแอปและเฟรมเวิร์ก Vision และ Natural Language ของ Apple ทั้งหมดนี้ทำงานบน Mac เครื่องนี้ แอปไม่เคยใช้ Private Cloud Compute ของ Apple คุณปิดคำแนะนำของ Apple Intelligence ได้ในการตั้งค่า"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiçbir şey yapay zekâ eğitmek için kullanılmaz. Alternatif metin önerileri, Mac’inizde varsa Apple Intelligence’ın aygıt üzerindeki modelinden, yoksa Apple’ın Vision çerçevesinden gelir. İkisi de bu Mac’te çalışır. Uygulama Apple’ın Private Cloud Compute hizmetini asla kullanmaz."
+            "value" : "Yapay zekâ eğitmek için hiçbir şey kullanılmaz. Alternatif metin, slayt başlığı ve sade dil önerileri Mac’inizde varsa Apple Intelligence’ın aygıt üzerindeki modelinden, yoksa uygulamanın kurallarından ve Apple’ın Vision ve Natural Language çerçevelerinden gelir. Bunların hepsi bu Mac’te çalışır. Uygulama Apple’ın Private Cloud Compute’unu asla kullanmaz. Apple Intelligence önerilerini Ayarlar’da kapatabilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ніщо не використовується для навчання ШІ. Варіанти альтернативного тексту пропонує модель Apple Intelligence на пристрої, якщо вона є на вашому Mac, а інакше — фреймворк Vision від Apple. Обидва працюють на цьому Mac. Програма ніколи не використовує Private Cloud Compute від Apple."
+            "value" : "Ніщо не використовується для навчання ШІ. Пропозиції альтернативного тексту, заголовків слайдів і простих формулювань створює модель Apple Intelligence на пристрої, якщо вона є на вашому Mac, а інакше — правила програми та фреймворки Vision і Natural Language від Apple. Усе це працює на цьому Mac. Програма ніколи не використовує Private Cloud Compute від Apple. Пропозиції Apple Intelligence можна вимкнути в налаштуваннях."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Không có gì được dùng để huấn luyện AI. Đề xuất văn bản thay thế đến từ mô hình trên thiết bị của Apple Intelligence nếu máy Mac của bạn có, còn không thì từ framework Vision của Apple. Cả hai đều chạy trên máy Mac này. Ứng dụng không bao giờ dùng Private Cloud Compute của Apple."
+            "value" : "Không có gì được dùng để huấn luyện AI. Gợi ý văn bản thay thế, tiêu đề trang chiếu và ngôn ngữ đơn giản đến từ mô hình trên thiết bị của Apple Intelligence nếu máy Mac có, nếu không thì từ quy tắc của ứng dụng cùng framework Vision và Natural Language của Apple. Tất cả đều chạy trên máy Mac này. Ứng dụng không bao giờ dùng Private Cloud Compute của Apple. Bạn có thể tắt gợi ý của Apple Intelligence trong Cài đặt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不会使用任何内容训练 AI。如果你的 Mac 支持，替代文本建议来自 Apple 智能的设备端模型，否则来自 Apple 的 Vision 框架。两者都在这台 Mac 上运行。本 App 从不使用 Apple 的私有云计算。"
+            "value" : "不会使用任何内容训练 AI。替代文本、幻灯片标题和浅显语言的建议来自 Apple 智能的设备端模型（如果你的 Mac 支持），否则来自 App 自身的规则以及 Apple 的 Vision 和 Natural Language 框架。这些都在这台 Mac 上运行。App 从不使用 Apple 的私有云计算。你可以在设置中关闭 Apple 智能建议。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不會使用任何內容訓練 AI。若你的 Mac 支援，替代文字建議來自 Apple Intelligence 的裝置端模型，否則來自 Apple 的 Vision 框架。兩者都在這台 Mac 上執行。本 App 從不使用 Apple 的私密雲端運算。"
+            "value" : "不會使用任何內容訓練 AI。替代文字、投影片標題和淺白語言的建議來自 Apple Intelligence 的裝置端模型（如果你的 Mac 支援），否則來自 App 本身的規則以及 Apple 的 Vision 和 Natural Language 框架。這些全都在這台 Mac 上執行。App 從不使用 Apple 的私密雲端運算。你可以在設定中關閉 Apple Intelligence 建議。"
           }
         }
       }
@@ -24856,6 +26354,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "輸出為 PDF 和 ODP 需要免費的 LibreOffice。每次輸出時，你仍然可以選擇其他格式。"
+          }
+        }
+      }
+    },
+    "Plain-English suggestions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اقتراحات بلغة بسيطة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggeriments en llenguatge planer"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy jednodušších formulací"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymiadau iaith glir"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forslag på klart sprog"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschläge in einfacher Sprache"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτάσεις σε απλή γλώσσα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerencias en lenguaje claro"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selkokieliset ehdotukset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggestions en langage clair"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצעות בשפה פשוטה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सरल भाषा के सुझाव"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijedlozi jednostavnijeg jezika"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyszerűbb megfogalmazás javaslatai"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saran bahasa sederhana"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerimenti in linguaggio semplice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "わかりやすい表現の提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "쉬운 말 제안"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangan bahasa mudah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klarspråkforslag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voorstellen in eenvoudige taal"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Propozycje prostszego języka"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestões em linguagem simples"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestões em linguagem simples"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugestii în limbaj simplu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Простые формулировки"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Návrhy jednoduchších formulácií"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlogi preprostejšega jezika"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förslag på klarspråk"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำแนะนำภาษาที่เข้าใจง่าย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sade dil önerileri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Прості формулювання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gợi ý ngôn ngữ đơn giản"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "浅显语言建议"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "淺白語言建議"
           }
         }
       }
@@ -30424,6 +32136,434 @@
         }
       }
     },
+    "Suggest alt text and slide titles with Apple Intelligence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اقتراح النص البديل وعناوين الشرائح باستخدام Apple Intelligence"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerir text alternatiu i títols de diapositiva amb Apple Intelligence"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovat alternativní text a nadpisy snímků pomocí Apple Intelligence"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymu testun amgen a theitlau sleidiau gydag Apple Intelligence"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå alternativ tekst og diastitler med Apple Intelligence"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativtexte und Folientitel mit Apple Intelligence vorschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτάσεις εναλλακτικού κειμένου και τίτλων διαφανειών με το Apple Intelligence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo y títulos de diapositiva con Apple Intelligence"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehdota vaihtoehtoista tekstiä ja diojen otsikoita Apple Intelligencellä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggérer le texte alternatif et les titres des diapositives avec Apple Intelligence"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצעת טקסט חלופי וכותרות שקופיות בעזרת Apple Intelligence"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence से वैकल्पिक टेक्स्ट और स्लाइड शीर्षक सुझाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlaži alternativni tekst i naslove slajdova pomoću Apple Intelligencea"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helyettesítő szöveg és diacímek javaslása az Apple Intelligence segítségével"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarankan teks alternatif dan judul slide dengan Apple Intelligence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerisci testo alternativo e titoli delle slide con Apple Intelligence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligenceで代替テキストとスライドタイトルを提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence로 대체 텍스트와 슬라이드 제목 제안"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangkan teks alternatif dan tajuk slaid dengan Apple Intelligence"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå alternativ tekst og lysbildetitler med Apple Intelligence"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatieve tekst en diatitels voorstellen met Apple Intelligence"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proponuj tekst alternatywny i tytuły slajdów za pomocą Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo e títulos de slides com a Apple Intelligence"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo e títulos de diapositivos com o Apple Intelligence"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerează text alternativ și titluri de diapozitive cu Apple Intelligence"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предлагать альтернативный текст и заголовки слайдов с помощью Apple Intelligence"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovať alternatívny text a nadpisy snímok pomocou Apple Intelligence"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlagaj nadomestno besedilo in naslove diapozitivov z Apple Intelligence"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Föreslå alternativ text och bildrubriker med Apple Intelligence"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แนะนำข้อความแสดงแทนและชื่อสไลด์ด้วย Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ile alternatif metin ve slayt başlıkları öner"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пропонувати альтернативний текст і заголовки слайдів за допомогою Apple Intelligence"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gợi ý văn bản thay thế và tiêu đề trang chiếu bằng Apple Intelligence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用 Apple 智能建议替代文本和幻灯片标题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用 Apple Intelligence 建議替代文字和投影片標題"
+          }
+        }
+      }
+    },
+    "Suggest plain-English versions of long sentences" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اقتراح صيغ بلغة بسيطة للجمل الطويلة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerir versions en llenguatge planer de les frases llargues"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovat jednodušší verze dlouhých vět"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymu fersiynau Cymraeg clir o frawddegau hir"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå versioner af lange sætninger på klart sprog"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lange Sätze in einfacher Sprache vorschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτάσεις σε απλή γλώσσα για μεγάλες προτάσεις"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir versiones en lenguaje claro de las frases largas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehdota pitkistä lauseista selkokielisiä versioita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggérer des versions en langage clair des phrases longues"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצעת גרסאות בשפה פשוטה למשפטים ארוכים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लंबे वाक्यों के सरल भाषा वाले रूप सुझाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlaži jednostavnije verzije dugih rečenica"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hosszú mondatok egyszerűbb változatainak javaslása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarankan versi bahasa sederhana untuk kalimat panjang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerisci versioni in linguaggio semplice delle frasi lunghe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "長い文をわかりやすい表現にした案を提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "긴 문장을 쉬운 말로 바꾼 버전 제안"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangkan versi bahasa mudah bagi ayat panjang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå klarspråkversjoner av lange setninger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versies in eenvoudige taal voorstellen voor lange zinnen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proponuj prostsze wersje długich zdań"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir versões em linguagem simples de frases longas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir versões em linguagem simples de frases longas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerează versiuni în limbaj simplu ale propozițiilor lungi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предлагать простые версии длинных предложений"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovať jednoduchšie verzie dlhých viet"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlagaj preprostejše različice dolgih stavkov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Föreslå versioner på klarspråk av långa meningar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แนะนำประโยคยาวในแบบภาษาที่เข้าใจง่าย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uzun cümlelerin sade dilde sürümlerini öner"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пропонувати прості версії довгих речень"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gợi ý phiên bản ngôn ngữ đơn giản cho câu dài"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "为长句建议浅显易懂的版本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "為長句建議淺白易懂的版本"
+          }
+        }
+      }
+    },
     "Suggestions" : {
       "localizations" : {
         "ar" : {
@@ -32992,6 +35132,220 @@
         }
       }
     },
+    "These run on this Mac only, with Apple’s on-device model. Your slides are not sent anywhere. Every suggestion is marked for your review." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعمل هذه الميزات على هذا الـ Mac فقط، باستخدام نموذج Apple على الجهاز. لا تُرسَل شرائحك إلى أي مكان. كل اقتراح معلَّم لكي تراجعه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Això només funciona en aquest Mac, amb el model al dispositiu d’Apple. Les teves diapositives no s’envien enlloc. Cada suggeriment queda marcat perquè el revisis."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Funguje to jen na tomto Macu, s modelem Apple v zařízení. Vaše snímky se nikam neodesílají. Každý návrh je označen ke kontrole."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r rhain yn rhedeg ar y Mac hwn yn unig, gyda model ar-ddyfais Apple. Dydy’ch sleidiau ddim yn cael eu hanfon i unman. Mae pob awgrym wedi’i farcio i chi ei wirio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det kører kun på denne Mac, med Apples model på enheden. Dine dias sendes ingen steder hen. Hvert forslag er markeret, så du kan tjekke det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dies läuft nur auf diesem Mac, mit dem On-Device-Modell von Apple. Ihre Folien werden nirgendwohin gesendet. Jeder Vorschlag ist zur Prüfung markiert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτά λειτουργούν μόνο σε αυτό το Mac, με το μοντέλο της Apple στη συσκευή. Οι διαφάνειές σας δεν στέλνονται πουθενά. Κάθε πρόταση επισημαίνεται για έλεγχο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Funciona solo en este Mac, con el modelo en el dispositivo de Apple. Tus diapositivas no se envían a ningún sitio. Cada sugerencia queda marcada para que la revises."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nämä toimivat vain tässä Macissa Applen laitteella toimivalla mallilla. Diojasi ei lähetetä minnekään. Jokainen ehdotus on merkitty tarkistettavaksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ces fonctions s’exécutent uniquement sur ce Mac, avec le modèle sur l’appareil d’Apple. Vos diapositives ne sont envoyées nulle part. Chaque suggestion est marquée pour que vous la vérifiiez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "התכונות האלה פועלות רק ב‑Mac הזה, עם המודל של Apple במכשיר. השקופיות לא נשלחות לשום מקום. כל הצעה מסומנת לבדיקה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ये केवल इस Mac पर, Apple के ऑन-डिवाइस मॉडल से चलते हैं। आपकी स्लाइड कहीं नहीं भेजी जातीं। हर सुझाव आपकी समीक्षा के लिए चिह्नित होता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo radi samo na ovom Macu, s Appleovim modelom na uređaju. Vaši se slajdovi nikamo ne šalju. Svaki je prijedlog označen za provjeru."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezek csak ezen a Macen futnak, az Apple eszközön futó modelljével. A diák nem kerülnek sehova. Minden javaslat ellenőrzésre jelölve jelenik meg."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fitur ini hanya berjalan di Mac ini, dengan model di perangkat dari Apple. Slide Anda tidak dikirim ke mana pun. Setiap saran ditandai agar Anda periksa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Funziona solo su questo Mac, con il modello sul dispositivo di Apple. Le tue slide non vengono inviate da nessuna parte. Ogni suggerimento è segnato perché tu lo controlli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "これらはこのMac上だけで、Appleのデバイス上のモデルを使って動作します。スライドはどこにも送信されません。すべての提案には確認用の印が付きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 기능은 이 Mac에서만 Apple의 기기 내 모델로 실행됩니다. 슬라이드는 어디에도 전송되지 않습니다. 모든 제안에는 검토 표시가 붙습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini berjalan pada Mac ini sahaja, dengan model pada peranti Apple. Slaid anda tidak dihantar ke mana-mana. Setiap cadangan ditanda untuk anda semak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dette kjører bare på denne Macen, med Apples modell på enheten. Lysbildene dine sendes ingen steder. Hvert forslag er merket for gjennomgang."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dit werkt alleen op deze Mac, met het model op het apparaat van Apple. Je dia’s worden nergens heen gestuurd. Elk voorstel is gemarkeerd zodat je het controleert."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To działa tylko na tym Macu, z modelem Apple na urządzeniu. Twoje slajdy nie są nigdzie wysyłane. Każda propozycja jest oznaczona do sprawdzenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isso funciona só neste Mac, com o modelo no dispositivo da Apple. Seus slides não são enviados a lugar nenhum. Cada sugestão fica marcada para você conferir."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isto funciona só neste Mac, com o modelo no dispositivo da Apple. Os seus diapositivos não são enviados para lado nenhum. Cada sugestão fica marcada para verificar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acestea rulează doar pe acest Mac, cu modelul Apple de pe dispozitiv. Diapozitivele tale nu sunt trimise nicăieri. Fiecare sugestie este marcată ca să o verifici."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Это работает только на этом Mac, с моделью Apple на устройстве. Ваши слайды никуда не отправляются. Каждое предложение помечено для вашей проверки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Funguje to len na tomto Macu, s modelom Apple v zariadení. Vaše snímky sa nikam neposielajú. Každý návrh je označený na kontrolu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To deluje samo na tem Macu, z Applovim modelom v napravi. Vaši diapozitivi se nikamor ne pošiljajo. Vsak predlog je označen za pregled."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det här körs bara på den här datorn, med Apples modell på enheten. Dina bilder skickas ingenstans. Varje förslag är markerat för granskning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ฟีเจอร์เหล่านี้ทำงานบน Mac เครื่องนี้เท่านั้น โดยใช้โมเดลบนอุปกรณ์ของ Apple สไลด์ของคุณจะไม่ถูกส่งไปที่ใด ทุกคำแนะนำจะถูกทำเครื่องหมายให้คุณตรวจ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bunlar yalnızca bu Mac’te, Apple’ın aygıt üzerindeki modeliyle çalışır. Slaytlarınız hiçbir yere gönderilmez. Her öneri gözden geçirmeniz için işaretlenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це працює лише на цьому Mac, з моделлю Apple на пристрої. Ваші слайди нікуди не надсилаються. Кожну пропозицію позначено для вашої перевірки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các tính năng này chỉ chạy trên máy Mac này, với mô hình trên thiết bị của Apple. Trang chiếu của bạn không được gửi đi đâu. Mỗi gợi ý đều được đánh dấu để bạn kiểm tra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这些功能仅在这台 Mac 上运行，使用 Apple 的设备端模型。你的幻灯片不会发送到任何地方。每条建议都会标记，供你检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這些功能只在這台 Mac 上執行，使用 Apple 的裝置端模型。你的投影片不會傳送到任何地方。每個建議都會標記，供你檢查。"
+          }
+        }
+      }
+    },
     "This can’t be undone." : {
       "localizations" : {
         "ar" : {
@@ -34486,6 +36840,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "檢視原始碼"
+          }
+        }
+      }
+    },
+    "Writing Tools" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أدوات الكتابة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eines d’escriptura"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje pro psaní"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offer Ysgrifennu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriveværktøjer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schreibtools"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εργαλεία γραφής"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Herramientas de escritura"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirjoitustyökalut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outils d’écriture"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כלי כתיבה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लेखन टूल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alati za pisanje"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Íróeszközök"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat Penulisan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strumenti di scrittura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "作文ツール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "글쓰기 도구"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat Penulisan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriveverktøy"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schrijfhulp"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Narzędzia pisania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas de Escrita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas de escrita"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instrumente de scriere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Инструменты для текста"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje na písanie"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orodja za pisanje"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skrivverktyg"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เครื่องมือการเขียน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yazma Araçları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Інструменти письма"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Công cụ viết"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "写作工具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "書寫工具"
           }
         }
       }
