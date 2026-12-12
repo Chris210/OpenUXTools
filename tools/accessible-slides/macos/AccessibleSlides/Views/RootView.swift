@@ -8,18 +8,18 @@ struct RootView: View {
     private static let top = "top-of-screen"
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
-    // Automatic starts with the sidebar hidden. If it is opened there, it
-    // stays open for the rest of the session (not saved between launches).
-    // Review Each Change always shows it, because it lists the steps.
+    // Each mode remembers whether its sidebar is open, for this session
+    // only. On every launch Automatic starts with it hidden and Review Each
+    // Change starts with it shown. Switching modes restores that mode's state.
     @State private var columns: NavigationSplitViewVisibility = .all
     @State private var automaticSidebarOpen = false
+    @State private var reviewSidebarOpen = true
 
     var body: some View {
         @Bindable var model = model
         NavigationSplitView(columnVisibility: $columns) {
             Sidebar()
                 .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
-                .toolbar(removing: model.mode == .pro ? .sidebarToggle : nil)
         } detail: {
             ScrollViewReader { proxy in
                 ScrollView {
@@ -65,7 +65,7 @@ struct RootView: View {
         .onChange(of: model.mode) { columns = visibility(for: model.mode) }
         .onChange(of: columns) {
             switch model.mode {
-            case .pro: if columns == .detailOnly { columns = .all }
+            case .pro: reviewSidebarOpen = columns != .detailOnly
             case .automatic: automaticSidebarOpen = columns != .detailOnly
             }
         }
@@ -90,7 +90,8 @@ struct RootView: View {
     }
 
     private func visibility(for mode: Mode) -> NavigationSplitViewVisibility {
-        mode == .automatic && !automaticSidebarOpen ? .detailOnly : .all
+        let open = mode == .automatic ? automaticSidebarOpen : reviewSidebarOpen
+        return open ? .all : .detailOnly
     }
 }
 

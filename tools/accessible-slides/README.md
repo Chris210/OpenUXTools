@@ -134,7 +134,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Sidebar
 
-In Automatic the sidebar starts hidden. If you open it, it stays open until you quit the app. In Review Each Change the sidebar is always shown, because it lists the steps.
+When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes.
 
 ## Fix profiles
 
