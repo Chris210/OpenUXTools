@@ -5,7 +5,7 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -388,10 +388,39 @@ export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
   return out;
 }
 
+/** Longest alt text that is still a short description, in characters. */
+export const LONG_ALT_TEXT = 250;
+
+const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/**
+ * Notes on alt text that is already there but may not help: too long, or a
+ * copy of words already on the slide (so a screen reader reads them twice).
+ * Never changed automatically; listed for the person to check.
+ */
+export function altTextNotes(slide: Slide, images: ImageInfo[]): string[] {
+  const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText)).join(' '));
+  const notes: string[] = [];
+  const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > LONG_ALT_TEXT);
+  if (long.length) notes.push(`${plural(long.length, 'image')} with alt text over ${LONG_ALT_TEXT} characters. Keep alt text short and put detail on the slide or in the notes.`);
+  const repeats = images.filter((i) => {
+    if (i.needsAltText || i.decorative) return false;
+    const alt = squash(i.altText);
+    return alt.split(' ').length >= 3 && slideText.includes(alt);
+  });
+  if (repeats.length) notes.push(`${plural(repeats.length, 'image')} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+  return notes;
+}
+
 export function checkAltText(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
-    const missing = listImages(ctx, slide).filter((i) => i.needsAltText);
-    if (!missing.length) continue;
+    const images = listImages(ctx, slide);
+    const missing = images.filter((i) => i.needsAltText);
+    const notes = altTextNotes(slide, images);
+    if (!missing.length) {
+      if (notes.length) ctx.report('alt-text', slide.number, { count: notes.length, severity: 'review', canFix: false, detail: notes.join(' ') });
+      continue;
+    }
     const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
     const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
     const allReviewed = decisions.every((d) => d?.reviewed);
@@ -400,7 +429,8 @@ export function checkAltText(ctx: Context): void {
       severity: 'fail',
       detail:
         `${plural(missing.length, 'image')} without useful alt text.` +
-        (ctx.mode === 'apply' ? ` ${answered.length} ${answered.length === 1 ? 'has' : 'have'} alt text now${allReviewed ? '' : '; automatic suggestions still need checking'}.` : ''),
+        (ctx.mode === 'apply' ? ` ${answered.length} ${answered.length === 1 ? 'has' : 'have'} alt text now${allReviewed ? '' : '; automatic suggestions still need checking'}.` : '') +
+        (notes.length ? ` ${notes.join(' ')}` : ''),
       reviewed: allReviewed && answered.length === missing.length,
     });
     if (!fix) continue;

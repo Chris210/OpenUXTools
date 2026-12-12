@@ -102,11 +102,18 @@ struct Summary: Codable, Hashable {
     let slidesWithIssues: Int
 }
 
+struct SlideText: Codable, Hashable {
+    let slide: Int
+    let paragraphs: [String]
+}
+
 struct AnalysisResult: Codable {
     let slideCount: Int
     let items: [Item]
     let images: [ImageInfo]
     let titles: [TitleSuggestion]
+    /// Each slide's paragraphs, for on-device suggestions and language detection.
+    let slides: [SlideText]?
     let summary: Summary
 }
 
@@ -131,6 +138,8 @@ struct RunOptions: Codable {
     var titles: [String: TitleDecision]
     /// Date and time written on comments left on slides.
     var commentDate: String?
+    /// Language detected from each slide's text (Natural Language), by slide number.
+    var languageHints: [String: String]? = nil
 }
 
 struct ApplyCounts: Codable, Hashable {

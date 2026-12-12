@@ -14,6 +14,12 @@ struct RootView: View {
     @State private var columns: NavigationSplitViewVisibility = .all
     @State private var automaticSidebarOpen = false
     @State private var reviewSidebarOpen = true
+    // A narrow window (split screen, or dragged smaller) hides the sidebar so
+    // the page has room. If the person opens it while narrow, it stays open.
+    // When the window is wide again, each mode's own choice comes back.
+    @State private var isNarrow = false
+    @State private var openedWhileNarrow = false
+    private static let narrowWidth: CGFloat = 900
 
     var body: some View {
         @Bindable var model = model
@@ -61,12 +67,20 @@ struct RootView: View {
                 }
             }
         }
+        // Measures the window width, to spot split screen.
+        .background(GeometryReader { geometry in
+            Color.clear
+                .onAppear { setNarrow(geometry.size.width < Self.narrowWidth) }
+                .onChange(of: geometry.size.width) { setNarrow(geometry.size.width < Self.narrowWidth) }
+        })
         .onAppear { columns = visibility(for: model.mode) }
         .onChange(of: model.mode) { columns = visibility(for: model.mode) }
         .onChange(of: columns) {
+            let open = columns != .detailOnly
+            if isNarrow { openedWhileNarrow = open; return }
             switch model.mode {
-            case .pro: reviewSidebarOpen = columns != .detailOnly
-            case .automatic: automaticSidebarOpen = columns != .detailOnly
+            case .pro: reviewSidebarOpen = open
+            case .automatic: automaticSidebarOpen = open
             }
         }
         .navigationTitle(model.windowTitle)
@@ -89,7 +103,15 @@ struct RootView: View {
         }
     }
 
+    private func setNarrow(_ narrow: Bool) {
+        guard narrow != isNarrow else { return }
+        isNarrow = narrow
+        openedWhileNarrow = false
+        columns = visibility(for: model.mode)
+    }
+
     private func visibility(for mode: Mode) -> NavigationSplitViewVisibility {
+        if isNarrow { return openedWhileNarrow ? .all : .detailOnly }
         let open = mode == .automatic ? automaticSidebarOpen : reviewSidebarOpen
         return open ? .all : .detailOnly
     }

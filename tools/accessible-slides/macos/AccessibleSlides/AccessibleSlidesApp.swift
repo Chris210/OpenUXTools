@@ -11,6 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         didSet { if let openFile { pending.forEach(openFile); pending = [] } }
     }
     private var pending: [URL] = []
+    /// Opens the file picker, as File › Open… (⌘O) does.
+    var chooseFile: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
@@ -18,6 +20,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Diagnostics.run() }
         }
         #endif
+    }
+
+    /// The Dock icon's menu: Choose File… above the recent files macOS adds.
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        let item = NSMenuItem(title: String(localized: "Choose File…"), action: #selector(chooseFromDock), keyEquivalent: "")
+        item.target = self
+        menu.addItem(item)
+        return menu
+    }
+
+    @objc private func chooseFromDock() {
+        NSApp.activate()
+        chooseFile?()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -41,9 +57,13 @@ struct AccessibleSlidesApp: App {
             // only when white text on it would fall below 4.5:1. The focus
             // ring keeps the system's own accent colour.
             RootView()
+                .writingToolsSetting()
                 .tint(OUX.accentFill)
                 .environment(model)
-                .onAppear { appDelegate.openFile = { url in model.open(url) } }
+                .onAppear {
+                    appDelegate.openFile = { url in model.open(url) }
+                    appDelegate.chooseFile = { model.chooseFile() }
+                }
         }
         .defaultSize(width: 1200, height: 860)
         // No title text in the toolbar (Chris's choice). The window keeps its
@@ -109,6 +129,7 @@ struct AccessibleSlidesApp: App {
 
         Settings {
             SettingsView()
+                .writingToolsSetting()
                 .tint(OUX.accentFill)
                 .environment(model)
         }

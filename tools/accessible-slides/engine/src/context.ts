@@ -32,6 +32,13 @@ export interface RunOptions {
   titles?: Record<string, TitleDecision>;
   /** Date and time for comments left on slides, as YYYY-MM-DDThh:mm:ss.sss. */
   commentDate?: string;
+  /**
+   * Language detected from each slide's own text (by slide number), from
+   * Apple's Natural Language framework on the Mac. Only sent when the
+   * detection was confident and the slide was not mixed. Used last, only
+   * for text with no language where nothing in the deck says which it is.
+   */
+  languageHints?: Record<string, string>;
 }
 
 export type Severity = 'fail' | 'review' | 'suggestion';

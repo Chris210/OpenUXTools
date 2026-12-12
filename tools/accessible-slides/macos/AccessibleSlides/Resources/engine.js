@@ -10513,6 +10513,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const rPr = (run) => kid(run, NS.a, "rPr");
 			const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
 			const resolved = [];
+			const detected = [];
 			let unresolved = 0;
 			for (const { run, paragraph, body } of all) {
 				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
@@ -10523,6 +10524,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					() => deckLanguage,
 					() => defaultLanguage
 				];
+				const hint = ctx.options.languageHints?.[String(slide.number)] ?? "";
 				let lang = "";
 				for (const level of levels) {
 					lang = level();
@@ -10532,21 +10534,27 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					run,
 					lang
 				});
+				else if (lang === "" && hint) detected.push({
+					run,
+					lang: hint
+				});
 				else unresolved++;
 			}
-			const count = resolved.length + unresolved;
+			const count = resolved.length + detected.length + unresolved;
 			if (!count) return;
 			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
 			const parts = [];
 			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
+			if (detected.length) parts.push(`${plural(detected.length, "text run")} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0].lang}). Check that it is right.`);
 			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
+			const fixable = [...resolved, ...detected];
 			if (ctx.report("language", slide.number, {
 				count,
-				severity: unresolved ? "review" : "fail",
-				canFix: resolved.length > 0,
+				severity: unresolved || detected.length ? "review" : "fail",
+				canFix: fixable.length > 0,
 				detail: parts.join(" ")
-			}) && resolved.length) {
-				for (const { run, lang } of resolved) ensureRunProps(run).setAttribute("lang", lang);
+			}) && fixable.length) {
+				for (const { run, lang } of fixable) ensureRunProps(run).setAttribute("lang", lang);
 				ctx.pkg.touch(slide.path);
 			}
 		});
@@ -11090,17 +11098,46 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
+	var squash = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+	/**
+	* Notes on alt text that is already there but may not help: too long, or a
+	* copy of words already on the slide (so a screen reader reads them twice).
+	* Never changed automatically; listed for the person to check.
+	*/
+	function altTextNotes(slide, images) {
+		const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).join(" "));
+		const notes = [];
+		const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > 250);
+		if (long.length) notes.push(`${plural(long.length, "image")} with alt text over 250 characters. Keep alt text short and put detail on the slide or in the notes.`);
+		const repeats = images.filter((i) => {
+			if (i.needsAltText || i.decorative) return false;
+			const alt = squash(i.altText);
+			return alt.split(" ").length >= 3 && slideText.includes(alt);
+		});
+		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+		return notes;
+	}
 	function checkAltText(ctx) {
 		for (const slide of ctx.pkg.slides) {
-			const missing = listImages(ctx, slide).filter((i) => i.needsAltText);
-			if (!missing.length) continue;
+			const images = listImages(ctx, slide);
+			const missing = images.filter((i) => i.needsAltText);
+			const notes = altTextNotes(slide, images);
+			if (!missing.length) {
+				if (notes.length) ctx.report("alt-text", slide.number, {
+					count: notes.length,
+					severity: "review",
+					canFix: false,
+					detail: notes.join(" ")
+				});
+				continue;
+			}
 			const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
 			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
 			const allReviewed = decisions.every((d) => d?.reviewed);
 			if (!ctx.report("alt-text", slide.number, {
 				count: missing.length,
 				severity: "fail",
-				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : ""),
+				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				reviewed: allReviewed && answered.length === missing.length
 			})) continue;
 			for (const image of missing) {
@@ -11355,11 +11392,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				suggestion: i.suggestion ?? suggestTitle(slide)
 			};
 		});
+		const slides = pkg.slides.map((slide) => ({
+			slide: slide.number,
+			paragraphs: textBodies(slide.doc).filter(({ shape }) => shape.name !== ADDED_SLIDE_NUMBER).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean)
+		}));
 		return {
 			slideCount: pkg.slides.length,
 			items: ctx.items,
 			images,
 			titles,
+			slides,
 			summary: summarise(ctx.items)
 		};
 	}

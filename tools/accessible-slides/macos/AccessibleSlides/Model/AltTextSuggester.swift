@@ -44,7 +44,7 @@ enum AltTextSuggester {
     /// True when suggestions can come from Apple Intelligence on this Mac.
     static var usesAppleIntelligence: Bool {
         #if canImport(FoundationModels) && compiler(>=6.4)
-        if #available(macOS 27.0, *) { return SystemLanguageModel.default.isAvailable }
+        if #available(macOS 27.0, *) { return SystemLanguageModel.default.isAvailable && IntelligenceSettings.useAppleIntelligence }
         #endif
         return false
     }
@@ -61,7 +61,7 @@ enum AltTextSuggester {
             // SystemLanguageModel is the model on this Mac. Do not change this to
             // PrivateCloudComputeLanguageModel: that sends the image to Apple's servers.
             let model = SystemLanguageModel.default
-            guard model.isAvailable else { return nil }
+            guard model.isAvailable, IntelligenceSettings.useAppleIntelligence else { return nil }
             let session = LanguageModelSession(model: model, instructions: """
                 You write alternative text for images in presentation slides, for people \
                 who use screen readers. Write in UK English. Write one or two plain \
@@ -104,6 +104,40 @@ enum AltTextSuggester {
 
     // MARK: Vision (every supported macOS)
 
+    /// A first draft of alt text for a picture of a chart, from the words
+    /// Vision reads in it: the title (largest text near the top), the labels
+    /// along the bottom, and the range of numbers up the left side. Nil when
+    /// the picture does not look like a chart. Like every suggestion, it is
+    /// marked for review: Vision cannot tell what the chart means.
+    static func chartDescription(_ observations: [VNRecognizedTextObservation]) -> String? {
+        struct Word { let text: String; let box: CGRect }
+        let words = observations.compactMap { o in o.topCandidates(1).first.map { Word(text: $0.string.trimmingCharacters(in: .whitespaces), box: o.boundingBox) } }
+            .filter { !$0.text.isEmpty }
+        func number(_ s: String) -> Double? {
+            let cleaned = s.replacingOccurrences(of: ",", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "%£$€ "))
+            return Double(cleaned)
+        }
+        let numbers = words.filter { number($0.text) != nil }
+        let labels = words.filter { number($0.text) == nil }
+        // Charts have several numbers (axis values) and a few short labels.
+        guard numbers.count >= 3, labels.count >= 2, words.count <= 60 else { return nil }
+        // Vision's boxes run from 0 to 1, with y measured up from the bottom.
+        let axis = numbers.filter { $0.box.midX < 0.25 }.compactMap { number($0.text) }
+        let bottom = labels.filter { $0.box.midY < 0.25 && $0.text.count <= 24 }.sorted { $0.box.minX < $1.box.minX }
+        let top = labels.filter { $0.box.midY > 0.75 }.max { $0.box.height < $1.box.height }
+        guard axis.count >= 3 || bottom.count >= 2 else { return nil }
+        var parts: [String] = []
+        if let top { parts.append("Chart titled “\(top.text)”") } else { parts.append("Chart") }
+        if bottom.count >= 2 {
+            parts.append("showing " + ListFormatter.localizedString(byJoining: bottom.prefix(8).map(\.text)))
+        }
+        if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
+            let format: (Double) -> String = { $0.rounded() == $0 ? String(Int($0)) : String($0) }
+            parts.append("with values from \(format(low)) to \(format(high))")
+        }
+        return parts.joined(separator: ", ") + "."
+    }
+
     private static func describe(_ cgImage: CGImage) -> String? {
         let classify = VNClassifyImageRequest()
         let text = VNRecognizeTextRequest()
@@ -116,7 +150,9 @@ enum AltTextSuggester {
             return nil
         }
 
-        let words = (text.results ?? [])
+        let observations = text.results ?? []
+        if let chart = chartDescription(observations) { return chart }
+        let words = observations
             .compactMap { $0.topCandidates(1).first?.string }
             .joined(separator: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines)

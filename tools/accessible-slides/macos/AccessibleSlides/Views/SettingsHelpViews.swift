@@ -6,7 +6,9 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
-
+    @AppStorage(IntelligenceSettings.useAppleIntelligenceKey) private var useAppleIntelligence = true
+    @AppStorage(IntelligenceSettings.suggestPlainEnglishKey) private var suggestPlainEnglish = false
+    @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allowWritingTools = false
 
     var body: some View {
         @Bindable var model = model
@@ -32,6 +34,26 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             SavedProfilesSection()
+            Section("Apple Intelligence") {
+                Toggle("Suggest alt text and slide titles with Apple Intelligence", isOn: $useAppleIntelligence)
+                    .disabled(!OnDeviceIntelligence.isSupported)
+                Toggle("Suggest plain-English versions of long sentences", isOn: $suggestPlainEnglish)
+                    .disabled(!OnDeviceIntelligence.isSupported || !useAppleIntelligence)
+                Text(OnDeviceIntelligence.isSupported
+                     ? "These run on this Mac only, with Apple’s on-device model. Your slides are not sent anywhere. Every suggestion is marked for your review."
+                     : "Apple Intelligence is not available on this Mac, so suggestions come from the app’s own rules and Apple’s Vision framework, on this Mac.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Section("Writing Tools") {
+                Toggle("Allow Apple’s Writing Tools in text boxes", isOn: $allowWritingTools)
+                Label {
+                    Text("If you turn this on, text you select and send to Writing Tools may leave this Mac. Apple can process it on its Private Cloud Compute servers, and, if you have turned on ChatGPT in System Settings, OpenAI can receive it. There it is processed by AI models. Keep this off to keep all text on this Mac.")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(OUX.warning)
+                }
+                .font(.callout)
+            }
             Section("Export") {
                 Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
                     ForEach(ExportFormat.allCases) { Text($0.label).tag($0) }
@@ -52,6 +74,9 @@ struct SettingsView: View {
                     model.defaultExportFormat = .pptx
                     model.includeReportByDefault = false
                     textScale = 1
+                    useAppleIntelligence = true
+                    suggestPlainEnglish = false
+                    allowWritingTools = false
                 }
             }
         }
@@ -143,7 +168,8 @@ struct PrivacySheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: OUX.space4) {
                     paragraph("Accessible Slides checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics.")
-                    paragraph("Nothing is used to train AI. Alt text suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from Apple’s Vision framework. Both run on this Mac. The app never uses Apple’s Private Cloud Compute.")
+                    paragraph("Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. You can turn Apple Intelligence suggestions off in Settings.")
+                    paragraph("Apple’s Writing Tools are off in this app unless you turn them on in Settings. Writing Tools can send the text you select to Apple’s Private Cloud Compute servers, or to ChatGPT if you have turned that on.")
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
                     paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
                     paragraph("The names of files you open also appear in File › Open Recent and in the app’s Dock menu, as with other Mac apps. To remove them, choose File › Open Recent › Clear Menu.")

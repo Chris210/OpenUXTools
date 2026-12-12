@@ -16,7 +16,8 @@ import { CHECKS, DEFAULT_SETTINGS, GROUPS, SOURCES } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
-import { OpenError, Package } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
+import { NS, kids } from './xml.ts';
 import { buildReport } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
 import { addReviewSlide } from './review-notes.ts';
@@ -103,7 +104,14 @@ export interface AnalysisResult {
   items: Item[];
   images: ImageInfo[];
   titles: { slide: number; current: string; suggestion: string }[];
+  /** Each slide's paragraphs, for on-device suggestions and language detection on the Mac. */
+  slides: SlideText[];
   summary: Summary;
+}
+
+export interface SlideText {
+  slide: number;
+  paragraphs: string[];
 }
 
 function summarise(items: Item[]): Summary {
@@ -129,7 +137,15 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
       const slide = pkg.slides.find((s) => s.number === i.slide)!;
       return { slide: i.slide, current: '', suggestion: i.suggestion ?? suggestTitle(slide) };
     });
-  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, summary: summarise(ctx.items) };
+  const slides = pkg.slides.map((slide) => ({
+    slide: slide.number,
+    paragraphs: textBodies(slide.doc)
+      .filter(({ shape }) => shape.name !== ADDED_SLIDE_NUMBER)
+      .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))
+      .map((t) => t.trim())
+      .filter(Boolean),
+  }));
+  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx.items) };
 }
 
 export interface ApplyResult {

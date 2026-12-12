@@ -78,6 +78,10 @@ struct PreviewView: View {
                     Task { await model.showSlide(slide) }
                     withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
                 })
+                PlainEnglishPanel(goTo: { slide in
+                    Task { await model.showSlide(slide) }
+                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
+                })
                 ChangesList()
 
                 StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
@@ -318,6 +322,46 @@ private struct TitleEditor: View {
             }
         }
         .padding(OUX.space4)
+    }
+}
+
+/// Plainer versions of long paragraphs from Apple Intelligence on this Mac.
+/// They are never put into the file: the person copies one if they want it.
+private struct PlainEnglishPanel: View {
+    @Environment(AppModel.self) private var model
+    let goTo: (Int) -> Void
+
+    var body: some View {
+        if !model.plainEnglish.isEmpty {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Plain-English suggestions"))
+                Text("Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                Card {
+                    ForEach(model.plainEnglish) { item in
+                        VStack(alignment: .leading, spacing: OUX.space2) {
+                            HStack {
+                                Button(String(localized: "Slide \(item.slide)")) { goTo(item.slide) }
+                                    .buttonStyle(.link)
+                                    .ouxFont(.body, weight: .semibold)
+                                Spacer()
+                                Badge(kind: .needsReview).fixedSize()
+                            }
+                            Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                            Text(item.suggestion).ouxFont(.body).textSelection(.enabled).readableWidth()
+                            Button("Copy Suggestion") {
+                                NSPasteboard.general.clearContents()
+                                NSPasteboard.general.setString(item.suggestion, forType: .string)
+                            }
+                            .controlSize(.large)
+                        }
+                        .padding(.horizontal, OUX.space5)
+                        .padding(.vertical, OUX.space4)
+                        if item.id != model.plainEnglish.last?.id { Divider() }
+                    }
+                }
+            }
+        }
     }
 }
 

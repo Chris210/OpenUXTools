@@ -71,10 +71,22 @@ enum AutomaticPipeline {
         var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: commentDate())
 
-        // 3. Check, then suggest titles and alt text (all unreviewed).
-        let analysis = try await Engine.shared.analyse(data, options: options)
+        // 3. Check, then suggest titles and alt text (all unreviewed). Where
+        // Natural Language finds slides clearly in one language, check again
+        // with those so untagged text can be tagged.
+        var analysis = try await Engine.shared.analyse(data, options: options)
+        let hints = SlideLanguage.hints(for: analysis.slides ?? [])
+        if !hints.isEmpty {
+            options.languageHints = hints
+            analysis = try await Engine.shared.analyse(data, options: options)
+        }
+        let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
         for title in analysis.titles {
-            options.titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false)
+            var text = title.suggestion
+            if let paragraphs = slideText[title.slide], let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs) {
+                text = better
+            }
+            options.titles[String(title.slide)] = TitleDecision(text: text, reviewed: false)
         }
         let images = analysis.images.filter(\.needsAltText)
         let media = (try? await Engine.shared.media(data, paths: images.compactMap(\.mediaPath))) ?? [:]

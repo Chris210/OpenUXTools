@@ -340,6 +340,7 @@ struct DropZone: View {
             Button("Choose File…", action: onChoose)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                .fixedSize()
             Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .accessibilityLabel("or press Command O")
         }
@@ -354,16 +355,29 @@ struct DropZone: View {
     var body: some View {
         Group {
             if compact {
-                // Heading, details and action read left to right, top to bottom.
+                // One row when there is room. In a narrow window (split screen)
+                // it stacks: icon, heading, button, then the file types, so no
+                // word is split and no button is cut short.
                 VStack(alignment: .leading, spacing: OUX.space3) {
-                    HStack(alignment: .center, spacing: OUX.space4) {
-                        icon
-                        VStack(alignment: .leading, spacing: OUX.space1) {
-                            Text("Drop a presentation here").ouxFont(.heading)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: OUX.space4) {
+                            icon
+                            VStack(alignment: .leading, spacing: OUX.space1) {
+                                Text("Drop a presentation here").ouxFont(.heading)
+                                formats.fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(minWidth: 300, idealWidth: 340, maxWidth: .infinity, alignment: .leading)
+                            chooseButton.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: OUX.space3) {
+                            HStack(spacing: OUX.space3) {
+                                icon
+                                Text("Drop a presentation here").ouxFont(.heading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            chooseButton.fixedSize()
                             formats.fixedSize(horizontal: false, vertical: true)
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        chooseButton
                     }
                     if error != nil { errorBox }
                 }
@@ -415,4 +429,25 @@ func slideList(_ slides: [Int]) -> String {
     }
     let list = ranges.joined(separator: ", ")
     return sorted.count == 1 ? String(localized: "Slide \(list)") : String(localized: "Slides \(list)")
+}
+
+// MARK: - Writing Tools
+
+/// Apple's Writing Tools in the app's text boxes (alt text, titles, names).
+/// Off unless the person turns them on in Settings, because Writing Tools can
+/// send the text to Apple's servers or to ChatGPT. Writing Tools need macOS 15.
+struct WritingToolsSetting: ViewModifier {
+    @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allow = false
+
+    func body(content: Content) -> some View {
+        if #available(macOS 15.0, *) {
+            content.writingToolsBehavior(allow ? .automatic : .disabled)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func writingToolsSetting() -> some View { modifier(WritingToolsSetting()) }
 }

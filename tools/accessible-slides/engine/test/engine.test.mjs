@@ -287,3 +287,48 @@ test('text that only needs more line spacing keeps its size, and the comment say
   assert.match(comment, /keeps its original line spacing/);
   assert.doesNotMatch(comment, /left at its original size/);
 });
+
+test('analysis lists each slide’s paragraphs for the Mac’s on-device features', () => {
+  const result = call('analyse', deck, '{}');
+  assert.equal(result.slides.length, 5);
+  assert.ok(result.slides.every((s) => Array.isArray(s.paragraphs)));
+  assert.ok(result.slides.some((s) => s.paragraphs.length > 0));
+});
+
+/** The test deck with every language tag removed, so nothing in it says which language it is. */
+function untaggedDeck() {
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  for (const name of Object.keys(files)) {
+    if (!name.endsWith('.xml')) continue;
+    files[name] = strToU8(strFromU8(files[name]).replace(/\s(?:lang|altLang)="[^"]*"/g, ''));
+  }
+  return Buffer.from(zipSync(files)).toString('base64');
+}
+
+test('a detected language fills only untagged text, and stays marked for review', () => {
+  const bare = untaggedDeck();
+  const without = call('analyse', bare, '{}').items.find((i) => i.id === 'language:1');
+  assert.ok(without, 'expected a language item on slide 1');
+  assert.match(without.detail, /no language/);
+  const withHint = call('apply', bare, JSON.stringify({ languageHints: { 1: 'fr-FR' } }), names);
+  const item = withHint.items.find((i) => i.id === 'language:1');
+  assert.match(item.detail, /detected from the slide’s text \(fr-FR\)/);
+  assert.equal(item.severity, 'review');
+  const slide1 = strFromU8(unzipSync(Buffer.from(withHint.fileBase64, 'base64'))['ppt/slides/slide1.xml']);
+  assert.match(slide1, /lang="fr-FR"/);
+});
+
+test('alt text that repeats words on the slide is listed for review, not changed', () => {
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const name = Object.keys(files).find((n) => /slides\/slide\d+\.xml$/.test(n) && /<p:pic>/.test(strFromU8(files[n])) && /<a:t>[^<]{12,}<\/a:t>/.test(strFromU8(files[n])));
+  assert.ok(name, 'expected a slide with a picture and text');
+  let xml = strFromU8(files[name]);
+  const words = xml.match(/<a:t>([^<]{12,})<\/a:t>/)[1].trim();
+  xml = xml.replace(/(<p:pic>[\s\S]*?<p:cNvPr\b[^>]*?)\sdescr="[^"]*"/, '$1').replace(/(<p:pic>[\s\S]*?<p:cNvPr\b)/, `$1 descr="${words}"`);
+  files[name] = strToU8(xml);
+  const changed = Buffer.from(zipSync(files)).toString('base64');
+  const number = Number(name.match(/slide(\d+)\.xml/)[1]);
+  const item = call('analyse', changed, '{}').items.find((i) => i.id === `alt-text:${number}`);
+  assert.ok(item, 'expected an alt text item');
+  assert.match(item.detail, /repeats words already on the slide/);
+});

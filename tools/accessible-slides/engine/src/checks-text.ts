@@ -398,6 +398,9 @@ export function checkLanguage(ctx: Context): void {
     const rPr = (run: Element) => kid(run, NS.a, 'rPr');
     const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
     const resolved: { run: Element; lang: string }[] = [];
+    // Runs given the language detected from the slide's text, where nothing
+    // in the deck says which language it is.
+    const detected: { run: Element; lang: string }[] = [];
     let unresolved = 0;
     for (const { run, paragraph, body } of all) {
       if (rPr(run)?.getAttribute('lang') || !runText(run).trim()) continue;
@@ -408,23 +411,27 @@ export function checkLanguage(ctx: Context): void {
         () => deckLanguage,
         () => defaultLanguage,
       ];
+      const hint = ctx.options.languageHints?.[String(slide.number)] ?? '';
       let lang: string | null = '';
       for (const level of levels) {
         lang = level();
         if (lang !== '') break; // found one language, or found several
       }
       if (lang) resolved.push({ run, lang });
+      else if (lang === '' && hint) detected.push({ run, lang: hint });
       else unresolved++;
     }
-    const count = resolved.length + unresolved;
+    const count = resolved.length + detected.length + unresolved;
     if (!count) return;
     const languages = [...new Set(resolved.map((r) => r.lang))].join(', ');
     const parts: string[] = [];
     if (resolved.length) parts.push(`${plural(resolved.length, 'text run')} with no language, given the language of the text around it (${languages}).`);
+    if (detected.length) parts.push(`${plural(detected.length, 'text run')} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0]!.lang}). Check that it is right.`);
     if (unresolved) parts.push(`${plural(unresolved, 'text run')} with no language where the text around it uses ${deckTags.length ? 'several languages' : 'no language'}. Set the language yourself in PowerPoint or Keynote.`);
-    const fix = ctx.report('language', slide.number, { count, severity: unresolved ? 'review' : 'fail', canFix: resolved.length > 0, detail: parts.join(' ') });
-    if (fix && resolved.length) {
-      for (const { run, lang } of resolved) ensureRunProps(run).setAttribute('lang', lang);
+    const fixable = [...resolved, ...detected];
+    const fix = ctx.report('language', slide.number, { count, severity: unresolved || detected.length ? 'review' : 'fail', canFix: fixable.length > 0, detail: parts.join(' ') });
+    if (fix && fixable.length) {
+      for (const { run, lang } of fixable) ensureRunProps(run).setAttribute('lang', lang);
       ctx.pkg.touch(slide.path);
     }
   });

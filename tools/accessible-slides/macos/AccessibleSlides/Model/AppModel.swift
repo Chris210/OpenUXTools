@@ -120,6 +120,11 @@ final class AppModel {
     var reviewed: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
+    /// Language detected from each slide's text (Natural Language), sent to the engine.
+    var languageHints: [String: String] = [:]
+    /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
+    var plainEnglish: [PlainEnglishSuggestion] = []
+    private var suggestionTask: Task<Void, Never>?
 
     // MARK: Export choices
 
@@ -471,6 +476,10 @@ final class AppModel {
         reviewed = []
         altText = [:]
         titles = [:]
+        suggestionTask?.cancel()
+        suggestionTask = nil
+        languageHints = [:]
+        plainEnglish = []
         saved = nil
     }
 
@@ -520,8 +529,65 @@ final class AppModel {
             reviewed: Array(reviewed),
             altText: altText,
             titles: titles,
-            commentDate: Self.commentDate()
+            commentDate: Self.commentDate(),
+            languageHints: languageHints.isEmpty ? nil : languageHints
         )
+    }
+
+    /// Checks the deck. When Natural Language finds slides clearly in one
+    /// language, checks once more with those, so untagged text can be tagged.
+    private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
+        languageHints = [:]
+        let first = try await Engine.shared.analyse(data, options: options)
+        let hints = SlideLanguage.hints(for: first.slides ?? [])
+        guard !hints.isEmpty else { return first }
+        languageHints = hints
+        return try await Engine.shared.analyse(data, options: options)
+    }
+
+    /// Replaces the engine's title suggestions with Apple Intelligence ones,
+    /// still unreviewed, where this Mac can make them. Leaves any title the
+    /// person has already changed or checked.
+    func improveTitles(_ result: AnalysisResult) async {
+        guard OnDeviceIntelligence.isOn else { return }
+        let slides = Dictionary((result.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
+        for title in result.titles {
+            if Task.isCancelled { return }
+            let key = String(title.slide)
+            guard let paragraphs = slides[title.slide],
+                  let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs) else { continue }
+            if let current = titles[key], !current.reviewed, current.text == title.suggestion {
+                titles[key] = TitleDecision(text: better, reviewed: false)
+            }
+        }
+    }
+
+    /// Plainer versions of long paragraphs (25 words or more), up to 12, when
+    /// the person has turned this on. Shown in Preview to copy; never applied.
+    func suggestPlainEnglish(_ result: AnalysisResult) async {
+        plainEnglish = []
+        guard OnDeviceIntelligence.isOn, IntelligenceSettings.suggestPlainEnglish else { return }
+        var found = 0
+        for slide in result.slides ?? [] {
+            for paragraph in slide.paragraphs where paragraph.split(separator: " ").count >= 25 {
+                if Task.isCancelled || found >= 12 { return }
+                if let text = await OnDeviceIntelligence.plainEnglish(paragraph) {
+                    plainEnglish.append(PlainEnglishSuggestion(slide: slide.slide, original: paragraph, suggestion: text))
+                    found += 1
+                }
+            }
+        }
+    }
+
+    /// Title and plain-English suggestions in the background, so the review
+    /// screen opens at once.
+    private func startOnDeviceSuggestions(_ result: AnalysisResult) {
+        suggestionTask?.cancel()
+        guard OnDeviceIntelligence.isOn else { return }
+        suggestionTask = Task {
+            await improveTitles(result)
+            await suggestPlainEnglish(result)
+        }
     }
 
     func analyse() async {
@@ -529,9 +595,10 @@ final class AppModel {
         isBusy = true
         defer { isBusy = false }
         do {
-            let result = try await Engine.shared.analyse(fileData, options: options)
+            let result = try await analyseWithLanguages(fileData)
             analysis = result
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            startOnDeviceSuggestions(result)
             step = .review
             furthestStep = .review
             announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
@@ -751,10 +818,11 @@ final class AppModel {
         automaticActive = true
         do {
             automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
-            let result = try await Engine.shared.analyse(fileData, options: options)
+            let result = try await analyseWithLanguages(fileData)
             analysis = result
             automaticStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
             for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            await improveTitles(result)
             let images = result.images.filter(\.needsAltText)
             automaticStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
