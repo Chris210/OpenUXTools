@@ -71,15 +71,13 @@ private struct AutomaticWorkingView: View {
                     HStack {
                         Text(number == step ? detail : stages[index]).ouxFont(.body)
                         Spacer()
-                        Badge(kind: number < step ? .done : number == step ? .suggestion : .off)
-                            .accessibilityLabel(number < step ? "Done" : number == step ? "In progress" : "Waiting")
+                        Badge(kind: number < step ? .done : number == step ? .inProgress : .waiting)
                     }
                     .padding(OUX.space4)
                     if index < stages.count - 1 { Divider() }
                 }
             }
             .frame(maxWidth: .infinity)
-            Callout(text: String(localized: "Everything runs on this device. When it is finished, this screen shows your accessible copy."))
         }
     }
 }
@@ -221,11 +219,15 @@ private struct AutomaticReadyView: View {
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides").ouxFont(.heading)
-                    row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
-                    row(String(localized: "Alt text not yet checked"), String(localized: "\(autoAltCount) images"))
-                    row(String(localized: "Slide titles not yet checked"), String(localized: "\(autoTitleCount) slides"))
-                    row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
-                    row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
+                    // Numbers sit in their own left-aligned column, so they
+                    // line up and stay close to their labels.
+                    Grid(alignment: .leading, horizontalSpacing: OUX.space6, verticalSpacing: OUX.space3) {
+                        row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
+                        row(String(localized: "Alt text not yet checked"), String(localized: "\(autoAltCount) images"))
+                        row(String(localized: "Slide titles not yet checked"), String(localized: "\(autoTitleCount) slides"))
+                        row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
+                        row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
+                    }
                 }
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -235,8 +237,8 @@ private struct AutomaticReadyView: View {
             }
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: autoAltCount + autoTitleCount > 0
-                        ? String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Alt text and titles you have not checked are marked for review in the file. Open it in PowerPoint or Keynote to check them before you share it.")
-                        : String(localized: "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Check the file with a screen reader before you share it."))
+                        ? String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Alt text and titles you have not checked are marked for review in the file. Open it in PowerPoint or Keynote to check them before you share it.")
+                        : String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
             HStack(spacing: OUX.space3) {
                 Spacer()
                 Button("Start Again") { model.closeFile() }
@@ -253,11 +255,13 @@ private struct AutomaticReadyView: View {
     }
 
     private func row(_ label: String, _ value: String) -> some View {
-        HStack {
+        // VoiceOver reads each row as one item. The accessibility modifiers sit on
+        // the cells, not the row: a modified GridRow stops being a row.
+        GridRow {
             Text(label).ouxFont(.body)
-            Spacer()
+                .accessibilityLabel(Text(verbatim: "\(label), \(value)"))
             Text(value).ouxFont(.body, weight: .bold)
+                .accessibilityHidden(true)
         }
-        .accessibilityElement(children: .combine)
     }
 }

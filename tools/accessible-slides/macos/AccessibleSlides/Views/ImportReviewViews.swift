@@ -32,15 +32,15 @@ struct ImportView: View {
             PageHeading(
                 stepLabel: String(localized: "Step 1 of 5"),
                 title: String(localized: "Make a presentation accessible"),
-                intro: String(localized: "Add a slide deck. Accessible Slides checks it against WCAG 2.2 AA and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
+                intro: String(localized: "Add a slide deck. Accessible Slides checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             Callout(
                 symbol: "slider.horizontal.3",
                 title: String(localized: "Fix profile: \(model.profile.label)"),
                 text: wcagOn == wcagTotal
-                    ? String(localized: "All \(wcagTotal) WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
-                    : String(localized: "\(wcagOn) of \(wcagTotal) WCAG 2.2 AA checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                    ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                    : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
             )
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
@@ -126,13 +126,14 @@ struct ReviewView: View {
                     .fixedSize()
                 }
                 if groups.isEmpty {
-                    Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the deck meets WCAG 2.2 AA, so still check it with a screen reader."))
+                    Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the deck is fully accessible, so still check it with a screen reader."))
                 }
                 ForEach(catalogue.groups, id: \.name) { group in
                     let rows = filtered.filter { $0.check.group == group.name }
                     if !rows.isEmpty {
                         VStack(alignment: .leading, spacing: OUX.space3) {
-                            GroupHeading(title: group.name, note: group.note)
+                            // WCAG principle notes stay on the Help and sources page.
+                            GroupHeading(title: group.name, note: group.standard == .neurodivergent ? group.note : "")
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
@@ -159,7 +160,7 @@ struct ReviewView: View {
             return String(localized: "No issues found on any of the \(total) slides. Nothing has been changed.")
         }
         if count(.fail) > 0 {
-            return String(localized: "This deck does not yet meet WCAG 2.2 AA. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
+            return String(localized: "This deck is not yet fully accessible. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
         }
         return String(localized: "No automatic check fails, but some items need checking. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
     }
@@ -214,7 +215,7 @@ extension Severity {
     /// One severity scale: red, orange, grey.
     var label: String {
         switch self {
-        case .fail: String(localized: "Fails WCAG 2.2 AA")
+        case .fail: String(localized: "Accessibility failure")
         case .review: String(localized: "Needs checking")
         case .suggestion: String(localized: "Suggestion")
         }

@@ -5144,216 +5144,216 @@
       }
     },
     "%lld of %lld" : {},
-    "%lld of %lld WCAG 2.2 AA checks and %lld of %lld neurodivergent changes are on. You can change this before anything is applied." : {
+    "%lld of %lld accessibility checks and %lld of %lld neurodivergent changes are on. You can change this before anything is applied." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld من %lld من فحوصات WCAG 2.2 AA و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
+            "value" : "%lld من %lld من فحوصات إتاحة الوصول و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld comprovacions WCAG 2.2 AA i %lld de %lld canvis per a persones neurodivergents estan activats. Pots canviar-ho abans que s’apliqui res."
+            "value" : "Estan activades %lld de %lld comprovacions d’accessibilitat i %lld de %lld canvis de neurodiversitat. Pots canviar-ho abans d’aplicar res."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zapnuté kontroly WCAG 2.2 AA: %lld z %lld. Zapnuté změny pro neurodivergentní lidi: %lld z %lld. Můžete to změnit, než se cokoli použije."
+            "value" : "Zapnuté kontroly přístupnosti: %lld z %lld, změny pro neurodiverzitu: %lld z %lld. Můžete to změnit, než se cokoli použije."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae %lld o %lld gwiriad WCAG 2.2 AA a %lld o %lld newid niwroamrywiol ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
+            "value" : "Mae %lld o %lld gwiriad hygyrchedd a %lld o %lld newid niwroamrywiaeth ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld af %lld WCAG 2.2 AA-tjek og %lld af %lld neurodivergente ændringer er slået til. Du kan ændre dette, før noget anvendes."
+            "value" : "%lld af %lld tilgængelighedskontroller og %lld af %lld neurodivergensændringer er slået til. Du kan ændre det, før noget anvendes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld von %lld Prüfungen nach WCAG 2.2 AA und %lld von %lld Änderungen für neurodivergente Menschen sind aktiviert. Sie können das ändern, bevor etwas angewendet wird."
+            "value" : "%lld von %lld Barrierefreiheitsprüfungen und %lld von %lld Änderungen für neurodivergente Menschen sind aktiviert. Sie können das ändern, bevor etwas angewendet wird."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ενεργοί έλεγχοι WCAG 2.2 AA: %lld από %lld. Ενεργές αλλαγές για νευροαποκλίνοντα άτομα: %lld από %lld. Μπορείτε να το αλλάξετε πριν εφαρμοστεί οτιδήποτε."
+            "value" : "%lld από %lld έλεγχοι προσβασιμότητας και %lld από %lld αλλαγές νευροποικιλότητας είναι ενεργοί. Μπορείτε να το αλλάξετε πριν εφαρμοστεί οτιδήποτε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Están activadas %lld de %lld comprobaciones WCAG 2.2 AA y %lld de %lld cambios para personas neurodivergentes. Puedes cambiarlo antes de que se aplique nada."
+            "value" : "Están activadas %lld de %lld comprobaciones de accesibilidad y %lld de %lld cambios de neurodiversidad. Puedes cambiarlo antes de aplicar nada."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA -tarkistuksia päällä %lld/%lld ja neurokirjon muutoksia päällä %lld/%lld. Voit muuttaa tätä ennen kuin mitään otetaan käyttöön."
+            "value" : "Saavutettavuustarkistuksia päällä: %lld/%lld. Neurokirjon muutoksia päällä: %lld/%lld. Voit muuttaa tätä ennen kuin mitään otetaan käyttöön."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld vérifications WCAG 2.2 AA sur %lld et %lld modifications sur %lld pour les personnes neuroatypiques sont activées. Vous pouvez changer cela avant toute application."
+            "value" : "%lld vérifications d’accessibilité sur %lld et %lld modifications de neurodiversité sur %lld sont activées. Vous pouvez changer cela avant toute application."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld מתוך %lld בדיקות WCAG 2.2 AA ו-%lld מתוך %lld שינויים לאנשים נוירו-מגוונים מופעלים. אפשר לשנות זאת לפני שמשהו מוחל."
+            "value" : "%lld מתוך %lld בדיקות נגישות ו־%lld מתוך %lld שינויי נוירו־גיוון מופעלים. אפשר לשנות זאת לפני שמשהו מוחל."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू WCAG 2.2 AA जाँचें: %lld / %lld। चालू न्यूरोडायवर्जेंट बदलाव: %lld / %lld। कुछ भी लागू होने से पहले आप इसे बदल सकते हैं।"
+            "value" : "%lld/%lld सुलभता जाँचें और %lld/%lld न्यूरोडाइवर्जेंट बदलाव चालू हैं। कुछ भी लागू होने से पहले आप इसे बदल सकते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uključene provjere WCAG 2.2 AA: %lld od %lld. Uključene promjene za neurodivergentne osobe: %lld od %lld. To možete promijeniti prije nego što se išta primijeni."
+            "value" : "Uključene provjere pristupačnosti: %lld od %lld, promjene za neurodiverzitet: %lld od %lld. To možete promijeniti prije nego što se išta primijeni."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA-ellenőrzések bekapcsolva: %lld/%lld. Neurodivergens módosítások bekapcsolva: %lld/%lld. Ezt módosíthatja, mielőtt bármi alkalmazásra kerül."
+            "value" : "Akadálymentességi ellenőrzések bekapcsolva: %lld/%lld. Neurodivergens módosítások bekapcsolva: %lld/%lld. Ezt módosíthatja, mielőtt bármi alkalmazásra kerül."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld dari %lld pemeriksaan WCAG 2.2 AA dan %lld dari %lld perubahan neurodivergen aktif. Anda dapat mengubahnya sebelum apa pun diterapkan."
+            "value" : "%lld dari %lld pemeriksaan aksesibilitas dan %lld dari %lld perubahan neurodivergen aktif. Anda dapat mengubahnya sebelum apa pun diterapkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sono attivi %lld controlli WCAG 2.2 AA su %lld e %lld modifiche per persone neurodivergenti su %lld. Puoi cambiarlo prima che venga applicata qualsiasi modifica."
+            "value" : "%lld controlli di accessibilità su %lld e %lld modifiche per la neurodiversità su %lld sono attivi. Puoi cambiarlo prima che venga applicato qualcosa."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA のチェック %lld / %lld 件と、ニューロダイバージェント向けの変更 %lld / %lld 件がオンです。何かを適用する前に変更できます。"
+            "value" : "アクセシビリティのチェック %lld / %lld 件と、ニューロダイバージェント向けの変更 %lld / %lld 件がオンです。何かを適用する前に変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA 검사 %lld/%lld개와 신경다양성 변경 %lld/%lld개가 켜져 있습니다. 적용하기 전에 변경할 수 있습니다."
+            "value" : "접근성 검사 %lld/%lld개와 신경다양성 변경 %lld/%lld개가 켜져 있습니다. 적용하기 전에 바꿀 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld daripada %lld semakan WCAG 2.2 AA dan %lld daripada %lld perubahan neurodivergen dihidupkan. Anda boleh mengubahnya sebelum apa-apa digunakan."
+            "value" : "%lld daripada %lld semakan kebolehcapaian dan %lld daripada %lld perubahan neurodivergen dihidupkan. Anda boleh mengubahnya sebelum apa-apa digunakan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld av %lld WCAG 2.2 AA-kontroller og %lld av %lld nevrodivergente endringer er på. Du kan endre dette før noe tas i bruk."
+            "value" : "%lld av %lld tilgjengelighetskontroller og %lld av %lld nevrodivergensendringer er på. Du kan endre dette før noe tas i bruk."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld van %lld WCAG 2.2 AA-controles en %lld van %lld neurodivergente aanpassingen staan aan. Je kunt dit wijzigen voordat er iets wordt toegepast."
+            "value" : "%lld van %lld toegankelijkheidscontroles en %lld van %lld neurodiversiteitswijzigingen staan aan. Je kunt dit aanpassen voordat er iets wordt toegepast."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Włączone testy WCAG 2.2 AA: %lld z %lld; zmiany dla osób neuroróżnorodnych: %lld z %lld. Możesz to zmienić, zanim cokolwiek zostanie zastosowane."
+            "value" : "Włączone kontrole dostępności: %lld z %lld, zmiany dla neuroróżnorodności: %lld z %lld. Możesz to zmienić, zanim cokolwiek zostanie zastosowane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld verificações das WCAG 2.2 AA e %lld de %lld alterações para pessoas neurodivergentes estão ativadas. Você pode mudar isso antes de qualquer aplicação."
+            "value" : "%lld de %lld verificações de acessibilidade e %lld de %lld alterações de neurodiversidade estão ativadas. Você pode mudar isso antes de aplicar qualquer coisa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld verificações das WCAG 2.2 AA e %lld de %lld alterações para pessoas neurodivergentes estão ativadas. Pode mudar isso antes de qualquer aplicação."
+            "value" : "%lld de %lld verificações de acessibilidade e %lld de %lld alterações de neurodiversidade estão ativadas. Pode mudar isto antes de aplicar seja o que for."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verificări WCAG 2.2 AA activate: %lld din %lld. Modificări pentru persoane neurodivergente activate: %lld din %lld. Puteți schimba acest lucru înainte să se aplice ceva."
+            "value" : "%lld din %lld verificări de accesibilitate și %lld din %lld modificări pentru neurodiversitate sunt activate. Puteți schimba asta înainte să se aplice ceva."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Включены %lld из %lld проверок WCAG 2.2 AA и %lld из %lld изменений для нейроотличных людей. Это можно изменить, пока ничего не применено."
+            "value" : "Включены проверки доступности: %lld из %lld, изменения с учётом нейроразнообразия: %lld из %lld. Это можно изменить, пока ничего не применено."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zapnuté kontroly WCAG 2.2 AA: %lld z %lld. Zapnuté zmeny pre neurodivergentných ľudí: %lld z %lld. Môžete to zmeniť skôr, než sa čokoľvek použije."
+            "value" : "Zapnuté kontroly prístupnosti: %lld z %lld, zmeny pre neurodiverzitu: %lld z %lld. Môžete to zmeniť skôr, než sa čokoľvek použije."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vklopljena preverjanja WCAG 2.2 AA: %lld od %lld. Vklopljene spremembe za nevrodivergentne: %lld od %lld. To lahko spremenite, preden se kar koli uporabi."
+            "value" : "Vklopljena preverjanja dostopnosti: %lld od %lld, spremembe za nevroraznolikost: %lld od %lld. To lahko spremenite, preden se karkoli uporabi."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld av %lld WCAG 2.2 AA-kontroller och %lld av %lld neurodivergenta ändringar är på. Du kan ändra detta innan något tillämpas."
+            "value" : "%lld av %lld tillgänglighetskontroller och %lld av %lld neurodivergensändringar är på. Du kan ändra detta innan något tillämpas."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เปิดการตรวจสอบ WCAG 2.2 AA อยู่ %lld จาก %lld และการเปลี่ยนแปลงสำหรับผู้มีภาวะความหลากหลายทางระบบประสาท %lld จาก %lld คุณเปลี่ยนค่านี้ได้ก่อนที่จะมีการนำไปใช้"
+            "value" : "เปิดการตรวจการช่วยการเข้าถึง %lld จาก %lld รายการ และการเปลี่ยนแปลงด้านความหลากหลายทางระบบประสาท %lld จาก %lld รายการ คุณเปลี่ยนได้ก่อนที่จะนำไปใช้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA denetimleri: %lld/%lld açık. Nöroçeşitlilik değişiklikleri: %lld/%lld açık. Herhangi bir şey uygulanmadan önce bunu değiştirebilirsiniz."
+            "value" : "Açık erişilebilirlik kontrolleri: %lld/%lld. Açık nöroçeşitlilik değişiklikleri: %lld/%lld. Bir şey uygulanmadan önce bunu değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Увімкнено перевірок WCAG 2.2 AA: %lld з %lld; змін для нейрорізноманітних людей: %lld з %lld. Це можна змінити, перш ніж щось буде застосовано."
+            "value" : "Увімкнено перевірки доступності: %lld з %lld, зміни з урахуванням нейрорізноманіття: %lld з %lld. Це можна змінити, доки нічого не застосовано."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld/%lld kiểm tra WCAG 2.2 AA và %lld/%lld thay đổi cho người đa dạng thần kinh đang bật. Bạn có thể thay đổi điều này trước khi áp dụng."
+            "value" : "%lld trên %lld kiểm tra trợ năng và %lld trên %lld thay đổi về đa dạng thần kinh đang bật. Bạn có thể đổi trước khi áp dụng bất cứ điều gì."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld/%lld 项 WCAG 2.2 AA 检查和 %lld/%lld 项神经多样性更改已开启。在应用任何更改之前，你都可以调整。"
+            "value" : "%lld/%lld 项无障碍检查和 %lld/%lld 项神经多样性修改已开启。应用任何内容前都可以更改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld/%lld 項 WCAG 2.2 AA 檢查和 %lld/%lld 項神經多樣性變更已開啟。在套用任何變更之前，你都可以調整。"
+            "value" : "%lld/%lld 項無障礙檢查和 %lld/%lld 項神經多樣性修改已開啟。套用任何內容前都可以更改。"
           }
         }
       }
@@ -7287,6 +7287,220 @@
         }
       }
     },
+    "Accessibility checks on" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فحوصات إتاحة الوصول المفعّلة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprovacions d’accessibilitat activades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapnuté kontroly přístupnosti"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwiriadau hygyrchedd ymlaen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgængelighedskontroller slået til"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktivierte Barrierefreiheitsprüfungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ενεργοί έλεγχοι προσβασιμότητας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprobaciones de accesibilidad activadas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saavutettavuustarkistukset päällä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifications d’accessibilité activées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בדיקות נגישות מופעלות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चालू सुलभता जाँचें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uključene provjere pristupačnosti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentességi ellenőrzések bekapcsolva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pemeriksaan aksesibilitas aktif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controlli di accessibilità attivi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "オンのアクセシビリティチェック"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "켜진 접근성 검사"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semakan kebolehcapaian dihidupkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgjengelighetskontroller på"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toegankelijkheidscontroles aan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Włączone kontrole dostępności"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificações de acessibilidade ativadas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificações de acessibilidade ativadas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificări de accesibilitate activate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Включённые проверки доступности"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapnuté kontroly prístupnosti"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vklopljena preverjanja dostopnosti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillgänglighetskontroller på"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การตรวจการช่วยการเข้าถึงที่เปิดอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Açık erişilebilirlik kontrolleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увімкнені перевірки доступності"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kiểm tra trợ năng đang bật"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已开启的无障碍检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已開啟的無障礙檢查"
+          }
+        }
+      }
+    },
     "Accessibility criteria fail" : {
       "localizations" : {
         "ar" : {
@@ -7497,6 +7711,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "未通過的無障礙準則"
+          }
+        }
+      }
+    },
+    "Accessibility failure" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إخفاق في إتاحة الوصول"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Error d’accessibilitat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chyba přístupnosti"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Methiant hygyrchedd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgængelighedsfejl"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreiheitsfehler"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αποτυχία προσβασιμότητας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fallo de accesibilidad"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saavutettavuusvirhe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Échec d’accessibilité"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כשל נגישות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुलभता विफलता"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Greška pristupačnosti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentességi hiba"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kegagalan aksesibilitas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Errore di accessibilità"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシビリティの不合格"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근성 실패"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kegagalan kebolehcapaian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgjengelighetsfeil"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toegankelijkheidsfout"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Błąd dostępności"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Falha de acessibilidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Falha de acessibilidade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eroare de accesibilitate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нарушение доступности"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chyba prístupnosti"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napaka dostopnosti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillgänglighetsfel"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่ผ่านการช่วยการเข้าถึง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilirlik hatası"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Порушення доступності"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lỗi trợ năng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无障碍不合格"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無障礙不合格"
           }
         }
       }
@@ -9856,216 +10284,216 @@
         }
       }
     },
-    "Add a slide deck. Accessible Slides checks it against WCAG 2.2 AA and suggests neurodivergent-friendly changes. Nothing changes until you preview and export." : {
+    "Add a slide deck. Accessible Slides checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف عرضًا تقديميًا. يفحصه Accessible Slides وفق WCAG 2.2 AA ويقترح تغييرات مناسبة لذوي التنوع العصبي. لا يتغير شيء حتى تعاين وتصدّر."
+            "value" : "أضف عرضًا تقديميًا. يفحص Accessible Slides إتاحة الوصول فيه ويقترح تغييرات مناسبة لذوي التنوع العصبي. لا يتغير شيء حتى تعاين وتصدّر."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Afegeix una presentació. Accessible Slides la comprova segons les WCAG 2.2 AA i suggereix canvis adequats per a persones neurodivergents. No canvia res fins que no en vegis la previsualització i l’exportis."
+            "value" : "Afegeix una presentació. Accessible Slides en comprova l’accessibilitat i suggereix canvis adaptats a la neurodiversitat. No canvia res fins que previsualitzes i exportes."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přidejte prezentaci. Accessible Slides ji zkontroluje podle WCAG 2.2 AA a navrhne změny vstřícné k neurodivergentním lidem. Nic se nezmění, dokud si změny neprohlédnete a neexportujete."
+            "value" : "Přidejte prezentaci. Accessible Slides zkontroluje její přístupnost a navrhne změny vhodné pro neurodivergentní lidi. Nic se nezmění, dokud nezobrazíte náhled a neexportujete."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ychwanegwch ddec sleidiau. Mae Accessible Slides yn ei wirio yn erbyn WCAG 2.2 AA ac yn awgrymu newidiadau sy’n addas i bobl niwroamrywiol. Does dim yn newid nes i chi gael rhagolwg ac allforio."
+            "value" : "Ychwanegwch gyflwyniad. Mae Accessible Slides yn gwirio ei hygyrchedd ac yn awgrymu newidiadau sy’n gyfeillgar i bobl niwrowahanol. Does dim yn newid nes i chi ragweld ac allforio."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tilføj en præsentation. Accessible Slides tjekker den mod WCAG 2.2 AA og foreslår neurodivergensvenlige ændringer. Intet ændres, før du ser et eksempel og eksporterer."
+            "value" : "Tilføj en præsentation. Accessible Slides tjekker dens tilgængelighed og foreslår ændringer, der passer til neurodivergente. Intet ændres, før du ser et eksempel og eksporterer."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fügen Sie eine Präsentation hinzu. Accessible Slides prüft sie nach WCAG 2.2 AA und schlägt Änderungen für neurodivergente Menschen vor. Nichts wird geändert, bevor Sie die Vorschau ansehen und exportieren."
+            "value" : "Fügen Sie eine Präsentation hinzu. Accessible Slides prüft ihre Barrierefreiheit und schlägt Änderungen für neurodivergente Menschen vor. Nichts wird geändert, bevor Sie die Vorschau ansehen und exportieren."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Προσθέστε μια παρουσίαση. Το Accessible Slides την ελέγχει με βάση τις WCAG 2.2 AA και προτείνει αλλαγές φιλικές προς νευροαποκλίνοντα άτομα. Δεν αλλάζει τίποτα μέχρι να κάνετε προεπισκόπηση και εξαγωγή."
+            "value" : "Προσθέστε μια παρουσίαση. Το Accessible Slides ελέγχει την προσβασιμότητά της και προτείνει αλλαγές φιλικές προς τη νευροποικιλότητα. Τίποτα δεν αλλάζει μέχρι να δείτε την προεπισκόπηση και να κάνετε εξαγωγή."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade una presentación. Accessible Slides la comprueba según las WCAG 2.2 AA y sugiere cambios adaptados a personas neurodivergentes. No se cambia nada hasta que previsualices y exportes."
+            "value" : "Añade una presentación. Accessible Slides comprueba su accesibilidad y sugiere cambios adaptados a la neurodiversidad. No cambia nada hasta que previsualizas y exportas."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lisää esitys. Accessible Slides tarkistaa sen WCAG 2.2 AA -vaatimuksia vasten ja ehdottaa neurokirjoa huomioivia muutoksia. Mikään ei muutu, ennen kuin esikatselet ja viet."
+            "value" : "Lisää esitys. Accessible Slides tarkistaa sen saavutettavuuden ja ehdottaa neurokirjoa tukevia muutoksia. Mikään ei muutu ennen kuin esikatselet ja viet."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoutez une présentation. Accessible Slides la vérifie selon les WCAG 2.2 AA et propose des modifications adaptées aux personnes neuroatypiques. Rien ne change avant que vous ne prévisualisiez et exportiez."
+            "value" : "Ajoutez une présentation. Accessible Slides vérifie son accessibilité et suggère des modifications adaptées à la neurodiversité. Rien ne change avant l’aperçu et l’exportation."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הוספת מצגת. Accessible Slides בודק אותה לפי WCAG 2.2 AA ומציע שינויים ידידותיים לאנשים נוירו-מגוונים. דבר אינו משתנה עד לתצוגה המקדימה ולייצוא."
+            "value" : "מוסיפים מצגת. Accessible Slides בודקת את הנגישות שלה ומציעה שינויים שמתאימים לנוירו־גיוון. דבר לא משתנה עד לתצוגה המקדימה והייצוא."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक प्रेज़ेंटेशन जोड़ें। Accessible Slides इसे WCAG 2.2 AA के आधार पर जाँचता है और न्यूरोडायवर्जेंट-अनुकूल बदलाव सुझाता है। जब तक आप प्रीव्यू और एक्सपोर्ट नहीं करते, कुछ नहीं बदलता।"
+            "value" : "एक प्रेज़ेंटेशन जोड़ें। Accessible Slides इसकी सुलभता जाँचता है और न्यूरोडाइवर्जेंट-अनुकूल बदलाव सुझाता है। जब तक आप प्रीव्यू करके एक्सपोर्ट नहीं करते, कुछ नहीं बदलता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodajte prezentaciju. Accessible Slides je provjerava prema WCAG 2.2 AA i predlaže promjene prilagođene neurodivergentnim osobama. Ništa se ne mijenja dok ne pregledate i eksportirate."
+            "value" : "Dodajte prezentaciju. Accessible Slides provjerava njezinu pristupačnost i predlaže promjene prilagođene neurodiverzitetu. Ništa se ne mijenja dok ne pogledate pretpregled i ne izvezete."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adjon hozzá egy bemutatót. Az Accessible Slides a WCAG 2.2 AA alapján ellenőrzi, és neurodivergens-barát módosításokat javasol. Semmi sem változik, amíg meg nem tekinti az előnézetet és nem exportál."
+            "value" : "Adjon hozzá egy bemutatót. Az Accessible Slides ellenőrzi az akadálymentességét, és neurodivergens-barát módosításokat javasol. Semmi sem változik, amíg meg nem tekinti az előnézetet és nem exportál."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan presentasi. Accessible Slides memeriksanya berdasarkan WCAG 2.2 AA dan menyarankan perubahan yang ramah neurodivergen. Tidak ada yang berubah sampai Anda melihat pratinjau dan mengekspor."
+            "value" : "Tambahkan presentasi. Accessible Slides memeriksa aksesibilitasnya dan menyarankan perubahan yang ramah neurodivergen. Tidak ada yang berubah sampai Anda melihat pratinjau dan mengekspor."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi una presentazione. Accessible Slides la verifica rispetto alle WCAG 2.2 AA e suggerisce modifiche adatte alle persone neurodivergenti. Non cambia nulla finché non visualizzi l’anteprima ed esporti."
+            "value" : "Aggiungi una presentazione. Accessible Slides ne controlla l’accessibilità e suggerisce modifiche adatte alla neurodiversità. Non cambia nulla finché non vedi l’anteprima ed esporti."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "プレゼンテーションを追加してください。Accessible Slides が WCAG 2.2 AA に基づいてチェックし、ニューロダイバージェントな人に配慮した変更を提案します。プレビューして書き出すまで、何も変更されません。"
+            "value" : "スライドを追加してください。Accessible Slides がアクセシビリティをチェックし、ニューロダイバージェントな人に配慮した変更を提案します。プレビューして書き出すまで、何も変更されません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "프레젠테이션을 추가하십시오. Accessible Slides가 WCAG 2.2 AA 기준으로 검사하고 신경다양성 친화적인 변경을 제안합니다. 미리 보고 내보내기 전까지는 아무것도 변경되지 않습니다."
+            "value" : "프레젠테이션을 추가하십시오. Accessible Slides가 접근성을 검사하고 신경다양성을 고려한 변경을 제안합니다. 미리 보고 내보내기 전까지는 아무것도 바뀌지 않습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah persembahan. Accessible Slides menyemaknya berdasarkan WCAG 2.2 AA dan mencadangkan perubahan mesra neurodivergen. Tiada apa-apa berubah sehingga anda pratonton dan eksport."
+            "value" : "Tambahkan pembentangan. Accessible Slides menyemak kebolehcapaiannya dan mencadangkan perubahan yang mesra neurodivergen. Tiada apa-apa berubah sehingga anda pratonton dan eksport."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Legg til en presentasjon. Accessible Slides sjekker den mot WCAG 2.2 AA og foreslår nevrodivergensvennlige endringer. Ingenting endres før du forhåndsviser og eksporterer."
+            "value" : "Legg til en presentasjon. Accessible Slides sjekker tilgjengeligheten og foreslår endringer som passer for nevrodivergente. Ingenting endres før du forhåndsviser og eksporterer."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voeg een presentatie toe. Accessible Slides controleert deze aan de hand van WCAG 2.2 AA en stelt neurodivergentvriendelijke aanpassingen voor. Er verandert niets totdat je een voorvertoning bekijkt en exporteert."
+            "value" : "Voeg een presentatie toe. Accessible Slides controleert de toegankelijkheid en stelt wijzigingen voor die neurodivergente mensen helpen. Er verandert niets tot je een voorvertoning bekijkt en exporteert."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodaj prezentację. Accessible Slides sprawdzi ją pod kątem WCAG 2.2 AA i zaproponuje zmiany przyjazne osobom neuroróżnorodnym. Nic się nie zmieni, dopóki nie obejrzysz podglądu i nie wyeksportujesz."
+            "value" : "Dodaj prezentację. Accessible Slides sprawdzi jej dostępność i zaproponuje zmiany uwzględniające neuroróżnorodność. Nic się nie zmieni, dopóki nie obejrzysz podglądu i nie wyeksportujesz."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione uma apresentação. O Accessible Slides a verifica segundo as WCAG 2.2 AA e sugere alterações adequadas a pessoas neurodivergentes. Nada muda até você visualizar e exportar."
+            "value" : "Adicione uma apresentação. O Accessible Slides verifica a acessibilidade dela e sugere alterações adaptadas à neurodiversidade. Nada muda até você visualizar e exportar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione uma apresentação. O Accessible Slides verifica-a segundo as WCAG 2.2 AA e sugere alterações adequadas a pessoas neurodivergentes. Nada muda até pré-visualizar e exportar."
+            "value" : "Adicione uma apresentação. A Accessible Slides verifica a sua acessibilidade e sugere alterações adaptadas à neurodiversidade. Nada muda até pré-visualizar e exportar."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adăugați o prezentare. Accessible Slides o verifică conform WCAG 2.2 AA și sugerează modificări prietenoase pentru persoanele neurodivergente. Nimic nu se schimbă până nu previzualizați și exportați."
+            "value" : "Adăugați o prezentare. Accessible Slides îi verifică accesibilitatea și sugerează modificări potrivite pentru neurodiversitate. Nimic nu se schimbă până nu previzualizați și exportați."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Добавьте презентацию. Accessible Slides проверит её на соответствие WCAG 2.2 AA и предложит изменения, удобные для нейроотличных людей. Ничего не изменится, пока вы не просмотрите и не экспортируете результат."
+            "value" : "Добавьте презентацию. Accessible Slides проверит её доступность и предложит изменения с учётом нейроразнообразия. Ничего не меняется, пока вы не посмотрите предпросмотр и не экспортируете."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pridajte prezentáciu. Accessible Slides ju skontroluje podľa WCAG 2.2 AA a navrhne zmeny ústretové k neurodivergentným ľuďom. Nič sa nezmení, kým si zmeny nepozriete a neexportujete."
+            "value" : "Pridajte prezentáciu. Accessible Slides skontroluje jej prístupnosť a navrhne zmeny vhodné pre neurodivergentných ľudí. Nič sa nezmení, kým nezobrazíte náhľad a neexportujete."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodajte predstavitev. Accessible Slides jo preveri glede na WCAG 2.2 AA in predlaga spremembe, prijazne nevrodivergentnim. Nič se ne spremeni, dokler si ne ogledate predogleda in ne izvozite."
+            "value" : "Dodajte predstavitev. Accessible Slides preveri njeno dostopnost in predlaga spremembe, prijazne nevroraznolikim. Nič se ne spremeni, dokler si ne ogledate predogleda in izvozite."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lägg till en presentation. Accessible Slides kontrollerar den mot WCAG 2.2 AA och föreslår neurodivergensvänliga ändringar. Inget ändras förrän du förhandsvisar och exporterar."
+            "value" : "Lägg till en presentation. Accessible Slides kontrollerar tillgängligheten och föreslår ändringar som passar neurodivergenta personer. Inget ändras förrän du förhandsvisar och exporterar."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เพิ่มงานนำเสนอ Accessible Slides จะตรวจสอบตาม WCAG 2.2 AA และแนะนำการเปลี่ยนแปลงที่เป็นมิตรต่อผู้มีภาวะความหลากหลายทางระบบประสาท จะไม่มีอะไรเปลี่ยนจนกว่าคุณจะแสดงตัวอย่างและส่งออก"
+            "value" : "เพิ่มงานนำเสนอ Accessible Slides จะตรวจการช่วยการเข้าถึงและแนะนำการเปลี่ยนแปลงที่เป็นมิตรต่อผู้มีความหลากหลายทางระบบประสาท จะไม่มีการเปลี่ยนแปลงจนกว่าคุณจะดูตัวอย่างและส่งออก"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir slayt sunusu ekleyin. Accessible Slides onu WCAG 2.2 AA’ya göre denetler ve nöroçeşitlilik dostu değişiklikler önerir. Siz önizleyip dışa aktarana kadar hiçbir şey değişmez."
+            "value" : "Bir sunu ekleyin. Accessible Slides erişilebilirliğini kontrol eder ve nöroçeşitliliğe uygun değişiklikler önerir. Önizleyip dışa aktarana kadar hiçbir şey değişmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Додайте презентацію. Accessible Slides перевірить її на відповідність WCAG 2.2 AA і запропонує зміни, зручні для нейрорізноманітних людей. Нічого не зміниться, доки ви не переглянете й не експортуєте."
+            "value" : "Додайте презентацію. Accessible Slides перевірить її доступність і запропонує зміни з урахуванням нейрорізноманіття. Нічого не зміниться, доки ви не переглянете й не експортуєте."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thêm một bản trình bày. Accessible Slides kiểm tra theo WCAG 2.2 AA và gợi ý các thay đổi thân thiện với người đa dạng thần kinh. Không có gì thay đổi cho đến khi bạn xem trước và xuất."
+            "value" : "Thêm bản trình bày. Accessible Slides kiểm tra khả năng tiếp cận và đề xuất thay đổi thân thiện với người đa dạng thần kinh. Không có gì thay đổi cho đến khi bạn xem trước và xuất."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "添加演示文稿。Accessible Slides 会按照 WCAG 2.2 AA 进行检查，并建议对神经多样性人群友好的更改。在你预览并导出之前，不会做任何更改。"
+            "value" : "添加演示文稿。Accessible Slides 会检查它的无障碍情况，并建议照顾神经多样性的修改。在你预览并导出之前，不会做任何修改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "加入簡報。Accessible Slides 會依據 WCAG 2.2 AA 進行檢查，並建議對神經多樣性族群友善的變更。在你預覽並輸出之前，不會做任何變更。"
+            "value" : "加入簡報。Accessible Slides 會檢查它的無障礙情況，並建議照顧神經多樣性的修改。在你預覽並輸出之前，不會做任何修改。"
           }
         }
       }
@@ -10712,216 +11140,216 @@
         }
       }
     },
-    "All %lld WCAG 2.2 AA checks and %lld of %lld neurodivergent changes are on. You can change this before anything is applied." : {
+    "All %lld accessibility checks and %lld of %lld neurodivergent changes are on. You can change this before anything is applied." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل فحوصات WCAG 2.2 AA (%lld) مفعّلة، و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
+            "value" : "كل فحوصات إتاحة الوصول (%lld) مفعّلة، و%lld من %lld من تغييرات التنوع العصبي مفعّلة. يمكنك تغيير ذلك قبل تطبيق أي شيء."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Totes les %lld comprovacions WCAG 2.2 AA i %lld de %lld canvis per a persones neurodivergents estan activats. Pots canviar-ho abans que s’apliqui res."
+            "value" : "Estan activades les %lld comprovacions d’accessibilitat i %lld de %lld canvis de neurodiversitat. Pots canviar-ho abans d’aplicar res."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zapnuté jsou všechny kontroly WCAG 2.2 AA (%lld) a změny pro neurodivergentní lidi: %lld z %lld. Můžete to změnit, než se cokoli použije."
+            "value" : "Zapnuté jsou všechny kontroly přístupnosti (%lld) a změny pro neurodiverzitu: %lld z %lld. Můžete to změnit, než se cokoli použije."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae pob un o’r %lld gwiriad WCAG 2.2 AA a %lld o %lld newid niwroamrywiol ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
+            "value" : "Mae pob un o’r %lld gwiriad hygyrchedd a %lld o %lld newid niwroamrywiaeth ymlaen. Gallwch newid hyn cyn i unrhyw beth gael ei roi ar waith."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle %lld WCAG 2.2 AA-tjek og %lld af %lld neurodivergente ændringer er slået til. Du kan ændre dette, før noget anvendes."
+            "value" : "Alle %lld tilgængelighedskontroller og %lld af %lld neurodivergensændringer er slået til. Du kan ændre det, før noget anvendes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle %lld Prüfungen nach WCAG 2.2 AA und %lld von %lld Änderungen für neurodivergente Menschen sind aktiviert. Sie können das ändern, bevor etwas angewendet wird."
+            "value" : "Alle %lld Barrierefreiheitsprüfungen und %lld von %lld Änderungen für neurodivergente Menschen sind aktiviert. Sie können das ändern, bevor etwas angewendet wird."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ενεργοί όλοι οι έλεγχοι WCAG 2.2 AA (%lld) και αλλαγές για νευροαποκλίνοντα άτομα: %lld από %lld. Μπορείτε να το αλλάξετε πριν εφαρμοστεί οτιδήποτε."
+            "value" : "Όλοι οι έλεγχοι προσβασιμότητας (%lld) και %lld από %lld αλλαγές νευροποικιλότητας είναι ενεργοί. Μπορείτε να το αλλάξετε πριν εφαρμοστεί οτιδήποτε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Están activadas las %lld comprobaciones WCAG 2.2 AA y %lld de %lld cambios para personas neurodivergentes. Puedes cambiarlo antes de que se aplique nada."
+            "value" : "Están activadas las %lld comprobaciones de accesibilidad y %lld de %lld cambios de neurodiversidad. Puedes cambiarlo antes de aplicar nada."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kaikki %lld WCAG 2.2 AA -tarkistusta ja neurokirjon muutoksista %lld/%lld ovat päällä. Voit muuttaa tätä ennen kuin mitään otetaan käyttöön."
+            "value" : "Kaikki saavutettavuustarkistukset (%lld) ja neurokirjon muutoksista %lld/%lld ovat päällä. Voit muuttaa tätä ennen kuin mitään otetaan käyttöön."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les %lld vérifications WCAG 2.2 AA et %lld modifications sur %lld pour les personnes neuroatypiques sont activées. Vous pouvez changer cela avant toute application."
+            "value" : "Les %lld vérifications d’accessibilité et %lld modifications de neurodiversité sur %lld sont activées. Vous pouvez changer cela avant toute application."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "כל %lld בדיקות WCAG 2.2 AA ו-%lld מתוך %lld שינויים לאנשים נוירו-מגוונים מופעלים. אפשר לשנות זאת לפני שמשהו מוחל."
+            "value" : "כל %lld בדיקות הנגישות ו־%lld מתוך %lld שינויי הנוירו־גיוון מופעלים. אפשר לשנות זאת לפני שמשהו מוחל."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी WCAG 2.2 AA जाँचें (%lld) चालू हैं। चालू न्यूरोडायवर्जेंट बदलाव: %lld / %lld। कुछ भी लागू होने से पहले आप इसे बदल सकते हैं।"
+            "value" : "सभी %lld सुलभता जाँचें और %lld/%lld न्यूरोडाइवर्जेंट बदलाव चालू हैं। कुछ भी लागू होने से पहले आप इसे बदल सकते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uključene su sve provjere WCAG 2.2 AA (%lld) i promjene za neurodivergentne osobe: %lld od %lld. To možete promijeniti prije nego što se išta primijeni."
+            "value" : "Uključene su sve provjere pristupačnosti (%lld) i promjene za neurodiverzitet: %lld od %lld. To možete promijeniti prije nego što se išta primijeni."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mind a(z) %lld WCAG 2.2 AA-ellenőrzés be van kapcsolva, a neurodivergens módosításokból %lld/%lld. Ezt módosíthatja, mielőtt bármi alkalmazásra kerül."
+            "value" : "Mind a(z) %lld akadálymentességi ellenőrzés be van kapcsolva, a neurodivergens módosításokból %lld/%lld. Ezt módosíthatja, mielőtt bármi alkalmazásra kerül."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua %lld pemeriksaan WCAG 2.2 AA dan %lld dari %lld perubahan neurodivergen aktif. Anda dapat mengubahnya sebelum apa pun diterapkan."
+            "value" : "Semua %lld pemeriksaan aksesibilitas dan %lld dari %lld perubahan neurodivergen aktif. Anda dapat mengubahnya sebelum apa pun diterapkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sono attivi tutti i %lld controlli WCAG 2.2 AA e %lld modifiche per persone neurodivergenti su %lld. Puoi cambiarlo prima che venga applicata qualsiasi modifica."
+            "value" : "Tutti i %lld controlli di accessibilità e %lld modifiche per la neurodiversità su %lld sono attivi. Puoi cambiarlo prima che venga applicato qualcosa."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA のチェック %lld 件すべてと、ニューロダイバージェント向けの変更 %lld / %lld 件がオンです。何かを適用する前に変更できます。"
+            "value" : "アクセシビリティのチェック %lld 件すべてと、ニューロダイバージェント向けの変更 %lld / %lld 件がオンです。何かを適用する前に変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA 검사 %lld개 전체와 신경다양성 변경 %lld/%lld개가 켜져 있습니다. 적용하기 전에 변경할 수 있습니다."
+            "value" : "접근성 검사 %lld개 모두와 신경다양성 변경 %lld/%lld개가 켜져 있습니다. 적용하기 전에 바꿀 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua %lld semakan WCAG 2.2 AA dan %lld daripada %lld perubahan neurodivergen dihidupkan. Anda boleh mengubahnya sebelum apa-apa digunakan."
+            "value" : "Semua %lld semakan kebolehcapaian dan %lld daripada %lld perubahan neurodivergen dihidupkan. Anda boleh mengubahnya sebelum apa-apa digunakan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle %lld WCAG 2.2 AA-kontroller og %lld av %lld nevrodivergente endringer er på. Du kan endre dette før noe tas i bruk."
+            "value" : "Alle %lld tilgjengelighetskontroller og %lld av %lld nevrodivergensendringer er på. Du kan endre dette før noe tas i bruk."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle %lld WCAG 2.2 AA-controles en %lld van %lld neurodivergente aanpassingen staan aan. Je kunt dit wijzigen voordat er iets wordt toegepast."
+            "value" : "Alle %lld toegankelijkheidscontroles en %lld van %lld neurodiversiteitswijzigingen staan aan. Je kunt dit aanpassen voordat er iets wordt toegepast."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Włączone są wszystkie testy WCAG 2.2 AA (%lld) i zmiany dla osób neuroróżnorodnych: %lld z %lld. Możesz to zmienić, zanim cokolwiek zostanie zastosowane."
+            "value" : "Włączone są wszystkie kontrole dostępności (%lld) i zmiany dla neuroróżnorodności: %lld z %lld. Możesz to zmienić, zanim cokolwiek zostanie zastosowane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as %lld verificações das WCAG 2.2 AA e %lld de %lld alterações para pessoas neurodivergentes estão ativadas. Você pode mudar isso antes de qualquer aplicação."
+            "value" : "Todas as %lld verificações de acessibilidade e %lld de %lld alterações de neurodiversidade estão ativadas. Você pode mudar isso antes de aplicar qualquer coisa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as %lld verificações das WCAG 2.2 AA e %lld de %lld alterações para pessoas neurodivergentes estão ativadas. Pode mudar isso antes de qualquer aplicação."
+            "value" : "Todas as %lld verificações de acessibilidade e %lld de %lld alterações de neurodiversidade estão ativadas. Pode mudar isto antes de aplicar seja o que for."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sunt activate toate verificările WCAG 2.2 AA (%lld) și modificările pentru persoane neurodivergente: %lld din %lld. Puteți schimba acest lucru înainte să se aplice ceva."
+            "value" : "Toate cele %lld verificări de accesibilitate și %lld din %lld modificări pentru neurodiversitate sunt activate. Puteți schimba asta înainte să se aplice ceva."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Включены все проверки WCAG 2.2 AA (%lld) и %lld из %lld изменений для нейроотличных людей. Это можно изменить, пока ничего не применено."
+            "value" : "Включены все проверки доступности (%lld) и изменения с учётом нейроразнообразия: %lld из %lld. Это можно изменить, пока ничего не применено."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zapnuté sú všetky kontroly WCAG 2.2 AA (%lld) a zmeny pre neurodivergentných ľudí: %lld z %lld. Môžete to zmeniť skôr, než sa čokoľvek použije."
+            "value" : "Zapnuté sú všetky kontroly prístupnosti (%lld) a zmeny pre neurodiverzitu: %lld z %lld. Môžete to zmeniť skôr, než sa čokoľvek použije."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vklopljena so vsa preverjanja WCAG 2.2 AA (%lld) in spremembe za nevrodivergentne: %lld od %lld. To lahko spremenite, preden se kar koli uporabi."
+            "value" : "Vklopljena so vsa preverjanja dostopnosti (%lld) in spremembe za nevroraznolikost: %lld od %lld. To lahko spremenite, preden se karkoli uporabi."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alla %lld WCAG 2.2 AA-kontroller och %lld av %lld neurodivergenta ändringar är på. Du kan ändra detta innan något tillämpas."
+            "value" : "Alla %lld tillgänglighetskontroller och %lld av %lld neurodivergensändringar är på. Du kan ändra detta innan något tillämpas."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เปิดการตรวจสอบ WCAG 2.2 AA ทั้ง %lld รายการ และการเปลี่ยนแปลงสำหรับผู้มีภาวะความหลากหลายทางระบบประสาท %lld จาก %lld คุณเปลี่ยนค่านี้ได้ก่อนที่จะมีการนำไปใช้"
+            "value" : "เปิดการตรวจการช่วยการเข้าถึงทั้งหมด %lld รายการ และการเปลี่ยนแปลงด้านความหลากหลายทางระบบประสาท %lld จาก %lld รายการ คุณเปลี่ยนได้ก่อนที่จะนำไปใช้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld WCAG 2.2 AA denetiminin tümü açık. Nöroçeşitlilik değişiklikleri: %lld/%lld açık. Herhangi bir şey uygulanmadan önce bunu değiştirebilirsiniz."
+            "value" : "Tüm erişilebilirlik kontrolleri (%lld) ve nöroçeşitlilik değişikliklerinden %lld/%lld açık. Bir şey uygulanmadan önce bunu değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Увімкнено всі перевірки WCAG 2.2 AA (%lld) і змін для нейрорізноманітних людей: %lld з %lld. Це можна змінити, перш ніж щось буде застосовано."
+            "value" : "Увімкнено всі перевірки доступності (%lld) і зміни з урахуванням нейрорізноманіття: %lld з %lld. Це можна змінити, доки нічого не застосовано."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tất cả %lld kiểm tra WCAG 2.2 AA và %lld/%lld thay đổi cho người đa dạng thần kinh đang bật. Bạn có thể thay đổi điều này trước khi áp dụng."
+            "value" : "Tất cả %lld kiểm tra trợ năng và %lld trên %lld thay đổi về đa dạng thần kinh đang bật. Bạn có thể đổi trước khi áp dụng bất cứ điều gì."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "全部 %lld 项 WCAG 2.2 AA 检查和 %lld/%lld 项神经多样性更改已开启。在应用任何更改之前，你都可以调整。"
+            "value" : "全部 %lld 项无障碍检查和 %lld/%lld 项神经多样性修改已开启。应用任何内容前都可以更改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "全部 %lld 項 WCAG 2.2 AA 檢查和 %lld/%lld 項神經多樣性變更已開啟。在套用任何變更之前，你都可以調整。"
+            "value" : "全部 %lld 項無障礙檢查和 %lld/%lld 項神經多樣性修改已開啟。套用任何內容前都可以更改。"
           }
         }
       }
@@ -13066,430 +13494,858 @@
         }
       }
     },
-    "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Alt text and titles you have not checked are marked for review in the file. Open it in PowerPoint or Keynote to check them before you share it." : {
+    "Automatic checks cannot prove that a presentation is fully accessible. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. النص البديل والعناوين التي لم تراجعها معلَّمة للمراجعة في الملف. افتحه في PowerPoint أو Keynote لمراجعتها قبل مشاركته."
+            "value" : "لا يمكن للفحوصات التلقائية إثبات أن العرض التقديمي متاح بالكامل. راجع العناصر المعلَّمة بنفسك، ويُفضَّل بقارئ شاشة، وتأكد من أن المخططات مفهومة دون الاعتماد على اللون."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les correccions automàtiques no poden demostrar que una presentació compleix les WCAG 2.2 AA. Els textos alternatius i els títols que no has revisat queden marcats per revisar al fitxer. Obre’l al PowerPoint o al Keynote per revisar-los abans de compartir-lo."
+            "value" : "Les comprovacions automàtiques no poden demostrar que una presentació sigui totalment accessible. Revisa tu els elements marcats, millor amb un lector de pantalla, i comprova que els gràfics s’entenen sense color."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemohou prokázat, že prezentace splňuje WCAG 2.2 AA. Nezkontrolované alternativní texty a nadpisy jsou v souboru označené ke kontrole. Než ho sdílíte, otevřete ho v PowerPointu nebo Keynote a zkontrolujte je."
+            "value" : "Automatické kontroly nemohou prokázat, že je prezentace plně přístupná. Označené položky zkontrolujte sami, nejlépe čtečkou obrazovky, a ověřte, že grafy dávají smysl i bez barvy."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Mae testun amgen a theitlau nad ydych wedi’u gwirio wedi’u marcio i’w hadolygu yn y ffeil. Agorwch hi yn PowerPoint neu Keynote i’w gwirio cyn ei rhannu."
+            "value" : "Ni all gwiriadau awtomatig brofi bod cyflwyniad yn gwbl hygyrch. Gwiriwch yr eitemau a farciwyd eich hun, gyda darllenydd sgrin yn ddelfrydol, a gwnewch yn siŵr bod siartiau’n gwneud synnwyr heb liw."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation opfylder WCAG 2.2 AA. Alternative tekster og titler, som du ikke har tjekket, er markeret til gennemgang i filen. Åbn den i PowerPoint eller Keynote, og tjek dem, før du deler den."
+            "value" : "Automatiske kontroller kan ikke bevise, at en præsentation er fuldt tilgængelig. Tjek selv de markerede elementer, helst med en skærmlæser, og sørg for, at diagrammer giver mening uden farve."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation WCAG 2.2 AA erfüllt. Nicht geprüfte Alternativtexte und Titel sind in der Datei zur Prüfung markiert. Öffnen Sie sie in PowerPoint oder Keynote, um sie zu prüfen, bevor Sie sie weitergeben."
+            "value" : "Automatische Prüfungen können nicht beweisen, dass eine Präsentation vollständig barrierefrei ist. Prüfen Sie markierte Punkte selbst, am besten mit einem Bildschirmleser, und stellen Sie sicher, dass Diagramme auch ohne Farbe verständlich sind."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση πληροί τις WCAG 2.2 AA. Τα εναλλακτικά κείμενα και οι τίτλοι που δεν ελέγξατε έχουν επισημανθεί για έλεγχο στο αρχείο. Ανοίξτε το στο PowerPoint ή στο Keynote για να τα ελέγξετε πριν το μοιραστείτε."
+            "value" : "Οι αυτόματοι έλεγχοι δεν μπορούν να αποδείξουν ότι μια παρουσίαση είναι πλήρως προσβάσιμη. Ελέγξτε μόνοι σας τα επισημασμένα στοιχεία, ιδανικά με αναγνώστη οθόνης, και βεβαιωθείτε ότι τα γραφήματα κατανοούνται χωρίς χρώμα."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las correcciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Los textos alternativos y títulos que no has revisado quedan marcados para revisión en el archivo. Ábrelo en PowerPoint o Keynote para revisarlos antes de compartirlo."
+            "value" : "Las comprobaciones automáticas no pueden demostrar que una presentación sea totalmente accesible. Revisa tú los elementos marcados, a ser posible con un lector de pantalla, y confirma que los gráficos se entienden sin color."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys täyttää WCAG 2.2 AA:n. Tarkistamattomat vaihtoehtoiset tekstit ja otsikot on merkitty tiedostoon tarkistettaviksi. Avaa se PowerPointissa tai Keynotessa ja tarkista ne ennen jakamista."
+            "value" : "Automaattiset tarkistukset eivät voi todistaa, että esitys on täysin saavutettava. Tarkista merkityt kohteet itse, mieluiten ruudunlukijalla, ja varmista, että kaaviot ymmärtää ilman värejä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation respecte les WCAG 2.2 AA. Les textes alternatifs et titres que vous n’avez pas vérifiés sont signalés à vérifier dans le fichier. Ouvrez-le dans PowerPoint ou Keynote pour les vérifier avant de le partager."
+            "value" : "Les vérifications automatiques ne peuvent pas prouver qu’une présentation est entièrement accessible. Vérifiez vous-même les éléments signalés, idéalement avec un lecteur d’écran, et assurez-vous que les graphiques sont compréhensibles sans la couleur."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת עומדת ב־WCAG 2.2 AA. טקסט חלופי וכותרות שלא נבדקו מסומנים לבדיקה בקובץ. יש לפתוח אותו ב־PowerPoint או ב־Keynote ולבדוק אותם לפני השיתוף."
+            "value" : "בדיקות אוטומטיות אינן יכולות להוכיח שמצגת נגישה במלואה. יש לבדוק בעצמך את הפריטים המסומנים, רצוי עם קורא מסך, ולוודא שהתרשימים מובנים גם בלי צבע."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन WCAG 2.2 AA पूरा करता है। जो वैकल्पिक टेक्स्ट और शीर्षक आपने नहीं जाँचे, वे फ़ाइल में समीक्षा के लिए चिह्नित हैं। शेयर करने से पहले फ़ाइल को PowerPoint या Keynote में खोलकर उन्हें जाँचें।"
+            "value" : "ऑटोमैटिक जाँचें यह साबित नहीं कर सकतीं कि प्रेज़ेंटेशन पूरी तरह सुलभ है। चिह्नित चीज़ें ख़ुद जाँचें, बेहतर हो कि स्क्रीन रीडर से, और पक्का करें कि चार्ट बिना रंग के भी समझ आते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski ispravci ne mogu dokazati da prezentacija zadovoljava WCAG 2.2 AA. Neprovjereni zamjenski tekstovi i naslovi označeni su u datoteci za pregled. Prije dijeljenja otvorite je u PowerPointu ili Keynoteu i provjerite ih."
+            "value" : "Automatske provjere ne mogu dokazati da je prezentacija potpuno pristupačna. Označene stavke provjerite sami, najbolje čitačem zaslona, i provjerite jesu li grafikoni razumljivi i bez boje."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató megfelel a WCAG 2.2 AA-nak. A nem ellenőrzött helyettesítő szövegek és címek ellenőrzésre jelölve vannak a fájlban. Megosztás előtt nyissa meg PowerPointban vagy Keynote-ban, és ellenőrizze őket."
+            "value" : "Az automatikus ellenőrzések nem bizonyíthatják, hogy egy bemutató teljesen akadálymentes. A megjelölt elemeket ellenőrizze maga, lehetőleg képernyőolvasóval, és győződjön meg róla, hogy a diagramok szín nélkül is érthetők."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi memenuhi WCAG 2.2 AA. Teks alternatif dan judul yang belum Anda periksa ditandai untuk ditinjau di dalam file. Buka di PowerPoint atau Keynote untuk memeriksanya sebelum dibagikan."
+            "value" : "Pemeriksaan otomatis tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel. Periksa sendiri item yang ditandai, sebaiknya dengan pembaca layar, dan pastikan grafik tetap bisa dipahami tanpa warna."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione soddisfa le WCAG 2.2 AA. I testi alternativi e i titoli che non hai controllato sono segnalati da rivedere nel file. Aprilo in PowerPoint o Keynote per controllarli prima di condividerlo."
+            "value" : "I controlli automatici non possono dimostrare che una presentazione sia del tutto accessibile. Controlla tu gli elementi segnalati, meglio con uno screen reader, e verifica che i grafici si capiscano anche senza colore."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正では、プレゼンテーションがWCAG 2.2 AAを満たすことを証明できません。確認していない代替テキストとタイトルは、ファイル内で要確認として印が付いています。共有する前にPowerPointかKeynoteで開いて確認してください。"
+            "value" : "自動チェックでは、プレゼンテーションが完全にアクセシブルであることを証明できません。印の付いた項目は、できればスクリーンリーダーを使ってご自身で確認し、グラフが色に頼らずに伝わるか確かめてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "자동 수정으로는 프레젠테이션이 WCAG 2.2 AA를 충족함을 증명할 수 없습니다. 확인하지 않은 대체 텍스트와 제목은 파일에 검토 대상으로 표시되어 있습니다. 공유하기 전에 PowerPoint나 Keynote에서 열어 확인하십시오."
+            "value" : "자동 검사로는 프레젠테이션이 완전히 접근 가능함을 증명할 수 없습니다. 표시된 항목은 가능하면 화면 읽기 프로그램으로 직접 확인하고, 차트가 색 없이도 이해되는지 확인하십시오."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan memenuhi WCAG 2.2 AA. Teks alternatif dan tajuk yang belum anda semak ditanda untuk semakan dalam fail. Bukanya dalam PowerPoint atau Keynote untuk menyemaknya sebelum anda berkongsi."
+            "value" : "Semakan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Semak sendiri item yang ditanda, sebaik-baiknya dengan pembaca skrin, dan pastikan carta masih difahami tanpa warna."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon oppfyller WCAG 2.2 AA. Alternative tekster og titler du ikke har sjekket, er merket for gjennomgang i filen. Åpne den i PowerPoint eller Keynote og sjekk dem før du deler den."
+            "value" : "Automatiske kontroller kan ikke bevise at en presentasjon er fullt tilgjengelig. Sjekk de merkede elementene selv, helst med en skjermleser, og sørg for at diagrammer gir mening uten farge."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie aan WCAG 2.2 AA voldoet. Alt-teksten en titels die je niet hebt gecontroleerd, zijn in het bestand gemarkeerd voor controle. Open het in PowerPoint of Keynote om ze te controleren voordat je het deelt."
+            "value" : "Automatische controles kunnen niet bewijzen dat een presentatie volledig toegankelijk is. Controleer gemarkeerde onderdelen zelf, liefst met een schermlezer, en kijk of grafieken ook zonder kleur te begrijpen zijn."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja spełnia WCAG 2.2 AA. Niesprawdzone teksty alternatywne i tytuły są oznaczone w pliku do przeglądu. Otwórz go w PowerPoint lub Keynote i sprawdź je przed udostępnieniem."
+            "value" : "Automatyczne kontrole nie mogą dowieść, że prezentacja jest w pełni dostępna. Sprawdź oznaczone elementy samodzielnie, najlepiej czytnikiem ekranu, i upewnij się, że wykresy są zrozumiałe bez koloru."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Correções automáticas não podem provar que uma apresentação atende às WCAG 2.2 AA. Textos alternativos e títulos que você não conferiu ficam marcados para revisão no arquivo. Abra-o no PowerPoint ou Keynote para conferi-los antes de compartilhar."
+            "value" : "Verificações automáticas não podem provar que uma apresentação é totalmente acessível. Confira você mesmo os itens marcados, de preferência com um leitor de tela, e veja se os gráficos fazem sentido sem cor."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As correções automáticas não podem provar que uma apresentação cumpre as WCAG 2.2 AA. Os textos alternativos e títulos que não verificou ficam marcados para revisão no ficheiro. Abra-o no PowerPoint ou Keynote para os verificar antes de o partilhar."
+            "value" : "As verificações automáticas não podem provar que uma apresentação é totalmente acessível. Verifique os itens assinalados, de preferência com um leitor de ecrã, e confirme que os gráficos fazem sentido sem cor."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corecturile automate nu pot dovedi că o prezentare respectă WCAG 2.2 AA. Textele alternative și titlurile neverificate sunt marcate pentru revizuire în fișier. Deschideți-l în PowerPoint sau Keynote pentru a le verifica înainte să-l partajați."
+            "value" : "Verificările automate nu pot dovedi că o prezentare este complet accesibilă. Verificați singur elementele marcate, ideal cu un cititor de ecran, și asigurați-vă că diagramele se înțeleg fără culoare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматические исправления не могут доказать, что презентация соответствует WCAG 2.2 AA. Непроверенные альтернативные тексты и заголовки помечены в файле для проверки. Откройте его в PowerPoint или Keynote и проверьте их, прежде чем делиться."
+            "value" : "Автоматические проверки не могут доказать, что презентация полностью доступна. Проверьте отмеченные элементы сами, лучше с экранным диктором, и убедитесь, что диаграммы понятны без цвета."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemôžu dokázať, že prezentácia spĺňa WCAG 2.2 AA. Neskontrolované alternatívne texty a nadpisy sú v súbore označené na kontrolu. Pred zdieľaním ho otvorte v PowerPointe alebo Keynote a skontrolujte ich."
+            "value" : "Automatické kontroly nemôžu dokázať, že je prezentácia plne prístupná. Označené položky skontrolujte sami, najlepšie čítačkou obrazovky, a overte, že grafy dávajú zmysel aj bez farby."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Samodejni popravki ne morejo dokazati, da predstavitev ustreza WCAG 2.2 AA. Nepreverjena nadomestna besedila in naslovi so v datoteki označeni za pregled. Preden jo delite, jo odprite v PowerPointu ali Keynotu in jih preverite."
+            "value" : "Samodejna preverjanja ne morejo dokazati, da je predstavitev povsem dostopna. Označene elemente preverite sami, najbolje z bralnikom zaslona, in se prepričajte, da so grafikoni razumljivi tudi brez barve."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation uppfyller WCAG 2.2 AA. Alternativtexter och rubriker som du inte har kontrollerat är markerade för granskning i filen. Öppna den i PowerPoint eller Keynote och kontrollera dem innan du delar den."
+            "value" : "Automatiska kontroller kan inte bevisa att en presentation är helt tillgänglig. Kontrollera markerade objekt själv, helst med en skärmläsare, och se till att diagram går att förstå utan färg."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA ข้อความแทนและชื่อเรื่องที่คุณยังไม่ได้ตรวจถูกทำเครื่องหมายให้ตรวจทานไว้ในไฟล์ โปรดเปิดใน PowerPoint หรือ Keynote เพื่อตรวจก่อนแชร์"
+            "value" : "การตรวจอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ โปรดตรวจรายการที่ทำเครื่องหมายไว้ด้วยตัวเอง ควรใช้โปรแกรมอ่านหน้าจอ และตรวจว่าแผนภูมิเข้าใจได้โดยไม่ต้องอาศัยสี"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatik düzeltmeler bir sununun WCAG 2.2 AA’yı karşıladığını kanıtlayamaz. Kontrol etmediğiniz alternatif metinler ve başlıklar dosyada incelenmek üzere işaretlidir. Paylaşmadan önce dosyayı PowerPoint veya Keynote’ta açıp bunları kontrol edin."
+            "value" : "Otomatik kontroller bir sununun tamamen erişilebilir olduğunu kanıtlayamaz. İşaretli öğeleri kendiniz kontrol edin, mümkünse bir ekran okuyucuyla, ve grafiklerin renk olmadan da anlaşıldığından emin olun."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматичні виправлення не можуть довести, що презентація відповідає WCAG 2.2 AA. Неперевірені альтернативні тексти й заголовки позначено у файлі для перевірки. Відкрийте його в PowerPoint або Keynote і перевірте їх, перш ніж ділитися."
+            "value" : "Автоматичні перевірки не можуть довести, що презентація повністю доступна. Перевірте позначені елементи самі, краще зі зчитувачем екрана, і переконайтеся, що діаграми зрозумілі без кольору."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sửa tự động không thể chứng minh bản trình bày đáp ứng WCAG 2.2 AA. Văn bản thay thế và tiêu đề bạn chưa kiểm tra được đánh dấu cần xem lại trong tệp. Hãy mở tệp trong PowerPoint hoặc Keynote để kiểm tra trước khi chia sẻ."
+            "value" : "Kiểm tra tự động không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận. Hãy tự kiểm tra các mục được đánh dấu, tốt nhất bằng trình đọc màn hình, và bảo đảm biểu đồ vẫn hiểu được khi không có màu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动修正无法证明演示文稿符合 WCAG 2.2 AA。你未检查的替代文字和标题已在文件中标记为待审阅。共享前，请在 PowerPoint 或 Keynote 中打开文件检查它们。"
+            "value" : "自动检查无法证明演示文稿完全无障碍。请自己检查已标记的项目，最好使用屏幕阅读器，并确认图表不依赖颜色也能看懂。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正無法證明簡報符合 WCAG 2.2 AA。你未檢查的替代文字和標題已在檔案中標記為待審閱。分享前，請在 PowerPoint 或 Keynote 中打開檔案檢查它們。"
+            "value" : "自動檢查無法證明簡報完全無障礙。請自己檢查已標記的項目，最好使用螢幕閱讀器，並確認圖表不依賴顏色也能看懂。"
           }
         }
       }
     },
-    "Automatic fixes cannot prove that a presentation meets WCAG 2.2 AA. Check the file with a screen reader before you share it." : {
+    "Automatic checks found nothing to change. They cannot prove the deck is fully accessible, so still check it with a screen reader." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. افحص الملف بقارئ شاشة قبل مشاركته."
+            "value" : "لم تجد الفحوصات التلقائية شيئًا لتغييره. لا يمكنها إثبات أن العرض متاح بالكامل، لذا افحصه بقارئ شاشة على أي حال."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les correccions automàtiques no poden demostrar que una presentació compleix les WCAG 2.2 AA. Comprova el fitxer amb un lector de pantalla abans de compartir-lo."
+            "value" : "Les comprovacions automàtiques no han trobat res per canviar. No poden demostrar que la presentació sigui totalment accessible, així que comprova-la igualment amb un lector de pantalla."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemohou prokázat, že prezentace splňuje WCAG 2.2 AA. Než soubor sdílíte, zkontrolujte ho čtečkou obrazovky."
+            "value" : "Automatické kontroly nenašly nic ke změně. Nemohou prokázat, že je prezentace plně přístupná, proto ji přesto zkontrolujte čtečkou obrazovky."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Gwiriwch y ffeil gyda darllenydd sgrin cyn ei rhannu."
+            "value" : "Ni ddaeth y gwiriadau awtomatig o hyd i ddim i’w newid. Ni allant brofi bod y cyflwyniad yn gwbl hygyrch, felly gwiriwch ef gyda darllenydd sgrin beth bynnag."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation opfylder WCAG 2.2 AA. Tjek filen med en skærmlæser, før du deler den."
+            "value" : "De automatiske kontroller fandt intet at ændre. De kan ikke bevise, at præsentationen er fuldt tilgængelig, så tjek den alligevel med en skærmlæser."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation WCAG 2.2 AA erfüllt. Prüfen Sie die Datei mit einem Bildschirmleser, bevor Sie sie weitergeben."
+            "value" : "Die automatischen Prüfungen haben nichts zu ändern gefunden. Sie können nicht beweisen, dass die Präsentation vollständig barrierefrei ist. Prüfen Sie sie deshalb trotzdem mit einem Bildschirmleser."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση πληροί τις WCAG 2.2 AA. Ελέγξτε το αρχείο με αναγνώστη οθόνης πριν το μοιραστείτε."
+            "value" : "Οι αυτόματοι έλεγχοι δεν βρήκαν τίποτα να αλλάξουν. Δεν μπορούν να αποδείξουν ότι η παρουσίαση είναι πλήρως προσβάσιμη, οπότε ελέγξτε την ούτως ή άλλως με αναγνώστη οθόνης."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las correcciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Comprueba el archivo con un lector de pantalla antes de compartirlo."
+            "value" : "Las comprobaciones automáticas no han encontrado nada que cambiar. No pueden demostrar que la presentación sea totalmente accesible, así que compruébala igualmente con un lector de pantalla."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys täyttää WCAG 2.2 AA:n. Tarkista tiedosto ruudunlukijalla ennen jakamista."
+            "value" : "Automaattiset tarkistukset eivät löytäneet muutettavaa. Ne eivät voi todistaa, että esitys on täysin saavutettava, joten tarkista se silti ruudunlukijalla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation respecte les WCAG 2.2 AA. Vérifiez le fichier avec un lecteur d’écran avant de le partager."
+            "value" : "Les vérifications automatiques n’ont rien trouvé à modifier. Elles ne peuvent pas prouver que la présentation est entièrement accessible : vérifiez-la tout de même avec un lecteur d’écran."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת עומדת ב־WCAG 2.2 AA. יש לבדוק את הקובץ עם קורא מסך לפני השיתוף."
+            "value" : "הבדיקות האוטומטיות לא מצאו מה לשנות. הן אינן יכולות להוכיח שהמצגת נגישה במלואה, לכן כדאי בכל זאת לבדוק אותה עם קורא מסך."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन WCAG 2.2 AA पूरा करता है। शेयर करने से पहले फ़ाइल को स्क्रीन रीडर से जाँचें।"
+            "value" : "ऑटोमैटिक जाँचों को बदलने लायक कुछ नहीं मिला। वे साबित नहीं कर सकतीं कि प्रेज़ेंटेशन पूरी तरह सुलभ है, इसलिए फिर भी इसे स्क्रीन रीडर से जाँचें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski ispravci ne mogu dokazati da prezentacija zadovoljava WCAG 2.2 AA. Prije dijeljenja provjerite datoteku čitačem zaslona."
+            "value" : "Automatske provjere nisu pronašle ništa za promjenu. Ne mogu dokazati da je prezentacija potpuno pristupačna, pa je ipak provjerite čitačem zaslona."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató megfelel a WCAG 2.2 AA-nak. Megosztás előtt ellenőrizze a fájlt képernyőolvasóval."
+            "value" : "Az automatikus ellenőrzések nem találtak módosítanivalót. Nem bizonyíthatják, hogy a bemutató teljesen akadálymentes, ezért ellenőrizze azért képernyőolvasóval."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi memenuhi WCAG 2.2 AA. Periksa file dengan pembaca layar sebelum dibagikan."
+            "value" : "Pemeriksaan otomatis tidak menemukan apa pun untuk diubah. Pemeriksaan ini tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel, jadi tetap periksa dengan pembaca layar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione soddisfa le WCAG 2.2 AA. Controlla il file con uno screen reader prima di condividerlo."
+            "value" : "I controlli automatici non hanno trovato nulla da cambiare. Non possono dimostrare che la presentazione sia del tutto accessibile, quindi controllala comunque con uno screen reader."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正では、プレゼンテーションがWCAG 2.2 AAを満たすことを証明できません。共有する前にスクリーンリーダーでファイルを確認してください。"
+            "value" : "自動チェックでは変更する点が見つかりませんでした。完全にアクセシブルであることは証明できないため、スクリーンリーダーでも確認してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "자동 수정으로는 프레젠테이션이 WCAG 2.2 AA를 충족함을 증명할 수 없습니다. 공유하기 전에 화면 읽기 프로그램으로 파일을 확인하십시오."
+            "value" : "자동 검사에서 바꿀 것을 찾지 못했습니다. 프레젠테이션이 완전히 접근 가능함을 증명할 수는 없으므로 화면 읽기 프로그램으로도 확인하십시오."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan memenuhi WCAG 2.2 AA. Semak fail dengan pembaca skrin sebelum anda berkongsi."
+            "value" : "Semakan automatik tidak menemui apa-apa untuk diubah. Semakan ini tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya, jadi semak juga dengan pembaca skrin."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon oppfyller WCAG 2.2 AA. Sjekk filen med en skjermleser før du deler den."
+            "value" : "De automatiske kontrollene fant ingenting å endre. De kan ikke bevise at presentasjonen er fullt tilgjengelig, så sjekk den likevel med en skjermleser."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie aan WCAG 2.2 AA voldoet. Controleer het bestand met een schermlezer voordat je het deelt."
+            "value" : "De automatische controles vonden niets om te wijzigen. Ze kunnen niet bewijzen dat de presentatie volledig toegankelijk is, dus controleer haar toch met een schermlezer."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja spełnia WCAG 2.2 AA. Sprawdź plik czytnikiem ekranu przed udostępnieniem."
+            "value" : "Automatyczne kontrole nie znalazły nic do zmiany. Nie mogą dowieść, że prezentacja jest w pełni dostępna, więc mimo to sprawdź ją czytnikiem ekranu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Correções automáticas não podem provar que uma apresentação atende às WCAG 2.2 AA. Confira o arquivo com um leitor de tela antes de compartilhar."
+            "value" : "As verificações automáticas não encontraram nada para mudar. Elas não podem provar que a apresentação é totalmente acessível, então confira-a mesmo assim com um leitor de tela."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As correções automáticas não podem provar que uma apresentação cumpre as WCAG 2.2 AA. Verifique o ficheiro com um leitor de ecrã antes de o partilhar."
+            "value" : "As verificações automáticas não encontraram nada para mudar. Não podem provar que a apresentação é totalmente acessível, por isso verifique-a na mesma com um leitor de ecrã."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corecturile automate nu pot dovedi că o prezentare respectă WCAG 2.2 AA. Verificați fișierul cu un cititor de ecran înainte să-l partajați."
+            "value" : "Verificările automate nu au găsit nimic de schimbat. Nu pot dovedi că prezentarea este complet accesibilă, așa că verificați-o totuși cu un cititor de ecran."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматические исправления не могут доказать, что презентация соответствует WCAG 2.2 AA. Проверьте файл с помощью экранного диктора, прежде чем делиться им."
+            "value" : "Автоматические проверки не нашли, что менять. Они не могут доказать, что презентация полностью доступна, поэтому всё же проверьте её с экранным диктором."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemôžu dokázať, že prezentácia spĺňa WCAG 2.2 AA. Pred zdieľaním súbor skontrolujte čítačkou obrazovky."
+            "value" : "Automatické kontroly nenašli nič na zmenu. Nemôžu dokázať, že je prezentácia plne prístupná, preto ju aj tak skontrolujte čítačkou obrazovky."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Samodejni popravki ne morejo dokazati, da predstavitev ustreza WCAG 2.2 AA. Preden datoteko delite, jo preverite z bralnikom zaslona."
+            "value" : "Samodejna preverjanja niso našla ničesar za spremembo. Ne morejo dokazati, da je predstavitev povsem dostopna, zato jo vseeno preverite z bralnikom zaslona."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation uppfyller WCAG 2.2 AA. Kontrollera filen med en skärmläsare innan du delar den."
+            "value" : "De automatiska kontrollerna hittade inget att ändra. De kan inte bevisa att presentationen är helt tillgänglig, så kontrollera den ändå med en skärmläsare."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA โปรดตรวจไฟล์ด้วยโปรแกรมอ่านหน้าจอก่อนแชร์"
+            "value" : "การตรวจอัตโนมัติไม่พบสิ่งที่ต้องเปลี่ยน แต่พิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ จึงควรตรวจด้วยโปรแกรมอ่านหน้าจออีกครั้ง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatik düzeltmeler bir sununun WCAG 2.2 AA’yı karşıladığını kanıtlayamaz. Paylaşmadan önce dosyayı bir ekran okuyucuyla kontrol edin."
+            "value" : "Otomatik kontroller değiştirilecek bir şey bulamadı. Sununun tamamen erişilebilir olduğunu kanıtlayamazlar, bu yüzden yine de bir ekran okuyucuyla kontrol edin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматичні виправлення не можуть довести, що презентація відповідає WCAG 2.2 AA. Перевірте файл за допомогою зчитувача екрана, перш ніж ділитися ним."
+            "value" : "Автоматичні перевірки не знайшли, що змінити. Вони не можуть довести, що презентація повністю доступна, тож усе ж перевірте її зі зчитувачем екрана."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sửa tự động không thể chứng minh bản trình bày đáp ứng WCAG 2.2 AA. Hãy kiểm tra tệp bằng trình đọc màn hình trước khi chia sẻ."
+            "value" : "Kiểm tra tự động không tìm thấy gì cần thay đổi. Chúng không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận, vì vậy vẫn nên kiểm tra bằng trình đọc màn hình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动修正无法证明演示文稿符合 WCAG 2.2 AA。共享前，请用屏幕阅读器检查文件。"
+            "value" : "自动检查没有发现需要修改的地方。它们无法证明演示文稿完全无障碍，所以仍请用屏幕阅读器检查。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正無法證明簡報符合 WCAG 2.2 AA。分享前，請用螢幕閱讀器檢查檔案。"
+            "value" : "自動檢查沒有發現需要修改的地方。它們無法證明簡報完全無障礙，所以仍請用螢幕閱讀器檢查。"
+          }
+        }
+      }
+    },
+    "Automatic fixes cannot prove that a presentation is fully accessible. Alt text and titles you have not checked are marked for review in the file. Open it in PowerPoint or Keynote to check them before you share it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي متاح بالكامل. النص البديل والعناوين التي لم تراجعها معلَّمة للمراجعة في الملف. افتحه في PowerPoint أو Keynote لمراجعتها قبل مشاركته."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les correccions automàtiques no poden demostrar que una presentació sigui totalment accessible. Els textos alternatius i els títols que no has revisat queden marcats per revisar al fitxer. Obre’l al PowerPoint o al Keynote per revisar-los abans de compartir-lo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické opravy nemohou prokázat, že je prezentace plně přístupná. Nezkontrolované alternativní texty a nadpisy jsou v souboru označené ke kontrole. Než ho sdílíte, otevřete ho v PowerPointu nebo Keynote a zkontrolujte je."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn gwbl hygyrch. Mae testun amgen a theitlau nad ydych wedi’u gwirio wedi’u marcio i’w hadolygu yn y ffeil. Agorwch hi yn PowerPoint neu Keynote i’w gwirio cyn ei rhannu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation er fuldt tilgængelig. Alternative tekster og titler, som du ikke har tjekket, er markeret til gennemgang i filen. Åbn den i PowerPoint eller Keynote, og tjek dem, før du deler den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation vollständig barrierefrei ist. Nicht geprüfte Alternativtexte und Titel sind in der Datei zur Prüfung markiert. Öffnen Sie sie in PowerPoint oder Keynote, um sie zu prüfen, bevor Sie sie weitergeben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση είναι πλήρως προσβάσιμη. Τα εναλλακτικά κείμενα και οι τίτλοι που δεν ελέγξατε έχουν επισημανθεί για έλεγχο στο αρχείο. Ανοίξτε το στο PowerPoint ή στο Keynote για να τα ελέγξετε πριν το μοιραστείτε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las correcciones automáticas no pueden demostrar que una presentación sea totalmente accesible. Los textos alternativos y títulos que no has revisado quedan marcados para revisión en el archivo. Ábrelo en PowerPoint o Keynote para revisarlos antes de compartirlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys on täysin saavutettava. Tarkistamattomat vaihtoehtoiset tekstit ja otsikot on merkitty tiedostoon tarkistettaviksi. Avaa se PowerPointissa tai Keynotessa ja tarkista ne ennen jakamista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation est entièrement accessible. Les textes alternatifs et titres que vous n’avez pas vérifiés sont signalés à vérifier dans le fichier. Ouvrez-le dans PowerPoint ou Keynote pour les vérifier avant de le partager."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת נגישה במלואה. טקסט חלופי וכותרות שלא נבדקו מסומנים לבדיקה בקובץ. יש לפתוח אותו ב־PowerPoint או ב־Keynote ולבדוק אותם לפני השיתוף."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन पूरी तरह सुलभ है। जो वैकल्पिक टेक्स्ट और शीर्षक आपने नहीं जाँचे, वे फ़ाइल में समीक्षा के लिए चिह्नित हैं। शेयर करने से पहले फ़ाइल को PowerPoint या Keynote में खोलकर उन्हें जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna. Neprovjereni zamjenski tekstovi i naslovi označeni su u datoteci za pregled. Prije dijeljenja otvorite je u PowerPointu ili Keynoteu i provjerite ih."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató teljesen akadálymentes. A nem ellenőrzött helyettesítő szövegek és címek ellenőrzésre jelölve vannak a fájlban. Megosztás előtt nyissa meg PowerPointban vagy Keynote-ban, és ellenőrizze őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel. Teks alternatif dan judul yang belum Anda periksa ditandai untuk ditinjau di dalam file. Buka di PowerPoint atau Keynote untuk memeriksanya sebelum dibagikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione sia del tutto accessibile. I testi alternativi e i titoli che non hai controllato sono segnalati da rivedere nel file. Aprilo in PowerPoint o Keynote per controllarli prima di condividerlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動修正では、プレゼンテーションが完全にアクセシブルであることを証明できません。確認していない代替テキストとタイトルは、ファイル内で要確認として印が付いています。共有する前にPowerPointかKeynoteで開いて確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동 수정으로는 프레젠테이션이 완전히 접근 가능함을 증명할 수 없습니다. 확인하지 않은 대체 텍스트와 제목은 파일에 검토 대상으로 표시되어 있습니다. 공유하기 전에 PowerPoint나 Keynote에서 열어 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Teks alternatif dan tajuk yang belum anda semak ditanda untuk semakan dalam fail. Bukanya dalam PowerPoint atau Keynote untuk menyemaknya sebelum anda berkongsi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon er fullt tilgjengelig. Alternative tekster og titler du ikke har sjekket, er merket for gjennomgang i filen. Åpne den i PowerPoint eller Keynote og sjekk dem før du deler den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie volledig toegankelijk is. Alt-teksten en titels die je niet hebt gecontroleerd, zijn in het bestand gemarkeerd voor controle. Open het in PowerPoint of Keynote om ze te controleren voordat je het deelt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja jest w pełni dostępna. Niesprawdzone teksty alternatywne i tytuły są oznaczone w pliku do przeglądu. Otwórz go w PowerPoint lub Keynote i sprawdź je przed udostępnieniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Correções automáticas não podem provar que uma apresentação é totalmente acessível. Textos alternativos e títulos que você não conferiu ficam marcados para revisão no arquivo. Abra-o no PowerPoint ou Keynote para conferi-los antes de compartilhar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As correções automáticas não podem provar que uma apresentação é totalmente acessível. Os textos alternativos e títulos que não verificou ficam marcados para revisão no ficheiro. Abra-o no PowerPoint ou Keynote para os verificar antes de o partilhar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corecturile automate nu pot dovedi că o prezentare este complet accesibilă. Textele alternative și titlurile neverificate sunt marcate pentru revizuire în fișier. Deschideți-l în PowerPoint sau Keynote pentru a le verifica înainte să-l partajați."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматические исправления не могут доказать, что презентация полностью доступна. Непроверенные альтернативные тексты и заголовки помечены в файле для проверки. Откройте его в PowerPoint или Keynote и проверьте их, прежде чем делиться."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické opravy nemôžu dokázať, že je prezentácia plne prístupná. Neskontrolované alternatívne texty a nadpisy sú v súbore označené na kontrolu. Pred zdieľaním ho otvorte v PowerPointe alebo Keynote a skontrolujte ich."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samodejni popravki ne morejo dokazati, da je predstavitev povsem dostopna. Nepreverjena nadomestna besedila in naslovi so v datoteki označeni za pregled. Preden jo delite, jo odprite v PowerPointu ali Keynotu in jih preverite."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation är helt tillgänglig. Alternativtexter och rubriker som du inte har kontrollerat är markerade för granskning i filen. Öppna den i PowerPoint eller Keynote och kontrollera dem innan du delar den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ ข้อความแทนและชื่อเรื่องที่คุณยังไม่ได้ตรวจถูกทำเครื่องหมายให้ตรวจทานไว้ในไฟล์ โปรดเปิดใน PowerPoint หรือ Keynote เพื่อตรวจก่อนแชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatik düzeltmeler bir sununun tamamen erişilebilir olduğunu kanıtlayamaz. Kontrol etmediğiniz alternatif metinler ve başlıklar dosyada incelenmek üzere işaretlidir. Paylaşmadan önce dosyayı PowerPoint veya Keynote’ta açıp bunları kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичні виправлення не можуть довести, що презентація повністю доступна. Неперевірені альтернативні тексти й заголовки позначено у файлі для перевірки. Відкрийте його в PowerPoint або Keynote і перевірте їх, перш ніж ділитися."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sửa tự động không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận. Văn bản thay thế và tiêu đề bạn chưa kiểm tra được đánh dấu cần xem lại trong tệp. Hãy mở tệp trong PowerPoint hoặc Keynote để kiểm tra trước khi chia sẻ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动修正无法证明演示文稿完全无障碍。你未检查的替代文字和标题已在文件中标记为待审阅。共享前，请在 PowerPoint 或 Keynote 中打开文件检查它们。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動修正無法證明簡報完全無障礙。你未檢查的替代文字和標題已在檔案中標記為待審閱。分享前，請在 PowerPoint 或 Keynote 中打開檔案檢查它們。"
+          }
+        }
+      }
+    },
+    "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي متاح بالكامل. افحص الملف بقارئ شاشة قبل مشاركته."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les correccions automàtiques no poden demostrar que una presentació sigui totalment accessible. Comprova el fitxer amb un lector de pantalla abans de compartir-lo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické opravy nemohou prokázat, že je prezentace plně přístupná. Než soubor sdílíte, zkontrolujte ho čtečkou obrazovky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn gwbl hygyrch. Gwiriwch y ffeil gyda darllenydd sgrin cyn ei rhannu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation er fuldt tilgængelig. Tjek filen med en skærmlæser, før du deler den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation vollständig barrierefrei ist. Prüfen Sie die Datei mit einem Bildschirmleser, bevor Sie sie weitergeben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση είναι πλήρως προσβάσιμη. Ελέγξτε το αρχείο με αναγνώστη οθόνης πριν το μοιραστείτε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las correcciones automáticas no pueden demostrar que una presentación sea totalmente accesible. Comprueba el archivo con un lector de pantalla antes de compartirlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys on täysin saavutettava. Tarkista tiedosto ruudunlukijalla ennen jakamista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation est entièrement accessible. Vérifiez le fichier avec un lecteur d’écran avant de le partager."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת נגישה במלואה. יש לבדוק את הקובץ עם קורא מסך לפני השיתוף."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन पूरी तरह सुलभ है। शेयर करने से पहले फ़ाइल को स्क्रीन रीडर से जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna. Prije dijeljenja provjerite datoteku čitačem zaslona."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató teljesen akadálymentes. Megosztás előtt ellenőrizze a fájlt képernyőolvasóval."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel. Periksa file dengan pembaca layar sebelum dibagikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione sia del tutto accessibile. Controlla il file con uno screen reader prima di condividerlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動修正では、プレゼンテーションが完全にアクセシブルであることを証明できません。共有する前にスクリーンリーダーでファイルを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동 수정으로는 프레젠테이션이 완전히 접근 가능함을 증명할 수 없습니다. 공유하기 전에 화면 읽기 프로그램으로 파일을 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Semak fail dengan pembaca skrin sebelum anda berkongsi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon er fullt tilgjengelig. Sjekk filen med en skjermleser før du deler den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie volledig toegankelijk is. Controleer het bestand met een schermlezer voordat je het deelt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja jest w pełni dostępna. Sprawdź plik czytnikiem ekranu przed udostępnieniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Correções automáticas não podem provar que uma apresentação é totalmente acessível. Confira o arquivo com um leitor de tela antes de compartilhar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As correções automáticas não podem provar que uma apresentação é totalmente acessível. Verifique o ficheiro com um leitor de ecrã antes de o partilhar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corecturile automate nu pot dovedi că o prezentare este complet accesibilă. Verificați fișierul cu un cititor de ecran înainte să-l partajați."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматические исправления не могут доказать, что презентация полностью доступна. Проверьте файл с помощью экранного диктора, прежде чем делиться им."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické opravy nemôžu dokázať, že je prezentácia plne prístupná. Pred zdieľaním súbor skontrolujte čítačkou obrazovky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samodejni popravki ne morejo dokazati, da je predstavitev povsem dostopna. Preden datoteko delite, jo preverite z bralnikom zaslona."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation är helt tillgänglig. Kontrollera filen med en skärmläsare innan du delar den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ โปรดตรวจไฟล์ด้วยโปรแกรมอ่านหน้าจอก่อนแชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatik düzeltmeler bir sununun tamamen erişilebilir olduğunu kanıtlayamaz. Paylaşmadan önce dosyayı bir ekran okuyucuyla kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичні виправлення не можуть довести, що презентація повністю доступна. Перевірте файл за допомогою зчитувача екрана, перш ніж ділитися ним."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sửa tự động không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận. Hãy kiểm tra tệp bằng trình đọc màn hình trước khi chia sẻ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动修正无法证明演示文稿完全无障碍。共享前，请用屏幕阅读器检查文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動修正無法證明簡報完全無障礙。分享前，請用螢幕閱讀器檢查檔案。"
           }
         }
       }
@@ -16704,216 +17560,216 @@
         }
       }
     },
-    "Fails WCAG 2.2 AA" : {
+    "Full accessibility needs every applicable check. If you turn a check off, the export report says so." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يستوفي WCAG 2.2 AA"
+            "value" : "تتطلب إتاحة الوصول الكاملة كل فحص ينطبق. إذا أوقفت فحصًا، يذكر ذلك تقرير التصدير."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No compleix les WCAG 2.2 AA"
+            "value" : "L’accessibilitat completa necessita totes les comprovacions aplicables. Si en desactives una, l’informe d’exportació ho indica."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nesplňuje WCAG 2.2 AA"
+            "value" : "Plná přístupnost vyžaduje každou použitelnou kontrolu. Pokud kontrolu vypnete, uvede to zpráva z exportu."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn methu WCAG 2.2 AA"
+            "value" : "Mae hygyrchedd llawn angen pob gwiriad perthnasol. Os byddwch yn diffodd gwiriad, mae’r adroddiad allforio yn dweud hynny."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opfylder ikke WCAG 2.2 AA"
+            "value" : "Fuld tilgængelighed kræver hver relevant kontrol. Hvis du slår en kontrol fra, står det i eksportrapporten."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verfehlt WCAG 2.2 AA"
+            "value" : "Vollständige Barrierefreiheit erfordert jede zutreffende Prüfung. Wenn Sie eine Prüfung deaktivieren, steht das im Exportbericht."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Δεν πληροί τις WCAG 2.2 AA"
+            "value" : "Η πλήρης προσβασιμότητα απαιτεί κάθε σχετικό έλεγχο. Αν απενεργοποιήσετε έναν έλεγχο, η αναφορά εξαγωγής το αναφέρει."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No cumple las WCAG 2.2 AA"
+            "value" : "La accesibilidad completa necesita todas las comprobaciones aplicables. Si desactivas una, el informe de exportación lo indica."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ei täytä WCAG 2.2 AA:ta"
+            "value" : "Täysi saavutettavuus vaatii jokaisen soveltuvan tarkistuksen. Jos poistat tarkistuksen käytöstä, vientiraportti kertoo sen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non conforme aux WCAG 2.2 AA"
+            "value" : "L’accessibilité complète exige toutes les vérifications applicables. Si vous désactivez une vérification, le rapport d’exportation l’indique."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "אינו עומד ב־WCAG 2.2 AA"
+            "value" : "נגישות מלאה דורשת כל בדיקה רלוונטית. אם בדיקה מושבתת, דוח הייצוא מציין זאת."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA पूरा नहीं करता"
+            "value" : "पूरी सुलभता के लिए हर लागू जाँच ज़रूरी है। अगर आप कोई जाँच बंद करते हैं, तो एक्सपोर्ट रिपोर्ट में यह लिखा जाता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ne zadovoljava WCAG 2.2 AA"
+            "value" : "Potpuna pristupačnost traži svaku primjenjivu provjeru. Ako isključite provjeru, izvješće o izvozu to navodi."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nem felel meg a WCAG 2.2 AA-nak"
+            "value" : "A teljes akadálymentességhez minden vonatkozó ellenőrzés kell. Ha kikapcsol egy ellenőrzést, az exportjelentés jelzi."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak memenuhi WCAG 2.2 AA"
+            "value" : "Aksesibilitas penuh memerlukan setiap pemeriksaan yang berlaku. Jika Anda menonaktifkan pemeriksaan, laporan ekspor menyebutkannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non soddisfa le WCAG 2.2 AA"
+            "value" : "L’accessibilità completa richiede ogni controllo applicabile. Se disattivi un controllo, il report di esportazione lo indica."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA不適合"
+            "value" : "完全なアクセシビリティには、該当するすべてのチェックが必要です。チェックをオフにすると、書き出しレポートにそのことが記載されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA 미충족"
+            "value" : "완전한 접근성에는 해당하는 모든 검사가 필요합니다. 검사를 끄면 내보내기 보고서에 표시됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak memenuhi WCAG 2.2 AA"
+            "value" : "Kebolehcapaian penuh memerlukan setiap semakan yang berkaitan. Jika anda mematikan semakan, laporan eksport menyatakannya."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oppfyller ikke WCAG 2.2 AA"
+            "value" : "Full tilgjengelighet krever hver relevante kontroll. Hvis du slår av en kontroll, står det i eksportrapporten."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voldoet niet aan WCAG 2.2 AA"
+            "value" : "Volledige toegankelijkheid vraagt elke toepasselijke controle. Als je een controle uitzet, staat dat in het exportrapport."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie spełnia WCAG 2.2 AA"
+            "value" : "Pełna dostępność wymaga każdej mającej zastosowanie kontroli. Jeśli wyłączysz kontrolę, raport eksportu to odnotuje."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não atende às WCAG 2.2 AA"
+            "value" : "A acessibilidade completa exige todas as verificações aplicáveis. Se você desativar uma, o relatório de exportação informa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não cumpre as WCAG 2.2 AA"
+            "value" : "A acessibilidade total exige todas as verificações aplicáveis. Se desativar uma, o relatório de exportação indica-o."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nu respectă WCAG 2.2 AA"
+            "value" : "Accesibilitatea completă cere fiecare verificare aplicabilă. Dacă dezactivați o verificare, raportul de export o menționează."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Не соответствует WCAG 2.2 AA"
+            "value" : "Полная доступность требует всех применимых проверок. Если отключить проверку, это будет указано в отчёте об экспорте."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nespĺňa WCAG 2.2 AA"
+            "value" : "Plná prístupnosť vyžaduje každú použiteľnú kontrolu. Ak kontrolu vypnete, uvedie to správa z exportu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ne ustreza WCAG 2.2 AA"
+            "value" : "Popolna dostopnost zahteva vsako ustrezno preverjanje. Če preverjanje izklopite, to navede poročilo o izvozu."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uppfyller inte WCAG 2.2 AA"
+            "value" : "Full tillgänglighet kräver varje tillämplig kontroll. Om du stänger av en kontroll anger exportrapporten det."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ไม่เป็นไปตาม WCAG 2.2 AA"
+            "value" : "การเข้าถึงได้อย่างสมบูรณ์ต้องผ่านการตรวจทุกรายการที่เกี่ยวข้อง หากคุณปิดการตรวจ รายงานการส่งออกจะระบุไว้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WCAG 2.2 AA’yı karşılamıyor"
+            "value" : "Tam erişilebilirlik, geçerli her kontrolü gerektirir. Bir kontrolü kapatırsanız dışa aktarma raporu bunu belirtir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Не відповідає WCAG 2.2 AA"
+            "value" : "Повна доступність потребує всіх застосовних перевірок. Якщо вимкнути перевірку, це буде зазначено у звіті про експорт."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Không đáp ứng WCAG 2.2 AA"
+            "value" : "Khả năng tiếp cận đầy đủ cần mọi kiểm tra áp dụng. Nếu bạn tắt một kiểm tra, báo cáo xuất sẽ ghi lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不符合 WCAG 2.2 AA"
+            "value" : "完全无障碍需要所有适用的检查。如果关闭某项检查，导出报告会注明。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不符合 WCAG 2.2 AA"
+            "value" : "完全無障礙需要所有適用的檢查。如果關閉某項檢查，輸出報告會註明。"
           }
         }
       }
@@ -27190,216 +28046,430 @@
         }
       }
     },
-    "This deck does not yet meet WCAG 2.2 AA. Slides with issues: %lld of %lld. Nothing has been changed yet." : {
+    "These changes go beyond accessibility requirements. They follow published guidance, and each one can be turned off." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا العرض لا يستوفي WCAG 2.2 AA بعد. الشرائح التي فيها مشكلات: %lld من %lld. لم يتغير شيء بعد."
+            "value" : "تتجاوز هذه التغييرات متطلبات إتاحة الوصول. وهي تتبع إرشادات منشورة، ويمكن إيقاف كل منها."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aquesta presentació encara no compleix les WCAG 2.2 AA. Diapositives amb problemes: %lld de %lld. Encara no s’ha canviat res."
+            "value" : "Aquests canvis van més enllà dels requisits d’accessibilitat. Segueixen pautes publicades i cadascun es pot desactivar."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tato prezentace zatím nesplňuje WCAG 2.2 AA. Snímky s problémy: %lld z %lld. Zatím se nic nezměnilo."
+            "value" : "Tyto změny jdou nad rámec požadavků na přístupnost. Vycházejí ze zveřejněných doporučení a každou lze vypnout."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nid yw’r cyflwyniad hwn yn bodloni WCAG 2.2 AA eto. Sleidiau â phroblemau: %lld o %lld. Does dim wedi newid eto."
+            "value" : "Mae’r newidiadau hyn yn mynd y tu hwnt i ofynion hygyrchedd. Maen nhw’n dilyn canllawiau cyhoeddedig, a gellir diffodd pob un."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Denne præsentation opfylder endnu ikke WCAG 2.2 AA. Dias med problemer: %lld af %lld. Intet er ændret endnu."
+            "value" : "Disse ændringer går ud over kravene til tilgængelighed. De følger offentliggjorte retningslinjer, og hver kan slås fra."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Präsentation erfüllt WCAG 2.2 AA noch nicht. Folien mit Problemen: %lld von %lld. Noch wurde nichts geändert."
+            "value" : "Diese Änderungen gehen über die Anforderungen an Barrierefreiheit hinaus. Sie folgen veröffentlichten Leitlinien und lassen sich einzeln deaktivieren."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αυτή η παρουσίαση δεν πληροί ακόμη τις WCAG 2.2 AA. Διαφάνειες με προβλήματα: %lld από %lld. Δεν έχει αλλάξει τίποτα ακόμη."
+            "value" : "Αυτές οι αλλαγές ξεπερνούν τις απαιτήσεις προσβασιμότητας. Ακολουθούν δημοσιευμένες οδηγίες και η καθεμία μπορεί να απενεργοποιηθεί."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta presentación aún no cumple las WCAG 2.2 AA. Diapositivas con problemas: %lld de %lld. Todavía no se ha cambiado nada."
+            "value" : "Estos cambios van más allá de los requisitos de accesibilidad. Siguen pautas publicadas y cada uno se puede desactivar."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tämä esitys ei vielä täytä WCAG 2.2 AA:ta. Diat, joissa on ongelmia: %lld/%lld. Mitään ei ole vielä muutettu."
+            "value" : "Nämä muutokset menevät saavutettavuusvaatimuksia pidemmälle. Ne perustuvat julkaistuihin ohjeisiin, ja jokaisen voi poistaa käytöstä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette présentation ne respecte pas encore les WCAG 2.2 AA. Diapositives avec des problèmes : %lld sur %lld. Rien n’a encore été modifié."
+            "value" : "Ces modifications vont au-delà des exigences d’accessibilité. Elles suivent des recommandations publiées, et chacune peut être désactivée."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "המצגת עדיין אינה עומדת ב־WCAG 2.2 AA. שקופיות עם בעיות: %lld מתוך %lld. עדיין לא שונה דבר."
+            "value" : "השינויים האלה חורגים מדרישות הנגישות. הם מבוססים על הנחיות שפורסמו, ואפשר להשבית כל אחד מהם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह प्रेज़ेंटेशन अभी WCAG 2.2 AA पूरा नहीं करता। समस्या वाली स्लाइड: %lld (कुल %lld में से)। अभी कुछ नहीं बदला गया।"
+            "value" : "ये बदलाव सुलभता की ज़रूरतों से आगे जाते हैं। ये प्रकाशित मार्गदर्शन पर आधारित हैं, और हर एक को बंद किया जा सकता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ova prezentacija još ne zadovoljava WCAG 2.2 AA. Slajdovi s problemima: %lld od %lld. Još ništa nije promijenjeno."
+            "value" : "Ove promjene nadilaze zahtjeve pristupačnosti. Slijede objavljene smjernice i svaku je moguće isključiti."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ez a bemutató még nem felel meg a WCAG 2.2 AA-nak. Problémás diák: %lld / %lld. Még semmi sem változott."
+            "value" : "Ezek a módosítások túlmennek az akadálymentességi követelményeken. Közzétett irányelveket követnek, és mindegyik kikapcsolható."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Presentasi ini belum memenuhi WCAG 2.2 AA. Slide bermasalah: %lld dari %lld. Belum ada yang diubah."
+            "value" : "Perubahan ini melampaui persyaratan aksesibilitas. Perubahan mengikuti panduan yang dipublikasikan, dan masing-masing dapat dinonaktifkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa presentazione non soddisfa ancora le WCAG 2.2 AA. Slide con problemi: %lld su %lld. Non è stato ancora modificato nulla."
+            "value" : "Queste modifiche vanno oltre i requisiti di accessibilità. Seguono linee guida pubblicate e ognuna si può disattivare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このプレゼンテーションはまだWCAG 2.2 AAを満たしていません。問題のあるスライド: %lld（全 %lld 枚中）。まだ何も変更していません。"
+            "value" : "これらの変更はアクセシビリティの要件を超えるものです。公開されたガイダンスに基づいており、個別にオフにできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "이 프레젠테이션은 아직 WCAG 2.2 AA를 충족하지 않습니다. 문제가 있는 슬라이드: %lld개(전체 %lld개 중). 아직 아무것도 변경하지 않았습니다."
+            "value" : "이 변경은 접근성 요건을 넘어섭니다. 공개된 지침을 따르며, 각각 끌 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembentangan ini belum memenuhi WCAG 2.2 AA. Slaid dengan isu: %lld daripada %lld. Belum ada apa-apa diubah."
+            "value" : "Perubahan ini melangkaui keperluan kebolehcapaian. Ia mengikut panduan yang diterbitkan, dan setiap satu boleh dimatikan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Denne presentasjonen oppfyller ikke WCAG 2.2 AA ennå. Lysbilder med problemer: %lld av %lld. Ingenting er endret ennå."
+            "value" : "Disse endringene går lenger enn kravene til tilgjengelighet. De følger publiserte retningslinjer, og hver kan slås av."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deze presentatie voldoet nog niet aan WCAG 2.2 AA. Dia’s met problemen: %lld van %lld. Er is nog niets gewijzigd."
+            "value" : "Deze wijzigingen gaan verder dan de toegankelijkheidseisen. Ze volgen gepubliceerde richtlijnen en je kunt ze elk uitzetten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta prezentacja nie spełnia jeszcze WCAG 2.2 AA. Slajdy z problemami: %lld z %lld. Na razie nic nie zmieniono."
+            "value" : "Te zmiany wykraczają poza wymagania dostępności. Opierają się na opublikowanych wytycznych i każdą można wyłączyć."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta apresentação ainda não atende às WCAG 2.2 AA. Slides com problemas: %lld de %lld. Nada foi alterado ainda."
+            "value" : "Estas alterações vão além dos requisitos de acessibilidade. Seguem orientações publicadas, e cada uma pode ser desativada."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta apresentação ainda não cumpre as WCAG 2.2 AA. Diapositivos com problemas: %lld de %lld. Ainda nada foi alterado."
+            "value" : "Estas alterações vão além dos requisitos de acessibilidade. Seguem orientações publicadas, e cada uma pode ser desativada."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Această prezentare nu respectă încă WCAG 2.2 AA. Diapozitive cu probleme: %lld din %lld. Încă nu s-a modificat nimic."
+            "value" : "Aceste modificări depășesc cerințele de accesibilitate. Urmează îndrumări publicate și fiecare poate fi dezactivată."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Презентация пока не соответствует WCAG 2.2 AA. Слайды с проблемами: %lld из %lld. Пока ничего не изменено."
+            "value" : "Эти изменения выходят за рамки требований доступности. Они основаны на опубликованных рекомендациях, и каждое можно отключить."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Táto prezentácia zatiaľ nespĺňa WCAG 2.2 AA. Snímky s problémami: %lld z %lld. Zatiaľ sa nič nezmenilo."
+            "value" : "Tieto zmeny idú nad rámec požiadaviek na prístupnosť. Vychádzajú zo zverejnených odporúčaní a každú možno vypnúť."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta predstavitev še ne ustreza WCAG 2.2 AA. Diapozitivi s težavami: %lld od %lld. Zaenkrat ni bilo nič spremenjeno."
+            "value" : "Te spremembe presegajo zahteve dostopnosti. Sledijo objavljenim smernicam in vsako je mogoče izklopiti."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Presentationen uppfyller inte WCAG 2.2 AA än. Bilder med problem: %lld av %lld. Inget har ändrats än."
+            "value" : "De här ändringarna går längre än tillgänglighetskraven. De följer publicerade riktlinjer, och var och en kan stängas av."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "งานนำเสนอนี้ยังไม่เป็นไปตาม WCAG 2.2 AA สไลด์ที่มีปัญหา: %lld จาก %lld ยังไม่มีการเปลี่ยนแปลงใด"
+            "value" : "การเปลี่ยนแปลงเหล่านี้เกินกว่าข้อกำหนดด้านการช่วยการเข้าถึง โดยอิงตามแนวทางที่เผยแพร่ และปิดได้ทีละรายการ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu sunu henüz WCAG 2.2 AA’yı karşılamıyor. Sorunlu slaytlar: %lld / %lld. Henüz hiçbir şey değiştirilmedi."
+            "value" : "Bu değişiklikler erişilebilirlik gerekliliklerinin ötesine geçer. Yayımlanmış yönergelere dayanır ve her biri kapatılabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ця презентація ще не відповідає WCAG 2.2 AA. Слайди з проблемами: %lld з %lld. Поки нічого не змінено."
+            "value" : "Ці зміни виходять за межі вимог доступності. Вони ґрунтуються на опублікованих рекомендаціях, і кожну можна вимкнути."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bản trình bày này chưa đáp ứng WCAG 2.2 AA. Trang chiếu có vấn đề: %lld trên %lld. Chưa có gì bị thay đổi."
+            "value" : "Những thay đổi này vượt ra ngoài yêu cầu trợ năng. Chúng theo hướng dẫn đã công bố, và có thể tắt từng cái."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此演示文稿尚不符合 WCAG 2.2 AA。有问题的幻灯片：%lld（共 %lld 张）。尚未做任何修改。"
+            "value" : "这些修改超出了无障碍要求。它们遵循已发布的指南，每一项都可以关闭。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此簡報尚不符合 WCAG 2.2 AA。有問題的投影片：%lld（共 %lld 張）。尚未做任何修改。"
+            "value" : "這些修改超出了無障礙要求。它們遵循已發佈的指南，每一項都可以關閉。"
+          }
+        }
+      }
+    },
+    "This deck is not yet fully accessible. Slides with issues: %lld of %lld. Nothing has been changed yet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا العرض ليس متاحًا بالكامل بعد. الشرائح التي فيها مشكلات: %lld من %lld. لم يتغير شيء بعد."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aquesta presentació encara no és totalment accessible. Diapositives amb problemes: %lld de %lld. Encara no s’ha canviat res."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato prezentace zatím není plně přístupná. Snímky s problémy: %lld z %lld. Zatím se nic nezměnilo."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nid yw’r cyflwyniad hwn yn gwbl hygyrch eto. Sleidiau â phroblemau: %lld o %lld. Does dim wedi newid eto."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne præsentation er endnu ikke fuldt tilgængelig. Dias med problemer: %lld af %lld. Intet er ændret endnu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Präsentation ist noch nicht vollständig barrierefrei. Folien mit Problemen: %lld von %lld. Noch wurde nichts geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτή η παρουσίαση δεν είναι ακόμη πλήρως προσβάσιμη. Διαφάνειες με προβλήματα: %lld από %lld. Δεν έχει αλλάξει τίποτα ακόμη."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta presentación aún no es totalmente accesible. Diapositivas con problemas: %lld de %lld. Todavía no se ha cambiado nada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tämä esitys ei ole vielä täysin saavutettava. Diat, joissa on ongelmia: %lld/%lld. Mitään ei ole vielä muutettu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette présentation n’est pas encore entièrement accessible. Diapositives avec des problèmes : %lld sur %lld. Rien n’a encore été modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המצגת עדיין אינה נגישה במלואה. שקופיות עם בעיות: %lld מתוך %lld. עדיין לא שונה דבר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह प्रेज़ेंटेशन अभी पूरी तरह सुलभ नहीं है। समस्या वाली स्लाइड: %lld (कुल %lld में से)। अभी कुछ नहीं बदला गया।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova prezentacija još nije potpuno pristupačna. Slajdovi s problemima: %lld od %lld. Još ništa nije promijenjeno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a bemutató még nem teljesen akadálymentes. Problémás diák: %lld / %lld. Még semmi sem változott."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentasi ini belum sepenuhnya aksesibel. Slide bermasalah: %lld dari %lld. Belum ada yang diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questa presentazione non è ancora del tutto accessibile. Slide con problemi: %lld su %lld. Non è stato ancora modificato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このプレゼンテーションはまだ完全にはアクセシブルではありません。問題のあるスライド: %lld（全 %lld 枚中）。まだ何も変更していません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 프레젠테이션은 아직 완전히 접근 가능하지 않습니다. 문제가 있는 슬라이드: %lld개(전체 %lld개 중). 아직 아무것도 변경하지 않았습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembentangan ini belum boleh diakses sepenuhnya. Slaid dengan isu: %lld daripada %lld. Belum ada apa-apa diubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne presentasjonen er ikke fullt tilgjengelig ennå. Lysbilder med problemer: %lld av %lld. Ingenting er endret ennå."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deze presentatie is nog niet volledig toegankelijk. Dia’s met problemen: %lld van %lld. Er is nog niets gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta prezentacja nie jest jeszcze w pełni dostępna. Slajdy z problemami: %lld z %lld. Na razie nic nie zmieniono."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta apresentação ainda não é totalmente acessível. Slides com problemas: %lld de %lld. Nada foi alterado ainda."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta apresentação ainda não é totalmente acessível. Diapositivos com problemas: %lld de %lld. Ainda nada foi alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această prezentare nu este încă complet accesibilă. Diapozitive cu probleme: %lld din %lld. Încă nu s-a modificat nimic."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Презентация пока не полностью доступна. Слайды с проблемами: %lld из %lld. Пока ничего не изменено."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto prezentácia zatiaľ nie je plne prístupná. Snímky s problémami: %lld z %lld. Zatiaľ sa nič nezmenilo."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta predstavitev še ni povsem dostopna. Diapozitivi s težavami: %lld od %lld. Zaenkrat ni bilo nič spremenjeno."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentationen är inte helt tillgänglig än. Bilder med problem: %lld av %lld. Inget har ändrats än."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "งานนำเสนอนี้ยังเข้าถึงได้ไม่สมบูรณ์ สไลด์ที่มีปัญหา: %lld จาก %lld ยังไม่มีการเปลี่ยนแปลงใด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu sunu henüz tamamen erişilebilir değil. Sorunlu slaytlar: %lld / %lld. Henüz hiçbir şey değiştirilmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця презентація ще не повністю доступна. Слайди з проблемами: %lld з %lld. Поки нічого не змінено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bản trình bày này chưa hoàn toàn dễ tiếp cận. Trang chiếu có vấn đề: %lld trên %lld. Chưa có gì bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此演示文稿尚未完全无障碍。有问题的幻灯片：%lld（共 %lld 张）。尚未做任何修改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此簡報尚未完全無障礙。有問題的投影片：%lld（共 %lld 張）。尚未做任何修改。"
           }
         }
       }
@@ -30182,434 +31252,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "依據 W3C 關於非網頁文件的 WCAG2ICT 指引套用於簡報。"
-          }
-        }
-      }
-    },
-    "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا يمكن للفحوصات التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. افحص العناصر المُعلَّمة بنفسك، ويُفضَّل باستخدام قارئ شاشة، وتأكد من أن المخططات مفهومة دون ألوان."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les comprovacions automàtiques no poden demostrar que una presentació compleix les WCAG 2.2 AA. Comprova tu mateix els elements marcats, idealment amb un lector de pantalla, i confirma que els gràfics s’entenen sense color."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatické kontroly nemohou prokázat, že prezentace splňuje WCAG 2.2 AA. Označené položky zkontrolujte sami, ideálně se čtečkou obrazovky, a ověřte, že grafy dávají smysl i bez barev."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ni all gwiriadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Gwiriwch yr eitemau sydd wedi’u nodi eich hun, gyda darllenydd sgrin yn ddelfrydol, a chadarnhewch fod siartiau’n gwneud synnwyr heb liw."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiske tjek kan ikke bevise, at en præsentation opfylder WCAG 2.2 AA. Tjek selv de markerede punkter, helst med en skærmlæser, og bekræft, at diagrammer giver mening uden farve."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatische Prüfungen können nicht nachweisen, dass eine Präsentation WCAG 2.2 AA erfüllt. Prüfen Sie markierte Punkte selbst, am besten mit einem Screenreader, und stellen Sie sicher, dass Diagramme auch ohne Farbe verständlich sind."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Οι αυτόματοι έλεγχοι δεν μπορούν να αποδείξουν ότι μια παρουσίαση πληροί τις WCAG 2.2 AA. Ελέγξτε μόνοι σας τα στοιχεία με σήμανση, ιδανικά με αναγνώστη οθόνης, και βεβαιωθείτε ότι τα γραφήματα είναι κατανοητά χωρίς χρώμα."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las comprobaciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Revisa tú los elementos marcados, a ser posible con un lector de pantalla, y confirma que los gráficos se entienden sin color."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automaattiset tarkistukset eivät voi todistaa, että esitys täyttää WCAG 2.2 AA -vaatimukset. Tarkista merkityt kohdat itse, mieluiten ruudunlukijalla, ja varmista, että kaaviot ovat ymmärrettäviä ilman värejä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les vérifications automatiques ne peuvent pas prouver qu’une présentation respecte les WCAG 2.2 AA. Vérifiez vous-même les éléments signalés, idéalement avec un lecteur d’écran, et assurez-vous que les graphiques se comprennent sans la couleur."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "בדיקות אוטומטיות אינן יכולות להוכיח שמצגת עומדת ב-WCAG 2.2 AA. יש לבדוק בעצמך את הפריטים המסומנים, רצוי עם קורא מסך, ולוודא שהתרשימים מובנים גם בלי צבע."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ऑटोमैटिक जाँचें यह साबित नहीं कर सकतीं कि कोई प्रेज़ेंटेशन WCAG 2.2 AA पूरा करता है। चिह्नित आइटम ख़ुद जाँचें, अच्छा हो कि स्क्रीन रीडर से, और पक्का करें कि चार्ट बिना रंग के भी समझ में आते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatske provjere ne mogu dokazati da prezentacija zadovoljava WCAG 2.2 AA. Sami provjerite označene stavke, po mogućnosti čitačem zaslona, i potvrdite da su grafikoni razumljivi i bez boja."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Az automatikus ellenőrzések nem tudják igazolni, hogy egy bemutató megfelel a WCAG 2.2 AA-nak. Ellenőrizze saját maga a megjelölt tételeket, lehetőleg képernyőolvasóval, és győződjön meg arról, hogy a diagramok szín nélkül is érthetők."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pemeriksaan otomatis tidak dapat membuktikan bahwa presentasi memenuhi WCAG 2.2 AA. Periksa sendiri item yang ditandai, sebaiknya dengan pembaca layar, dan pastikan grafik tetap dapat dipahami tanpa warna."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I controlli automatici non possono dimostrare che una presentazione soddisfi le WCAG 2.2 AA. Controlla tu gli elementi segnalati, idealmente con un lettore di schermo, e verifica che i grafici abbiano senso anche senza colore."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自動チェックでは、プレゼンテーションが WCAG 2.2 AA を満たすことを証明できません。指摘された項目は、できればスクリーンリーダーを使ってご自身で確認し、グラフが色なしでも理解できることを確かめてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "자동 검사로는 프레젠테이션이 WCAG 2.2 AA를 충족한다고 증명할 수 없습니다. 표시된 항목을 가능하면 화면 읽기 프로그램으로 직접 확인하고, 차트가 색 없이도 이해되는지 확인하십시오."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Semakan automatik tidak dapat membuktikan bahawa persembahan memenuhi WCAG 2.2 AA. Semak sendiri item yang ditanda, sebaik-baiknya dengan pembaca skrin, dan pastikan carta difahami tanpa warna."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiske kontroller kan ikke bevise at en presentasjon oppfyller WCAG 2.2 AA. Sjekk merkede punkter selv, helst med en skjermleser, og bekreft at diagrammer gir mening uten farge."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatische controles kunnen niet bewijzen dat een presentatie aan WCAG 2.2 AA voldoet. Controleer gemarkeerde onderdelen zelf, liefst met een schermlezer, en ga na of grafieken ook zonder kleur te begrijpen zijn."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatyczne testy nie mogą dowieść, że prezentacja spełnia WCAG 2.2 AA. Sprawdź oznaczone pozycje samodzielnie, najlepiej z czytnikiem ekranu, i upewnij się, że wykresy są zrozumiałe bez kolorów."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificações automáticas não podem provar que uma apresentação atende às WCAG 2.2 AA. Verifique você mesmo os itens sinalizados, de preferência com um leitor de tela, e confirme que os gráficos fazem sentido sem cor."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificações automáticas não podem provar que uma apresentação cumpre as WCAG 2.2 AA. Verifique por si próprio os itens assinalados, de preferência com um leitor de ecrã, e confirme que os gráficos fazem sentido sem cor."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificările automate nu pot dovedi că o prezentare îndeplinește WCAG 2.2 AA. Verificați singur elementele marcate, ideal cu un cititor de ecran, și confirmați că diagramele au sens și fără culori."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Автоматические проверки не могут доказать, что презентация соответствует WCAG 2.2 AA. Проверьте отмеченные пункты сами, желательно с программой чтения с экрана, и убедитесь, что диаграммы понятны без цвета."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatické kontroly nedokážu preukázať, že prezentácia spĺňa WCAG 2.2 AA. Označené položky skontrolujte sami, ideálne s čítačkou obrazovky, a overte, že grafy dávajú zmysel aj bez farieb."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Samodejna preverjanja ne morejo dokazati, da predstavitev izpolnjuje WCAG 2.2 AA. Označene elemente preverite sami, najbolje z bralnikom zaslona, in potrdite, da so grafikoni razumljivi tudi brez barv."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiska kontroller kan inte bevisa att en presentation uppfyller WCAG 2.2 AA. Kontrollera flaggade objekt själv, helst med en skärmläsare, och bekräfta att diagram går att förstå utan färg."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "การตรวจสอบอัตโนมัติไม่สามารถพิสูจน์ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA ให้ตรวจสอบรายการที่ถูกทำเครื่องหมายด้วยตัวเอง โดยควรใช้โปรแกรมอ่านหน้าจอ และยืนยันว่าแผนภูมิเข้าใจได้แม้ไม่มีสี"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Otomatik denetimler bir sununun WCAG 2.2 AA’yı karşıladığını kanıtlayamaz. İşaretlenen ögeleri tercihen bir ekran okuyucuyla kendiniz denetleyin ve grafiklerin renk olmadan da anlaşıldığından emin olun."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Автоматичні перевірки не можуть довести, що презентація відповідає WCAG 2.2 AA. Перевірте позначені пункти самостійно, найкраще за допомогою програми читання з екрана, і переконайтеся, що діаграми зрозумілі без кольору."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kiểm tra tự động không thể chứng minh rằng bản trình bày đáp ứng WCAG 2.2 AA. Hãy tự kiểm tra các mục được đánh dấu, tốt nhất là bằng trình đọc màn hình, và xác nhận rằng biểu đồ vẫn dễ hiểu khi không có màu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自动检查无法证明演示文稿符合 WCAG 2.2 AA。请亲自检查标记的项目（最好使用屏幕阅读器），并确认图表在没有颜色的情况下也能看懂。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自動檢查無法證明簡報符合 WCAG 2.2 AA。請親自檢查標示的項目（最好使用螢幕閱讀器），並確認圖表在沒有顏色的情況下也能看懂。"
-          }
-        }
-      }
-    },
-    "Automatic checks found nothing to change. They cannot prove the deck meets WCAG 2.2 AA, so still check it with a screen reader." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لم تجد الفحوصات التلقائية شيئًا يحتاج إلى تغيير. لكنها لا تستطيع إثبات أن العرض يستوفي WCAG 2.2 AA، لذا افحصه بقارئ شاشة على أي حال."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les comprovacions automàtiques no han trobat res per canviar. No poden demostrar que la presentació compleix les WCAG 2.2 AA, així que comprova-la igualment amb un lector de pantalla."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatické kontroly nenašly nic ke změně. Nemohou prokázat, že prezentace splňuje WCAG 2.2 AA, proto ji přesto zkontrolujte se čtečkou obrazovky."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ni chafodd gwiriadau awtomatig hyd i ddim i’w newid. Dydyn nhw ddim yn gallu profi bod y dec yn bodloni WCAG 2.2 AA, felly gwiriwch ef gyda darllenydd sgrin o hyd."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiske tjek fandt intet at ændre. De kan ikke bevise, at præsentationen opfylder WCAG 2.2 AA, så tjek den alligevel med en skærmlæser."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die automatischen Prüfungen haben nichts zu ändern gefunden. Sie können nicht nachweisen, dass die Präsentation WCAG 2.2 AA erfüllt; prüfen Sie sie daher trotzdem mit einem Screenreader."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Οι αυτόματοι έλεγχοι δεν βρήκαν τίποτα για αλλαγή. Δεν μπορούν να αποδείξουν ότι η παρουσίαση πληροί τις WCAG 2.2 AA, οπότε ελέγξτε την ούτως ή άλλως με αναγνώστη οθόνης."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las comprobaciones automáticas no han encontrado nada que cambiar. No pueden demostrar que la presentación cumple las WCAG 2.2 AA, así que compruébala igualmente con un lector de pantalla."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automaattiset tarkistukset eivät löytäneet muutettavaa. Ne eivät voi todistaa, että esitys täyttää WCAG 2.2 AA -vaatimukset, joten tarkista se silti ruudunlukijalla."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les vérifications automatiques n’ont rien trouvé à modifier. Elles ne peuvent pas prouver que la présentation respecte les WCAG 2.2 AA ; vérifiez-la donc tout de même avec un lecteur d’écran."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "הבדיקות האוטומטיות לא מצאו דבר לשינוי. הן אינן יכולות להוכיח שהמצגת עומדת ב-WCAG 2.2 AA, לכן כדאי בכל זאת לבדוק אותה עם קורא מסך."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ऑटोमैटिक जाँचों को बदलने के लिए कुछ नहीं मिला। वे यह साबित नहीं कर सकतीं कि डेक WCAG 2.2 AA पूरा करता है, इसलिए फिर भी इसे स्क्रीन रीडर से जाँचें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatske provjere nisu pronašle ništa za promjenu. Ne mogu dokazati da prezentacija zadovoljava WCAG 2.2 AA, pa je ipak provjerite čitačem zaslona."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Az automatikus ellenőrzések nem találtak módosítanivalót. Nem tudják igazolni, hogy a bemutató megfelel a WCAG 2.2 AA-nak, ezért képernyőolvasóval mégis ellenőrizze."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pemeriksaan otomatis tidak menemukan hal yang perlu diubah. Pemeriksaan ini tidak dapat membuktikan presentasi memenuhi WCAG 2.2 AA, jadi tetap periksa dengan pembaca layar."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I controlli automatici non hanno trovato nulla da cambiare. Non possono dimostrare che la presentazione soddisfi le WCAG 2.2 AA, quindi controllala comunque con un lettore di schermo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自動チェックでは変更すべき点は見つかりませんでした。ただし WCAG 2.2 AA を満たすことは証明できないため、スクリーンリーダーで確認してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "자동 검사에서 변경할 항목을 찾지 못했습니다. 자동 검사로는 WCAG 2.2 AA 충족을 증명할 수 없으므로 화면 읽기 프로그램으로 확인하십시오."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Semakan automatik tidak menemui apa-apa untuk diubah. Semakan ini tidak dapat membuktikan persembahan memenuhi WCAG 2.2 AA, jadi tetap semak dengan pembaca skrin."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiske kontroller fant ingenting å endre. De kan ikke bevise at presentasjonen oppfyller WCAG 2.2 AA, så sjekk den likevel med en skjermleser."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatische controles hebben niets gevonden om te wijzigen. Ze kunnen niet bewijzen dat de presentatie aan WCAG 2.2 AA voldoet, dus controleer haar toch met een schermlezer."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatyczne testy nie znalazły niczego do zmiany. Nie mogą dowieść, że prezentacja spełnia WCAG 2.2 AA, więc i tak sprawdź ją czytnikiem ekranu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As verificações automáticas não encontraram nada para alterar. Elas não podem provar que a apresentação atende às WCAG 2.2 AA, então verifique-a mesmo assim com um leitor de tela."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As verificações automáticas não encontraram nada para alterar. Não podem provar que a apresentação cumpre as WCAG 2.2 AA, por isso verifique-a mesmo assim com um leitor de ecrã."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificările automate nu au găsit nimic de modificat. Nu pot dovedi că prezentarea îndeplinește WCAG 2.2 AA, așa că verificați-o totuși cu un cititor de ecran."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Автоматические проверки не нашли, что изменить. Они не могут доказать, что презентация соответствует WCAG 2.2 AA, поэтому всё равно проверьте её с программой чтения с экрана."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatické kontroly nenašli nič na zmenu. Nedokážu preukázať, že prezentácia spĺňa WCAG 2.2 AA, preto ju aj tak skontrolujte s čítačkou obrazovky."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Samodejna preverjanja niso našla ničesar za spremembo. Ne morejo dokazati, da predstavitev izpolnjuje WCAG 2.2 AA, zato jo vseeno preverite z bralnikom zaslona."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Automatiska kontroller hittade inget att ändra. De kan inte bevisa att presentationen uppfyller WCAG 2.2 AA, så kontrollera den ändå med en skärmläsare."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "การตรวจสอบอัตโนมัติไม่พบสิ่งที่ต้องเปลี่ยน แต่ไม่สามารถพิสูจน์ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA จึงยังควรตรวจสอบด้วยโปรแกรมอ่านหน้าจอ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Otomatik denetimler değiştirilecek bir şey bulmadı. Sununun WCAG 2.2 AA’yı karşıladığını kanıtlayamazlar; bu yüzden yine de bir ekran okuyucuyla denetleyin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Автоматичні перевірки не знайшли нічого для змін. Вони не можуть довести, що презентація відповідає WCAG 2.2 AA, тож усе одно перевірте її за допомогою програми читання з екрана."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kiểm tra tự động không tìm thấy gì cần thay đổi. Chúng không thể chứng minh bản trình bày đáp ứng WCAG 2.2 AA, vì vậy hãy vẫn kiểm tra bằng trình đọc màn hình."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自动检查未发现需要更改的内容。但这不能证明演示文稿符合 WCAG 2.2 AA，因此仍请用屏幕阅读器检查。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "自動檢查未發現需要變更的內容。但這無法證明簡報符合 WCAG 2.2 AA，因此仍請用螢幕閱讀器檢查。"
           }
         }
       }
@@ -68064,220 +68706,6 @@
         }
       }
     },
-    "These changes go beyond WCAG. They follow published guidance, and each one can be turned off." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تتجاوز هذه التغييرات متطلبات WCAG. وهي تتبع إرشادات منشورة، ويمكن إيقاف كل منها."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aquests canvis van més enllà de les WCAG. Segueixen guies publicades i cadascun es pot desactivar."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tyto změny jdou nad rámec WCAG. Řídí se publikovanými doporučeními a každou z nich lze vypnout."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae’r newidiadau hyn yn mynd y tu hwnt i WCAG. Maen nhw’n dilyn canllawiau cyhoeddedig, a gellir diffodd pob un."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disse ændringer går ud over WCAG. De følger offentliggjort vejledning, og hver enkelt kan slås fra."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diese Änderungen gehen über WCAG hinaus. Sie folgen veröffentlichten Leitlinien und lassen sich einzeln ausschalten."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Αυτές οι αλλαγές πηγαίνουν πέρα από τις WCAG. Ακολουθούν δημοσιευμένη καθοδήγηση και καθεμία μπορεί να απενεργοποιηθεί."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Estos cambios van más allá de las WCAG. Siguen guías publicadas y cada uno se puede desactivar."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nämä muutokset menevät WCAG:tä pidemmälle. Ne noudattavat julkaistuja ohjeita, ja jokaisen voi laittaa pois päältä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ces modifications vont au-delà des WCAG. Elles suivent des recommandations publiées, et chacune peut être désactivée."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "שינויים אלה חורגים מ-WCAG. הם מבוססים על הנחיות שפורסמו, ואפשר לכבות כל אחד מהם."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ये बदलाव WCAG से आगे जाते हैं। ये प्रकाशित मार्गदर्शन पर आधारित हैं, और हर एक को बंद किया जा सकता है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ove promjene idu dalje od WCAG-a. Slijede objavljene smjernice, a svaka se može isključiti."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ezek a módosítások túlmutatnak a WCAG-n. Közzétett útmutatókat követnek, és mindegyik kikapcsolható."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perubahan ini melampaui WCAG. Perubahan ini mengikuti panduan yang dipublikasikan, dan masing-masing dapat dimatikan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Queste modifiche vanno oltre le WCAG. Seguono linee guida pubblicate e ognuna può essere disattivata."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "これらの変更は WCAG を超えるものです。公表されたガイダンスに基づいており、それぞれオフにできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "이 변경은 WCAG를 넘어섭니다. 발표된 지침을 따르며, 각각 끌 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perubahan ini melangkaui WCAG. Ia mengikut panduan yang diterbitkan, dan setiap satu boleh dimatikan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disse endringene går lenger enn WCAG. De følger publisert veiledning, og hver av dem kan slås av."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deze aanpassingen gaan verder dan WCAG. Ze volgen gepubliceerde richtlijnen en je kunt ze elk uitzetten."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Te zmiany wykraczają poza WCAG. Są zgodne z opublikowanymi wytycznymi i każdą można wyłączyć."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Estas alterações vão além das WCAG. Elas seguem orientações publicadas, e cada uma pode ser desativada."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Estas alterações vão além das WCAG. Seguem orientações publicadas, e cada uma pode ser desativada."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aceste modificări depășesc WCAG. Urmează ghiduri publicate și fiecare poate fi dezactivată."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Эти изменения выходят за рамки WCAG. Они следуют опубликованным рекомендациям, и каждое можно отключить."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tieto zmeny idú nad rámec WCAG. Riadia sa publikovanými odporúčaniami a každú z nich možno vypnúť."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Te spremembe presegajo WCAG. Sledijo objavljenim smernicam in vsako je mogoče izklopiti."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "De här ändringarna går längre än WCAG. De följer publicerad vägledning, och var och en kan stängas av."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "การเปลี่ยนแปลงเหล่านี้ไปไกลกว่า WCAG โดยอิงตามแนวทางที่เผยแพร่ และปิดแต่ละรายการได้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu değişiklikler WCAG’nin ötesine geçer. Yayımlanmış kılavuzları izlerler ve her biri kapatılabilir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ці зміни виходять за межі WCAG. Вони спираються на опубліковані настанови, і кожну з них можна вимкнути."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Những thay đổi này vượt ra ngoài WCAG. Chúng tuân theo hướng dẫn đã công bố, và có thể tắt từng thay đổi."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "这些更改超出了 WCAG 的要求。它们遵循已发布的指南，每一项都可以关闭。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "這些變更超出 WCAG 的要求。它們遵循已發布的指引，每一項都可以關閉。"
-          }
-        }
-      }
-    },
     "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it." : {
       "localizations" : {
         "ar" : {
@@ -71270,434 +71698,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "等待中"
-          }
-        }
-      }
-    },
-    "WCAG 2.2 AA needs every applicable criterion. If you turn a check off, the export report says so." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يتطلب WCAG 2.2 AA استيفاء كل معيار منطبق. إذا أوقفت أحد الفحوصات، يذكر تقرير التصدير ذلك."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les WCAG 2.2 AA requereixen tots els criteris aplicables. Si desactives una comprovació, l’informe d’exportació ho indica."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA vyžaduje všechna použitelná kritéria. Pokud kontrolu vypnete, zpráva o exportu to uvede."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae WCAG 2.2 AA angen pob maen prawf perthnasol. Os byddwch chi’n diffodd gwiriad, bydd yr adroddiad allforio yn dweud hynny."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA kræver alle relevante kriterier. Hvis du slår et tjek fra, står det i eksportrapporten."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA verlangt jedes zutreffende Kriterium. Wenn Sie eine Prüfung ausschalten, vermerkt der Exportbericht das."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Οι WCAG 2.2 AA απαιτούν κάθε εφαρμόσιμο κριτήριο. Αν απενεργοποιήσετε έναν έλεγχο, η αναφορά εξαγωγής το αναφέρει."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las WCAG 2.2 AA exigen cumplir todos los criterios aplicables. Si desactivas una comprobación, el informe de exportación lo indica."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA edellyttää kaikkia soveltuvia kriteerejä. Jos laitat tarkistuksen pois päältä, vientiraportti kertoo sen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les WCAG 2.2 AA exigent tous les critères applicables. Si vous désactivez une vérification, le rapport d’export l’indique."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA דורש כל קריטריון רלוונטי. אם בדיקה מכובה, דוח הייצוא מציין זאת."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA के लिए हर लागू मानदंड ज़रूरी है। अगर आप कोई जाँच बंद करते हैं, तो एक्सपोर्ट रिपोर्ट में यह बताया जाता है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA zahtijeva sve primjenjive kriterije. Ako isključite provjeru, izvješće o eksportu to navodi."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A WCAG 2.2 AA minden alkalmazható feltételt megkövetel. Ha kikapcsol egy ellenőrzést, az exportálási jelentés jelzi."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA mensyaratkan setiap kriteria yang berlaku. Jika Anda mematikan pemeriksaan, laporan ekspor akan mencatatnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le WCAG 2.2 AA richiedono ogni criterio applicabile. Se disattivi un controllo, il rapporto di esportazione lo indica."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA では、該当するすべての基準を満たす必要があります。チェックをオフにすると、書き出しレポートにその旨が記載されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA는 해당하는 모든 기준을 요구합니다. 검사를 끄면 내보내기 보고서에 표시됩니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA memerlukan setiap kriteria yang berkaitan. Jika anda mematikan semakan, laporan eksport akan menyatakannya."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA krever alle relevante kriterier. Hvis du slår av en kontroll, står det i eksportrapporten."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA vereist elk van toepassing zijnd criterium. Als je een controle uitzet, staat dat in het exportrapport."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA wymaga spełnienia każdego mającego zastosowanie kryterium. Jeśli wyłączysz test, raport z eksportu to odnotuje."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As WCAG 2.2 AA exigem todos os critérios aplicáveis. Se você desativar uma verificação, o relatório de exportação informará isso."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As WCAG 2.2 AA exigem todos os critérios aplicáveis. Se desativar uma verificação, o relatório de exportação informará isso."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA cere toate criteriile aplicabile. Dacă dezactivați o verificare, raportul de export precizează acest lucru."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA требует выполнения всех применимых критериев. Если вы отключите проверку, это будет указано в отчёте."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA vyžaduje všetky použiteľné kritériá. Ak kontrolu vypnete, správa o exporte to uvedie."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA zahteva vsa ustrezna merila. Če preverjanje izklopite, poročilo o izvozu to navede."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA kräver alla tillämpliga kriterier. Om du stänger av en kontroll anges det i exportrapporten."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA กำหนดให้ผ่านทุกเกณฑ์ที่เกี่ยวข้อง หากคุณปิดการตรวจสอบใด รายงานการส่งออกจะระบุไว้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA, geçerli her ölçütü gerektirir. Bir denetimi kapatırsanız dışa aktarma raporu bunu belirtir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA вимагає виконання всіх застосовних критеріїв. Якщо вимкнути перевірку, у звіті про експорт це буде зазначено."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA yêu cầu mọi tiêu chí áp dụng được. Nếu bạn tắt một kiểm tra, báo cáo xuất sẽ ghi rõ điều đó."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA 要求满足所有适用的标准。如果你关闭某项检查，导出报告中会注明。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG 2.2 AA 要求符合所有適用的準則。如果你關閉某項檢查，輸出報告中會註明。"
-          }
-        }
-      }
-    },
-    "WCAG checks on" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "فحوصات WCAG المفعّلة"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Comprovacions WCAG activades"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kontroly WCAG zapnuté"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gwiriadau WCAG ymlaen"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-tjek slået til"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aktivierte WCAG-Prüfungen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ενεργοί έλεγχοι WCAG"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Comprobaciones WCAG activadas"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-tarkistukset päällä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vérifications WCAG activées"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "בדיקות WCAG מופעלות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG जाँचें चालू"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Provjere WCAG-a uključene"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-ellenőrzések bekapcsolva"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pemeriksaan WCAG aktif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Controlli WCAG attivi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "オンの WCAG チェック"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "켜진 WCAG 검사"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Semakan WCAG dihidupkan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-kontroller på"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-controles aan"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Włączone testy WCAG"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificações WCAG ativadas"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificações WCAG ativadas"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificări WCAG activate"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Включённые проверки WCAG"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kontroly WCAG zapnuté"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preverjanja WCAG vklopljena"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG-kontroller på"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "เปิดการตรวจสอบ WCAG อยู่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "WCAG denetimleri açık"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перевірки WCAG увімкнено"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kiểm tra WCAG đang bật"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "已开启的 WCAG 检查"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "已開啟的 WCAG 檢查"
           }
         }
       }

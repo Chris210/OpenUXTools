@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 // MARK: - Badges
 
 enum BadgeKind {
-    case fixesAutomatically, needsReview, flagsOnly, fails, review, suggestion, done, off
+    case fixesAutomatically, needsReview, flagsOnly, fails, review, suggestion, done, off, inProgress, waiting
 
     var label: String {
         switch self {
@@ -20,6 +20,8 @@ enum BadgeKind {
         case .suggestion: String(localized: "Suggestion")
         case .done: String(localized: "Done")
         case .off: String(localized: "Off")
+        case .inProgress: String(localized: "In progress")
+        case .waiting: String(localized: "Waiting")
         }
     }
 
@@ -29,6 +31,8 @@ enum BadgeKind {
         case .needsReview, .review: OUX.warning
         case .fails: OUX.danger
         case .done: OUX.success
+        case .inProgress: OUX.accentText
+        case .waiting: OUX.textMuted
         case .flagsOnly, .off: OUX.textMuted
         }
     }
@@ -41,6 +45,8 @@ enum BadgeKind {
         case .done: "checkmark.circle"
         case .flagsOnly: "flag"
         case .off: "minus.circle"
+        case .inProgress: "arrow.triangle.2.circlepath"
+        case .waiting: "clock"
         }
     }
 

@@ -384,7 +384,7 @@ struct ExportView: View {
             }
 
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+                    text: String(localized: "Automatic checks cannot prove that a presentation is fully accessible. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
             StepActions(nextTitle: String(localized: "Export Accessible Copy"), nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
                 Task { await model.export() }
@@ -535,6 +535,9 @@ struct SavedSheet: View {
                 Button("Done") {
                     dismiss()
                     model.saved = nil
+                    // Automatic is one pass: once the copy is saved, go back
+                    // to the start page, ready for the next deck.
+                    if model.mode == .automatic { model.closeFile() }
                 }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
