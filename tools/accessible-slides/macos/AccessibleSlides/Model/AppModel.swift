@@ -557,6 +557,8 @@ final class AppModel {
             let key = String(title.slide)
             guard let paragraphs = slides[title.slide],
                   let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
+            // Another file may have been opened while the model was writing.
+            if Task.isCancelled { return }
             if let current = titles[key], !current.reviewed, current.text == title.suggestion {
                 titles[key] = TitleDecision(text: better, reviewed: false)
             }
@@ -575,7 +577,10 @@ final class AppModel {
                 if Task.isCancelled || found >= 12 { return }
                 // The paragraph's own language where it is clear, else the slide's.
                 let language = SlideLanguage.detect(paragraph) ?? languages[slide.slide]?.language
-                if let text = await OnDeviceIntelligence.plainEnglish(paragraph, language: language) {
+                let text = await OnDeviceIntelligence.plainEnglish(paragraph, language: language)
+                // Another file may have been opened while the model was writing.
+                if Task.isCancelled { return }
+                if let text {
                     plainEnglish.append(PlainEnglishSuggestion(slide: slide.slide, original: paragraph, suggestion: text))
                     found += 1
                 }

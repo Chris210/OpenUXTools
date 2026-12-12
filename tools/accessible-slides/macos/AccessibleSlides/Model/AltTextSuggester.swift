@@ -144,7 +144,7 @@ enum AltTextSuggester {
         var parts: [String] = []
         if let top { parts.append("Chart titled “\(top.text)”") } else { parts.append("Chart") }
         if bottom.count >= 2 {
-            parts.append("showing " + ListFormatter.localizedString(byJoining: bottom.prefix(8).map(\.text)))
+            parts.append("showing " + englishList(bottom.prefix(8).map(\.text)))
         }
         if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
             let format: (Double) -> String = { $0.rounded() == $0 ? String(Int($0)) : String($0) }
