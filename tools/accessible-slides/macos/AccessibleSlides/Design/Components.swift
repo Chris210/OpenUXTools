@@ -306,49 +306,85 @@ private struct PinnedStepActions: ViewModifier {
 
 struct DropZone: View {
     let error: String?
+    /// A shorter, side-by-side layout for Review Each Change, where the
+    /// profile and recent files share the page.
+    var compact = false
     let onChoose: () -> Void
     let onDrop: (URL) -> Void
     @State private var isTargeted = false
 
-    var body: some View {
-        VStack(spacing: OUX.space4) {
-            Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
-                .font(.system(size: 26, weight: .medium))
-                .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
-                .frame(width: 72, height: 72)
-                .background(Circle().fill(OUX.surfaceSunken))
-                .accessibilityHidden(true)
-            Text("Drop a presentation here").ouxFont(.heading)
-            if let error {
-                HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
-                    Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: OUX.space1) {
-                        Text("This file can’t be opened").ouxFont(.body, weight: .bold)
-                        Text(error).ouxFont(.body)
-                    }
-                }
-                .foregroundStyle(OUX.danger)
-                .padding(OUX.space3)
-                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.danger, lineWidth: 1.5))
-                .readableWidth()
-                .accessibilityElement(children: .combine)
+    private var icon: some View {
+        Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
+            .font(.system(size: compact ? 20 : 26, weight: .medium))
+            .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
+            .frame(width: compact ? 48 : 72, height: compact ? 48 : 72)
+            .background(Circle().fill(OUX.surfaceSunken))
+            .accessibilityHidden(true)
+    }
+
+    private var errorBox: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+            Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Text("This file can’t be opened").ouxFont(.body, weight: .bold)
+                Text(error ?? "").ouxFont(.body)
             }
-            HStack(spacing: OUX.space3) {
-                Button("Choose File…", action: onChoose)
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                    .accessibilityLabel("or press Command O")
-            }
-            // Which files work goes last, under the action, so the box reads
-            // heading, action, details.
-            Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
-                .ouxFont(.small)
-                .foregroundStyle(OUX.textMuted)
-                .multilineTextAlignment(.center)
-                .padding(.top, OUX.space2)
         }
-        .padding(OUX.space7)
+        .foregroundStyle(OUX.danger)
+        .padding(OUX.space3)
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.danger, lineWidth: 1.5))
+        .readableWidth()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var chooseButton: some View {
+        HStack(spacing: OUX.space3) {
+            Button("Choose File…", action: onChoose)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                .accessibilityLabel("or press Command O")
+        }
+    }
+
+    private var formats: some View {
+        Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
+            .ouxFont(.small)
+            .foregroundStyle(OUX.textMuted)
+    }
+
+    var body: some View {
+        Group {
+            if compact {
+                // Heading, details and action read left to right, top to bottom.
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    HStack(alignment: .center, spacing: OUX.space4) {
+                        icon
+                        VStack(alignment: .leading, spacing: OUX.space1) {
+                            Text("Drop a presentation here").ouxFont(.heading)
+                            formats.fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        chooseButton
+                    }
+                    if error != nil { errorBox }
+                }
+                .padding(OUX.space5)
+            } else {
+                VStack(spacing: OUX.space4) {
+                    icon
+                    Text("Drop a presentation here").ouxFont(.heading)
+                    if error != nil { errorBox }
+                    chooseButton
+                    // Which files work goes last, under the action, so the box reads
+                    // heading, action, details.
+                    formats
+                        .multilineTextAlignment(.center)
+                        .padding(.top, OUX.space2)
+                }
+                .padding(OUX.space7)
+            }
+        }
         .frame(maxWidth: .infinity)
         .background(isTargeted ? Color.accentColor.opacity(0.08) : OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))

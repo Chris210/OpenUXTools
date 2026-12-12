@@ -190,35 +190,119 @@ final class AppModel {
 
     // MARK: Profiles
 
-    enum Profile: String, CaseIterable, Identifiable {
-        case recommended = "Recommended", everything = "Everything on", custom = "Custom"
+    /// The profiles built into the app. rawValue is stored, so it stays English.
+    enum BuiltInProfile: String, CaseIterable, Identifiable {
+        case both, accessibleOnly, neurodivergentOnly
         var id: String { rawValue }
-        /// Shown in the interface; rawValue stays English because profiles save it.
         var label: String {
             switch self {
-            case .recommended: String(localized: "Recommended")
-            case .everything: String(localized: "Everything on")
-            case .custom: String(localized: "Custom")
+            case .both: String(localized: "Accessible + Neurodivergent")
+            case .accessibleOnly: String(localized: "Accessible only")
+            case .neurodivergentOnly: String(localized: "Neurodivergent only")
+            }
+        }
+        /// Every accessibility check is on unless the profile leaves them out.
+        /// Neurodivergent changes follow their recommended defaults.
+        func isOn(_ check: CheckDefinition) -> Bool {
+            switch self {
+            case .both: check.standard == .wcag || check.defaultOn
+            case .accessibleOnly: check.standard == .wcag
+            case .neurodivergentOnly: check.standard == .neurodivergent && check.defaultOn
             }
         }
     }
 
-    var profile: Profile {
-        guard let catalogue else { return .recommended }
-        if catalogue.checks.allSatisfy({ enabled[$0.id] == $0.defaultOn }) { return .recommended }
-        if catalogue.checks.allSatisfy({ enabled[$0.id] == true }) { return .everything }
+    /// A profile the person saved by name. Kept in this Mac's user defaults only.
+    struct SavedProfile: Codable, Identifiable, Hashable {
+        var id = UUID()
+        var name: String
+        var enabled: [String: Bool]
+    }
+
+    enum ProfileChoice: Hashable {
+        case builtIn(BuiltInProfile)
+        case saved(UUID)
+        case custom
+    }
+
+    var savedProfiles: [SavedProfile] = AppModel.loadSavedProfiles() {
+        didSet {
+            if let data = try? JSONEncoder().encode(savedProfiles) { UserDefaults.standard.set(data, forKey: "savedProfiles") }
+        }
+    }
+    /// The last switch settings that matched no profile, so Custom can bring them back.
+    private var customEnabled: [String: Bool] = (UserDefaults.standard.dictionary(forKey: "customProfile") as? [String: Bool]) ?? [:] {
+        didSet { UserDefaults.standard.set(customEnabled, forKey: "customProfile") }
+    }
+
+    private static func loadSavedProfiles() -> [SavedProfile] {
+        guard let data = UserDefaults.standard.data(forKey: "savedProfiles") else { return [] }
+        return (try? JSONDecoder().decode([SavedProfile].self, from: data)) ?? []
+    }
+
+    private func matches(_ values: [String: Bool]) -> Bool {
+        guard let catalogue else { return false }
+        return catalogue.checks.allSatisfy { (values[$0.id] ?? $0.defaultOn) == isOn($0.id) }
+    }
+
+    /// Which profile the switches match now. Changing a switch by hand moves
+    /// this to Custom.
+    var profileChoice: ProfileChoice {
+        guard let catalogue else { return .builtIn(.both) }
+        for builtIn in BuiltInProfile.allCases where catalogue.checks.allSatisfy({ builtIn.isOn($0) == isOn($0.id) }) {
+            return .builtIn(builtIn)
+        }
+        if let saved = savedProfiles.first(where: { matches($0.enabled) }) { return .saved(saved.id) }
         return .custom
     }
 
-    func apply(profile: Profile) {
-        guard let catalogue, profile != .custom else { return }
+    var profileLabel: String {
+        switch profileChoice {
+        case .builtIn(let builtIn): builtIn.label
+        case .saved(let id): savedProfiles.first { $0.id == id }?.name ?? String(localized: "Custom")
+        case .custom: String(localized: "Custom")
+        }
+    }
+
+    func choose(_ choice: ProfileChoice) {
+        guard let catalogue else { return }
         var values: [String: Bool] = [:]
-        for check in catalogue.checks { values[check.id] = profile == .everything ? true : check.defaultOn }
+        switch choice {
+        case .builtIn(let builtIn):
+            for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
+        case .saved(let id):
+            guard let saved = savedProfiles.first(where: { $0.id == id }) else { return }
+            for check in catalogue.checks { values[check.id] = saved.enabled[check.id] ?? check.defaultOn }
+        case .custom:
+            guard !customEnabled.isEmpty else { return }
+            for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
+        }
         enabled = values
+        announce(String(localized: "Fix profile: \(profileLabel)"))
+    }
+
+    /// Saves the current switches under a name, or replaces a saved profile with the same name.
+    func saveCurrentProfile(named rawName: String) {
+        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        if let index = savedProfiles.firstIndex(where: { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) {
+            savedProfiles[index].enabled = enabled
+        } else {
+            savedProfiles.append(SavedProfile(name: name, enabled: enabled))
+        }
+        announce(String(localized: "Profile saved: \(name)"))
+    }
+
+    /// True once switches have been set by hand, so Custom has something to bring back.
+    var hasCustomProfile: Bool { !customEnabled.isEmpty }
+
+    func deleteProfile(_ id: UUID) {
+        savedProfiles.removeAll { $0.id == id }
     }
 
     private func saveProfile() {
         UserDefaults.standard.set(enabled, forKey: "profile")
+        if catalogue != nil, profileChoice == .custom { customEnabled = enabled }
     }
 
     private func saveSettings() {

@@ -131,14 +131,13 @@ private struct Aside: View {
             Card {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Profile").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                    Picker("Fix profile", selection: Binding(get: { model.profile }, set: { model.apply(profile: $0) })) {
-                        ForEach(AppModel.Profile.allCases) { profile in
-                            Text(profile.label).tag(profile).disabled(profile == .custom)
-                        }
-                    }
+                    ProfilePicker()
+                    SaveProfileButton()
+                        .controlSize(.large)
+                    // Files, so colleagues can share a profile.
                     HStack {
-                        Button("Load Profile…", action: loadProfile)
-                        Button("Save Profile…", action: saveProfile)
+                        Button("Load from File…", action: loadProfile)
+                        Button("Save to File…", action: saveProfile)
                     }
                     .controlSize(.large)
                 }

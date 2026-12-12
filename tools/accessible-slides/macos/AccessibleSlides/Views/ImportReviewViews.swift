@@ -34,14 +34,28 @@ struct ImportView: View {
                 title: String(localized: "Make a presentation accessible"),
                 intro: String(localized: "Add a slide deck. Accessible Slides checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
-            DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
-            Callout(
-                symbol: "slider.horizontal.3",
-                title: String(localized: "Fix profile: \(model.profile.label)"),
-                text: wcagOn == wcagTotal
-                    ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
-                    : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
-            )
+            DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
+            // The profile is a pop-up menu with one line of counts under it.
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                HStack(spacing: OUX.space3) {
+                    Image(systemName: "slider.horizontal.3")
+                        .foregroundStyle(OUX.textMuted)
+                        .accessibilityHidden(true)
+                    ProfilePicker()
+                        .controlSize(.large)
+                }
+                Text(wcagOn == wcagTotal
+                     ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
+                     : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
+                    .readableWidth()
+            }
+            .padding(.horizontal, OUX.space4)
+            .padding(.vertical, OUX.space3)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(OUX.surfaceSunken)
+            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     GroupHeading(title: String(localized: "Recent"))
