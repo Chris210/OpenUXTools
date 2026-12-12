@@ -847,7 +847,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "无法读取 %@。请确认它没有在其他应用中打开；如果存储在 iCloud 云盘或 OneDrive 中，请确认已下载完成。"
+            "value" : "无法读取 %@。请确认它没有在其他 App 中打开；如果存储在 iCloud 云盘或 OneDrive 中，请确认已下载完成。"
           }
         },
         "zh-Hant" : {
@@ -1215,7 +1215,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tem %lld slides. Foram encontrados %lld problemas."
+            "value" : "%@ tem %lld diapositivos. Foram encontrados %lld problemas."
           }
         },
         "ro" : {
@@ -1429,7 +1429,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tem %lld slides. Encontrámos %lld problemas em %lld deles. Ainda nada foi alterado."
+            "value" : "%@ tem %lld diapositivos. Encontrámos %lld problemas em %lld deles. Ainda nada foi alterado."
           }
         },
         "ro" : {
@@ -1857,7 +1857,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ é um PDF. Um PDF perdeu a estrutura de que esta app precisa para corrigir, como os títulos dos slides e a ordem de leitura. Em vez disso, escolha o ficheiro original do PowerPoint (.pptx ou .ppt), Keynote ou OpenDocument (.odp)."
+            "value" : "%@ é um PDF. Um PDF perdeu a estrutura de que esta app precisa para corrigir, como os títulos dos diapositivos e a ordem de leitura. Em vez disso, escolha o ficheiro original do PowerPoint (.pptx ou .ppt), Keynote ou OpenDocument (.odp)."
           }
         },
         "ro" : {
@@ -3570,7 +3570,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · %lld slides. O seu ficheiro original não é alterado."
+            "value" : "%@ · %lld diapositivos. O seu ficheiro original não é alterado."
           }
         },
         "ro" : {
@@ -4215,7 +4215,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@: %@, slide %lld"
+            "value" : "%@: %@, diapositivo %lld"
           }
         },
         "ro" : {
@@ -4644,7 +4644,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld alterações em %lld slides"
+            "value" : "%lld alterações em %lld diapositivos"
           }
         },
         "ro" : {
@@ -5928,7 +5928,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld slides"
+            "value" : "%lld diapositivos"
           }
         },
         "ro" : {
@@ -6756,7 +6756,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembentangan PowerPoint, Keynote, OpenDocument atau WPS."
+            "value" : "Persembahan PowerPoint, Keynote, OpenDocument atau WPS."
           }
         },
         "nb" : {
@@ -7184,7 +7184,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengenai EverySlide"
+            "value" : "Perihal EverySlide"
           }
         },
         "nb" : {
@@ -9324,7 +9324,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Boleh Diakses + Neurodivergen"
+            "value" : "Boleh Capai + Neurodivergen"
           }
         },
         "nb" : {
@@ -9848,7 +9848,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "只有在「設定」中開啟此項後，Apple Intelligence 才會在撰寫替代文字時讀取投影片的標題和文字。它仍然只在這部 Mac 上執行。"
+            "value" : "只有在「設定」中開啟此項後，Apple Intelligence 才會在撰寫替代文字時讀取投影片的標題和文字。它仍然只在這台 Mac 上執行。"
           }
         }
       }
@@ -9882,7 +9882,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide kontrollerer og retter din præsentation på denne Mac. Appen har ingen internetfunktioner. Den uploader, deler eller gemmer ikke dine slides andre steder, og den har ingen konti, sporing eller analyser."
+            "value" : "EverySlide kontrollerer og retter din præsentation på denne Mac. Appen har ingen internetfunktioner. Den uploader, deler eller gemmer ikke dine dias andre steder, og den har ingen konti, sporing eller analyser."
           }
         },
         "de" : {
@@ -9996,7 +9996,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A EverySlide verifica e corrige a sua apresentação neste Mac. Não tem funcionalidades de internet. Não envia, não partilha e não guarda os seus diapositivos em nenhum outro local, e não tem contas, rastreio nem análises."
+            "value" : "O EverySlide verifica e corrige a sua apresentação neste Mac. Não tem funcionalidades de internet. Não envia, não partilha e não guarda os seus diapositivos em nenhum outro local, e não tem contas, rastreio nem análises."
           }
         },
         "ro" : {
@@ -10056,13 +10056,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide 在这台 Mac 上检查并修复你的演示文稿。它没有任何联网功能。它不会上传、共享你的幻灯片，也不会将其保存在其他任何地方，并且没有账户、跟踪或分析。"
+            "value" : "EverySlide 在这台 Mac 上检查并修复你的演示文稿。它没有任何联网功能。它不会上传、共享你的幻灯片，也不会将其存储在其他任何地方，并且没有账户、跟踪或分析。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide 會在這部 Mac 上檢查並修正你的簡報。它沒有任何網路功能。它不會上傳、分享你的投影片，也不會將其保存在其他任何地方，而且沒有帳號、追蹤或分析。"
+            "value" : "EverySlide 會在這台 Mac 上檢查並修正你的簡報。它沒有任何網路功能。它不會上傳、分享你的投影片，也不會將其保存在其他任何地方，而且沒有帳號、追蹤或分析。"
           }
         }
       }
@@ -10210,7 +10210,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A EverySlide é gratuita e de código aberto, ao abrigo da GNU General Public License versão 3.0 (GPL 3.0). Qualquer pessoa pode ler e analisar o código para confirmar que funciona como aqui descrito."
+            "value" : "O EverySlide é gratuito e de código aberto, ao abrigo da GNU General Public License versão 3.0 (GPL 3.0). Qualquer pessoa pode ler e analisar o código para confirmar que funciona como aqui descrito."
           }
         },
         "ro" : {
@@ -11895,7 +11895,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan pembentangan. EverySlide menyemak kebolehcapaiannya dan mencadangkan perubahan yang mesra neurodivergen. Tiada apa-apa berubah sehingga anda pratonton dan eksport."
+            "value" : "Tambahkan persembahan. EverySlide menyemak kebolehcapaiannya dan mencadangkan perubahan yang mesra neurodivergen. Tiada apa-apa berubah sehingga anda pratonton dan eksport."
           }
         },
         "nb" : {
@@ -11925,7 +11925,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione uma apresentação. A EverySlide verifica a sua acessibilidade e sugere alterações adaptadas à neurodiversidade. Nada muda até pré-visualizar e exportar."
+            "value" : "Adicione uma apresentação. O EverySlide verifica a sua acessibilidade e sugere alterações adaptadas à neurodiversidade. Nada muda até pré-visualizar e exportar."
           }
         },
         "ro" : {
@@ -12073,7 +12073,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodajte prezentaciju. Aplikacija napravi sve moguće promjene za pristupačnost i neurodiverzitet, a zatim vas zamoli da provjerite zamjenske tekstove i naslove koje je napisala."
+            "value" : "Dodajte prezentaciju. Aplikacija napravi sve moguće promjene za pristupačnost i neurodiverzitet, a zatim vas zamoli da provjerite alternativne tekstove i naslove koje je napisala."
           }
         },
         "hu" : {
@@ -12109,7 +12109,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan pembentangan. Apl membuat setiap perubahan kebolehcapaian dan mesra neurodivergen yang boleh dibuatnya, kemudian meminta anda menyemak teks alternatif dan tajuk yang ditulisnya."
+            "value" : "Tambahkan persembahan. Apl membuat setiap perubahan kebolehcapaian dan mesra neurodivergen yang boleh dibuatnya, kemudian meminta anda menyemak teks alternatif dan tajuk yang ditulisnya."
           }
         },
         "nb" : {
@@ -12175,7 +12175,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เพิ่มงานนำเสนอ แอปจะทำทุกการเปลี่ยนแปลงด้านการช่วยการเข้าถึงและที่เป็นมิตรต่อผู้มีความหลากหลายทางระบบประสาทเท่าที่ทำได้ แล้วขอให้คุณตรวจข้อความแทนและชื่อเรื่องที่แอปเขียน"
+            "value" : "เพิ่มงานนำเสนอ แอปจะทำทุกการเปลี่ยนแปลงด้านการช่วยการเข้าถึงและที่เป็นมิตรต่อผู้มีความหลากหลายทางระบบประสาทเท่าที่ทำได้ แล้วขอให้คุณตรวจข้อความแสดงแทนและชื่อเรื่องที่แอปเขียน"
           }
         },
         "tr" : {
@@ -12199,7 +12199,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "添加演示文稿。应用会尽可能做出所有无障碍和照顾神经多样性的修改，然后请你检查它写的替代文字和标题。"
+            "value" : "添加演示文稿。App 会尽可能做出所有无障碍和照顾神经多样性的修改，然后请你检查它写的替代文本和标题。"
           }
         },
         "zh-Hant" : {
@@ -12353,7 +12353,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os títulos adicionados ficam logo acima do slide, para que os leitores de ecrã os encontrem sem alterar a disposição."
+            "value" : "Os títulos adicionados ficam logo acima do diapositivo, para que os leitores de ecrã os encontrem sem alterar a disposição."
           }
         },
         "ro" : {
@@ -13357,7 +13357,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zamjenski tekst"
+            "value" : "Alternativni tekst"
           }
         },
         "hu" : {
@@ -13459,7 +13459,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ข้อความแทน"
+            "value" : "ข้อความแสดงแทน"
           }
         },
         "tr" : {
@@ -13483,7 +13483,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "替代文字"
+            "value" : "替代文本"
           }
         },
         "zh-Hant" : {
@@ -13649,7 +13649,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Замещающий текст подтверждён"
+            "value" : "Альтернативный текст подтверждён"
           }
         },
         "sk" : {
@@ -13851,7 +13851,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Texto alternativo do slide %lld, %@"
+            "value" : "Texto alternativo do diapositivo %lld, %@"
           }
         },
         "ro" : {
@@ -13863,7 +13863,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Замещающий текст для слайда %lld, %@"
+            "value" : "Альтернативный текст для слайда %lld, %@"
           }
         },
         "sk" : {
@@ -13999,7 +13999,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zamjenski tekst za sliku na slajdu %lld"
+            "value" : "Alternativni tekst za sliku na slajdu %lld"
           }
         },
         "hu" : {
@@ -14101,7 +14101,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ข้อความแทนสำหรับภาพในสไลด์ %lld"
+            "value" : "ข้อความแสดงแทนสำหรับภาพในสไลด์ %lld"
           }
         },
         "tr" : {
@@ -14125,7 +14125,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "第 %lld 张幻灯片中图像的替代文字"
+            "value" : "第 %lld 张幻灯片中图像的替代文本"
           }
         },
         "zh-Hant" : {
@@ -14213,7 +14213,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zamjenski tekst još nije provjeren"
+            "value" : "Alternativni tekst još nije provjeren"
           }
         },
         "hu" : {
@@ -14315,7 +14315,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ข้อความแทนที่ยังไม่ได้ตรวจ"
+            "value" : "ข้อความแสดงแทนที่ยังไม่ได้ตรวจ"
           }
         },
         "tr" : {
@@ -14339,7 +14339,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "替代文字尚未检查"
+            "value" : "替代文本尚未检查"
           }
         },
         "zh-Hant" : {
@@ -14427,7 +14427,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prijedlozi zamjenskog teksta"
+            "value" : "Prijedlozi alternativnog teksta"
           }
         },
         "hu" : {
@@ -14641,7 +14641,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Napisani zamjenski tekstovi: %lld. Napisani naslovi slajdova: %lld. Čitači zaslona čitaju ih kao da su točni, pa ih provjerite prije spremanja."
+            "value" : "Napisani alternativni tekstovi: %lld. Napisani naslovi slajdova: %lld. Čitači zaslona čitaju ih kao da su točni, pa ih provjerite prije spremanja."
           }
         },
         "hu" : {
@@ -14743,7 +14743,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ข้อความแทนที่เขียน: %lld ชื่อสไลด์ที่เขียน: %lld โปรแกรมอ่านหน้าจอจะอ่านสิ่งเหล่านี้ราวกับเป็นความจริง จึงควรตรวจก่อนบันทึก"
+            "value" : "ข้อความแสดงแทนที่เขียน: %lld ชื่อสไลด์ที่เขียน: %lld โปรแกรมอ่านหน้าจอจะอ่านสิ่งเหล่านี้ราวกับเป็นความจริง จึงควรตรวจก่อนบันทึก"
           }
         },
         "tr" : {
@@ -14767,7 +14767,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已写替代文字：%lld。已写幻灯片标题：%lld。屏幕阅读器会把它们当作真实内容读出，所以请在保存前检查。"
+            "value" : "已写替代文本：%lld。已写幻灯片标题：%lld。屏幕阅读器会把它们当作真实内容读出，所以请在存储前检查。"
           }
         },
         "zh-Hant" : {
@@ -15985,7 +15985,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semakan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Semak sendiri item yang ditanda, sebaik-baiknya dengan pembaca skrin, dan pastikan carta masih difahami tanpa warna."
+            "value" : "Semakan automatik tidak dapat membuktikan bahawa persembahan boleh capai sepenuhnya. Semak sendiri item yang ditanda, sebaik-baiknya dengan pembaca skrin, dan pastikan carta masih difahami tanpa warna."
           }
         },
         "nb" : {
@@ -16199,7 +16199,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semakan automatik tidak menemui apa-apa untuk diubah. Semakan ini tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya, jadi semak juga dengan pembaca skrin."
+            "value" : "Semakan automatik tidak menemui apa-apa untuk diubah. Semakan ini tidak dapat membuktikan bahawa persembahan boleh capai sepenuhnya, jadi semak juga dengan pembaca skrin."
           }
         },
         "nb" : {
@@ -16377,7 +16377,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna. Neprovjereni zamjenski tekstovi i naslovi označeni su u datoteci za pregled. Prije dijeljenja otvorite je u PowerPointu ili Keynoteu i provjerite ih."
+            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna. Neprovjereni alternativni tekstovi i naslovi označeni su u datoteci za pregled. Prije dijeljenja otvorite je u PowerPointu ili Keynoteu i provjerite ih."
           }
         },
         "hu" : {
@@ -16413,7 +16413,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Teks alternatif dan tajuk yang belum anda semak ditanda untuk semakan dalam fail. Bukanya dalam PowerPoint atau Keynote untuk menyemaknya sebelum anda berkongsi."
+            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa persembahan boleh capai sepenuhnya. Teks alternatif dan tajuk yang belum anda semak ditanda untuk semakan dalam fail. Bukanya dalam PowerPoint atau Keynote untuk menyemaknya sebelum anda berkongsi."
           }
         },
         "nb" : {
@@ -16479,7 +16479,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ ข้อความแทนและชื่อเรื่องที่คุณยังไม่ได้ตรวจถูกทำเครื่องหมายให้ตรวจทานไว้ในไฟล์ โปรดเปิดใน PowerPoint หรือ Keynote เพื่อตรวจก่อนแชร์"
+            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ ข้อความแสดงแทนและชื่อเรื่องที่คุณยังไม่ได้ตรวจถูกทำเครื่องหมายให้ตรวจทานไว้ในไฟล์ โปรดเปิดใน PowerPoint หรือ Keynote เพื่อตรวจก่อนแชร์"
           }
         },
         "tr" : {
@@ -16503,7 +16503,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动修正无法证明演示文稿完全无障碍。你未检查的替代文字和标题已在文件中标记为待审阅。共享前，请在 PowerPoint 或 Keynote 中打开文件检查它们。"
+            "value" : "自动修正无法证明演示文稿完全无障碍。你未检查的替代文本和标题已在文件中标记为待审阅。共享前，请在 PowerPoint 或 Keynote 中打开文件检查它们。"
           }
         },
         "zh-Hant" : {
@@ -16627,7 +16627,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Semak fail dengan pembaca skrin sebelum anda berkongsi."
+            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa persembahan boleh capai sepenuhnya. Semak fail dengan pembaca skrin sebelum anda berkongsi."
           }
         },
         "nb" : {
@@ -16805,7 +16805,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski način napravi sve promjene bez pitanja, osim što zamjenske tekstove i naslove koje je napisao provjeravate vi. Neki se problemi mogu samo navesti da ih sami ispravite. Da biste sami provjerili svaku promjenu, gore desno odaberite Provjeri svaku promjenu."
+            "value" : "Automatski način napravi sve promjene bez pitanja, osim što alternativne tekstove i naslove koje je napisao provjeravate vi. Neki se problemi mogu samo navesti da ih sami ispravite. Da biste sami provjerili svaku promjenu, gore desno odaberite Provjeri svaku promjenu."
           }
         },
         "hu" : {
@@ -16907,7 +16907,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "โหมดอัตโนมัติทำทุกการเปลี่ยนแปลงโดยไม่ถาม ยกเว้นข้อความแทนและชื่อเรื่องที่แอปเขียน ซึ่งคุณเป็นผู้ตรวจ ปัญหาบางอย่างทำได้เพียงแสดงรายการให้คุณแก้เอง หากต้องการตรวจแต่ละการเปลี่ยนแปลงด้วยตัวเอง ให้เลือก ตรวจทุกการเปลี่ยนแปลง ที่มุมขวาบน"
+            "value" : "โหมดอัตโนมัติทำทุกการเปลี่ยนแปลงโดยไม่ถาม ยกเว้นข้อความแสดงแทนและชื่อเรื่องที่แอปเขียน ซึ่งคุณเป็นผู้ตรวจ ปัญหาบางอย่างทำได้เพียงแสดงรายการให้คุณแก้เอง หากต้องการตรวจแต่ละการเปลี่ยนแปลงด้วยตัวเอง ให้เลือก ตรวจทุกการเปลี่ยนแปลง ที่มุมขวาบน"
           }
         },
         "tr" : {
@@ -16931,7 +16931,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动模式会直接做出所有修改，不会询问，只是由你检查它写的替代文字和标题。有些问题只能列出，由你修正。如要自己检查每处修改，请在右上角选择“逐项检查修改”。"
+            "value" : "自动模式会直接做出所有修改，不会询问，只是由你检查它写的替代文本和标题。有些问题只能列出，由你修正。如要自己检查每处修改，请在右上角选择“逐项检查修改”。"
           }
         },
         "zh-Hant" : {
@@ -17233,7 +17233,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski način napravi sve moguće promjene, a zatim vas zamoli da provjerite napisane zamjenske tekstove i naslove. Način Provjeri svaku promjenu omogućuje vam da pregledate probleme, odaberete promjene, vidite ih u pretpregledu i prije izvoza potvrdite zamjenske tekstove i naslove. Aplikacija pamti vaš odabir."
+            "value" : "Automatski način napravi sve moguće promjene, a zatim vas zamoli da provjerite napisane alternativne tekstove i naslove. Način Provjeri svaku promjenu omogućuje vam da pregledate probleme, odaberete promjene, vidite ih u pretpregledu i prije izvoza potvrdite alternativne tekstove i naslove. Aplikacija pamti vaš odabir."
           }
         },
         "hu" : {
@@ -17335,7 +17335,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "โหมดอัตโนมัติทำทุกการเปลี่ยนแปลงที่ทำได้ แล้วขอให้คุณตรวจข้อความแทนและชื่อเรื่องที่เขียน ตรวจทุกการเปลี่ยนแปลง ช่วยให้คุณตรวจปัญหา เลือกการเปลี่ยนแปลง ดูตัวอย่าง และยืนยันข้อความแทนและชื่อเรื่องก่อนส่งออก แอปจะจำตัวเลือกของคุณ"
+            "value" : "โหมดอัตโนมัติทำทุกการเปลี่ยนแปลงที่ทำได้ แล้วขอให้คุณตรวจข้อความแสดงแทนและชื่อเรื่องที่เขียน ตรวจทุกการเปลี่ยนแปลง ช่วยให้คุณตรวจปัญหา เลือกการเปลี่ยนแปลง ดูตัวอย่าง และยืนยันข้อความแสดงแทนและชื่อเรื่องก่อนส่งออก แอปจะจำตัวเลือกของคุณ"
           }
         },
         "tr" : {
@@ -17359,7 +17359,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动模式会做出所有可做的修改，然后请你检查它写的替代文字和标题。“逐项检查修改”让你在导出前查看问题、选择修改、预览并确认替代文字和标题。应用会记住你的选择。"
+            "value" : "自动模式会做出所有可做的修改，然后请你检查它写的替代文本和标题。“逐项检查修改”让你在导出前查看问题、选择修改、预览并确认替代文本和标题。App 会记住你的选择。"
           }
         },
         "zh-Hant" : {
@@ -17809,7 +17809,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comprova-ho tu mateix"
+            "value" : "Comprova-ho pel teu compte"
           }
         },
         "cs" : {
@@ -17845,7 +17845,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compruébalo tú mismo"
+            "value" : "Compruébalo por tu cuenta"
           }
         },
         "fi" : {
@@ -17929,7 +17929,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sprawdź sam"
+            "value" : "Sprawdź samodzielnie"
           }
         },
         "pt-BR" : {
@@ -18215,7 +18215,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "检查应用写的内容"
+            "value" : "检查 App 写的内容"
           }
         },
         "zh-Hant" : {
@@ -18469,7 +18469,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fortrolige oplysninger i dine slides forbliver fortrolige. Appen læser din fil og gemmer en ny tilgængelig kopi ved siden af den. Originalen ændres aldrig. På denne Mac gemmer den kun dine indstillinger, en liste over seneste filer og midlertidige eksempelkopier."
+            "value" : "Fortrolige oplysninger i dine dias forbliver fortrolige. Appen læser din fil og gemmer en ny tilgængelig kopi ved siden af den. Originalen ændres aldrig. På denne Mac gemmer den kun dine indstillinger, en liste over seneste filer og midlertidige eksempelkopier."
           }
         },
         "de" : {
@@ -18649,7 +18649,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "投影片中的機密資訊仍會保密。App 會讀取你的檔案，並在旁邊儲存一份新的無障礙副本，絕不更改原始檔案。在這部 Mac 上，它只會保留你的設定、最近使用的檔案列表和暫時預覽副本。"
+            "value" : "投影片中的機密資訊仍會保密。App 會讀取你的檔案，並在旁邊儲存一份新的無障礙副本，絕不更改原始檔案。在這台 Mac 上，它只會保留你的設定、最近使用的檔案列表和暫時預覽副本。"
           }
         }
       }
@@ -20401,7 +20401,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wie schwer"
+            "value" : "Schweregrad"
           }
         },
         "el" : {
@@ -20609,7 +20609,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sådan holdes dine slides private"
+            "value" : "Sådan holdes dine dias private"
           }
         },
         "de" : {
@@ -20871,7 +20871,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pomislio sam da bi ti EverySlide mogao biti koristan. To je besplatna aplikacija otvorenog koda za Mac koja pomaže da prezentacije budu pristupačnije i lakše za čitanje. Radi na tvom Macu, pa tvoji slajdovi nikad ne napuštaju računalo."
+            "value" : "Čini mi se da bi ti EverySlide mogao biti koristan. To je besplatna aplikacija otvorenog koda za Mac koja pomaže da prezentacije budu pristupačnije i lakše za čitanje. Radi na tvom Macu, pa tvoji slajdovi nikad ne napuštaju računalo."
           }
         },
         "hu" : {
@@ -20907,7 +20907,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saya rasa EverySlide mungkin berguna untuk anda. Ia ialah app Mac percuma dan sumber terbuka yang membantu menjadikan pembentangan lebih mudah diakses dan dibaca. Ia berfungsi pada Mac anda, jadi slaid anda tidak pernah meninggalkan komputer anda."
+            "value" : "Saya rasa EverySlide mungkin berguna untuk anda. Ia ialah app Mac percuma dan sumber terbuka yang membantu menjadikan persembahan lebih mudah diakses dan dibaca. Ia berfungsi pada Mac anda, jadi slaid anda tidak pernah meninggalkan komputer anda."
           }
         },
         "nb" : {
@@ -20925,7 +20925,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pomyślałem, że EverySlide może Ci się przydać. To darmowa aplikacja na Maca o otwartym kodzie źródłowym, która pomaga uczynić prezentacje bardziej dostępnymi i łatwiejszymi do czytania. Działa na Twoim Macu, więc slajdy nigdy nie opuszczają Twojego komputera."
+            "value" : "Wydaje mi się, że EverySlide może Ci się przydać. To darmowa aplikacja na Maca o otwartym kodzie źródłowym, która pomaga uczynić prezentacje bardziej dostępnymi i łatwiejszymi do czytania. Działa na Twoim Macu, więc slajdy nigdy nie opuszczają Twojego komputera."
           }
         },
         "pt-BR" : {
@@ -20961,7 +20961,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mislil sem, da bi ti EverySlide lahko prišel prav. To je brezplačna odprtokodna aplikacija za Mac, ki pomaga narediti predstavitve bolj dostopne in lažje berljive. Deluje na tvojem Macu, zato diapozitivi nikoli ne zapustijo računalnika."
+            "value" : "Zdi se mi, da bi ti EverySlide lahko prišel prav. To je brezplačna odprtokodna aplikacija za Mac, ki pomaga narediti predstavitve bolj dostopne in lažje berljive. Deluje na tvojem Macu, zato diapozitivi nikoli ne zapustijo računalnika."
           }
         },
         "sv" : {
@@ -20985,7 +20985,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Я подумав, що EverySlide може тобі знадобитися. Це безкоштовна програма для Mac із відкритим кодом, яка допомагає зробити презентації доступнішими й легшими для читання. Вона працює на твоєму Mac, тож слайди ніколи не залишають комп’ютер."
+            "value" : "Мені здається, що EverySlide може тобі знадобитися. Це безкоштовна програма для Mac із відкритим кодом, яка допомагає зробити презентації доступнішими й легшими для читання. Вона працює на твоєму Mac, тож слайди ніколи не залишають комп’ютер."
           }
         },
         "vi" : {
@@ -22501,7 +22501,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keynote、舊版 PowerPoint、OpenDocument 和 WPS 檔案會在這部 Mac 上以 Keynote 或 LibreOffice 打開。如果你將副本儲存在會同步的檔案夾中（例如 iCloud 雲碟或 OneDrive），該服務會像其他檔案一樣拷貝它。"
+            "value" : "Keynote、舊版 PowerPoint、OpenDocument 和 WPS 檔案會在這台 Mac 上以 Keynote 或 LibreOffice 打開。如果你將副本儲存在會同步的檔案夾中（例如 iCloud 雲碟或 OneDrive），該服務會像其他檔案一樣拷貝它。"
           }
         }
       }
@@ -22863,7 +22863,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Carregar de Ficheiro…"
+            "value" : "Carregar de ficheiro…"
           }
         },
         "ro" : {
@@ -23261,7 +23261,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jadikan ${presentation} boleh diakses"
+            "value" : "Jadikan ${presentation} boleh capai"
           }
         },
         "nb" : {
@@ -23345,7 +23345,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Làm cho ${presentation} trợ năng"
+            "value" : "Làm cho ${presentation} dễ tiếp cận"
           }
         },
         "zh-Hans" : {
@@ -23469,13 +23469,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "슬라이드를 손쉬운 사용에 맞게 만들기"
+            "value" : "슬라이드를 접근 가능하게 만들기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jadikan Slaid Boleh Diakses"
+            "value" : "Jadikan Slaid Boleh Capai"
           }
         },
         "nb" : {
@@ -23559,7 +23559,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Làm cho trang chiếu trợ năng"
+            "value" : "Làm cho trang chiếu dễ tiếp cận"
           }
         },
         "zh-Hans" : {
@@ -23647,13 +23647,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक मोड के सभी सुधारों के साथ प्रेज़ेंटेशन की सुलभ कॉपी बनाता है और उसे मूल फ़ाइल के बगल में सहेजता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी समीक्षा के लिए चिह्नित होते हैं। सब कुछ इसी Mac पर चलता है।"
+            "value" : "ऑटोमैटिक मोड के सभी सुधारों के साथ प्रेज़ेंटेशन की सुलभ कॉपी बनाता है और उसे मूल फ़ाइल के बगल में सेव करता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी समीक्षा के लिए चिह्नित होते हैं। सब कुछ इसी Mac पर चलता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Izrađuje pristupačnu kopiju prezentacije sa svim ispravcima automatskog načina i sprema je pokraj izvornika. Predloženi zamjenski tekst i naslovi slajdova označeni su kako biste ih pregledali. Sve se izvodi na ovom Macu."
+            "value" : "Izrađuje pristupačnu kopiju prezentacije sa svim ispravcima automatskog načina i sprema je pokraj izvornika. Predloženi alternativni tekst i naslovi slajdova označeni su kako biste ih pregledali. Sve se izvodi na ovom Macu."
           }
         },
         "hu" : {
@@ -23689,7 +23689,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuat salinan pembentangan yang boleh diakses dengan semua pembetulan Mod Automatik dan menyimpannya di sebelah fail asal. Teks alternatif dan tajuk slaid yang dicadangkan ditanda untuk anda semak. Semuanya berjalan pada Mac ini."
+            "value" : "Membuat salinan persembahan yang boleh capai dengan semua pembetulan Mod Automatik dan menyimpannya di sebelah fail asal. Teks alternatif dan tajuk slaid yang dicadangkan ditanda untuk anda semak. Semuanya berjalan pada Mac ini."
           }
         },
         "nb" : {
@@ -23773,13 +23773,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tạo bản sao trợ năng của bài thuyết trình với mọi sửa đổi của Chế độ tự động và lưu cạnh tệp gốc. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được đánh dấu để bạn xem lại. Mọi thứ chạy trên máy Mac này."
+            "value" : "Tạo bản sao dễ tiếp cận của bài thuyết trình với mọi sửa đổi của Chế độ tự động và lưu cạnh tệp gốc. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được đánh dấu để bạn xem lại. Mọi thứ chạy trên máy Mac này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "用自动模式的全部修正制作演示文稿的无障碍副本，并保存在原文件旁边。建议的替代文本和幻灯片标题会被标记，供你检查。一切都在这台 Mac 上运行。"
+            "value" : "用自动模式的全部修正制作演示文稿的无障碍副本，并存储在原文件旁边。建议的替代文本和幻灯片标题会被标记，供你检查。一切都在这台 Mac 上运行。"
           }
         },
         "zh-Hant" : {
@@ -24271,7 +24271,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaatii Keynoten tähän Maciin."
+            "value" : "Vaatii Keynoten tässä Macissa."
           }
         },
         "fr" : {
@@ -24855,7 +24855,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "這部 Mac 上沒有 App 能打開%@。請安裝能打開此格式的 App，或使用「在 Finder 中顯示」找到該檔案。"
+            "value" : "這台 Mac 上沒有 App 能打開%@。請安裝能打開此格式的 App，或使用「在 Finder 中顯示」找到該檔案。"
           }
         }
       }
@@ -25497,7 +25497,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "這部 Mac 上未設定郵件 App"
+            "value" : "這台 Mac 上未設定郵件 App"
           }
         }
       }
@@ -25705,7 +25705,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "还没有已保存的配置。要保存配置，请在“选择修复”步骤中设好开关，然后选择“存储为配置…”。"
+            "value" : "还没有已存储的配置。要存储配置，请在“选择修复”步骤中设好开关，然后选择“存储为配置…”。"
           }
         },
         "zh-Hant" : {
@@ -26423,7 +26423,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "פתח אחרונים"
+            "value" : "פתיחת אחרונים"
           }
         },
         "hi" : {
@@ -27755,7 +27755,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembentangan"
+            "value" : "Persembahan"
           }
         },
         "nb" : {
@@ -28273,7 +28273,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已保存配置：%@"
+            "value" : "已存储配置：%@"
           }
         },
         "zh-Hant" : {
@@ -29039,7 +29039,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buang Profil"
+            "value" : "Alih Keluar Profil"
           }
         },
         "nb" : {
@@ -29069,7 +29069,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remover Perfil"
+            "value" : "Remover perfil"
           }
         },
         "ro" : {
@@ -29307,7 +29307,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odstranim »%@«?"
+            "value" : "Želite odstraniti »%@«?"
           }
         },
         "sv" : {
@@ -30263,7 +30263,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tallenna ja merkitse myöhemmäksi"
+            "value" : "Tallenna ja merkitse myöhempää varten"
           }
         },
         "fr" : {
@@ -30413,7 +30413,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "保存并标记稍后检查"
+            "value" : "存储并标记稍后检查"
           }
         },
         "zh-Hant" : {
@@ -30567,7 +30567,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar como Perfil"
+            "value" : "Guardar como perfil"
           }
         },
         "ro" : {
@@ -30781,7 +30781,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar como Perfil…"
+            "value" : "Guardar como perfil…"
           }
         },
         "ro" : {
@@ -30995,7 +30995,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar em Ficheiro…"
+            "value" : "Guardar em ficheiro…"
           }
         },
         "ro" : {
@@ -31137,7 +31137,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ सहेजा गया। समीक्षा के लिए आइटम: %lld। उन्हें जाँचने के लिए इसे EverySlide या PowerPoint में खोलें।"
+            "value" : "%@ सेव किया गया। समीक्षा के लिए आइटम: %lld। उन्हें जाँचने के लिए इसे EverySlide या PowerPoint में खोलें।"
           }
         },
         "hr" : {
@@ -31351,7 +31351,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ सहेजा गया। किसी चीज़ की समीक्षा ज़रूरी नहीं है।"
+            "value" : "%@ सेव किया गया। किसी चीज़ की समीक्षा ज़रूरी नहीं है।"
           }
         },
         "hr" : {
@@ -31399,7 +31399,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ er arkivert. Ingenting må gås gjennom."
+            "value" : "%@ er lagret. Ingenting må gjennomgås."
           }
         },
         "nl" : {
@@ -31411,7 +31411,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zachowano %@. Nie ma nic do sprawdzenia."
+            "value" : "Zapisano %@. Nie ma nic do sprawdzenia."
           }
         },
         "pt-BR" : {
@@ -31697,7 +31697,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已保存的修复配置"
+            "value" : "已存储的修复配置"
           }
         },
         "zh-Hant" : {
@@ -31911,7 +31911,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "保存副本。你未检查的文字在文件中仍标记为待审阅，猜测则不会写入。"
+            "value" : "存储副本。你未检查的文字在文件中仍标记为待审阅，猜测则不会写入。"
           }
         },
         "zh-Hant" : {
@@ -32593,7 +32593,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viser, hvordan dine slides holdes private"
+            "value" : "Viser, hvordan dine dias holdes private"
           }
         },
         "de" : {
@@ -32831,7 +32831,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dian otsikot"
+            "value" : "Diojen otsikot"
           }
         },
         "fr" : {
@@ -33045,7 +33045,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dian otsikoita ei vielä tarkistettu"
+            "value" : "Diojen otsikoita ei ole vielä tarkistettu"
           }
         },
         "fr" : {
@@ -34657,7 +34657,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preklopim na »%@«?"
+            "value" : "Želite preklopiti na »%@«?"
           }
         },
         "sv" : {
@@ -35121,7 +35121,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "应用修正"
+            "value" : "App 修正"
           }
         },
         "zh-Hant" : {
@@ -35335,7 +35335,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "应用建议，你来检查"
+            "value" : "App 建议，你来检查"
           }
         },
         "zh-Hant" : {
@@ -35845,7 +35845,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“स्लाइड को सुलभ बनाएँ” क्रिया बिना कोई विंडो खोले प्रेज़ेंटेशन पर ऑटोमैटिक मोड के सभी सुधार लागू करती है और कॉपी को मूल फ़ाइल के बगल में सहेजती है। इसे शॉर्टकट ऐप में ढूँढें, Siri से कहें “EverySlide से स्लाइड को सुलभ बनाओ”, या Spotlight में खोजें। Finder में उपयोग करने के लिए, इस क्रिया से एक शॉर्टकट बनाएँ, फिर शॉर्टकट के विवरण में “क्विक ऐक्शन के रूप में उपयोग करें” और “Finder” चालू करें। इसके बाद आप किसी प्रेज़ेंटेशन पर Control‑क्लिक करके क्विक ऐक्शन चुन सकते हैं।"
+            "value" : "“स्लाइड को सुलभ बनाएँ” क्रिया बिना कोई विंडो खोले प्रेज़ेंटेशन पर ऑटोमैटिक मोड के सभी सुधार लागू करती है और कॉपी को मूल फ़ाइल के बगल में सेव करती है। इसे शॉर्टकट ऐप में ढूँढें, Siri से कहें “EverySlide से स्लाइड को सुलभ बनाओ”, या Spotlight में खोजें। Finder में उपयोग करने के लिए, इस क्रिया से एक शॉर्टकट बनाएँ, फिर शॉर्टकट के विवरण में “क्विक ऐक्शन के रूप में उपयोग करें” और “Finder” चालू करें। इसके बाद आप किसी प्रेज़ेंटेशन पर Control‑क्लिक करके क्विक ऐक्शन चुन सकते हैं।"
           }
         },
         "hr" : {
@@ -35887,7 +35887,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tindakan Jadikan Slaid Boleh Diakses menggunakan semua pembetulan Mod Automatik pada pembentangan tanpa membuka tetingkap dan menyimpan salinan di sebelah fail asal. Cari dalam app Pintasan, minta Siri “Jadikan slaid boleh diakses dengan EverySlide”, atau cari dalam Spotlight. Untuk menggunakannya dalam Finder, buat pintasan dengan tindakan ini, kemudian dalam butiran pintasan hidupkan Guna sebagai Tindakan Pantas dan Finder. Selepas itu anda boleh Control-klik pembentangan dan pilih Tindakan Pantas."
+            "value" : "Tindakan Jadikan Slaid Boleh Capai menggunakan semua pembetulan Mod Automatik pada persembahan tanpa membuka tetingkap dan menyimpan salinan di sebelah fail asal. Cari dalam app Pintasan, minta Siri “Jadikan slaid boleh capai dengan EverySlide”, atau cari dalam Spotlight. Untuk menggunakannya dalam Finder, buat pintasan dengan tindakan ini, kemudian dalam butiran pintasan hidupkan Guna sebagai Tindakan Pantas dan Finder. Selepas itu anda boleh Control-klik persembahan dan pilih Tindakan Pantas."
           }
         },
         "nb" : {
@@ -35971,13 +35971,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tác vụ Làm cho trang chiếu trợ năng áp dụng mọi sửa đổi của Chế độ tự động cho bài thuyết trình mà không mở cửa sổ, và lưu bản sao cạnh tệp gốc. Hãy tìm tác vụ trong ứng dụng Phím tắt, yêu cầu Siri “Làm cho trang chiếu trợ năng bằng EverySlide”, hoặc tìm trong Spotlight. Để dùng trong Finder, hãy tạo một phím tắt với tác vụ này, sau đó trong chi tiết phím tắt, bật Sử dụng làm Tác vụ nhanh và Finder. Sau đó bạn có thể Control-bấm vào bài thuyết trình và chọn Tác vụ nhanh."
+            "value" : "Tác vụ Làm cho trang chiếu dễ tiếp cận áp dụng mọi sửa đổi của Chế độ tự động cho bài thuyết trình mà không mở cửa sổ, và lưu bản sao cạnh tệp gốc. Hãy tìm tác vụ trong ứng dụng Phím tắt, yêu cầu Siri “Làm cho trang chiếu dễ tiếp cận bằng EverySlide”, hoặc tìm trong Spotlight. Để dùng trong Finder, hãy tạo một phím tắt với tác vụ này, sau đó trong chi tiết phím tắt, bật Sử dụng làm Tác vụ nhanh và Finder. Sau đó bạn có thể Control-bấm vào bài thuyết trình và chọn Tác vụ nhanh."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“让幻灯片无障碍”操作无需打开窗口即可对演示文稿应用自动模式的全部修正，并将副本保存在原文件旁边。你可以在“快捷指令” App 中找到它，对 Siri 说“用 EverySlide 让幻灯片无障碍”，或在聚焦中搜索它。要在访达中使用，请用此操作创建一个快捷指令，然后在快捷指令详细信息中打开“用作快速操作”和“访达”。之后，你可以按住 Control 键点按演示文稿并选取“快速操作”。"
+            "value" : "“让幻灯片无障碍”操作无需打开窗口即可对演示文稿应用自动模式的全部修正，并将副本存储在原文件旁边。你可以在“快捷指令” App 中找到它，对 Siri 说“用 EverySlide 让幻灯片无障碍”，或在聚焦中搜索它。要在访达中使用，请用此操作创建一个快捷指令，然后在快捷指令详细信息中打开“用作快速操作”和“访达”。之后，你可以按住 Control 键点按演示文稿并选取“快速操作”。"
           }
         },
         "zh-Hant" : {
@@ -36101,7 +36101,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tindakan Jadikan Slaid Boleh Diakses dalam Pintasan, Siri dan Spotlight berfungsi dengan cara yang sama, pada Mac ini."
+            "value" : "Tindakan Jadikan Slaid Boleh Capai dalam Pintasan, Siri dan Spotlight berfungsi dengan cara yang sama, pada Mac ini."
           }
         },
         "nb" : {
@@ -36185,7 +36185,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tác vụ Làm cho trang chiếu trợ năng trong Phím tắt, Siri và Spotlight hoạt động theo cách tương tự, trên máy Mac này."
+            "value" : "Tác vụ Làm cho trang chiếu dễ tiếp cận trong Phím tắt, Siri và Spotlight hoạt động theo cách tương tự, trên máy Mac này."
           }
         },
         "zh-Hans" : {
@@ -37599,7 +37599,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembentangan ini belum boleh diakses sepenuhnya. Slaid dengan isu: %lld daripada %lld. Belum ada apa-apa diubah."
+            "value" : "Persembahan ini belum boleh capai sepenuhnya. Slaid dengan isu: %lld daripada %lld. Belum ada apa-apa diubah."
           }
         },
         "nb" : {
@@ -37909,7 +37909,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "這有助於說明圖片的用途，而不只是圖片中有什麼。模型只會在這部 Mac 上讀取投影片，任何內容都不會離開這部 Mac。除非你開啟，否則保持關閉。標題建議和淺白語言建議一律會讀取投影片文字，因為它們由這些文字產生。"
+            "value" : "這有助於說明圖片的用途，而不只是圖片中有什麼。模型只會在這台 Mac 上讀取投影片，任何內容都不會離開這台 Mac。除非你開啟，否則保持關閉。標題建議和淺白語言建議一律會讀取投影片文字，因為它們由這些文字產生。"
           }
         }
       }
@@ -38699,7 +38699,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver Relatório"
+            "value" : "Ver relatório"
           }
         },
         "ro" : {
@@ -39917,7 +39917,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša je kopija gotovo spremna. Provjerite zamjenske tekstove i naslove koje je aplikacija napisala."
+            "value" : "Vaša je kopija gotovo spremna. Provjerite alternativne tekstove i naslove koje je aplikacija napisala."
           }
         },
         "hu" : {
@@ -40019,7 +40019,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "สำเนาของคุณใกล้พร้อมแล้ว โปรดตรวจข้อความแทนและชื่อเรื่องที่แอปเขียน"
+            "value" : "สำเนาของคุณใกล้พร้อมแล้ว โปรดตรวจข้อความแสดงแทนและชื่อเรื่องที่แอปเขียน"
           }
         },
         "tr" : {
@@ -40043,7 +40043,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "副本快完成了。请检查应用写的替代文字和标题。"
+            "value" : "副本快完成了。请检查 App 写的替代文本和标题。"
           }
         },
         "zh-Hant" : {
@@ -40625,7 +40625,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "texto alternativo no slide %lld"
+            "value" : "texto alternativo no diapositivo %lld"
           }
         },
         "ro" : {
@@ -40637,7 +40637,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "замещающий текст на слайде %lld"
+            "value" : "альтернативный текст на слайде %lld"
           }
         },
         "sk" : {
@@ -41463,7 +41463,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voor"
+            "value" : "Vóór"
           }
         },
         "pl" : {
@@ -41909,7 +41909,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limite de slide sobrecarregado: %lld palavras"
+            "value" : "Limite de diapositivo sobrecarregado: %lld palavras"
           }
         },
         "ro" : {
@@ -43835,7 +43835,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A verificar slides"
+            "value" : "A verificar diapositivos"
           }
         },
         "ro" : {
@@ -44477,7 +44477,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolher Ficheiro…"
+            "value" : "Escolher ficheiro…"
           }
         },
         "ro" : {
@@ -44905,7 +44905,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolher Correções"
+            "value" : "Escolher correções"
           }
         },
         "ro" : {
@@ -45547,7 +45547,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fechar Ficheiro"
+            "value" : "Fechar ficheiro"
           }
         },
         "ro" : {
@@ -45761,7 +45761,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fechar Ficheiro e Voltar ao Início"
+            "value" : "Fechar ficheiro e voltar ao início"
           }
         },
         "ro" : {
@@ -46005,7 +46005,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Komprimerad"
+            "value" : "Hopfälld"
           }
         },
         "th" : {
@@ -48341,7 +48341,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Можно редактировать в LibreOffice и Keynote. Сохраняет замещающий текст и заголовки. Создаётся в LibreOffice."
+            "value" : "Можно редактировать в LibreOffice и Keynote. Сохраняет альтернативный текст и заголовки. Создаётся в LibreOffice."
           }
         },
         "sk" : {
@@ -48555,7 +48555,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Редактируемый. Сохраняет замещающий текст, заголовки, порядок чтения и язык."
+            "value" : "Редактируемый. Сохраняет альтернативный текст, заголовки, порядок чтения и язык."
           }
         },
         "sk" : {
@@ -49215,7 +49215,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Expanderad"
+            "value" : "Utfälld"
           }
         },
         "th" : {
@@ -49613,7 +49613,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exportar Cópia Acessível"
+            "value" : "Exportar cópia acessível"
           }
         },
         "ro" : {
@@ -51967,7 +51967,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assinalar slides com mais de %lld palavras"
+            "value" : "Assinalar diapositivos com mais de %lld palavras"
           }
         },
         "ro" : {
@@ -53489,7 +53489,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se vrnem na začetek?"
+            "value" : "Želite se vrniti na začetek?"
           }
         },
         "sv" : {
@@ -53679,7 +53679,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ir para o Slide %lld"
+            "value" : "Ir para o diapositivo %lld"
           }
         },
         "ro" : {
@@ -54321,7 +54321,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajuda e Fontes"
+            "value" : "Ajuda e fontes"
           }
         },
         "ro" : {
@@ -55243,7 +55243,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "匯入"
+            "value" : "輸入"
           }
         }
       }
@@ -56949,7 +56949,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 无法转换 %@，它可能受密码保护或已损坏。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "LibreOffice 无法转换 %@，它可能受密码保护或已损坏。请在创建它的 App 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
         "zh-Hant" : {
@@ -57805,7 +57805,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "LibreOffice 转换 %@ 耗时过长。请在创建它的应用中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
+            "value" : "LibreOffice 转换 %@ 耗时过长。请在创建它的 App 中将其存储为 PowerPoint (.pptx)，然后在此处选择新文件。"
           }
         },
         "zh-Hant" : {
@@ -59053,7 +59053,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcar como Verificado"
+            "value" : "Marcar como verificado"
           }
         },
         "ro" : {
@@ -61193,7 +61193,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próximo Slide"
+            "value" : "Próximo diapositivo"
           }
         },
         "ro" : {
@@ -61407,7 +61407,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próximo slide (⌘])"
+            "value" : "Próximo diapositivo (⌘])"
           }
         },
         "ro" : {
@@ -61633,7 +61633,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ни один автоматический инструмент не может доказать, что презентация соответствует WCAG 2.2 AA. Замещающий текст и заголовки, написанные программой, отмечены как непроверенные, пока вы их не проверите. Диаграммы, видео и ссылки перечислены для проверки."
+            "value" : "Ни один автоматический инструмент не может доказать, что презентация соответствует WCAG 2.2 AA. Альтернативный текст и заголовки, написанные программой, отмечены как непроверенные, пока вы их не проверите. Диаграммы, видео и ссылки перечислены для проверки."
           }
         },
         "sk" : {
@@ -61681,7 +61681,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "任何自动工具都无法证明演示文稿符合 WCAG 2.2 AA。应用生成的替代文本和标题在你检查之前都会标记为未审阅。图表、视频和链接会列出供你检查。"
+            "value" : "任何自动工具都无法证明演示文稿符合 WCAG 2.2 AA。App 生成的替代文本和标题在你检查之前都会标记为未审阅。图表、视频和链接会列出供你检查。"
           }
         },
         "zh-Hant" : {
@@ -62143,7 +62143,7 @@
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diffodd"
+            "value" : "I ffwrdd"
           }
         },
         "da" : {
@@ -62215,7 +62215,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No"
+            "value" : "Disattivato"
           }
         },
         "ja" : {
@@ -62691,7 +62691,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir Relatório"
+            "value" : "Abrir relatório"
           }
         },
         "ro" : {
@@ -66971,7 +66971,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide Anterior"
+            "value" : "Diapositivo anterior"
           }
         },
         "ro" : {
@@ -67185,7 +67185,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide anterior (⌘[)"
+            "value" : "Diapositivo anterior (⌘[)"
           }
         },
         "ro" : {
@@ -67749,7 +67749,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "בצע שוב"
+            "value" : "ביצוע חוזר"
           }
         },
         "hi" : {
@@ -68897,7 +68897,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar Cópia Acessível"
+            "value" : "Guardar cópia acessível"
           }
         },
         "ro" : {
@@ -70103,7 +70103,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הצג ב-Finder"
+            "value" : "הצגה ב-Finder"
           }
         },
         "hi" : {
@@ -70395,7 +70395,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar o slide %lld nas pré-visualizações acima"
+            "value" : "Mostrar o diapositivo %lld nas pré-visualizações acima"
           }
         },
         "ro" : {
@@ -71037,7 +71037,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lado a Lado"
+            "value" : "Lado a lado"
           }
         },
         "ro" : {
@@ -71251,7 +71251,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %@"
+            "value" : "Diapositivo %@"
           }
         },
         "ro" : {
@@ -71465,7 +71465,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %@: título"
+            "value" : "Diapositivo %@: título"
           }
         },
         "ro" : {
@@ -71679,7 +71679,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %lld"
+            "value" : "Diapositivo %lld"
           }
         },
         "ro" : {
@@ -71893,7 +71893,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %lld de %lld"
+            "value" : "Diapositivo %lld de %lld"
           }
         },
         "ro" : {
@@ -72107,7 +72107,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %lld: gráfico “%@”"
+            "value" : "Diapositivo %lld: gráfico “%@”"
           }
         },
         "ro" : {
@@ -72321,7 +72321,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slide %lld: imagem “%@”"
+            "value" : "Diapositivo %lld: imagem “%@”"
           }
         },
         "ro" : {
@@ -72535,7 +72535,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Títulos de slide confirmados"
+            "value" : "Títulos de diapositivo confirmados"
           }
         },
         "ro" : {
@@ -72749,7 +72749,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slides %@"
+            "value" : "Diapositivos %@"
           }
         },
         "ro" : {
@@ -76447,7 +76447,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "应用中的文字"
+            "value" : "此 App 中的文字"
           }
         },
         "zh-Hant" : {
@@ -78741,7 +78741,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dica: deslize dois dedos para a esquerda ou para a direita sobre os slides para mudar de slide."
+            "value" : "Dica: deslize dois dedos para a esquerda ou para a direita sobre os diapositivos para mudar de diapositivo."
           }
         },
         "ro" : {
@@ -78955,7 +78955,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Título do slide %@"
+            "value" : "Título do diapositivo %@"
           }
         },
         "ro" : {
@@ -79169,7 +79169,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "título no slide %@"
+            "value" : "título no diapositivo %@"
           }
         },
         "ro" : {
@@ -79733,7 +79733,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "בטל"
+            "value" : "ביטול"
           }
         },
         "hi" : {
@@ -80941,7 +80941,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "本应用的功能"
+            "value" : "此 App 的功能"
           }
         },
         "zh-Hant" : {
@@ -81659,7 +81659,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "עובד"
+            "value" : "בעבודה"
           }
         },
         "hi" : {
@@ -82177,7 +82177,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пишется замещающий текст"
+            "value" : "Пишется альтернативный текст"
           }
         },
         "sk" : {
@@ -82391,7 +82391,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пишется замещающий текст. Изображений: %lld"
+            "value" : "Пишется альтернативный текст. Изображений: %lld"
           }
         },
         "sk" : {
@@ -82605,7 +82605,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пишется замещающий текст для 1 изображения"
+            "value" : "Пишется альтернативный текст для 1 изображения"
           }
         },
         "sk" : {
@@ -83335,7 +83335,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dine slides forbliver private"
+            "value" : "Dine dias forbliver private"
           }
         },
         "de" : {
