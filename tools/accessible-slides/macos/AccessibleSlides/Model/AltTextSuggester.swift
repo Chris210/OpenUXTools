@@ -144,7 +144,10 @@ enum AltTextSuggester {
         var parts: [String] = []
         if let top { parts.append("Chart titled “\(top.text)”") } else { parts.append("Chart") }
         if bottom.count >= 2 {
-            parts.append("showing " + englishList(bottom.prefix(8).map(\.text)))
+            // The draft is in English, so the list is too ("a, b and c"),
+            // whatever language the Mac uses.
+            let names = bottom.prefix(8).map(\.text)
+            parts.append("showing " + names.dropLast().joined(separator: ", ") + " and " + names.last!)
         }
         if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
             let format: (Double) -> String = { $0.rounded() == $0 ? String(Int($0)) : String($0) }
