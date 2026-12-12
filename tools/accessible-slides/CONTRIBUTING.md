@@ -1,4 +1,4 @@
-# Contributing to Accessible Slides
+# Contributing to EverySlide
 
 Please follow the project-wide [contributing guide](../../CONTRIBUTING.md). Points specific to this tool:
 

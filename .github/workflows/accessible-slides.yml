@@ -1,9 +1,9 @@
-# Checks for Accessible Slides on every pull request that touches it:
+# Checks for EverySlide (folder tools/accessible-slides) on every pull request that touches it:
 #   engine: runs the engine tests and checks that the copy of engine.js in
 #           the Xcode project matches the TypeScript source.
 #   macos:  builds the Mac app with Xcode (unsigned), so Swift errors show up
 #           before anyone opens the project.
-name: Accessible Slides
+name: EverySlide
 
 on:
   pull_request:
@@ -50,14 +50,14 @@ jobs:
           build
       - name: Check the app icon was built
         run: |
-          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/AccessibleSlides.app' -maxdepth 6 | head -1)
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/EverySlide.app' -maxdepth 6 | head -1)
           ls "$app/Contents/Resources"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"
           test -f "$app/Contents/Resources/AppIcon.icns"
       - name: Run the app's self-check (menus, recents, toolbar, icon)
         run: |
-          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/AccessibleSlides.app' -maxdepth 6 | head -1)
-          "$app/Contents/MacOS/AccessibleSlides" -OUXDiagnose &
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/EverySlide.app' -maxdepth 6 | head -1)
+          "$app/Contents/MacOS/EverySlide" -OUXDiagnose &
           pid=$!
           for i in $(seq 1 30); do sleep 1; kill -0 $pid 2>/dev/null || break; done
           kill $pid 2>/dev/null || true

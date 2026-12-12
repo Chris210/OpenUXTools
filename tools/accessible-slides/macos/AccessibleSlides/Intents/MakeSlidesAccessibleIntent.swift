@@ -61,7 +61,7 @@ struct MakeSlidesAccessibleIntent: AppIntent {
         if output.needsReview == 0 {
             dialog = IntentDialog("Saved \(name). Nothing needs your review.")
         } else {
-            dialog = IntentDialog("Saved \(name). Items to review: \(output.needsReview). Open it in Accessible Slides or PowerPoint to check them.")
+            dialog = IntentDialog("Saved \(name). Items to review: \(output.needsReview). Open it in EverySlide or PowerPoint to check them.")
         }
         return .result(value: file, dialog: dialog)
     }

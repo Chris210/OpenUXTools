@@ -6,7 +6,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "openuxtools": {
-    "name": "Accessible Slides",
+    "name": "EverySlide",
     "description": "Check a PowerPoint deck against WCAG 2.2 AA, apply neurodivergent-friendly changes and save an accessible copy. Mac app, in beta.",
     "web": false,
     "platforms": "macOS (beta)",

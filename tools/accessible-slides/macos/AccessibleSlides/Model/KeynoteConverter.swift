@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Opens Keynote (.key) files and saves Keynote copies by asking Keynote
 // itself to convert, because the Keynote file format is private. Keynote
-// must be installed. macOS asks once for permission ("Accessible Slides
+// must be installed. macOS asks once for permission ("EverySlide
 // wants to control Keynote"). Everything happens on this Mac.
 //
 // Each conversion between Keynote and PowerPoint can lose things, such as
@@ -108,9 +108,9 @@ enum KeynoteConverter {
         if result.status == -1 {
             throw ConversionError(message: String(localized: "Keynote took too long to convert \(name). Try again, or export it from Keynote yourself."))
         }
-        // -1743: the person has not allowed Accessible Slides to control Keynote.
+        // -1743: the person has not allowed EverySlide to control Keynote.
         if result.error.contains("-1743") {
-            throw ConversionError(message: String(localized: "Accessible Slides is not allowed to control Keynote. Open System Settings > Privacy & Security > Automation, turn on Keynote under Accessible Slides, then try again."))
+            throw ConversionError(message: String(localized: "EverySlide is not allowed to control Keynote. Open System Settings > Privacy & Security > Automation, turn on Keynote under EverySlide, then try again."))
         }
         guard result.status == 0, FileManager.default.fileExists(atPath: output.path) else {
             throw ConversionError(message: String(localized: "Keynote could not convert \(name). It may be password-protected or damaged. Try exporting it from Keynote yourself."))

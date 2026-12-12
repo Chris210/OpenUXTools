@@ -4,7 +4,7 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, paragraphText, runs, textBodies, wordCount } from './pptx.ts';
+import { isAddedSlideNumber, paragraphText, runs, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { bestTextColour, contrast, isLargeText, levelChain, resolveColour, runStyle, shapeBackground } from './style.ts';
 import type { RGB } from './style.ts';
@@ -130,7 +130,7 @@ export function checkTextSize(ctx: Context): void {
     // text grows the rows and can push the table off the slide, and footers
     // are usually meant to be small. The person decides.
     const inTables = below((s) => isTableShape(s));
-    const inFooters = below((s) => s.role === 'footer' && s.name !== ADDED_SLIDE_NUMBER);
+    const inFooters = below((s) => s.role === 'footer' && !isAddedSlideNumber(s.name));
     if (!small.length && !inTables.length && !inFooters.length) continue;
 
     const notes: string[] = [];
@@ -385,7 +385,7 @@ export function checkLanguage(ctx: Context): void {
     return distinct.size === 0 ? '' : distinct.size === 1 ? [...distinct][0]! : null;
   };
   // Slide numbers the app added are English whatever the deck, so they never decide a language.
-  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
   const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '').filter(Boolean);
   const deckLanguage = only(deckTags);
   // What PowerPoint itself falls back to: the deck's default text style.

@@ -16,7 +16,7 @@ cpSync('site/dist', 'dist', { recursive: true });
 
 for (const entry of readdirSync('tools', { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
-  // Native-only tools (for example the Accessible Slides Mac app) set
+  // Native-only tools (for example the EverySlide Mac app) set
   // "openuxtools": { "web": false } and have no web build.
   const pkgFile = `tools/${entry.name}/package.json`;
   const pkg = existsSync(pkgFile) ? JSON.parse(readFileSync(pkgFile, 'utf8')) : {};

@@ -5,7 +5,7 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -163,7 +163,7 @@ function mainLanguage(ctx: Context, slide: Slide): string {
   const commonest = (docs: Slide[]) => {
     const counts = new Map<string, number>();
     for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-      if (shape.name === ADDED_SLIDE_NUMBER) continue; // English whatever the deck
+      if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
       for (const rPr of desc(shape.el, NS.a, 'rPr')) {
         const lang = rPr.getAttribute('lang');
         if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
@@ -550,7 +550,7 @@ const NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
 export function checkSlideNumbers(ctx: Context): void {
   const total = ctx.pkg.slides.length;
   for (const slide of ctx.pkg.slides) {
-    if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME)) continue;
+    if (shapes(slide.doc).some((s) => isAddedSlideNumber(s.name))) continue;
     if (!ctx.report('slide-numbers', slide.number, { count: 1, severity: 'suggestion', detail: `Adds “Slide ${slide.number} of ${total}”.` })) continue;
     const tree = spTree(slide.doc);
     if (!tree) continue;

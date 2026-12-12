@@ -178,7 +178,7 @@ final class AppModel {
         Task { await loadCatalogue() }
     }
 
-    var windowTitle: String { fileURL?.lastPathComponent ?? "Accessible Slides" }
+    var windowTitle: String { fileURL?.lastPathComponent ?? "EverySlide" }
 
     func loadCatalogue() async {
         do {
@@ -751,7 +751,7 @@ final class AppModel {
         guard let preview, let data = preview.fileData, var destination = outputURL, let fileURL else { return }
         do {
             if destination.standardizedFileURL == fileURL.standardizedFileURL {
-                fail(String(localized: "Choose a different file name. Accessible Slides never overwrites the original."))
+                fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
                 return
             }
             destination = Self.unusedURL(destination)

@@ -14,6 +14,8 @@ enum Diagnostics {
     static func run() {
         var lines: [String] = []
         func log(_ s: String) { lines.append(s) }
+        let info = Bundle.main.infoDictionary ?? [:]
+        log("name: \(info["CFBundleName"] ?? "?") display: \(info["CFBundleDisplayName"] ?? "?") id: \(Bundle.main.bundleIdentifier ?? "?") app: \(Bundle.main.bundleURL.lastPathComponent)")
 
         log("== Menus")
         for item in NSApp.mainMenu?.items ?? [] {

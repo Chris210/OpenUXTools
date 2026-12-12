@@ -63,7 +63,7 @@ export function buildReport(input: {
 <body>
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount} slides. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>

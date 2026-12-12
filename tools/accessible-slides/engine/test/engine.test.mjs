@@ -140,7 +140,7 @@ test('text that would not fit when larger keeps its size, gets a comment, and is
   const rels = strFromU8(files['ppt/slides/_rels/slide5.xml.rels']);
   const commentPath = rels.match(/Target="\.\.\/comments\/(comment\d+\.xml)"/)[1];
   assert.match(strFromU8(files[`ppt/comments/${commentPath}`]), /split this content over two or more slides/);
-  assert.match(strFromU8(files['ppt/commentAuthors.xml']), /name="Accessible Slides"/);
+  assert.match(strFromU8(files['ppt/commentAuthors.xml']), /name="EverySlide"/);
   // The review slide comes first and names the slide by its new number (6).
   const analysed = call('analyse', result.fileBase64, '{}');
   assert.equal(analysed.slideCount, 6);
@@ -148,6 +148,29 @@ test('text that would not fit when larger keeps its size, gets a comment, and is
   const first = strFromU8(copy[Object.keys(copy).find((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k))]);
   assert.match(first, /Slides to review/);
   assert.match(first, /Slide 6 has a comment/);
+});
+
+test('decks saved under the old name, Accessible Slides, are not numbered or credited twice', () => {
+  const y = SLIDE_HEIGHT - 400000;
+  const caption = `<p:sp><p:nvSpPr><p:cNvPr id="92" name="Caption"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="7"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, y, 4000000, 400000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>Source: survey, 2026</a:t></a:r></a:p></p:txBody></p:sp>`;
+  const options = JSON.stringify({ enabled: { 'slide-numbers': true }, commentDate: '2026-12-09T10:00:00.000' });
+  const first = unzipSync(Buffer.from(call('apply', deckWith(5, caption), options, names).fileBase64, 'base64'));
+  // Make the saved deck look as the app wrote it before the rename.
+  for (const [path, bytes] of Object.entries(first)) {
+    if (/^ppt\/(slides\/slide\d+|commentAuthors)\.xml$/.test(path)) {
+      first[path] = strToU8(strFromU8(bytes).replaceAll('Slide number (EverySlide)', 'Slide number (Accessible Slides)').replaceAll('name="EverySlide"', 'name="Accessible Slides"'));
+    }
+  }
+  const again = unzipSync(Buffer.from(call('apply', Buffer.from(zipSync(first)).toString('base64'), options, names).fileBase64, 'base64'));
+  for (const [path, bytes] of Object.entries(again)) {
+    if (!/^ppt\/slides\/slide\d+\.xml$/.test(path)) continue;
+    const xml = strFromU8(bytes);
+    const count = (xml.match(/name="Slide number \((EverySlide|Accessible Slides)\)"/g) ?? []).length;
+    assert.ok(count <= 1, `${path} has ${count} slide numbers`);
+  }
+  const authors = strFromU8(again['ppt/commentAuthors.xml']);
+  assert.equal((authors.match(/<p:cmAuthor /g) ?? []).length, 1);
+  assert.match(authors, /name="EverySlide"/);
 });
 
 test('text over shapes whose position is unknown is left alone rather than guessed', () => {

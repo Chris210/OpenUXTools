@@ -11,7 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A51E00000000000000000001 /* AccessibleSlides.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AccessibleSlides.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A51E00000000000000000001 /* EverySlide.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EverySlide.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A51E00000000000000000102 /* engine.js */ = {isa = PBXFileReference; lastKnownFileType = text; name = engine.js; path = AccessibleSlides/Resources/engine.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -59,7 +59,7 @@
 		A51E00000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A51E00000000000000000001 /* AccessibleSlides.app */,
+				A51E00000000000000000001 /* EverySlide.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -84,7 +84,7 @@
 			);
 			name = AccessibleSlides;
 			productName = AccessibleSlides;
-			productReference = A51E00000000000000000001 /* AccessibleSlides.app */;
+			productReference = A51E00000000000000000001 /* EverySlide.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -198,9 +198,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Accessible Slides";
+				INFOPLIST_KEY_CFBundleDisplayName = "EverySlide";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Accessible Slides asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "EverySlide asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -208,7 +208,8 @@
 				);
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.openuxtools.accessibleslides;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = AccessibleSlides;
+				PRODUCT_NAME = EverySlide;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -230,9 +231,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Accessible Slides";
+				INFOPLIST_KEY_CFBundleDisplayName = "EverySlide";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Accessible Slides asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "EverySlide asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -240,7 +241,8 @@
 				);
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.openuxtools.accessibleslides;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = AccessibleSlides;
+				PRODUCT_NAME = EverySlide;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};

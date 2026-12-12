@@ -22,7 +22,7 @@ enum AppInfo {
     /// Where feedback goes (Chris's choice). The subject stays in English so
     /// feedback is easy to sort.
     static let feedbackAddress = "778tcbfs2@relay.firefox.com"
-    static let feedbackSubject = "Accessible Slides Feedback"
+    static let feedbackSubject = "EverySlide Feedback"
 
     /// Opens a new email to the feedback address in the default mail app.
     /// If no mail app can open it, the address is copied and shown instead.

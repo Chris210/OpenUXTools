@@ -12,7 +12,9 @@ import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
-const AUTHOR = 'Accessible Slides';
+const AUTHOR = 'EverySlide';
+/** The author name used before the app was called EverySlide. */
+const OLD_AUTHOR = 'Accessible Slides';
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hex = (rgb: RGB) => rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -29,7 +31,7 @@ function nextFreePath(pkg: Package, pattern: (n: number) => string): string {
   return pattern(n);
 }
 
-/** The comment author id for Accessible Slides, adding the author if needed. */
+/** The comment author id for EverySlide, adding the author if needed. */
 function authorId(pkg: Package): string {
   const presRels = pkg.rels('ppt/presentation.xml');
   let authorsPath = presRels.find((r) => r.type.endsWith('/commentAuthors'))?.target;
@@ -43,13 +45,18 @@ function authorId(pkg: Package): string {
   }
   const root = doc.documentElement!;
   const authors = kids(root, NS.p, 'cmAuthor');
-  const ours = authors.find((a) => a.getAttribute('name') === AUTHOR);
-  if (ours) return ours.getAttribute('id') ?? '0';
+  const ours = authors.find((a) => a.getAttribute('name') === AUTHOR)
+    ?? authors.find((a) => a.getAttribute('name') === OLD_AUTHOR);
+  if (ours) {
+    ours.setAttribute('name', AUTHOR);
+    ours.setAttribute('initials', 'ES');
+    return ours.getAttribute('id') ?? '0';
+  }
   const id = String(authors.reduce((max, a) => Math.max(max, Number(a.getAttribute('id') ?? 0) + 1), 0));
   const el = doc.createElementNS(NS.p, 'p:cmAuthor');
   el.setAttribute('id', id);
   el.setAttribute('name', AUTHOR);
-  el.setAttribute('initials', 'AS');
+  el.setAttribute('initials', 'ES');
   el.setAttribute('lastIdx', '0');
   el.setAttribute('clrIdx', String(authors.length));
   root.appendChild(el);
@@ -134,7 +141,7 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
   const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>`
-    + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from Accessible Slides.`, size, true)
+    + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from EverySlide.`, size, true)
     + para('Larger text or 1.5 line spacing would not fit, so that text was left as it was.', size)
     + para('Read each comment and decide whether to split the content over more slides.', size)
     + para('Delete this slide when you have finished.', size)

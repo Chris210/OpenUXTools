@@ -227,7 +227,11 @@ export function resolvePath(baseDir: string, target: string): string {
 // ---------------------------------------------------------------------------
 // Shapes and text
 
-export const ADDED_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
+export const ADDED_SLIDE_NUMBER = 'Slide number (EverySlide)';
+/** Name the app used before it was called EverySlide; still recognised so decks made then are not numbered twice. */
+const OLD_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
+/** True for a slide number this app added, under its current or old name. */
+export const isAddedSlideNumber = (name: string | null | undefined): boolean => name === ADDED_SLIDE_NUMBER || name === OLD_SLIDE_NUMBER;
 
 export type ShapeRole = 'title' | 'subtitle' | 'body' | 'footer' | 'other';
 
@@ -265,7 +269,7 @@ export function shapeInfo(el: Element): ShapeInfo {
     else role = 'body';
   } else if (kind === 'sp' && kid(el, NS.p, 'txBody')) {
     // The slide number this tool adds behaves like a footer.
-    role = cNvPr?.getAttribute('name') === ADDED_SLIDE_NUMBER ? 'footer' : 'body';
+    role = isAddedSlideNumber(cNvPr?.getAttribute('name')) ? 'footer' : 'body';
   }
   return {
     el,

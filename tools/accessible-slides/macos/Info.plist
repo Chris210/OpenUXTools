@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Lets Finder offer Accessible Slides under Open With for PowerPoint (.pptx,
+<!-- Lets Finder offer EverySlide under Open With for PowerPoint (.pptx,
      old .ppt, Keynote .key and OpenDocument .odp) files, and lets you drop one on the app's Dock icon. The app is
      listed as an alternative, so PowerPoint stays the default app. -->
 <plist version="1.0">

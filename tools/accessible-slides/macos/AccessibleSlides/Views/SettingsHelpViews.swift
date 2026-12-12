@@ -102,11 +102,11 @@ struct HelpView: View {
                     }
                     .accessibilityHint("Opens in your web browser.")
                 }
-                section(String(localized: "What this app does"), String(localized: "Accessible Slides checks a PowerPoint deck against WCAG 2.2 AA and applies changes that help dyslexic, autistic and other neurodivergent people. It saves a new copy next to the original and never changes the original file."))
+                section(String(localized: "What this app does"), String(localized: "EverySlide checks a PowerPoint deck against WCAG 2.2 AA and applies changes that help dyslexic, autistic and other neurodivergent people. It saves a new copy next to the original and never changes the original file."))
                 section(String(localized: "Automatic and Review Each Change"), String(localized: "Automatic makes every change it can, then asks you to check the alt text and titles it wrote. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice."))
                 section(String(localized: "What automatic checks cannot do"), String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles written by the app are marked as unreviewed until you check them. Charts, video and links are listed for you to check."))
                 section(String(localized: "Keynote and OpenDocument"), String(localized: "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it."))
-                section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with Accessible Slides”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
+                section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
                 section(String(localized: "Alt text suggestions"), String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))"))
                 VStack(alignment: .leading, spacing: OUX.space2) {
                     Text("Saving as PDF or ODP").ouxFont(.heading).accessibilityAddTraits(.isHeader)
@@ -128,7 +128,7 @@ struct HelpView: View {
                             .readableWidth()
                     }
                 }
-                section(String(localized: "Licence"), String(localized: "Accessible Slides is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1."))
+                section(String(localized: "Licence"), String(localized: "EverySlide is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1."))
             }
             .padding(OUX.space6)
             .frame(maxWidth: OUX.measure + 2 * OUX.space6, alignment: .leading)
@@ -167,7 +167,7 @@ struct PrivacySheet: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: OUX.space4) {
-                    paragraph("Accessible Slides checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics.")
+                    paragraph("EverySlide checks and fixes your presentation on this Mac. It has no internet features. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics.")
                     paragraph("Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. You can turn Apple Intelligence suggestions off in Settings.")
                     paragraph("Apple’s Writing Tools are off in this app unless you turn them on in Settings. Writing Tools can send the text you select to Apple’s Private Cloud Compute servers, or to ChatGPT if you have turned that on.")
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
@@ -177,7 +177,7 @@ struct PrivacySheet: View {
                     Text("Check for yourself")
                         .ouxFont(.bodyLarge, weight: .bold)
                         .accessibilityAddTraits(.isHeader)
-                    paragraph("Accessible Slides is free and open source under the GNU General Public License version 3.0 (GPL 3.0). Anyone can read and inspect the code to confirm that it works as described here.")
+                    paragraph("EverySlide is free and open source under the GNU General Public License version 3.0 (GPL 3.0). Anyone can read and inspect the code to confirm that it works as described here.")
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Accessible Slides: checks PowerPoint decks against WCAG 2.2 AA and applies
+// EverySlide: checks PowerPoint decks against WCAG 2.2 AA and applies
 // neurodivergent-friendly changes. Part of Open UX Tools.
 
 import AppKit
@@ -52,7 +52,7 @@ struct AccessibleSlidesApp: App {
     }
 
     var body: some Scene {
-        Window("Accessible Slides", id: "main") {
+        Window("EverySlide", id: "main") {
             // Buttons and controls take the user's accent colour, darkened
             // only when white text on it would fall below 4.5:1. The focus
             // ring keeps the system's own accent colour.
@@ -77,7 +77,7 @@ struct AccessibleSlidesApp: App {
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button { AppInfo.showAboutPanel() } label: {
-                    Label("About Accessible Slides", systemImage: "info.circle")
+                    Label("About EverySlide", systemImage: "info.circle")
                 }
             }
             CommandGroup(replacing: .newItem) {
@@ -141,7 +141,7 @@ private struct HelpCommand: View {
 
     var body: some View {
         Button { openWindow(id: "help") } label: {
-            Label("Accessible Slides Help", systemImage: "questionmark.circle")
+            Label("EverySlide Help", systemImage: "questionmark.circle")
         }
             .keyboardShortcut("?")
         Divider()

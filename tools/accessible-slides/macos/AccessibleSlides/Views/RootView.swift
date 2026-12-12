@@ -168,7 +168,7 @@ struct Sidebar: View {
             .help(Text("How your slides are kept private"))
             .sheet(isPresented: $showPrivacy) { PrivacySheet() }
             // Settings and Help are in the menu bar only (Chris's choice):
-            // Accessible Slides > Settings… (⌘,) and Help > Accessible Slides
+            // EverySlide > Settings… (⌘,) and Help > EverySlide
             // Help (⌘?). The Help menu is in the same place on every screen
             // (WCAG 2.2 SC 3.2.6 Consistent Help).
         }

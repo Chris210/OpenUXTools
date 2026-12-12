@@ -58,7 +58,7 @@
   /* Off-white rather than pure white to reduce glare.
      Native Mac tools do not use these colour values: each colour token
      maps to a macOS system colour instead (Apple's Human Interface
-     Guidelines win on the Mac). Map used by Accessible Slides
+     Guidelines win on the Mac). Map used by EverySlide
      (tools/accessible-slides/macos/AccessibleSlides/Design/Tokens.swift):
        bg -> windowBackgroundColor        surface -> controlBackgroundColor
        surface-sunken -> quaternarySystemFill

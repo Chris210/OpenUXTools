@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Public interface of the Accessible Slides engine.
+// Public interface of the EverySlide engine.
 //
 // Two ways in:
 //   - TypeScript callers (the future Tauri app, tests) import analyse() and
@@ -16,7 +16,7 @@ import { CHECKS, DEFAULT_SETTINGS, GROUPS, SOURCES } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
-import { ADDED_SLIDE_NUMBER, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
+import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
 import { buildReport } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
@@ -140,7 +140,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
   const slides = pkg.slides.map((slide) => ({
     slide: slide.number,
     paragraphs: textBodies(slide.doc)
-      .filter(({ shape }) => shape.name !== ADDED_SLIDE_NUMBER)
+      .filter(({ shape }) => !isAddedSlideNumber(shape.name))
       .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))
       .map((t) => t.trim())
       .filter(Boolean),

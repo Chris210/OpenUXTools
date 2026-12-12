@@ -28,7 +28,7 @@ struct ImportView: View {
             PageHeading(
                 stepLabel: String(localized: "Step 1 of 5"),
                 title: String(localized: "Make a presentation accessible"),
-                intro: String(localized: "Add a slide deck. Accessible Slides checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
+                intro: String(localized: "Add a slide deck. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
             if !model.recents.isEmpty {

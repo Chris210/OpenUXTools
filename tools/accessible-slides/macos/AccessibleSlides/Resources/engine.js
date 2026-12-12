@@ -9010,7 +9010,11 @@ var AccessibleSlidesEngine = (function(exports) {
 		else if (piece !== "." && piece !== "") parts.push(piece);
 		return parts.join("/");
 	}
-	var ADDED_SLIDE_NUMBER = "Slide number (Accessible Slides)";
+	var ADDED_SLIDE_NUMBER = "Slide number (EverySlide)";
+	/** Name the app used before it was called EverySlide; still recognised so decks made then are not numbered twice. */
+	var OLD_SLIDE_NUMBER = "Slide number (Accessible Slides)";
+	/** True for a slide number this app added, under its current or old name. */
+	var isAddedSlideNumber = (name) => name === "Slide number (EverySlide)" || name === OLD_SLIDE_NUMBER;
 	var SHAPE_KINDS = [
 		"sp",
 		"pic",
@@ -9044,7 +9048,7 @@ var AccessibleSlidesEngine = (function(exports) {
 				"hdr"
 			].includes(placeholder.type)) role = "footer";
 			else role = "body";
-		} else if (kind === "sp" && kid(el, NS.p, "txBody")) role = cNvPr?.getAttribute("name") === "Slide number (Accessible Slides)" ? "footer" : "body";
+		} else if (kind === "sp" && kid(el, NS.p, "txBody")) role = isAddedSlideNumber(cNvPr?.getAttribute("name")) ? "footer" : "body";
 		return {
 			el,
 			kind,
@@ -9173,7 +9177,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <body>
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount} slides. Made with Accessible Slides (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount} slides. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
@@ -9876,7 +9880,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	// engine/src/review-notes.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
-	var AUTHOR = "Accessible Slides";
+	var AUTHOR = "EverySlide";
+	/** The author name used before the app was called EverySlide. */
+	var OLD_AUTHOR = "Accessible Slides";
 	var escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	var hex = (rgb) => rgb.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 	var relative = (fromDir, target) => {
@@ -9893,7 +9899,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		while (pkg.has(pattern(n))) n++;
 		return pattern(n);
 	}
-	/** The comment author id for Accessible Slides, adding the author if needed. */
+	/** The comment author id for EverySlide, adding the author if needed. */
 	function authorId(pkg) {
 		let authorsPath = pkg.rels("ppt/presentation.xml").find((r) => r.type.endsWith("/commentAuthors"))?.target;
 		let doc = authorsPath ? pkg.xml(authorsPath) : null;
@@ -9906,13 +9912,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		const root = doc.documentElement;
 		const authors = kids(root, NS.p, "cmAuthor");
-		const ours = authors.find((a) => a.getAttribute("name") === AUTHOR);
-		if (ours) return ours.getAttribute("id") ?? "0";
+		const ours = authors.find((a) => a.getAttribute("name") === AUTHOR) ?? authors.find((a) => a.getAttribute("name") === OLD_AUTHOR);
+		if (ours) {
+			ours.setAttribute("name", AUTHOR);
+			ours.setAttribute("initials", "ES");
+			return ours.getAttribute("id") ?? "0";
+		}
 		const id = String(authors.reduce((max, a) => Math.max(max, Number(a.getAttribute("id") ?? 0) + 1), 0));
 		const el = doc.createElementNS(NS.p, "p:cmAuthor");
 		el.setAttribute("id", id);
 		el.setAttribute("name", AUTHOR);
-		el.setAttribute("initials", "AS");
+		el.setAttribute("initials", "ES");
 		el.setAttribute("lastIdx", "0");
 		el.setAttribute("clrIdx", String(authors.length));
 		root.appendChild(el);
@@ -9983,7 +9993,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + 1);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
-		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from Accessible Slides.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from EverySlide.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
 		pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative("ppt/slides", layoutPath));
@@ -10250,7 +10260,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
 			const small = below((s) => isBody(s) && !isTableShape(s));
 			const inTables = below((s) => isTableShape(s));
-			const inFooters = below((s) => s.role === "footer" && s.name !== "Slide number (Accessible Slides)");
+			const inFooters = below((s) => s.role === "footer" && !isAddedSlideNumber(s.name));
 			if (!small.length && !inTables.length && !inFooters.length) continue;
 			const notes = [];
 			if (small.length) {
@@ -10501,7 +10511,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const distinct = new Set(tags);
 			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
 		};
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => shape.name !== ADDED_SLIDE_NUMBER));
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
 		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
 		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
@@ -10899,7 +10909,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const commonest = (docs) => {
 			const counts = /* @__PURE__ */ new Map();
 			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-				if (shape.name === "Slide number (Accessible Slides)") continue;
+				if (isAddedSlideNumber(shape.name)) continue;
 				for (const rPr of desc(shape.el, NS.a, "rPr")) {
 					const lang = rPr.getAttribute("lang");
 					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
@@ -11252,7 +11262,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function checkSlideNumbers(ctx) {
 		const total = ctx.pkg.slides.length;
 		for (const slide of ctx.pkg.slides) {
-			if (shapes(slide.doc).some((s) => s.name === NUMBER_SHAPE_NAME)) continue;
+			if (shapes(slide.doc).some((s) => isAddedSlideNumber(s.name))) continue;
 			if (!ctx.report("slide-numbers", slide.number, {
 				count: 1,
 				severity: "suggestion",
@@ -11394,7 +11404,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		});
 		const slides = pkg.slides.map((slide) => ({
 			slide: slide.number,
-			paragraphs: textBodies(slide.doc).filter(({ shape }) => shape.name !== ADDED_SLIDE_NUMBER).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean)
+			paragraphs: textBodies(slide.doc).filter(({ shape }) => !isAddedSlideNumber(shape.name)).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean)
 		}));
 		return {
 			slideCount: pkg.slides.length,
