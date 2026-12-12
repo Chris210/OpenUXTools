@@ -54,6 +54,22 @@ jobs:
           ls "$app/Contents/Resources"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"
           test -f "$app/Contents/Resources/AppIcon.icns"
+      - name: Run the app's self-check (menus, recents, toolbar, icon)
+        run: |
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/AccessibleSlides.app' -maxdepth 6 | head -1)
+          "$app/Contents/MacOS/AccessibleSlides" -OUXDiagnose &
+          pid=$!
+          for i in $(seq 1 30); do sleep 1; kill -0 $pid 2>/dev/null || break; done
+          kill $pid 2>/dev/null || true
+          cat /tmp/oux-diagnostics.txt || echo "no diagnostics written"
+          mkdir -p "$RUNNER_TEMP/diagnostics"
+          cp /tmp/oux-* "$RUNNER_TEMP/diagnostics/" 2>/dev/null || true
+          cp "$app/Contents/Resources/AppIcon.icns" "$RUNNER_TEMP/diagnostics/" || true
+          xcrun assetutil --info "$app/Contents/Resources/Assets.car" > "$RUNNER_TEMP/diagnostics/assets.json" 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accessible-slides-diagnostics
+          path: ${{ runner.temp }}/diagnostics
       - name: Export interface strings for translation
         run: >
           xcodebuild -exportLocalizations

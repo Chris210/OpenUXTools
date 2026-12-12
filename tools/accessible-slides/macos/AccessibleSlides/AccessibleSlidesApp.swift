@@ -12,6 +12,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     private var pending: [URL] = []
 
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if Diagnostics.isRequested {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Diagnostics.run() }
+        }
+        #endif
+    }
+
     func application(_ application: NSApplication, open urls: [URL]) {
         guard let url = urls.first else { return }
         if let openFile { openFile(url) } else { pending.append(url) }
