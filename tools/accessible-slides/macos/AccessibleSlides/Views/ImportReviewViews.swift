@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pro mode, steps 1 and 2: Import and Review issues.
 
+import AppKit
 import SwiftUI
 
 struct ProScreens: View {
@@ -52,6 +53,13 @@ struct ImportView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            // Secondary actions on Control-click, as in Finder.
+                            .contextMenu {
+                                Button("Open") { model.open(URL(fileURLWithPath: recent.path)) }
+                                Button("Show in Finder") {
+                                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
+                                }
+                            }
                             if recent != model.recents.last { Divider() }
                         }
                     }
@@ -177,8 +185,6 @@ struct ReviewView: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(String(localized: "\(row.1): \(row.0)"))
             }
-            Text("Counts are kinds of issue. One kind can appear on many slides.")
-                .ouxFont(.small).foregroundStyle(OUX.textMuted)
         }
         .padding(OUX.space5)
         .frame(minWidth: 280, maxWidth: .infinity, alignment: .leading)

@@ -81,6 +81,20 @@ struct AccessibleSlidesApp: App {
                 .keyboardShortcut("w", modifiers: [.command, .shift])
                 .disabled(model.fileURL == nil)
             }
+            // View menu: Show/Hide Sidebar (⌃⌘S), as the HIG's standard View
+            // menu has, then the two modes with ⌘1 and ⌘2.
+            SidebarCommands()
+            CommandGroup(after: .sidebar) {
+                Divider()
+                Toggle(isOn: Binding(get: { model.mode == .automatic }, set: { if $0 { model.requestMode(.automatic) } })) {
+                    Text("Automatic")
+                }
+                .keyboardShortcut("1")
+                Toggle(isOn: Binding(get: { model.mode == .pro }, set: { if $0 { model.requestMode(.pro) } })) {
+                    Text("Review Each Change")
+                }
+                .keyboardShortcut("2")
+            }
             CommandGroup(replacing: .help) {
                 HelpCommand()
             }

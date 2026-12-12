@@ -251,9 +251,10 @@ struct StepActionButtons: View {
         HStack(spacing: OUX.space3) {
             Spacer()
             if let backTitle = spec.backTitle, let back = spec.back {
+                // No Esc shortcut: on the Mac, Esc cancels or closes; it
+                // does not go back a page (HIG, Keyboards). Tab reaches it.
                 Button(backTitle, action: back)
                     .controlSize(.large)
-                    .keyboardShortcut(.cancelAction)
             }
             Button(spec.nextTitle, action: spec.next)
                 .buttonStyle(.borderedProminent)

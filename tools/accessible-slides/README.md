@@ -63,7 +63,7 @@ Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger te
 
 The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
 
-**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it. Counts are kinds of issue, not slides.
+**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
 ## Shortcuts, Siri, Spotlight and Finder
 

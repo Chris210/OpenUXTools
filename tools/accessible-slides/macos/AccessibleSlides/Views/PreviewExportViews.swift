@@ -3,6 +3,7 @@
 
 import AppKit
 import Quartz
+import QuickLookThumbnailing
 import SwiftUI
 import WebKit
 
@@ -32,6 +33,9 @@ struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var layout = "side"
+    /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
+    /// so each preview box is exactly the height of its slide.
+    @State private var slideAspect: CGFloat = 16.0 / 9.0
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -59,7 +63,7 @@ struct PreviewView: View {
                     if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
                     if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
                 }
-                .frame(height: 420)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 // Two-finger swipe left or right on the trackpad changes slide,
                 // like the Previous and Next buttons.
                 .onHorizontalSwipe(
@@ -80,6 +84,20 @@ struct PreviewView: View {
             }
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
+        .task(id: model.beforeSlideURL) { await measureSlide() }
+    }
+
+    /// Reads the slide shape from a small Quick Look thumbnail. Keeps the last
+    /// value (16:9 at first) if Quick Look cannot make one.
+    private func measureSlide() async {
+        guard let url = model.beforeSlideURL else { return }
+        let request = QLThumbnailGenerator.Request(fileAt: url, size: CGSize(width: 400, height: 400), scale: 1, representationTypes: .thumbnail)
+        guard let thumbnail = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request) else { return }
+        let size = thumbnail.nsImage.size
+        guard size.width > 0, size.height > 0 else { return }
+        let aspect = size.width / size.height
+        // Ignore odd shapes (for example a generic file icon).
+        if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
     }
 
     private func pane(title: String, subtitle: String, url: URL?) -> some View {
@@ -89,6 +107,9 @@ struct PreviewView: View {
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
             QuickLookView(url: url)
+                .aspectRatio(slideAspect, contentMode: .fit)
+                // One slide on its own stays a comfortable size.
+                .frame(maxHeight: 560)
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
                 .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
