@@ -1,0 +1,457 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Shared building blocks. Each one pairs colour with text or an icon, so
+// meaning never depends on colour alone (WCAG 2.2 SC 1.4.1).
+
+import SwiftUI
+import UniformTypeIdentifiers
+
+// MARK: - Badges
+
+enum BadgeKind {
+    case fixesAutomatically, needsReview, flagsOnly, fails, review, suggestion, done, off, inProgress, waiting
+
+    var label: String {
+        switch self {
+        case .fixesAutomatically: String(localized: "Fixes automatically")
+        case .needsReview: String(localized: "Needs your review")
+        case .flagsOnly: String(localized: "Flags only")
+        case .fails: String(localized: "Fails")
+        case .review: String(localized: "Review")
+        case .suggestion: String(localized: "Suggestion")
+        case .done: String(localized: "Done")
+        case .off: String(localized: "Off")
+        case .inProgress: String(localized: "In progress")
+        case .waiting: String(localized: "Waiting")
+        }
+    }
+
+    var colour: Color {
+        switch self {
+        case .fixesAutomatically, .suggestion: OUX.accentText
+        case .needsReview, .review: OUX.warning
+        case .fails: OUX.danger
+        case .done: OUX.success
+        case .inProgress: OUX.accentText
+        case .waiting: OUX.textMuted
+        case .flagsOnly, .off: OUX.textMuted
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .fixesAutomatically, .suggestion: "wand.and.stars"
+        case .needsReview, .review: "eye"
+        case .fails: "xmark.circle"
+        case .done: "checkmark.circle"
+        case .flagsOnly: "flag"
+        case .off: "minus.circle"
+        case .inProgress: "arrow.triangle.2.circlepath"
+        case .waiting: "clock"
+        }
+    }
+
+    init(_ behaviour: Behaviour) {
+        switch behaviour {
+        case .auto: self = .fixesAutomatically
+        case .review: self = .needsReview
+        case .flag: self = .flagsOnly
+        }
+    }
+}
+
+struct Badge: View {
+    let kind: BadgeKind
+
+    var body: some View {
+        Label(kind.label, systemImage: kind.symbol)
+            .ouxFont(.small, weight: .bold)
+            .foregroundStyle(kind.colour)
+            .padding(.horizontal, OUX.space3)
+            .padding(.vertical, OUX.space1)
+            .overlay(Capsule().strokeBorder(kind.colour, lineWidth: 1.5))
+            .fixedSize()
+    }
+}
+
+// MARK: - Containers
+
+struct Card<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) { content }
+            .background(OUX.surface)
+            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.borderSubtle))
+    }
+}
+
+/// A full-width row that opens and closes a section. It follows Apple's
+/// Human Interface Guidelines for disclosure triangles: the chevron sits on
+/// the leading edge and points inward (right, or left in right-to-left
+/// languages) when the section is closed, and down when it is open. "Show" or
+/// "Hide" on the trailing edge says what clicking does. The whole row is one
+/// button, highlights on hover and takes the system focus ring.
+struct DisclosureHeader: View {
+    let title: String
+    var count: Int?
+    let isExpanded: Bool
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: OUX.space3) {
+                // chevron.forward mirrors itself in right-to-left languages.
+                // The symbol is swapped, not rotated, so it never points up.
+                Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 16)
+                    .accessibilityHidden(true)
+                Text(title).ouxFont(.heading)
+                if let count {
+                    Text(verbatim: "\(count)")
+                        .ouxFont(.small, weight: .semibold)
+                        .foregroundStyle(OUX.textMuted)
+                        .padding(.horizontal, OUX.space2)
+                        .background(Capsule().fill(Color.primary.opacity(0.08)))
+                        .accessibilityHidden(true)
+                }
+                Spacer(minLength: OUX.space3)
+                Text(isExpanded ? String(localized: "Hide") : String(localized: "Show"))
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.accentText)
+            }
+            .padding(.horizontal, OUX.space3)
+            .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(hovering ? Color.primary.opacity(0.06) : Color.clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, -OUX.space3)
+        .onHover { hovering = $0 }
+        .accessibilityLabel(title)
+        .accessibilityValue(isExpanded ? String(localized: "Expanded") : String(localized: "Collapsed"))
+        .accessibilityHint(isExpanded ? String(localized: "Hides the list.") : String(localized: "Shows the list."))
+        .accessibilityAddTraits(.isHeader)
+        .help(isExpanded ? String(localized: "Hide the list") : String(localized: "Show the list"))
+    }
+}
+
+struct Callout: View {
+    var symbol = "info.circle"
+    var title: String?
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: symbol).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
+                Text(text).ouxFont(.body)
+            }
+            // Chris's choice: callout text reflows with the box, like a
+            // responsive layout, instead of stopping at the reading measure.
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
+        }
+        .foregroundStyle(OUX.text)
+        .padding(OUX.space4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(OUX.surfaceSunken)
+        .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct PageHeading: View {
+    var stepLabel: String?
+    let title: String
+    let intro: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            if let stepLabel {
+                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.accentText)
+            }
+            Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
+            Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.leading)
+        }
+    }
+}
+
+struct GroupHeading: View {
+    let title: String
+    var note: String = ""
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Text(title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
+            if !note.isEmpty { Text(note).ouxFont(.body).foregroundStyle(OUX.textMuted) }
+        }
+    }
+}
+
+/// Back and forward buttons, primary last as on macOS.
+///
+/// On macOS 26 and later the buttons are not drawn here: they are handed up
+/// to the window, which pins them in a bar at the bottom (see
+/// `pinnedStepActions()`), so the way on is always in the same place. On
+/// macOS 14 and 15 they sit at the end of the page, as before.
+struct StepActions: View {
+    var backTitle: String? = String(localized: "Back")
+    let nextTitle: String
+    var nextDisabled = false
+    var back: (() -> Void)?
+    let next: () -> Void
+
+    private var spec: StepActionsSpec {
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, back: back, next: next)
+    }
+
+    var body: some View {
+        if #available(macOS 26.0, *) {
+            Color.clear
+                .frame(height: 0)
+                .accessibilityHidden(true)
+                .preference(key: StepActionsKey.self, value: spec)
+        } else {
+            StepActionButtons(spec: spec)
+                .padding(.top, OUX.space5)
+        }
+    }
+}
+
+/// What the current step's Back and primary buttons say and do.
+struct StepActionsSpec: Equatable {
+    let backTitle: String?
+    let nextTitle: String
+    let nextDisabled: Bool
+    let back: (() -> Void)?
+    let next: () -> Void
+
+    // The actions always call the same model methods for a given step, so
+    // the titles and state are enough to tell two specs apart.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
+    }
+}
+
+struct StepActionsKey: PreferenceKey {
+    static let defaultValue: StepActionsSpec? = nil
+    static func reduce(value: inout StepActionsSpec?, nextValue: () -> StepActionsSpec?) {
+        value = nextValue() ?? value
+    }
+}
+
+/// Back and the primary action, 12 pt apart at the trailing edge. Primary last.
+struct StepActionButtons: View {
+    let spec: StepActionsSpec
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            Spacer()
+            if let backTitle = spec.backTitle, let back = spec.back {
+                // No Esc shortcut: on the Mac, Esc cancels or closes; it
+                // does not go back a page (HIG, Keyboards). Tab reaches it.
+                Button(backTitle, action: back)
+                    .controlSize(.large)
+            }
+            Button(spec.nextTitle, action: spec.next)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+                .disabled(spec.nextDisabled)
+        }
+    }
+}
+
+extension View {
+    /// macOS 26 and later: pins the current step's Back and primary buttons in
+    /// a bar at the bottom of the scroll view, with a hard scroll edge (an
+    /// opaque backing and a crisp line, not a blur), so the buttons stay
+    /// legible with Reduce Transparency on or off. safeAreaBar also insets the
+    /// scroll content, so a focused row is never hidden behind the bar (WCAG
+    /// 2.2 SC 2.4.11). Earlier systems keep the buttons at the end of the page.
+    @ViewBuilder
+    func pinnedStepActions() -> some View {
+        if #available(macOS 26.0, *) {
+            modifier(PinnedStepActions())
+        } else {
+            self
+        }
+    }
+}
+
+@available(macOS 26.0, *)
+private struct PinnedStepActions: ViewModifier {
+    @State private var spec: StepActionsSpec?
+
+    func body(content: Content) -> some View {
+        content
+            .onPreferenceChange(StepActionsKey.self) { spec = $0 }
+            .safeAreaBar(edge: .bottom) {
+                if let spec {
+                    StepActionButtons(spec: spec)
+                        .padding(.horizontal, OUX.space6)
+                        .padding(.vertical, OUX.space3)
+                }
+            }
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
+    }
+}
+
+// MARK: - Drop zone
+
+struct DropZone: View {
+    let error: String?
+    /// A shorter, side-by-side layout for Review Each Change, where the
+    /// profile and recent files share the page.
+    var compact = false
+    let onChoose: () -> Void
+    let onDrop: (URL) -> Void
+    @State private var isTargeted = false
+
+    private var icon: some View {
+        Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
+            .font(.system(size: compact ? 20 : 26, weight: .medium))
+            .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
+            .frame(width: compact ? 48 : 72, height: compact ? 48 : 72)
+            .background(Circle().fill(OUX.surfaceSunken))
+            .accessibilityHidden(true)
+    }
+
+    private var errorBox: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+            Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Text("This file can’t be opened").ouxFont(.body, weight: .bold)
+                Text(error ?? "").ouxFont(.body)
+            }
+        }
+        .foregroundStyle(OUX.danger)
+        .padding(OUX.space3)
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.danger, lineWidth: 1.5))
+        .readableWidth()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var chooseButton: some View {
+        HStack(spacing: OUX.space3) {
+            Button("Choose File…", action: onChoose)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .fixedSize()
+            Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                .accessibilityLabel("or press Command O")
+        }
+    }
+
+    private var formats: some View {
+        Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
+            .ouxFont(.small)
+            .foregroundStyle(OUX.textMuted)
+    }
+
+    var body: some View {
+        Group {
+            if compact {
+                // One row when there is room. In a narrow window (split screen)
+                // it stacks: icon, heading, button, then the file types, so no
+                // word is split and no button is cut short.
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: OUX.space4) {
+                            icon
+                            VStack(alignment: .leading, spacing: OUX.space1) {
+                                Text("Drop a presentation here").ouxFont(.heading)
+                                formats.fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(minWidth: 300, idealWidth: 340, maxWidth: .infinity, alignment: .leading)
+                            chooseButton.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: OUX.space3) {
+                            HStack(spacing: OUX.space3) {
+                                icon
+                                Text("Drop a presentation here").ouxFont(.heading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            chooseButton.fixedSize()
+                            formats.fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    if error != nil { errorBox }
+                }
+                .padding(OUX.space5)
+            } else {
+                VStack(spacing: OUX.space4) {
+                    icon
+                    Text("Drop a presentation here").ouxFont(.heading)
+                    if error != nil { errorBox }
+                    chooseButton
+                    // Which files work goes last, under the action, so the box reads
+                    // heading, action, details.
+                    formats
+                        .multilineTextAlignment(.center)
+                        .padding(.top, OUX.space2)
+                }
+                .padding(OUX.space7)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .background(isTargeted ? Color.accentColor.opacity(0.08) : OUX.surface)
+        .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+        .overlay(
+            RoundedRectangle(cornerRadius: OUX.radiusLarge)
+                .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+        )
+        // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
+        .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first else { return false }
+            onDrop(url)
+            return true
+        } isTargeted: { isTargeted = $0 }
+    }
+}
+
+// MARK: - Helpers
+
+func slideList(_ slides: [Int]) -> String {
+    let sorted = Array(Set(slides.filter { $0 > 0 })).sorted()
+    if sorted.isEmpty { return String(localized: "Whole deck") }
+    var ranges: [String] = []
+    var start = sorted[0]
+    var previous = sorted[0]
+    for n in sorted.dropFirst() + [Int.max] {
+        if n == previous + 1 { previous = n; continue }
+        ranges.append(start == previous ? "\(start)" : "\(start)–\(previous)")
+        start = n
+        previous = n
+    }
+    let list = ranges.joined(separator: ", ")
+    return sorted.count == 1 ? String(localized: "Slide \(list)") : String(localized: "Slides \(list)")
+}
+
+// MARK: - Writing Tools
+
+/// Apple's Writing Tools in the app's text boxes (alt text, titles, names).
+/// Off unless the person turns them on in Settings, because Writing Tools can
+/// send the text to Apple's servers or to ChatGPT. Writing Tools need macOS 15.
+struct WritingToolsSetting: ViewModifier {
+    @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allow = false
+
+    func body(content: Content) -> some View {
+        if #available(macOS 15.0, *) {
+            content.writingToolsBehavior(allow ? .automatic : .disabled)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func writingToolsSetting() -> some View { modifier(WritingToolsSetting()) }
+}

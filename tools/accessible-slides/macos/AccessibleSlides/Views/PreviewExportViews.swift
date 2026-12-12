@@ -1,0 +1,694 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pro mode, steps 4 and 5: Preview and Export, plus the "saved" sheet.
+
+import AppKit
+import Quartz
+import QuickLookThumbnailing
+import SwiftUI
+import WebKit
+
+// MARK: - Quick Look
+
+/// Shows a presentation with macOS Quick Look, so the preview is exactly what
+/// Keynote and Finder would show.
+struct QuickLookView: NSViewRepresentable {
+    let url: URL?
+
+    func makeNSView(context: Context) -> QLPreviewView {
+        let view = QLPreviewView(frame: .zero, style: .normal)!
+        view.autostarts = false
+        return view
+    }
+
+    func updateNSView(_ view: QLPreviewView, context: Context) {
+        if (view.previewItem as? NSURL) as URL? != url {
+            view.previewItem = url as NSURL?
+        }
+    }
+}
+
+// MARK: - Step 4: Preview
+
+struct PreviewView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var layout = "side"
+    /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
+    /// so each preview box is exactly the height of its slide.
+    @State private var slideAspect: CGFloat = 16.0 / 9.0
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            VStack(alignment: .leading, spacing: OUX.space5) {
+                PageHeading(
+                    stepLabel: String(localized: "Step 4 of 5"),
+                    title: String(localized: "Preview changes"),
+                    intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
+                )
+                HStack(spacing: OUX.space5) {
+                    Picker("Layout", selection: $layout) {
+                        Text("Before").tag("before")
+                        Text("After").tag("after")
+                        Text("Side by Side").tag("side")
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .fixedSize()
+                    Spacer()
+                    SlideNavigator()
+                }
+                .id("slides")
+
+                HStack(spacing: OUX.space4) {
+                    if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
+                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // Two-finger swipe left or right on the trackpad changes slide,
+                // like the Previous and Next buttons.
+                .onHorizontalSwipe(
+                    previous: { if model.previewSlide > 1 { Task { await model.showSlide(model.previewSlide - 1) } } },
+                    next: { if model.previewSlide < model.slideCount { Task { await model.showSlide(model.previewSlide + 1) } } }
+                )
+                Text("Tip: swipe left or right with two fingers on the slides to change slide.")
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
+
+                ReviewPanel(goTo: { slide in
+                    Task { await model.showSlide(slide) }
+                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
+                })
+                PlainEnglishPanel(goTo: { slide in
+                    Task { await model.showSlide(slide) }
+                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
+                })
+                ChangesList()
+
+                StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
+            }
+        }
+        .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
+        .task(id: model.beforeSlideURL) { await measureSlide() }
+    }
+
+    /// Reads the slide shape from a small Quick Look thumbnail. Keeps the last
+    /// value (16:9 at first) if Quick Look cannot make one.
+    private func measureSlide() async {
+        guard let url = model.beforeSlideURL else { return }
+        let request = QLThumbnailGenerator.Request(fileAt: url, size: CGSize(width: 400, height: 400), scale: 1, representationTypes: .thumbnail)
+        guard let thumbnail = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request) else { return }
+        let size = thumbnail.nsImage.size
+        guard size.width > 0, size.height > 0 else { return }
+        let aspect = size.width / size.height
+        // Ignore odd shapes (for example a generic file icon).
+        if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
+    }
+
+    private func pane(title: String, subtitle: String, url: URL?) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).ouxFont(.bodyLarge, weight: .bold)
+                Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            QuickLookView(url: url)
+                .aspectRatio(slideAspect, contentMode: .fit)
+                // One slide on its own stays a comfortable size.
+                .frame(maxHeight: 560)
+                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
+                .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
+        }
+    }
+}
+
+/// Previous and next buttons that move the Before and After previews together.
+private struct SlideNavigator: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            Button {
+                Task { await model.showSlide(model.previewSlide - 1) }
+            } label: {
+                Label("Previous Slide", systemImage: "chevron.backward")
+            }
+            .keyboardShortcut("[", modifiers: .command)
+            .disabled(model.previewSlide <= 1)
+            .help("Previous slide (⌘[)")
+
+            Text("Slide \(model.previewSlide) of \(model.slideCount)")
+                .ouxFont(.body, weight: .semibold)
+                .monospacedDigit()
+                .frame(minWidth: 110)
+                .accessibilityAddTraits(.updatesFrequently)
+
+            Button {
+                Task { await model.showSlide(model.previewSlide + 1) }
+            } label: {
+                Label("Next Slide", systemImage: "chevron.forward")
+                    .labelStyle(TrailingIconLabelStyle())
+            }
+            .keyboardShortcut("]", modifiers: .command)
+            .disabled(model.previewSlide >= model.slideCount)
+            .help("Next slide (⌘])")
+        }
+        .controlSize(.large)
+    }
+}
+
+/// Puts the icon after the text, so "Next Slide ›" reads in the direction it moves.
+private struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: OUX.space2) {
+            configuration.title
+            configuration.icon
+        }
+    }
+}
+
+/// A button that shows one slide in both previews and scrolls up to them.
+private struct GoToSlideButton: View {
+    let slide: Int
+    let goTo: (Int) -> Void
+
+    var body: some View {
+        Button {
+            goTo(slide)
+        } label: {
+            Label("Go to Slide \(slide)", systemImage: "arrow.up.forward.square")
+        }
+        .help("Show slide \(slide) in the previews above")
+    }
+}
+
+/// The "Checked" control. It is a toggle, so a second click takes the tick
+/// away again, and VoiceOver reads it as on or off.
+private struct CheckedToggle: View {
+    let isChecked: Bool
+    let canCheck: Bool
+    let what: String
+    let set: (Bool) -> Void
+
+    var body: some View {
+        Toggle(isOn: Binding(get: { isChecked }, set: set)) {
+            Label(isChecked ? "Checked" : "Mark as Checked", systemImage: isChecked ? "checkmark.circle.fill" : "circle")
+        }
+        .toggleStyle(.button)
+        .disabled(!isChecked && !canCheck)
+        // Visible label starts the accessible name (SC 2.5.3).
+        .accessibilityLabel("\(isChecked ? String(localized: "Checked") : String(localized: "Mark as Checked")), \(what)")
+        .accessibilityHint(isChecked ? "Click to mark it as not checked." : "")
+        .help(isChecked ? "Click again to mark as not checked" : "Mark as checked")
+    }
+}
+
+/// Alt text, titles and other changes that a person must check.
+private struct ReviewPanel: View {
+    @Environment(AppModel.self) private var model
+    let goTo: (Int) -> Void
+
+    private var images: [ImageInfo] { model.analysis?.images.filter(\.needsAltText) ?? [] }
+    private var titleSlides: [String] { model.titles.keys.sorted { Int($0) ?? 0 < Int($1) ?? 0 } }
+
+    var body: some View {
+        if model.isOn("alt-text") && !images.isEmpty || model.isOn("slide-titles") && !titleSlides.isEmpty {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Needs your review"), note: String(localized: "Suggestions were made on this device"))
+                Card {
+                    if model.isOn("alt-text") {
+                        ForEach(images) { image in
+                            AltTextEditor(image: image, goTo: goTo)
+                            Divider()
+                        }
+                    }
+                    if model.isOn("slide-titles") {
+                        ForEach(titleSlides, id: \.self) { slide in
+                            TitleEditor(slide: slide, goTo: goTo)
+                            Divider()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct AltTextEditor: View {
+    @Environment(AppModel.self) private var model
+    let image: ImageInfo
+    let goTo: (Int) -> Void
+
+    private var decision: Binding<AltTextDecision> {
+        Binding(
+            get: { model.altText[image.key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) },
+            set: { model.altText[image.key] = $0 }
+        )
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: OUX.space4) {
+            VStack(spacing: OUX.space3) {
+                Group {
+                    if let thumbnail = model.thumbnails[image.key] {
+                        Image(nsImage: thumbnail).resizable().scaledToFit()
+                    } else {
+                        Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
+                    }
+                }
+                .frame(width: 120, height: 80)
+                .accessibilityHidden(true)
+                GoToSlideButton(slide: image.slide, goTo: goTo)
+            }
+            .frame(minWidth: 140)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Text(image.kind == "chart" ? String(localized: "Slide \(image.slide): chart “\(image.name)”") : String(localized: "Slide \(image.slide): image “\(image.name)”")).ouxFont(.body, weight: .semibold)
+                TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
+                    .lineLimit(2...4)
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(decision.wrappedValue.decorative)
+                    .onChange(of: decision.wrappedValue.text) { _, _ in model.altText[image.key]?.reviewed = false }
+                Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
+                HStack {
+                    Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                    Spacer()
+                    CheckedToggle(
+                        isChecked: decision.wrappedValue.reviewed,
+                        canCheck: decision.wrappedValue.decorative || !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                        what: String(localized: "alt text on slide \(image.slide)")
+                    ) { checked in
+                        model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = checked; return d }()
+                        Task { await model.buildPreview() }
+                    }
+                }
+            }
+        }
+        .padding(OUX.space4)
+    }
+}
+
+private struct TitleEditor: View {
+    @Environment(AppModel.self) private var model
+    let slide: String
+    let goTo: (Int) -> Void
+
+    private var decision: Binding<TitleDecision> {
+        Binding(get: { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }, set: { model.titles[slide] = $0 })
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack {
+                Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
+                Spacer()
+                if let number = Int(slide) { GoToSlideButton(slide: number, goTo: goTo) }
+            }
+            TextField("Title for slide \(slide)", text: decision.text)
+                .textFieldStyle(.roundedBorder)
+                .onChange(of: decision.wrappedValue.text) { _, _ in model.titles[slide]?.reviewed = false }
+            Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
+            HStack {
+                Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                Spacer()
+                CheckedToggle(
+                    isChecked: decision.wrappedValue.reviewed,
+                    canCheck: !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                    what: String(localized: "title on slide \(slide)")
+                ) { checked in
+                    model.titles[slide]?.reviewed = checked
+                    Task { await model.buildPreview() }
+                }
+            }
+        }
+        .padding(OUX.space4)
+    }
+}
+
+/// Plainer versions of long paragraphs from Apple Intelligence on this Mac.
+/// They are never put into the file: the person copies one if they want it.
+private struct PlainEnglishPanel: View {
+    @Environment(AppModel.self) private var model
+    let goTo: (Int) -> Void
+
+    var body: some View {
+        if !model.plainEnglish.isEmpty {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Plain-English suggestions"))
+                Text("Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                Card {
+                    ForEach(model.plainEnglish) { item in
+                        VStack(alignment: .leading, spacing: OUX.space2) {
+                            HStack {
+                                Button(String(localized: "Slide \(item.slide)")) { goTo(item.slide) }
+                                    .buttonStyle(.link)
+                                    .ouxFont(.body, weight: .semibold)
+                                Spacer()
+                                Badge(kind: .needsReview).fixedSize()
+                            }
+                            Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                            Text(item.suggestion).ouxFont(.body).textSelection(.enabled).readableWidth()
+                            Button("Copy Suggestion") {
+                                NSPasteboard.general.clearContents()
+                                NSPasteboard.general.setString(item.suggestion, forType: .string)
+                            }
+                            .controlSize(.large)
+                        }
+                        .padding(.horizontal, OUX.space5)
+                        .padding(.vertical, OUX.space4)
+                        if item.id != model.plainEnglish.last?.id { Divider() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct ChangesList: View {
+    @Environment(AppModel.self) private var model
+
+    private var items: [Item] {
+        (model.preview?.items ?? []).filter { $0.status != .off }.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            GroupHeading(title: String(localized: "Changes (\(items.count))"))
+            if items.isEmpty {
+                Text(model.isBusy ? "Preparing the preview…" : "No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+            } else {
+                Card {
+                    ForEach(items) { item in
+                        ChangeRow(item: item)
+                        if item.id != items.last?.id { Divider() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct ChangeRow: View {
+    @Environment(AppModel.self) private var model
+    let item: Item
+
+    private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
+    private var place: String { item.slide == 0 ? "whole deck" : "slide \(item.slide)" }
+
+    private var badge: BadgeKind {
+        switch item.status {
+        case .fixed: .done
+        case .needsReview: .needsReview
+        case .flag: .flagsOnly
+        case .excluded: .off
+        default: .suggestion
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Text("\(item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)")) · \(check?.displayTitle ?? item.checkId)").ouxFont(.body, weight: .semibold)
+                Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+            }
+            Spacer()
+            Badge(kind: badge)
+            if item.status == .excluded {
+                Button("Redo") { model.toggleExcluded(item.id) }
+                    .accessibilityLabel("Redo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
+            } else if item.status == .fixed || item.status == .needsReview {
+                if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
+                    Button("Keep") { model.confirm(item.id) }
+                        .accessibilityLabel("Keep \(check?.displayTitle.lowercased() ?? "") change on \(place)")
+                }
+                // Visible label starts the accessible name (SC 2.5.3).
+                Button("Undo") { model.toggleExcluded(item.id) }
+                    .accessibilityLabel("Undo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
+            }
+        }
+        .padding(.horizontal, OUX.space4)
+        .padding(.vertical, OUX.space3)
+    }
+}
+
+// MARK: - Step 5: Export
+
+struct ExportView: View {
+    @Environment(AppModel.self) private var model
+    @State private var showingReport = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            PageHeading(stepLabel: String(localized: "Step 5 of 5"), title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
+
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: OUX.space6) {
+                    options.frame(minWidth: 420)
+                    summary.frame(width: 320)
+                }
+                VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
+            }
+
+            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
+                    text: String(localized: "Automatic checks cannot prove that a presentation is fully accessible. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+
+            StepActions(nextTitle: String(localized: "Export Accessible Copy"), nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
+                Task { await model.export() }
+            }
+        }
+    }
+
+    private var options: some View {
+        @Bindable var model = model
+        return VStack(alignment: .leading, spacing: OUX.space5) {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Format"))
+                Card {
+                    ForEach(Array(ExportFormat.allCases.enumerated()), id: \.element) { index, format in
+                        if index > 0 { Divider() }
+                        formatRow(format)
+                    }
+                }
+                if !OfficeConverter.isAvailable {
+                    HStack(spacing: OUX.space2) {
+                        Text("PDF and ODP need LibreOffice, which is free.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        Link("Get LibreOffice", destination: OfficeConverter.downloadPage).ouxFont(.small)
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Include"))
+                Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
+                Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
+            }
+            .ouxFont(.body)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                GroupHeading(title: String(localized: "File name"))
+                TextField("File name", text: $model.outputName)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(maxWidth: 420)
+                Text("Saved next to the original file.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+        }
+    }
+
+    private func detail(for format: ExportFormat) -> String {
+        switch format {
+        case .pptx: String(localized: "Editable. Keeps alt text, titles, reading order and language.")
+        case .pdf: String(localized: "For sharing and reading. Tagged for screen readers (PDF/UA). Made with LibreOffice.")
+        case .odp: String(localized: "Editable in LibreOffice and Keynote. Keeps alt text and titles. Made with LibreOffice.")
+        case .key: String(localized: "Editable in Keynote. Made by Keynote from the fixed PowerPoint file. Some animations, effects and reading order may change, so check it before you share it.")
+        }
+    }
+
+    /// One choice in the format list: a large radio-style row.
+    private func formatRow(_ format: ExportFormat) -> some View {
+        let available = format.isAvailable
+        let selected = model.exportFormat == format
+        return Button {
+            model.exportFormat = format
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                    .foregroundStyle(selected ? OUX.accentText : OUX.textMuted)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(format.label).ouxFont(.body, weight: .semibold)
+                    Text(available ? detail(for: format) : (format.needsKeynote ? String(localized: "Needs Keynote on this Mac.") : String(localized: "Needs LibreOffice, which is free. See the link below.")))
+                        .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
+                Spacer()
+            }
+            .padding(OUX.space4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!available)
+        .opacity(available ? 1 : 0.7)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private var summary: some View {
+        Card {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                if let counts = model.preview?.counts {
+                    row(String(localized: "Changes applied"), counts.changesApplied)
+                    row(String(localized: "Alt text confirmed"), counts.altTextConfirmed)
+                    row(String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
+                    row(String(localized: "Still need your review"), counts.needsReview)
+                    row(String(localized: "Turned off"), counts.turnedOff)
+                    Button("View Report") { showingReport = true }
+                        .buttonStyle(.link)
+                        .ouxFont(.body)
+                        .foregroundStyle(OUX.accentText)
+                        .frame(minHeight: OUX.targetMinimum)
+                        .accessibilityHint(String(localized: "Opens a summary of the issues found and the fixes made."))
+                } else {
+                    Text("Preparing…").ouxFont(.body).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .padding(OUX.space5)
+        }
+        .sheet(isPresented: $showingReport) {
+            if let html = model.preview?.reportHtml { ReportSheet(html: html) }
+        }
+    }
+
+    private func row(_ label: String, _ value: Int) -> some View {
+        HStack {
+            Text(label).ouxFont(.body)
+            Spacer()
+            Text("\(value)").ouxFont(.body, weight: .bold)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Report
+
+/// The accessibility report (the same page as the HTML file) in a sheet.
+struct ReportSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let html: String
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ReportWebView(html: html)
+                .accessibilityLabel(String(localized: "Accessibility report"))
+            Divider()
+            HStack {
+                Spacer()
+                Button("Done") { dismiss() }
+                    .keyboardShortcut(.defaultAction)
+                    .controlSize(.large)
+            }
+            .padding(OUX.space4)
+        }
+        .frame(minWidth: 640, idealWidth: 760, minHeight: 520, idealHeight: 720)
+    }
+}
+
+/// Shows the report with JavaScript off and no stored website data. The
+/// report is one self-contained page, so nothing is loaded from the network.
+private struct ReportWebView: NSViewRepresentable {
+    let html: String
+
+    func makeNSView(context: Context) -> WKWebView {
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = .nonPersistent()
+        configuration.defaultWebpagePreferences.allowsContentJavaScript = false
+        let view = WKWebView(frame: .zero, configuration: configuration)
+        view.loadHTMLString(html, baseURL: nil)
+        return view
+    }
+
+    func updateNSView(_ view: WKWebView, context: Context) {}
+}
+
+// MARK: - Saved
+
+struct SavedSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let saved: SavedCopy
+
+    /// Whole sentences, so each language can word them its own way.
+    private var savedMessage: String {
+        let name = saved.file.lastPathComponent
+        let count = saved.reviewCount
+        switch (saved.report != nil, count == 1) {
+        case (true, true):
+            return String(localized: "\(name) and its accessibility report are next to the original file. 1 item is listed in the report for you to check.")
+        case (true, false):
+            return String(localized: "\(name) and its accessibility report are next to the original file. \(count) items are listed in the report for you to check.")
+        case (false, true):
+            return String(localized: "\(name) is next to the original file. 1 item still needs your review.")
+        case (false, false):
+            return String(localized: "\(name) is next to the original file. \(count) items still need your review.")
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: OUX.space4) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 44))
+                .foregroundStyle(OUX.success)
+                .accessibilityHidden(true)
+            Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+            Text(savedMessage)
+                .ouxFont(.body)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 440)
+            HStack(spacing: OUX.space3) {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+                if let report = saved.report {
+                    Button("Open Report") { NSWorkspace.shared.open(report) }
+                }
+                Button("Open") { openCopy() }
+                    .accessibilityLabel(Text("Open the accessible copy"))
+                Button("Done") {
+                    dismiss()
+                    model.saved = nil
+                    // Automatic is one pass: once the copy is saved, go back
+                    // to the start page, ready for the next deck.
+                    if model.mode == .automatic { model.closeFile() }
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+            }
+            .controlSize(.large)
+        }
+        .padding(OUX.space6)
+        .frame(width: 520)
+        .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(openFailureMessage)
+        }
+    }
+
+    @State private var openFailed = false
+    @State private var openFailureMessage = ""
+
+    /// Opens the saved copy in the app macOS uses for its format (PowerPoint, Keynote, Preview…).
+    private func openCopy() {
+        let file = saved.file
+        let name = file.lastPathComponent
+        guard NSWorkspace.shared.urlForApplication(toOpen: file) != nil else {
+            openFailureMessage = String(localized: "No app on this Mac opens \(name). Install an app that opens this format, or use Show in Finder to find the file.")
+            openFailed = true
+            return
+        }
+        NSWorkspace.shared.open(file, configuration: NSWorkspace.OpenConfiguration()) { _, error in
+            guard error != nil else { return }
+            DispatchQueue.main.async {
+                openFailureMessage = String(localized: "\(name) could not be opened. It may have been moved or renamed. Use Show in Finder to find it.")
+                openFailed = true
+            }
+        }
+    }
+}

@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Shared state for one run of the checks, and the result types.
+
+import { CHECK_BY_ID, DEFAULT_SETTINGS } from './catalogue.ts';
+import type { CheckId, Settings } from './catalogue.ts';
+import type { Package } from './pptx.ts';
+import type { Document } from './xml.ts';
+
+export interface AltTextDecision {
+  text: string;
+  decorative: boolean;
+  /** False when the text was written automatically and nobody has checked it. */
+  reviewed: boolean;
+}
+
+export interface TitleDecision {
+  text: string;
+  reviewed: boolean;
+}
+
+export interface RunOptions {
+  /** Checks that are switched on. Missing ids use the catalogue default. */
+  enabled?: Partial<Record<CheckId, boolean>>;
+  settings?: Partial<Settings>;
+  /** Item ids (checkId:slide) whose change the person undid in Preview. */
+  excluded?: string[];
+  /** Item ids the person has confirmed in Preview. */
+  reviewed?: string[];
+  /** Alt text by image key (s{slide}:{shape id}). */
+  altText?: Record<string, AltTextDecision>;
+  /** Titles by slide number. */
+  titles?: Record<string, TitleDecision>;
+  /** Date and time for comments left on slides, as YYYY-MM-DDThh:mm:ss.sss. */
+  commentDate?: string;
+  /**
+   * Language detected from each slide's own text (by slide number), from
+   * Apple's Natural Language framework on the Mac. Only sent when the
+   * detection was confident and the slide was not mixed. Used last, only
+   * for text with no language where nothing in the deck says which it is.
+   */
+  languageHints?: Record<string, string>;
+}
+
+export type Severity = 'fail' | 'review' | 'suggestion';
+
+export type ItemStatus =
+  | 'found' // analysis only
+  | 'fixed' // changed automatically
+  | 'needs-review' // changed, but a person should check it
+  | 'flag' // cannot be fixed automatically; listed for the person
+  | 'excluded' // the person undid this change
+  | 'off'; // the check was switched off
+
+export interface Item {
+  id: string; // checkId:slide (slide 0 = whole deck)
+  checkId: CheckId;
+  slide: number;
+  count: number;
+  severity: Severity;
+  detail: string;
+  status: ItemStatus;
+  suggestion?: string;
+}
+
+export class Context {
+  readonly items: Item[] = [];
+  readonly settings: Settings;
+  readonly presentation: Document | null;
+
+  constructor(
+    readonly pkg: Package,
+    readonly mode: 'analyse' | 'apply',
+    readonly options: RunOptions,
+  ) {
+    this.settings = { ...DEFAULT_SETTINGS, ...(options.settings ?? {}) };
+    this.presentation = pkg.xml('ppt/presentation.xml');
+  }
+
+  enabled(checkId: CheckId): boolean {
+    return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+  }
+
+  /**
+   * Records a finding and says whether the caller should change the file.
+   * `reviewed` overrides the default review state for checks whose changes
+   * need a person to confirm them.
+   */
+  report(
+    checkId: CheckId,
+    slide: number,
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; suggestion?: string; reviewed?: boolean },
+  ): boolean {
+    const id = `${checkId}:${slide}`;
+    const behaviour = CHECK_BY_ID[checkId].behaviour;
+    const canFix = finding.canFix ?? behaviour !== 'flag';
+    let status: ItemStatus;
+    let fix = false;
+    if (this.mode === 'analyse') {
+      status = 'found';
+    } else if (!this.enabled(checkId)) {
+      status = 'off';
+    } else if (this.options.excluded?.includes(id)) {
+      status = 'excluded';
+    } else if (!canFix) {
+      status = 'flag';
+    } else {
+      fix = true;
+      const reviewed = finding.reviewed ?? (behaviour !== 'review' || !!this.options.reviewed?.includes(id));
+      status = reviewed ? 'fixed' : 'needs-review';
+    }
+    const existing = this.items.find((i) => i.id === id);
+    if (existing) {
+      existing.count += finding.count;
+      existing.detail = finding.detail;
+    } else {
+      this.items.push({
+        id,
+        checkId,
+        slide,
+        count: finding.count,
+        severity: finding.severity,
+        detail: finding.detail,
+        status,
+        ...(finding.suggestion !== undefined ? { suggestion: finding.suggestion } : {}),
+      });
+    }
+    return fix;
+  }
+}
+
+export function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}

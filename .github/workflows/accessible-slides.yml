@@ -1,0 +1,84 @@
+# Checks for EverySlide (folder tools/accessible-slides) on every pull request that touches it:
+#   engine: runs the engine tests and checks that the copy of engine.js in
+#           the Xcode project matches the TypeScript source.
+#   macos:  builds the Mac app with Xcode (unsigned), so Swift errors show up
+#           before anyone opens the project.
+name: EverySlide
+
+on:
+  pull_request:
+    paths:
+      - 'tools/accessible-slides/**'
+      - '.github/workflows/accessible-slides.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/accessible-slides/**'
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -w @openuxtools/accessible-slides
+      - run: npm test -w @openuxtools/accessible-slides
+      - name: Check the Xcode copy of engine.js is up to date
+        run: git diff --exit-code -- tools/accessible-slides/macos/AccessibleSlides/Resources/engine.js
+
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build the Mac app (unsigned)
+        run: >
+          xcodebuild
+          -project tools/accessible-slides/macos/AccessibleSlides.xcodeproj
+          -scheme AccessibleSlides
+          -configuration Debug
+          -destination 'platform=macOS'
+          CODE_SIGNING_ALLOWED=NO
+          build
+      - name: Check the app icon was built
+        run: |
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/EverySlide.app' -maxdepth 6 | head -1)
+          ls "$app/Contents/Resources"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"
+          test -f "$app/Contents/Resources/AppIcon.icns"
+      - name: Run the app's self-check (menus, recents, toolbar, icon)
+        run: |
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Build/Products/Debug/EverySlide.app' -maxdepth 6 | head -1)
+          "$app/Contents/MacOS/EverySlide" -OUXDiagnose &
+          pid=$!
+          for i in $(seq 1 30); do sleep 1; kill -0 $pid 2>/dev/null || break; done
+          kill $pid 2>/dev/null || true
+          cat /tmp/oux-diagnostics.txt || echo "no diagnostics written"
+          for f in /tmp/oux-icon-workspace.png /tmp/oux-icon-app.png; do echo "== $f"; base64 -i "$f" || true; echo; done
+          mkdir -p "$RUNNER_TEMP/diagnostics"
+          cp /tmp/oux-* "$RUNNER_TEMP/diagnostics/" 2>/dev/null || true
+          cp "$app/Contents/Resources/AppIcon.icns" "$RUNNER_TEMP/diagnostics/" || true
+          xcrun assetutil --info "$app/Contents/Resources/Assets.car" > "$RUNNER_TEMP/diagnostics/assets.json" 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accessible-slides-diagnostics
+          path: ${{ runner.temp }}/diagnostics
+      - name: Export interface strings for translation
+        run: >
+          xcodebuild -exportLocalizations
+          -project tools/accessible-slides/macos/AccessibleSlides.xcodeproj
+          -localizationPath "$RUNNER_TEMP/localizations"
+          -exportLanguage en-GB
+          CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accessible-slides-strings
+          path: ${{ runner.temp }}/localizations

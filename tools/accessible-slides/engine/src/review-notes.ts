@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Notes left for the person when a change could not be made safely: a comment
+// on the slide itself, and a "Slides to review" slide at the start of the deck
+// that lists every slide with such a comment.
+
+import { NS, desc, kid, kids, parseXml, path } from './xml.ts';
+import type { Document } from './xml.ts';
+import type { Package, Slide } from './pptx.ts';
+import { DARK_TEXT, SOFT_BACKGROUND } from './style.ts';
+import type { RGB } from './style.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
+
+const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
+const AUTHOR = 'EverySlide';
+/** The author name used before the app was called EverySlide. */
+const OLD_AUTHOR = 'Accessible Slides';
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const hex = (rgb: RGB) => rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+const relative = (fromDir: string, target: string) => {
+  const from = fromDir.split('/');
+  const to = target.split('/');
+  while (from.length && to.length && from[0] === to[0]) { from.shift(); to.shift(); }
+  return [...from.map(() => '..'), ...to].join('/');
+};
+
+function nextFreePath(pkg: Package, pattern: (n: number) => string): string {
+  let n = 1;
+  while (pkg.has(pattern(n))) n++;
+  return pattern(n);
+}
+
+/** The comment author id for EverySlide, adding the author if needed. */
+function authorId(pkg: Package): string {
+  const presRels = pkg.rels('ppt/presentation.xml');
+  let authorsPath = presRels.find((r) => r.type.endsWith('/commentAuthors'))?.target;
+  let doc = authorsPath ? pkg.xml(authorsPath) : null;
+  if (!authorsPath || !doc) {
+    authorsPath = 'ppt/commentAuthors.xml';
+    doc = parseXml(`<p:cmAuthorLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
+    pkg.putXml(authorsPath, doc);
+    pkg.addRelationship('ppt/presentation.xml', `${REL}/commentAuthors`, 'commentAuthors.xml');
+    pkg.addContentType(authorsPath, `${CT}.commentAuthors+xml`);
+  }
+  const root = doc.documentElement!;
+  const authors = kids(root, NS.p, 'cmAuthor');
+  const ours = authors.find((a) => a.getAttribute('name') === AUTHOR)
+    ?? authors.find((a) => a.getAttribute('name') === OLD_AUTHOR);
+  if (ours) {
+    ours.setAttribute('name', AUTHOR);
+    ours.setAttribute('initials', 'ES');
+    return ours.getAttribute('id') ?? '0';
+  }
+  const id = String(authors.reduce((max, a) => Math.max(max, Number(a.getAttribute('id') ?? 0) + 1), 0));
+  const el = doc.createElementNS(NS.p, 'p:cmAuthor');
+  el.setAttribute('id', id);
+  el.setAttribute('name', AUTHOR);
+  el.setAttribute('initials', 'ES');
+  el.setAttribute('lastIdx', '0');
+  el.setAttribute('clrIdx', String(authors.length));
+  root.appendChild(el);
+  pkg.touch(authorsPath);
+  return id;
+}
+
+/** Adds a comment to a slide, visible in PowerPoint's and Keynote's comment panes. */
+export function addSlideComment(pkg: Package, slide: Slide, text: string, date: string): void {
+  const author = authorId(pkg);
+  const authorsPath = pkg.rels('ppt/presentation.xml').find((r) => r.type.endsWith('/commentAuthors'))!.target;
+  const authorsDoc = pkg.xml(authorsPath)!;
+  const authorEl = kids(authorsDoc.documentElement!, NS.p, 'cmAuthor').find((a) => a.getAttribute('id') === author)!;
+  const idx = Number(authorEl.getAttribute('lastIdx') ?? 0) + 1;
+  authorEl.setAttribute('lastIdx', String(idx));
+  pkg.touch(authorsPath);
+
+  let commentsPath = pkg.rels(slide.path).find((r) => r.type.endsWith('/comments'))?.target;
+  let doc = commentsPath ? pkg.xml(commentsPath) : null;
+  if (!commentsPath || !doc) {
+    commentsPath = nextFreePath(pkg, (n) => `ppt/comments/comment${n}.xml`);
+    doc = parseXml(`<p:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
+    pkg.putXml(commentsPath, doc);
+    pkg.addRelationship(slide.path, `${REL}/comments`, relative('ppt/slides', commentsPath));
+    pkg.addContentType(commentsPath, `${CT}.comments+xml`);
+  }
+  const cm = doc.createElementNS(NS.p, 'p:cm');
+  cm.setAttribute('authorId', author);
+  cm.setAttribute('dt', date);
+  cm.setAttribute('idx', String(idx));
+  const pos = doc.createElementNS(NS.p, 'p:pos');
+  pos.setAttribute('x', '10');
+  pos.setAttribute('y', '10');
+  const body = doc.createElementNS(NS.p, 'p:text');
+  body.appendChild(doc.createTextNode(text));
+  cm.appendChild(pos);
+  cm.appendChild(body);
+  doc.documentElement!.appendChild(cm);
+  pkg.touch(commentsPath);
+}
+
+function listNumbers(numbers: number[]): string {
+  if (numbers.length === 1) return String(numbers[0]);
+  return `${numbers.slice(0, -1).join(', ')} and ${numbers[numbers.length - 1]}`;
+}
+
+/** The layout for the review slide: Title and Content if the deck has one. */
+function reviewLayout(pkg: Package): string | null {
+  const first = pkg.slides[0];
+  if (!first?.masterPath) return first?.layoutPath ?? null;
+  for (const rel of pkg.rels(first.masterPath)) {
+    if (!rel.type.endsWith('/slideLayout')) continue;
+    const doc: Document | null = pkg.xml(rel.target);
+    if (doc?.documentElement?.getAttribute('type') === 'obj') return rel.target;
+  }
+  return first.layoutPath;
+}
+
+/**
+ * Inserts a "Slides to review" slide at the start of the deck. `slides` are
+ * numbers in the original deck; the slide shows their new numbers, one higher.
+ * The slide has its own plain background and dark text, so it always meets
+ * contrast whatever the template looks like.
+ */
+export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): boolean {
+  const layoutPath = reviewLayout(pkg);
+  const presDoc = pkg.xml('ppt/presentation.xml');
+  const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');
+  if (!layoutPath || !presDoc || !list) return false;
+
+  const width = pkg.slideWidth;
+  const height = pkg.slideHeight;
+  const size = Math.max(24, settings.minimumPointSize) * 100;
+  const run = (text: string, sz: number, bold = false) =>
+    `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+  const para = (text: string, sz: number, bold = false) =>
+    `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
+  const box = (x: number, y: number, cx: number, cy: number) =>
+    `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
+  const newNumbers = slides.map((n) => n + 1);
+  const label = newNumbers.length === 1 ? 'Slide' : 'Slides';
+  const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="Slides to review"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
+    + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
+    + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>`
+    + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? 'has' : 'have'} a comment from EverySlide.`, size, true)
+    + para('Larger text or 1.5 line spacing would not fit, so that text was left as it was.', size)
+    + para('Read each comment and decide whether to split the content over more slides.', size)
+    + para('Delete this slide when you have finished.', size)
+    + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+
+  const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
+  pkg.putXml(slidePath, parseXml(xml));
+  pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative('ppt/slides', layoutPath));
+  pkg.addContentType(slidePath, `${CT}.slide+xml`);
+  const rid = pkg.addRelationship('ppt/presentation.xml', `${REL}/slide`, relative('ppt', slidePath));
+
+  const ids = kids(list, NS.p, 'sldId');
+  const id = ids.reduce((max, el) => Math.max(max, Number(el.getAttribute('id') ?? 255)), 255) + 1;
+  const sldId = presDoc.createElementNS(NS.p, 'p:sldId');
+  sldId.setAttribute('id', String(id));
+  sldId.setAttributeNS(NS.r, 'r:id', rid);
+  list.insertBefore(sldId, list.firstChild);
+  // Sections (PowerPoint 2010+) must list every slide.
+  const section = desc(presDoc, NS.p14, 'section')[0];
+  const sectionIds = section ? kid(section, NS.p14, 'sldIdLst') : null;
+  if (sectionIds) {
+    const entry = presDoc.createElementNS(NS.p14, 'p14:sldId');
+    entry.setAttribute('id', String(id));
+    sectionIds.insertBefore(entry, sectionIds.firstChild);
+  }
+  pkg.touch('ppt/presentation.xml');
+  return true;
+}
+

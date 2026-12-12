@@ -1,0 +1,168 @@
+# EverySlide (beta)
+
+A Mac app that checks a PowerPoint deck against WCAG 2.2 AA, applies neurodivergent-friendly changes and saves an accessible copy. The original file is never changed. Everything runs on your Mac: no accounts, no tracking, no internet connection.
+
+EverySlide was called Accessible Slides during early development. The code still lives in `tools/accessible-slides/`, the Xcode project and module are still named `AccessibleSlides`, and the bundle identifier is still `org.openuxtools.accessibleslides`, so settings, saved fix profiles, recent files and the Keynote permission carry over. Decks saved under the old name are recognised, so their slide numbers and comments are not added twice.
+
+**Status:** first beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
+
+## Open and run it in Xcode
+
+You need a Mac with **Xcode 16 or later** (free from the App Store) and **macOS 14 Sonoma or later**. You do not need Node.js or a developer account to run it.
+
+1. Get the code. In Terminal:
+   ```sh
+   git clone https://github.com/Chris210/OpenUXTools.git
+   cd OpenUXTools
+   git switch claude/project-thread-ctttp3   # until the pull request is merged
+   ```
+   Or, on GitHub, choose **Code > Download ZIP** and unzip it.
+2. In Finder, open `tools/accessible-slides/macos/` and double-click **AccessibleSlides.xcodeproj**. Xcode opens.
+3. At the top of the Xcode window, check that the scheme says **AccessibleSlides** and the destination says **My Mac**.
+4. Press **⌘R** (Product > Run). The first build takes a minute or two. The app window then opens.
+5. Drop a `.pptx` file on the window, or press **⌘O**.
+
+If Xcode says it cannot sign the app, select the blue **AccessibleSlides** project icon in the left sidebar, choose the **AccessibleSlides** target, open **Signing & Capabilities**, and set **Signing Certificate** to **Sign to Run Locally**. No Apple account is needed for that.
+
+To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
+
+## What it does
+
+Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
+
+- **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Review Now**) or **Save and Mark for Later**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Review Each Change:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
+
+Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
+
+The export saves, next to the original:
+
+- `name-accessible.pptx`, the accessible copy;
+- `name-accessible.report.html`, an accessibility report listing what changed, what was skipped and what still needs checking;
+- optionally, `name-accessible.profile.json`, your fix profile.
+
+### WCAG 2.2 AA checks (13)
+
+| Check | Success criterion | What the app does |
+|---|---|---|
+| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
+| Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
+| Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple Intelligence's on-device model on macOS 27, otherwise Apple's Vision framework) for you to check; marks decorative images |
+| Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden |
+| Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
+| Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
+| Captions for video | 1.2.2 | Lists videos for you to check |
+| Slide titles | 2.4.2 | Adds missing titles and makes duplicates unique, for you to check |
+| Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
+| Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
+| Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
+| Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
+
+### Neurodivergent-friendly changes (11)
+
+Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger text (default 24 pt), line spacing 1.5, left-aligned text, bold instead of italics and underlining, no continuous capitals, soft off-white background, plain backgrounds behind text, reduce motion, busy-slide flag (default 40 words, off by default) and "Slide 3 of 24" numbers (off by default).
+
+The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
+
+**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
+
+## Shortcuts, Siri, Spotlight and Finder
+
+The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Suggested alt text and titles are marked for review in the file; label-only image guesses are left out.
+
+Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
+
+Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
+
+## Known limits of this beta
+
+- Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. PDF files are not read, because a PDF has lost the slide structure (titles, reading order) the checks need; the app asks for the original deck instead.
+- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
+- Busy slides are flagged, not split.
+- Colours are worked out from the slide, layout, master and theme. Where a colour cannot be worked out with confidence (for example text over a picture), the text is left alone rather than guessed.
+- Small text in tables and footers is reported but not enlarged, to avoid pushing tables off the slide.
+- Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute; choose Arial or Verdana if the deck will be shared widely.
+- Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
+
+## How it is built
+
+```
+tools/accessible-slides/
+├── engine/                 TypeScript: reads, checks and fixes .pptx files
+│   ├── src/                no browser or Node APIs, so it runs anywhere
+│   └── test/               tests and a sample deck with known problems
+└── macos/
+    ├── AccessibleSlides.xcodeproj
+    └── AccessibleSlides/   Swift and SwiftUI app
+        └── Resources/engine.js   built copy of the engine
+```
+
+The checks and fixes live in one TypeScript engine. The Mac app runs it inside JavaScriptCore, which is built into macOS. The Tauri version will import the same TypeScript directly, so the rules, wording and fixes stay identical across platforms.
+
+**Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. CI checks that.
+
+Dependencies (all MIT, compatible with GPL 3.0): [fflate](https://github.com/101arrowz/fflate) for ZIP files and [@xmldom/xmldom](https://github.com/xmldom/xmldom) for XML. The Mac app uses only Apple frameworks (SwiftUI, JavaScriptCore, Vision, Quick Look, App Intents, and Foundation Models on macOS 27).
+
+### Changing the engine
+
+You need Node.js 22 or later. From the repository root:
+
+```sh
+npm install
+npm test -w @openuxtools/accessible-slides        # builds engine.js, copies it into Xcode, runs tests
+npm run typecheck -w @openuxtools/accessible-slides
+```
+
+To rebuild the sample deck: `pip install python-pptx pillow`, then `python3 engine/test/fixtures/make_fixture.py`.
+
+## Design
+
+UI designed in Figma (macOS 27 screens, prototype and accessibility spec). The Mac app follows Apple's Human Interface Guidelines where they differ from the shared Open UX Tools style: the system accent colour is used for focus and primary buttons, and buttons use title case.
+
+Colours on the Mac are macOS system colours, not the shared Open UX Tools palette, so the app follows light and dark mode, your accent colour, Increase Contrast and Reduce Transparency. Where a system colour would fall below WCAG 2.2 AA contrast (for example grey secondary text, or white text on a light accent colour), the app darkens or lightens that colour just enough to pass. The page background is the standard macOS grey or white, not the cream background the British Dyslexia Association suggests; if you prefer a tinted background, macOS can add a colour filter (System Settings › Accessibility › Display › Colour Filters › Colour Tint).
+
+The app icon is an Icon Composer file (`macos/AccessibleSlides/AppIcon.icon`): a slide card split diagonally into a dark part and a light part, with three text lines on top, on a blue background (dark grey in dark mode). macOS draws the shadows, glass edges and the clear and tinted versions, and Xcode makes the images older versions of macOS need. The main window shows no app name or logo; the window title is still there for VoiceOver. The icon design is licensed CC BY 4.0.
+
+## Sources
+
+Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.
+
+- W3C (2023) Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation. Available at: [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) (Accessed: 9 December 2026).
+- W3C (2025) Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT). W3C Group Note. Available at: [https://www.w3.org/TR/wcag2ict-22/](https://www.w3.org/TR/wcag2ict-22/) (Accessed: 9 December 2026).
+- British Dyslexia Association (2023) Dyslexia Style Guide 2023. Available at: [https://www.bdadyslexia.org.uk/resources](https://www.bdadyslexia.org.uk/resources) (Accessed: 9 December 2026).
+- Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’, Accessibility in government, 2 September. Available at: [https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/) (Accessed: 9 December 2026).
+- W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note. Available at: [https://www.w3.org/TR/coga-usable/](https://www.w3.org/TR/coga-usable/) (Accessed: 9 December 2026).
+
+## Sidebar
+
+When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes. In a narrow window (under 900 points wide, for example in split screen) the sidebar hides itself until you open it; when the window is wide again, each mode's own choice comes back. The Dock icon's menu has Choose File…, as well as recent files.
+
+## On-device suggestions
+
+- **Apple Intelligence** (macOS 26 or later, on Macs that support it): suggests slide titles from each slide's text and, if you turn it on in Settings (off by default), plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. On other Macs these features stay off. Settings › Apple Intelligence turns them off.
+- **Language of suggestions**: titles, alt text and plain-English versions are written in the slide's own language: the language Natural Language detects in the slide's text, else the language tags in the file, else the deck's default language. Where none of these is clear, or the on-device model cannot write that language, Apple Intelligence makes no suggestion and the app's own one is used, for your review.
+- **Slide context for alt text** (off by default): Settings › Apple Intelligence › "Let Apple Intelligence read each slide's title and text when it writes alt text" shows the on-device model the slide's title and text with the image, so it can say what the image is for. It still runs on the Mac only.
+- **Vision**: reads text in pictures. For a picture that looks like a chart, it drafts alt text from the title, the labels along the bottom and the range of values on the left. Every suggestion is marked for review.
+- **Natural Language**: detects the language of each slide's text. Text with no language tag is given that language only when nothing in the deck says which language it is, the detection is confident and the slide is not mixed. Otherwise the slide stays listed for review. Detected languages are always marked for review.
+- **Alt text checks**: alt text over 250 characters, or that repeats words already on the slide, is listed for review. It is never changed automatically.
+- **Writing Tools**: Apple's Writing Tools are off in the app's text boxes unless you turn them on in Settings › Writing Tools, because they can send the selected text to Apple's Private Cloud Compute servers, or to ChatGPT if you have turned that on.
+
+## Fix profiles
+
+In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the HTML report file) without saving anything.
+
+## Languages
+
+- **Interface:** the app follows the Mac's language automatically (System Settings › General › Language & Region), and switches when that changes. Regional variants use the nearest translation (for example, Canadian French uses French and Hong Kong Chinese uses Traditional Chinese); any language without a translation falls back to English (UK). Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Welsh, Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026), used because Apple publishes no figures on which languages Mac users choose, plus Traditional Chinese, and Welsh for use in Wales and UK universities. The interface is also translated into every other language macOS offers: Catalan, Croatian, Czech, Danish, Dutch, Finnish, Greek, Hebrew, Hindi, Hungarian, Italian, Korean, Malay, Norwegian (Bokmål), Polish, Portuguese (Portugal), Romanian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese. All translations are machine-written and marked “needs review” in the catalogue. Each must be checked by a native speaker before release. Check names and descriptions come from the engine and are English for now. English has four variants: English (UK) is the source; English (US) shows US spelling (for example “color”, “License”); English (Canada) uses -ize endings; English (Australia) and English (India) use UK spelling. The engine’s check names and descriptions are written in UK English and are respelled for US and Canadian English when shown; saved files are not changed.
+- **Presentations:** there is no language setting. Exported files keep the languages of the original: English stays English, Traditional Chinese stays Traditional Chinese, and mixed-language decks stay mixed. Text the app adds itself (slide numbers and the review slide) is in English and marked as English (UK).
+
+## Author and version
+
+Author and developer: Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org/0000-0002-3435-1883)).
+
+Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH. A version starting with 0 is a beta. Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
+
+## Licence
+
+Code: [GPL 3.0 or later](LICENSE). Documentation and design assets: [CC BY 4.0](../../LICENSE-DOCS). The bundled font, Atkinson Hyperlegible Next, is under the [SIL Open Font License 1.1](macos/AccessibleSlides/Resources/Fonts/OFL.txt).

@@ -55,7 +55,20 @@
   --oux-easing: cubic-bezier(0.2, 0, 0, 1);
 
   /* Colour: light (default) ------------------------------------------ */
-  /* Off-white rather than pure white to reduce glare. */
+  /* Off-white rather than pure white to reduce glare.
+     Native Mac tools do not use these colour values: each colour token
+     maps to a macOS system colour instead (Apple's Human Interface
+     Guidelines win on the Mac). Map used by EverySlide
+     (tools/accessible-slides/macos/AccessibleSlides/Design/Tokens.swift):
+       bg -> windowBackgroundColor        surface -> controlBackgroundColor
+       surface-sunken -> quaternarySystemFill
+       text -> labelColor                 text-muted -> secondaryLabelColor
+       border -> tertiaryLabelColor       border-subtle -> separatorColor
+       accent -> controlAccentColor       focus -> system focus ring
+       success/warning/danger -> systemGreen/systemOrange/systemRed
+     A system colour that falls below WCAG 2.2 AA contrast is darkened or
+     lightened only as far as needed. Web and Tauri tools keep the values
+     below. */
   --oux-color-bg: #faf8f3;
   --oux-color-surface: #ffffff;
   --oux-color-surface-sunken: #f1eee6;

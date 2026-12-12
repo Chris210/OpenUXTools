@@ -1,0 +1,984 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// App state. Pro mode is the five-step flow (Import, Review issues, Choose
+// fixes, Preview, Export). Automatic mode applies every fix with no decisions.
+// The original file is never overwritten.
+
+import AppKit
+import Observation
+import SwiftUI
+import UniformTypeIdentifiers
+
+enum Mode: String, CaseIterable, Identifiable {
+    case automatic, pro
+    var id: String { rawValue }
+    var label: String { self == .automatic ? String(localized: "Automatic") : String(localized: "Review Each Change") }
+}
+
+enum ProStep: Int, CaseIterable, Identifiable, Comparable {
+    case importFile, review, chooseFixes, preview, export
+    var id: Int { rawValue }
+    static func < (a: ProStep, b: ProStep) -> Bool { a.rawValue < b.rawValue }
+    var title: String {
+        switch self {
+        case .importFile: String(localized: "Import")
+        case .review: String(localized: "Review issues")
+        case .chooseFixes: String(localized: "Choose fixes")
+        case .preview: String(localized: "Preview")
+        case .export: String(localized: "Export")
+        }
+    }
+}
+
+enum AutomaticStage: Equatable {
+    case upload
+    case working(step: Int, detail: String) // step 1 to 4
+    /// A quick check of alt text and titles the app wrote, before saving.
+    case check
+    case ready
+}
+
+/// File formats the accessible copy can be saved in.
+enum ExportFormat: String, CaseIterable, Identifiable, Codable {
+    case pptx, key, pdf, odp
+    var id: String { rawValue }
+    var fileExtension: String { rawValue }
+    var label: String {
+        switch self {
+        case .pptx: String(localized: "PowerPoint (.pptx)")
+        case .key: String(localized: "Keynote (.key)")
+        case .pdf: String(localized: "PDF (tagged)")
+        case .odp: String(localized: "OpenDocument (.odp)")
+        }
+    }
+    /// PDF and ODP are made from the fixed PowerPoint file by LibreOffice.
+    var needsLibreOffice: Bool { self == .pdf || self == .odp }
+    /// Keynote copies are made from the fixed PowerPoint file by Keynote.
+    var needsKeynote: Bool { self == .key }
+    var isAvailable: Bool {
+        if needsLibreOffice { return OfficeConverter.isAvailable }
+        if needsKeynote { return KeynoteConverter.isAvailable }
+        return true
+    }
+}
+
+struct SavedCopy: Identifiable {
+    let id = UUID()
+    let file: URL
+    let report: URL?
+    let reviewCount: Int
+}
+
+struct RecentFile: Codable, Identifiable, Hashable {
+    var id: String { path }
+    let path: String
+    let name: String
+    let note: String
+}
+
+@Observable
+@MainActor
+final class AppModel {
+    // MARK: Mode and navigation
+
+    var mode: Mode {
+        didSet { UserDefaults.standard.set(mode.rawValue, forKey: "mode") }
+    }
+    var step: ProStep = .importFile
+    var furthestStep: ProStep = .importFile
+    var automaticStage: AutomaticStage = .upload
+    var pendingMode: Mode?
+    /// Changes when a mode switch is cancelled, so the Mode control redraws on the current mode.
+    var modeControlVersion = 0
+
+    // MARK: The open file
+
+    var fileURL: URL?
+    var fileData: Data?
+    var analysis: AnalysisResult?
+    var preview: ApplyResult?
+    var previewFile: URL?
+    /// The slide shown in the Before and After previews (1-based). Both panes
+    /// always show the same slide.
+    var previewSlide = 1
+    var beforeSlideURL: URL?
+    var afterSlideURL: URL?
+    /// One-slide copies, made once and reused, keyed by deck version and slide.
+    private var slideCopies: [String: Task<URL, Error>] = [:]
+    private var beforeVersion = UUID().uuidString
+    private var afterVersion: String?
+    private var afterData: Data?
+    private var slideRequest = 0
+    private var afterOffset: Int { preview?.slidesAddedAtStart ?? 0 }
+    var thumbnails: [String: NSImage] = [:]
+
+    // MARK: Choices
+
+    var catalogue: Catalogue?
+    var enabled: [String: Bool] = [:] { didSet { saveProfile() } }
+    var settings: EngineSettings = .defaults { didSet { saveSettings() } }
+    var excluded: Set<String> = []
+    var reviewed: Set<String> = []
+    var altText: [String: AltTextDecision] = [:]
+    var titles: [String: TitleDecision] = [:]
+    /// Language detected from each slide's text (Natural Language), sent to the engine.
+    var languageHints: [String: String] = [:]
+    /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
+    var plainEnglish: [PlainEnglishSuggestion] = []
+    private var suggestionTask: Task<Void, Never>?
+
+    // MARK: Export choices
+
+    /// Settings: the format Export starts with, and whether the HTML report is included.
+    var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+        didSet {
+            UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
+            exportFormat = defaultExportFormat
+        }
+    }
+    var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
+        didSet {
+            UserDefaults.standard.set(includeReportByDefault, forKey: "includeReportByDefault")
+            includeReport = includeReportByDefault
+        }
+    }
+    var exportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+        didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
+    }
+    var includeReport = UserDefaults.standard.bool(forKey: "includeReportByDefault")
+    var includeProfile = false
+    var outputName = ""
+
+    // MARK: Status
+
+    var isBusy = false
+    var errorMessage: String?
+    var saved: SavedCopy?
+    var recents: [RecentFile] = []
+
+    init() {
+        // Earlier builds stored "basic" for what is now Automatic mode.
+        let stored = UserDefaults.standard.string(forKey: "mode").map { $0 == "basic" ? Mode.automatic.rawValue : $0 }
+        mode = stored.flatMap(Mode.init(rawValue:)) ?? .automatic // Automatic is the first-run default
+        if let data = UserDefaults.standard.data(forKey: "settings"),
+           let value = try? JSONDecoder().decode(EngineSettings.self, from: data) {
+            settings = value
+        }
+        if let data = UserDefaults.standard.data(forKey: "recents"),
+           let value = try? JSONDecoder().decode([RecentFile].self, from: data) {
+            recents = value
+        }
+        // Files opened before Open Recent existed go into it too, oldest
+        // first, so the menu and the Dock are not empty after an update.
+        if NSDocumentController.shared.recentDocumentURLs.isEmpty {
+            for recent in recents.reversed() where FileManager.default.fileExists(atPath: recent.path) {
+                NSDocumentController.shared.noteNewRecentDocumentURL(URL(fileURLWithPath: recent.path))
+            }
+            recentDocuments = NSDocumentController.shared.recentDocumentURLs
+        }
+        Task { await loadCatalogue() }
+    }
+
+    var windowTitle: String { fileURL?.lastPathComponent ?? "EverySlide" }
+
+    func loadCatalogue() async {
+        do {
+            let catalogue = try await Engine.shared.catalogue()
+            self.catalogue = catalogue
+            let stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
+            var values: [String: Bool] = [:]
+            for check in catalogue.checks { values[check.id] = stored[check.id] ?? check.defaultOn }
+            enabled = values
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    // MARK: Profiles
+
+    /// The profiles built into the app. rawValue is stored, so it stays English.
+    enum BuiltInProfile: String, CaseIterable, Identifiable {
+        case both, accessibleOnly, neurodivergentOnly
+        var id: String { rawValue }
+        var label: String {
+            switch self {
+            case .both: String(localized: "Accessible + Neurodivergent")
+            case .accessibleOnly: String(localized: "Accessible only")
+            case .neurodivergentOnly: String(localized: "Neurodivergent only")
+            }
+        }
+        /// Every accessibility check is on unless the profile leaves them out.
+        /// Neurodivergent changes follow their recommended defaults.
+        func isOn(_ check: CheckDefinition) -> Bool {
+            switch self {
+            case .both: check.standard == .wcag || check.defaultOn
+            case .accessibleOnly: check.standard == .wcag
+            case .neurodivergentOnly: check.standard == .neurodivergent && check.defaultOn
+            }
+        }
+    }
+
+    /// A profile the person saved by name. Kept in this Mac's user defaults only.
+    struct SavedProfile: Codable, Identifiable, Hashable {
+        var id = UUID()
+        var name: String
+        var enabled: [String: Bool]
+    }
+
+    enum ProfileChoice: Hashable {
+        case builtIn(BuiltInProfile)
+        case saved(UUID)
+        case custom
+    }
+
+    var savedProfiles: [SavedProfile] = AppModel.loadSavedProfiles() {
+        didSet {
+            if let data = try? JSONEncoder().encode(savedProfiles) { UserDefaults.standard.set(data, forKey: "savedProfiles") }
+        }
+    }
+    /// The last switch settings that matched no profile, so Custom can bring them back.
+    private var customEnabled: [String: Bool] = (UserDefaults.standard.dictionary(forKey: "customProfile") as? [String: Bool]) ?? [:] {
+        didSet { UserDefaults.standard.set(customEnabled, forKey: "customProfile") }
+    }
+
+    private static func loadSavedProfiles() -> [SavedProfile] {
+        guard let data = UserDefaults.standard.data(forKey: "savedProfiles") else { return [] }
+        return (try? JSONDecoder().decode([SavedProfile].self, from: data)) ?? []
+    }
+
+    private func matches(_ values: [String: Bool]) -> Bool {
+        guard let catalogue else { return false }
+        return catalogue.checks.allSatisfy { (values[$0.id] ?? $0.defaultOn) == isOn($0.id) }
+    }
+
+    /// Which profile the switches match now. Changing a switch by hand moves
+    /// this to Custom.
+    var profileChoice: ProfileChoice {
+        guard let catalogue else { return .builtIn(.both) }
+        for builtIn in BuiltInProfile.allCases where catalogue.checks.allSatisfy({ builtIn.isOn($0) == isOn($0.id) }) {
+            return .builtIn(builtIn)
+        }
+        if let saved = savedProfiles.first(where: { matches($0.enabled) }) { return .saved(saved.id) }
+        return .custom
+    }
+
+    var profileLabel: String {
+        switch profileChoice {
+        case .builtIn(let builtIn): builtIn.label
+        case .saved(let id): savedProfiles.first { $0.id == id }?.name ?? String(localized: "Custom")
+        case .custom: String(localized: "Custom")
+        }
+    }
+
+    func choose(_ choice: ProfileChoice) {
+        guard let catalogue else { return }
+        var values: [String: Bool] = [:]
+        switch choice {
+        case .builtIn(let builtIn):
+            for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
+        case .saved(let id):
+            guard let saved = savedProfiles.first(where: { $0.id == id }) else { return }
+            for check in catalogue.checks { values[check.id] = saved.enabled[check.id] ?? check.defaultOn }
+        case .custom:
+            guard !customEnabled.isEmpty else { return }
+            for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
+        }
+        enabled = values
+        announce(String(localized: "Fix profile: \(profileLabel)"))
+    }
+
+    /// Saves the current switches under a name, or replaces a saved profile with the same name.
+    func saveCurrentProfile(named rawName: String) {
+        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        if let index = savedProfiles.firstIndex(where: { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) {
+            savedProfiles[index].enabled = enabled
+        } else {
+            savedProfiles.append(SavedProfile(name: name, enabled: enabled))
+        }
+        announce(String(localized: "Profile saved: \(name)"))
+    }
+
+    /// True once switches have been set by hand, so Custom has something to bring back.
+    var hasCustomProfile: Bool { !customEnabled.isEmpty }
+
+    func deleteProfile(_ id: UUID) {
+        savedProfiles.removeAll { $0.id == id }
+    }
+
+    private func saveProfile() {
+        UserDefaults.standard.set(enabled, forKey: "profile")
+        if catalogue != nil, profileChoice == .custom { customEnabled = enabled }
+    }
+
+    private func saveSettings() {
+        if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "settings") }
+    }
+
+    func isOn(_ id: String) -> Bool { enabled[id] ?? catalogue?.check(id)?.defaultOn ?? false }
+
+    func binding(for id: String) -> Binding<Bool> {
+        Binding(get: { self.isOn(id) }, set: { self.enabled[id] = $0 })
+    }
+
+    // MARK: Opening files
+
+    /// Types the Choose File panel lets you pick. PowerPoint (.pptx) is named
+    /// by its system identifier as well as by extension, and any presentation
+    /// can be picked so that the app can explain what to do with Keynote,
+    /// OpenDocument, WPS, old .ppt and PDF files rather than greying them out.
+    static let openableTypes: [UTType] = {
+        var types: [UTType] = [.presentation]
+        for identifier in ["org.openxmlformats.presentationml.presentation", "com.microsoft.powerpoint.ppt", "com.apple.keynote.key", "org.oasis-open.opendocument.presentation", "com.adobe.pdf"] {
+            if let type = UTType(identifier) { types.append(type) }
+        }
+        for ext in ["pptx", "ppt", "key", "odp", "pdf", "dps", "dpt"] {
+            if let type = UTType(filenameExtension: ext) { types.append(type) }
+        }
+        return types
+    }()
+
+    func chooseFile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = Self.openableTypes
+        panel.allowsMultipleSelection = false
+        panel.message = String(localized: "Choose a PowerPoint (.pptx) presentation")
+        panel.prompt = String(localized: "Open")
+        if panel.runModal() == .OK, let url = panel.url { open(url) }
+    }
+
+    func open(_ url: URL) {
+        errorMessage = nil
+        let name = url.lastPathComponent
+        switch url.pathExtension.lowercased() {
+        case "key":
+            Task { await convertAndLoad(url, withKeynote: true) }
+            return
+        case "ppt", "odp", "dps", "dpt":
+            Task { await convertAndLoad(url) }
+            return
+        case "pdf":
+            // A PDF has lost the slide structure (titles, reading order, alt
+            // text) that the checks depend on, so ask for the original deck.
+            fail(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
+            return
+        case "pptx":
+            break
+        default:
+            fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
+            return
+        }
+        Task { await load(url) }
+    }
+
+    /// Old PowerPoint (.ppt), OpenDocument (.odp) and WPS files are converted
+    /// to a temporary .pptx copy with LibreOffice on this Mac; Keynote files
+    /// are converted by Keynote. The accessible copy is still saved next to
+    /// the original file, which is never changed.
+    private func convertAndLoad(_ url: URL, withKeynote: Bool = false) async {
+        let name = url.lastPathComponent
+        isBusy = true
+        if withKeynote {
+            announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with Keynote."))
+        } else {
+            announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with LibreOffice."))
+        }
+        // Make sure a file stored only in iCloud Drive or OneDrive is downloaded.
+        await Task.detached(priority: .userInitiated) {
+            var coordinationError: NSError?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { _ in }
+        }.value
+        do {
+            let converted: URL
+            if withKeynote {
+                converted = try await KeynoteConverter.convertToPowerPoint(url)
+            } else {
+                converted = try await OfficeConverter.convertToPowerPoint(url)
+            }
+            isBusy = false
+            await load(converted, presentedAs: url)
+        } catch {
+            isBusy = false
+            fail(error.localizedDescription)
+        }
+    }
+
+    /// Reads the file, downloading it first if it is stored only in iCloud
+    /// Drive or OneDrive, then checks that it really is a .pptx file.
+    /// `original` is the file the person chose, when `url` is a converted copy.
+    private func load(_ url: URL, presentedAs original: URL? = nil) async {
+        let name = (original ?? url).lastPathComponent
+        isBusy = true
+        let read = await Task.detached(priority: .userInitiated) { () -> Data? in
+            var data: Data?
+            var coordinationError: NSError?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
+                data = try? Data(contentsOf: readable)
+            }
+            return data ?? (try? Data(contentsOf: url))
+        }.value
+        isBusy = false
+        guard let data = read else {
+            fail(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+            return
+        }
+        // Check the contents, not just the name: a .pptx file is a ZIP
+        // package; old .ppt and password-protected files are not.
+        let signature = [UInt8](data.prefix(4))
+        if signature == [0xD0, 0xCF, 0x11, 0xE0] {
+            fail(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
+            return
+        }
+        guard signature == [0x50, 0x4B, 0x03, 0x04] else {
+            fail(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
+            return
+        }
+        resetFileState()
+        automaticActive = false
+        noteRecentDocument(original ?? url)
+        fileURL = original ?? url
+        fileData = data
+        exportFormat = defaultExportFormat
+        includeReport = includeReportByDefault
+        outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
+        switch mode {
+        case .pro: Task { await analyse() }
+        case .automatic: Task { await runAutomatic() }
+        }
+    }
+
+    private func fail(_ message: String) {
+        errorMessage = message
+        announce(message)
+    }
+
+    func closeFile() {
+        resetFileState()
+        fileURL = nil
+        fileData = nil
+        step = .importFile
+        furthestStep = .importFile
+        automaticStage = .upload
+    }
+
+    private func resetFileState() {
+        analysis = nil
+        preview = nil
+        previewFile = nil
+        previewSlide = 1
+        beforeSlideURL = nil
+        afterSlideURL = nil
+        slideCopies = [:]
+        beforeVersion = UUID().uuidString
+        afterVersion = nil
+        afterData = nil
+        thumbnails = [:]
+        excluded = []
+        reviewed = []
+        altText = [:]
+        titles = [:]
+        suggestionTask?.cancel()
+        suggestionTask = nil
+        languageHints = [:]
+        plainEnglish = []
+        saved = nil
+    }
+
+    static func defaultOutputName(for url: URL, format: ExportFormat = .pptx) -> String {
+        url.deletingPathExtension().lastPathComponent + "-accessible." + format.fileExtension
+    }
+
+    /// The file name without a .pptx, .pdf or .odp extension.
+    static func baseName(_ name: String) -> String {
+        let lower = name.lowercased()
+        for format in ExportFormat.allCases where lower.hasSuffix("." + format.fileExtension) {
+            return String(name.dropLast(format.fileExtension.count + 1))
+        }
+        return name
+    }
+
+    /// The PowerPoint name, used for the preview and the report.
+    private var pptxName: String { Self.baseName(outputName) + ".pptx" }
+
+    // MARK: Pro flow
+
+    func go(to step: ProStep) {
+        guard step.rawValue <= furthestStep.rawValue + 1 else { return }
+        self.step = step
+        furthestStep = max(furthestStep, step)
+        if step == .preview || step == .export { Task { await buildPreview() } }
+    }
+
+    func next() {
+        if let following = ProStep(rawValue: step.rawValue + 1) { go(to: following) }
+    }
+
+    func back() {
+        if let previous = ProStep(rawValue: step.rawValue - 1) { step = previous }
+    }
+
+    /// True while Automatic mode is processing: every change is on.
+    var automaticActive = false
+
+    var options: RunOptions {
+        var effective = enabled
+        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = true } }
+        return RunOptions(
+            enabled: effective,
+            settings: settings,
+            excluded: Array(excluded),
+            reviewed: Array(reviewed),
+            altText: altText,
+            titles: titles,
+            commentDate: Self.commentDate(),
+            languageHints: languageHints.isEmpty ? nil : languageHints
+        )
+    }
+
+    /// Checks the deck. When Natural Language finds slides clearly in one
+    /// language, checks once more with those, so untagged text can be tagged.
+    private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
+        languageHints = [:]
+        let first = try await Engine.shared.analyse(data, options: options)
+        let hints = SlideLanguage.hints(for: first.slides ?? [])
+        guard !hints.isEmpty else { return first }
+        languageHints = hints
+        return try await Engine.shared.analyse(data, options: options)
+    }
+
+    /// Replaces the engine's title suggestions with Apple Intelligence ones,
+    /// still unreviewed, where this Mac can make them. Leaves any title the
+    /// person has already changed or checked.
+    func improveTitles(_ result: AnalysisResult) async {
+        guard OnDeviceIntelligence.isOn else { return }
+        let slides = Dictionary((result.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
+        let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
+        for title in result.titles {
+            if Task.isCancelled { return }
+            let key = String(title.slide)
+            guard let paragraphs = slides[title.slide],
+                  let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
+            // Another file may have been opened while the model was writing.
+            if Task.isCancelled { return }
+            if let current = titles[key], !current.reviewed, current.text == title.suggestion {
+                titles[key] = TitleDecision(text: better, reviewed: false)
+            }
+        }
+    }
+
+    /// Plainer versions of long paragraphs (25 words or more), up to 12, when
+    /// the person has turned this on. Shown in Preview to copy; never applied.
+    func suggestPlainEnglish(_ result: AnalysisResult) async {
+        plainEnglish = []
+        guard OnDeviceIntelligence.isOn, IntelligenceSettings.suggestPlainEnglish else { return }
+        var found = 0
+        let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
+        for slide in result.slides ?? [] {
+            for paragraph in slide.paragraphs where paragraph.split(separator: " ").count >= 25 {
+                if Task.isCancelled || found >= 12 { return }
+                // The paragraph's own language where it is clear, else the slide's.
+                let language = SlideLanguage.detect(paragraph) ?? languages[slide.slide]?.language
+                let text = await OnDeviceIntelligence.plainEnglish(paragraph, language: language)
+                // Another file may have been opened while the model was writing.
+                if Task.isCancelled { return }
+                if let text {
+                    plainEnglish.append(PlainEnglishSuggestion(slide: slide.slide, original: paragraph, suggestion: text))
+                    found += 1
+                }
+            }
+        }
+    }
+
+    /// Title and plain-English suggestions in the background, so the review
+    /// screen opens at once.
+    private func startOnDeviceSuggestions(_ result: AnalysisResult) {
+        suggestionTask?.cancel()
+        guard OnDeviceIntelligence.isOn else { return }
+        suggestionTask = Task {
+            await improveTitles(result)
+            await suggestPlainEnglish(result)
+        }
+    }
+
+    func analyse() async {
+        guard let fileData else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let result = try await analyseWithLanguages(fileData)
+            analysis = result
+            for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            startOnDeviceSuggestions(result)
+            step = .review
+            furthestStep = .review
+            announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
+            addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
+            await loadImages(suggest: true)
+        } catch {
+            fail(error.localizedDescription)
+        }
+    }
+
+    func issueCount(_ result: AnalysisResult) -> Int {
+        Set(result.items.map(\.checkId)).count
+    }
+
+    /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
+    func loadImages(suggest: Bool) async {
+        guard let fileData, let analysis else { return }
+        let paths = analysis.images.compactMap(\.mediaPath)
+        let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
+        let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
+        for image in analysis.images {
+            if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
+                thumbnails[image.key] = picture
+            }
+            guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
+            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
+            if let text { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+        }
+    }
+
+    func buildPreview() async {
+        guard let fileData, let fileURL else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today)
+            preview = result
+            if let data = result.fileData {
+                afterData = data
+                afterVersion = UUID().uuidString
+                let url = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
+                    .appendingPathComponent(pptxName)
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try data.write(to: url)
+                previewFile = url
+                await showSlide(previewSlide, announcing: false)
+            }
+        } catch {
+            fail(error.localizedDescription)
+        }
+    }
+
+    var slideCount: Int { analysis?.slideCount ?? 0 }
+
+    /// Now, in the form PowerPoint uses for comment dates.
+    private static func commentDate() -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+        return formatter.string(from: Date())
+    }
+
+    /// Shows the same slide in both preview panes. Quick Look cannot be told
+    /// which page to show, so each pane gets a one-slide copy of its deck.
+    /// Both copies are ready before either pane changes, so Before and After
+    /// always move together.
+    func showSlide(_ number: Int, announcing: Bool = true) async {
+        guard let fileData, slideCount > 0 else { return }
+        let number = min(max(number, 1), slideCount)
+        previewSlide = number
+        slideRequest += 1
+        let request = slideRequest
+        do {
+            let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
+            var after: URL?
+            if let afterData, let afterVersion {
+                // A "Slides to review" slide at the start moves every slide on by one.
+                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: number + afterOffset)
+            }
+            // A quicker, later click wins; an older request never overwrites it.
+            guard request == slideRequest else { return }
+            beforeSlideURL = beforeURL
+            afterSlideURL = after
+            if announcing { announce(String(localized: "Slide \(number) of \(slideCount)")) }
+        } catch {
+            guard request == slideRequest else { return }
+            fail(error.localizedDescription)
+        }
+        prefetchSlides(around: number)
+    }
+
+    /// Makes the neighbouring slides ready in the background, so Next and
+    /// Previous are instant.
+    private func prefetchSlides(around number: Int) {
+        guard let fileData else { return }
+        for neighbour in [number + 1, number - 1] where neighbour >= 1 && neighbour <= slideCount {
+            Task {
+                _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
+                if let afterData, let afterVersion {
+                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: neighbour + afterOffset)
+                }
+            }
+        }
+    }
+
+    private func slideCopy(slot: String, version: String, data: Data, number: Int) async throws -> URL {
+        let key = "\(slot)-\(version)-\(number)"
+        if let task = slideCopies[key] { return try await task.value }
+        let task = Task { () throws -> URL in
+            let copy = try await Engine.shared.slide(data, number: number, slot: slot, version: version)
+            return try Self.writeSlide(copy, name: "\(slot)-\(number)-\(UUID().uuidString)")
+        }
+        slideCopies[key] = task
+        do {
+            return try await task.value
+        } catch {
+            slideCopies[key] = nil
+            throw error
+        }
+    }
+
+    private nonisolated static func writeSlide(_ data: Data, name: String) throws -> URL {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesSlides", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appendingPathComponent("\(name).pptx")
+        try data.write(to: url, options: .atomic)
+        return url
+    }
+
+    func toggleExcluded(_ itemId: String) {
+        if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
+        Task { await buildPreview() }
+    }
+
+    func confirm(_ itemId: String) {
+        reviewed.insert(itemId)
+        Task { await buildPreview() }
+    }
+
+    // MARK: Export
+
+    var outputURL: URL? {
+        guard let fileURL else { return nil }
+        let name = Self.baseName(outputName) + "." + exportFormat.fileExtension
+        return fileURL.deletingLastPathComponent().appendingPathComponent(name)
+    }
+
+    func export() async {
+        await buildPreview()
+        guard let preview, let data = preview.fileData, var destination = outputURL, let fileURL else { return }
+        do {
+            if destination.standardizedFileURL == fileURL.standardizedFileURL {
+                fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
+                return
+            }
+            destination = Self.unusedURL(destination)
+            if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
+                // LibreOffice or Keynote converts the fixed PowerPoint file in a private
+                // temporary folder; only the finished file is moved next to the original.
+                let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
+                try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+                defer { try? FileManager.default.removeItem(at: work) }
+                let pptx = work.appendingPathComponent(pptxName)
+                try data.write(to: pptx, options: .atomic)
+                isBusy = true
+                defer { isBusy = false }
+                let converted: URL
+                if exportFormat.needsKeynote {
+                    announce(String(localized: "Saving a Keynote copy with Keynote."))
+                    converted = try await KeynoteConverter.convertToKeynote(pptx)
+                } else {
+                    announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
+                    converted = try await OfficeConverter.convert(pptx, to: exportFormat)
+                }
+                try FileManager.default.moveItem(at: converted, to: destination)
+            } else {
+                try data.write(to: destination, options: .atomic)
+            }
+            var reportURL: URL?
+            if includeReport {
+                let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("report.html"))
+                try preview.reportHtml.write(to: url, atomically: true, encoding: .utf8)
+                reportURL = url
+            }
+            if includeProfile {
+                let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("profile.json"))
+                let profile = ["enabled": enabled.mapValues { $0 ? 1 : 0 }]
+                try JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]).write(to: url)
+            }
+            saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview)
+            announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
+            addRecent(note: String(localized: "Exported \(Self.today) · \(preview.counts.changesApplied) changes"))
+        } catch {
+            fail(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"))
+        }
+    }
+
+    static func unusedURL(_ url: URL) -> URL {
+        var candidate = url
+        var n = 2
+        let base = url.deletingPathExtension().lastPathComponent
+        let ext = url.pathExtension
+        while FileManager.default.fileExists(atPath: candidate.path) {
+            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)").appendingPathExtension(ext)
+            n += 1
+        }
+        return candidate
+    }
+
+    // MARK: Automatic flow
+
+    func runAutomatic() async {
+        guard let fileData else { return }
+        isBusy = true
+        defer { isBusy = false }
+        // Automatic applies every change, including those Pro leaves off by default.
+        automaticActive = true
+        do {
+            automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
+            let result = try await analyseWithLanguages(fileData)
+            analysis = result
+            automaticStage = .working(step: 2, detail: String(localized: "Fixing contrast, fonts, spacing and layout"))
+            for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            await improveTitles(result)
+            let images = result.images.filter(\.needsAltText)
+            automaticStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
+            await loadImages(suggest: true)
+            automaticStage = .working(step: 4, detail: String(localized: "Preparing your accessible copy"))
+            await buildPreview()
+            exportFormat = Self.automaticFormat(for: fileURL)
+            // Written alt text and titles are read out by screen readers as
+            // if they were true, so they get a quick check before saving.
+            if uncheckedAltKeys.isEmpty && uncheckedTitleSlides.isEmpty {
+                automaticStage = .ready
+                announce(String(localized: "Your accessible copy is ready."))
+            } else {
+                automaticStage = .check
+                announce(String(localized: "Your copy is almost ready. Check the alt text and titles the app wrote."))
+            }
+        } catch {
+            automaticStage = .upload
+            fail(error.localizedDescription)
+        }
+    }
+
+    /// Images whose alt text the app wrote and nobody has checked yet.
+    var uncheckedAltKeys: [String] {
+        (analysis?.images ?? []).map(\.key).filter { key in
+            guard let decision = altText[key] else { return false }
+            return !decision.reviewed && !decision.text.isEmpty
+        }
+    }
+
+    /// Slides whose title the app wrote and nobody has checked yet, in order.
+    var uncheckedTitleSlides: [Int] {
+        titles.filter { !$0.value.reviewed }.compactMap { Int($0.key) }.sorted()
+    }
+
+    /// Alt text that only names what the picture may contain ("may show
+    /// indoor, furniture"). It can mislead, so it is never saved unchecked.
+    var guessedAltKeys: [String] {
+        uncheckedAltKeys.filter { AltTextSuggester.isLabelGuess(altText[$0]?.text ?? "") }
+    }
+
+    /// Leaves the check step. With `confirmed`, everything shown counts as
+    /// checked by the person. Without it, written text stays marked for
+    /// review in the file, and label-only guesses are left out entirely.
+    func finishCheck(confirmed: Bool) async {
+        if confirmed {
+            for key in uncheckedAltKeys { altText[key]?.reviewed = true }
+            for slide in uncheckedTitleSlides { titles[String(slide)]?.reviewed = true }
+        } else {
+            for key in guessedAltKeys { altText[key] = nil }
+        }
+        await buildPreview()
+        automaticStage = .ready
+        announce(String(localized: "Your accessible copy is ready."))
+    }
+
+    /// Automatic saves in the format the file came in, where it can: .pptx stays
+    /// .pptx, .odp stays .odp and .key stays .key (made by Keynote). Old .ppt
+    /// and WPS (.dps, .dpt) files are saved as .pptx, the closest current
+    /// format, because writing the old format back would lose more.
+    static func automaticFormat(for url: URL?) -> ExportFormat {
+        switch url?.pathExtension.lowercased() {
+        case "odp": OfficeConverter.isAvailable ? .odp : .pptx
+        case "key": KeynoteConverter.isAvailable ? .key : .pptx
+        default: .pptx
+        }
+    }
+
+    /// Explains on the Automatic ready screen when the copy is not saved in the
+    /// same format as the original.
+    var automaticFormatNote: String? {
+        guard let fileURL else { return nil }
+        let ext = "." + fileURL.pathExtension.lowercased()
+        guard Self.automaticFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
+        if ["ppt", "dps", "dpt"].contains(fileURL.pathExtension.lowercased()) {
+            return String(localized: "Your copy is saved as PowerPoint (.pptx), because \(ext) is an older format that would lose more of the fixes. PowerPoint, Keynote, LibreOffice and WPS Office all open .pptx.")
+        }
+        return String(localized: "Your copy is saved as PowerPoint (.pptx), because the app needed to make \(ext) is not available on this Mac.")
+    }
+
+    // MARK: Mode switching
+
+    func requestMode(_ newMode: Mode) {
+        guard newMode != mode else { return }
+        if fileURL != nil { pendingMode = newMode } else { mode = newMode }
+    }
+
+    func cancelModeSwitch() {
+        pendingMode = nil
+        modeControlVersion += 1
+    }
+
+    func confirmModeSwitch() {
+        guard let newMode = pendingMode else { return }
+        pendingMode = nil
+        mode = newMode
+        guard fileURL != nil else { return }
+        if newMode == .pro {
+            automaticActive = false
+            preview = nil
+            exportFormat = defaultExportFormat
+            Task { await analyse() }
+        } else {
+            Task { await runAutomatic() }
+        }
+    }
+
+    // MARK: Helpers
+
+    static var today: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_GB")
+        formatter.dateFormat = "d MMMM yyyy"
+        return formatter.string(from: Date())
+    }
+
+    func announce(_ message: String) {
+        AccessibilityNotification.Announcement(message).post()
+    }
+
+    // MARK: Open Recent
+
+    /// The system's recent documents for this app: File › Open Recent and the
+    /// Dock menu. Kept in step with NSDocumentController, which macOS stores.
+    var recentDocuments: [URL] = NSDocumentController.shared.recentDocumentURLs
+
+    /// Adds a file the person opened to File › Open Recent and the Dock menu.
+    private func noteRecentDocument(_ url: URL) {
+        NSDocumentController.shared.noteNewRecentDocumentURL(url)
+        recentDocuments = NSDocumentController.shared.recentDocumentURLs
+    }
+
+    /// Clear Menu empties both the system list and the app's own Recent list
+    /// on the start page, so no recent file names are left anywhere.
+    func clearRecents() {
+        NSDocumentController.shared.clearRecentDocuments(nil)
+        recentDocuments = []
+        recents = []
+        UserDefaults.standard.removeObject(forKey: "recents")
+        announce(String(localized: "Recent files cleared."))
+    }
+
+    private func addRecent(note: String) {
+        guard let fileURL else { return }
+        recents.removeAll { $0.path == fileURL.path }
+        recents.insert(RecentFile(path: fileURL.path, name: fileURL.lastPathComponent, note: note), at: 0)
+        recents = Array(recents.prefix(5))
+        if let data = try? JSONEncoder().encode(recents) { UserDefaults.standard.set(data, forKey: "recents") }
+    }
+}

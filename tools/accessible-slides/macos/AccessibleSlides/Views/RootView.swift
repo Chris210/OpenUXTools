@@ -1,0 +1,275 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Window layout: sidebar (steps in Review Each Change, privacy note) and the
+// current screen. The mode switch sits at the top right.
+
+import SwiftUI
+
+struct RootView: View {
+    private static let top = "top-of-screen"
+    @Environment(AppModel.self) private var model
+    @AppStorage("textScale") private var textScale = 1.0
+    // Each mode remembers whether its sidebar is open, for this session
+    // only. On every launch Automatic starts with it hidden and Review Each
+    // Change starts with it shown. Switching modes restores that mode's state.
+    @State private var columns: NavigationSplitViewVisibility = .all
+    @State private var automaticSidebarOpen = false
+    @State private var reviewSidebarOpen = true
+    // A narrow window (split screen, or dragged smaller) hides the sidebar so
+    // the page has room. If the person opens it while narrow, it stays open.
+    // When the window is wide again, each mode's own choice comes back.
+    @State private var isNarrow = false
+    @State private var openedWhileNarrow = false
+    private static let narrowWidth: CGFloat = 900
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationSplitView(columnVisibility: $columns) {
+            Sidebar()
+                .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
+        } detail: {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    Color.clear.frame(height: 0).id(Self.top)
+                    Group {
+                        switch model.mode {
+                        case .pro: ProScreens()
+                        case .automatic: AutomaticScreens()
+                        }
+                    }
+                    .padding(.horizontal, OUX.space6)
+                    .padding(.vertical, OUX.space5)
+                    .frame(maxWidth: 1200, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                // Every new step or screen starts at the top, wherever the
+                // last one was scrolled to.
+                .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
+                .pinnedStepActions()
+            }
+            // The toolbar belongs to the detail column, so a flexible space
+            // after the sidebar puts the mode switch at the top right. (On
+            // the whole split view, the space landed before the sidebar
+            // button and the switch stayed on the left.)
+            .toolbar {
+                if #available(macOS 26.0, *) {
+                    ToolbarSpacer(.flexible)
+                    ToolbarItem(placement: .automatic) { ModeSwitch() }
+                } else {
+                    ToolbarItem(placement: .primaryAction) { ModeSwitch() }
+                }
+            }
+            .background(OUX.background)
+            .overlay(alignment: .top) {
+                if model.isBusy {
+                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                }
+            }
+        }
+        // Measures the window width, to spot split screen.
+        .background(GeometryReader { geometry in
+            Color.clear
+                .onAppear { setNarrow(geometry.size.width < Self.narrowWidth) }
+                .onChange(of: geometry.size.width) { setNarrow(geometry.size.width < Self.narrowWidth) }
+        })
+        .onAppear { columns = visibility(for: model.mode) }
+        .onChange(of: model.mode) { columns = visibility(for: model.mode) }
+        .onChange(of: columns) {
+            let open = columns != .detailOnly
+            if isNarrow { openedWhileNarrow = open; return }
+            switch model.mode {
+            case .pro: reviewSidebarOpen = open
+            case .automatic: automaticSidebarOpen = open
+            }
+        }
+        .navigationTitle(model.windowTitle)
+        .environment(\.ouxTextScale, textScale)
+        .frame(minWidth: 640, minHeight: 512)
+        .confirmationDialog(
+            "Switch to \(model.pendingMode?.label ?? "")?",
+            isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
+            titleVisibility: .visible
+        ) {
+            Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
+            Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
+        } message: {
+            Text(model.pendingMode == .automatic
+                ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
+                : "Review Each Change lets you check each change before you export. Your file stays open and the original is not changed.")
+        }
+        .sheet(item: $model.saved) { saved in
+            SavedSheet(saved: saved)
+        }
+    }
+
+    private func setNarrow(_ narrow: Bool) {
+        guard narrow != isNarrow else { return }
+        isNarrow = narrow
+        openedWhileNarrow = false
+        columns = visibility(for: model.mode)
+    }
+
+    private func visibility(for mode: Mode) -> NavigationSplitViewVisibility {
+        if isNarrow { return openedWhileNarrow ? .all : .detailOnly }
+        let open = mode == .automatic ? automaticSidebarOpen : reviewSidebarOpen
+        return open ? .all : .detailOnly
+    }
+}
+
+struct ModeSwitch: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: OUX.space2) {
+            Picker("Mode", selection: Binding(get: { model.mode }, set: { model.requestMode($0) })) {
+                ForEach(Mode.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            // The segmented control moves as soon as it is clicked. Rebuilding
+            // it after a cancelled switch puts it back on the real mode.
+            .id(model.modeControlVersion)
+            .accessibilityLabel("Mode")
+            .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
+        }
+    }
+}
+
+struct Sidebar: View {
+    @Environment(AppModel.self) private var model
+    @State private var showPrivacy = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            if model.mode == .pro {
+                Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(ProStep.allCases) { step in
+                    StepRow(step: step)
+                }
+            }
+
+            Spacer(minLength: OUX.space5)
+
+            // Opens a sheet that explains how slides are kept private.
+            Button { showPrivacy = true } label: {
+                Label("Works offline. Your files never leave this device.", systemImage: "lock")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .padding(OUX.space3)
+                .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
+                .contentShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Works offline. Your files never leave this device."))
+            .accessibilityHint(Text("Shows how your slides are kept private"))
+            .help(Text("How your slides are kept private"))
+            .sheet(isPresented: $showPrivacy) { PrivacySheet() }
+            // Settings and Help are in the menu bar only (Chris's choice):
+            // EverySlide > Settings… (⌘,) and Help > EverySlide
+            // Help (⌘?). The Help menu is in the same place on every screen
+            // (WCAG 2.2 SC 3.2.6 Consistent Help).
+        }
+        .padding(OUX.space3)
+    }
+}
+
+private struct StepRow: View {
+    @Environment(AppModel.self) private var model
+    let step: ProStep
+
+    var body: some View {
+        WindowActive { active in StepRowContent(step: step, windowActive: active) }
+    }
+}
+
+/// When the window is not in use, the current step's number and highlight go
+/// grey with the system chrome (no opacity fades, so contrast holds with
+/// Reduce Transparency). The words "Current step" still mark it.
+private struct StepRowContent: View {
+    @Environment(AppModel.self) private var model
+    let step: ProStep
+    let windowActive: Bool
+
+    private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
+
+    private var state: (label: String, colour: Color) {
+        if step == model.step { return (String(localized: "Current step"), windowActive ? OUX.accentText : OUX.textMuted) }
+        if isDone { return (String(localized: "Done"), OUX.success) }
+        return ("", OUX.textMuted)
+    }
+
+    private var reachable: Bool { model.fileURL != nil && step <= model.furthestStep }
+
+    var body: some View {
+        Button {
+            model.go(to: step)
+        } label: {
+            HStack(spacing: OUX.space3) {
+                ZStack {
+                    if step == model.step {
+                        Circle().fill(windowActive ? OUX.accentFill : OUX.inactiveFill)
+                    } else if isDone {
+                        Circle().fill(OUX.successFill)
+                    } else {
+                        Circle().strokeBorder(OUX.border, lineWidth: 1.5)
+                    }
+                    Text("\(step.rawValue + 1)")
+                        .ouxFont(.small, weight: .bold)
+                        .foregroundStyle(step == model.step || isDone ? Color.white : OUX.text)
+                }
+                .frame(width: 26, height: 26)
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(step.title).ouxFont(.body, weight: .semibold)
+                    if !state.label.isEmpty {
+                        Text(state.label).ouxFont(.small).foregroundStyle(state.colour)
+                    }
+                }
+                Spacer()
+            }
+            .padding(.horizontal, OUX.space2)
+            .frame(minHeight: OUX.targetMinimum)
+            .background(
+                RoundedRectangle(cornerRadius: OUX.radiusMedium)
+                    .fill(step == model.step ? (windowActive ? Color.accentColor.opacity(0.12) : OUX.inactiveHighlight) : .clear)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!reachable)
+        .accessibilityLabel("Step \(step.rawValue + 1), \(step.title)")
+        .accessibilityValue(state.label)
+        .accessibilityAddTraits(step == model.step ? .isSelected : [])
+    }
+}
+
+/// Tells its content whether the window is in use (key or main), so custom
+/// colours can go quiet with the system chrome when it is not.
+struct WindowActive<Content: View>: View {
+    @ViewBuilder let content: (Bool) -> Content
+
+    var body: some View {
+        if #available(macOS 15.0, *) {
+            AppearsActiveReader(content: content)
+        } else {
+            ControlActiveReader(content: content)
+        }
+    }
+}
+
+@available(macOS 15.0, *)
+private struct AppearsActiveReader<Content: View>: View {
+    @Environment(\.appearsActive) private var appearsActive
+    let content: (Bool) -> Content
+    var body: some View { content(appearsActive) }
+}
+
+private struct ControlActiveReader<Content: View>: View {
+    @Environment(\.controlActiveState) private var state
+    let content: (Bool) -> Content
+    var body: some View { content(state != .inactive) }
+}
+

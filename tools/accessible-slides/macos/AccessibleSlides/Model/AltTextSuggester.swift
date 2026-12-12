@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Suggests alt text, on this Mac only.
+//
+// On macOS 27 with Apple Intelligence turned on, Apple's on-device language
+// model looks at the image and writes a short description. Only the on-device
+// SystemLanguageModel is used, never Private Cloud Compute, so the image never
+// leaves the Mac. Everywhere else (macOS 14 to 26, or Apple Intelligence off
+// or not supported), Apple's Vision framework reads any text in the image and
+// names what it may show.
+//
+// Every suggestion is marked as unreviewed: a person must check that it
+// describes what the image is for, not just what is in it.
+
+import AppKit
+import Vision
+// The image input needs the macOS 27 SDK (Xcode 27, Swift 6.4). Older Xcode
+// versions build the app without it and use Vision only.
+#if canImport(FoundationModels) && compiler(>=6.4)
+import FoundationModels
+#endif
+
+enum AltTextSuggester {
+    /// `context` is the slide the image is on: its language decides the
+    /// language of Apple Intelligence's alt text, and its title and text are
+    /// shown to the model only when the person has turned that on.
+    static func suggestion(for image: ImageInfo, data: Data?, context: SlideContext? = nil) async -> String? {
+        switch image.kind {
+        case "chart":
+            if let title = image.chartTitle, !title.isEmpty { return "Chart: \(title)." }
+            return nil
+        case "video":
+            return nil
+        default:
+            guard let data, let cgImage = cgImage(from: data) else { return nil }
+            if let text = await intelligenceDescription(cgImage, context: context) { return text }
+            return await Task.detached(priority: .userInitiated) { describe(cgImage) }.value
+        }
+    }
+
+    /// True for a suggestion that only lists what the picture may contain,
+    /// with no words read from it. These can mislead a screen-reader user, so
+    /// they are never saved without a person checking them.
+    static func isLabelGuess(_ text: String) -> Bool {
+        text.hasPrefix("Image that may show") && !text.contains("with the text")
+    }
+
+    /// True when suggestions can come from Apple Intelligence on this Mac.
+    static var usesAppleIntelligence: Bool {
+        #if canImport(FoundationModels) && compiler(>=6.4)
+        if #available(macOS 27.0, *) { return SystemLanguageModel.default.isAvailable && IntelligenceSettings.useAppleIntelligence }
+        #endif
+        return false
+    }
+
+    private static func cgImage(from data: Data) -> CGImage? {
+        NSImage(data: data)?.cgImage(forProposedRect: nil, context: nil, hints: nil)
+    }
+
+    // MARK: Apple Intelligence (on-device only)
+
+    private static func intelligenceDescription(_ cgImage: CGImage, context: SlideContext?) async -> String? {
+        #if canImport(FoundationModels) && compiler(>=6.4)
+        if #available(macOS 27.0, *) {
+            // SystemLanguageModel is the model on this Mac. Do not change this to
+            // PrivateCloudComputeLanguageModel: that sends the image to Apple's servers.
+            let model = SystemLanguageModel.default
+            guard model.isAvailable, IntelligenceSettings.useAppleIntelligence else { return nil }
+            // Write in the slide's language. When it is unclear, or the model
+            // cannot write it, Vision's draft is used instead, for review.
+            guard let language = OnDeviceIntelligence.writingLanguage(context?.language) else { return nil }
+            // The slide's title and text, only when the person has allowed it.
+            var slide = ""
+            if IntelligenceSettings.readSlideText, let context {
+                let text = context.paragraphs.joined(separator: "\n")
+                if !context.title.isEmpty { slide += "Slide title: \(context.title.prefix(200))\n" }
+                if !text.isEmpty { slide += "Text on the slide:\n\(text.prefix(1200))\n" }
+            }
+            let session = LanguageModelSession(model: model, instructions: """
+                You write alternative text for images in presentation slides, for people \
+                who use screen readers. Write in \(language). Write one or two plain \
+                sentences, no more than 150 characters in all. Say what the image shows \
+                and anything a viewer needs from it. If the image contains words that \
+                matter, include them. Do not start with "Image of" or "Picture of". Do not \
+                guess names of people, or anything you cannot see. If you are given the \
+                slide's title and text, use them only to understand what the image is \
+                for, and do not repeat them. Reply with the alt text only.
+                """)
+            let request = slide.isEmpty ? "Write alt text for this image from a slide." : "\(slide)\nWrite alt text for this image from this slide."
+            do {
+                let response = try await session.respond {
+                    request
+                    Attachment(cgImage)
+                }
+                return tidy(response.content)
+            } catch {
+                // Guardrails, an unsupported image or a model that is still
+                // downloading: fall back to Vision.
+                return nil
+            }
+        }
+        #endif
+        return nil
+    }
+
+    /// Removes quotation marks and labels the model sometimes adds, and caps the length.
+    static func tidy(_ raw: String) -> String? {
+        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        for prefix in ["Alt text:", "Alt-text:", "Alternative text:"] where text.lowercased().hasPrefix(prefix.lowercased()) {
+            text = String(text.dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
+        }
+        let quotes: Set<Character> = ["\"", "“", "”", "'", "‘", "’"]
+        while let first = text.first, quotes.contains(first) { text.removeFirst() }
+        while let last = text.last, quotes.contains(last) { text.removeLast() }
+        text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        if text.count > 250 { text = String(text.prefix(249)) + "…" }
+        return text
+    }
+
+    // MARK: Vision (every supported macOS)
+
+    /// A first draft of alt text for a picture of a chart, from the words
+    /// Vision reads in it: the title (largest text near the top), the labels
+    /// along the bottom, and the range of numbers up the left side. Nil when
+    /// the picture does not look like a chart. Like every suggestion, it is
+    /// marked for review: Vision cannot tell what the chart means.
+    static func chartDescription(_ observations: [VNRecognizedTextObservation]) -> String? {
+        struct Word { let text: String; let box: CGRect }
+        let words = observations.compactMap { o in o.topCandidates(1).first.map { Word(text: $0.string.trimmingCharacters(in: .whitespaces), box: o.boundingBox) } }
+            .filter { !$0.text.isEmpty }
+        func number(_ s: String) -> Double? {
+            let cleaned = s.replacingOccurrences(of: ",", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "%£$€ "))
+            return Double(cleaned)
+        }
+        let numbers = words.filter { number($0.text) != nil }
+        let labels = words.filter { number($0.text) == nil }
+        // Charts have several numbers (axis values) and a few short labels.
+        guard numbers.count >= 3, labels.count >= 2, words.count <= 60 else { return nil }
+        // Vision's boxes run from 0 to 1, with y measured up from the bottom.
+        let axis = numbers.filter { $0.box.midX < 0.25 }.compactMap { number($0.text) }
+        let bottom = labels.filter { $0.box.midY < 0.25 && $0.text.count <= 24 }.sorted { $0.box.minX < $1.box.minX }
+        let top = labels.filter { $0.box.midY > 0.75 }.max { $0.box.height < $1.box.height }
+        guard axis.count >= 3 || bottom.count >= 2 else { return nil }
+        var parts: [String] = []
+        if let top { parts.append("Chart titled “\(top.text)”") } else { parts.append("Chart") }
+        if bottom.count >= 2 {
+            // The draft is in English, so the list is too ("a, b and c"),
+            // whatever language the Mac uses.
+            let names = bottom.prefix(8).map(\.text)
+            parts.append("showing " + names.dropLast().joined(separator: ", ") + " and " + names.last!)
+        }
+        if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
+            let format: (Double) -> String = { $0.rounded() == $0 ? String(Int($0)) : String($0) }
+            parts.append("with values from \(format(low)) to \(format(high))")
+        }
+        return parts.joined(separator: ", ") + "."
+    }
+
+    private static func describe(_ cgImage: CGImage) -> String? {
+        let classify = VNClassifyImageRequest()
+        let text = VNRecognizeTextRequest()
+        text.recognitionLevel = .accurate
+        text.usesLanguageCorrection = true
+
+        do {
+            try VNImageRequestHandler(cgImage: cgImage).perform([classify, text])
+        } catch {
+            return nil
+        }
+
+        let observations = text.results ?? []
+        if let chart = chartDescription(observations) { return chart }
+        let words = observations
+            .compactMap { $0.topCandidates(1).first?.string }
+            .joined(separator: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if words.split(separator: " ").count >= 3 {
+            let short = words.count > 160 ? String(words.prefix(160)) + "…" : words
+            return "Image with the text: “\(short)”"
+        }
+
+        let labels = (classify.results ?? [])
+            .filter { $0.confidence >= 0.3 }
+            .prefix(3)
+            .map { $0.identifier.replacingOccurrences(of: "_", with: " ") }
+        guard !labels.isEmpty else { return nil }
+        return "Image that may show " + ListFormatter.localizedString(byJoining: labels) + "."
+    }
+}
