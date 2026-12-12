@@ -69,7 +69,7 @@ struct SavedProfilesSection: View {
                     TextField("Name", text: $profile.name)
                     if let catalogue = model.catalogue {
                         ForEach(catalogue.checks, id: \.id) { check in
-                            Toggle(check.title, isOn: Binding(
+                            Toggle(check.displayTitle, isOn: Binding(
                                 get: { profile.enabled[check.id] ?? check.defaultOn },
                                 set: { profile.enabled[check.id] = $0 }
                             ))

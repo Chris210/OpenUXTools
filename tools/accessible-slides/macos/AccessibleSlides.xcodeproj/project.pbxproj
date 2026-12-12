@@ -107,6 +107,10 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				"en-GB",
+				"en-US",
+				"en-AU",
+				"en-CA",
+				"en-IN",
 				Base,
 				ar,
 				ca,

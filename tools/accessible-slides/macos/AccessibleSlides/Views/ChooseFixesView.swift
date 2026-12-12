@@ -46,7 +46,7 @@ struct ChooseFixesView: View {
         VStack(alignment: .leading, spacing: OUX.space6) {
             ForEach(catalogue.groups.filter { $0.standard == tab }, id: \.name) { group in
                 VStack(alignment: .leading, spacing: OUX.space3) {
-                    GroupHeading(title: group.name, note: group.standard == .neurodivergent ? group.note : "")
+                    GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
                     Card {
                         let rows = catalogue.checks.filter { $0.group == group.name }
                         ForEach(rows) { check in
@@ -67,7 +67,7 @@ private struct SettingRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: OUX.space5) {
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text(check.title).ouxFont(.bodyLarge, weight: .semibold)
+                Text(check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
                 Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
                 HStack(spacing: OUX.space3) {
                     Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
@@ -77,11 +77,11 @@ private struct SettingRow: View {
                 if model.isOn(check.id) { extraControl }
             }
             Spacer(minLength: 0)
-            Toggle(check.title, isOn: model.binding(for: check.id))
+            Toggle(check.displayTitle, isOn: model.binding(for: check.id))
                 .toggleStyle(.switch)
                 .labelsHidden()
-                .accessibilityLabel(check.title)
-                .accessibilityHint(check.description)
+                .accessibilityLabel(check.displayTitle)
+                .accessibilityHint(check.displayDescription)
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)
@@ -89,9 +89,9 @@ private struct SettingRow: View {
 
     private var description: String {
         switch check.id {
-        case "larger-text": "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report."
-        case "busy-slides": "Flags slides with more than \(model.settings.busySlideWords) words so you can decide where to split them."
-        default: check.description
+        case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report.")
+        case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words so you can decide where to split them.")
+        default: check.displayDescription
         }
     }
 

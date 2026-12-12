@@ -147,7 +147,7 @@ struct ReviewView: View {
                     if !rows.isEmpty {
                         VStack(alignment: .leading, spacing: OUX.space3) {
                             // WCAG principle notes stay on the Help and sources page.
-                            GroupHeading(title: group.name, note: group.standard == .neurodivergent ? group.note : "")
+                            GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
@@ -277,8 +277,8 @@ private struct IssueRow: View {
                 .foregroundStyle(group.level.colour)
                 .frame(width: 20)
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text(group.check.title).ouxFont(.bodyLarge, weight: .semibold)
-                Text("\(group.check.reference). \(group.items.first?.detail ?? "")")
+                Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
+                Text("\(group.check.reference). \((group.items.first?.detail ?? "").regionalSpelling)")
                     .ouxFont(.body)
                     .foregroundStyle(OUX.textMuted)
                     .readableWidth()

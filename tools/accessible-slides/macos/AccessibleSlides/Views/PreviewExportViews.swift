@@ -343,22 +343,22 @@ private struct ChangeRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text("\(item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)")) · \(check?.title ?? item.checkId)").ouxFont(.body, weight: .semibold)
-                Text(item.detail).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                Text("\(item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)")) · \(check?.displayTitle ?? item.checkId)").ouxFont(.body, weight: .semibold)
+                Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
             }
             Spacer()
             Badge(kind: badge)
             if item.status == .excluded {
                 Button("Redo") { model.toggleExcluded(item.id) }
-                    .accessibilityLabel("Redo \(check?.title.lowercased() ?? "") change on \(place)")
+                    .accessibilityLabel("Redo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
             } else if item.status == .fixed || item.status == .needsReview {
                 if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
                     Button("Keep") { model.confirm(item.id) }
-                        .accessibilityLabel("Keep \(check?.title.lowercased() ?? "") change on \(place)")
+                        .accessibilityLabel("Keep \(check?.displayTitle.lowercased() ?? "") change on \(place)")
                 }
                 // Visible label starts the accessible name (SC 2.5.3).
                 Button("Undo") { model.toggleExcluded(item.id) }
-                    .accessibilityLabel("Undo \(check?.title.lowercased() ?? "") change on \(place)")
+                    .accessibilityLabel("Undo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
             }
         }
         .padding(.horizontal, OUX.space4)
