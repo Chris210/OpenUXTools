@@ -6216,6 +6216,220 @@
         }
       }
     },
+    "A free tool for making slides easier to read" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أداة مجانية لجعل الشرائح أسهل في القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una eina gratuïta per fer que les diapositives siguin més fàcils de llegir"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bezplatný nástroj, díky kterému se snímky lépe čtou"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offeryn am ddim i wneud sleidiau’n haws eu darllen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Et gratis værktøj, der gør dias nemmere at læse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ein kostenloses Werkzeug, das Folien leichter lesbar macht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ένα δωρεάν εργαλείο που κάνει τις διαφάνειες πιο ευανάγνωστες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una herramienta gratuita para que las diapositivas sean más fáciles de leer"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ilmainen työkalu, joka tekee dioista helpommin luettavia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un outil gratuit pour rendre les diapositives plus faciles à lire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כלי חינמי שהופך שקפים לקלים יותר לקריאה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड्स को पढ़ने में आसान बनाने का एक मुफ़्त टूल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Besplatan alat koji slajdove čini lakšima za čitanje"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingyenes eszköz, amellyel a diák könnyebben olvashatók"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat gratis agar slide lebih mudah dibaca"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno strumento gratuito per rendere le slide più facili da leggere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドを読みやすくする無料ツール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드를 더 읽기 쉽게 만드는 무료 도구"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat percuma untuk menjadikan slaid lebih mudah dibaca"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Et gratis verktøy som gjør lysbilder lettere å lese"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Een gratis tool om dia’s makkelijker leesbaar te maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Darmowe narzędzie, dzięki któremu slajdy łatwiej się czyta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma ferramenta gratuita para deixar os slides mais fáceis de ler"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma ferramenta gratuita para tornar os diapositivos mais fáceis de ler"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un instrument gratuit care face diapozitivele mai ușor de citit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Бесплатный инструмент, который делает слайды удобнее для чтения"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bezplatný nástroj, vďaka ktorému sa snímky lepšie čítajú"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brezplačno orodje, ki naredi diapozitive lažje berljive"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ett gratis verktyg som gör bilder lättare att läsa"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เครื่องมือฟรีที่ช่วยให้สไลด์อ่านง่ายขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytları daha kolay okunur hâle getiren ücretsiz bir araç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Безкоштовний інструмент, який робить слайди легшими для читання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Một công cụ miễn phí giúp trang chiếu dễ đọc hơn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一款让幻灯片更易读的免费工具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一款讓簡報更易讀的免費工具"
+          }
+        }
+      }
+    },
     "A PowerPoint, Keynote, OpenDocument or WPS presentation." : {
       "localizations" : {
         "ar" : {
@@ -20152,6 +20366,220 @@
         }
       }
     },
+    "I thought you might find EverySlide useful. It is a free, open-source Mac app that helps make presentations more accessible and easier to read. It works on your Mac, so your slides never leave your computer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ظننت أن EverySlide قد يفيدك. إنه تطبيق مجاني ومفتوح المصدر لأجهزة Mac يساعد على جعل العروض التقديمية أسهل في الوصول والقراءة. يعمل على جهاز Mac لديك، فلا تغادر شرائحك جهازك أبدًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "He pensat que EverySlide et podria ser útil. És una app gratuïta i de codi obert per al Mac que ajuda a fer les presentacions més accessibles i fàcils de llegir. Funciona al teu Mac, així que les diapositives no surten mai de l’ordinador."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napadlo mě, že by se ti mohl hodit EverySlide. Je to bezplatná aplikace pro Mac s otevřeným zdrojovým kódem, která pomáhá udělat prezentace přístupnější a čitelnější. Funguje na tvém Macu, takže snímky nikdy neopustí tvůj počítač."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Roeddwn i’n meddwl y gallai EverySlide fod yn ddefnyddiol i ti. Ap Mac am ddim a chod agored yw e sy’n helpu i wneud cyflwyniadau’n fwy hygyrch ac yn haws eu darllen. Mae’n gweithio ar dy Mac, felly dydy dy sleidiau byth yn gadael dy gyfrifiadur."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeg tænkte, at du måske kunne bruge EverySlide. Det er en gratis Mac-app med åben kildekode, der hjælper med at gøre præsentationer mere tilgængelige og nemmere at læse. Den virker på din Mac, så dine dias forlader aldrig din computer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ich dachte, EverySlide könnte für dich nützlich sein. Es ist eine kostenlose Open-Source-App für den Mac, die hilft, Präsentationen barrierefreier und leichter lesbar zu machen. Sie arbeitet auf deinem Mac, deine Folien verlassen deinen Computer also nie."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Σκέφτηκα ότι το EverySlide μπορεί να σου φανεί χρήσιμο. Είναι μια δωρεάν εφαρμογή ανοιχτού κώδικα για Mac που βοηθά να γίνουν οι παρουσιάσεις πιο προσβάσιμες και πιο ευανάγνωστες. Λειτουργεί στο Mac σου, οπότε οι διαφάνειές σου δεν φεύγουν ποτέ από τον υπολογιστή σου."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "He pensado que EverySlide te podría ser útil. Es una app gratuita y de código abierto para Mac que ayuda a que las presentaciones sean más accesibles y fáciles de leer. Funciona en tu Mac, así que tus diapositivas nunca salen de tu ordenador."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajattelin, että EverySlide voisi olla sinulle hyödyllinen. Se on ilmainen avoimen lähdekoodin Mac-sovellus, joka auttaa tekemään esityksistä saavutettavampia ja helpommin luettavia. Se toimii Macillasi, joten diasi eivät koskaan lähde tietokoneeltasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "J’ai pensé qu’EverySlide pourrait t’être utile. C’est une app Mac gratuite et open source qui aide à rendre les présentations plus accessibles et plus faciles à lire. Elle fonctionne sur ton Mac, donc tes diapositives ne quittent jamais ton ordinateur."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "חשבתי ש‑EverySlide עשוי להועיל לך. זו אפליקציה חינמית בקוד פתוח ל‑Mac שעוזרת להפוך מצגות לנגישות יותר וקלות יותר לקריאה. היא פועלת על ה‑Mac שלך, כך שהשקפים שלך אף פעם לא יוצאים מהמחשב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुझे लगा कि EverySlide आपके काम आ सकता है। यह Mac के लिए एक मुफ़्त, ओपन-सोर्स ऐप है जो प्रेज़ेंटेशन को अधिक सुलभ और पढ़ने में आसान बनाने में मदद करता है। यह आपके Mac पर ही चलता है, इसलिए आपकी स्लाइड्स कभी आपके कंप्यूटर से बाहर नहीं जातीं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomislio sam da bi ti EverySlide mogao biti koristan. To je besplatna aplikacija otvorenog koda za Mac koja pomaže da prezentacije budu pristupačnije i lakše za čitanje. Radi na tvom Macu, pa tvoji slajdovi nikad ne napuštaju računalo."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arra gondoltam, hogy hasznos lehet neked az EverySlide. Ez egy ingyenes, nyílt forráskódú Mac-app, amely segít akadálymentesebbé és könnyebben olvashatóvá tenni a bemutatókat. A Maceden működik, így a diáid sosem hagyják el a számítógépedet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saya pikir EverySlide mungkin berguna untukmu. Ini adalah app Mac gratis dan sumber terbuka yang membantu membuat presentasi lebih mudah diakses dan dibaca. App ini bekerja di Mac-mu, jadi slide-mu tidak pernah meninggalkan komputermu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ho pensato che EverySlide potesse esserti utile. È un’app per Mac gratuita e open source che aiuta a rendere le presentazioni più accessibili e facili da leggere. Funziona sul tuo Mac, quindi le tue slide non lasciano mai il computer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlideが役に立つかもしれないと思って連絡しました。プレゼンテーションをよりアクセシブルで読みやすくするための、無料でオープンソースのMacアプリです。Mac上で動作するので、スライドがコンピュータの外に出ることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide가 도움이 될 것 같아서 알려 드려요. 프레젠테이션을 더 접근성 있고 읽기 쉽게 만드는 데 도움을 주는 무료 오픈 소스 Mac 앱이에요. Mac에서 작동하므로 슬라이드가 컴퓨터 밖으로 나가지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saya rasa EverySlide mungkin berguna untuk anda. Ia ialah app Mac percuma dan sumber terbuka yang membantu menjadikan pembentangan lebih mudah diakses dan dibaca. Ia berfungsi pada Mac anda, jadi slaid anda tidak pernah meninggalkan komputer anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeg tenkte at EverySlide kunne være nyttig for deg. Det er en gratis Mac-app med åpen kildekode som hjelper med å gjøre presentasjoner mer tilgjengelige og lettere å lese. Den virker på Macen din, så lysbildene dine forlater aldri datamaskinen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ik dacht dat EverySlide misschien handig voor je is. Het is een gratis opensource-app voor de Mac die helpt presentaties toegankelijker en makkelijker leesbaar te maken. Hij werkt op je Mac, dus je dia’s verlaten je computer nooit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomyślałem, że EverySlide może Ci się przydać. To darmowa aplikacja na Maca o otwartym kodzie źródłowym, która pomaga uczynić prezentacje bardziej dostępnymi i łatwiejszymi do czytania. Działa na Twoim Macu, więc slajdy nigdy nie opuszczają Twojego komputera."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achei que o EverySlide pudesse ser útil para você. É um app gratuito e de código aberto para Mac que ajuda a deixar apresentações mais acessíveis e fáceis de ler. Ele funciona no seu Mac, então seus slides nunca saem do seu computador."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achei que o EverySlide te podia ser útil. É uma app gratuita e de código aberto para Mac que ajuda a tornar as apresentações mais acessíveis e fáceis de ler. Funciona no teu Mac, por isso os teus diapositivos nunca saem do computador."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "M-am gândit că EverySlide ți-ar putea fi util. Este o aplicație gratuită și open-source pentru Mac care ajută la a face prezentările mai accesibile și mai ușor de citit. Funcționează pe Mac-ul tău, așa că diapozitivele nu părăsesc niciodată computerul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Мне показалось, что EverySlide может тебе пригодиться. Это бесплатное приложение для Mac с открытым исходным кодом, которое помогает сделать презентации доступнее и удобнее для чтения. Оно работает на твоём Mac, поэтому слайды никогда не покидают компьютер."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napadlo mi, že by sa ti mohol hodiť EverySlide. Je to bezplatná aplikácia pre Mac s otvoreným zdrojovým kódom, ktorá pomáha urobiť prezentácie prístupnejšie a čitateľnejšie. Funguje na tvojom Macu, takže snímky nikdy neopustia tvoj počítač."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mislil sem, da bi ti EverySlide lahko prišel prav. To je brezplačna odprtokodna aplikacija za Mac, ki pomaga narediti predstavitve bolj dostopne in lažje berljive. Deluje na tvojem Macu, zato diapozitivi nikoli ne zapustijo računalnika."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jag tänkte att EverySlide kanske kan vara till nytta för dig. Det är en gratis Mac-app med öppen källkod som hjälper till att göra presentationer mer tillgängliga och lättare att läsa. Den fungerar på din Mac, så dina bilder lämnar aldrig datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คิดว่า EverySlide น่าจะมีประโยชน์กับคุณ เป็นแอป Mac ฟรีแบบโอเพนซอร์สที่ช่วยให้งานนำเสนอเข้าถึงได้ง่ายขึ้นและอ่านง่ายขึ้น ทำงานบน Mac ของคุณ สไลด์ของคุณจึงไม่ออกจากคอมพิวเตอร์ของคุณเลย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide’ın işine yarayabileceğini düşündüm. Sunumları daha erişilebilir ve daha kolay okunur hâle getirmeye yardımcı olan, ücretsiz ve açık kaynaklı bir Mac uygulaması. Mac’inde çalışır, yani slaytların bilgisayarından hiç çıkmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Я подумав, що EverySlide може тобі знадобитися. Це безкоштовна програма для Mac із відкритим кодом, яка допомагає зробити презентації доступнішими й легшими для читання. Вона працює на твоєму Mac, тож слайди ніколи не залишають комп’ютер."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mình nghĩ EverySlide có thể hữu ích cho bạn. Đây là một ứng dụng Mac miễn phí, mã nguồn mở, giúp bài thuyết trình dễ tiếp cận và dễ đọc hơn. Ứng dụng chạy trên máy Mac của bạn, nên trang chiếu của bạn không bao giờ rời khỏi máy tính."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "我觉得 EverySlide 可能对你有用。这是一款免费、开源的 Mac App，可以帮助让演示文稿更无障碍、更易读。它在你的 Mac 上运行，所以你的幻灯片不会离开你的电脑。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "我覺得 EverySlide 可能對你有幫助。這是一款免費、開源的 Mac App，可協助讓簡報更具無障礙性、更易閱讀。它在你的 Mac 上執行，所以你的簡報永遠不會離開你的電腦。"
+          }
+        }
+      }
+    },
     "If you turn this on, text you select and send to Writing Tools may leave this Mac. Apple can process it on its Private Cloud Compute servers, and, if you have turned on ChatGPT in System Settings, OpenAI can receive it. There it is processed by AI models. Keep this off to keep all text on this Mac." : {
       "localizations" : {
         "ar" : {
@@ -31066,6 +31494,220 @@
         }
       }
     },
+    "Share EverySlide…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شارك EverySlide…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comparteix EverySlide…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sdílet EverySlide…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rhannu EverySlide…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Del EverySlide…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide teilen …"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κοινοποίηση του EverySlide…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir EverySlide…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jaa EverySlide…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Partager EverySlide…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שיתוף EverySlide…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide शेयर करें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podijeli EverySlide…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide megosztása…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bagikan EverySlide…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Condividi EverySlide…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlideを共有…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 공유…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kongsi EverySlide…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Del EverySlide …"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deel EverySlide…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Udostępnij EverySlide…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartilhar o EverySlide…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Partilhar o EverySlide…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Partajează EverySlide…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поделиться EverySlide…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zdieľať EverySlide…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deli EverySlide …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dela EverySlide …"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แชร์ EverySlide…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide’ı paylaş…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поділитися EverySlide…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chia sẻ EverySlide…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分享 EverySlide…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分享 EverySlide⋯"
+          }
+        }
+      }
+    },
     "Shortcuts, Siri, Spotlight and Finder" : {
       "localizations" : {
         "ar" : {
@@ -32778,6 +33420,220 @@
         }
       }
     },
+    "Support EverySlide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادعم EverySlide"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dona suport a EverySlide"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podpořit EverySlide"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cefnogi EverySlide"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Støt EverySlide"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide unterstützen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υποστηρίξτε το EverySlide"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apoyar EverySlide"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tue EverySlide-sovellusta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutenir EverySlide"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תמיכה ב‑EverySlide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide का समर्थन करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržite EverySlide"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EverySlide támogatása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukung EverySlide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostieni EverySlide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlideを支援"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 후원하기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokong EverySlide"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Støtt EverySlide"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Steun EverySlide"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wesprzyj EverySlide"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apoiar o EverySlide"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apoiar o EverySlide"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Susține EverySlide"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поддержать EverySlide"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podporiť EverySlide"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podprite EverySlide"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stöd EverySlide"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สนับสนุน EverySlide"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide’ı destekle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підтримати EverySlide"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ủng hộ EverySlide"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "支持 EverySlide"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "支持 EverySlide"
+          }
+        }
+      }
+    },
     "Switch to %@?" : {
       "localizations" : {
         "ar" : {
@@ -34486,6 +35342,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "「捷徑」、Siri 和 Spotlight 中的「讓投影片無障礙」動作也以相同方式在這台 Mac 上執行。"
+          }
+        }
+      }
+    },
+    "The message has been copied. Paste it into an email or message to share EverySlide." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم نسخ الرسالة. الصقها في بريد إلكتروني أو رسالة لمشاركة EverySlide."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ha copiat el missatge. Enganxa’l en un correu o missatge per compartir EverySlide."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zpráva byla zkopírována. Vlož ji do e-mailu nebo zprávy a sdílej EverySlide."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r neges wedi’i chopïo. Gludia hi mewn e-bost neu neges i rannu EverySlide."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beskeden er kopieret. Indsæt den i en e-mail eller besked for at dele EverySlide."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Nachricht wurde kopiert. Füge sie in eine E-Mail oder Nachricht ein, um EverySlide zu teilen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το μήνυμα αντιγράφηκε. Επικόλλησέ το σε ένα email ή μήνυμα για να μοιραστείς το EverySlide."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se ha copiado el mensaje. Pégalo en un correo o mensaje para compartir EverySlide."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viesti on kopioitu. Liitä se sähköpostiin tai viestiin jakaaksesi EverySlide-sovelluksen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le message a été copié. Colle-le dans un e-mail ou un message pour partager EverySlide."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ההודעה הועתקה. אפשר להדביק אותה בדוא״ל או בהודעה כדי לשתף את EverySlide."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संदेश कॉपी हो गया है। EverySlide शेयर करने के लिए इसे किसी ईमेल या संदेश में पेस्ट करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poruka je kopirana. Zalijepi je u e-poštu ili poruku kako bi podijelio EverySlide."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az üzenet ki lett másolva. Illeszd be egy e-mailbe vagy üzenetbe, és oszd meg az EverySlide-ot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pesan telah disalin. Tempelkan ke email atau pesan untuk membagikan EverySlide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il messaggio è stato copiato. Incollalo in un’email o in un messaggio per condividere EverySlide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "メッセージをコピーしました。メールやメッセージにペーストしてEverySlideを共有してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "메시지를 복사했습니다. 이메일이나 메시지에 붙여 넣어 EverySlide를 공유하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mesej telah disalin. Tampalkannya dalam e-mel atau mesej untuk berkongsi EverySlide."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meldingen er kopiert. Lim den inn i en e-post eller melding for å dele EverySlide."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het bericht is gekopieerd. Plak het in een e-mail of bericht om EverySlide te delen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wiadomość została skopiowana. Wklej ją do e-maila lub wiadomości, aby udostępnić EverySlide."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A mensagem foi copiada. Cole-a em um e-mail ou mensagem para compartilhar o EverySlide."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A mensagem foi copiada. Cola-a num e-mail ou mensagem para partilhar o EverySlide."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mesajul a fost copiat. Lipește-l într-un e-mail sau mesaj pentru a partaja EverySlide."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сообщение скопировано. Вставь его в письмо или сообщение, чтобы поделиться EverySlide."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Správa bola skopírovaná. Vlož ju do e-mailu alebo správy a zdieľaj EverySlide."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sporočilo je kopirano. Prilepi ga v e-pošto ali sporočilo in deli EverySlide."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meddelandet har kopierats. Klistra in det i ett mejl eller meddelande för att dela EverySlide."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คัดลอกข้อความแล้ว วางในอีเมลหรือข้อความเพื่อแชร์ EverySlide"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mesaj kopyalandı. EverySlide’ı paylaşmak için bir e-postaya veya mesaja yapıştır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повідомлення скопійовано. Встав його в лист або повідомлення, щоб поділитися EverySlide."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã sao chép tin nhắn. Hãy dán vào email hoặc tin nhắn để chia sẻ EverySlide."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "信息已拷贝。将其粘贴到电子邮件或信息中即可分享 EverySlide。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "訊息已拷貝。將其貼到電子郵件或訊息中即可分享 EverySlide。"
           }
         }
       }
@@ -37054,6 +38124,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "書寫工具"
+          }
+        }
+      }
+    },
+    "You can download it here:" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكنك تنزيله من هنا:"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El pots baixar aquí:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stáhnout si ho můžeš tady:"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gallet ti ei lawrlwytho yma:"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kan hente den her:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hier kannst du sie laden:"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μπορείς να το κατεβάσεις εδώ:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puedes descargarla aquí:"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voit ladata sen täältä:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu peux la télécharger ici :"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אפשר להוריד אותה כאן:"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप इसे यहाँ से डाउनलोड कर सकते हैं:"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Možeš ga preuzeti ovdje:"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Itt töltheted le:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu bisa mengunduhnya di sini:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puoi scaricarla qui:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ダウンロードはこちら："
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "여기에서 다운로드할 수 있어요:"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda boleh memuat turunnya di sini:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kan laste den ned her:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je kunt hem hier downloaden:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Możesz go pobrać tutaj:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você pode baixá-lo aqui:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podes descarregá-lo aqui:"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Îl poți descărca de aici:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скачать можно здесь:"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stiahnuť si ho môžeš tu:"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preneseš ga lahko tukaj:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kan ladda ner den här:"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ดาวน์โหลดได้ที่นี่:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buradan indirebilirsin:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Завантажити можна тут:"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bạn có thể tải về tại đây:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以在这里下载："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以在這裡下載："
           }
         }
       }

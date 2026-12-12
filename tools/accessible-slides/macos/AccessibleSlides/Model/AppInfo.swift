@@ -41,6 +41,37 @@ enum AppInfo {
         alert.runModal()
     }
 
+    /// The public download page, where people can pay what they like
+    /// (Chris's Gumroad page). Free remains the default.
+    static let downloadPage = URL(string: "https://chrisdesign.gumroad.com/l/EverySlide")!
+
+    /// Opens the download page in the default web browser.
+    @MainActor
+    static func openSupportPage() {
+        NSWorkspace.shared.open(downloadPage)
+    }
+
+    /// Opens a new email, with no recipient, that the person can send to
+    /// others. The app itself sends nothing. If no mail app can open it, the
+    /// message is copied so it can be pasted anywhere.
+    @MainActor
+    static func shareByEmail() {
+        let subject = String(localized: "A free tool for making slides easier to read")
+        let body = String(localized: "I thought you might find EverySlide useful. It is a free, open-source Mac app that helps make presentations more accessible and easier to read. It works on your Mac, so your slides never leave your computer.")
+            + "\n\n" + String(localized: "You can download it here:") + "\n" + downloadPage.absoluteString
+        var parts = URLComponents()
+        parts.scheme = "mailto"
+        parts.path = ""
+        parts.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        if let url = parts.url, NSWorkspace.shared.urlForApplication(toOpen: url) != nil, NSWorkspace.shared.open(url) { return }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(subject + "\n\n" + body, forType: .string)
+        let alert = NSAlert()
+        alert.messageText = String(localized: "No mail app is set up on this Mac")
+        alert.informativeText = String(localized: "The message has been copied. Paste it into an email or message to share EverySlide.")
+        alert.runModal()
+    }
+
     /// Opens the standard macOS About panel with the author credit added.
     @MainActor
     static func showAboutPanel() {

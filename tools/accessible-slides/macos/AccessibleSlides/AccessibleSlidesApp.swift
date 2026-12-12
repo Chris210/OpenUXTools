@@ -150,5 +150,14 @@ private struct HelpCommand: View {
         Button { AppInfo.provideFeedback() } label: {
             Label("Provide Feedback…", systemImage: "envelope")
         }
+        // Opens the Gumroad page, where people can pay what they like.
+        Button { AppInfo.openSupportPage() } label: {
+            Label("Support EverySlide", systemImage: "heart")
+        }
+        // Opens a new email with no recipient for the person to send to
+        // others. The app itself sends nothing.
+        Button { AppInfo.shareByEmail() } label: {
+            Label("Share EverySlide…", systemImage: "square.and.arrow.up")
+        }
     }
 }
