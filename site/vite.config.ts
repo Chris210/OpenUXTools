@@ -67,6 +67,13 @@ export default defineConfig(
       shortName: 'UX Tools',
       description: 'Free, open source tools for UX designers, researchers and educators.',
     },
-    { plugins: [toolListPlugin()] },
+    {
+      plugins: [toolListPlugin()],
+      build: {
+        rolldownOptions: {
+          input: ['index.html', 'updates/every-slide/index.html'],
+        },
+      },
+    },
   ),
 );
