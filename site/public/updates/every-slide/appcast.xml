@@ -1,9 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
-  <channel>
-    <title>Every Slide for Mac</title>
-    <link>https://chris210.github.io/OpenUXTools/updates/every-slide/</link>
-    <description>Software updates for Every Slide on macOS.</description>
-    <language>en-GB</language>
-  </channel>
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>EverySlide</title>
+        <item>
+            <title>1.0.1</title>
+            <pubDate>Mon, 14 Dec 2026 09:11:31 +0000</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.1.zip" length="4739998" type="application/octet-stream" sparkle:edSignature="9O8kSMv547mCDJf7FH1sdq8mj6TPtBS51npz3220xAqNlGMgDsTmqh0FisyVfbyFu4dYehKA6FRq469sjjjFAw=="/>
+        </item>
+    </channel>
 </rss>
