@@ -85,3 +85,12 @@ footer {
   header, footer { font-size: var(--oux-font-size-sm); gap: var(--oux-space-1); }
   header a:first-child { font-size: var(--oux-font-size-md); }
 }
+
+#releases li p {
+  flex-basis: 100%;
+  white-space: pre-line;
+  max-width: 70ch;
+  margin: 0;
+  color: var(--oux-color-text);
+  line-height: 1.6;
+}

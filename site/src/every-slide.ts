@@ -29,6 +29,12 @@ async function showReleases(target: HTMLElement) {
       time.textContent = date.toLocaleDateString('en-GB', { dateStyle: 'long' });
       row.append(time);
     }
+    const notes = item.querySelector('description')?.textContent?.trim();
+    if (notes) {
+      const description = document.createElement('p');
+      description.textContent = notes;
+      row.append(description);
+    }
     list.append(row);
   }
 

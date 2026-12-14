@@ -8,7 +8,26 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.3.zip" length="4751254" type="application/octet-stream" sparkle:edSignature="WyNbaTJeWlTFMyrC2wxSswAjCEpzyuGRjEeAxb+oKEwnh2ZsjtGMfVay1OHFg/B7lT3Q64e06xjlnXboUo85BA=="/>
+            <description sparkle:format="plain-text">You can rename your accessible copy, choose where to save it and find it again in Finder. Previous and Next buttons make it easier to compare slides. This update also improves file selection and font previews, and helps keep enlarged text clear of pictures and footers.</description>
+        <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.3.zip" length="4751254" type="application/octet-stream" sparkle:edSignature="WyNbaTJeWlTFMyrC2wxSswAjCEpzyuGRjEeAxb+oKEwnh2ZsjtGMfVay1OHFg/B7lT3Q64e06xjlnXboUo85BA=="/>
+        </item>
+    <item>
+            <title>1.0.2</title>
+            <pubDate>Mon, 14 Dec 2026 09:25:43 +0000</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">Support EverySlide now opens the correct Gumroad page, where you can choose how much to contribute.</description>
+        <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.2.zip" length="4740286" type="application/octet-stream" sparkle:edSignature="M5O52p1lsqNt8q5VfjerGr46gU4E7k29D7l+hiS94SO1T1kA0sG7Fe6l2w0XiWY/vX2fx1BaOfPONLpEe5BbBQ=="/>
+        </item>
+    <item>
+            <title>1.0.1</title>
+            <pubDate>Mon, 14 Dec 2026 09:11:31 +0000</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">The opening screen now says “Make your presentation accessible”. We also adjusted the alignment of the Steps heading and progress bar.</description>
+        <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.1.zip" length="4739998" type="application/octet-stream" sparkle:edSignature="9O8kSMv547mCDJf7FH1sdq8mj6TPtBS51npz3220xAqNlGMgDsTmqh0FisyVfbyFu4dYehKA6FRq469sjjjFAw=="/>
         </item>
     </channel>
 </rss>
