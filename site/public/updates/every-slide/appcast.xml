@@ -3,12 +3,12 @@
     <channel>
         <title>EverySlide</title>
         <item>
-            <title>1.0.2</title>
-            <pubDate>Mon, 14 Dec 2026 09:25:43 +0000</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+            <title>1.0.3</title>
+            <pubDate>Mon, 14 Dec 2026 11:33:47 +0000</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.2.zip" length="4740286" type="application/octet-stream" sparkle:edSignature="M5O52p1lsqNt8q5VfjerGr46gU4E7k29D7l+hiS94SO1T1kA0sG7Fe6l2w0XiWY/vX2fx1BaOfPONLpEe5BbBQ=="/>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.3.zip" length="4751254" type="application/octet-stream" sparkle:edSignature="WyNbaTJeWlTFMyrC2wxSswAjCEpzyuGRjEeAxb+oKEwnh2ZsjtGMfVay1OHFg/B7lT3Q64e06xjlnXboUo85BA=="/>
         </item>
     </channel>
 </rss>
