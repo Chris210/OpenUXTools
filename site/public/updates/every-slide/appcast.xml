@@ -3,6 +3,23 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.5</title>
+            <pubDate>Tue, 15 Dec 2026 23:36:51 +0000</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.5.zip" length="4846661" type="application/octet-stream" sparkle:edSignature="JUHhf3Jgk+ZYvXZQUnjE68f8NXOyBaFVKqZn32mJXN44C4P/BFzWp3j5ariKY2GC8Qbbd82zld2yniAC9JZ+DA==" />
+            <description sparkle:format="plain-text">Every Slide has new changes to make presentations calmer and clearer, especially for autistic people. It can replace patterned fills with plain colours, remove sound effects from transitions and animations, and move slide titles back to where the template puts them. It also lists long sentences and figures of speech, with plainer wording to consider. It never rewrites your text for you.
+
+You can also soften very bright areas of colour, and add an "In this presentation" slide that gives an overview of the sections. Both are off unless you turn them on. Busy slide checks now count the number of objects on a slide as well.
+
+Settings are now grouped by what each change does, such as Text and type, Language, and Motion and sound. Each setting says who it mainly helps.
+
+This update also fixes several problems. Alt text could be saved on the wrong picture when two pictures on a slide shared the same internal name. Slides with a very large number of shapes no longer take a long time to check. The preview now shows the right slide, and the report names the slide that was added. Running Every Slide twice on the same presentation no longer changes it a second time. The Shortcuts action now accepts PowerPoint shows and templates, as the app does.
+
+Every Slide now stays responsive while Keynote converts a file. Please note that on some Macs with Keynote 16.0, opening or saving Keynote files does not work at the moment, because Keynote refuses the request. If this happens, Every Slide shows a clear message. You can save the presentation from Keynote as a PowerPoint file and open that instead.</description>
+        </item>
+        <item>
             <title>1.0.4</title>
             <pubDate>Tue, 15 Dec 2026 09:34:12 +0000</pubDate>
             <sparkle:version>5</sparkle:version>
