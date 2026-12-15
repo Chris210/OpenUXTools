@@ -24,12 +24,29 @@ function list(items: Item[], empty: string, offset: number): string {
     .join('')}</ul>`;
 }
 
+export type AddedSlide = 'review' | 'overview';
+
+const ADDED_SLIDE_NAMES: Record<AddedSlide, string> = {
+  review: 'a “Slides to review” slide',
+  overview: 'an “In this presentation” overview slide',
+};
+
+/** Says which slides EverySlide added at the start of the copy. */
+export function addedSlidesNote(added: AddedSlide[]): string {
+  const names = added.map((a) => ADDED_SLIDE_NAMES[a]);
+  if (names.length === 1) return `Slide 1 of the copy is ${names[0]} added by EverySlide.`;
+  const numbers = names.length === 2 ? '1 and 2' : `1 to ${names.length}`;
+  return `Slides ${numbers} of the copy were added by EverySlide: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}.`;
+}
+
 export function buildReport(input: {
   fileName: string;
   outputName: string;
   slideCount: number;
   /** Slides added at the start of the copy (the "Slides to review" slide). */
   slidesAddedAtStart?: number;
+  /** Which slides were added at the start, in the order they appear in the copy. */
+  addedSlides?: AddedSlide[];
   items: Item[];
   enabled: (id: Item['checkId']) => boolean;
   settings: Settings;
@@ -68,7 +85,7 @@ export function buildReport(input: {
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount === 1 ? '1 slide' : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
-${offset ? '<p>Slide 1 of the copy is a “Slides to review” slide added by EverySlide. The slide numbers below are the numbers in the copy.</p>' : ''}
+${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ['review'] : ['review', 'overview']))} The slide numbers below are the numbers in the copy.</p>` : ''}
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>

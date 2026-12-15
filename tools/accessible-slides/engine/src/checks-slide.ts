@@ -330,14 +330,29 @@ export function checkReadingOrder(ctx: Context): void {
       if (!a.box || !b.box) return true;
       return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
     };
-    const remaining = [...entries];
+    // Each shape waits for the earlier shapes it overlaps. Counting them once
+    // keeps this quadratic, so slides with thousands of shapes stay quick.
+    const waitingFor = entries.map(() => 0);
+    const holds: number[][] = entries.map(() => []);
+    for (let i = 0; i < entries.length; i++) {
+      for (let j = i + 1; j < entries.length; j++) {
+        if (overlaps(entries[i]!, entries[j]!)) {
+          waitingFor[j]!++;
+          holds[i]!.push(j);
+        }
+      }
+    }
+    const placedYet = entries.map(() => false);
     const order: typeof entries = [];
-    while (remaining.length) {
-      const ready = remaining.filter((e) => !remaining.some((o) => o.index < e.index && overlaps(o, e)));
-      ready.sort((a, b) => a.rank - b.rank || a.index - b.index);
-      const next = ready[0]!;
-      order.push(next);
-      remaining.splice(remaining.indexOf(next), 1);
+    while (order.length < entries.length) {
+      let next = -1;
+      for (let i = 0; i < entries.length; i++) {
+        if (placedYet[i] || waitingFor[i]! > 0) continue;
+        if (next < 0 || entries[i]!.rank < entries[next]!.rank) next = i; // ties keep file order
+      }
+      placedYet[next] = true;
+      order.push(entries[next]!);
+      for (const j of holds[next]!) waitingFor[j]!--;
     }
     if (order.every((e, i) => e.index === i)) continue;
 
@@ -409,7 +424,7 @@ function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shape: Shap
     const altText = (shape.cNvPr.getAttribute('descr') ?? '').trim();
     const decorative = isDecorative(shape.cNvPr);
     const info: ImageInfo = {
-      key: times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`,
+      key: ctx.imageKeys.get(shape.cNvPr) ?? (times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`),
       slide: slide.number,
       shapeId: shape.id,
       name: shape.name,
@@ -428,6 +443,16 @@ function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shape: Shap
     out.push({ info, shape });
   }
   return out;
+}
+
+/**
+ * Fixes every image's key before any check changes the slides, so that the
+ * keys apply() uses are the ones analyse() gave out.
+ */
+export function rememberImageKeys(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    for (const { info, shape } of slideImages(ctx, slide)) if (shape.cNvPr) ctx.imageKeys.set(shape.cNvPr, info.key);
+  }
 }
 
 /** Longest alt text that is still a short description, in characters. */

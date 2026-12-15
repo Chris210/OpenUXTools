@@ -525,6 +525,17 @@ var AccessibleSlidesEngine = (function(exports) {
 			);
 			_defineProperty(this, "settings", void 0);
 			_defineProperty(this, "presentation", void 0);
+			_defineProperty(
+				this,
+				/**
+				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
+				* the slides as they were opened. Later checks reorder shapes (reading
+				* order), so keys worked out again afterwards could swap between images
+				* that share a shape id, and alt text would land on the wrong image.
+				*/
+				"imageKeys",
+				/* @__PURE__ */ new Map()
+			);
 			this.pkg = pkg;
 			this.mode = mode;
 			this.options = options;
@@ -9314,6 +9325,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			return `<li><strong>${escape$1(where(i, offset))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
+	var ADDED_SLIDE_NAMES = {
+		review: "a “Slides to review” slide",
+		overview: "an “In this presentation” overview slide"
+	};
+	/** Says which slides EverySlide added at the start of the copy. */
+	function addedSlidesNote(added) {
+		const names = added.map((a) => ADDED_SLIDE_NAMES[a]);
+		if (names.length === 1) return `Slide 1 of the copy is ${names[0]} added by EverySlide.`;
+		return `Slides ${names.length === 2 ? "1 and 2" : `1 to ${names.length}`} of the copy were added by EverySlide: ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}.`;
+	}
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
@@ -9347,7 +9368,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
-${offset ? "<p>Slide 1 of the copy is a “Slides to review” slide added by EverySlide. The slide numbers below are the numbers in the copy.</p>" : ""}
+${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
 
 <div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
@@ -10219,9 +10240,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const root = pres.documentElement;
 		const list = path(root, NS.p, "sldIdLst");
 		if (!list) return bytes;
-		const ids = kids(list, NS.p, "sldId");
-		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
 		const presRels = relationships(files, presPath);
+		const ids = kids(list, NS.p, "sldId").filter((el) => {
+			const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, "id"));
+			return !!rel && !!files[rel.target];
+		});
+		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
 		const selected = presRels.find((r) => !r.external && r.id === ids[number - 1].getAttributeNS(NS.r, "id"));
 		if (selected && files[selected.target]) {
 			const related = (part, type) => part ? relationships(files, part).find((r) => !r.external && r.type.endsWith("/" + type))?.target ?? null : null;
@@ -10256,11 +10280,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			files[selected.target] = strToU8(serializeXml(slide.doc));
 		}
 		const dropped = /* @__PURE__ */ new Set();
-		ids.forEach((el, i) => {
-			if (i === number - 1) return;
+		const chosen = ids[number - 1];
+		for (const el of kids(list, NS.p, "sldId")) {
+			if (el === chosen) continue;
 			dropped.add(el.getAttributeNS(NS.r, "id") ?? "");
 			list.removeChild(el);
-		});
+		}
 		const first = Number(root.getAttribute("firstSlideNum") ?? 1);
 		root.setAttribute("firstSlideNum", String((Number.isFinite(first) ? first : 1) + number - 1));
 		const shows = path(root, NS.p, "custShowLst");
@@ -10279,6 +10304,18 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			keep.add(part);
 			if (files[relsPathOf(part)]) keep.add(relsPathOf(part));
 			for (const rel of relationships(files, part)) if (!rel.external && !keep.has(rel.target)) queue.push(rel.target);
+		}
+		for (const part of keep) {
+			const relsPath = relsPathOf(part);
+			if (!keep.has(relsPath) || !/\.xml$/.test(part)) continue;
+			const links = relationships(files, part).filter((r) => !r.external && droppedTargets.has(r.target)).map((r) => r.id);
+			if (!links.length) continue;
+			const relsXml = parseXml(strFromU8(files[relsPath]));
+			for (const el of kids(relsXml.documentElement)) if (links.includes(el.getAttribute("Id") ?? "")) relsXml.documentElement.removeChild(el);
+			files[relsPath] = strToU8(serializeXml(relsXml));
+			const doc = parseXml(strFromU8(files[part]));
+			for (const el of desc(doc, NS.a, "hlinkClick").concat(desc(doc, NS.a, "hlinkMouseOver"))) if (links.includes(el.getAttributeNS(NS.r, "id") ?? "")) el.removeAttributeNS(NS.r, "id");
+			files[part] = strToU8(serializeXml(doc));
 		}
 		const typesDoc = parseXml(strFromU8(files["[Content_Types].xml"]));
 		for (const el of kids(typesDoc.documentElement)) {
@@ -11993,14 +12030,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				if (!a.box || !b.box) return true;
 				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
 			};
-			const remaining = [...entries];
+			const waitingFor = entries.map(() => 0);
+			const holds = entries.map(() => []);
+			for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) if (overlaps(entries[i], entries[j])) {
+				waitingFor[j]++;
+				holds[i].push(j);
+			}
+			const placedYet = entries.map(() => false);
 			const order = [];
-			while (remaining.length) {
-				const ready = remaining.filter((e) => !remaining.some((o) => o.index < e.index && overlaps(o, e)));
-				ready.sort((a, b) => a.rank - b.rank || a.index - b.index);
-				const next = ready[0];
-				order.push(next);
-				remaining.splice(remaining.indexOf(next), 1);
+			while (order.length < entries.length) {
+				let next = -1;
+				for (let i = 0; i < entries.length; i++) {
+					if (placedYet[i] || waitingFor[i] > 0) continue;
+					if (next < 0 || entries[i].rank < entries[next].rank) next = i;
+				}
+				placedYet[next] = true;
+				order.push(entries[next]);
+				for (const j of holds[next]) waitingFor[j]--;
 			}
 			if (order.every((e, i) => e.index === i)) continue;
 			const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
@@ -12060,7 +12106,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const altText = (shape.cNvPr.getAttribute("descr") ?? "").trim();
 			const decorative = isDecorative(shape.cNvPr);
 			const info = {
-				key: times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`,
+				key: ctx.imageKeys.get(shape.cNvPr) ?? (times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`),
 				slide: slide.number,
 				shapeId: shape.id,
 				name: shape.name,
@@ -12082,6 +12128,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			});
 		}
 		return out;
+	}
+	/**
+	* Fixes every image's key before any check changes the slides, so that the
+	* keys apply() uses are the ones analyse() gave out.
+	*/
+	function rememberImageKeys(ctx) {
+		for (const slide of ctx.pkg.slides) for (const { info, shape } of slideImages(ctx, slide)) if (shape.cNvPr) ctx.imageKeys.set(shape.cNvPr, info.key);
 	}
 	var squash = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 	/**
@@ -12407,6 +12460,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function analyse(bytes, options = {}) {
 		const pkg = new Package(bytes);
 		const ctx = new Context(pkg, "analyse", options);
+		rememberImageKeys(ctx);
 		for (const step of PIPELINE) {
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
 			step(ctx);
@@ -12444,6 +12498,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}) {
 		const pkg = new Package(bytes);
 		const ctx = new Context(pkg, "apply", options);
+		rememberImageKeys(ctx);
 		const before = snapshotText(ctx);
 		for (const step of PIPELINE) {
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
@@ -12455,7 +12510,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const numbered = ctx.items.some((i) => i.checkId === "slide-numbers" && (i.status === "fixed" || i.status === "needs-review"));
 		const reviewSlides = pkg.slides.filter(isReviewSlide).length;
 		const overviewAdded = ctx.overview && pkg.slides[0] ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || "en-GB", numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null) : 0;
-		const slidesAddedAtStart = overviewAdded + (commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0);
+		const reviewAdded = commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0;
+		const slidesAddedAtStart = overviewAdded + reviewAdded;
+		const addedSlides = [...reviewAdded ? ["review"] : [], ...overviewAdded ? ["overview"] : []];
 		const output = pkg.save();
 		const items = ctx.items;
 		const reportHtml = buildReport({
@@ -12463,6 +12520,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			outputName: names.outputName,
 			slideCount: pkg.slides.length + slidesAddedAtStart,
 			slidesAddedAtStart,
+			addedSlides,
 			items,
 			enabled: (id) => ctx.enabled(id),
 			settings: ctx.settings,
