@@ -19,6 +19,7 @@ import type { Item, RunOptions } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
 import { buildReport } from './report.ts';
+import type { AddedSlide } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
 import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
 import {
@@ -62,6 +63,7 @@ import {
   checkTitles,
   listImages,
   mainLanguage,
+  rememberImageKeys,
   suggestTitle,
 } from './checks-slide.ts';
 import type { ImageInfo } from './checks-slide.ts';
@@ -147,6 +149,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
   const pkg = new Package(bytes);
   // Analysis looks for everything, whatever is switched on.
   const ctx = new Context(pkg, 'analyse', options);
+  rememberImageKeys(ctx);
   for (const step of PIPELINE) {
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
     step(ctx);
@@ -199,6 +202,7 @@ export interface ApplyResult {
 export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { fileName: string; outputName: string; date: string } = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
   const pkg = new Package(bytes);
   const ctx = new Context(pkg, 'apply', options);
+  rememberImageKeys(ctx);
   const before = snapshotText(ctx);
   for (const step of PIPELINE) {
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
@@ -214,7 +218,10 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
   const overviewAdded = ctx.overview && pkg.slides[0]
     ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || 'en-GB', numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null)
     : 0;
-  const slidesAddedAtStart = overviewAdded + (commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0);
+  const reviewAdded = commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0;
+  const slidesAddedAtStart = overviewAdded + reviewAdded;
+  // The review slide goes in front of the overview slide.
+  const addedSlides: AddedSlide[] = [...(reviewAdded ? ['review' as const] : []), ...(overviewAdded ? ['overview' as const] : [])];
   const output = pkg.save();
   const items = ctx.items;
   const reportHtml = buildReport({
@@ -222,6 +229,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
     outputName: names.outputName,
     slideCount: pkg.slides.length + slidesAddedAtStart,
     slidesAddedAtStart,
+    addedSlides,
     items,
     enabled: (id) => ctx.enabled(id),
     settings: ctx.settings,

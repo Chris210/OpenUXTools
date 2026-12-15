@@ -38,10 +38,14 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
   const root = pres.documentElement!;
   const list = path(root, NS.p, 'sldIdLst');
   if (!list) return bytes;
-  const ids = kids(list, NS.p, 'sldId');
-  if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
-
   const presRels = relationships(files, presPath);
+  // A listed slide whose part is missing is skipped, as the engine (and
+  // PowerPoint) does, so slide N here is the same slide as everywhere else.
+  const ids = kids(list, NS.p, 'sldId').filter((el) => {
+    const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, 'id'));
+    return !!rel && !!files[rel.target];
+  });
+  if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
   // Quick Look can fall back to a serif face for implicit PowerPoint fonts.
   // Materialise fonts only in the disposable preview, never the exported deck.
   const selected = presRels.find(r => !r.external && r.id === ids[number - 1]!.getAttributeNS(NS.r, 'id'));
@@ -74,11 +78,12 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
   }
 
   const dropped = new Set<string>(); // relationship ids of the other slides
-  ids.forEach((el, i) => {
-    if (i === number - 1) return;
+  const chosen = ids[number - 1]!;
+  for (const el of kids(list, NS.p, 'sldId')) {
+    if (el === chosen) continue;
     dropped.add(el.getAttributeNS(NS.r, 'id') ?? '');
     list.removeChild(el);
-  });
+  }
   // Number the copy's one slide as it is numbered in the full deck, which
   // may start from a number other than 1.
   const first = Number(root.getAttribute('firstSlideNum') ?? 1);
@@ -108,6 +113,25 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
     for (const rel of relationships(files, part)) {
       if (!rel.external && !keep.has(rel.target)) queue.push(rel.target);
     }
+  }
+
+  // Links from the slide that is kept (and its notes) to slides that are
+  // left out would point at missing parts; the links are dropped instead.
+  for (const part of keep) {
+    const relsPath = relsPathOf(part);
+    if (!keep.has(relsPath) || !/\.xml$/.test(part)) continue;
+    const links = relationships(files, part).filter((r) => !r.external && droppedTargets.has(r.target)).map((r) => r.id);
+    if (!links.length) continue;
+    const relsXml = parseXml(strFromU8(files[relsPath]!));
+    for (const el of kids(relsXml.documentElement!)) {
+      if (links.includes(el.getAttribute('Id') ?? '')) relsXml.documentElement!.removeChild(el);
+    }
+    files[relsPath] = strToU8(serializeXml(relsXml));
+    const doc = parseXml(strFromU8(files[part]!));
+    for (const el of desc(doc, NS.a, 'hlinkClick').concat(desc(doc, NS.a, 'hlinkMouseOver'))) {
+      if (links.includes(el.getAttributeNS(NS.r, 'id') ?? '')) el.removeAttributeNS(NS.r, 'id');
+    }
+    files[part] = strToU8(serializeXml(doc));
   }
 
   // Remove content-type overrides for parts that are gone.

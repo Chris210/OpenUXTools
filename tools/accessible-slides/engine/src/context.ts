@@ -4,7 +4,7 @@
 import { CHECK_BY_ID, DEFAULT_SETTINGS } from './catalogue.ts';
 import type { CheckId, Settings } from './catalogue.ts';
 import type { Package } from './pptx.ts';
-import type { Document } from './xml.ts';
+import type { Document, Element } from './xml.ts';
 
 export interface AltTextDecision {
   text: string;
@@ -79,6 +79,13 @@ export class Context {
   overview: string[] | null = null;
   readonly settings: Settings;
   readonly presentation: Document | null;
+  /**
+   * Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
+   * the slides as they were opened. Later checks reorder shapes (reading
+   * order), so keys worked out again afterwards could swap between images
+   * that share a shape id, and alt text would land on the wrong image.
+   */
+  readonly imageKeys = new Map<Element, string>();
 
   constructor(
     readonly pkg: Package,

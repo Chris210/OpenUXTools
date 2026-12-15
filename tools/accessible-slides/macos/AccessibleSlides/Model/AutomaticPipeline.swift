@@ -26,18 +26,28 @@ enum AutomaticPipeline {
         let ext = url.pathExtension.lowercased()
 
         // 1. Get a .pptx to work on, converting other formats on this Mac.
+        // A PowerPoint show (.ppsx) or template (.potx) is read as it is, as
+        // the app's window does; the copy is saved as an ordinary .pptx.
         let pptxURL: URL
         switch ext {
-        case "pptx":
+        case "pptx", "ppsx", "potx":
             pptxURL = url
         case "key":
             pptxURL = try await KeynoteConverter.convertToPowerPoint(url)
         case "ppt", "odp", "dps", "dpt":
             pptxURL = try await OfficeConverter.convertToPowerPoint(url)
+        case "pptm", "ppsm", "potm":
+            throw Failure(message: String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
         case "pdf":
             throw Failure(message: String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
         default:
             throw Failure(message: String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
+        }
+
+        // A converted copy is made in a private temporary folder; it is not
+        // needed once it has been read.
+        defer {
+            if pptxURL != url { try? FileManager.default.removeItem(at: pptxURL.deletingLastPathComponent()) }
         }
 
         let read = await Task.detached(priority: .userInitiated) { () -> Data? in
