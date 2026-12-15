@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Small helpers over @xmldom/xmldom. Office Open XML is strict about element
+// order, so every insertion goes through insertOrdered().
+
+import { DOMParser, XMLSerializer } from '@xmldom/xmldom';
+import type { Document, Element, Node } from '@xmldom/xmldom';
+
+export type { Document, Element };
+
+export const NS = {
+  a: 'http://schemas.openxmlformats.org/drawingml/2006/main',
+  p: 'http://schemas.openxmlformats.org/presentationml/2006/main',
+  r: 'http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+  rel: 'http://schemas.openxmlformats.org/package/2006/relationships',
+  c: 'http://schemas.openxmlformats.org/drawingml/2006/chart',
+  mc: 'http://schemas.openxmlformats.org/markup-compatibility/2006',
+  p14: 'http://schemas.microsoft.com/office/powerpoint/2010/main',
+  adec: 'http://schemas.microsoft.com/office/drawing/2017/decorative',
+} as const;
+
+const ELEMENT_NODE = 1;
+
+export function parseXml(text: string): Document {
+  const parser = new DOMParser({
+    onError: (level, message) => {
+      if (level === 'fatalError') throw new Error(`Invalid XML: ${message}`);
+    },
+  });
+  return parser.parseFromString(text, 'text/xml');
+}
+
+const DECLARATION = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';
+
+export function serializeXml(doc: Document): string {
+  const text = new XMLSerializer().serializeToString(doc);
+  return text.startsWith('<?xml') ? text : DECLARATION + text;
+}
+
+export function isElement(node: Node | null | undefined): node is Element {
+  return !!node && node.nodeType === ELEMENT_NODE;
+}
+
+/** Direct element children, optionally filtered by namespace and local name. */
+export function kids(el: Element, ns?: string, local?: string): Element[] {
+  const out: Element[] = [];
+  for (let n = el.firstChild; n; n = n.nextSibling) {
+    if (!isElement(n)) continue;
+    if (ns && n.namespaceURI !== ns) continue;
+    if (local && n.localName !== local) continue;
+    out.push(n);
+  }
+  return out;
+}
+
+export function kid(el: Element | null | undefined, ns: string, local: string): Element | null {
+  if (!el) return null;
+  for (let n = el.firstChild; n; n = n.nextSibling) {
+    if (isElement(n) && n.namespaceURI === ns && n.localName === local) return n;
+  }
+  return null;
+}
+
+/** Follows a path of direct children in one namespace. */
+export function path(el: Element | null | undefined, ns: string, ...locals: string[]): Element | null {
+  let cur: Element | null | undefined = el;
+  for (const local of locals) {
+    if (!cur) return null;
+    cur = kid(cur, ns, local);
+  }
+  return cur ?? null;
+}
+
+/** All descendants with this namespace and local name, in document order. */
+export function desc(el: Element | Document, ns: string, local: string): Element[] {
+  const list = el.getElementsByTagNameNS(ns, local);
+  const out: Element[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const item = list.item(i);
+    if (item) out.push(item);
+  }
+  return out;
+}
+
+export function make(doc: Document, ns: string, qualifiedName: string, attrs: Record<string, string> = {}): Element {
+  const el = doc.createElementNS(ns, qualifiedName);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+export function remove(el: Element): void {
+  el.parentNode?.removeChild(el);
+}
+
+/**
+ * Inserts `child` into `parent` so that children stay in schema order.
+ * `order` lists local names in the order the schema requires. Names inside
+ * one array entry (for example the fill choices) share a position.
+ */
+export function insertOrdered(parent: Element, child: Element, order: (string | string[])[]): Element {
+  const rank = (name: string): number => order.findIndex((entry) => (Array.isArray(entry) ? entry.includes(name) : entry === name));
+  const mine = rank(child.localName ?? '');
+  for (const sibling of kids(parent)) {
+    const theirs = rank(sibling.localName ?? '');
+    if (theirs > mine) {
+      parent.insertBefore(child, sibling);
+      return child;
+    }
+  }
+  parent.appendChild(child);
+  return child;
+}
+
+/** Returns the existing child or creates one in schema order. */
+export function ensureKid(parent: Element, ns: string, qualifiedName: string, order: (string | string[])[]): Element {
+  const local = qualifiedName.includes(':') ? qualifiedName.split(':')[1]! : qualifiedName;
+  return kid(parent, ns, local) ?? insertOrdered(parent, make(parent.ownerDocument!, ns, qualifiedName), order);
+}
+
+export function textOf(el: Element): string {
+  return el.textContent ?? '';
+}
+
+// Schema orders used when inserting children (ECMA-376, Part 1).
+export const FILL = ['noFill', 'solidFill', 'gradFill', 'blipFill', 'pattFill', 'grpFill'];
+
+export const RPR_ORDER: (string | string[])[] = [
+  'ln', FILL, ['effectLst', 'effectDag'], 'highlight', ['uLnTx', 'uLn'], ['uFillTx', 'uFill'],
+  'latin', 'ea', 'cs', 'sym', 'hlinkClick', 'hlinkMouseOver', 'rtl', 'extLst',
+];
+
+export const PPR_ORDER: (string | string[])[] = [
+  'lnSpc', 'spcBef', 'spcAft', ['buClrTx', 'buClr'], ['buSzTx', 'buSzPct', 'buSzPts'],
+  ['buFontTx', 'buFont'], ['buNone', 'buAutoNum', 'buChar', 'buBlip'], 'tabLst', 'defRPr', 'extLst',
+];
+
+export const PARAGRAPH_ORDER: (string | string[])[] = ['pPr', ['r', 'br', 'fld'], 'endParaRPr'];
+
+export const SPPR_ORDER: (string | string[])[] = [
+  'xfrm', ['custGeom', 'prstGeom'], FILL, 'ln', ['effectLst', 'effectDag'], 'scene3d', 'sp3d', 'extLst',
+];
+
+export const CSLD_ORDER: (string | string[])[] = ['bg', 'spTree', 'custDataLst', 'controls', 'extLst'];

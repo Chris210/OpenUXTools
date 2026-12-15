@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Open UX Tools design tokens for SwiftUI. Spacing, shape and type mirror
+// packages/common/src/tokens.css so the Mac app matches the rest of the
+// family. Colour does not: on the Mac every colour token maps to a macOS
+// system colour (Apple's Human Interface Guidelines win here), so the app
+// follows light and dark mode, the user's accent colour, Increase Contrast
+// and Reduce Transparency automatically. A system colour is used unchanged
+// wherever it already meets WCAG 2.2 AA; where it does not, it is moved
+// towards black or white only as far as needed (see `Contrast` below).
+
+import AppKit
+import CoreText
+import SwiftUI
+
+enum OUX {
+    // MARK: Colour (macOS system colours)
+
+    /// Page background: the standard window background.
+    static let background = Color(nsColor: .windowBackgroundColor)
+    /// Cards and panels: the standard content background.
+    static let surface = Color(nsColor: .controlBackgroundColor)
+    /// Callouts and grouped boxes: the system fill used by grouped content.
+    static let surfaceSunken = Color(nsColor: .quaternarySystemFill)
+    static let text = Color(nsColor: .labelColor)
+    /// Secondary label, kept at 4.5:1 or more on every app background.
+    static let textMuted = Contrast.readable(.secondaryLabelColor)
+    /// Borders that identify a control (WCAG 1.4.11 asks for 3:1).
+    static let border = Contrast.readable(.tertiaryLabelColor, ratio: 3)
+    /// Decorative dividers and card edges.
+    static let borderSubtle = Color(nsColor: .separatorColor)
+    /// The user's accent colour for text and icons, at 4.5:1 or more.
+    static let accentText = Contrast.readable(.controlAccentColor)
+    /// The user's accent colour as a fill behind white text, at 4.5:1 or more.
+    static let accentFill = Contrast.fillBehindWhite(.controlAccentColor)
+    static let success = Contrast.readable(.systemGreen)
+    static let successFill = Contrast.fillBehindWhite(.systemGreen)
+    static let warning = Contrast.readable(.systemOrange)
+    static let danger = Contrast.readable(.systemRed)
+    /// The logo tile and current-step number when the window is not in use.
+    static let inactiveFill = Contrast.fillBehindWhite(.systemGray)
+    /// The current-step highlight when the window is not in use: the
+    /// system's own colour for a selection in an inactive window.
+    static let inactiveHighlight = Color(nsColor: .unemphasizedSelectedContentBackgroundColor)
+
+    // MARK: Spacing (4 pt base)
+
+    static let space1: CGFloat = 4
+    static let space2: CGFloat = 8
+    static let space3: CGFloat = 12
+    static let space4: CGFloat = 16
+    static let space5: CGFloat = 24
+    static let space6: CGFloat = 32
+    static let space7: CGFloat = 48
+
+    // MARK: Shape and interaction
+
+    static let radiusSmall: CGFloat = 4
+    static let radiusMedium: CGFloat = 8
+    static let radiusLarge: CGFloat = 12
+    /// Controls are at least 44 × 44 pt (WCAG 2.2 SC 2.5.8 asks for 24 × 24).
+    static let targetMinimum: CGFloat = 44
+    /// About 60–70 characters at body size (BDA, 2023).
+    static let measure: CGFloat = 680
+
+    // MARK: Typography
+
+    static let fontFamily = "Atkinson Hyperlegible Next"
+
+    /// Registers the bundled Atkinson Hyperlegible Next font for this app only.
+    static func registerFonts() {
+        guard let url = Bundle.main.url(forResource: "AtkinsonHyperlegibleNext-Variable", withExtension: "ttf") else { return }
+        _ = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    }
+}
+
+// MARK: - Contrast
+
+/// Keeps system colours at WCAG 2.2 AA contrast. Each colour is worked out
+/// again whenever the appearance changes (light, dark, Increase Contrast),
+/// so it always starts from the system colour the user would see.
+enum Contrast {
+    struct RGB { var r: CGFloat; var g: CGFloat; var b: CGFloat }
+
+    /// A system colour for text or icons. It is returned unchanged when it
+    /// reaches `ratio` on every background the app draws text on; otherwise
+    /// it is mixed towards black (light mode) or white (dark mode) just
+    /// far enough to reach it.
+    static func readable(_ base: NSColor, ratio: CGFloat = 4.5) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            var result = base
+            appearance.performAsCurrentDrawingAppearance {
+                let backgrounds = pageBackgrounds()
+                guard let window = backgrounds.first, let colour = rgb(base, over: window) else { return }
+                if backgrounds.allSatisfy({ contrast(colour, $0) >= ratio }) { return }
+                let target = isDark(appearance) ? RGB(r: 1, g: 1, b: 1) : RGB(r: 0, g: 0, b: 0)
+                result = nsColor(adjust(colour, towards: target, until: { c in backgrounds.allSatisfy { contrast(c, $0) >= ratio } }))
+            }
+            return result
+        })
+    }
+
+    /// A system colour used as a fill behind white text or symbols. It is
+    /// returned unchanged when white on it reaches 4.5:1; otherwise it is
+    /// darkened just far enough.
+    static func fillBehindWhite(_ base: NSColor) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            var result = base
+            appearance.performAsCurrentDrawingAppearance {
+                let white = RGB(r: 1, g: 1, b: 1)
+                guard let colour = rgb(base, over: white) else { return }
+                if contrast(colour, white) >= 4.5 { return }
+                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= 4.5 }))
+            }
+            return result
+        })
+    }
+
+    /// The opaque backgrounds text sits on, window background first.
+    private static func pageBackgrounds() -> [RGB] {
+        guard let window = rgb(.windowBackgroundColor, over: RGB(r: 1, g: 1, b: 1)) else { return [] }
+        return [
+            window,
+            rgb(.controlBackgroundColor, over: window),
+            rgb(.quaternarySystemFill, over: window),
+            rgb(.unemphasizedSelectedContentBackgroundColor, over: window),
+            // The current-step highlight in the sidebar.
+            rgb(.controlAccentColor.withAlphaComponent(0.12), over: window),
+        ].compactMap { $0 }
+    }
+
+    private static func isDark(_ appearance: NSAppearance) -> Bool {
+        let match = appearance.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])
+        return match == .darkAqua || match == .accessibilityHighContrastDarkAqua
+    }
+
+    private static func rgb(_ colour: NSColor, over background: RGB) -> RGB? {
+        guard let c = colour.usingColorSpace(.sRGB) else { return nil }
+        let a = c.alphaComponent
+        return RGB(
+            r: c.redComponent * a + background.r * (1 - a),
+            g: c.greenComponent * a + background.g * (1 - a),
+            b: c.blueComponent * a + background.b * (1 - a)
+        )
+    }
+
+    private static func adjust(_ colour: RGB, towards target: RGB, until passes: (RGB) -> Bool) -> RGB {
+        var t: CGFloat = 0
+        var mixed = colour
+        while t < 1, !passes(mixed) {
+            t = min(1, t + 0.02)
+            mixed = RGB(
+                r: colour.r + (target.r - colour.r) * t,
+                g: colour.g + (target.g - colour.g) * t,
+                b: colour.b + (target.b - colour.b) * t
+            )
+        }
+        return mixed
+    }
+
+    private static func nsColor(_ c: RGB) -> NSColor {
+        NSColor(srgbRed: c.r, green: c.g, blue: c.b, alpha: 1)
+    }
+
+    /// WCAG 2.2 relative luminance.
+    static func luminance(_ c: RGB) -> CGFloat {
+        func channel(_ v: CGFloat) -> CGFloat { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b)
+    }
+
+    /// WCAG 2.2 contrast ratio, 1 to 21.
+    static func contrast(_ a: RGB, _ b: RGB) -> CGFloat {
+        let la = luminance(a), lb = luminance(b)
+        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+    }
+}
+
+// MARK: - Text styles
+
+/// Text styles from the shared tokens (sizes in points at 100% text size).
+enum TextStyle {
+    case display, title, heading, bodyLarge, body, small, label
+
+    var size: CGFloat {
+        switch self {
+        case .display: 36
+        case .title: 28
+        case .heading: 22
+        case .bodyLarge: 18
+        case .body: 16
+        case .small: 14
+        case .label: 16
+        }
+    }
+
+    var weight: Font.Weight {
+        switch self {
+        case .display, .title, .heading: .bold
+        case .label: .semibold
+        default: .regular
+        }
+    }
+
+    /// 1.25 for headings, 1.5 or more for running text (BDA, 2023).
+    var lineSpacingFactor: CGFloat {
+        switch self {
+        case .display, .title, .heading: 0.25
+        default: 0.5
+        }
+    }
+}
+
+private struct TextScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    /// The app's own text size setting, 100% to 200% (WCAG 2.2 SC 1.4.4).
+    var ouxTextScale: CGFloat {
+        get { self[TextScaleKey.self] }
+        set { self[TextScaleKey.self] = newValue }
+    }
+}
+
+private struct OUXFontModifier: ViewModifier {
+    let style: TextStyle
+    var weight: Font.Weight?
+    @Environment(\.ouxTextScale) private var scale
+
+    func body(content: Content) -> some View {
+        let size = style.size * scale
+        content
+            .font(.custom(OUX.fontFamily, size: size).weight(weight ?? style.weight))
+            .lineSpacing(size * style.lineSpacingFactor)
+    }
+}
+
+extension View {
+    func ouxFont(_ style: TextStyle, weight: Font.Weight? = nil) -> some View {
+        modifier(OUXFontModifier(style: style, weight: weight))
+    }
+
+    /// Keeps paragraphs to a readable line length, left aligned, never justified.
+    func readableWidth() -> some View {
+        frame(maxWidth: OUX.measure, alignment: .leading)
+            .multilineTextAlignment(.leading)
+    }
+}
