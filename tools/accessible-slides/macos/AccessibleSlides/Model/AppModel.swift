@@ -565,12 +565,14 @@ final class AppModel {
         if let previous = ProStep(rawValue: step.rawValue - 1) { step = previous }
     }
 
-    /// True while Automatic mode is processing: every change is on.
+    /// True while Automatic mode is processing: every change is on, except
+    /// those the catalogue keeps out of Automatic mode (adding an overview
+    /// slide, softening brand colours), which need the person's choice.
     var automaticActive = false
 
     var options: RunOptions {
         var effective = enabled
-        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = true } }
+        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = check.automatic } }
         return RunOptions(
             enabled: effective,
             settings: settings,

@@ -88,6 +88,7 @@ private struct SettingRow: View {
                 Badge(kind: BadgeKind(check.behaviour)).fixedSize()
             }
             .padding(.top, OUX.space1)
+            if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
             if model.isOn(check.id) { extraControl }
         }
         .padding(.horizontal, OUX.space5)
@@ -97,7 +98,8 @@ private struct SettingRow: View {
     private var description: String {
         switch check.id {
         case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report.")
-        case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words so you can decide where to split them.")
+        case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words or more than \(model.settings.busySlideObjects) objects (text boxes, pictures, charts, tables) so you can decide where to split them.")
+        case "long-sentences": String(localized: "Lists sentences of more than \(model.settings.longSentenceWords) words so you can split them. Wording is never changed automatically.")
         default: check.displayDescription
         }
     }
@@ -116,12 +118,42 @@ private struct SettingRow: View {
                 .ouxFont(.body)
                 .padding(.top, OUX.space2)
         case "busy-slides":
-            Stepper("Flag slides over \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Stepper("Flag slides over \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
+                Stepper("Flag slides over \(model.settings.busySlideObjects) objects", value: $model.settings.busySlideObjects, in: 3...20, step: 1)
+            }
+            .ouxFont(.body)
+            .padding(.top, OUX.space2)
+        case "long-sentences":
+            Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: 12...40, step: 1)
                 .ouxFont(.body)
                 .padding(.top, OUX.space2)
         default:
             EmptyView()
         }
+    }
+}
+
+/// "Helps: Autistic, Dyslexic, ADHD": who a change mainly helps, from the
+/// published guidance in the README. Plain text tags, read as one sentence by
+/// VoiceOver. A grouping by need, not a diagnosis: every change can help anyone.
+private struct HelpsTags: View {
+    let helps: [Helps]
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+            Text("Helps:").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
+            ForEach(helps, id: \.self) { tag in
+                Text(tag.label)
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.text)
+                    .padding(.horizontal, OUX.space2)
+                    .padding(.vertical, 2)
+                    .overlay(RoundedRectangle(cornerRadius: OUX.radiusSmall).strokeBorder(OUX.border))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "Helps: \(ListFormatter.localizedString(byJoining: helps.map(\.label)))"))
     }
 }
 
@@ -183,7 +215,7 @@ private struct Aside: View {
     }
 
     private var sources: [Source] {
-        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "coga"]
+        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "home-office", "coga", "dsm5"]
         return (model.catalogue?.sources ?? []).filter { ids.contains($0.id) }
     }
 
@@ -261,7 +293,7 @@ private struct ProfileBox: View {
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "accessible-slides-profile.json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords]]
+        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords, "busySlideObjects": model.settings.busySlideObjects, "longSentenceWords": model.settings.longSentenceWords]]
         if let data = try? JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]) {
             try? data.write(to: url)
         }

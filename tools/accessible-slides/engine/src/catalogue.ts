@@ -8,9 +8,13 @@
 //   British Dyslexia Association (2023) Dyslexia Style Guide.
 //   W3C (2021) Making Content Usable for People with Cognitive and Learning
 //   Disabilities (Working Group Note).
+//   Pun, K. (2016) Dos and don'ts on designing for accessibility (Home Office
+//   posters for autistic and dyslexic users).
+//   American Psychiatric Association (2013) DSM-5 (sensory reactivity, autism).
 //
-// The 24 pt minimum and the 40-word busy-slide threshold are adjustable
-// defaults chosen for this tool. They are not taken from a published source.
+// The 24 pt minimum, the 40-word and 6-object busy-slide thresholds and the
+// 20-word long-sentence threshold are adjustable defaults chosen for this
+// tool. They are not taken from a published source.
 
 export type CheckId =
   | 'text-contrast'
@@ -36,10 +40,22 @@ export type CheckId =
   | 'plain-backgrounds'
   | 'reduce-motion'
   | 'busy-slides'
-  | 'slide-numbers';
+  | 'slide-numbers'
+  | 'pattern-fills'
+  | 'calm-colours'
+  | 'sound-effects'
+  | 'long-sentences'
+  | 'figurative-language'
+  | 'consistent-layout'
+  | 'overview-slide';
 
 export type Behaviour = 'auto' | 'review' | 'flag';
 export type Standard = 'wcag' | 'neurodivergent';
+/**
+ * Who a change mainly helps, shown in the app as "Helps: …". Each tag rests
+ * on a published source (see the README); a change gets no tag without one.
+ */
+export type Helps = 'autistic' | 'dyslexic' | 'adhd';
 
 export interface CheckDefinition {
   id: CheckId;
@@ -51,21 +67,32 @@ export interface CheckDefinition {
   reference: string;
   behaviour: Behaviour;
   defaultOn: boolean;
+  /** Who the change mainly helps. Empty for WCAG checks, which help everyone. */
+  helps: Helps[];
+  /**
+   * False when Automatic mode leaves the change off, because it changes the
+   * deck in a way the person should choose (adding a slide, changing brand
+   * colours). Review Each Change still offers it.
+   */
+  automatic: boolean;
 }
 
 export const GROUPS: { standard: Standard; name: string; note: string }[] = [
   { standard: 'wcag', name: 'Perceivable', note: 'WCAG 2.2 principle 1' },
   { standard: 'wcag', name: 'Operable', note: 'WCAG 2.2 principle 2' },
   { standard: 'wcag', name: 'Understandable', note: 'WCAG 2.2 principle 3' },
-  { standard: 'neurodivergent', name: 'Text and type', note: 'Mainly supports dyslexic readers' },
+  { standard: 'neurodivergent', name: 'Text and type', note: '' },
+  { standard: 'neurodivergent', name: 'Language', note: 'Plain, literal wording' },
   { standard: 'neurodivergent', name: 'Colour and backgrounds', note: '' },
+  { standard: 'neurodivergent', name: 'Motion and sound', note: '' },
   { standard: 'neurodivergent', name: 'Focus and orientation', note: 'Supports attention and memory' },
 ];
 
 const BDA = 'BDA Dyslexia Style Guide (2023)';
 const COGA = 'W3C Making Content Usable (2021)';
+const HOME_OFFICE = 'Home Office accessibility posters (2016)';
 
-export const CHECKS: CheckDefinition[] = [
+const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   {
     id: 'text-contrast', standard: 'wcag', group: 'Perceivable', title: 'Text contrast',
     description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
@@ -172,13 +199,13 @@ export const CHECKS: CheckDefinition[] = [
     reference: BDA, behaviour: 'review', defaultOn: true,
   },
   {
-    id: 'reduce-motion', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Reduce motion',
+    id: 'reduce-motion', standard: 'neurodivergent', group: 'Motion and sound', title: 'Reduce motion',
     description: 'Removes slide transitions and animation.',
     reference: COGA, behaviour: 'auto', defaultOn: true,
   },
   {
     id: 'busy-slides', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Busy slides',
-    description: 'Flags slides with more than 40 words so you can decide where to split them.',
+    description: 'Flags slides with more than 40 words or more than 6 objects (text boxes, pictures, charts, tables) so you can decide where to split them.',
     reference: `${COGA} · threshold adjustable`, behaviour: 'flag', defaultOn: false,
   },
   {
@@ -186,7 +213,69 @@ export const CHECKS: CheckDefinition[] = [
     description: 'Adds “Slide 3 of 24” to every slide to help people keep their place.',
     reference: COGA, behaviour: 'auto', defaultOn: false,
   },
+  {
+    id: 'pattern-fills', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Plain fills instead of patterns',
+    description: 'Replaces patterned fills in shapes and table cells (stripes, dots, checks) with a plain colour that looks like the pattern from a distance.',
+    reference: HOME_OFFICE, behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'calm-colours', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Calmer colours',
+    description: 'Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards. Not used in Automatic mode.',
+    reference: HOME_OFFICE, behaviour: 'review', defaultOn: false,
+  },
+  {
+    id: 'sound-effects', standard: 'neurodivergent', group: 'Motion and sound', title: 'No sound effects',
+    description: 'Removes sounds that play with slide transitions and animations. Lists videos and sounds that start playing by themselves, so you can set them to play on click.',
+    reference: COGA, behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'long-sentences', standard: 'neurodivergent', group: 'Language', title: 'Long sentences',
+    description: 'Lists sentences of more than 20 words so you can split them. Wording is never changed automatically.',
+    reference: `${COGA} · threshold adjustable`, behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'figurative-language', standard: 'neurodivergent', group: 'Language', title: 'Figures of speech',
+    description: 'Lists idioms and figures of speech, such as “piece of cake”, that may be read literally, with a plainer alternative. Wording is never changed automatically.',
+    reference: `${HOME_OFFICE}; ${COGA}`, behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'consistent-layout', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Consistent layout',
+    description: 'Finds slide titles moved away from where the template puts them. Where it is safe, moves the title back so it is in the same place on every slide; otherwise lists the slide.',
+    reference: `${HOME_OFFICE}; ${COGA}`, behaviour: 'review', defaultOn: true,
+  },
+  {
+    id: 'overview-slide', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Overview slide',
+    description: 'Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode.',
+    reference: COGA, behaviour: 'auto', defaultOn: false,
+  },
 ];
+
+/** Who each change mainly helps. Sources for each tag are listed in the README. */
+const HELPS: Partial<Record<CheckId, Helps[]>> = {
+  'dyslexia-font': ['dyslexic'],
+  'larger-text': ['dyslexic'],
+  'line-spacing': ['dyslexic'],
+  'left-aligned': ['dyslexic'],
+  'bold-emphasis': ['dyslexic'],
+  'no-capitals': ['dyslexic'],
+  'soft-background': ['dyslexic'],
+  'plain-backgrounds': ['autistic', 'dyslexic'],
+  'pattern-fills': ['autistic'],
+  'calm-colours': ['autistic'],
+  'reduce-motion': ['autistic', 'adhd'],
+  'sound-effects': ['autistic', 'adhd'],
+  'long-sentences': ['autistic', 'dyslexic'],
+  'figurative-language': ['autistic'],
+  'busy-slides': ['autistic', 'dyslexic', 'adhd'],
+  'consistent-layout': ['autistic', 'dyslexic'],
+  'overview-slide': ['adhd'],
+  'slide-numbers': ['adhd'],
+};
+
+/** Changes Automatic mode leaves off. */
+const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide'];
+
+export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [], automatic: !NOT_AUTOMATIC.includes(c.id) }));
 
 export const CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c])) as Record<CheckId, CheckDefinition>;
 
@@ -194,6 +283,8 @@ export interface Settings {
   font: 'Atkinson Hyperlegible Next' | 'Arial' | 'Verdana';
   minimumPointSize: number;
   busySlideWords: number;
+  busySlideObjects: number;
+  longSentenceWords: number;
 }
 
 /** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
@@ -203,6 +294,8 @@ export const DEFAULT_SETTINGS: Settings = {
   font: 'Atkinson Hyperlegible Next',
   minimumPointSize: 24,
   busySlideWords: 40,
+  busySlideObjects: 6,
+  longSentenceWords: 20,
 };
 
 /**
@@ -234,6 +327,10 @@ export const SOURCES = [
   {
     id: 'home-office',
     ...harvard({ lead: 'Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,', title: 'Accessibility in government', rest: ', 2 September', url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/' }),
+  },
+  {
+    id: 'dsm5',
+    ...harvard({ lead: 'American Psychiatric Association (2013)', title: 'Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)', rest: '. Arlington, VA: American Psychiatric Publishing', url: 'https://doi.org/10.1176/appi.books.9780890425596' }),
   },
   {
     id: 'coga',

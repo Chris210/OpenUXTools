@@ -10,11 +10,12 @@ const { call } = loadEngine();
 const deck = fixture('problem-deck.pptx').toString('base64');
 const names = JSON.stringify({ fileName: 'problem-deck.pptx', outputName: 'problem-deck-accessible.pptx', date: '9 December 2026' });
 
-test('the catalogue lists 13 WCAG checks and 11 neurodivergent changes', () => {
+test('the catalogue lists 13 WCAG checks and 18 neurodivergent changes', () => {
   const { checks } = call('catalogue');
   assert.equal(checks.filter((c) => c.standard === 'wcag').length, 13);
-  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 11);
-  assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers');
+  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 18);
+  assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers,calm-colours,overview-slide');
+  assert.equal(checks.filter((c) => !c.automatic).map((c) => c.id).join(), 'calm-colours,overview-slide');
 });
 
 test('analysis finds the problems built into the test deck', () => {
@@ -74,7 +75,7 @@ test('switched-off and undone changes are left alone and reported', () => {
   assert.equal(status['no-capitals:1'], 'excluded');
   const after = call('analyse', result.fileBase64, '{}');
   assert.ok(after.items.some((i) => i.id === 'no-capitals:1'));
-  assert.match(result.reportHtml, /Checks turned off \(3\)/);
+  assert.match(result.reportHtml, /Checks turned off \(5\)/);
 });
 
 test('files that are not presentations give a clear error', () => {

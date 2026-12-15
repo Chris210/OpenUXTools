@@ -75,6 +75,8 @@ export class Context {
   }
 
   readonly items: Item[] = [];
+  /** Entries for the overview slide, set when one will be added at the end of the run. */
+  overview: string[] | null = null;
   readonly settings: Settings;
   readonly presentation: Document | null;
 

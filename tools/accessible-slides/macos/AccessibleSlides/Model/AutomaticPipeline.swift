@@ -59,10 +59,10 @@ enum AutomaticPipeline {
             throw Failure(message: String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
         }
 
-        // 2. Every fix on, as in Automatic mode, with the person's own settings.
+        // 2. Every Automatic mode fix on, with the person's own settings.
         let catalogue = try await Engine.shared.catalogue()
         var enabled: [String: Bool] = [:]
-        for check in catalogue.checks { enabled[check.id] = true }
+        for check in catalogue.checks { enabled[check.id] = check.automatic }
         var settings = EngineSettings.defaults
         if let stored = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {

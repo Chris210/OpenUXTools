@@ -59,11 +59,36 @@ The export saves, next to the original:
 | Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
 | Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
 
-### Neurodivergent-friendly changes (11)
+### Neurodivergent-friendly changes (18)
 
-Dyslexia-friendly font (Atkinson Hyperlegible Next, Arial or Verdana), larger text (default 24 pt), line spacing 1.5, left-aligned text, bold instead of italics and underlining, no continuous capitals, soft off-white background, plain backgrounds behind text, reduce motion, busy-slide flag (default 40 words, off by default) and "Slide 3 of 24" numbers (off by default).
+Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
-The 24 pt minimum and the 40-word threshold are adjustable defaults chosen for this tool. They are not taken from a published source.
+| Group | Change | What the app does | Helps |
+| --- | --- | --- | --- |
+| Text and type | Dyslexia-friendly font | Atkinson Hyperlegible Next, Arial or Verdana | Dyslexic |
+| Text and type | Larger text | At least 24 pt (adjustable); text that would no longer fit keeps its size and gets a comment | Dyslexic |
+| Text and type | Line spacing | 1.5 for body text | Dyslexic |
+| Text and type | Left-aligned text | Removes justified alignment so word spacing stays even | Dyslexic |
+| Text and type | Bold for emphasis | Bold instead of italics and underlining | Dyslexic |
+| Text and type | No continuous capitals | Sentence case, for you to check | Dyslexic |
+| Language | Long sentences | Lists sentences over 20 words (adjustable). Wording is never changed | Autistic, dyslexic |
+| Language | Figures of speech | Lists idioms such as “piece of cake” that may be read literally, with a plainer alternative, from a list of about 85 UK idioms kept in the app. Wording is never changed | Autistic |
+| Colour and backgrounds | Soft background | Off-white instead of pure white slide backgrounds | Dyslexic |
+| Colour and backgrounds | Plain backgrounds behind text | Replaces picture, pattern and gradient slide backgrounds with a plain colour, for you to check | Autistic, dyslexic |
+| Colour and backgrounds | Plain fills instead of patterns | Replaces striped, dotted and checked fills with a plain colour that looks like the pattern from a distance | Autistic |
+| Colour and backgrounds | Calmer colours (off by default) | Softens large areas of very bright, saturated colour, keeping the hue, for you to check. Text contrast is checked again afterwards | Autistic |
+| Motion and sound | Reduce motion | Removes slide transitions and animation | Autistic, ADHD |
+| Motion and sound | No sound effects | Removes sounds on transitions and animations; lists videos and sounds that play by themselves | Autistic, ADHD |
+| Focus and orientation | Busy slides (off by default) | Lists slides over 40 words or 6 objects (both adjustable) | Autistic, dyslexic, ADHD |
+| Focus and orientation | Consistent layout | Moves a title back to where the template puts it, when that is safe; otherwise lists the slide | Autistic, dyslexic |
+| Focus and orientation | Overview slide (off by default) | Adds an “In this presentation” slide listing the deck’s sections, or its section and divider slides | ADHD |
+| Focus and orientation | Slide numbers (off by default) | Adds “Slide 3 of 24” to every slide | ADHD |
+
+Automatic mode makes every change except calmer colours and the overview slide. Calmer colours changes how the deck looks and the overview slide adds a slide, so both are only made in Review Each Change. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
+
+Where the tags come from: dyslexic tags follow the British Dyslexia Association style guide; autistic tags follow the Home Office posters on designing for autistic users (simple colours, plain English, simple sentences, simple and consistent layouts; avoid bright contrasting colours, figures of speech and idioms, and cluttered layouts); the motion and sound tags also rest on the sensory reactivity described in DSM-5; ADHD tags follow the W3C COGA patterns on helping users focus and orient (limit interruptions, avoid too much content, a summary of long content, consistent design). Matching a change to a group is this tool’s judgement from those sources, not a published classification.
+
+The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are adjustable defaults chosen for this tool. They are not taken from a published source. COGA advises keeping text succinct but gives no sentence length.
 
 **Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
@@ -79,7 +104,9 @@ Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app use
 
 - Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. PDF files are not read, because a PDF has lost the slide structure (titles, reading order) the checks need; the app asks for the original deck instead.
 - Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
-- Busy slides are flagged, not split.
+- Busy slides, long sentences and figures of speech are flagged, not rewritten or split.
+- The overview slide needs sections (Home > Section > Add Section in PowerPoint), Section Header slides, or template layouts named as section, divider or chapter slides. It is added at the very start of the deck, before the title slide.
+- Consistent layout only looks at slide titles. It moves a title back only when the template’s title box is about the same size and nothing else on the slide is in the way.
 - Colours are worked out from the slide, layout, master and theme, and from table cell fills. Where a colour cannot be worked out with confidence (for example text over a picture, or table cells coloured by a table style), the text is left alone rather than guessed.
 - Small text in tables, groups and footers is reported but not enlarged, and table cells and grouped text keep their line spacing, so nothing is pushed off the slide.
 - Text typed in capitals is changed to sentence case and marked for review, because names and acronyms such as UK may become lower case. Capitals with no vowel, such as NHS or GDPR, are kept.
@@ -135,6 +162,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - British Dyslexia Association (2023) Dyslexia Style Guide 2023. Available at: [https://www.bdadyslexia.org.uk/resources](https://www.bdadyslexia.org.uk/resources) (Accessed: 9 December 2026).
 - Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’, Accessibility in government, 2 September. Available at: [https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/) (Accessed: 9 December 2026).
 - W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note. Available at: [https://www.w3.org/TR/coga-usable/](https://www.w3.org/TR/coga-usable/) (Accessed: 9 December 2026).
+- American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
 
 ## Sidebar
 
