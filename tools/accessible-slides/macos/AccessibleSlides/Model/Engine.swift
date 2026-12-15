@@ -12,6 +12,19 @@ import JavaScriptCore
 enum Behaviour: String, Codable { case auto, review, flag }
 enum Standard: String, Codable { case wcag, neurodivergent }
 
+/// Who a neurodivergent-friendly change mainly helps ("Helps: …" in Choose fixes).
+enum Helps: String, Codable, Hashable {
+    case autistic, dyslexic, adhd
+
+    var label: String {
+        switch self {
+        case .autistic: String(localized: "Autistic")
+        case .dyslexic: String(localized: "Dyslexic")
+        case .adhd: String(localized: "ADHD")
+        }
+    }
+}
+
 struct CheckDefinition: Codable, Identifiable, Hashable {
     let id: String
     let standard: Standard
@@ -21,6 +34,30 @@ struct CheckDefinition: Codable, Identifiable, Hashable {
     let reference: String
     let behaviour: Behaviour
     let defaultOn: Bool
+    /// Who the change mainly helps. Empty for accessibility checks, which help everyone.
+    let helps: [Helps]
+    /// False when Automatic mode leaves the change off (it adds a slide or changes brand colours).
+    let automatic: Bool
+
+    private enum CodingKeys: String, CodingKey {
+        case id, standard, group, title, description, reference, behaviour, defaultOn, helps, automatic
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        standard = try c.decode(Standard.self, forKey: .standard)
+        group = try c.decode(String.self, forKey: .group)
+        title = try c.decode(String.self, forKey: .title)
+        description = try c.decode(String.self, forKey: .description)
+        reference = try c.decode(String.self, forKey: .reference)
+        behaviour = try c.decode(Behaviour.self, forKey: .behaviour)
+        defaultOn = try c.decode(Bool.self, forKey: .defaultOn)
+        // Tags the app does not know yet are skipped rather than failing.
+        let raw = try c.decodeIfPresent([String].self, forKey: .helps) ?? []
+        helps = raw.compactMap(Helps.init(rawValue:))
+        automatic = try c.decodeIfPresent(Bool.self, forKey: .automatic) ?? true
+    }
 }
 
 struct CheckGroup: Codable, Hashable {
@@ -47,8 +84,30 @@ struct EngineSettings: Codable, Equatable {
     var font: String
     var minimumPointSize: Int
     var busySlideWords: Int
+    var busySlideObjects: Int
+    var longSentenceWords: Int
 
-    static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40)
+    init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20) {
+        self.font = font
+        self.minimumPointSize = minimumPointSize
+        self.busySlideWords = busySlideWords
+        self.busySlideObjects = busySlideObjects
+        self.longSentenceWords = longSentenceWords
+    }
+
+    /// Settings saved by earlier versions lack the newer values; those take
+    /// their defaults, so the person's font and sizes are kept.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Self.defaults
+        font = try c.decodeIfPresent(String.self, forKey: .font) ?? d.font
+        minimumPointSize = try c.decodeIfPresent(Int.self, forKey: .minimumPointSize) ?? d.minimumPointSize
+        busySlideWords = try c.decodeIfPresent(Int.self, forKey: .busySlideWords) ?? d.busySlideWords
+        busySlideObjects = try c.decodeIfPresent(Int.self, forKey: .busySlideObjects) ?? d.busySlideObjects
+        longSentenceWords = try c.decodeIfPresent(Int.self, forKey: .longSentenceWords) ?? d.longSentenceWords
+    }
+
+    static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, busySlideObjects: 6, longSentenceWords: 20)
 }
 
 struct Catalogue: Codable {

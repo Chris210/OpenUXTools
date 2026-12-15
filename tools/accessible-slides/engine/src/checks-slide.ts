@@ -13,6 +13,7 @@ import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative
 import { Context, plural } from './context.ts';
 import { shapeBox } from './geometry.ts';
 import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
+import { isAddedSlide, isReviewSlide } from './review-notes.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -168,7 +169,7 @@ export function suggestTitle(slide: Slide): string {
 const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 /** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-function mainLanguage(ctx: Context, slide: Slide): string {
+export function mainLanguage(ctx: Context, slide: Slide): string {
   const commonest = (docs: Slide[]) => {
     const counts = new Map<string, number>();
     for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
@@ -187,6 +188,8 @@ function mainLanguage(ctx: Context, slide: Slide): string {
 
 export function checkTitles(ctx: Context): void {
   const seen = new Map<string, number>();
+  // Every title already in the deck, so a written title never copies a later slide's.
+  const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t): t is ShapeInfo => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, ' '))).filter(Boolean));
   for (const slide of ctx.slides()) {
     const shape = titleShape(slide);
     const current = shape ? shapeText(shape.el).replace(/\n/g, ' ').trim() : '';
@@ -206,7 +209,12 @@ export function checkTitles(ctx: Context): void {
       }
     }
     if (!problem) continue;
-    const text = decision?.text?.trim() || suggestion;
+    let text = decision?.text?.trim() || suggestion;
+    // A written title must not repeat another slide's title (for example
+    // several untitled slides that start with the same words). A title the
+    // person checked is kept as they wrote it.
+    if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
+    else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
     const fix = ctx.report('slide-titles', slide.number, {
       count: 1,
       severity: 'fail',
@@ -223,6 +231,18 @@ export function checkTitles(ctx: Context): void {
     }
     ctx.pkg.touch(slide.path);
   }
+}
+
+/**
+ * The title, or "Title (2)", "Title (3)" and so on if a slide before this one
+ * already uses it (or another slide's current title). Records the result.
+ */
+function uniqueTitle(text: string, seen: Map<string, number>, taken: Set<string>): string {
+  const base = text.replace(/ \(\d+\)$/, '');
+  let candidate = text;
+  for (let n = 2; seen.has(normalise(candidate)) || taken.has(normalise(candidate)); n++) candidate = `${base} (${n})`;
+  seen.set(normalise(candidate), 1);
+  return candidate;
 }
 
 /** Size of titles added above the slide for screen readers, in hundredths of a point. */
@@ -552,17 +572,41 @@ export function isAnimatedGif(bytes: Uint8Array | undefined): boolean {
 
 // --- Busy slides ---------------------------------------------------------------------------
 
+/**
+ * Objects a reader has to take in: text boxes with text, filled shapes,
+ * pictures, charts, tables and groups (a group counts once). Titles, footers,
+ * slide numbers, lines and hidden shapes are not counted.
+ */
+export function objectCount(slide: Slide): number {
+  let count = 0;
+  for (const shape of shapes(slide.doc, { intoGroups: false })) {
+    if (shape.role === 'title' || shape.role === 'footer' || shape.kind === 'cxnSp') continue;
+    if (shape.cNvPr?.getAttribute('hidden') === '1') continue;
+    if (shape.kind === 'sp') {
+      const hasText = !!shapeText(shape.el).trim();
+      const fill = kid(kid(shape.el, NS.p, 'spPr'), NS.a, 'noFill') ? null : fillOf(kid(shape.el, NS.p, 'spPr'), slide) ?? (path(shape.el, NS.p, 'style', 'fillRef') ? 'themed' : null);
+      if (!hasText && (!fill || (typeof fill === 'object' && fill.kind === 'none'))) continue;
+    }
+    count++;
+  }
+  return count;
+}
+
 export function checkBusySlides(ctx: Context): void {
   const limit = ctx.settings.busySlideWords;
+  const objectLimit = ctx.settings.busySlideObjects;
   for (const slide of ctx.slides()) {
+    if (isAddedSlide(slide)) continue;
     let words = 0;
     for (const shape of shapes(slide.doc)) {
       if (shape.role === 'title' || shape.role === 'footer') continue;
       if (shape.kind === 'sp') words += wordCount(shapeText(shape.el));
       if (shape.kind === 'graphicFrame') words += wordCount(desc(shape.el, NS.a, 't').map((t) => t.textContent ?? '').join(' '));
     }
-    if (words <= limit) continue;
-    ctx.report('busy-slides', slide.number, { count: 1, severity: 'suggestion', canFix: false, detail: `${words} words, more than ${limit}. Consider splitting this slide.` });
+    const objects = objectCount(slide);
+    if (words <= limit && objects <= objectLimit) continue;
+    const parts = [words > limit ? `${words} words, more than ${limit}` : '', objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ''].filter(Boolean);
+    ctx.report('busy-slides', slide.number, { count: 1, severity: 'suggestion', canFix: false, detail: `${parts.join('; ')}. Consider splitting this slide.` });
   }
 }
 
@@ -581,10 +625,15 @@ function showsSlideNumber(slide: Slide): boolean {
 }
 
 export function checkSlideNumbers(ctx: Context): void {
-  const total = ctx.pkg.slides.length;
+  // The review slide is meant to be deleted, so it is neither numbered nor
+  // counted. An overview slide added on this run becomes slide 1.
+  const reviewSlides = ctx.pkg.slides.filter(isReviewSlide).length;
+  const shift = ctx.overview ? 1 : 0;
+  const total = ctx.pkg.slides.length - reviewSlides + shift;
   for (const slide of ctx.slides()) {
-    if (showsSlideNumber(slide)) continue;
-    if (!ctx.report('slide-numbers', slide.number, { count: 1, severity: 'suggestion', detail: `Adds “Slide ${slide.number} of ${total}”.` })) continue;
+    if (isReviewSlide(slide) || showsSlideNumber(slide)) continue;
+    const shown = slide.number - reviewSlides + shift;
+    if (!ctx.report('slide-numbers', slide.number, { count: 1, severity: 'suggestion', detail: `Adds “Slide ${shown} of ${total}”.` })) continue;
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const bg = slideBackground(slide).fill;
@@ -604,7 +653,7 @@ export function checkSlideNumbers(ctx: Context): void {
       `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
       `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
       `<p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/>` +
-      `<a:r>${rPr}<a:t>Slide ${slide.number} of ${total}</a:t></a:r>` +
+      `<a:r>${rPr}<a:t>Slide ${shown} of ${total}</a:t></a:r>` +
       `</a:p></p:txBody></p:sp>`;
     const el = slide.doc.importNode(parseFragment(xml), true) as Element;
     for (const props of desc(el, NS.a, 'rPr')) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, 'solidFill')!);

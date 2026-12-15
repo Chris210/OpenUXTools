@@ -2,7 +2,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	// \0rolldown/runtime.js
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	// src/catalogue.ts
+	// engine/src/catalogue.ts
 	var GROUPS = [
 		{
 			standard: "wcag",
@@ -22,11 +22,21 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			standard: "neurodivergent",
 			name: "Text and type",
-			note: "Mainly supports dyslexic readers"
+			note: ""
+		},
+		{
+			standard: "neurodivergent",
+			name: "Language",
+			note: "Plain, literal wording"
 		},
 		{
 			standard: "neurodivergent",
 			name: "Colour and backgrounds",
+			note: ""
+		},
+		{
+			standard: "neurodivergent",
+			name: "Motion and sound",
 			note: ""
 		},
 		{
@@ -37,7 +47,8 @@ var AccessibleSlidesEngine = (function(exports) {
 	];
 	var BDA = "BDA Dyslexia Style Guide (2023)";
 	var COGA = "W3C Making Content Usable (2021)";
-	var CHECKS = [
+	var HOME_OFFICE = "Home Office accessibility posters (2016)";
+	var DEFINITIONS = [
 		{
 			id: "text-contrast",
 			standard: "wcag",
@@ -251,7 +262,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "reduce-motion",
 			standard: "neurodivergent",
-			group: "Focus and orientation",
+			group: "Motion and sound",
 			title: "Reduce motion",
 			description: "Removes slide transitions and animation.",
 			reference: COGA,
@@ -263,7 +274,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Focus and orientation",
 			title: "Busy slides",
-			description: "Flags slides with more than 40 words so you can decide where to split them.",
+			description: "Flags slides with more than 40 words or more than 6 objects (text boxes, pictures, charts, tables) so you can decide where to split them.",
 			reference: `${COGA} · threshold adjustable`,
 			behaviour: "flag",
 			defaultOn: false
@@ -277,15 +288,119 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: COGA,
 			behaviour: "auto",
 			defaultOn: false
+		},
+		{
+			id: "pattern-fills",
+			standard: "neurodivergent",
+			group: "Colour and backgrounds",
+			title: "Plain fills instead of patterns",
+			description: "Replaces patterned fills in shapes and table cells (stripes, dots, checks) with a plain colour that looks like the pattern from a distance.",
+			reference: HOME_OFFICE,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "calm-colours",
+			standard: "neurodivergent",
+			group: "Colour and backgrounds",
+			title: "Calmer colours",
+			description: "Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards. Not used in Automatic mode.",
+			reference: HOME_OFFICE,
+			behaviour: "review",
+			defaultOn: false
+		},
+		{
+			id: "sound-effects",
+			standard: "neurodivergent",
+			group: "Motion and sound",
+			title: "No sound effects",
+			description: "Removes sounds that play with slide transitions and animations. Lists videos and sounds that start playing by themselves, so you can set them to play on click.",
+			reference: COGA,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "long-sentences",
+			standard: "neurodivergent",
+			group: "Language",
+			title: "Long sentences",
+			description: "Lists sentences of more than 20 words so you can split them. Wording is never changed automatically.",
+			reference: `${COGA} · threshold adjustable`,
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "figurative-language",
+			standard: "neurodivergent",
+			group: "Language",
+			title: "Figures of speech",
+			description: "Lists idioms and figures of speech, such as “piece of cake”, that may be read literally, with a plainer alternative. Wording is never changed automatically.",
+			reference: `${HOME_OFFICE}; ${COGA}`,
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "consistent-layout",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Consistent layout",
+			description: "Finds slide titles moved away from where the template puts them. Where it is safe, moves the title back so it is in the same place on every slide; otherwise lists the slide.",
+			reference: `${HOME_OFFICE}; ${COGA}`,
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "overview-slide",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Overview slide",
+			description: "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode.",
+			reference: COGA,
+			behaviour: "auto",
+			defaultOn: false
 		}
 	];
+	/** Who each change mainly helps. Sources for each tag are listed in the README. */
+	var HELPS = {
+		"dyslexia-font": ["dyslexic"],
+		"larger-text": ["dyslexic"],
+		"line-spacing": ["dyslexic"],
+		"left-aligned": ["dyslexic"],
+		"bold-emphasis": ["dyslexic"],
+		"no-capitals": ["dyslexic"],
+		"soft-background": ["dyslexic"],
+		"plain-backgrounds": ["autistic", "dyslexic"],
+		"pattern-fills": ["autistic"],
+		"calm-colours": ["autistic"],
+		"reduce-motion": ["autistic", "adhd"],
+		"sound-effects": ["autistic", "adhd"],
+		"long-sentences": ["autistic", "dyslexic"],
+		"figurative-language": ["autistic"],
+		"busy-slides": [
+			"autistic",
+			"dyslexic",
+			"adhd"
+		],
+		"consistent-layout": ["autistic", "dyslexic"],
+		"overview-slide": ["adhd"],
+		"slide-numbers": ["adhd"]
+	};
+	/** Changes Automatic mode leaves off. */
+	var NOT_AUTOMATIC = ["calm-colours", "overview-slide"];
+	var CHECKS = DEFINITIONS.map((c) => ({
+		...c,
+		helps: HELPS[c.id] ?? [],
+		automatic: !NOT_AUTOMATIC.includes(c.id)
+	}));
 	var CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c]));
 	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
 	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
 		font: "Atkinson Hyperlegible Next",
 		minimumPointSize: 24,
-		busySlideWords: 40
+		busySlideWords: 40,
+		busySlideObjects: 6,
+		longSentenceWords: 20
 	};
 	/**
 	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
@@ -336,6 +451,15 @@ var AccessibleSlidesEngine = (function(exports) {
 			})
 		},
 		{
+			id: "dsm5",
+			...harvard({
+				lead: "American Psychiatric Association (2013)",
+				title: "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)",
+				rest: ". Arlington, VA: American Psychiatric Publishing",
+				url: "https://doi.org/10.1176/appi.books.9780890425596"
+			})
+		},
+		{
 			id: "coga",
 			...harvard({
 				lead: "W3C (2021)",
@@ -379,7 +503,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			writable: !0
 		}) : e[r] = t, e;
 	}
-	// src/context.ts
+	// engine/src/context.ts
 	var Context = class {
 		*slides() {
 			for (const slide of this.pkg.slides) {
@@ -393,6 +517,12 @@ var AccessibleSlidesEngine = (function(exports) {
 			_defineProperty(this, "options", void 0);
 			_defineProperty(this, "pass", "Preparing slides");
 			_defineProperty(this, "items", []);
+			_defineProperty(
+				this,
+				/** Entries for the overview slide, set when one will be added at the end of the run. */
+				"overview",
+				null
+			);
 			_defineProperty(this, "settings", void 0);
 			_defineProperty(this, "presentation", void 0);
 			this.pkg = pkg;
@@ -446,7 +576,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	function plural(n, one, many = `${one}s`) {
 		return `${n} ${n === 1 ? one : many}`;
 	}
-	// ../../../node_modules/fflate/esm/browser.js
+	// ../../node_modules/fflate/esm/browser.js
 	var u8 = Uint8Array;
 	var u16 = Uint16Array;
 	var i32 = Int32Array;
@@ -1419,7 +1549,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 		return files;
 	}
-	// ../../../node_modules/@xmldom/xmldom/lib/conventions.js
+	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
 	var require_conventions = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/**
 		* Ponyfill for `Array.prototype.find` which is only available in ES6 runtimes.
@@ -1812,7 +1942,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.MIME_TYPE = MIME_TYPE;
 		exports.NAMESPACE = NAMESPACE;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/errors.js
+	// ../../node_modules/@xmldom/xmldom/lib/errors.js
 	var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		function extendError(constructor, writableName) {
@@ -2012,7 +2142,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.ExceptionCode = ExceptionCode;
 		exports.ParseError = ParseError;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/grammar.js
+	// ../../node_modules/@xmldom/xmldom/lib/grammar.js
 	var require_grammar = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/**
 		* Detects relevant unicode support for regular expressions in the runtime.
@@ -2206,7 +2336,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.UNICODE_SUPPORT = UNICODE_SUPPORT;
 		exports.XMLDecl = XMLDecl;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/dom.js
+	// ../../node_modules/@xmldom/xmldom/lib/dom.js
 	var require_dom = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		var find = conventions.find;
@@ -5331,7 +5461,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.walkDOM = walkDOM;
 		exports.XMLSerializer = XMLSerializer;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/entities.js
+	// ../../node_modules/@xmldom/xmldom/lib/entities.js
 	var require_entities = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var freeze = require_conventions().freeze;
 		/**
@@ -7500,7 +7630,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		*/
 		exports.entityMap = exports.HTML_ENTITIES;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/sax.js
+	// ../../node_modules/@xmldom/xmldom/lib/sax.js
 	var require_sax = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		var g = require_grammar();
@@ -8173,7 +8303,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.parseUtils = parseUtils;
 		exports.parseDoctypeCommentOrCData = parseDoctypeCommentOrCData;
 	}));
-	// ../../../node_modules/@xmldom/xmldom/lib/dom-parser.js
+	// ../../node_modules/@xmldom/xmldom/lib/dom-parser.js
 	var require_dom_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		var dom = require_dom();
@@ -8656,7 +8786,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.onErrorStopParsing = onErrorStopParsing;
 		exports.onWarningStopParsing = onWarningStopParsing;
 	}));
-	// src/xml.ts
+	// engine/src/xml.ts
 	var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		exports.assign = conventions.assign;
@@ -8833,7 +8963,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		"sp3d",
 		"extLst"
 	];
-	// src/pptx.ts
+	// engine/src/pptx.ts
 	var OpenError = class extends Error {
 		constructor(message, code) {
 			super(message);
@@ -9166,7 +9296,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		for (const el of desc(doc, NS.p, "cNvPr")) max = Math.max(max, Number(el.getAttribute("id") ?? 0));
 		return max;
 	}
-	// src/report.ts
+	// engine/src/report.ts
 	var escape$1 = (text) => text.replace(/[&<>"]/g, (c) => ({
 		"&": "&amp;",
 		"<": "&lt;",
@@ -9242,7 +9372,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 <ul>
 <li>Font: ${escape$1(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
-<li>Busy slide threshold: ${input.settings.busySlideWords} words (a default chosen for this tool, not a published threshold).</li>
+<li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
+<li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
 <li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
@@ -9257,7 +9388,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function harvardHtml(markdown) {
 		return escape$1(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
 	}
-	// src/geometry.ts
+	// engine/src/geometry.ts
 	var EMU_PER_POINT = 12700;
 	function xfrmOf(el) {
 		if (!el) return null;
@@ -9463,7 +9594,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ext.setAttribute("cx", String(Math.round(box.cx)));
 		ext.setAttribute("cy", String(Math.round(box.cy)));
 	}
-	// src/style.ts
+	// engine/src/style.ts
 	function hexToRgb(hex) {
 		const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
 		if (!m) return null;
@@ -9512,7 +9643,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function bestTextColour(background) {
 		return contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
 	}
-	function rgbToHsl([r, g, b]) {
+	function rgbToHsl$1([r, g, b]) {
 		const rr = r / 255, gg = g / 255, bb = b / 255;
 		const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
 		const l = (max + min) / 2;
@@ -9533,7 +9664,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			l
 		];
 	}
-	function hslToRgb([h, s, l]) {
+	function hslToRgb$1([h, s, l]) {
 		if (s === 0) return [
 			l * 255,
 			l * 255,
@@ -9561,8 +9692,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const val = Number(mod.getAttribute("val") ?? 0) / 1e5;
 			switch (mod.localName) {
 				case "lumMod": {
-					const [h, s, l] = rgbToHsl(out);
-					out = hslToRgb([
+					const [h, s, l] = rgbToHsl$1(out);
+					out = hslToRgb$1([
 						h,
 						s,
 						Math.min(1, l * val)
@@ -9570,8 +9701,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					break;
 				}
 				case "lumOff": {
-					const [h, s, l] = rgbToHsl(out);
-					out = hslToRgb([
+					const [h, s, l] = rgbToHsl$1(out);
+					out = hslToRgb$1([
 						h,
 						s,
 						Math.min(1, Math.max(0, l + val))
@@ -9954,7 +10085,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const pt = (style.sizeHundredths ?? 1800) / 100;
 		return pt >= 18 || style.bold && pt >= 14;
 	}
-	// src/edit.ts
+	// engine/src/edit.ts
 	/** a:rPr must be the first child of a:r, a:fld and a:br. */
 	function ensureRunProps(run) {
 		const existing = kid(run, NS.a, "rPr");
@@ -10059,7 +10190,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		p.appendChild(r);
 		txBody.appendChild(p);
 	}
-	// src/slidecopy.ts
+	// engine/src/slidecopy.ts
 	var relsPathOf = (part) => {
 		const slash = part.lastIndexOf("/");
 		return `${part.slice(0, slash + 1)}_rels/${part.slice(slash + 1)}.rels`;
@@ -10159,7 +10290,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const name of Object.keys(files)) if (keep.has(name)) out[name] = [files[name], { level: 0 }];
 		return zipSync(out);
 	}
-	// src/review-notes.ts
+	// engine/src/review-notes.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
 	var AUTHOR = "EverySlide";
@@ -10266,9 +10397,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var REVIEW_SLIDE_NAME = "Slides to review";
 	/** A "Slides to review" slide this tool added on an earlier run, if the deck still has one. */
 	function existingReviewSlide(pkg) {
-		return pkg.slides.find((slide) => {
-			return path(slide.doc.documentElement, NS.p, "cSld")?.getAttribute("name") === REVIEW_SLIDE_NAME && (slide.doc.documentElement?.textContent ?? "").includes("a comment from EverySlide") || (slide.doc.documentElement?.textContent ?? "").includes("a comment from Accessible Slides");
-		});
+		return pkg.slides.find(isReviewSlide);
+	}
+	/** True for a "Slides to review" slide this tool added on an earlier run. */
+	function isReviewSlide(slide) {
+		const cSld = path(slide.doc.documentElement, NS.p, "cSld");
+		const text = slide.doc.documentElement?.textContent ?? "";
+		return cSld?.getAttribute("name") === REVIEW_SLIDE_NAME && (text.includes("a comment from EverySlide") || text.includes("a comment from Accessible Slides"));
+	}
+	/** Name of the overview slide this tool adds (p:cSld name). */
+	var OVERVIEW_SLIDE_NAME = "In this presentation (EverySlide)";
+	/** True for an overview slide this tool added on an earlier run. */
+	function isOverviewSlide(slide) {
+		return path(slide.doc.documentElement, NS.p, "cSld")?.getAttribute("name") === OVERVIEW_SLIDE_NAME;
+	}
+	/** True for a slide the tool itself wrote (review or overview), which checks leave alone. */
+	function isAddedSlide(slide) {
+		return isReviewSlide(slide) || isOverviewSlide(slide);
 	}
 	/**
 	* Inserts a "Slides to review" slide at the start of the deck and returns 1,
@@ -10279,7 +10424,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* already right. The slide has its own plain background and dark text, so it
 	* always meets contrast whatever the template looks like.
 	*/
-	function addReviewSlide(pkg, slides, settings) {
+	function addReviewSlide(pkg, slides, settings, addedBefore = 0) {
 		const layoutPath = reviewLayout(pkg);
 		const presDoc = pkg.xml("ppt/presentation.xml");
 		const list = path(presDoc?.documentElement, NS.p, "sldIdLst");
@@ -10291,13 +10436,20 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
 		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const newNumbers = reuse ? [...slides] : slides.map((n) => n + 1);
+		const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
 		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${REVIEW_SLIDE_NAME}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from EverySlide.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 		if (reuse) {
 			pkg.putXml(reuse.path, parseXml(xml));
 			return 0;
 		}
+		return insertSlideAtStart(pkg, xml, layoutPath) ? 1 : 0;
+	}
+	/** Adds a new slide (its XML as a string) as the first slide of the deck. */
+	function insertSlideAtStart(pkg, xml, layoutPath) {
+		const presDoc = pkg.xml("ppt/presentation.xml");
+		const list = path(presDoc?.documentElement, NS.p, "sldIdLst");
+		if (!presDoc || !list) return false;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
 		pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative("ppt/slides", layoutPath));
@@ -10316,9 +10468,506 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			sectionIds.insertBefore(entry, sectionIds.firstChild);
 		}
 		pkg.touch("ppt/presentation.xml");
-		return 1;
+		return true;
 	}
-	// src/base64.ts
+	/**
+	* Inserts an "In this presentation" slide at the start listing `entries`
+	* (section names or titles, in the deck's own words and language). Returns 1
+	* when added. `numbered` adds "Slide 1 of N" in the same style as the other
+	* slide numbers. Like the review slide, it has its own plain background and
+	* dark text, so it meets contrast whatever the template.
+	*/
+	function addOverviewSlide(pkg, entries, settings, lang, numbered) {
+		const layoutPath = reviewLayout(pkg);
+		if (!layoutPath) return 0;
+		const width = pkg.slideWidth;
+		const height = pkg.slideHeight;
+		const size = Math.max(24, settings.minimumPointSize) * 100;
+		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr>`;
+		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
+		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
+		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+	}
+	// engine/src/figurative.ts
+	var P = (phrase, plain, pattern) => ({
+		phrase,
+		plain,
+		pattern: pattern ?? phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")
+	});
+	var COMPILED = [
+		P("piece of cake", "easy"),
+		P("a walk in the park", "easy"),
+		P("not rocket science", "not difficult", "(?:not|isn't|is not|it's not) rocket science"),
+		P("raining cats and dogs", "raining heavily"),
+		P("under the weather", "unwell"),
+		P("break the ice", "help people start talking", "break(?:s|ing)?\\s+the\\s+ice"),
+		P("icebreaker", "starter activity", "ice-?\\s?breakers?"),
+		P("hit the ground running", "start quickly and well"),
+		P("hit the nail on the head", "be exactly right"),
+		P("think outside the box", "think in new ways", "(?:think(?:ing)?\\s+)?outside\\s+the\\s+box"),
+		P("low-hanging fruit", "quick, easy wins", "low[-\\s]hanging\\s+fruit"),
+		P("on the same page", "in agreement"),
+		P("ballpark figure", "rough estimate", "ball\\s?park(?:\\s+figures?)?"),
+		P("the big picture", "the overall view", "the\\s+bigger?\\s+picture"),
+		P("deep dive", "detailed look", "deep[-\\s]dives?"),
+		P("drill down", "look in more detail", "drill(?:s|ing)?\\s+down"),
+		P("touch base", "contact", "touch(?:ing)?\\s+base"),
+		P("circle back", "come back to", "circl(?:e|ing)\\s+back"),
+		P("rule of thumb", "general guide"),
+		P("food for thought", "something to think about"),
+		P("in a nutshell", "in short"),
+		P("tip of the iceberg", "a small part of a bigger problem"),
+		P("level playing field", "fair situation"),
+		P("move the goalposts", "change the rules", "mov(?:e|es|ed|ing)\\s+the\\s+goal\\s?posts"),
+		P("back to the drawing board", "start again"),
+		P("can of worms", "set of new problems"),
+		P("the ball is in your court", "it is your decision", "the\\s+ball\\s+is\\s+in\\s+(?:your|their|our|his|her)\\s+court"),
+		P("get the ball rolling", "start", "get(?:ting)?\\s+the\\s+ball\\s+rolling"),
+		P("on the ball", "alert and quick"),
+		P("up in the air", "not decided yet"),
+		P("jump on the bandwagon", "follow a trend", "jump(?:s|ed|ing)?\\s+on\\s+the\\s+bandwagon"),
+		P("kill two birds with one stone", "do two things at once"),
+		P("learn the ropes", "learn how things work", "learn(?:s|ed|t|ing)?\\s+the\\s+ropes"),
+		P("cut corners", "do less than needed", "cut(?:s|ting)?\\s+corners"),
+		P("go the extra mile", "do more than expected", "go(?:es|ing)?\\s+the\\s+extra\\s+mile"),
+		P("pull your socks up", "try harder", "pull\\s+(?:your|their|our|his|her)\\s+socks\\s+up"),
+		P("silver bullet", "simple complete solution", "silver\\s+bullets?"),
+		P("double-edged sword", "something with good and bad effects", "double[-\\s]edged\\s+sword"),
+		P("red tape", "rules and paperwork"),
+		P("red flag", "warning sign", "red\\s+flags?"),
+		P("in the same boat", "in the same situation"),
+		P("barking up the wrong tree", "looking in the wrong place"),
+		P("beat around the bush", "avoid the main point", "beat(?:ing)?\\s+(?:around|about)\\s+the\\s+bush"),
+		P("burn the midnight oil", "work late", "burn(?:ing|t|ed)?\\s+the\\s+midnight\\s+oil"),
+		P("call it a day", "stop for today", "call(?:ing)?\\s+it\\s+a\\s+day"),
+		P("jump the gun", "act too early", "jump(?:s|ed|ing)?\\s+the\\s+gun"),
+		P("miss the boat", "miss the chance", "miss(?:es|ed|ing)?\\s+the\\s+boat"),
+		P("on thin ice", "at risk"),
+		P("out of the woods", "safe now"),
+		P("over the moon", "very happy"),
+		P("the last straw", "the final problem"),
+		P("blessing in disguise", "good thing that first seemed bad"),
+		P("best of both worlds", "the benefits of both"),
+		P("by the skin of your teeth", "only just", "by\\s+the\\s+skin\\s+of\\s+(?:your|my|our|their|his|her)\\s+teeth"),
+		P("costs an arm and a leg", "is very expensive", "cost(?:s|ing)?\\s+an\\s+arm\\s+and\\s+a\\s+leg"),
+		P("once in a blue moon", "rarely"),
+		P("spill the beans", "tell a secret", "spill(?:s|ed|t|ing)?\\s+the\\s+beans"),
+		P("let the cat out of the bag", "tell a secret", "let(?:s|ting)?\\s+the\\s+cat\\s+out\\s+of\\s+the\\s+bag"),
+		P("bite the bullet", "do the hard thing now", "bit(?:e|es|ing)\\s+the\\s+bullet"),
+		P("bite off more than you can chew", "take on too much", "bit(?:e|es|ing)\\s+off\\s+more\\s+than\\s+\\w+\\s+can\\s+chew"),
+		P("storm in a teacup", "fuss about nothing"),
+		P("a different kettle of fish", "a different matter", "different\\s+kettle\\s+of\\s+fish"),
+		P("Bob's your uncle", "and that is it", "bob's\\s+your\\s+uncle"),
+		P("sticky wicket", "difficult situation"),
+		P("the devil is in the detail", "the details matter", "the\\s+devil\\s+is\\s+in\\s+the\\s+details?"),
+		P("sweet spot", "best point", "sweet\\s+spots?"),
+		P("wear many hats", "have many roles", "wear(?:s|ing)?\\s+(?:many|lots\\s+of|several|different)\\s+hats"),
+		P("pick your brains", "ask for your ideas", "pick(?:ing)?\\s+(?:your|my|our|their|his|her|someone's)\\s+brains?"),
+		P("tie up loose ends", "finish the last tasks", "tie\\s+up\\s+(?:the\\s+|any\\s+)?loose\\s+ends"),
+		P("the lion's share", "most", "the\\s+lion'?s\\s+share"),
+		P("sit on the fence", "avoid choosing", "sit(?:s|ting)?\\s+on\\s+the\\s+fence"),
+		P("throw under the bus", "blame unfairly", "thr(?:o|e)w(?:n|s|ing)?\\s+\\w+\\s+under\\s+the\\s+bus"),
+		P("elbow grease", "hard work"),
+		P("rings a bell", "sounds familiar", "ring(?:s)?\\s+a\\s+bell"),
+		P("get to grips with", "learn how to deal with", "get(?:ting)?\\s+to\\s+grips\\s+with"),
+		P("keep an eye on", "watch", "keep(?:ing)?\\s+(?:an|your|a\\s+close)\\s+eye\\s+on"),
+		P("a tall order", "hard to do", "tall\\s+order"),
+		P("the bottom line", "the main point"),
+		P("cutting edge", "newest", "cutting[-\\s]edge"),
+		P("game changer", "big change", "game[-\\s]?changers?"),
+		P("move the needle", "make a real difference", "mov(?:e|es|ing)\\s+the\\s+needle"),
+		P("boil the ocean", "try to do too much", "boil(?:ing)?\\s+the\\s+ocean"),
+		P("skin in the game", "a personal stake"),
+		P("on the back burner", "paused for now"),
+		P("nip it in the bud", "stop it early", "nip(?:ped|ping)?\\s+\\w+\\s+in\\s+the\\s+bud"),
+		P("the elephant in the room", "the obvious problem nobody mentions", "elephant\\s+in\\s+the\\s+room")
+	].map((idiom) => ({
+		idiom,
+		re: new RegExp(`(?<![\\p{L}\\p{N}])${idiom.pattern}(?![\\p{L}\\p{N}])`, "iu")
+	}));
+	/** Idioms found in the text, each listed once, in list order. */
+	function findIdioms(text) {
+		const plain = text.replace(/[‘’ʼ]/g, "'").replace(/\s+/g, " ");
+		return COMPILED.filter(({ re }) => re.test(plain)).map(({ idiom }) => idiom);
+	}
+	// engine/src/checks-calm.ts
+	/** Slides of the original deck, leaving out the review and overview slides this tool writes. */
+	function* ownSlides(ctx) {
+		for (const slide of ctx.slides()) if (!isAddedSlide(slide)) yield slide;
+	}
+	var quote = (text, max = 60) => `“${text.length > max ? `${text.slice(0, max).trimEnd()}…` : text}”`;
+	/** Share of a preset pattern drawn in the foreground colour, roughly. */
+	function patternDensity(prst) {
+		const pct = /^pct(\d+)$/.exec(prst);
+		if (pct) return Number(pct[1]) / 100;
+		if (/^lt/.test(prst)) return .25;
+		if (/^(dk|wd|sol)/.test(prst)) return .5;
+		return .4;
+	}
+	/** The plain colour a pattern looks like from a distance, or null if a colour cannot be worked out. */
+	function patternColour(patt, slide) {
+		const colourOf = (name, fallback) => {
+			const holder = kid(patt, NS.a, name);
+			if (!holder) return fallback;
+			return resolveColour(kids(holder, NS.a)[0], slide);
+		};
+		const fg = colourOf("fgClr", [
+			0,
+			0,
+			0
+		]);
+		const bg = colourOf("bgClr", [
+			255,
+			255,
+			255
+		]);
+		if (!fg || !bg) return null;
+		return blend(fg, patternDensity(patt.getAttribute("prst") ?? ""), bg);
+	}
+	/** Pattern fills in shapes and table cells on the slide itself (backgrounds are handled by plain-backgrounds). */
+	function slidePatterns(slide) {
+		const found = [];
+		for (const shape of shapes(slide.doc)) {
+			const spPr = kid(shape.el, NS.p, "spPr") ?? kid(shape.el, NS.p, "grpSpPr");
+			const own = spPr ? kid(spPr, NS.a, "pattFill") : null;
+			if (own) found.push(own);
+			if (shape.kind === "graphicFrame") for (const tcPr of desc(shape.el, NS.a, "tcPr")) {
+				const cell = kid(tcPr, NS.a, "pattFill");
+				if (cell) found.push(cell);
+			}
+		}
+		return found;
+	}
+	function checkPatternFills(ctx) {
+		for (const slide of ownSlides(ctx)) {
+			const patterns = slidePatterns(slide).map((el) => ({
+				el,
+				colour: patternColour(el, slide)
+			})).filter((p) => p.colour);
+			if (!patterns.length) continue;
+			if (!ctx.report("pattern-fills", slide.number, {
+				count: patterns.length,
+				severity: "suggestion",
+				detail: `${plural(patterns.length, "patterned fill")} (stripes, dots or checks) in shapes or table cells.`
+			})) continue;
+			for (const { el, colour } of patterns) el.parentNode.replaceChild(solidFill(slide.doc, colour), el);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	function rgbToHsl([r, g, b]) {
+		const [rr, gg, bb] = [
+			r / 255,
+			g / 255,
+			b / 255
+		];
+		const max = Math.max(rr, gg, bb);
+		const min = Math.min(rr, gg, bb);
+		const l = (max + min) / 2;
+		if (max === min) return [
+			0,
+			0,
+			l
+		];
+		const d = max - min;
+		const s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		let h = max === rr ? (gg - bb) / d + (gg < bb ? 6 : 0) : max === gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4;
+		h /= 6;
+		return [
+			h,
+			s,
+			l
+		];
+	}
+	function hslToRgb([h, s, l]) {
+		if (s === 0) return [
+			l,
+			l,
+			l
+		].map((v) => Math.round(v * 255));
+		const q = l < .5 ? l * (1 + s) : l + s - l * s;
+		const p = 2 * l - q;
+		const hue = (t) => {
+			if (t < 0) t += 1;
+			if (t > 1) t -= 1;
+			if (t < 1 / 6) return p + (q - p) * 6 * t;
+			if (t < .5) return q;
+			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+			return p;
+		};
+		return [
+			hue(h + 1 / 3),
+			hue(h),
+			hue(h - 1 / 3)
+		].map((v) => Math.round(v * 255));
+	}
+	/** Very bright, saturated colour: the kind the Home Office autism poster advises against. */
+	function isBright(rgb) {
+		const [, s, l] = rgbToHsl(rgb);
+		return s >= .85 && l >= .3 && l <= .7;
+	}
+	/** The same hue, less saturated (to 50%), at the same lightness. */
+	function softened(rgb) {
+		const [h, , l] = rgbToHsl(rgb);
+		return hslToRgb([
+			h,
+			.5,
+			l
+		]);
+	}
+	/** Shapes larger than this share of the slide count as a large area of colour. */
+	var LARGE_AREA = .04;
+	function checkCalmColours(ctx) {
+		const slideArea = ctx.pkg.slideWidth * ctx.pkg.slideHeight;
+		for (const slide of ownSlides(ctx)) {
+			const bright = [];
+			for (const shape of shapes(slide.doc)) {
+				if (shape.kind !== "sp") continue;
+				const spPr = kid(shape.el, NS.p, "spPr");
+				const fill = spPr ? kid(spPr, NS.a, "solidFill") : null;
+				if (!spPr || !fill) continue;
+				const found = fillOf(spPr, slide);
+				if (found?.kind !== "solid" || !isBright(found.rgb)) continue;
+				const box = shapeBox(shape, slide);
+				if (!box || box.cx * box.cy / slideArea < LARGE_AREA) continue;
+				bright.push({
+					spPr,
+					fill,
+					rgb: found.rgb
+				});
+			}
+			const bg = slideBackground(slide).fill;
+			const brightBackground = bg.kind === "solid" && isBright(bg.rgb);
+			if (!bright.length && !brightBackground) continue;
+			const parts = [bright.length ? plural(bright.length, "large shape") : "", brightBackground ? "the background" : ""].filter(Boolean);
+			if (!ctx.report("calm-colours", slide.number, {
+				count: bright.length + (brightBackground ? 1 : 0),
+				severity: "suggestion",
+				detail: `Very bright, saturated colour in ${parts.join(" and ")}. Softer versions of the same colours are used instead.`
+			})) continue;
+			for (const { fill, rgb } of bright) fill.parentNode.replaceChild(solidFill(slide.doc, softened(rgb)), fill);
+			if (brightBackground && bg.kind === "solid") setBackground(slide.doc, softened(bg.rgb));
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	/**
+	* Removes a time node, then any list it leaves empty, working up the tree.
+	* If the whole animation timing ends up empty, it is removed.
+	*/
+	function removeTimeNode(node) {
+		let current = node;
+		for (;;) {
+			const list = current.parentNode;
+			remove(current);
+			if (!list || kids(list).length > 0) return;
+			if (list.localName === "tnLst") {
+				const timing = list.parentNode;
+				if (timing?.localName === "timing") remove(timing);
+				return;
+			}
+			const cTn = list.parentNode;
+			const owner = cTn?.parentNode;
+			if (!cTn || !owner || owner.localName === "timing") {
+				remove(list);
+				return;
+			}
+			current = owner;
+		}
+	}
+	/** Number of videos or sounds that start playing without a click. */
+	function autoplayCount(timing) {
+		let count = 0;
+		for (const cmd of desc(timing, NS.p, "cmd")) {
+			if (!/^playFrom/.test(cmd.getAttribute("cmd") ?? "")) continue;
+			let group = null;
+			for (let node = cmd.parentNode; node && node.localName !== "timing"; node = node.parentNode) {
+				if (node.localName !== "par") continue;
+				const owner = node.parentNode?.parentNode;
+				const type = owner?.localName === "cTn" ? owner.getAttribute("nodeType") : null;
+				if (type === "interactiveSeq") break;
+				if (type === "mainSeq") {
+					group = node;
+					break;
+				}
+			}
+			if (!group) continue;
+			const conds = kids(path(group, NS.p, "cTn", "stCondLst") ?? group, NS.p, "cond");
+			if (!(conds.some((c) => c.getAttribute("delay") === "indefinite") && !conds.some((c) => c.getAttribute("evt") === "onBegin"))) count++;
+		}
+		return count;
+	}
+	function checkSoundEffects(ctx) {
+		for (const slide of ownSlides(ctx)) {
+			const root = slide.doc.documentElement;
+			const transitionSounds = desc(root, NS.p, "sndAc");
+			const counted = transitionSounds.filter((s) => !hasAncestor(s, NS.mc, "Fallback")).length;
+			const timing = kid(root, NS.p, "timing");
+			const animationSounds = timing ? desc(timing, NS.p, "audio").filter((a) => desc(a, NS.p, "sndTgt").length > 0) : [];
+			const autoplay = timing ? autoplayCount(timing) : 0;
+			const sounds = counted + animationSounds.length;
+			if (!sounds && !autoplay) continue;
+			const parts = [counted ? `${plural(counted, "transition sound")}` : "", animationSounds.length ? `${plural(animationSounds.length, "animation sound")}` : ""].filter(Boolean);
+			const detail = [sounds ? `Has ${parts.join(" and ")}.` : "", autoplay ? `${plural(autoplay, "video or sound", "videos or sounds")} ${autoplay === 1 ? "starts" : "start"} playing by ${autoplay === 1 ? "itself" : "themselves"}. In PowerPoint, select it and choose Playback > Start > When Clicked On.` : ""].filter(Boolean).join(" ");
+			if (!ctx.report("sound-effects", slide.number, {
+				count: sounds + autoplay,
+				severity: "suggestion",
+				canFix: sounds > 0,
+				detail
+			})) continue;
+			for (const snd of transitionSounds) remove(snd);
+			for (const audio of animationSounds) removeTimeNode(audio);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	function hasAncestor(el, ns, local) {
+		for (let node = el.parentNode; node; node = node.parentNode) if (node.namespaceURI === ns && node.localName === local) return true;
+		return false;
+	}
+	/** Splits text into sentences at ., ! or ? followed by a space. */
+	function sentences(text) {
+		return text.replace(/\s+/g, " ").split(/(?<=[.!?…])["”’)\]]*\s+/u).map((s) => s.trim()).filter(Boolean);
+	}
+	/** The slide's paragraphs, leaving out footers and the slide number this tool adds. */
+	function slideParagraphs$1(slide) {
+		return textBodies(slide.doc).filter(({ shape }) => shape.role !== "footer" && !isAddedSlideNumber(shape.name)).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean);
+	}
+	function checkLongSentences(ctx) {
+		const limit = ctx.settings.longSentenceWords;
+		for (const slide of ownSlides(ctx)) {
+			const long = slideParagraphs$1(slide).flatMap(sentences).filter((s) => !/^(https?:\/\/|www\.)\S+$/i.test(s) && wordCount(s) > limit);
+			if (!long.length) continue;
+			const examples = long.slice(0, 2).map((s) => quote(s.split(/\s+/).slice(0, 8).join(" ") + "…", 70)).join(", ");
+			ctx.report("long-sentences", slide.number, {
+				count: long.length,
+				severity: "suggestion",
+				canFix: false,
+				detail: `${plural(long.length, "sentence")} of more than ${limit} words, starting ${examples}. Consider splitting ${long.length === 1 ? "it" : "them"} into shorter sentences or bullet points.`
+			});
+		}
+	}
+	function checkFigurativeLanguage(ctx) {
+		for (const slide of ownSlides(ctx)) {
+			const found = findIdioms(slideParagraphs$1(slide).join("\n"));
+			if (!found.length) continue;
+			ctx.report("figurative-language", slide.number, {
+				count: found.length,
+				severity: "suggestion",
+				canFix: false,
+				detail: `May be read literally: ${found.slice(0, 4).map((i) => `“${i.phrase}” (plainer: “${i.plain}”)`).join(", ")}${found.length > 4 ? ` and ${found.length - 4} more` : ""}.`
+			});
+		}
+	}
+	function ownXfrm(shape) {
+		return kid(kid(shape.el, NS.p, "spPr"), NS.a, "xfrm");
+	}
+	function boxFromXfrm(xfrm) {
+		const off = xfrm ? kid(xfrm, NS.a, "off") : null;
+		const ext = xfrm ? kid(xfrm, NS.a, "ext") : null;
+		if (!off || !ext) return null;
+		return {
+			x: Number(off.getAttribute("x") ?? 0),
+			y: Number(off.getAttribute("y") ?? 0),
+			cx: Number(ext.getAttribute("cx") ?? 0),
+			cy: Number(ext.getAttribute("cy") ?? 0)
+		};
+	}
+	var overlap = (a, b) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
+	/**
+	* Titles moved away from where the slide's layout puts them. The title goes
+	* back to the layout's position (its own position is removed, so it inherits
+	* the layout's) only when that box is about as big as the current one and
+	* nothing else on the slide is in the way. Otherwise the slide is listed.
+	*/
+	function checkConsistentLayout(ctx) {
+		const { slideWidth: w, slideHeight: h } = ctx.pkg;
+		for (const slide of ownSlides(ctx)) {
+			const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title" && s.placeholder);
+			if (!title?.placeholder) continue;
+			const xfrm = ownXfrm(title);
+			const own = boxFromXfrm(xfrm);
+			if (!own || own.y < 0) continue;
+			if (!shapeText(title.el).trim()) continue;
+			const reference = shapeBox({
+				...title,
+				el: stripped(title.el)
+			}, slide);
+			if (!reference) continue;
+			if (!(Math.abs(own.x - reference.x) > .05 * w || Math.abs(own.y - reference.y) > .05 * h)) continue;
+			const others = shapes(slide.doc, { intoGroups: false }).filter((s) => s.el !== title.el && s.role !== "footer" && s.cNvPr?.getAttribute("hidden") !== "1").map((s) => shapeBox(s, slide)).filter((b) => !!b);
+			const safe = reference.cx >= own.cx * .9 && reference.cy >= own.cy * .9 && !others.some((b) => overlap(b, reference));
+			if (ctx.report("consistent-layout", slide.number, {
+				count: 1,
+				severity: "suggestion",
+				canFix: safe,
+				detail: safe ? "The title is moved away from where the template puts it on other slides. It is moved back." : "The title is moved away from where the template puts it on other slides, but moving it back would cover other content or leave too little room. Check the slide, and in PowerPoint use Home > Reset if it suits."
+			}) && xfrm) {
+				remove(xfrm);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	/** A copy of the shape without its own position, so shapeBox reports the layout's. */
+	function stripped(el) {
+		const copy = el.cloneNode(true);
+		const xfrm = kid(kid(copy, NS.p, "spPr"), NS.a, "xfrm");
+		if (xfrm) remove(xfrm);
+		return copy;
+	}
+	var GENERIC_SECTION = /^(default|untitled)\s+section$/i;
+	function titleOf(slide) {
+		const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
+		return title ? shapeText(title.el).replace(/\s+/g, " ").trim() : "";
+	}
+	/**
+	* True for a section header slide: one whose layout is PowerPoint's Section
+	* Header, or a template layout named as a section, divider or chapter slide
+	* (as many university and company templates are).
+	*/
+	function isSectionSlide(slide) {
+		const root = slide.layout?.documentElement;
+		if (root?.getAttribute("type") === "secHead") return true;
+		const name = path(root, NS.p, "cSld")?.getAttribute("name") ?? "";
+		return /\b(section|divider|chapter)\b/i.test(name);
+	}
+	/** The first line of text on the slide, for slides whose heading is not in a title placeholder. */
+	function firstLine(slide) {
+		return slideParagraphs$1(slide)[0]?.split("\n")[0]?.trim() ?? "";
+	}
+	/**
+	* What an overview slide would list: the deck's sections, else the titles of
+	* its section header slides, else (for a short deck) its slide titles. Returns
+	* null, with a reason, when there is no clear outline to list.
+	*/
+	function planOverview(ctx) {
+		const slides = ctx.pkg.slides.filter((s) => !isAddedSlide(s));
+		const pres = ctx.presentation;
+		let entries = pres ? desc(pres, NS.p14, "section").filter((s) => (kid(s, NS.p14, "sldIdLst") ? kids(kid(s, NS.p14, "sldIdLst")).length : 0) > 0).map((s) => (s.getAttribute("name") ?? "").trim()).filter((n) => n && !GENERIC_SECTION.test(n)) : [];
+		if (entries.length < 2) entries = slides.filter(isSectionSlide).map((s) => titleOf(s) || firstLine(s)).filter(Boolean);
+		if (entries.length < 2 && slides.length <= 9) entries = slides.filter((s, i) => !(i === 0 && ["title", "ctrTitle"].includes(s.layout?.documentElement?.getAttribute("type") ?? "title"))).map(titleOf).filter(Boolean);
+		entries = [...new Set(entries.filter((e) => !/^slide \d+$/i.test(e)))];
+		if (entries.length < 2) return { reason: "The deck has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again." };
+		if (entries.length > 8) return { reason: `The deck has ${entries.length} sections, more than fit on one slide (8). Consider grouping them, or add an overview slide yourself.` };
+		return { entries };
+	}
+	function checkOverviewSlide(ctx) {
+		if (ctx.pkg.slides.some(isOverviewSlide)) return;
+		const plan = planOverview(ctx);
+		if ("reason" in plan) {
+			ctx.report("overview-slide", 0, {
+				count: 1,
+				severity: "suggestion",
+				canFix: false,
+				detail: plan.reason
+			});
+			return;
+		}
+		if (ctx.report("overview-slide", 0, {
+			count: 1,
+			severity: "suggestion",
+			detail: `Adds an “In this presentation” slide at the start, listing ${plan.entries.map((e) => quote(e, 40)).join(", ")}.`
+		})) ctx.overview = plan.entries;
+	}
+	// engine/src/base64.ts
 	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
 	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
@@ -10355,7 +11004,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	// src/checks-text.ts
+	// engine/src/checks-text.ts
 	function slideRuns(slide, filter = () => true) {
 		const out = [];
 		for (const { body, shape } of textBodies(slide.doc)) {
@@ -11048,7 +11697,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return flagged;
 	}
-	// src/checks-slide.ts
+	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.slides()) {
 			const timed = desc(slide.doc, NS.p, "transition").filter((t) => t.getAttribute("advTm"));
@@ -11222,6 +11871,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
+		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
 		for (const slide of ctx.slides()) {
 			const shape = titleShape(slide);
 			const current = shape ? shapeText(shape.el).replace(/\n/g, " ").trim() : "";
@@ -11241,7 +11891,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				}
 			}
 			if (!problem) continue;
-			const text = decision?.text?.trim() || suggestion;
+			let text = decision?.text?.trim() || suggestion;
+			if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
+			else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
 			if (!ctx.report("slide-titles", slide.number, {
 				count: 1,
 				severity: "fail",
@@ -11255,6 +11907,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			} else insertHiddenTitle(ctx, slide, text);
 			ctx.pkg.touch(slide.path);
 		}
+	}
+	/**
+	* The title, or "Title (2)", "Title (3)" and so on if a slide before this one
+	* already uses it (or another slide's current title). Records the result.
+	*/
+	function uniqueTitle(text, seen, taken) {
+		const base = text.replace(/ \(\d+\)$/, "");
+		let candidate = text;
+		for (let n = 2; seen.has(normalise(candidate)) || taken.has(normalise(candidate)); n++) candidate = `${base} (${n})`;
+		seen.set(normalise(candidate), 1);
+		return candidate;
 	}
 	function insertHiddenTitle(ctx, slide, text) {
 		const tree = spTree(slide.doc);
@@ -11551,21 +12214,44 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return false;
 	}
+	/**
+	* Objects a reader has to take in: text boxes with text, filled shapes,
+	* pictures, charts, tables and groups (a group counts once). Titles, footers,
+	* slide numbers, lines and hidden shapes are not counted.
+	*/
+	function objectCount(slide) {
+		let count = 0;
+		for (const shape of shapes(slide.doc, { intoGroups: false })) {
+			if (shape.role === "title" || shape.role === "footer" || shape.kind === "cxnSp") continue;
+			if (shape.cNvPr?.getAttribute("hidden") === "1") continue;
+			if (shape.kind === "sp") {
+				const hasText = !!shapeText(shape.el).trim();
+				const fill = kid(kid(shape.el, NS.p, "spPr"), NS.a, "noFill") ? null : fillOf(kid(shape.el, NS.p, "spPr"), slide) ?? (path(shape.el, NS.p, "style", "fillRef") ? "themed" : null);
+				if (!hasText && (!fill || typeof fill === "object" && fill.kind === "none")) continue;
+			}
+			count++;
+		}
+		return count;
+	}
 	function checkBusySlides(ctx) {
 		const limit = ctx.settings.busySlideWords;
+		const objectLimit = ctx.settings.busySlideObjects;
 		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide)) continue;
 			let words = 0;
 			for (const shape of shapes(slide.doc)) {
 				if (shape.role === "title" || shape.role === "footer") continue;
 				if (shape.kind === "sp") words += wordCount(shapeText(shape.el));
 				if (shape.kind === "graphicFrame") words += wordCount(desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" "));
 			}
-			if (words <= limit) continue;
+			const objects = objectCount(slide);
+			if (words <= limit && objects <= objectLimit) continue;
+			const parts = [words > limit ? `${words} words, more than ${limit}` : "", objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ""].filter(Boolean);
 			ctx.report("busy-slides", slide.number, {
 				count: 1,
 				severity: "suggestion",
 				canFix: false,
-				detail: `${words} words, more than ${limit}. Consider splitting this slide.`
+				detail: `${parts.join("; ")}. Consider splitting this slide.`
 			});
 		}
 	}
@@ -11580,13 +12266,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return desc(slide.doc, NS.a, "fld").some((f) => f.getAttribute("type") === "slidenum");
 	}
 	function checkSlideNumbers(ctx) {
-		const total = ctx.pkg.slides.length;
+		const reviewSlides = ctx.pkg.slides.filter(isReviewSlide).length;
+		const shift = ctx.overview ? 1 : 0;
+		const total = ctx.pkg.slides.length - reviewSlides + shift;
 		for (const slide of ctx.slides()) {
-			if (showsSlideNumber(slide)) continue;
+			if (isReviewSlide(slide) || showsSlideNumber(slide)) continue;
+			const shown = slide.number - reviewSlides + shift;
 			if (!ctx.report("slide-numbers", slide.number, {
 				count: 1,
 				severity: "suggestion",
-				detail: `Adds “Slide ${slide.number} of ${total}”.`
+				detail: `Adds “Slide ${shown} of ${total}”.`
 			})) continue;
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
@@ -11598,7 +12287,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
 			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
 			const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${ctx.enabled("dyslexia-font") ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : ""}</a:rPr>`;
-			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr}<a:t>Slide ${slide.number} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr}<a:t>Slide ${shown} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
 			const el = slide.doc.importNode(parseFragment(xml), true);
 			for (const props of desc(el, NS.a, "rPr")) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, "solidFill"));
 			tree.appendChild(el);
@@ -11666,7 +12355,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		"tailEnd",
 		"extLst"
 	];
-	// src/index.ts
+	// engine/src/index.ts
 	var VERSION = "0.1.0";
 	/**
 	* Order matters: timing before motion (so 2.2.2 is reported even when motion
@@ -11676,7 +12365,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var PIPELINE = [
 		checkTiming,
 		checkMotion,
+		checkSoundEffects,
 		checkPlainBackgrounds,
+		checkPatternFills,
+		checkCalmColours,
 		checkSoftBackground,
 		checkFont,
 		checkCapitals,
@@ -11687,12 +12379,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		checkLineSpacing,
 		checkTextSize,
 		checkTitles,
+		checkConsistentLayout,
 		checkReadingOrder,
 		checkAltText,
 		checkLinkText,
 		checkCharts,
 		checkMedia,
 		checkBusySlides,
+		checkLongSentences,
+		checkFigurativeLanguage,
+		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,
 		checkTextContrast,
@@ -11756,7 +12452,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ctx.pass = "Final layout";
 		const commented = keepTextOnSlide(ctx, before);
 		pkg.saveAsPresentation();
-		const slidesAddedAtStart = commented.length ? addReviewSlide(pkg, commented, ctx.settings) : 0;
+		const numbered = ctx.items.some((i) => i.checkId === "slide-numbers" && (i.status === "fixed" || i.status === "needs-review"));
+		const reviewSlides = pkg.slides.filter(isReviewSlide).length;
+		const overviewAdded = ctx.overview && pkg.slides[0] ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || "en-GB", numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null) : 0;
+		const slidesAddedAtStart = overviewAdded + (commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0);
 		const output = pkg.save();
 		const items = ctx.items;
 		const reportHtml = buildReport({

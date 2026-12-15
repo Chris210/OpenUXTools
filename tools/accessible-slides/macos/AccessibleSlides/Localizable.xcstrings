@@ -11205,6 +11205,220 @@
         }
       }
     },
+    "ADHD" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHS"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ΔΕΠΥ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PHDA"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДВГ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "DEHB"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДУГ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        }
+      }
+    },
     "After" : {
       "localizations" : {
         "ar" : {
@@ -15072,6 +15286,220 @@
     "Applying fixes and preparing your copy" : {
 
     },
+    "Autistic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مصابون بالتوحد"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistes"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisté"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awtistig"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autister"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistisch"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτιστικοί"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistes"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אוטיסטים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटिस्टिक"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisták"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistik"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistici"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉スペクトラム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자폐인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autister"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistisch"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osoby autystyczne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autistas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autiști"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутичные люди"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisti"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avtisti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autister"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ผู้มีภาวะออทิสติก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otizmli"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутисти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Người tự kỷ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "孤独症人士"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉症者"
+          }
+        }
+      }
+    },
     "Automatic" : {
       "localizations" : {
         "ar" : {
@@ -18100,6 +18528,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "分享之前"
+          }
+        }
+      }
+    },
+    "Busy slide threshold: %lld objects" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حد الشريحة المزدحمة: %lld عنصرًا"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llindar de diapositiva carregada: %lld objectes"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práh přeplněného snímku: %lld objektů"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trothwy sleid brysur: %lld gwrthrych"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grænse for overfyldte dias: %lld objekter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grenze für volle Folien: %lld Objekte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όριο φορτωμένης διαφάνειας: %lld αντικείμενα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umbral de diapositiva recargada: %lld objetos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Täyden dian raja: %lld objektia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seuil de diapositive chargée : %lld objets"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "סף שקופית עמוסה: %lld אובייקטים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "भरी हुई स्लाइड की सीमा: %lld ऑब्जेक्ट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag pretrpanog slajda: %lld objekata"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zsúfolt dia küszöbe: %lld objektum"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Batas slide padat: %lld objek"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soglia diapositiva affollata: %lld oggetti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "混み合ったスライドのしきい値：%lld 個のオブジェクト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "복잡한 슬라이드 기준: 개체 %lld개"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Had slaid sesak: %lld objek"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grense for fulle lysbilder: %lld objekter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drempel voor volle dia: %lld objecten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Próg przeładowanego slajdu: %lld obiektów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite de slide carregado: %lld objetos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite de diapositivo sobrecarregado: %lld objetos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag diapozitiv aglomerat: %lld obiecte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Порог перегруженного слайда: %lld объектов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prah preplneného snímku: %lld objektov"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag natrpanega diapozitiva: %lld predmetov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gräns för fulla bilder: %lld objekt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เกณฑ์สไลด์ที่แน่นเกินไป: %lld วัตถุ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalabalık slayt eşiği: %lld nesne"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поріг перевантаженого слайда: %lld об’єктів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ngưỡng trang chiếu dày đặc: %lld đối tượng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "拥挤幻灯片阈值：%lld 个对象"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "擁擠投影片門檻：%lld 個物件"
           }
         }
       }
@@ -26696,6 +27338,220 @@
         }
       }
     },
+    "Dyslexic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مصابون بعسر القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislèxics"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslektici"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslecsig"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ordblinde"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legasthen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δυσλεκτικοί"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disléxicos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lukihäiriöiset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexiques"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "דיסלקטים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डिस्लेक्सिक"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksičari"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diszlexiások"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislessici"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ディスレクシア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "난독증"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslektikere"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslectisch"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osoby z dysleksją"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disléxicos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disléxicos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexici"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Люди с дислексией"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslektici"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksiki"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslektiker"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ผู้มีภาวะดิสเล็กเซีย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksik"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Люди з дислексією"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Người khó đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "阅读障碍人士"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "閱讀障礙者"
+          }
+        }
+      }
+    },
     "Editable in Keynote. Made by Keynote from the fixed PowerPoint file. Some animations, effects and reading order may change, so check it before you share it." : {
       "localizations" : {
         "ar" : {
@@ -32057,6 +32913,434 @@
         }
       }
     },
+    "Flag sentences over %lld words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعليم الجمل التي تتجاوز %lld كلمة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar les frases de més de %lld paraules"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označit věty s více než %lld slovy"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodi brawddegau dros %lld gair"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marker sætninger med mere end %lld ord"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sätze mit mehr als %lld Wörtern markieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επισήμανση προτάσεων με πάνω από %lld λέξεις"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar frases de más de %lld palabras"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merkitse yli %lld sanan virkkeet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signaler les phrases de plus de %lld mots"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "סימון משפטים עם יותר מ־%lld מילים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld से अधिक शब्दों वाले वाक्य चिह्नित करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi rečenice s više od %lld riječi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld szónál hosszabb mondatok jelölése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandai kalimat lebih dari %lld kata"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnala le frasi con più di %lld parole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 語を超える文を示す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld단어를 넘는 문장 표시"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandakan ayat melebihi %lld perkataan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merk setninger med mer enn %lld ord"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zinnen met meer dan %lld woorden markeren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oznacz zdania dłuższe niż %lld słów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sinalizar frases com mais de %lld palavras"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assinalar frases com mais de %lld palavras"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marchează propozițiile cu peste %lld cuvinte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отмечать предложения длиннее %lld слов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označiť vety s viac ako %lld slovami"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi stavke z več kot %lld besedami"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markera meningar med fler än %lld ord"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำเครื่องหมายประโยคที่ยาวเกิน %lld คำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld kelimeden uzun cümleleri işaretle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Позначати речення, довші за %lld слів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đánh dấu câu dài hơn %lld từ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "标记超过 %lld 个词的句子"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "標示超過 %lld 個字詞的句子"
+          }
+        }
+      }
+    },
+    "Flag slides over %lld objects" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعليم الشرائح التي تتجاوز %lld عنصرًا"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar les diapositives de més de %lld objectes"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označit snímky s více než %lld objekty"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodi sleidiau dros %lld gwrthrych"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marker dias med mere end %lld objekter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folien mit mehr als %lld Objekten markieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επισήμανση διαφανειών με πάνω από %lld αντικείμενα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar diapositivas con más de %lld objetos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merkitse diat, joissa on yli %lld objektia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signaler les diapositives de plus de %lld objets"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "סימון שקופיות עם יותר מ־%lld אובייקטים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld से अधिक ऑब्जेक्ट वाली स्लाइड चिह्नित करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi slajdove s više od %lld objekata"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld objektumnál többet tartalmazó diák jelölése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandai slide dengan lebih dari %lld objek"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnala le diapositive con più di %lld oggetti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 個を超えるオブジェクトがあるスライドを示す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "개체가 %lld개를 넘는 슬라이드 표시"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandakan slaid melebihi %lld objek"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merk lysbilder med mer enn %lld objekter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dia’s met meer dan %lld objecten markeren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oznacz slajdy z ponad %lld obiektami"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sinalizar slides com mais de %lld objetos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assinalar diapositivos com mais de %lld objetos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marchează diapozitivele cu peste %lld obiecte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отмечать слайды, где больше %lld объектов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označiť snímky s viac ako %lld objektmi"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi diapozitive z več kot %lld predmeti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markera bilder med fler än %lld objekt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำเครื่องหมายสไลด์ที่มีวัตถุเกิน %lld ชิ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld nesneden fazlasını içeren slaytları işaretle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Позначати слайди, де понад %lld об’єктів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đánh dấu trang chiếu có hơn %lld đối tượng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "标记对象超过 %lld 个的幻灯片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "標示物件超過 %lld 個的投影片"
+          }
+        }
+      }
+    },
     "Flag slides over %lld words" : {
       "localizations" : {
         "ar" : {
@@ -32481,6 +33765,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "僅標示"
+          }
+        }
+      }
+    },
+    "Flags slides with more than %lld words or more than %lld objects (text boxes, pictures, charts, tables) so you can decide where to split them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعلّم الشرائح التي تتجاوز %1$lld كلمة أو %2$lld عنصرًا (مربعات نص وصور ومخططات وجداول) لتقرر أين تقسمها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca les diapositives de més de %1$lld paraules o %2$lld objectes (quadres de text, imatges, gràfics, taules) perquè decideixis on dividir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označí snímky s více než %1$lld slovy nebo %2$lld objekty (textová pole, obrázky, grafy, tabulky), abyste mohli rozhodnout, kde je rozdělit."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn nodi sleidiau â mwy na %1$lld gair neu fwy na %2$lld gwrthrych (blychau testun, lluniau, siartiau, tablau) er mwyn i chi benderfynu ble i’w rhannu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markerer dias med mere end %1$lld ord eller %2$lld objekter (tekstfelter, billeder, diagrammer, tabeller), så du kan beslutte, hvor de skal deles."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markiert Folien mit mehr als %1$lld Wörtern oder %2$lld Objekten (Textfelder, Bilder, Diagramme, Tabellen), damit Sie entscheiden können, wo Sie sie teilen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επισημαίνει διαφάνειες με πάνω από %1$lld λέξεις ή %2$lld αντικείμενα (πλαίσια κειμένου, εικόνες, γραφήματα, πίνακες) για να αποφασίσετε πού θα τις χωρίσετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca las diapositivas con más de %1$lld palabras o %2$lld objetos (cuadros de texto, imágenes, gráficos, tablas) para que decidas dónde dividirlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merkitsee diat, joissa on yli %1$lld sanaa tai yli %2$lld objektia (tekstiruudut, kuvat, kaaviot, taulukot), jotta voit päättää, mistä jakaa ne."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signale les diapositives de plus de %1$lld mots ou %2$lld objets (zones de texte, images, graphiques, tableaux) pour que vous décidiez où les couper."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מסמן שקופיות עם יותר מ־%1$lld מילים או %2$lld אובייקטים (תיבות טקסט, תמונות, תרשימים, טבלאות) כדי שתחליטו היכן לפצל אותן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld से अधिक शब्दों या %2$lld से अधिक ऑब्जेक्ट (टेक्स्ट बॉक्स, चित्र, चार्ट, तालिकाएँ) वाली स्लाइड चिह्नित करता है ताकि आप तय कर सकें कि उन्हें कहाँ बाँटना है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označava slajdove s više od %1$lld riječi ili %2$lld objekata (tekstni okviri, slike, grafikoni, tablice) kako biste odlučili gdje ih podijeliti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelöli a %1$lld szónál vagy %2$lld objektumnál (szövegdobozok, képek, diagramok, táblázatok) többet tartalmazó diákat, hogy eldönthesse, hol ossza fel őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menandai slide dengan lebih dari %1$lld kata atau %2$lld objek (kotak teks, gambar, bagan, tabel) agar Anda dapat memutuskan di mana memecahnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnala le diapositive con più di %1$lld parole o %2$lld oggetti (caselle di testo, immagini, grafici, tabelle), così puoi decidere dove dividerle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld 語または %2$lld 個のオブジェクト（テキストボックス、画像、グラフ、表）を超えるスライドを示すので、どこで分けるか決められます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld단어 또는 개체 %2$lld개(텍스트 상자, 그림, 차트, 표)를 넘는 슬라이드를 표시하므로 어디서 나눌지 정할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menandakan slaid melebihi %1$lld perkataan atau %2$lld objek (kotak teks, gambar, carta, jadual) supaya anda boleh memutuskan di mana untuk memecahkannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merker lysbilder med mer enn %1$lld ord eller %2$lld objekter (tekstbokser, bilder, diagrammer, tabeller), slik at du kan bestemme hvor de skal deles."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markeert dia’s met meer dan %1$lld woorden of %2$lld objecten (tekstvakken, afbeeldingen, grafieken, tabellen), zodat je kunt bepalen waar je ze splitst."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oznacza slajdy z ponad %1$lld słowami lub %2$lld obiektami (pola tekstowe, obrazy, wykresy, tabele), aby można było zdecydować, gdzie je podzielić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sinaliza slides com mais de %1$lld palavras ou %2$lld objetos (caixas de texto, imagens, gráficos, tabelas) para você decidir onde dividi-los."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assinala diapositivos com mais de %1$lld palavras ou %2$lld objetos (caixas de texto, imagens, gráficos, tabelas) para decidir onde os dividir."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marchează diapozitivele cu peste %1$lld cuvinte sau %2$lld obiecte (casete text, imagini, diagrame, tabele), ca să decizi unde să le împarți."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отмечает слайды, где больше %1$lld слов или %2$lld объектов (текстовые поля, изображения, диаграммы, таблицы), чтобы вы решили, где их разделить."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označí snímky s viac ako %1$lld slovami alebo %2$lld objektmi (textové polia, obrázky, grafy, tabuľky), aby ste rozhodli, kde ich rozdeliť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi diapozitive z več kot %1$lld besedami ali %2$lld predmeti (polja z besedilom, slike, grafikoni, tabele), da se odločite, kje jih razdeliti."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markerar bilder med fler än %1$lld ord eller %2$lld objekt (textrutor, bilder, diagram, tabeller) så att du kan bestämma var de ska delas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำเครื่องหมายสไลด์ที่มีเกิน %1$lld คำ หรือเกิน %2$lld วัตถุ (กล่องข้อความ รูปภาพ แผนภูมิ ตาราง) เพื่อให้คุณตัดสินใจว่าจะแบ่งตรงไหน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld kelimeden veya %2$lld nesneden (metin kutuları, resimler, grafikler, tablolar) fazlasını içeren slaytları, nereden böleceğinize karar verebilmeniz için işaretler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Позначає слайди, де понад %1$lld слів або %2$lld об’єктів (текстові поля, зображення, діаграми, таблиці), щоб ви вирішили, де їх розділити."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đánh dấu trang chiếu có hơn %1$lld từ hoặc hơn %2$lld đối tượng (hộp văn bản, hình ảnh, biểu đồ, bảng) để bạn quyết định tách ở đâu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "标记超过 %1$lld 个词或 %2$lld 个对象（文本框、图片、图表、表格）的幻灯片，方便你决定在哪里拆分。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "標示超過 %1$lld 個字詞或 %2$lld 個物件（文字方塊、圖片、圖表、表格）的投影片，方便你決定在哪裡拆分。"
           }
         }
       }
@@ -35055,6 +36553,434 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "輔助說明與資料來源"
+          }
+        }
+      }
+    },
+    "Helps:" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يساعد:"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomáhá:"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn helpu:"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjælper:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hilft:"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Βοηθά:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayuda a:"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auttaa:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aide :"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "עוזר ל:"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मदद करता है:"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaže:"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segít:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membantu:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aiuta:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "役立つ対象:"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "도움 대상:"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membantu:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjelper:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helpt:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaga:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda:"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajută:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Помогает:"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomáha:"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaga:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjälper:"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ช่วย:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yardımcı olur:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Допомагає:"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hỗ trợ:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适合："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "適合："
+          }
+        }
+      }
+    },
+    "Helps: %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يساعد: %@"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda: %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomáhá: %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn helpu: %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjælper: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hilft: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Βοηθά: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayuda a: %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auttaa: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aide : %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "עוזר ל: %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मदद करता है: %@"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaže: %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segít: %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membantu: %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aiuta: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "役立つ対象: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "도움 대상: %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membantu: %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjelper: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helpt: %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaga: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuda: %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajută: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Помогает: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomáha: %@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomaga: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hjälper: %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ช่วย: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yardımcı olur: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Допомагає: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hỗ trợ: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适合：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "適合：%@"
           }
         }
       }
@@ -41313,6 +43239,220 @@
         }
       }
     },
+    "Lists sentences of more than %lld words so you can split them. Wording is never changed automatically." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسرد الجمل التي تتجاوز %lld كلمة لتتمكن من تقسيمها. لا تتغير الصياغة تلقائيًا أبدًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les frases de més de %lld paraules perquè les puguis dividir. El text no es canvia mai automàticament."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše věty s více než %lld slovy, abyste je mohli rozdělit. Znění se nikdy nemění automaticky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru brawddegau dros %lld gair er mwyn i chi eu rhannu. Ni chaiff y geiriad byth ei newid yn awtomatig."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser sætninger med mere end %lld ord, så du kan dele dem op. Ordlyden ændres aldrig automatisk."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Sätze mit mehr als %lld Wörtern auf, damit Sie sie teilen können. Der Wortlaut wird nie automatisch geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει προτάσεις με πάνω από %lld λέξεις για να τις χωρίσετε. Η διατύπωση δεν αλλάζει ποτέ αυτόματα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las frases de más de %lld palabras para que puedas dividirlas. El texto nunca se cambia automáticamente."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee yli %lld sanan virkkeet, jotta voit jakaa ne. Sanamuotoa ei koskaan muuteta automaattisesti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les phrases de plus de %lld mots pour que vous puissiez les couper. Le texte n’est jamais modifié automatiquement."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג משפטים עם יותר מ־%lld מילים כדי שתוכלו לפצל אותם. הניסוח אף פעם לא משתנה אוטומטית."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld से अधिक शब्दों वाले वाक्यों की सूची देता है ताकि आप उन्हें बाँट सकें। शब्दों को कभी अपने आप नहीं बदला जाता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi rečenice s više od %lld riječi kako biste ih mogli podijeliti. Tekst se nikad ne mijenja automatski."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja a %lld szónál hosszabb mondatokat, hogy feloszthassa őket. A szöveg sosem változik automatikusan."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan kalimat lebih dari %lld kata agar Anda dapat memecahnya. Kata-kata tidak pernah diubah secara otomatis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le frasi con più di %lld parole, così puoi dividerle. Il testo non viene mai modificato automaticamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 語を超える文を一覧表示するので、分けることができます。文言が自動で変更されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld단어를 넘는 문장을 나열하므로 나눌 수 있습니다. 문구는 절대 자동으로 바뀌지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan ayat melebihi %lld perkataan supaya anda boleh memecahkannya. Perkataan tidak sekali-kali diubah secara automatik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser setninger med mer enn %lld ord, slik at du kan dele dem opp. Ordlyden endres aldri automatisk."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont zinnen met meer dan %lld woorden, zodat je ze kunt opsplitsen. De tekst wordt nooit automatisch gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wyświetla zdania dłuższe niż %lld słów, aby można je było podzielić. Treść nigdy nie jest zmieniana automatycznie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista frases com mais de %lld palavras para você dividi-las. O texto nunca é alterado automaticamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as frases com mais de %lld palavras para as poder dividir. O texto nunca é alterado automaticamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează propozițiile cu peste %lld cuvinte, ca să le poți împărți. Textul nu este schimbat niciodată automat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Показывает предложения длиннее %lld слов, чтобы вы могли их разделить. Текст никогда не меняется автоматически."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše vety s viac ako %lld slovami, aby ste ich mohli rozdeliť. Znenie sa nikdy nemení automaticky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede stavke z več kot %lld besedami, da jih lahko razdelite. Besedilo se nikoli ne spremeni samodejno."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar meningar med fler än %lld ord så att du kan dela upp dem. Formuleringen ändras aldrig automatiskt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการประโยคที่ยาวเกิน %lld คำเพื่อให้คุณแบ่งได้ ข้อความจะไม่ถูกเปลี่ยนโดยอัตโนมัติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld kelimeden uzun cümleleri bölebilmeniz için listeler. İfadeler hiçbir zaman otomatik değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Показує речення, довші за %lld слів, щоб ви могли їх розділити. Текст ніколи не змінюється автоматично."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các câu dài hơn %lld từ để bạn tách chúng. Câu chữ không bao giờ bị tự động thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出超过 %lld 个词的句子，方便你拆分。措辞绝不会被自动更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出超過 %lld 個字詞的句子，方便你拆分。措辭絕不會被自動更改。"
+          }
+        }
+      }
+    },
     "Load from File…" : {
       "localizations" : {
         "ar" : {
@@ -41523,6 +43663,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "從檔案載入⋯"
+          }
+        }
+      }
+    },
+    "Long sentence threshold: %lld words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حد الجملة الطويلة: %lld كلمة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llindar de frase llarga: %lld paraules"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práh dlouhé věty: %lld slov"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trothwy brawddeg hir: %lld gair"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grænse for lange sætninger: %lld ord"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grenze für lange Sätze: %lld Wörter"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όριο μεγάλης πρότασης: %lld λέξεις"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umbral de frase larga: %lld palabras"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pitkän virkkeen raja: %lld sanaa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seuil de phrase longue : %lld mots"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "סף משפט ארוך: %lld מילים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लंबे वाक्य की सीमा: %lld शब्द"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag duge rečenice: %lld riječi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hosszú mondat küszöbe: %lld szó"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Batas kalimat panjang: %lld kata"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soglia frase lunga: %lld parole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "長い文のしきい値：%lld 語"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "긴 문장 기준: %lld단어"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Had ayat panjang: %lld perkataan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grense for lange setninger: %lld ord"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drempel voor lange zin: %lld woorden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Próg długiego zdania: %lld słów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite de frase longa: %lld palavras"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite de frase longa: %lld palavras"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag propoziție lungă: %lld cuvinte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Порог длинного предложения: %lld слов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prah dlhej vety: %lld slov"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prag dolge stavke: %lld besed"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gräns för långa meningar: %lld ord"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เกณฑ์ประโยคยาว: %lld คำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uzun cümle eşiği: %lld kelime"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поріг довгого речення: %lld слів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ngưỡng câu dài: %lld từ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "长句阈值：%lld 个词"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "長句門檻：%lld 個字詞"
           }
         }
       }
@@ -72186,6 +74540,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "24 pt 最小字級和 40 字詞門檻是此工具選定的預設值，並非公開發布的標準。"
+          }
+        }
+      }
+    },
+    "The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are defaults chosen for this tool, not published thresholds." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحد الأدنى 24 نقطة وحدّا الشريحة المزدحمة (40 كلمة و6 عناصر) وحد الجملة (20 كلمة) قيم افتراضية اختيرت لهذه الأداة، وليست حدودًا منشورة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El mínim de 24 pt, els llindars de diapositiva carregada de 40 paraules i 6 objectes i el llindar de frase de 20 paraules són valors per defecte triats per a aquesta eina, no llindars publicats."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum 24 pt, prahy přeplněného snímku 40 slov a 6 objektů a práh věty 20 slov jsou výchozí hodnoty zvolené pro tento nástroj, ne publikované prahy."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r isafswm 24 pt, trothwyon sleid brysur 40 gair a 6 gwrthrych a’r trothwy brawddeg 20 gair yn ddiofyn a ddewiswyd ar gyfer yr offeryn hwn, nid trothwyon cyhoeddedig."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum på 24 pt, grænserne for overfyldte dias på 40 ord og 6 objekter og sætningsgrænsen på 20 ord er standarder valgt til dette værktøj, ikke offentliggjorte grænser."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Minimum von 24 pt, die Grenzen für volle Folien von 40 Wörtern und 6 Objekten und die Satzgrenze von 20 Wörtern sind für dieses Werkzeug gewählte Standardwerte, keine veröffentlichten Grenzwerte."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το ελάχιστο των 24 pt, τα όρια φορτωμένης διαφάνειας 40 λέξεων και 6 αντικειμένων και το όριο πρότασης 20 λέξεων είναι προεπιλογές αυτού του εργαλείου, όχι δημοσιευμένα όρια."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El mínimo de 24 pt, los umbrales de diapositiva recargada de 40 palabras y 6 objetos y el umbral de frase de 20 palabras son valores predeterminados elegidos para esta herramienta, no umbrales publicados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24 pt:n vähimmäiskoko, täyden dian rajat 40 sanaa ja 6 objektia sekä virkkeen raja 20 sanaa ovat tähän työkaluun valittuja oletuksia, eivät julkaistuja raja-arvoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le minimum de 24 pt, les seuils de diapositive chargée de 40 mots et 6 objets et le seuil de phrase de 20 mots sont des valeurs par défaut choisies pour cet outil, pas des seuils publiés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המינימום של 24 נקודות, ספי השקופית העמוסה של 40 מילים ו־6 אובייקטים וסף המשפט של 20 מילים הם ברירות מחדל שנבחרו לכלי הזה, לא ספים שפורסמו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24 pt न्यूनतम, भरी हुई स्लाइड की 40 शब्द और 6 ऑब्जेक्ट की सीमाएँ और 20 शब्द की वाक्य सीमा इस टूल के लिए चुने गए डिफ़ॉल्ट हैं, प्रकाशित सीमाएँ नहीं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum od 24 pt, pragovi pretrpanog slajda od 40 riječi i 6 objekata te prag rečenice od 20 riječi zadane su vrijednosti odabrane za ovaj alat, a ne objavljeni pragovi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A 24 pt-os minimum, a zsúfolt dia 40 szavas és 6 objektumos küszöbe és a 20 szavas mondatküszöb ehhez az eszközhöz választott alapérték, nem közzétett küszöb."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum 24 pt, batas slide padat 40 kata dan 6 objek, serta batas kalimat 20 kata adalah nilai bawaan yang dipilih untuk alat ini, bukan batas yang dipublikasikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il minimo di 24 pt, le soglie di diapositiva affollata di 40 parole e 6 oggetti e la soglia di frase di 20 parole sono valori predefiniti scelti per questo strumento, non soglie pubblicate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最小 24 pt、混み合ったスライドの 40 語と 6 個のオブジェクト、文の 20 語というしきい値は、このツール用に選んだ既定値であり、公表された基準ではありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "최소 24pt, 복잡한 슬라이드 기준 40단어와 개체 6개, 문장 기준 20단어는 이 도구를 위해 정한 기본값이며 공표된 기준이 아닙니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum 24 pt, had slaid sesak 40 perkataan dan 6 objek serta had ayat 20 perkataan ialah lalai yang dipilih untuk alat ini, bukan had yang diterbitkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum på 24 pt, grensene for fulle lysbilder på 40 ord og 6 objekter og setningsgrensen på 20 ord er standarder valgt for dette verktøyet, ikke publiserte grenser."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het minimum van 24 pt, de drempels voor volle dia’s van 40 woorden en 6 objecten en de zinsdrempel van 20 woorden zijn standaardwaarden voor deze tool, geen gepubliceerde drempels."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum 24 pt, progi przeładowanego slajdu 40 słów i 6 obiektów oraz próg zdania 20 słów to wartości domyślne wybrane dla tego narzędzia, a nie opublikowane progi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mínimo de 24 pt, os limites de slide carregado de 40 palavras e 6 objetos e o limite de frase de 20 palavras são padrões escolhidos para esta ferramenta, não limites publicados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mínimo de 24 pt, os limites de diapositivo sobrecarregado de 40 palavras e 6 objetos e o limite de frase de 20 palavras são predefinições escolhidas para esta ferramenta, não limites publicados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimul de 24 pt, pragurile de diapozitiv aglomerat de 40 de cuvinte și 6 obiecte și pragul de propoziție de 20 de cuvinte sunt valori implicite alese pentru acest instrument, nu praguri publicate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Минимум 24 пт, пороги перегруженного слайда в 40 слов и 6 объектов и порог предложения в 20 слов — значения по умолчанию для этого инструмента, а не опубликованные нормы."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum 24 pt, prahy preplneného snímku 40 slov a 6 objektov a prah vety 20 slov sú predvolené hodnoty zvolené pre tento nástroj, nie publikované prahy."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Najmanj 24 pt, pragova natrpanega diapozitiva 40 besed in 6 predmetov ter prag stavka 20 besed so privzete vrednosti, izbrane za to orodje, ne objavljeni pragovi."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minimum på 24 pt, gränserna för fulla bilder på 40 ord och 6 objekt och meningsgränsen på 20 ord är standardvärden valda för det här verktyget, inte publicerade gränser."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ขั้นต่ำ 24 pt เกณฑ์สไลด์แน่นเกินไป 40 คำและ 6 วัตถุ และเกณฑ์ประโยค 20 คำ เป็นค่าเริ่มต้นที่เลือกสำหรับเครื่องมือนี้ ไม่ใช่เกณฑ์ที่เผยแพร่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24 pt alt sınırı, 40 kelime ve 6 nesnelik kalabalık slayt eşikleri ve 20 kelimelik cümle eşiği bu araç için seçilmiş varsayılanlardır, yayımlanmış eşikler değildir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Мінімум 24 пт, пороги перевантаженого слайда в 40 слів і 6 об’єктів та поріг речення в 20 слів — це типові значення для цього інструмента, а не опубліковані норми."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tối thiểu 24 pt, ngưỡng trang chiếu dày đặc 40 từ và 6 đối tượng, và ngưỡng câu 20 từ là giá trị mặc định chọn cho công cụ này, không phải ngưỡng đã công bố."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24 磅最小值、拥挤幻灯片的 40 个词和 6 个对象阈值以及 20 个词的句子阈值，是为此工具选择的默认值，并非已发布的标准。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24 點最小值、擁擠投影片的 40 個字詞和 6 個物件門檻以及 20 個字詞的句子門檻，是為此工具選擇的預設值，並非已發布的標準。"
           }
         }
       }

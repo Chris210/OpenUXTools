@@ -9,6 +9,7 @@ import type { Package, Slide } from './pptx.ts';
 import { DARK_TEXT, SOFT_BACKGROUND } from './style.ts';
 import type { RGB } from './style.ts';
 import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
+import { ADDED_SLIDE_NUMBER } from './pptx.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -113,7 +114,7 @@ function listNumbers(numbers: number[]): string {
 }
 
 /** The layout for the review slide: Title and Content if the deck has one. */
-function reviewLayout(pkg: Package): string | null {
+export function reviewLayout(pkg: Package): string | null {
   const first = pkg.slides[0];
   if (!first?.masterPath) return first?.layoutPath ?? null;
   for (const rel of pkg.rels(first.masterPath)) {
@@ -128,10 +129,27 @@ const REVIEW_SLIDE_NAME = 'Slides to review';
 
 /** A "Slides to review" slide this tool added on an earlier run, if the deck still has one. */
 function existingReviewSlide(pkg: Package): Slide | undefined {
-  return pkg.slides.find((slide) => {
-    const cSld = path(slide.doc.documentElement, NS.p, 'cSld');
-    return cSld?.getAttribute('name') === REVIEW_SLIDE_NAME && (slide.doc.documentElement?.textContent ?? '').includes('a comment from EverySlide') || (slide.doc.documentElement?.textContent ?? '').includes('a comment from Accessible Slides');
-  });
+  return pkg.slides.find(isReviewSlide);
+}
+
+/** True for a "Slides to review" slide this tool added on an earlier run. */
+export function isReviewSlide(slide: Slide): boolean {
+  const cSld = path(slide.doc.documentElement, NS.p, 'cSld');
+  const text = slide.doc.documentElement?.textContent ?? '';
+  return cSld?.getAttribute('name') === REVIEW_SLIDE_NAME && (text.includes('a comment from EverySlide') || text.includes('a comment from Accessible Slides'));
+}
+
+/** Name of the overview slide this tool adds (p:cSld name). */
+export const OVERVIEW_SLIDE_NAME = 'In this presentation (EverySlide)';
+
+/** True for an overview slide this tool added on an earlier run. */
+export function isOverviewSlide(slide: Slide): boolean {
+  return path(slide.doc.documentElement, NS.p, 'cSld')?.getAttribute('name') === OVERVIEW_SLIDE_NAME;
+}
+
+/** True for a slide the tool itself wrote (review or overview), which checks leave alone. */
+export function isAddedSlide(slide: Slide): boolean {
+  return isReviewSlide(slide) || isOverviewSlide(slide);
 }
 
 /**
@@ -143,7 +161,7 @@ function existingReviewSlide(pkg: Package): Slide | undefined {
  * already right. The slide has its own plain background and dark text, so it
  * always meets contrast whatever the template looks like.
  */
-export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }): 0 | 1 {
+export function addReviewSlide(pkg: Package, slides: number[], settings: { font: string; minimumPointSize: number }, addedBefore = 0): 0 | 1 {
   const layoutPath = reviewLayout(pkg);
   const presDoc = pkg.xml('ppt/presentation.xml');
   const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');
@@ -159,7 +177,8 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
   const box = (x: number, y: number, cx: number, cy: number) =>
     `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-  const newNumbers = reuse ? [...slides] : slides.map((n) => n + 1);
+  // `addedBefore` counts slides added at the start on this run (the overview).
+  const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
   const label = newNumbers.length === 1 ? 'Slide' : 'Slides';
   const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${REVIEW_SLIDE_NAME}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para('Slides to review', 4000, true)}</p:txBody></p:sp>`
@@ -174,6 +193,14 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     pkg.putXml(reuse.path, parseXml(xml));
     return 0;
   }
+  return insertSlideAtStart(pkg, xml, layoutPath) ? 1 : 0;
+}
+
+/** Adds a new slide (its XML as a string) as the first slide of the deck. */
+export function insertSlideAtStart(pkg: Package, xml: string, layoutPath: string): boolean {
+  const presDoc = pkg.xml('ppt/presentation.xml');
+  const list = path(presDoc?.documentElement, NS.p, 'sldIdLst');
+  if (!presDoc || !list) return false;
   const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
   pkg.putXml(slidePath, parseXml(xml));
   pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative('ppt/slides', layoutPath));
@@ -195,6 +222,36 @@ export function addReviewSlide(pkg: Package, slides: number[], settings: { font:
     sectionIds.insertBefore(entry, sectionIds.firstChild);
   }
   pkg.touch('ppt/presentation.xml');
-  return 1;
+  return true;
 }
 
+
+/**
+ * Inserts an "In this presentation" slide at the start listing `entries`
+ * (section names or titles, in the deck's own words and language). Returns 1
+ * when added. `numbered` adds "Slide 1 of N" in the same style as the other
+ * slide numbers. Like the review slide, it has its own plain background and
+ * dark text, so it meets contrast whatever the template.
+ */
+export function addOverviewSlide(pkg: Package, entries: string[], settings: { font: string; minimumPointSize: number }, lang: string, numbered: { total: number } | null): 0 | 1 {
+  const layoutPath = reviewLayout(pkg);
+  if (!layoutPath) return 0;
+  const width = pkg.slideWidth;
+  const height = pkg.slideHeight;
+  const size = Math.max(24, settings.minimumPointSize) * 100;
+  const rPr = (sz: number, language: string, bold = false) =>
+    `<a:rPr lang="${escape(language)}" sz="${sz}"${bold ? ' b="1"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr>`;
+  const box = (x: number, y: number, cx: number, cy: number) =>
+    `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
+  const item = (text: string) =>
+    `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+  const number = numbered
+    ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2.8 * 914400, height - 0.6 * 914400, 2.6 * 914400, 0.5 * 914400)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>`
+    : '';
+  const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape(OVERVIEW_SLIDE_NAME)}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>`
+    + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.05, width * 0.88, height * 0.16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4000, ENGINE_TEXT_LANGUAGE, true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp>`
+    + `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * 0.06, height * 0.24, width * 0.88, height * 0.66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>`
+    + entries.map(item).join('')
+    + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+  return insertSlideAtStart(pkg, xml, layoutPath) ? 1 : 0;
+}

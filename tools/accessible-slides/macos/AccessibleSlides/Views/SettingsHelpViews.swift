@@ -30,7 +30,9 @@ struct SettingsView: View {
                 }
                 Stepper("Minimum body text: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
                 Stepper("Busy slide threshold: \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
-                Text("The 24 pt minimum and 40-word threshold are defaults chosen for this tool, not published thresholds.")
+                Stepper("Busy slide threshold: \(model.settings.busySlideObjects) objects", value: $model.settings.busySlideObjects, in: 3...20, step: 1)
+                Stepper("Long sentence threshold: \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: 12...40, step: 1)
+                Text("The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are defaults chosen for this tool, not published thresholds.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

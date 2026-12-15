@@ -20,7 +20,16 @@ import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } fro
 import { NS, kids } from './xml.ts';
 import { buildReport } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
-import { addReviewSlide } from './review-notes.ts';
+import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
+import {
+  checkCalmColours,
+  checkConsistentLayout,
+  checkFigurativeLanguage,
+  checkLongSentences,
+  checkOverviewSlide,
+  checkPatternFills,
+  checkSoundEffects,
+} from './checks-calm.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
 import {
   checkAlignment,
@@ -52,6 +61,7 @@ import {
   checkTiming,
   checkTitles,
   listImages,
+  mainLanguage,
   suggestTitle,
 } from './checks-slide.ts';
 import type { ImageInfo } from './checks-slide.ts';
@@ -69,7 +79,10 @@ export const VERSION = '0.1.0';
 const PIPELINE: ((ctx: Context) => void)[] = [
   checkTiming,
   checkMotion,
+  checkSoundEffects,
   checkPlainBackgrounds,
+  checkPatternFills,
+  checkCalmColours,
   checkSoftBackground,
   checkFont,
   checkCapitals,
@@ -80,12 +93,16 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkLineSpacing,
   checkTextSize,
   checkTitles,
+  checkConsistentLayout,
   checkReadingOrder,
   checkAltText,
   checkLinkText,
   checkCharts,
   checkMedia,
   checkBusySlides,
+  checkLongSentences,
+  checkFigurativeLanguage,
+  checkOverviewSlide,
   checkSlideNumbers,
   checkLanguage,
   checkTextContrast,
@@ -173,7 +190,7 @@ export interface ApplyResult {
     turnedOff: number;
     slidesChanged: number;
   };
-  /** 1 when a "Slides to review" slide was added at the start, otherwise 0. */
+  /** Slides added at the start: a "Slides to review" slide and an overview slide (0, 1 or 2). */
   slidesAddedAtStart: number;
   /** Original slide numbers that were given a comment to review. */
   commentedSlides: number[];
@@ -190,7 +207,14 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
   ctx.pass = 'Final layout';
   const commented = keepTextOnSlide(ctx, before);
   pkg.saveAsPresentation();
-  const slidesAddedAtStart = commented.length ? addReviewSlide(pkg, commented, ctx.settings) : 0;
+  // The overview slide goes first, then the review slide in front of it, as
+  // the review slide is meant to be deleted.
+  const numbered = ctx.items.some((i) => i.checkId === 'slide-numbers' && (i.status === 'fixed' || i.status === 'needs-review'));
+  const reviewSlides = pkg.slides.filter(isReviewSlide).length;
+  const overviewAdded = ctx.overview && pkg.slides[0]
+    ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || 'en-GB', numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null)
+    : 0;
+  const slidesAddedAtStart = overviewAdded + (commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0);
   const output = pkg.save();
   const items = ctx.items;
   const reportHtml = buildReport({
