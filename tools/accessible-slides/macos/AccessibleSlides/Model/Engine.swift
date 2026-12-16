@@ -86,13 +86,16 @@ struct EngineSettings: Codable, Equatable {
     var busySlideWords: Int
     var busySlideObjects: Int
     var longSentenceWords: Int
+    /// The background colour every slide gets (`SlideBackground` raw value); "default" keeps the deck's own.
+    var backgroundColour: String
 
-    init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20) {
+    init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20, backgroundColour: String = SlideBackground.deckDefault.rawValue) {
         self.font = font
         self.minimumPointSize = minimumPointSize
         self.busySlideWords = busySlideWords
         self.busySlideObjects = busySlideObjects
         self.longSentenceWords = longSentenceWords
+        self.backgroundColour = backgroundColour
     }
 
     /// Settings saved by earlier versions lack the newer values; those take
@@ -105,13 +108,17 @@ struct EngineSettings: Codable, Equatable {
         busySlideWords = try c.decodeIfPresent(Int.self, forKey: .busySlideWords) ?? d.busySlideWords
         busySlideObjects = try c.decodeIfPresent(Int.self, forKey: .busySlideObjects) ?? d.busySlideObjects
         longSentenceWords = try c.decodeIfPresent(Int.self, forKey: .longSentenceWords) ?? d.longSentenceWords
+        backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
     }
 
     static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, busySlideObjects: 6, longSentenceWords: 20)
 }
 
-struct Catalogue: Codable {
+struct Catalogue: Decodable {
+    /// Changes shown on Choose fixes and in fix profiles.
     let checks: [CheckDefinition]
+    /// Every change, including those set only in Settings (the background colour).
+    let allChecks: [CheckDefinition]
     let groups: [CheckGroup]
     let sources: [Source]
     let settings: EngineSettings
@@ -120,7 +127,22 @@ struct Catalogue: Codable {
     /// menus and that rule always use the same list.
     let fonts: [String]?
 
-    func check(_ id: String) -> CheckDefinition? { checks.first { $0.id == id } }
+    /// Changes controlled only from Settings, not switched on Choose fixes.
+    static let settingsOnly: Set<String> = ["background-colour"]
+
+    private enum CodingKeys: String, CodingKey { case checks, groups, sources, settings, fonts }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        allChecks = try c.decode([CheckDefinition].self, forKey: .checks)
+        checks = allChecks.filter { !Self.settingsOnly.contains($0.id) }
+        groups = try c.decode([CheckGroup].self, forKey: .groups)
+        sources = try c.decode([Source].self, forKey: .sources)
+        settings = try c.decode(EngineSettings.self, forKey: .settings)
+        fonts = try c.decodeIfPresent([String].self, forKey: .fonts)
+    }
+
+    func check(_ id: String) -> CheckDefinition? { allChecks.first { $0.id == id } }
 }
 
 enum Severity: String, Codable { case fail, review, suggestion }

@@ -4,6 +4,220 @@
     "" : {
 
     },
+    "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تتحول الفقرة المكونة من ثلاث جمل أو أكثر إلى نقاط، جملة في كل نقطة، فقط حيث تتسع القائمة الأطول دون أن تلمس أي شيء آخر على الشريحة. وإلا تبقى كما هي وتُضاف إليها ملاحظة. تحصل النجوم والكؤوس والميداليات والرموز المشابهة التي قد تُستخدم كمكافآت على ملاحظة تقترح العملات الذهبية، وهي أيقونة المكافأة الأكثر تفضيلًا في Otermans et al. (2026). لا يُغيَّر فيها شيء."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un paràgraf de tres frases o més es converteix en pics, una frase per pic, només on la llista més llarga encara hi cap sense tocar res més de la diapositiva. Si no, es deixa com està i rep un comentari. Les estrelles, trofeus, medalles i símbols semblants que es poden fer servir com a recompensa reben un comentari que suggereix monedes d’or, la icona de recompensa preferida a Otermans et al. (2026). No s’hi canvia res."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstavec o třech nebo více větách se změní na odrážky, jedna věta na odrážku, jen tam, kde se delší seznam vejde a nedotkne se ničeho jiného na snímku. Jinak zůstane beze změny a dostane komentář. Hvězdy, poháry, medaile a podobné symboly, které mohou sloužit jako odměny, dostanou komentář navrhující zlaté mince, nejoblíbenější ikonu odměny v Otermans et al. (2026). Nic se na nich nemění."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae paragraff o dair brawddeg neu fwy yn troi’n bwyntiau bwled, un frawddeg yr un, dim ond lle mae’r rhestr hirach yn dal i ffitio heb gyffwrdd ag unrhyw beth arall ar y sleid. Fel arall, caiff ei adael fel y mae a chael sylw. Mae sêr, tlysau, medalau a symbolau tebyg a allai gael eu defnyddio fel gwobrau yn cael sylw sy’n awgrymu darnau arian aur, yr eicon gwobr mwyaf poblogaidd yn Otermans et al. (2026). Does dim yn cael ei newid ynddynt."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Et afsnit med tre eller flere sætninger bliver til punkter, én sætning hver, kun hvor den længere liste stadig kan være der uden at røre noget andet på diaset. Ellers bliver det, som det er, og får en kommentar. Stjerner, pokaler, medaljer og lignende symboler, der kan bruges som belønning, får en kommentar, der foreslår guldmønter, det belønningsikon, der var mest foretrukket i Otermans et al. (2026). Intet ændres ved dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ein Absatz mit drei oder mehr Sätzen wird zu Aufzählungspunkten, ein Satz pro Punkt, aber nur dort, wo die längere Liste noch passt, ohne etwas anderes auf der Folie zu berühren. Sonst bleibt er unverändert und erhält einen Kommentar. Sterne, Pokale, Medaillen und ähnliche Symbole, die als Belohnung dienen können, erhalten einen Kommentar mit dem Vorschlag, Goldmünzen zu verwenden, das in Otermans et al. (2026) beliebteste Belohnungssymbol. An ihnen wird nichts geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μια παράγραφος με τρεις ή περισσότερες προτάσεις γίνεται κουκκίδες, μία πρόταση η καθεμία, μόνο όπου η μεγαλύτερη λίστα χωράει χωρίς να αγγίζει τίποτε άλλο στη διαφάνεια. Αλλιώς μένει όπως είναι και παίρνει σχόλιο. Αστέρια, κύπελλα, μετάλλια και παρόμοια σύμβολα που μπορεί να χρησιμοποιούνται ως επιβράβευση παίρνουν σχόλιο που προτείνει χρυσά νομίσματα, το εικονίδιο επιβράβευσης που προτιμήθηκε περισσότερο στους Otermans et al. (2026). Δεν αλλάζει τίποτε σε αυτά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un párrafo de tres o más frases se convierte en viñetas, una frase por viñeta, solo donde la lista más larga sigue cabiendo sin tocar nada más de la diapositiva. Si no, se deja como está y recibe un comentario. Las estrellas, trofeos, medallas y símbolos parecidos que pueden usarse como recompensa reciben un comentario que sugiere monedas de oro, el icono de recompensa preferido en Otermans et al. (2026). No se cambia nada en ellos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kappale, jossa on kolme tai useampia virkkeitä, muutetaan luettelokohdiksi, yksi virke kohtaa kohden, vain jos pidempi luettelo mahtuu koskematta mihinkään muuhun diassa. Muuten se jätetään ennalleen ja saa kommentin. Tähdet, pokaalit, mitalit ja vastaavat symbolit, joita voidaan käyttää palkintoina, saavat kommentin, joka ehdottaa kultakolikoita, Otermansin ym. (2026) tutkimuksen suosituinta palkintokuvaketta. Niihin ei tehdä muutoksia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un paragraphe de trois phrases ou plus devient une liste à puces, une phrase par puce, seulement là où la liste plus longue tient encore sans toucher autre chose sur la diapositive. Sinon, il reste tel quel et reçoit un commentaire. Les étoiles, trophées, médailles et symboles semblables pouvant servir de récompense reçoivent un commentaire suggérant des pièces d’or, l’icône de récompense préférée dans Otermans et al. (2026). Rien n’y est modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פסקה של שלושה משפטים או יותר הופכת לתבליטים, משפט אחד בכל תבליט, רק במקום שבו הרשימה הארוכה יותר עדיין נכנסת בלי לגעת בשום דבר אחר בשקופית. אחרת היא נשארת כפי שהיא ומקבלת הערה. כוכבים, גביעים, מדליות וסמלים דומים שעשויים לשמש כפרסים מקבלים הערה שמציעה מטבעות זהב, סמל הפרס המועדף ביותר אצל Otermans et al. (2026). שום דבר בהם לא משתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तीन या ज़्यादा वाक्यों वाला पैराग्राफ़ बुलेट पॉइंट में बदल जाता है, हर पॉइंट में एक वाक्य, सिर्फ़ तब जब लंबी सूची स्लाइड पर किसी और चीज़ को छुए बिना फ़िट हो। वरना वह जैसा है वैसा रहता है और उस पर टिप्पणी जुड़ती है। तारे, ट्रॉफ़ी, मेडल और ऐसे प्रतीक जो इनाम के रूप में इस्तेमाल हो सकते हैं, उन पर सोने के सिक्कों का सुझाव देने वाली टिप्पणी जुड़ती है, जो Otermans et al. (2026) में सबसे पसंदीदा इनाम आइकन था। उनमें कुछ नहीं बदला जाता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odlomak od tri ili više rečenica pretvara se u grafičke oznake, jedna rečenica po oznaci, samo ondje gdje dulji popis i dalje stane a da ne dodiruje ništa drugo na slajdu. Inače ostaje kakav jest i dobiva komentar. Zvjezdice, pehari, medalje i slični simboli koji se mogu koristiti kao nagrade dobivaju komentar koji predlaže zlatnike, ikonu nagrade koja je bila najomiljenija u Otermans et al. (2026). Na njima se ništa ne mijenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A három vagy több mondatból álló bekezdés felsorolássá alakul, pontonként egy mondattal, de csak ott, ahol a hosszabb lista még elfér anélkül, hogy bármi máshoz érne a dián. Ellenkező esetben változatlan marad, és megjegyzést kap. A csillagok, serlegek, érmek és hasonló, jutalomként használható szimbólumok megjegyzést kapnak, amely aranyérméket javasol, az Otermans et al. (2026) szerint legkedveltebb jutalomikont. Rajtuk semmi sem változik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paragraf dengan tiga kalimat atau lebih diubah menjadi poin berbutir, satu kalimat per poin, hanya jika daftar yang lebih panjang masih muat tanpa menyentuh apa pun di slide. Jika tidak, paragraf dibiarkan dan diberi komentar. Bintang, piala, medali, dan simbol serupa yang mungkin dipakai sebagai hadiah diberi komentar yang menyarankan koin emas, ikon hadiah yang paling disukai dalam Otermans et al. (2026). Tidak ada yang diubah pada simbol tersebut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un paragrafo di tre o più frasi diventa un elenco puntato, una frase per punto, solo dove l’elenco più lungo entra ancora senza toccare nient’altro sulla diapositiva. Altrimenti resta com’è e riceve un commento. Stelle, trofei, medaglie e simboli simili che possono essere usati come ricompensa ricevono un commento che suggerisce monete d’oro, l’icona di ricompensa preferita in Otermans et al. (2026). Non viene modificato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3 文以上の段落は、1 文ずつの箇条書きになります。ただし、長くなったリストがスライド上のほかのものに触れずに収まる場合に限ります。収まらない場合はそのまま残し、コメントを付けます。ごほうびとして使われている可能性のある星、トロフィー、メダルなどの記号には、金貨を勧めるコメントを付けます。金貨は Otermans et al. (2026) で最も好まれたごほうびのアイコンです。記号そのものは変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "세 문장 이상의 단락은 한 문장씩 글머리 기호 항목으로 바뀝니다. 단, 길어진 목록이 슬라이드의 다른 요소에 닿지 않고 들어갈 때만 바뀝니다. 그렇지 않으면 그대로 두고 메모를 추가합니다. 보상으로 쓰일 수 있는 별, 트로피, 메달 등의 기호에는 금화를 권하는 메모를 추가합니다. 금화는 Otermans et al.(2026)에서 가장 선호된 보상 아이콘입니다. 기호 자체는 바꾸지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perenggan tiga ayat atau lebih ditukar menjadi titik bulet, satu ayat setiap titik, hanya jika senarai yang lebih panjang masih muat tanpa menyentuh apa-apa lagi pada slaid. Jika tidak, perenggan dibiarkan dan diberi ulasan. Bintang, piala, pingat dan simbol serupa yang mungkin digunakan sebagai ganjaran diberi ulasan yang mencadangkan syiling emas, ikon ganjaran yang paling disukai dalam Otermans et al. (2026). Tiada apa yang diubah padanya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Et avsnitt med tre eller flere setninger blir til punkter, én setning per punkt, bare der den lengre listen fortsatt får plass uten å berøre noe annet på lysbildet. Ellers blir det stående som det er og får en kommentar. Stjerner, pokaler, medaljer og lignende symboler som kan brukes som belønning, får en kommentar som foreslår gullmynter, belønningsikonet som var mest foretrukket i Otermans et al. (2026). Ingenting endres ved dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Een alinea van drie of meer zinnen wordt een opsomming, één zin per punt, maar alleen waar de langere lijst nog past zonder iets anders op de dia te raken. Anders blijft hij zoals hij is en krijgt hij een opmerking. Sterren, bekers, medailles en vergelijkbare symbolen die als beloning kunnen dienen, krijgen een opmerking met de suggestie om gouden munten te gebruiken, het beloningspictogram dat in Otermans et al. (2026) het meest de voorkeur had. Er wordt niets aan veranderd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akapit złożony z trzech lub więcej zdań zmienia się w listę punktowaną, jedno zdanie na punkt, tylko tam, gdzie dłuższa lista nadal się mieści, nie dotykając niczego innego na slajdzie. W przeciwnym razie zostaje bez zmian i dostaje komentarz. Gwiazdki, puchary, medale i podobne symbole, które mogą służyć jako nagrody, dostają komentarz sugerujący złote monety, ikonę nagrody najczęściej wybieraną w Otermans et al. (2026). Nic w nich nie jest zmieniane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um parágrafo de três ou mais frases vira uma lista com marcadores, uma frase por item, somente onde a lista maior ainda cabe sem encostar em nada mais no slide. Caso contrário, ele fica como está e recebe um comentário. Estrelas, troféus, medalhas e símbolos parecidos que podem ser usados como recompensa recebem um comentário sugerindo moedas de ouro, o ícone de recompensa preferido em Otermans et al. (2026). Nada é alterado neles."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um parágrafo de três ou mais frases passa a lista com marcas, uma frase por item, só onde a lista mais longa ainda cabe sem tocar em mais nada no diapositivo. Caso contrário, fica como está e recebe um comentário. Estrelas, troféus, medalhas e símbolos semelhantes que possam ser usados como recompensa recebem um comentário a sugerir moedas de ouro, o ícone de recompensa preferido em Otermans et al. (2026). Nada é alterado neles."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un paragraf de trei sau mai multe propoziții devine o listă cu marcatori, câte o propoziție pe punct, doar acolo unde lista mai lungă încă încape fără să atingă nimic altceva pe diapozitiv. Altfel rămâne neschimbat și primește un comentariu. Stelele, trofeele, medaliile și simbolurile asemănătoare care pot fi folosite ca recompense primesc un comentariu care sugerează monede de aur, pictograma de recompensă preferată în Otermans et al. (2026). Nu se modifică nimic la ele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Абзац из трёх и более предложений превращается в маркированный список, по одному предложению на пункт, только там, где более длинный список по-прежнему помещается, не касаясь ничего другого на слайде. Иначе он остаётся как есть и получает комментарий. Звёзды, кубки, медали и похожие символы, которые могут обозначать награду, получают комментарий с предложением использовать золотые монеты — значок награды, который больше всего понравился участникам Otermans et al. (2026). Сами символы не меняются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odsek s tromi alebo viacerými vetami sa zmení na odrážky, jedna veta na odrážku, len tam, kde sa dlhší zoznam zmestí bez toho, aby sa dotkol čohokoľvek iného na snímke. Inak zostane bez zmeny a dostane komentár. Hviezdy, poháre, medaily a podobné symboly, ktoré môžu slúžiť ako odmeny, dostanú komentár navrhujúci zlaté mince, najobľúbenejšiu ikonu odmeny v Otermans et al. (2026). Nič sa na nich nemení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstavek s tremi ali več povedmi postane seznam z oznakami, ena poved na točko, le tam, kjer daljši seznam še vedno ustreza, ne da bi se dotikal česar koli drugega na diapozitivu. Sicer ostane, kot je, in dobi komentar. Zvezdice, pokali, medalje in podobni simboli, ki se lahko uporabljajo kot nagrade, dobijo komentar s predlogom zlatnikov, ikone nagrade, ki je bila v Otermans et al. (2026) najbolj priljubljena. Na njih se nič ne spremeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ett stycke med tre eller fler meningar blir en punktlista, en mening per punkt, bara där den längre listan fortfarande får plats utan att röra något annat på bilden. Annars lämnas det som det är och får en kommentar. Stjärnor, pokaler, medaljer och liknande symboler som kan användas som belöning får en kommentar som föreslår guldmynt, den belöningsikon som föredrogs mest i Otermans et al. (2026). Inget ändras i dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ย่อหน้าที่มีสามประโยคขึ้นไปจะกลายเป็นหัวข้อย่อย ประโยคละหนึ่งข้อ เฉพาะเมื่อรายการที่ยาวขึ้นยังวางได้โดยไม่ชนสิ่งอื่นบนสไลด์ หากไม่เช่นนั้นจะคงไว้ตามเดิมและเพิ่มความคิดเห็น ดาว ถ้วยรางวัล เหรียญ และสัญลักษณ์คล้ายกันที่อาจใช้เป็นรางวัล จะได้รับความคิดเห็นที่แนะนำให้ใช้เหรียญทอง ซึ่งเป็นไอคอนรางวัลที่ได้รับความนิยมมากที่สุดใน Otermans et al. (2026) โดยไม่มีการเปลี่ยนแปลงสัญลักษณ์เหล่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Üç veya daha fazla cümlelik bir paragraf, her cümle bir madde olacak şekilde madde işaretli listeye dönüşür; ancak yalnızca uzayan liste slayttaki başka hiçbir şeye değmeden sığıyorsa. Aksi halde olduğu gibi kalır ve bir yorum alır. Ödül olarak kullanılabilecek yıldızlar, kupalar, madalyalar ve benzeri simgeler, Otermans et al. (2026) çalışmasında en çok tercih edilen ödül simgesi olan altın paraları öneren bir yorum alır. Bunlarda hiçbir şey değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Абзац із трьох і більше речень перетворюється на маркований список, по одному реченню на пункт, лише там, де довший список і далі вміщується, не торкаючись нічого іншого на слайді. Інакше він лишається як є й отримує коментар. Зірки, кубки, медалі та подібні символи, що можуть позначати нагороду, отримують коментар із пропозицією використати золоті монети — значок нагороди, який найбільше сподобався учасникам Otermans et al. (2026). Самі символи не змінюються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đoạn văn có từ ba câu trở lên sẽ thành danh sách có dấu đầu dòng, mỗi câu một dòng, chỉ khi danh sách dài hơn vẫn vừa mà không chạm vào thứ gì khác trên trang chiếu. Nếu không, đoạn văn được giữ nguyên và có thêm nhận xét. Ngôi sao, cúp, huy chương và các biểu tượng tương tự có thể dùng làm phần thưởng sẽ có nhận xét gợi ý dùng đồng xu vàng, biểu tượng phần thưởng được ưa thích nhất trong Otermans et al. (2026). Không có gì bị thay đổi ở chúng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "包含三个或更多句子的段落会变为项目符号列表，每句一项，但仅在变长的列表仍能放下且不碰到幻灯片上其他内容时才会这样做。否则保持原样并添加批注。可能用作奖励的星星、奖杯、奖牌等类似符号会得到建议改用金币的批注；金币是 Otermans et al. (2026) 中最受欢迎的奖励图标。这些符号本身不会被更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "包含三個或更多句子的段落會變為項目符號清單，每句一項，但僅在變長的清單仍能放下且不碰到投影片上其他內容時才會這樣做。否則保持原樣並加上註解。可能用作獎勵的星星、獎盃、獎牌等類似符號會得到建議改用金幣的註解；金幣是 Otermans et al. (2026) 中最受歡迎的獎勵圖示。這些符號本身不會被更改。"
+          }
+        }
+      }
+    },
     "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original slide deck whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs." : {
       "localizations" : {
         "ar" : {
@@ -5185,6 +5399,1314 @@
         }
       }
     },
+    "ADHD (blue)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضطراب فرط الحركة وتشتت الانتباه (أزرق)"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH (blau)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (modrá)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (glas)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (blå)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHS (Blau)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ΔΕΠΥ (μπλε)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH (azul)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (sininen)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH (bleu)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (כחול)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (नीला)"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (plava)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (kék)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (biru)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (blu)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD（青）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD(파란색)"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (biru)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (blå)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (blauw)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (niebieski)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH (azul)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PHDA (azul)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (albastru)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДВГ (синий)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (modrá)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (modra)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (blå)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สมาธิสั้น ADHD (สีน้ำเงิน)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "DEHB (mavi)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДУГ (синій)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD (xanh dương)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD（蓝色）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD（藍色）"
+          }
+        }
+      }
+    },
+    "Autism (white)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التوحد (أبيض)"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (blanc)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismus (bílá)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awtistiaeth (gwyn)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (hvid)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismus (Weiß)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτισμός (λευκό)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo (blanco)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismi (valkoinen)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (blanc)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אוטיזם (לבן)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटिज़्म (सफ़ेद)"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizam (bijela)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizmus (fehér)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (putih)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo (bianco)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉症（白）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자폐(흰색)"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (putih)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (hvit)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme (wit)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autyzm (biały)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo (branco)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo (branco)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autism (alb)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутизм (белый)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizmus (biela)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avtizem (bela)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autism (vit)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ออทิซึม (สีขาว)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otizm (beyaz)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутизм (білий)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tự kỷ (trắng)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "孤独症（白色）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉症（白色）"
+          }
+        }
+      }
+    },
+    "Background colours" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ألوان الخلفية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colors de fons"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barvy pozadí"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lliwiau cefndir"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baggrundsfarver"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hintergrundfarben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χρώματα φόντου"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background colours"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background colours"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background colours"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background colors"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colores de fondo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taustavärit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couleurs de fond"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "צבעי רקע"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकग्राउंड रंग"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Boje pozadine"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Háttérszínek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colori di sfondo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景色"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "배경색"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrunnsfarger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achtergrondkleuren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kolory tła"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cores de fundo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cores de fundo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Culori de fundal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цвета фона"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Farby pozadia"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barve ozadja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrundsfärger"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีพื้นหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arka plan renkleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Кольори фону"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Màu nền"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景颜色"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景顏色"
+          }
+        }
+      }
+    },
+    "Background for every slide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الخلفية لكل شريحة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fons de totes les diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pozadí všech snímků"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cefndir ar gyfer pob sleid"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baggrund på alle dias"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hintergrund für jede Folie"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Φόντο για κάθε διαφάνεια"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fondo de todas las diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tausta kaikille dioille"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fond de toutes les diapositives"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "רקע לכל השקופיות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर स्लाइड के लिए बैकग्राउंड"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pozadina za svaki slajd"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Háttér minden diához"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Latar untuk setiap slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sfondo per ogni diapositiva"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべてのスライドの背景"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "모든 슬라이드의 배경"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Latar untuk setiap slaid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrunn på alle lysbilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achtergrond voor elke dia"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tło każdego slajdu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fundo de todos os slides"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fundo de todos os diapositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fundal pentru fiecare diapozitiv"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Фон для всех слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pozadie všetkých snímok"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ozadje za vse diapozitive"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrund för alla bilder"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "พื้นหลังสำหรับทุกสไลด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her slayt için arka plan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Фон для всіх слайдів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nền cho mọi trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有幻灯片的背景"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有投影片的背景"
+          }
+        }
+      }
+    },
+    "Blue, #D6E9F8. Evidence: adults with ADHD preferred a blue background (Otermans et al., 2026). No study we found gives a shade of blue, so this pale blue is our choice. Rello and Bigham (2017) found that a stronger blue slowed reading." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أزرق، ‎#D6E9F8. الدليل: فضّل البالغون المصابون باضطراب فرط الحركة وتشتت الانتباه خلفية زرقاء (Otermans et al., 2026). لم نجد دراسة تحدد درجة الأزرق، لذا فهذا الأزرق الفاتح من اختيارنا. ووجدت Rello & Bigham (2017) أن أزرق أقوى أبطأ القراءة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blau, #D6E9F8. Evidència: els adults amb TDAH van preferir un fons blau (Otermans et al., 2026). Cap estudi que hàgim trobat indica un to de blau, així que aquest blau pàl·lid és elecció nostra. Rello i Bigham (2017) van trobar que un blau més intens alentia la lectura."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modrá, #D6E9F8. Doklady: dospělí s ADHD dávali přednost modrému pozadí (Otermans et al., 2026). Žádná studie, kterou jsme našli, neuvádí odstín modré, proto je tato světle modrá naší volbou. Rello a Bigham (2017) zjistili, že sytější modrá čtení zpomalovala."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Glas, #D6E9F8. Tystiolaeth: roedd yn well gan oedolion ag ADHD gefndir glas (Otermans et al., 2026). Nid oes unrhyw astudiaeth a ganfuwyd gennym yn rhoi arlliw o las, felly ein dewis ni yw’r glas golau hwn. Canfu Rello a Bigham (2017) fod glas cryfach yn arafu darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blå, #D6E9F8. Belæg: voksne med ADHD foretrak en blå baggrund (Otermans et al., 2026). Ingen undersøgelse, vi har fundet, angiver en blå nuance, så denne lyseblå er vores valg. Rello og Bigham (2017) fandt, at en kraftigere blå gjorde læsningen langsommere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blau, #D6E9F8. Belege: Erwachsene mit ADHS bevorzugten einen blauen Hintergrund (Otermans et al., 2026). Keine Studie, die wir gefunden haben, nennt einen Blauton, daher ist dieses helle Blau unsere Wahl. Rello und Bigham (2017) fanden, dass ein kräftigeres Blau das Lesen verlangsamte."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μπλε, #D6E9F8. Τεκμήρια: ενήλικες με ΔΕΠΥ προτίμησαν μπλε φόντο (Otermans et al., 2026). Καμία μελέτη που βρήκαμε δεν δίνει απόχρωση μπλε, οπότε αυτό το απαλό μπλε είναι δική μας επιλογή. Οι Rello & Bigham (2017) βρήκαν ότι ένα εντονότερο μπλε επιβράδυνε την ανάγνωση."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azul, #D6E9F8. Evidencia: los adultos con TDAH prefirieron un fondo azul (Otermans et al., 2026). Ningún estudio que hayamos encontrado indica un tono de azul, así que este azul pálido es elección nuestra. Rello y Bigham (2017) observaron que un azul más intenso ralentizaba la lectura."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sininen, #D6E9F8. Näyttö: aikuiset, joilla on ADHD, pitivät eniten sinisestä taustasta (Otermans et al., 2026). Mikään löytämämme tutkimus ei kerro sinisen sävyä, joten tämä vaalea sininen on oma valintamme. Rello ja Bigham (2017) havaitsivat, että voimakkaampi sininen hidasti lukemista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bleu, #D6E9F8. Données : les adultes avec un TDAH ont préféré un fond bleu (Otermans et al., 2026). Aucune étude trouvée ne donne de teinte de bleu, ce bleu pâle est donc notre choix. Rello et Bigham (2017) ont constaté qu’un bleu plus soutenu ralentissait la lecture."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כחול, ‎#D6E9F8. ראיות: מבוגרים עם ADHD העדיפו רקע כחול (Otermans et al., 2026). אף מחקר שמצאנו לא מציין גוון כחול, ולכן הכחול הבהיר הזה הוא הבחירה שלנו. Rello & Bigham (2017) מצאו שכחול חזק יותר האט את הקריאה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नीला, #D6E9F8. प्रमाण: ADHD वाले वयस्कों ने नीला बैकग्राउंड पसंद किया (Otermans et al., 2026)। हमें मिले किसी अध्ययन में नीले का शेड नहीं दिया गया, इसलिए यह हल्का नीला हमारा चुनाव है। Rello & Bigham (2017) ने पाया कि गहरा नीला पढ़ने की गति धीमी करता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plava, #D6E9F8. Dokazi: odrasli s ADHD-om preferirali su plavu pozadinu (Otermans et al., 2026). Nijedno istraživanje koje smo pronašli ne navodi nijansu plave, pa je ova svijetloplava naš izbor. Rello i Bigham (2017) utvrdili su da je jača plava usporavala čitanje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kék, #D6E9F8. Bizonyíték: az ADHD-s felnőttek a kék hátteret részesítették előnyben (Otermans et al., 2026). Egyik általunk talált tanulmány sem ad meg kékárnyalatot, ezért ez a halványkék a mi választásunk. Rello és Bigham (2017) szerint egy erősebb kék lassította az olvasást."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Biru, #D6E9F8. Bukti: orang dewasa dengan ADHD lebih menyukai latar biru (Otermans et al., 2026). Tidak ada studi yang kami temukan yang menyebutkan warna biru tertentu, jadi biru pucat ini adalah pilihan kami. Rello & Bigham (2017) menemukan bahwa biru yang lebih pekat memperlambat membaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blu, #D6E9F8. Evidenze: gli adulti con ADHD hanno preferito uno sfondo blu (Otermans et al., 2026). Nessuno studio che abbiamo trovato indica una tonalità di blu, quindi questo azzurro chiaro è una nostra scelta. Rello e Bigham (2017) hanno osservato che un blu più intenso rallentava la lettura."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "青、#D6E9F8。根拠：ADHD のある成人は青い背景を好みました（Otermans et al., 2026）。青の色合いを示した研究は見つからなかったため、この淡い青は私たちの選択です。Rello & Bigham (2017) は、より濃い青で読む速度が落ちたと報告しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "파란색, #D6E9F8. 근거: ADHD가 있는 성인은 파란색 배경을 선호했습니다(Otermans et al., 2026). 파란색의 색조를 제시한 연구를 찾지 못해, 이 연한 파란색은 저희가 선택한 것입니다. Rello & Bigham(2017)은 더 진한 파란색이 읽기를 느리게 했다고 보고했습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Biru, #D6E9F8. Bukti: orang dewasa dengan ADHD lebih suka latar biru (Otermans et al., 2026). Tiada kajian yang kami temui menyatakan warna biru tertentu, jadi biru pucat ini ialah pilihan kami. Rello & Bigham (2017) mendapati biru yang lebih pekat melambatkan pembacaan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blå, #D6E9F8. Belegg: voksne med ADHD foretrakk en blå bakgrunn (Otermans et al., 2026). Ingen studie vi har funnet, oppgir en blånyanse, så denne lyseblå er vårt valg. Rello og Bigham (2017) fant at en sterkere blå gjorde lesingen langsommere."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blauw, #D6E9F8. Onderbouwing: volwassenen met ADHD gaven de voorkeur aan een blauwe achtergrond (Otermans et al., 2026). Geen enkel onderzoek dat we vonden noemt een tint blauw, dus dit lichtblauw is onze keuze. Rello en Bigham (2017) vonden dat een sterker blauw het lezen vertraagde."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niebieski, #D6E9F8. Dowody: dorośli z ADHD woleli niebieskie tło (Otermans et al., 2026). Żadne znalezione przez nas badanie nie podaje odcienia niebieskiego, więc ten jasnoniebieski to nasz wybór. Rello i Bigham (2017) stwierdzili, że mocniejszy niebieski spowalniał czytanie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azul, #D6E9F8. Evidências: adultos com TDAH preferiram um fundo azul (Otermans et al., 2026). Nenhum estudo que encontramos indica um tom de azul, então este azul-claro é escolha nossa. Rello e Bigham (2017) constataram que um azul mais forte deixava a leitura mais lenta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azul, #D6E9F8. Evidência: adultos com PHDA preferiram um fundo azul (Otermans et al., 2026). Nenhum estudo que encontrámos indica um tom de azul, por isso este azul-claro é escolha nossa. Rello e Bigham (2017) verificaram que um azul mais forte tornava a leitura mais lenta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Albastru, #D6E9F8. Dovezi: adulții cu ADHD au preferat un fundal albastru (Otermans et al., 2026). Niciun studiu găsit de noi nu indică o nuanță de albastru, așa că acest albastru pal este alegerea noastră. Rello și Bigham (2017) au constatat că un albastru mai puternic încetinea citirea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Синий, #D6E9F8. Данные: взрослые с СДВГ предпочли синий фон (Otermans et al., 2026). Ни одно найденное нами исследование не указывает оттенок синего, поэтому этот бледно-голубой — наш выбор. Rello & Bigham (2017) обнаружили, что более насыщенный синий замедлял чтение."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modrá, #D6E9F8. Dôkazy: dospelí s ADHD uprednostnili modré pozadie (Otermans et al., 2026). Žiadna štúdia, ktorú sme našli, neuvádza odtieň modrej, preto je táto svetlomodrá naša voľba. Rello a Bigham (2017) zistili, že sýtejšia modrá spomaľovala čítanie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modra, #D6E9F8. Dokazi: odrasli z ADHD so imeli raje modro ozadje (Otermans et al., 2026). Nobena raziskava, ki smo jo našli, ne navaja odtenka modre, zato je ta svetlo modra naša izbira. Rello in Bigham (2017) sta ugotovila, da je močnejša modra upočasnila branje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blå, #D6E9F8. Belägg: vuxna med ADHD föredrog en blå bakgrund (Otermans et al., 2026). Ingen studie vi har hittat anger en blå nyans, så den här ljusblå är vårt val. Rello och Bigham (2017) fann att en starkare blå gjorde läsningen långsammare."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีน้ำเงิน #D6E9F8 หลักฐาน: ผู้ใหญ่ที่มีภาวะสมาธิสั้น ADHD ชอบพื้นหลังสีน้ำเงิน (Otermans et al., 2026) เราไม่พบงานวิจัยที่ระบุเฉดสีน้ำเงิน สีฟ้าอ่อนนี้จึงเป็นสีที่เราเลือกเอง Rello & Bigham (2017) พบว่าสีน้ำเงินที่เข้มกว่าทำให้อ่านช้าลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mavi, #D6E9F8. Kanıt: DEHB’li yetişkinler mavi arka planı tercih etti (Otermans et al., 2026). Bulduğumuz hiçbir çalışma bir mavi tonu vermediği için bu açık mavi bizim seçimimizdir. Rello ve Bigham (2017), daha koyu bir mavinin okumayı yavaşlattığını buldu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Синій, #D6E9F8. Дані: дорослі з СДУГ віддали перевагу синьому фону (Otermans et al., 2026). Жодне знайдене нами дослідження не вказує відтінок синього, тому цей блідо-блакитний — наш вибір. Rello & Bigham (2017) виявили, що насиченіший синій сповільнював читання."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xanh dương, #D6E9F8. Bằng chứng: người lớn mắc ADHD ưa thích nền xanh dương (Otermans et al., 2026). Chúng tôi không tìm thấy nghiên cứu nào nêu sắc độ xanh, nên màu xanh nhạt này là lựa chọn của chúng tôi. Rello & Bigham (2017) nhận thấy màu xanh đậm hơn làm chậm việc đọc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "蓝色，#D6E9F8。证据：有 ADHD 的成年人更喜欢蓝色背景（Otermans et al., 2026）。我们没有找到给出蓝色色调的研究，因此这种浅蓝色是我们自己的选择。Rello & Bigham (2017) 发现，较深的蓝色会降低阅读速度。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "藍色，#D6E9F8。證據：有 ADHD 的成人偏好藍色背景（Otermans et al., 2026）。我們沒有找到提供藍色色調的研究，因此這種淺藍色是我們自己的選擇。Rello & Bigham (2017) 發現，較深的藍色會降低閱讀速度。"
+          }
+        }
+      }
+    },
+    "Bullet points and reward symbols" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النقاط وعلامات المكافأة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pics i símbols de recompensa"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odrážky a symboly odměn"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pwyntiau bwled a symbolau gwobr"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Punkttegn og belønningssymboler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aufzählungspunkte und Belohnungssymbole"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κουκκίδες και σύμβολα επιβράβευσης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viñetas y símbolos de recompensa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelomerkit ja palkintosymbolit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puces et symboles de récompense"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תבליטים וסמלי פרס"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुलेट पॉइंट और इनाम के प्रतीक"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grafičke oznake i simboli nagrade"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolásjelek és jutalomszimbólumok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poin berbutir dan simbol hadiah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenchi puntati e simboli di ricompensa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "箇条書きとごほうびの記号"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "글머리 기호와 보상 기호"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titik bulet dan simbol ganjaran"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Punkttegn og belønningssymboler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opsommingstekens en beloningssymbolen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Punktory i symbole nagród"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcadores e símbolos de recompensa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcas de lista e símbolos de recompensa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcatori și simboluri de recompensă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Маркеры списка и символы награды"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odrážky a symboly odmien"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oznake seznama in simboli nagrad"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Punkter och belöningssymboler"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สัญลักษณ์หัวข้อย่อยและสัญลักษณ์รางวัล"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Madde işaretleri ve ödül simgeleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Маркери списку й символи нагороди"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dấu đầu dòng và biểu tượng phần thưởng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "项目符号和奖励符号"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "項目符號和獎勵符號"
+          }
+        }
+      }
+    },
     "Choose Original File…" : {
       "localizations" : {
         "ar" : {
@@ -6679,6 +8201,434 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "轉換需要免費的 LibreOffice。請安裝後按一下「仍要轉換 PDF」。"
+          }
+        }
+      }
+    },
+    "Default (keep each slide’s background)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتراضي (الإبقاء على خلفية كل شريحة)"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Per defecte (mantenir el fons de cada diapositiva)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Výchozí (ponechat pozadí každého snímku)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diofyn (cadw cefndir pob sleid)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standard (behold hvert dias’ baggrund)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standard (Hintergrund jeder Folie beibehalten)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προεπιλογή (διατήρηση του φόντου κάθε διαφάνειας)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predeterminado (mantener el fondo de cada diapositiva)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oletus (säilytä kunkin dian tausta)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Par défaut (garder le fond de chaque diapositive)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ברירת מחדל (שמירת הרקע של כל שקופית)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डिफ़ॉल्ट (हर स्लाइड का बैकग्राउंड रखें)"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadano (zadrži pozadinu svakog slajda)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alapértelmezett (minden dia megtartja a hátterét)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Default (pertahankan latar setiap slide)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predefinito (mantieni lo sfondo di ogni diapositiva)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "デフォルト（各スライドの背景を保持）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "기본값(각 슬라이드의 배경 유지)"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lalai (kekalkan latar setiap slaid)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standard (behold bakgrunnen på hvert lysbilde)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standaard (achtergrond van elke dia behouden)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Domyślne (zachowaj tło każdego slajdu)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Padrão (manter o fundo de cada slide)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predefinição (manter o fundo de cada diapositivo)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Implicit (păstrează fundalul fiecărui diapozitiv)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "По умолчанию (сохранить фон каждого слайда)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predvolené (ponechať pozadie každej snímky)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Privzeto (ohrani ozadje vsakega diapozitiva)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standard (behåll bakgrunden på varje bild)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ค่าเริ่มต้น (คงพื้นหลังของแต่ละสไลด์ไว้)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Varsayılan (her slaydın arka planını koru)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Типово (зберегти фон кожного слайда)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mặc định (giữ nền của từng trang chiếu)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "默认（保留每张幻灯片的背景）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "預設（保留每張投影片的背景）"
+          }
+        }
+      }
+    },
+    "Dyslexia (yellow)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عسر القراءة (أصفر)"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislèxia (groc)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie (žlutá)"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslecsia (melyn)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ordblindhed (gul)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legasthenie (Gelb)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δυσλεξία (κίτρινο)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia (amarillo)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lukivaikeus (keltainen)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie (jaune)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "דיסלקציה (צהוב)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डिस्लेक्सिया (पीला)"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksija (žuta)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diszlexia (sárga)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia (kuning)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislessia (giallo)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ディスレクシア（黄）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "난독증(노란색)"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia (kuning)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dysleksi (gul)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie (geel)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dysleksja (żółty)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia (amarelo)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia (amarelo)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexie (galben)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дислексия (жёлтый)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexia (žltá)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksija (rumena)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexi (gul)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ภาวะดิสเล็กเซีย (สีเหลือง)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksi (sarı)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дислексія (жовтий)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chứng khó đọc (vàng)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "阅读障碍（黄色）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "閱讀障礙（黃色）"
           }
         }
       }
@@ -67449,6 +69399,244 @@
         }
       }
     },
+    "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن للإعدادات أن تعطي كل شريحة لون خلفية واحدًا يُطبَّق قبل فحص التباين. تعرض الإعدادات كل لون والدليل عليه. تأتي الألوان من استطلاع واحد للتفضيلات (Otermans et al., 2026)، لذا تحقق من جمهورك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La configuració pot donar a totes les diapositives un mateix color de fons, aplicat abans de comprovar el contrast. La configuració mostra cada color i l’evidència que el sustenta. Els colors provenen d’una sola enquesta de preferències (Otermans et al., 2026), així que comprova-ho amb el teu públic."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V nastavení můžete všem snímkům dát jednu barvu pozadí, použitou před kontrolou kontrastu. Nastavení ukazuje každou barvu a doklady pro ni. Barvy vycházejí z jednoho průzkumu preferencí (Otermans et al., 2026), proto je ověřte u svého publika."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gall y Gosodiadau roi un lliw cefndir i bob sleid, cyn i’r cyferbyniad gael ei wirio. Mae’r Gosodiadau’n dangos pob lliw a’r dystiolaeth drosto. Daw’r lliwiau o un arolwg o ddewisiadau (Otermans et al., 2026), felly holwch eich cynulleidfa."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indstillinger kan give alle dias samme baggrundsfarve, som anvendes, før kontrasten kontrolleres. Indstillinger viser hver farve og belægget for den. Farverne kommer fra én undersøgelse af præferencer (Otermans et al., 2026), så spørg dit publikum."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In den Einstellungen können Sie allen Folien eine Hintergrundfarbe geben, die vor der Kontrastprüfung angewendet wird. Die Einstellungen zeigen jede Farbe und die Belege dafür. Die Farben stammen aus einer einzigen Umfrage zu Vorlieben (Otermans et al., 2026), fragen Sie daher Ihr Publikum."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι Ρυθμίσεις μπορούν να δώσουν σε κάθε διαφάνεια ένα χρώμα φόντου, που εφαρμόζεται πριν ελεγχθεί η αντίθεση. Οι Ρυθμίσεις δείχνουν κάθε χρώμα και τα τεκμήρια γι’ αυτό. Τα χρώματα προέρχονται από μία έρευνα προτιμήσεων (Otermans et al., 2026), οπότε ρωτήστε το κοινό σας."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings can give every slide one background color, applied before contrast is checked. Settings shows each color and the evidence for it. The colors come from one survey of preferences (Otermans et al., 2026), so check with your audience."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los ajustes pueden dar a todas las diapositivas un mismo color de fondo, aplicado antes de comprobar el contraste. Los ajustes muestran cada color y la evidencia que lo respalda. Los colores proceden de una sola encuesta de preferencias (Otermans et al., 2026), así que consulta a tu público."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Asetuksissa voit antaa kaikille dioille saman taustavärin, joka lisätään ennen kontrastin tarkistusta. Asetukset näyttävät kunkin värin ja sitä tukevan näytön. Värit perustuvat yhteen mieltymyskyselyyn (Otermans et al., 2026), joten tarkista asia yleisöltäsi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les réglages peuvent donner à toutes les diapositives une même couleur de fond, appliquée avant la vérification du contraste. Les réglages montrent chaque couleur et les données qui la justifient. Les couleurs viennent d’une seule enquête sur les préférences (Otermans et al., 2026), vérifiez donc auprès de votre public."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בהגדרות אפשר לתת לכל השקופיות צבע רקע אחד, שמוחל לפני בדיקת הניגודיות. ההגדרות מציגות כל צבע ואת הראיות לגביו. הצבעים מבוססים על סקר העדפות אחד (Otermans et al., 2026), ולכן כדאי לבדוק עם הקהל."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेटिंग्स हर स्लाइड को एक बैकग्राउंड रंग दे सकती हैं, जो कंट्रास्ट जाँचने से पहले लगाया जाता है। सेटिंग्स हर रंग और उसका प्रमाण दिखाती हैं। रंग पसंद के एक सर्वे से आते हैं (Otermans et al., 2026), इसलिए अपने दर्शकों से पूछ लें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Postavke mogu svim slajdovima dati jednu boju pozadine, primijenjenu prije provjere kontrasta. Postavke prikazuju svaku boju i dokaze za nju. Boje potječu iz jedne ankete o sklonostima (Otermans et al., 2026), pa provjerite sa svojom publikom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Beállításokban minden diának adhat egy háttérszínt, amely a kontraszt ellenőrzése előtt kerül fel. A Beállítások megmutatják az egyes színeket és a mellettük szóló bizonyítékot. A színek egyetlen preferenciafelmérésből származnak (Otermans et al., 2026), ezért egyeztessen a közönségével."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pengaturan dapat memberi setiap slide satu warna latar, yang diterapkan sebelum kontras diperiksa. Pengaturan menampilkan setiap warna dan buktinya. Warna-warna ini berasal dari satu survei preferensi (Otermans et al., 2026), jadi tanyakan kepada audiens Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le impostazioni possono dare a ogni diapositiva un unico colore di sfondo, applicato prima del controllo del contrasto. Le impostazioni mostrano ogni colore e le evidenze a suo sostegno. I colori provengono da un solo sondaggio sulle preferenze (Otermans et al., 2026), quindi verifica con il tuo pubblico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "設定で、すべてのスライドに 1 つの背景色を指定できます。背景色はコントラストの確認より前に適用されます。設定では各色とその根拠を表示します。色は好みに関する 1 件の調査に基づくため（Otermans et al., 2026）、聞き手に確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "설정에서 모든 슬라이드에 하나의 배경색을 지정할 수 있으며, 대비 확인 전에 적용됩니다. 설정에는 각 색과 그 근거가 표시됩니다. 색은 선호도에 관한 한 건의 조사(Otermans et al., 2026)에서 나왔으므로 청중에게 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tetapan boleh memberi setiap slaid satu warna latar, yang digunakan sebelum kontras disemak. Tetapan menunjukkan setiap warna dan buktinya. Warna-warna ini datang daripada satu tinjauan pilihan (Otermans et al., 2026), jadi semak dengan audiens anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Innstillinger kan gi alle lysbilder én bakgrunnsfarge, som legges på før kontrasten kontrolleres. Innstillinger viser hver farge og belegget for den. Fargene kommer fra én undersøkelse av preferanser (Otermans et al., 2026), så spør publikummet ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instellingen kan elke dia één achtergrondkleur geven, toegepast voordat het contrast wordt gecontroleerd. Instellingen toont elke kleur en de onderbouwing ervan. De kleuren komen uit één enquête naar voorkeuren (Otermans et al., 2026), dus overleg met je publiek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W ustawieniach można nadać wszystkim slajdom jeden kolor tła, stosowany przed sprawdzeniem kontrastu. Ustawienia pokazują każdy kolor i dowody na jego korzyść. Kolory pochodzą z jednego badania preferencji (Otermans et al., 2026), więc sprawdź je u swoich odbiorców."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os ajustes podem dar a todos os slides uma única cor de fundo, aplicada antes da verificação de contraste. Os ajustes mostram cada cor e as evidências dela. As cores vêm de uma única pesquisa de preferências (Otermans et al., 2026), então confirme com o seu público."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As definições podem dar a todos os diapositivos uma única cor de fundo, aplicada antes da verificação do contraste. As definições mostram cada cor e a evidência que a suporta. As cores vêm de um único inquérito sobre preferências (Otermans et al., 2026), por isso confirme com o seu público."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurările pot da tuturor diapozitivelor o singură culoare de fundal, aplicată înainte de verificarea contrastului. Configurările arată fiecare culoare și dovezile pentru ea. Culorile provin dintr-un singur sondaj despre preferințe (Otermans et al., 2026), așa că verifică cu publicul tău."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В настройках можно задать всем слайдам один цвет фона, который применяется до проверки контраста. Настройки показывают каждый цвет и данные в его пользу. Цвета взяты из одного опроса о предпочтениях (Otermans et al., 2026), поэтому уточните у своей аудитории."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V nastaveniach môžete všetkým snímkam dať jednu farbu pozadia, použitú pred kontrolou kontrastu. Nastavenia zobrazujú každú farbu a dôkazy pre ňu. Farby pochádzajú z jedného prieskumu preferencií (Otermans et al., 2026), preto si ich overte u svojho publika."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V nastavitvah lahko vsem diapozitivom določite eno barvo ozadja, ki se uporabi pred preverjanjem kontrasta. Nastavitve prikažejo vsako barvo in dokaze zanjo. Barve izhajajo iz ene ankete o željah (Otermans et al., 2026), zato preverite pri svojem občinstvu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inställningar kan ge alla bilder samma bakgrundsfärg, som läggs på innan kontrasten kontrolleras. Inställningar visar varje färg och beläggen för den. Färgerna kommer från en enda enkät om önskemål (Otermans et al., 2026), så stäm av med din publik."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การตั้งค่าสามารถกำหนดสีพื้นหลังเดียวให้ทุกสไลด์ โดยใช้ก่อนตรวจความต่างของสี การตั้งค่าจะแสดงแต่ละสีและหลักฐานของสีนั้น สีเหล่านี้มาจากแบบสำรวจความชอบเพียงชิ้นเดียว (Otermans et al., 2026) จึงควรสอบถามผู้ชมของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayarlar her slayda, kontrast denetlenmeden önce uygulanan tek bir arka plan rengi verebilir. Ayarlar her rengi ve onun kanıtını gösterir. Renkler tek bir tercih anketinden gelir (Otermans et al., 2026), bu yüzden izleyicilerinize danışın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У налаштуваннях можна задати всім слайдам один колір фону, який застосовується до перевірки контрасту. Налаштування показують кожен колір і дані на його користь. Кольори взято з одного опитування про вподобання (Otermans et al., 2026), тож уточніть у своєї аудиторії."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cài đặt có thể đặt một màu nền cho mọi trang chiếu, áp dụng trước khi kiểm tra độ tương phản. Cài đặt hiển thị từng màu và bằng chứng cho màu đó. Các màu đến từ một khảo sát về sở thích (Otermans et al., 2026), vì vậy hãy hỏi khán giả của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "设置可以为所有幻灯片指定同一种背景颜色，并在检查对比度之前应用。设置会显示每种颜色及其证据。这些颜色来自一项偏好调查（Otermans et al., 2026），请向你的听众确认。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "設定可以為所有投影片指定同一種背景顏色，並在檢查對比之前套用。設定會顯示每種顏色及其證據。這些顏色來自一項偏好調查（Otermans et al., 2026），請向你的聽眾確認。"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -70887,6 +73075,244 @@
         }
       }
     },
+    "Slide background colour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لون خلفية الشرائح"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Color de fons de les diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva pozadí snímků"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lliw cefndir sleidiau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baggrundsfarve på dias"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hintergrundfarbe der Folien"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χρώμα φόντου διαφανειών"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide background colour"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide background colour"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide background colour"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide background color"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Color de fondo de las diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diojen taustaväri"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couleur de fond des diapositives"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "צבע הרקע של השקופיות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड का बैकग्राउंड रंग"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Boja pozadine slajdova"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A diák háttérszíne"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colore di sfondo delle diapositive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドの背景色"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 배경색"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar slaid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrunnsfarge på lysbilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achtergrondkleur van dia’s"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kolor tła slajdów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cor de fundo dos slides"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cor de fundo dos diapositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Culoarea de fundal a diapozitivelor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цвет фона слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Farba pozadia snímok"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva ozadja diapozitivov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrundsfärg på bilder"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีพื้นหลังของสไลด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slayt arka plan rengi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Колір фону слайдів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Màu nền trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "幻灯片背景颜色"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "投影片背景顏色"
+          }
+        }
+      }
+    },
     "Slide titles" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -71740,6 +74166,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "第 %@ 張投影片"
+          }
+        }
+      }
+    },
+    "Slides keep their own backgrounds. If Soft background is on, pure white becomes off-white." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحتفظ الشرائح بخلفياتها. إذا كان خيار Soft background مفعّلًا، يصبح الأبيض الناصع أبيض مائلًا إلى الكريمي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les diapositives mantenen els seus fons. Si Soft background està activat, el blanc pur passa a blanc trencat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Snímky si ponechají vlastní pozadí. Je-li zapnuto Soft background, čistě bílá se změní na lomenou bílou."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae sleidiau’n cadw eu cefndiroedd eu hunain. Os yw Soft background ymlaen, mae gwyn pur yn troi’n wyn hufennog."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dias beholder deres egne baggrunde. Hvis Soft background er slået til, bliver ren hvid til råhvid."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folien behalten ihre eigenen Hintergründe. Ist Soft background aktiv, wird reines Weiß zu gebrochenem Weiß."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι διαφάνειες κρατούν τα δικά τους φόντα. Αν το Soft background είναι ενεργό, το καθαρό λευκό γίνεται υπόλευκο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las diapositivas mantienen sus propios fondos. Si Soft background está activado, el blanco puro pasa a blanco roto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diat säilyttävät omat taustansa. Jos Soft background on käytössä, puhdas valkoinen muuttuu luonnonvalkoiseksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les diapositives gardent leurs propres fonds. Si Soft background est activé, le blanc pur devient blanc cassé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "השקופיות שומרות על הרקעים שלהן. אם Soft background פעיל, לבן טהור הופך ללבן־שמנת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड अपने बैकग्राउंड रखती हैं। अगर Soft background चालू है, तो शुद्ध सफ़ेद हल्का क्रीम सफ़ेद हो जाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slajdovi zadržavaju vlastite pozadine. Ako je uključeno Soft background, čista bijela postaje prljavobijela."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A diák megtartják a saját hátterüket. Ha a Soft background be van kapcsolva, a tiszta fehérből törtfehér lesz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slide mempertahankan latarnya sendiri. Jika Soft background aktif, putih murni menjadi putih gading."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le diapositive mantengono i propri sfondi. Se Soft background è attivo, il bianco puro diventa bianco sporco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドはそれぞれの背景を保持します。Soft background がオンの場合、純白はオフホワイトになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드는 각자의 배경을 유지합니다. Soft background가 켜져 있으면 순백색이 미색으로 바뀝니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaid mengekalkan latarnya sendiri. Jika Soft background dihidupkan, putih tulen menjadi putih gading."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lysbildene beholder sine egne bakgrunner. Hvis Soft background er på, blir ren hvit til brukket hvit."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dia’s houden hun eigen achtergronden. Als Soft background aan staat, wordt zuiver wit gebroken wit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slajdy zachowują własne tła. Jeśli Soft background jest włączone, czysta biel zmienia się w złamaną biel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os slides mantêm os próprios fundos. Se Soft background estiver ativado, o branco puro vira branco suave."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os diapositivos mantêm os seus fundos. Se Soft background estiver ativado, o branco puro passa a branco-sujo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diapozitivele își păstrează fundalurile. Dacă Soft background este activat, albul pur devine alb-gălbui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Слайды сохраняют собственный фон. Если включён Soft background, чисто белый становится молочно-белым."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Snímky si ponechajú vlastné pozadie. Ak je zapnuté Soft background, čistá biela sa zmení na lomenú bielu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diapozitivi ohranijo svoja ozadja. Če je vklopljeno Soft background, čista bela postane umazano bela."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilderna behåller sina egna bakgrunder. Om Soft background är på blir ren vit benvit."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สไลด์จะคงพื้นหลังเดิมของตัวเอง หากเปิด Soft background ไว้ สีขาวล้วนจะกลายเป็นสีขาวนวล"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytlar kendi arka planlarını korur. Soft background açıksa saf beyaz kırık beyaza dönüşür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Слайди зберігають власний фон. Якщо ввімкнено Soft background, чисто білий стає молочно-білим."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các trang chiếu giữ nền riêng. Nếu Soft background đang bật, màu trắng tinh sẽ thành trắng ngà."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "幻灯片保留各自的背景。若打开了 Soft background，纯白会变为米白。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "投影片保留各自的背景。若開啟 Soft background，純白會變為米白。"
           }
         }
       }
@@ -78820,6 +81460,244 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "App 建議，你來檢查"
+          }
+        }
+      }
+    },
+    "The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُطبَّق اللون أولًا، ثم يُفحص تباين النص مقابله. تحتفظ الشرائح التي تحتوي خلفيتها أو قالبها على صور بخلفيتها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El color s’aplica primer, de manera que el contrast del text es comprova sobre aquest color. Les diapositives amb imatges al fons o a la plantilla mantenen el seu fons."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva se použije jako první, takže se kontrast textu kontroluje vůči ní. Snímky s obrázky v pozadí nebo v šabloně si ponechají vlastní pozadí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r lliw yn cael ei roi yn gyntaf, felly mae cyferbyniad testun yn cael ei wirio yn ei erbyn. Mae sleidiau â lluniau yn eu cefndir neu yn eu templed yn cadw eu cefndir eu hunain."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Farven anvendes først, så tekstkontrasten kontrolleres mod den. Dias med billeder i baggrunden eller skabelonen beholder deres egen baggrund."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Farbe wird zuerst angewendet, sodass der Textkontrast an ihr geprüft wird. Folien mit Bildern im Hintergrund oder in der Vorlage behalten ihren eigenen Hintergrund."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το χρώμα εφαρμόζεται πρώτο, ώστε η αντίθεση του κειμένου να ελέγχεται απέναντί του. Οι διαφάνειες με εικόνες στο φόντο ή στο πρότυπο κρατούν το δικό τους φόντο."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The color is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El color se aplica primero, así que el contraste del texto se comprueba con él. Las diapositivas con imágenes en el fondo o en la plantilla mantienen su propio fondo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Väri lisätään ensin, joten tekstin kontrasti tarkistetaan sitä vasten. Diat, joiden taustassa tai pohjassa on kuvia, säilyttävät oman taustansa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La couleur est appliquée en premier, le contraste du texte est donc vérifié par rapport à elle. Les diapositives avec des images dans leur fond ou leur modèle gardent leur propre fond."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצבע מוחל ראשון, כך שניגודיות הטקסט נבדקת מולו. שקופיות עם תמונות ברקע או בתבנית שומרות על הרקע שלהן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रंग पहले लगाया जाता है, ताकि टेक्स्ट का कंट्रास्ट उसी के सामने जाँचा जाए। जिन स्लाइडों के बैकग्राउंड या टेम्पलेट में चित्र हैं, वे अपना बैकग्राउंड रखती हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Boja se primjenjuje prva, pa se kontrast teksta provjerava u odnosu na nju. Slajdovi sa slikama u pozadini ili predlošku zadržavaju vlastitu pozadinu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A szín kerül fel először, így a szöveg kontrasztját ehhez mérjük. Azok a diák, amelyek hátterében vagy sablonjában kép van, megtartják a saját hátterüket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna diterapkan lebih dulu, sehingga kontras teks diperiksa terhadapnya. Slide dengan gambar di latar atau templatnya mempertahankan latarnya sendiri."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il colore viene applicato per primo, così il contrasto del testo viene controllato rispetto a esso. Le diapositive con immagini nello sfondo o nel modello mantengono il proprio sfondo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "色を先に適用するため、テキストのコントラストはその色に対して確認されます。背景やテンプレートに画像があるスライドは、元の背景を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "색을 먼저 적용하므로 텍스트 대비는 이 색을 기준으로 확인합니다. 배경이나 템플릿에 그림이 있는 슬라이드는 원래 배경을 유지합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna digunakan dahulu, jadi kontras teks disemak berbanding warna itu. Slaid dengan gambar pada latar atau templatnya mengekalkan latarnya sendiri."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fargen legges på først, så tekstkontrasten kontrolleres mot den. Lysbilder med bilder i bakgrunnen eller malen beholder sin egen bakgrunn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De kleur wordt eerst toegepast, zodat het tekstcontrast daartegen wordt gecontroleerd. Dia’s met afbeeldingen in hun achtergrond of sjabloon houden hun eigen achtergrond."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kolor jest stosowany najpierw, więc kontrast tekstu sprawdza się względem niego. Slajdy z obrazami w tle lub w szablonie zachowują własne tło."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A cor é aplicada primeiro, então o contraste do texto é verificado em relação a ela. Slides com imagens no fundo ou no modelo mantêm o próprio fundo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A cor é aplicada primeiro, por isso o contraste do texto é verificado em relação a ela. Os diapositivos com imagens no fundo ou no modelo mantêm o seu fundo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Culoarea se aplică prima, astfel încât contrastul textului este verificat față de ea. Diapozitivele cu imagini în fundal sau în șablon își păstrează fundalul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цвет применяется первым, поэтому контраст текста проверяется относительно него. Слайды с изображениями в фоне или шаблоне сохраняют собственный фон."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Farba sa použije ako prvá, takže kontrast textu sa kontroluje voči nej. Snímky s obrázkami v pozadí alebo v šablóne si ponechajú vlastné pozadie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva se uporabi najprej, zato se kontrast besedila preverja glede nanjo. Diapozitivi s slikami v ozadju ali predlogi ohranijo svoje ozadje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Färgen läggs på först, så textkontrasten kontrolleras mot den. Bilder med bildobjekt i bakgrunden eller mallen behåller sin egen bakgrund."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ระบบใช้สีนี้ก่อน จึงตรวจความต่างของสีข้อความเทียบกับสีนี้ สไลด์ที่มีรูปภาพอยู่ในพื้นหลังหรือเทมเพลตจะคงพื้นหลังเดิมไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Renk önce uygulanır, böylece metin kontrastı ona göre denetlenir. Arka planında veya şablonunda resim olan slaytlar kendi arka planlarını korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Колір застосовується першим, тому контраст тексту перевіряється відносно нього. Слайди із зображеннями у фоні або шаблоні зберігають власний фон."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Màu được áp dụng trước, nên độ tương phản của chữ được kiểm tra với màu này. Trang chiếu có hình ảnh trong nền hoặc mẫu sẽ giữ nền riêng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "先应用颜色，因此文本对比度会以该颜色为准进行检查。背景或模板中含有图片的幻灯片保留原有背景。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "先套用顏色，因此文字對比會以該顏色為準進行檢查。背景或範本中含有圖片的投影片保留原有背景。"
           }
         }
       }
@@ -87183,6 +90061,220 @@
     "What’s New" : {
 
     },
+    "White, #FFFFFF. Evidence: autistic adults preferred a white background, with blue a close second (Otermans et al., 2026). Preferences varied widely, so check with your audience." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أبيض، ‎#FFFFFF. الدليل: فضّل البالغون المصابون بالتوحد خلفية بيضاء، وجاء الأزرق في المرتبة الثانية بفارق بسيط (Otermans et al., 2026). تفاوتت التفضيلات كثيرًا، لذا تحقق من جمهورك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blanc, #FFFFFF. Evidència: els adults autistes van preferir un fons blanc, amb el blau molt a prop (Otermans et al., 2026). Les preferències variaven molt, així que comprova-ho amb el teu públic."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bílá, #FFFFFF. Doklady: autističtí dospělí dávali přednost bílému pozadí, modrá byla těsně druhá (Otermans et al., 2026). Preference se velmi lišily, proto je ověřte u svého publika."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwyn, #FFFFFF. Tystiolaeth: roedd yn well gan oedolion awtistig gefndir gwyn, gyda glas yn agos yn ail (Otermans et al., 2026). Roedd y dewisiadau’n amrywio’n fawr, felly holwch eich cynulleidfa."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvid, #FFFFFF. Belæg: autistiske voksne foretrak en hvid baggrund, med blå tæt på som nummer to (Otermans et al., 2026). Præferencerne varierede meget, så spørg dit publikum."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weiß, #FFFFFF. Belege: Autistische Erwachsene bevorzugten einen weißen Hintergrund, knapp gefolgt von Blau (Otermans et al., 2026). Die Vorlieben gingen stark auseinander, fragen Sie daher Ihr Publikum."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Λευκό, #FFFFFF. Τεκμήρια: αυτιστικοί ενήλικες προτίμησαν λευκό φόντο, με το μπλε πολύ κοντά δεύτερο (Otermans et al., 2026). Οι προτιμήσεις διέφεραν πολύ, οπότε ρωτήστε το κοινό σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blanco, #FFFFFF. Evidencia: los adultos autistas prefirieron un fondo blanco, con el azul muy cerca (Otermans et al., 2026). Las preferencias variaron mucho, así que consulta a tu público."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valkoinen, #FFFFFF. Näyttö: autistiset aikuiset pitivät eniten valkoisesta taustasta, ja sininen oli lähellä toisena (Otermans et al., 2026). Mieltymykset vaihtelivat paljon, joten tarkista asia yleisöltäsi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blanc, #FFFFFF. Données : les adultes autistes ont préféré un fond blanc, le bleu arrivant juste derrière (Otermans et al., 2026). Les préférences variaient beaucoup, vérifiez donc auprès de votre public."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לבן, ‎#FFFFFF. ראיות: מבוגרים אוטיסטים העדיפו רקע לבן, והכחול היה קרוב במקום השני (Otermans et al., 2026). ההעדפות היו מגוונות מאוד, ולכן כדאי לבדוק עם הקהל."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सफ़ेद, #FFFFFF. प्रमाण: ऑटिस्टिक वयस्कों ने सफ़ेद बैकग्राउंड पसंद किया, और नीला बहुत क़रीब दूसरे स्थान पर रहा (Otermans et al., 2026)। पसंद बहुत अलग-अलग थी, इसलिए अपने दर्शकों से पूछ लें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bijela, #FFFFFF. Dokazi: autistične odrasle osobe preferirale su bijelu pozadinu, a plava je bila tik iza (Otermans et al., 2026). Sklonosti su se jako razlikovale, pa provjerite sa svojom publikom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fehér, #FFFFFF. Bizonyíték: az autista felnőttek a fehér hátteret részesítették előnyben, a kék szorosan a második lett (Otermans et al., 2026). A preferenciák nagyon eltértek, ezért egyeztessen a közönségével."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Putih, #FFFFFF. Bukti: orang dewasa autis lebih menyukai latar putih, dengan biru di urutan kedua yang sangat dekat (Otermans et al., 2026). Preferensinya sangat beragam, jadi tanyakan kepada audiens Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bianco, #FFFFFF. Evidenze: gli adulti autistici hanno preferito uno sfondo bianco, con il blu subito dopo (Otermans et al., 2026). Le preferenze variavano molto, quindi verifica con il tuo pubblico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "白、#FFFFFF。根拠：自閉症の成人は白い背景を好み、青が僅差の 2 位でした（Otermans et al., 2026）。好みには大きなばらつきがあったため、聞き手に確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "흰색, #FFFFFF. 근거: 자폐가 있는 성인은 흰색 배경을 선호했고, 파란색이 근소한 차이로 2위였습니다(Otermans et al., 2026). 선호도가 크게 달랐으므로 청중에게 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Putih, #FFFFFF. Bukti: orang dewasa autistik lebih suka latar putih, dengan biru di tempat kedua yang sangat hampir (Otermans et al., 2026). Pilihan sangat berbeza-beza, jadi semak dengan audiens anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvit, #FFFFFF. Belegg: autistiske voksne foretrakk en hvit bakgrunn, med blå tett bak på andreplass (Otermans et al., 2026). Preferansene varierte mye, så spør publikummet ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wit, #FFFFFF. Onderbouwing: autistische volwassenen gaven de voorkeur aan een witte achtergrond, met blauw vlak daarachter (Otermans et al., 2026). De voorkeuren liepen sterk uiteen, dus overleg met je publiek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Biały, #FFFFFF. Dowody: dorośli autystyczni woleli białe tło, a niebieski był tuż za nim (Otermans et al., 2026). Preferencje bardzo się różniły, więc sprawdź je u swoich odbiorców."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Branco, #FFFFFF. Evidências: adultos autistas preferiram um fundo branco, com o azul logo atrás (Otermans et al., 2026). As preferências variaram muito, então confirme com o seu público."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Branco, #FFFFFF. Evidência: adultos autistas preferiram um fundo branco, com o azul logo a seguir (Otermans et al., 2026). As preferências variaram muito, por isso confirme com o seu público."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alb, #FFFFFF. Dovezi: adulții autiști au preferat un fundal alb, cu albastrul foarte aproape pe locul doi (Otermans et al., 2026). Preferințele au variat mult, așa că verifică cu publicul tău."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Белый, #FFFFFF. Данные: взрослые с аутизмом предпочли белый фон, синий был близко на втором месте (Otermans et al., 2026). Предпочтения сильно различались, поэтому уточните у своей аудитории."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Biela, #FFFFFF. Dôkazy: autistickí dospelí uprednostnili biele pozadie, modrá bola tesne druhá (Otermans et al., 2026). Preferencie sa veľmi líšili, preto si ich overte u svojho publika."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bela, #FFFFFF. Dokazi: avtistični odrasli so imeli raje belo ozadje, modro pa tik za njim (Otermans et al., 2026). Želje so se zelo razlikovale, zato preverite pri svojem občinstvu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vit, #FFFFFF. Belägg: autistiska vuxna föredrog en vit bakgrund, med blå tätt efter på andra plats (Otermans et al., 2026). Önskemålen varierade mycket, så stäm av med din publik."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีขาว #FFFFFF หลักฐาน: ผู้ใหญ่ออทิสติกชอบพื้นหลังสีขาว โดยสีน้ำเงินตามมาเป็นอันดับสองอย่างใกล้เคียง (Otermans et al., 2026) ความชอบแตกต่างกันมาก จึงควรสอบถามผู้ชมของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beyaz, #FFFFFF. Kanıt: otizmli yetişkinler beyaz arka planı tercih etti, mavi çok yakın ikinci oldu (Otermans et al., 2026). Tercihler çok farklıydı, bu yüzden izleyicilerinize danışın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Білий, #FFFFFF. Дані: дорослі з аутизмом віддали перевагу білому фону, синій був близько на другому місці (Otermans et al., 2026). Уподобання дуже різнилися, тож уточніть у своєї аудиторії."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trắng, #FFFFFF. Bằng chứng: người lớn tự kỷ ưa thích nền trắng, xanh dương đứng thứ hai rất sát (Otermans et al., 2026). Sở thích rất khác nhau, vì vậy hãy hỏi khán giả của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "白色，#FFFFFF。证据：孤独症成年人更喜欢白色背景，蓝色以微弱差距排第二（Otermans et al., 2026）。偏好差异很大，请向你的听众确认。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "白色，#FFFFFF。證據：自閉症成人偏好白色背景，藍色以些微差距排第二（Otermans et al., 2026）。偏好差異很大，請向你的聽眾確認。"
+          }
+        }
+      }
+    },
     "Whole deck" : {
       "localizations" : {
         "ar" : {
@@ -88901,6 +91993,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "書寫工具"
+          }
+        }
+      }
+    },
+    "Yellow, #F8FD89. Evidence: adults with dyslexia, dyscalculia or dyspraxia preferred a yellow background (Otermans et al., 2026). This shade is the yellow tested by Rello and Bigham (2017), where warm backgrounds such as yellow were read faster than cool ones by people with and without dyslexia." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أصفر، ‎#F8FD89. الدليل: فضّل البالغون المصابون بعسر القراءة أو عسر الحساب أو عسر التناسق الحركي خلفية صفراء (Otermans et al., 2026). هذه الدرجة هي الأصفر الذي اختبرته دراسة Rello & Bigham (2017)، وفيها قُرئت الخلفيات الدافئة مثل الأصفر أسرع من الباردة لدى المصابين بعسر القراءة وغيرهم."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Groc, #F8FD89. Evidència: els adults amb dislèxia, discalcúlia o dispraxia van preferir un fons groc (Otermans et al., 2026). Aquest to és el groc que van provar Rello i Bigham (2017), on els fons càlids com el groc es llegien més de pressa que els freds, tant per persones amb dislèxia com sense."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žlutá, #F8FD89. Doklady: dospělí s dyslexií, dyskalkulií nebo dyspraxií dávali přednost žlutému pozadí (Otermans et al., 2026). Tento odstín je žlutá, kterou testovali Rello a Bigham (2017); teplá pozadí jako žlutá se v jejich studii četla rychleji než studená, u lidí s dyslexií i bez ní."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melyn, #F8FD89. Tystiolaeth: roedd yn well gan oedolion â dyslecsia, dyscalcwlia neu ddyspracsia gefndir melyn (Otermans et al., 2026). Y lliw hwn yw’r melyn a brofwyd gan Rello a Bigham (2017), lle cafodd cefndiroedd cynnes fel melyn eu darllen yn gyflymach na rhai oer gan bobl â dyslecsia a hebddi."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gul, #F8FD89. Belæg: voksne med ordblindhed, dyskalkuli eller dyspraksi foretrak en gul baggrund (Otermans et al., 2026). Nuancen er den gule, som Rello og Bigham (2017) testede; varme baggrunde som gul blev læst hurtigere end kolde af personer med og uden ordblindhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gelb, #F8FD89. Belege: Erwachsene mit Legasthenie, Dyskalkulie oder Dyspraxie bevorzugten einen gelben Hintergrund (Otermans et al., 2026). Dieser Ton ist das Gelb, das Rello und Bigham (2017) getestet haben; dort wurden warme Hintergründe wie Gelb von Menschen mit und ohne Legasthenie schneller gelesen als kühle."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κίτρινο, #F8FD89. Τεκμήρια: ενήλικες με δυσλεξία, δυσαριθμησία ή δυσπραξία προτίμησαν κίτρινο φόντο (Otermans et al., 2026). Η απόχρωση είναι το κίτρινο που δοκίμασαν οι Rello & Bigham (2017), όπου τα θερμά φόντα όπως το κίτρινο διαβάζονταν γρηγορότερα από τα ψυχρά από άτομα με και χωρίς δυσλεξία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amarillo, #F8FD89. Evidencia: los adultos con dislexia, discalculia o dispraxia prefirieron un fondo amarillo (Otermans et al., 2026). Este tono es el amarillo que probaron Rello y Bigham (2017), donde los fondos cálidos como el amarillo se leían más rápido que los fríos, tanto por personas con dislexia como sin ella."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keltainen, #F8FD89. Näyttö: aikuiset, joilla on lukivaikeus, laskemisen vaikeus tai dyspraksia, pitivät eniten keltaisesta taustasta (Otermans et al., 2026). Sävy on Rellon ja Bighamin (2017) testaama keltainen; heidän tutkimuksessaan lämpimät taustat, kuten keltainen, luettiin nopeammin kuin viileät sekä lukivaikeuksisten että muiden lukijoiden ryhmässä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jaune, #F8FD89. Données : les adultes dyslexiques, dyscalculiques ou dyspraxiques ont préféré un fond jaune (Otermans et al., 2026). Cette teinte est le jaune testé par Rello et Bigham (2017) : les fonds chauds comme le jaune y étaient lus plus vite que les fonds froids, par les personnes avec ou sans dyslexie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "צהוב, ‎#F8FD89. ראיות: מבוגרים עם דיסלקציה, דיסקלקוליה או דיספרקסיה העדיפו רקע צהוב (Otermans et al., 2026). הגוון הוא הצהוב שנבדק אצל Rello & Bigham (2017), שבו רקעים חמים כמו צהוב נקראו מהר יותר מקרים, אצל אנשים עם דיסלקציה ובלעדיה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पीला, #F8FD89. प्रमाण: डिस्लेक्सिया, डिस्कैलकुलिया या डिस्प्रैक्सिया वाले वयस्कों ने पीला बैकग्राउंड पसंद किया (Otermans et al., 2026)। यह वही पीला है जिसे Rello & Bigham (2017) ने परखा था; उसमें पीले जैसे गर्म बैकग्राउंड ठंडे रंगों से तेज़ पढ़े गए, डिस्लेक्सिया वाले और बिना डिस्लेक्सिया वाले दोनों लोगों द्वारा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žuta, #F8FD89. Dokazi: odrasli s disleksijom, diskalkulijom ili dispraksijom preferirali su žutu pozadinu (Otermans et al., 2026). Ova je nijansa žuta koju su ispitali Rello i Bigham (2017); u njihovu istraživanju tople pozadine poput žute čitale su se brže od hladnih, i kod osoba s disleksijom i kod onih bez nje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sárga, #F8FD89. Bizonyíték: a diszlexiás, diszkalkuliás vagy diszpraxiás felnőttek a sárga hátteret részesítették előnyben (Otermans et al., 2026). Ez az árnyalat az a sárga, amelyet Rello és Bigham (2017) vizsgált; ott a meleg hátterek, például a sárga, gyorsabban olvashatók voltak a hidegeknél, diszlexiával és anélkül is."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kuning, #F8FD89. Bukti: orang dewasa dengan disleksia, diskalkulia, atau dispraksia lebih menyukai latar kuning (Otermans et al., 2026). Warna ini adalah kuning yang diuji oleh Rello & Bigham (2017); di sana latar hangat seperti kuning dibaca lebih cepat daripada latar dingin, oleh orang dengan maupun tanpa disleksia."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giallo, #F8FD89. Evidenze: gli adulti con dislessia, discalculia o disprassia hanno preferito uno sfondo giallo (Otermans et al., 2026). Questa tonalità è il giallo testato da Rello e Bigham (2017), dove gli sfondi caldi come il giallo venivano letti più velocemente di quelli freddi, da persone con e senza dislessia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "黄、#F8FD89。根拠：ディスレクシア、算数障害、発達性協調運動障害のある成人は黄色の背景を好みました（Otermans et al., 2026）。この色合いは Rello & Bigham (2017) が検証した黄色で、黄色のような暖色の背景は、ディスレクシアの有無にかかわらず寒色より速く読まれました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "노란색, #F8FD89. 근거: 난독증, 난산증 또는 실행장애가 있는 성인은 노란색 배경을 선호했습니다(Otermans et al., 2026). 이 색조는 Rello & Bigham(2017)이 시험한 노란색으로, 그 연구에서 노란색 같은 따뜻한 배경은 난독증이 있든 없든 차가운 배경보다 빨리 읽혔습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kuning, #F8FD89. Bukti: orang dewasa dengan disleksia, diskalkulia atau dispraksia lebih suka latar kuning (Otermans et al., 2026). Warna ini ialah kuning yang diuji oleh Rello & Bigham (2017); di situ latar hangat seperti kuning dibaca lebih cepat daripada latar sejuk, oleh orang dengan dan tanpa disleksia."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gul, #F8FD89. Belegg: voksne med dysleksi, dyskalkuli eller dyspraksi foretrakk en gul bakgrunn (Otermans et al., 2026). Nyansen er den gule Rello og Bigham (2017) testet; der ble varme bakgrunner som gul lest raskere enn kalde, av personer med og uten dysleksi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geel, #F8FD89. Onderbouwing: volwassenen met dyslexie, dyscalculie of dyspraxie gaven de voorkeur aan een gele achtergrond (Otermans et al., 2026). Deze tint is het geel dat Rello en Bigham (2017) testten; daar werden warme achtergronden zoals geel sneller gelezen dan koele, door mensen met en zonder dyslexie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Żółty, #F8FD89. Dowody: dorośli z dysleksją, dyskalkulią lub dyspraksją woleli żółte tło (Otermans et al., 2026). Ten odcień to żółty badany przez Rello i Bighama (2017); w ich badaniu ciepłe tła, takie jak żółte, czytano szybciej niż chłodne, zarówno osoby z dysleksją, jak i bez niej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amarelo, #F8FD89. Evidências: adultos com dislexia, discalculia ou dispraxia preferiram um fundo amarelo (Otermans et al., 2026). Este tom é o amarelo testado por Rello e Bigham (2017), em que fundos quentes como o amarelo foram lidos mais rápido que os frios, por pessoas com e sem dislexia."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amarelo, #F8FD89. Evidência: adultos com dislexia, discalculia ou dispraxia preferiram um fundo amarelo (Otermans et al., 2026). Este tom é o amarelo testado por Rello e Bigham (2017), em que os fundos quentes como o amarelo foram lidos mais depressa do que os frios, por pessoas com e sem dislexia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Galben, #F8FD89. Dovezi: adulții cu dislexie, discalculie sau dispraxie au preferat un fundal galben (Otermans et al., 2026). Această nuanță este galbenul testat de Rello și Bigham (2017), unde fundalurile calde precum galbenul au fost citite mai repede decât cele reci, de persoane cu și fără dislexie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жёлтый, #F8FD89. Данные: взрослые с дислексией, дискалькулией или диспраксией предпочли жёлтый фон (Otermans et al., 2026). Этот оттенок — жёлтый из исследования Rello & Bigham (2017), где тёплые фоны, например жёлтый, читались быстрее холодных людьми как с дислексией, так и без неё."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žltá, #F8FD89. Dôkazy: dospelí s dyslexiou, dyskalkúliou alebo dyspraxiou uprednostnili žlté pozadie (Otermans et al., 2026). Tento odtieň je žltá, ktorú testovali Rello a Bigham (2017); teplé pozadia ako žltá sa v ich štúdii čítali rýchlejšie ako studené, u ľudí s dyslexiou aj bez nej."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rumena, #F8FD89. Dokazi: odrasli z disleksijo, diskalkulijo ali dispraksijo so imeli raje rumeno ozadje (Otermans et al., 2026). Ta odtenek je rumena, ki sta jo preizkusila Rello in Bigham (2017); v njuni raziskavi so se topla ozadja, kot je rumeno, brala hitreje od hladnih, pri ljudeh z disleksijo in brez nje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gul, #F8FD89. Belägg: vuxna med dyslexi, dyskalkyli eller dyspraxi föredrog en gul bakgrund (Otermans et al., 2026). Nyansen är den gula som Rello och Bigham (2017) testade; där lästes varma bakgrunder som gul snabbare än kalla, av personer med och utan dyslexi."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีเหลือง #F8FD89 หลักฐาน: ผู้ใหญ่ที่มีภาวะดิสเล็กเซีย ดิสแคลคูเลีย หรือดิสแพรกเซีย ชอบพื้นหลังสีเหลือง (Otermans et al., 2026) เฉดนี้คือสีเหลืองที่ Rello & Bigham (2017) ทดสอบ ซึ่งพบว่าพื้นหลังโทนอุ่นอย่างสีเหลืองอ่านได้เร็วกว่าโทนเย็น ทั้งในผู้ที่มีและไม่มีภาวะดิสเล็กเซีย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarı, #F8FD89. Kanıt: disleksi, diskalkuli veya dispraksisi olan yetişkinler sarı arka planı tercih etti (Otermans et al., 2026). Bu ton, Rello ve Bigham’ın (2017) test ettiği sarıdır; orada sarı gibi sıcak arka planlar, disleksisi olan ve olmayan kişilerce soğuk renklerden daha hızlı okundu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жовтий, #F8FD89. Дані: дорослі з дислексією, дискалькулією або диспраксією віддали перевагу жовтому фону (Otermans et al., 2026). Цей відтінок — жовтий із дослідження Rello & Bigham (2017), де теплі фони, як-от жовтий, читалися швидше за холодні людьми з дислексією і без неї."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vàng, #F8FD89. Bằng chứng: người lớn mắc chứng khó đọc, khó học toán hoặc rối loạn phối hợp vận động ưa thích nền vàng (Otermans et al., 2026). Sắc độ này là màu vàng mà Rello & Bigham (2017) đã thử nghiệm; trong đó nền ấm như vàng được đọc nhanh hơn nền lạnh, ở cả người có và không có chứng khó đọc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "黄色，#F8FD89。证据：有阅读障碍、计算障碍或运动协调障碍的成年人更喜欢黄色背景（Otermans et al., 2026）。此色调为 Rello & Bigham (2017) 测试过的黄色；在该研究中，无论是否有阅读障碍，黄色等暖色背景都比冷色背景读得更快。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "黃色，#F8FD89。證據：有閱讀障礙、計算障礙或動作協調障礙的成人偏好黃色背景（Otermans et al., 2026）。此色調為 Rello & Bigham (2017) 測試過的黃色；在該研究中，無論是否有閱讀障礙，黃色等暖色背景都比冷色背景讀得更快。"
           }
         }
       }

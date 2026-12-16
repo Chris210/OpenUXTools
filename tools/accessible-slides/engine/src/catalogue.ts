@@ -47,7 +47,10 @@ export type CheckId =
   | 'long-sentences'
   | 'figurative-language'
   | 'consistent-layout'
-  | 'overview-slide';
+  | 'overview-slide'
+  | 'paragraph-bullets'
+  | 'background-colour'
+  | 'reward-symbols';
 
 export type Behaviour = 'auto' | 'review' | 'flag';
 export type Standard = 'wcag' | 'neurodivergent';
@@ -105,6 +108,8 @@ const listed = (names: readonly string[]) => (names.length > 1 ? `${names.slice(
 const BDA = 'BDA Dyslexia Style Guide (2023)';
 const COGA = 'W3C Making Content Usable (2021)';
 const HOME_OFFICE = 'Home Office accessibility posters (2016)';
+const OTERMANS = 'Otermans et al. (2026)';
+const RELLO = 'Rello and Bigham (2017)';
 
 const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   {
@@ -262,6 +267,21 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
     description: 'Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode.',
     reference: COGA, behaviour: 'auto', defaultOn: false,
   },
+  {
+    id: 'paragraph-bullets', standard: 'neurodivergent', group: 'Language', title: 'Paragraphs as bullet points',
+    description: 'Turns a paragraph of three or more sentences into bullet points, one sentence each. Only where the longer list still fits without touching anything else on the slide; otherwise the paragraph is left as it is and listed. Wording is never changed.',
+    reference: OTERMANS, behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'background-colour', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Background colour',
+    description: 'Gives every slide the background colour chosen in Settings (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when Settings uses the deck’s own backgrounds.',
+    reference: `${OTERMANS}; ${RELLO}`, behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'reward-symbols', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Reward symbols',
+    description: 'Finds stars, trophies, medals, badges and similar symbols that may be used as rewards, and adds a comment suggesting gold coins instead. Nothing is changed.',
+    reference: OTERMANS, behaviour: 'flag', defaultOn: true,
+  },
 ];
 
 /** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -284,6 +304,9 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
   'consistent-layout': ['autistic', 'dyslexic'],
   'overview-slide': ['adhd'],
   'slide-numbers': ['adhd'],
+  'paragraph-bullets': ['autistic', 'dyslexic', 'adhd'],
+  'background-colour': ['autistic', 'dyslexic', 'adhd'],
+  'reward-symbols': ['autistic', 'dyslexic', 'adhd'],
 };
 
 /** Changes Automatic mode leaves off. */
@@ -299,6 +322,8 @@ export interface Settings {
   busySlideWords: number;
   busySlideObjects: number;
   longSentenceWords: number;
+  /** The colour every slide's background gets, applied before contrast is checked. 'default' keeps the deck's own backgrounds. */
+  backgroundColour: BackgroundChoice;
 }
 
 /** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
@@ -310,6 +335,29 @@ export const DEFAULT_SETTINGS: Settings = {
   busySlideWords: 40,
   busySlideObjects: 6,
   longSentenceWords: 20,
+  backgroundColour: 'default',
+};
+
+/**
+ * Background colours offered in Settings (Chris, 16 December 2026). The
+ * colour each group preferred comes from Otermans et al. (2026), who named
+ * colours but gave no colour values:
+ *   - dyslexia: yellow, preferred by the dyslexia, dyscalculia and dyspraxia
+ *     group. #F8FD89 is the yellow Rello and Bigham (2017) tested, the only
+ *     published yellow value we found with reading-time results for readers
+ *     with dyslexia (warm backgrounds were read faster than cool ones).
+ *   - adhd: blue, preferred by the ADHD group. No study we found gives a
+ *     blue value for ADHD, so #D6E9F8 (a pale blue that keeps black text
+ *     above 15:1) is our choice. Rello and Bigham (2017) found that their
+ *     blue (#96ADFC) slowed reading for readers with and without dyslexia.
+ *   - autism: white (#FFFFFF), preferred by the autistic group, with blue a
+ *     close second.
+ */
+export type BackgroundChoice = 'default' | 'dyslexia' | 'adhd' | 'autism';
+export const BACKGROUND_COLOURS: Record<Exclude<BackgroundChoice, 'default'>, { hex: string; name: string; evidence: 'published' | 'our-choice' }> = {
+  dyslexia: { hex: 'F8FD89', name: 'yellow', evidence: 'published' },
+  adhd: { hex: 'D6E9F8', name: 'blue', evidence: 'our-choice' },
+  autism: { hex: 'FFFFFF', name: 'white', evidence: 'published' },
 };
 
 /**
@@ -345,6 +393,10 @@ export const SOURCES = [
   {
     id: 'dsm5',
     ...harvard({ lead: 'American Psychiatric Association (2013)', title: 'Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)', rest: '. Arlington, VA: American Psychiatric Publishing', url: 'https://doi.org/10.1176/appi.books.9780890425596', accessed: '15 December 2026' }),
+  },
+  {
+    id: 'rello2017',
+    ...harvard({ lead: 'Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in', title: 'Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17)', rest: '. New York: ACM, pp. 72–80', url: 'https://doi.org/10.1145/3132525.3132546', accessed: '16 December 2026' }),
   },
   {
     id: 'coga',

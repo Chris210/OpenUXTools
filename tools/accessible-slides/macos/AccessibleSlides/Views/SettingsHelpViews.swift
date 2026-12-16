@@ -3,6 +3,48 @@
 
 import SwiftUI
 
+/// The background colours offered in Settings. The colour values live in
+/// the engine (BACKGROUND_COLOURS in catalogue.ts); these are the names and
+/// the evidence shown beside the menu.
+enum SlideBackground: String, CaseIterable, Identifiable {
+    case deckDefault = "default", dyslexia, adhd, autism
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .deckDefault: String(localized: "Default (keep each slide’s background)")
+        case .dyslexia: String(localized: "Dyslexia (yellow)")
+        case .adhd: String(localized: "ADHD (blue)")
+        case .autism: String(localized: "Autism (white)")
+        }
+    }
+
+    /// The colour, for the swatch beside the menu. Matches BACKGROUND_COLOURS in the engine.
+    var swatch: Color? {
+        switch self {
+        case .deckDefault: nil
+        case .dyslexia: Color(red: 0xF8 / 255, green: 0xFD / 255, blue: 0x89 / 255)
+        case .adhd: Color(red: 0xD6 / 255, green: 0xE9 / 255, blue: 0xF8 / 255)
+        case .autism: .white
+        }
+    }
+
+    /// Where the colour comes from, said plainly: published evidence or our own choice.
+    var evidence: String {
+        switch self {
+        case .deckDefault:
+            String(localized: "Slides keep their own backgrounds. If Soft background is on, pure white becomes off-white.")
+        case .dyslexia:
+            String(localized: "Yellow, #F8FD89. Evidence: adults with dyslexia, dyscalculia or dyspraxia preferred a yellow background (Otermans et al., 2026). This shade is the yellow tested by Rello and Bigham (2017), where warm backgrounds such as yellow were read faster than cool ones by people with and without dyslexia.")
+        case .adhd:
+            String(localized: "Blue, #D6E9F8. Evidence: adults with ADHD preferred a blue background (Otermans et al., 2026). No study we found gives a shade of blue, so this pale blue is our choice. Rello and Bigham (2017) found that a stronger blue slowed reading.")
+        case .autism:
+            String(localized: "White, #FFFFFF. Evidence: autistic adults preferred a white background, with blue a close second (Otermans et al., 2026). Preferences varied widely, so check with your audience.")
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
@@ -33,6 +75,31 @@ struct SettingsView: View {
                 Stepper("Busy slide threshold: \(model.settings.busySlideObjects) objects", value: $model.settings.busySlideObjects, in: 3...20, step: 1)
                 Stepper("Long sentence threshold: \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: 12...40, step: 1)
                 Text("The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are defaults chosen for this tool, not published thresholds.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Section("Slide background colour") {
+                Picker("Background for every slide", selection: Binding(
+                    get: { SlideBackground(rawValue: model.settings.backgroundColour) ?? .deckDefault },
+                    set: { model.settings.backgroundColour = $0.rawValue }
+                )) {
+                    ForEach(SlideBackground.allCases) { Text($0.label).tag($0) }
+                }
+                let choice = SlideBackground(rawValue: model.settings.backgroundColour) ?? .deckDefault
+                HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+                    if let swatch = choice.swatch {
+                        RoundedRectangle(cornerRadius: 4)
+                            .fill(swatch)
+                            .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(.secondary, lineWidth: 1))
+                            .frame(width: 20, height: 20)
+                            .accessibilityHidden(true)
+                    }
+                    Text(choice.evidence)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text("The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -118,6 +185,8 @@ struct HelpView: View {
                 section(String(localized: "Automatic and Review Each Change"), String(localized: "Automatic takes you straight to saving and flags generated alt text and titles for later review. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice."))
                 section(String(localized: "What automatic checks cannot do"), String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles written by the app are marked as unreviewed until you check them. Charts, video and links are listed for you to check."))
                 section(String(localized: "Keynote and OpenDocument"), String(localized: "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it."))
+                section(String(localized: "Background colours"), String(localized: "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience."))
+                section(String(localized: "Bullet points and reward symbols"), String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them."))
                 section(String(localized: "PDF files"), String(localized: "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original slide deck whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs."))
                 section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
                 section(String(localized: "Alt text suggestions"), String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))"))

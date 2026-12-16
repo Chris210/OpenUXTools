@@ -32,6 +32,7 @@ import {
   checkSoundEffects,
 } from './checks-calm.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
+import { checkBackgroundColour, checkRewardSymbols, convertParagraphsToBullets } from './checks-neuro.ts';
 import {
   checkAlignment,
   checkCapitals,
@@ -70,12 +71,13 @@ import type { ImageInfo } from './checks-slide.ts';
 
 export type { CheckId, Item, RunOptions, ImageInfo };
 export { CHECKS, GROUPS, SOURCES, DEFAULT_SETTINGS };
+export { sentenceStarts } from './checks-neuro.ts';
 
 export const VERSION = '0.1.0';
 
 /**
  * Order matters: timing before motion (so 2.2.2 is reported even when motion
- * is removed), backgrounds before contrast, and new text (titles, slide
+ * is removed), backgrounds (including the colour chosen in Settings) before contrast, and new text (titles, slide
  * numbers) before language and contrast so that it is checked too.
  */
 const PIPELINE: ((ctx: Context) => void)[] = [
@@ -83,6 +85,7 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkMotion,
   checkSoundEffects,
   checkPlainBackgrounds,
+  checkBackgroundColour,
   checkPatternFills,
   checkCalmColours,
   checkSoftBackground,
@@ -104,6 +107,7 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkBusySlides,
   checkLongSentences,
   checkFigurativeLanguage,
+  checkRewardSymbols,
   checkOverviewSlide,
   checkSlideNumbers,
   checkLanguage,
@@ -155,6 +159,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
     step(ctx);
   }
   ctx.pass = 'Final layout';
+  convertParagraphsToBullets(ctx);
   const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
   const titles = ctx.items
     .filter((i) => i.checkId === 'slide-titles')
@@ -218,6 +223,9 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   }
   ctx.pass = 'Final layout';
   const commented = keepTextOnSlide(ctx, before);
+  // After the other text changes, so the room bullet points need is
+  // measured with the final font, size and spacing.
+  convertParagraphsToBullets(ctx);
   pkg.saveAsPresentation();
   // The overview slide goes first, then the review slide in front of it, as
   // the review slide is meant to be deleted.

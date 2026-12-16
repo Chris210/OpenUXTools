@@ -62,6 +62,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	var BDA = "BDA Dyslexia Style Guide (2023)";
 	var COGA = "W3C Making Content Usable (2021)";
 	var HOME_OFFICE = "Home Office accessibility posters (2016)";
+	var OTERMANS = "Otermans et al. (2026)";
 	var DEFINITIONS = [
 		{
 			id: "text-contrast",
@@ -372,6 +373,36 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: COGA,
 			behaviour: "auto",
 			defaultOn: false
+		},
+		{
+			id: "paragraph-bullets",
+			standard: "neurodivergent",
+			group: "Language",
+			title: "Paragraphs as bullet points",
+			description: "Turns a paragraph of three or more sentences into bullet points, one sentence each. Only where the longer list still fits without touching anything else on the slide; otherwise the paragraph is left as it is and listed. Wording is never changed.",
+			reference: OTERMANS,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "background-colour",
+			standard: "neurodivergent",
+			group: "Colour and backgrounds",
+			title: "Background colour",
+			description: "Gives every slide the background colour chosen in Settings (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when Settings uses the deck’s own backgrounds.",
+			reference: `${OTERMANS}; Rello and Bigham (2017)`,
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "reward-symbols",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Reward symbols",
+			description: "Finds stars, trophies, medals, badges and similar symbols that may be used as rewards, and adds a comment suggesting gold coins instead. Nothing is changed.",
+			reference: OTERMANS,
+			behaviour: "flag",
+			defaultOn: true
 		}
 	];
 	/** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -397,7 +428,22 @@ var AccessibleSlidesEngine = (function(exports) {
 		],
 		"consistent-layout": ["autistic", "dyslexic"],
 		"overview-slide": ["adhd"],
-		"slide-numbers": ["adhd"]
+		"slide-numbers": ["adhd"],
+		"paragraph-bullets": [
+			"autistic",
+			"dyslexic",
+			"adhd"
+		],
+		"background-colour": [
+			"autistic",
+			"dyslexic",
+			"adhd"
+		],
+		"reward-symbols": [
+			"autistic",
+			"dyslexic",
+			"adhd"
+		]
 	};
 	/** Changes Automatic mode leaves off. */
 	var NOT_AUTOMATIC = ["calm-colours", "overview-slide"];
@@ -414,7 +460,25 @@ var AccessibleSlidesEngine = (function(exports) {
 		minimumPointSize: 24,
 		busySlideWords: 40,
 		busySlideObjects: 6,
-		longSentenceWords: 20
+		longSentenceWords: 20,
+		backgroundColour: "default"
+	};
+	var BACKGROUND_COLOURS = {
+		dyslexia: {
+			hex: "F8FD89",
+			name: "yellow",
+			evidence: "published"
+		},
+		adhd: {
+			hex: "D6E9F8",
+			name: "blue",
+			evidence: "our-choice"
+		},
+		autism: {
+			hex: "FFFFFF",
+			name: "white",
+			evidence: "published"
+		}
 	};
 	/**
 	* Sources in Harvard style (Cite Them Right). `harvard` is Markdown, with
@@ -472,6 +536,16 @@ var AccessibleSlidesEngine = (function(exports) {
 				rest: ". Arlington, VA: American Psychiatric Publishing",
 				url: "https://doi.org/10.1176/appi.books.9780890425596",
 				accessed: "15 December 2026"
+			})
+		},
+		{
+			id: "rello2017",
+			...harvard({
+				lead: "Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in",
+				title: "Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17)",
+				rest: ". New York: ACM, pp. 72–80",
+				url: "https://doi.org/10.1145/3132525.3132546",
+				accessed: "16 December 2026"
 			})
 		},
 		{
@@ -11070,700 +11144,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	// engine/src/checks-text.ts
-	function slideRuns(slide, filter = () => true) {
-		const out = [];
-		for (const { body, shape } of textBodies(slide.doc)) {
-			if (!filter(shape)) continue;
-			for (const paragraph of kids(body, NS.a, "p")) for (const run of runs(paragraph)) out.push({
-				run,
-				paragraph,
-				shape,
-				body
-			});
-		}
-		return out;
-	}
-	function slideParagraphs(slide, filter = () => true) {
-		const out = [];
-		for (const { body, shape } of textBodies(slide.doc)) {
-			if (!filter(shape)) continue;
-			for (const paragraph of kids(body, NS.a, "p")) out.push({
-				paragraph,
-				shape,
-				body
-			});
-		}
-		return out;
-	}
-	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
-	var isBody = (s) => s.role === "body" || s.role === "subtitle";
-	var isTableShape = (s) => s.kind === "graphicFrame";
-	/**
-	* Text boxes whose growth keepTextOnSlide can measure and correct: plain
-	* shapes, not in a group (group coordinates are scaled), upright (not
-	* rotated or vertical), with a known position. Fixes that make text take more room (larger text, wider line
-	* spacing) only change these, so nothing can be pushed off the slide.
-	*/
-	var canGrowSafely = (slide) => (s) => s.kind === "sp" && !inGroup(s.el) && isUpright(s) && shapeBox(s, slide) !== null;
-	/** First value of a paragraph property found on the paragraph or its inherited styles. */
-	function inheritedParagraph(ctx, slide, shape, paragraph, read) {
-		const pPr = kid(paragraph, NS.a, "pPr");
-		if (pPr) {
-			const own = read(pPr);
-			if (own !== null) return own;
-		}
-		const level = Number(pPr?.getAttribute("lvl") ?? 0);
-		for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
-			const value = read(el);
-			if (value !== null) return value;
-		}
-		return null;
-	}
-	/**
-	* Fonts whose glyphs are symbols or icons rather than letters. Replacing them
-	* turns each icon into an empty box or a wrong letter, so they are kept.
-	*/
-	var SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji|segoe (mdl2 assets|fluent icons)|zapf ?dingbats( itc)?|itc zapf dingbats|bookshelf symbol 7|ms reference specialty|ms outlook|symbol mt|sf pro icons|font ?awesome.*|fontawesome.*|material (icons|symbols).*|glyphicons.*|ionicons|icomoon|dashicons|octicons|remixicon|bootstrap-icons|feather)$/i;
-	/** True when every character is in a Private Use Area, where icon fonts keep their icons. */
-	var ICONS_ONLY = /^[\s\u{E000}-\u{F8FF}\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]+$/u;
-	var isIconRun = (latin) => {
-		const run = latin.parentNode?.parentNode;
-		const t = run ? kid(run, NS.a, "t")?.textContent ?? "" : "";
-		return t.trim() !== "" && ICONS_ONLY.test(t);
-	};
-	function checkFont(ctx) {
-		const font = ctx.settings.font;
-		const keep = (face) => face === font || isFontChoice(face);
-		const replaceable = (latin) => {
-			const face = latin.getAttribute("typeface") ?? "";
-			return !keep(face) && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
-		};
-		const parts = ctx.pkg.templateParts();
-		const themes = parts.filter((p) => p.kind === "theme");
-		const wrong = [];
-		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
-			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
-			if (latin && !keep(latin.getAttribute("typeface") ?? "")) wrong.push(latin);
-		}
-		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
-			part,
-			latins: desc(part.doc, NS.a, "latin").filter(replaceable)
-		}));
-		const templateLatins = inTemplates.flatMap((t) => t.latins);
-		if (wrong.length || templateLatins.length) {
-			const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute("typeface")))];
-			const where = wrong.length && templateLatins.length ? "The theme and slide master use" : wrong.length ? "The theme uses" : "The slide master uses";
-			const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-			if (ctx.report("dyslexia-font", 0, {
-				count: wrong.length + templateLatins.length,
-				severity: "suggestion",
-				detail: `${where} ${list}. Text that follows them will use ${font}.`
-			})) {
-				for (const latin of wrong) {
-					latin.setAttribute("typeface", font);
-					latin.removeAttribute("panose");
-				}
-				for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
-				for (const { part, latins } of inTemplates) {
-					if (!latins.length) continue;
-					for (const latin of latins) setLatinFont(latin.parentNode, font);
-					ctx.pkg.touch(part.path);
-				}
-			}
-		}
-		for (const slide of ctx.slides()) {
-			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => replaceable(latin) && !isIconRun(latin));
-			if (!targets.length) continue;
-			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
-			if (ctx.report("dyslexia-font", slide.number, {
-				count: targets.length,
-				severity: "suggestion",
-				detail: `${plural(targets.length, "text run")} set in ${faces.slice(0, 3).join(", ")}.`
-			})) {
-				for (const latin of targets) setLatinFont(latin.parentNode, font);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function checkTextSize(ctx) {
-		const min = ctx.settings.minimumPointSize * 100;
-		for (const slide of ctx.slides()) {
-			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
-			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
-			const safe = canGrowSafely(slide);
-			const small = below((s) => isBody(s) && safe(s));
-			const inTables = below((s) => isTableShape(s));
-			const unmeasured = below((s) => isBody(s) && s.kind === "sp" && !safe(s));
-			const inFooters = below((s) => s.role === "footer" && !isAddedSlideNumber(s.name));
-			if (!small.length && !inTables.length && !unmeasured.length && !inFooters.length) continue;
-			const notes = [];
-			if (small.length) {
-				const words = wordCount(small.map((s) => runText(s.run)).join(" "));
-				notes.push(`Smallest body text is ${Math.min(...small.map(sizeOf)) / 100} pt, below ${min / 100} pt.`);
-				if (words > ctx.settings.busySlideWords) notes.push("Check that the text still fits once it is larger.");
-			}
-			if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
-			if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
-			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
-			if (ctx.report("larger-text", slide.number, {
-				count: small.length + inTables.length + unmeasured.length + inFooters.length,
-				severity: "suggestion",
-				canFix: small.length > 0,
-				detail: notes.join(" ")
-			})) {
-				for (const { run, shape } of small) {
-					ensureRunProps(run).setAttribute("sz", String(min));
-					const autofit = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit");
-					autofit?.removeAttribute("fontScale");
-					autofit?.removeAttribute("lnSpcReduction");
-				}
-				if (small.length) ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function checkLineSpacing(ctx) {
-		for (const slide of ctx.slides()) {
-			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
-				if (!paragraphText(paragraph).trim()) return false;
-				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-					const lnSpc = kid(pPr, NS.a, "lnSpc");
-					if (!lnSpc) return null;
-					const pct = kid(lnSpc, NS.a, "spcPct");
-					return pct ? pct.getAttribute("val") ?? "100000" : "points";
-				});
-				return value === null || value === "points" || Number(value) < 15e4;
-			});
-			if (!tight.length) continue;
-			const safe = canGrowSafely(slide);
-			const fixable = tight.filter(({ shape }) => safe(shape));
-			const skipped = tight.length - fixable.length;
-			const detail = `${plural(tight.length, "paragraph")} with line spacing below 1.5.` + (skipped ? ` ${skipped === 1 ? "1 is" : `${skipped} are`} in a group, a rotated or vertical box, or a box with no known position, so ${skipped === 1 ? "it is" : "they are"} not changed automatically; check ${skipped === 1 ? "it" : "them"} in PowerPoint.` : "");
-			if (ctx.report("line-spacing", slide.number, {
-				count: tight.length,
-				severity: "suggestion",
-				canFix: fixable.length > 0,
-				detail
-			})) {
-				for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	var JUSTIFIED = [
-		"just",
-		"dist",
-		"justLow",
-		"thaiDist"
-	];
-	function checkAlignment(ctx) {
-		for (const slide of ctx.slides()) {
-			const justified = slideParagraphs(slide).filter(({ paragraph, shape }) => {
-				if (!paragraphText(paragraph).trim()) return false;
-				const algn = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("algn") || null);
-				return algn !== null && JUSTIFIED.includes(algn);
-			});
-			if (!justified.length) continue;
-			if (ctx.report("left-aligned", slide.number, {
-				count: justified.length,
-				severity: "suggestion",
-				detail: `${plural(justified.length, "justified paragraph")}.`
-			})) {
-				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	var on = (v) => v === "1" || v === "true";
-	function checkEmphasis(ctx) {
-		for (const slide of ctx.slides()) {
-			const targets = slideRuns(slide).filter(({ run }) => {
-				const rPr = kid(run, NS.a, "rPr");
-				if (!rPr || !runText(run).trim()) return false;
-				const underline = rPr.getAttribute("u");
-				const isLink = !!kid(rPr, NS.a, "hlinkClick");
-				return on(rPr.getAttribute("i")) || !!underline && underline !== "none" && !isLink;
-			});
-			if (!targets.length) continue;
-			if (ctx.report("bold-emphasis", slide.number, {
-				count: targets.length,
-				severity: "suggestion",
-				detail: `${plural(targets.length, "text run")} in italics or underlined.`
-			})) {
-				for (const { run } of targets) {
-					const rPr = kid(run, NS.a, "rPr");
-					rPr.removeAttribute("i");
-					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
-					rPr.setAttribute("b", "1");
-				}
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function toSentenceCase(text) {
-		let out = "";
-		let capitaliseNext = true;
-		for (let i = 0; i < text.length; i++) {
-			const ch = text[i];
-			const lower = ch.toLowerCase();
-			const upper = ch.toUpperCase();
-			const mapped = lower.length === 1 ? lower : ch;
-			if (/\p{L}/u.test(ch)) {
-				out += capitaliseNext && upper.length === 1 ? upper : mapped;
-				capitaliseNext = false;
-			} else {
-				out += ch;
-				if (/[.!?\n]/.test(ch)) capitaliseNext = true;
-			}
-		}
-		out = out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, "$1I");
-		for (const word of text.matchAll(/\p{L}+/gu)) if (/^[A-Z]{2,}$/.test(word[0]) && !/[AEIOUY]/.test(word[0])) out = out.slice(0, word.index) + word[0] + out.slice(word.index + word[0].length);
-		return out;
-	}
-	function isAllCapitals(text) {
-		const letters = text.replace(/[^\p{L}]/gu, "");
-		return letters.length >= 6 && wordCount(text) >= 2 && letters === letters.toUpperCase() && letters !== letters.toLowerCase();
-	}
-	function checkCapitals(ctx) {
-		for (const slide of ctx.slides()) {
-			const capsParagraphs = slideParagraphs(slide).filter(({ paragraph }) => isAllCapitals(paragraphText(paragraph)));
-			const capsStyled = slideRuns(slide).filter(({ run, paragraph, shape }) => {
-				if (!runText(run).trim()) return false;
-				const own = kid(run, NS.a, "rPr")?.getAttribute("cap");
-				if (own) return own === "all";
-				const level = Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);
-				for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
-					const cap = kid(el, NS.a, "defRPr")?.getAttribute("cap");
-					if (cap) return cap === "all";
-				}
-				return false;
-			});
-			const count = capsParagraphs.length + capsStyled.length;
-			if (!count) continue;
-			const sample = capsParagraphs[0] ? `“${paragraphText(capsParagraphs[0].paragraph).slice(0, 40)}”` : "text formatted as All Caps";
-			const rewrites = capsParagraphs.length > 0;
-			const id = `no-capitals:${slide.number}`;
-			const detail = `Capitals used for ${sample}.` + (rewrites ? " Check names and acronyms, which may now be in lower case." : "");
-			if (ctx.report("no-capitals", slide.number, {
-				count,
-				severity: "suggestion",
-				detail,
-				...rewrites ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}
-			})) {
-				for (const { run } of capsStyled) ensureRunProps(run).setAttribute("cap", "none");
-				for (const { paragraph } of capsParagraphs) {
-					const textEls = runs(paragraph).map((r) => kid(r, NS.a, "t")).filter((t) => !!t);
-					const converted = toSentenceCase(textEls.map((t) => t.textContent ?? "").join(""));
-					let offset = 0;
-					for (const t of textEls) {
-						const length = (t.textContent ?? "").length;
-						t.textContent = converted.slice(offset, offset + length);
-						offset += length;
-					}
-				}
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	/**
-	* PowerPoint tables mark their first row as headers with tblPr firstRow="1".
-	* When every cell of the first row has text it is very likely a header row,
-	* so it is turned on. A row with an empty cell is only flagged: it may be
-	* data, and guessing wrong would mislead screen reader users.
-	*/
-	function checkTableHeaders(ctx) {
-		for (const slide of ctx.slides()) {
-			const fixable = [];
-			let unclear = 0;
-			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
-				const firstRow = kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow");
-				if (firstRow === "1" || firstRow === "true") continue;
-				const rows = kids(tbl, NS.a, "tr");
-				if (rows.length < 2) continue;
-				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
-				if (cells.length > 0 && cells.every((tc) => desc(tc, NS.a, "t").some((t) => (t.textContent ?? "").trim()))) fixable.push(tbl);
-				else unclear++;
-			}
-			const total = fixable.length + unclear;
-			if (!total) continue;
-			const parts = [];
-			if (fixable.length) parts.push(`${plural(fixable.length, "table")} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
-			if (unclear) parts.push(`${plural(unclear, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
-			if (ctx.report("table-headers", slide.number, {
-				count: total,
-				severity: "fail",
-				canFix: fixable.length > 0,
-				detail: parts.join(" ")
-			})) {
-				for (const tbl of fixable) {
-					let tblPr = kid(tbl, NS.a, "tblPr");
-					if (!tblPr) {
-						tblPr = make(slide.doc, NS.a, "a:tblPr");
-						tbl.insertBefore(tblPr, tbl.firstChild);
-					}
-					tblPr.setAttribute("firstRow", "1");
-				}
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
-	/** Dashes and asterisks start other things too, such as a quote's attribution. */
-	var DASH_BULLET = /^\s*[–\-*]/u;
-	function checkTypedBullets(ctx) {
-		for (const slide of ctx.slides()) {
-			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
-				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
-				return TYPED_BULLET.test(paragraphText(paragraph));
-			});
-			const dashes = /* @__PURE__ */ new Map();
-			for (const { paragraph, body } of candidates) if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
-			const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
-			if (!targets.length) continue;
-			if (ctx.report("headings-lists", slide.number, {
-				count: targets.length,
-				severity: "fail",
-				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
-			})) {
-				for (const { paragraph, shape } of targets) {
-					let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
-					for (const run of runs(paragraph)) {
-						if (remaining <= 0) break;
-						const t = kid(run, NS.a, "t");
-						if (!t) continue;
-						const text = t.textContent ?? "";
-						const cut = Math.min(remaining, text.length);
-						t.textContent = text.slice(cut);
-						remaining -= cut;
-					}
-					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-						if (kid(pPr, NS.a, "buNone")) return "none";
-						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
-						return null;
-					}) === "bullet") continue;
-					const pPr = ensureParagraphProps(paragraph);
-					const none = kid(pPr, NS.a, "buNone");
-					if (none) remove(none);
-					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
-					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
-					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
-				}
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	/**
-	* Keeps every language the deck already uses. Text with no language takes
-	* the language of the text around it (its paragraph, then its text box, then
-	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
-	* one language. Where it uses several, nothing is guessed: the slide is
-	* listed for review instead. No language is ever imposed from outside the deck.
-	*/
-	/**
-	* The language the deck itself gives each slide's text, by slide number: the
-	* one language its text runs are tagged with, else the one language of the
-	* whole deck, else the deck's default text style. '' where none is given or
-	* where several are used. Used to choose the language of suggested alt text
-	* and titles when the text is too short to detect.
-	*/
-	function slideLanguages(ctx) {
-		const only = (tags) => {
-			const distinct = new Set(tags.filter(Boolean));
-			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
-		};
-		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
-		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
-		const pres = ctx.presentation;
-		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
-		const fallback = only(defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")?.getAttribute("lang") || "") : []);
-		const out = {};
-		ctx.pkg.slides.forEach((slide, index) => {
-			const own = only(runsBySlide[index].map(({ run }) => langOf(run)));
-			const lang = own === null ? "" : own || deck || fallback || "";
-			out[slide.number] = lang;
-		});
-		return out;
-	}
-	function checkLanguage(ctx) {
-		const tagsOf = (els) => els.map((el) => el?.getAttribute("lang") || "").filter(Boolean);
-		/** The one language used, '' when none is, or null when there are several. */
-		const only = (tags) => {
-			const distinct = new Set(tags);
-			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
-		};
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
-		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
-		const deckLanguage = only(deckTags);
-		const pres = ctx.presentation;
-		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
-		const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((d) => !!d) : [];
-		const defaultLanguage = only(tagsOf(defaultDefs));
-		ctx.pkg.slides.forEach((slide, index) => {
-			const all = runsBySlide[index];
-			const rPr = (run) => kid(run, NS.a, "rPr");
-			const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
-			const resolved = [];
-			const detected = [];
-			let unresolved = 0;
-			for (const { run, paragraph, body } of all) {
-				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
-				const levels = [
-					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
-					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
-					() => slideLanguage,
-					() => deckLanguage,
-					() => defaultLanguage
-				];
-				const hint = ctx.options.languageHints?.[String(slide.number)] ?? "";
-				let lang = "";
-				for (const level of levels) {
-					lang = level();
-					if (lang !== "") break;
-				}
-				if (lang) resolved.push({
-					run,
-					lang
-				});
-				else if (lang === "" && hint) detected.push({
-					run,
-					lang: hint
-				});
-				else unresolved++;
-			}
-			const count = resolved.length + detected.length + unresolved;
-			if (!count) return;
-			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
-			const parts = [];
-			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
-			if (detected.length) parts.push(`${plural(detected.length, "text run")} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0].lang}). Check that it is right.`);
-			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
-			const fixable = [...resolved, ...detected];
-			if (ctx.report("language", slide.number, {
-				count,
-				severity: unresolved || detected.length ? "review" : "fail",
-				canFix: fixable.length > 0,
-				detail: parts.join(" ")
-			}) && fixable.length) {
-				for (const { run, lang } of fixable) ensureRunProps(run).setAttribute("lang", lang);
-				ctx.pkg.touch(slide.path);
-			}
-		});
-		if (deckLanguage) {
-			const missing = defaultDefs.filter((def) => !def.getAttribute("lang"));
-			if (missing.length && ctx.report("language", 0, {
-				count: 1,
-				severity: "fail",
-				detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.`
-			})) {
-				for (const def of missing) def.setAttribute("lang", deckLanguage);
-				ctx.pkg.touch("ppt/presentation.xml");
-			}
-		}
-	}
-	function hyperlinkColour(run, slide) {
-		const rPr = kid(run, NS.a, "rPr");
-		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
-		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
-		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
-		ref.setAttribute("val", "hlink");
-		return resolveColour(ref, slide);
-	}
-	function checkTextContrast(ctx) {
-		for (const slide of ctx.slides()) {
-			const failures = [];
-			for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-				if (!runText(run).trim()) continue;
-				const background = textBackground(body, shape, slide);
-				if (background.kind !== "solid") continue;
-				const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
-				const own = hyperlinkColour(run, slide) ?? style.colour;
-				if (!own) continue;
-				const ratio = contrast(style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own, background.rgb);
-				if (ratio < (isLargeText(style) ? 3 : 4.5)) failures.push({
-					run,
-					background: background.rgb,
-					ratio
-				});
-			}
-			if (!failures.length) continue;
-			const lowest = Math.min(...failures.map((f) => f.ratio));
-			if (ctx.report("text-contrast", slide.number, {
-				count: failures.length,
-				severity: "fail",
-				detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.`
-			})) {
-				for (const { run, background } of failures) setRunColour(run, bestTextColour(background));
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function measure(ctx, slide, shape, body, width) {
-		return estimateText(body, width, (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100, (paragraph) => {
-			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
-			return value ? Number(value) / 1e5 : 1;
-		});
-	}
-	function snapshotText(ctx) {
-		const out = /* @__PURE__ */ new Map();
-		for (const slide of ctx.slides()) {
-			const list = [];
-			for (const { body, shape } of textBodies(slide.doc)) {
-				if (shape.kind !== "sp" || !isUpright(shape)) continue;
-				const box = shapeBox(shape, slide);
-				if (!box) continue;
-				const sizes = /* @__PURE__ */ new Map();
-				const spacing = /* @__PURE__ */ new Map();
-				let smallest = 1e400;
-				for (const paragraph of kids(body, NS.a, "p")) {
-					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
-					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
-					for (const run of runs(paragraph)) {
-						sizes.set(run, kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null);
-						if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
-					}
-				}
-				const normAutofit = path(body, NS.a, "bodyPr", "normAutofit");
-				const autofit = normAutofit ? {
-					fontScale: normAutofit.getAttribute("fontScale"),
-					lnSpcReduction: normAutofit.getAttribute("lnSpcReduction")
-				} : null;
-				const needs = measure(ctx, slide, shape, body, box.cx);
-				list.push({
-					shape,
-					body,
-					box: { ...box },
-					needed: needs.height,
-					widest: needs.widest,
-					sizes,
-					smallest,
-					spacing,
-					autofit
-				});
-			}
-			out.set(slide, list);
-		}
-		return out;
-	}
-	function restoreSizes(snap) {
-		for (const [run, sz] of snap.sizes) {
-			const rPr = kid(run, NS.a, "rPr");
-			if (sz === null) rPr?.removeAttribute("sz");
-			else ensureRunProps(run).setAttribute("sz", sz);
-		}
-		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
-		if (normAutofit && snap.autofit) {
-			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-		}
-	}
-	function restoreSpacing(snap) {
-		for (const [paragraph, original] of snap.spacing) {
-			const pPr = kid(paragraph, NS.a, "pPr");
-			const current = pPr ? kid(pPr, NS.a, "lnSpc") : null;
-			if (current) remove(current);
-			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
-		}
-	}
-	/** True when a fix changed the size of any run in this text. */
-	function wasEnlarged(snap) {
-		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
-	}
-	/** True when a fix changed the line spacing of any paragraph in this text. */
-	function spacingChanged(snap) {
-		const value = (lnSpc) => lnSpc ? `${kids(lnSpc, NS.a).map((k) => `${k.localName}=${k.getAttribute("val")}`).join()}` : "";
-		return [...snap.spacing].some(([paragraph, original]) => value(path(paragraph, NS.a, "pPr", "lnSpc")) !== value(original));
-	}
-	/** Returns the original slide numbers that were given a comment. */
-	function keepTextOnSlide(ctx, snapshots) {
-		if (ctx.mode !== "apply") return [];
-		const { slideWidth, slideHeight } = ctx.pkg;
-		const flagged = [];
-		for (const slide of ctx.slides()) {
-			const kept = [];
-			const obstacles = [
-				slide.doc,
-				slide.layout,
-				slide.master
-			].flatMap((doc) => doc ? shapes(doc, { intoGroups: false }).filter((s) => (doc === slide.doc || !s.placeholder) && (s.kind !== "sp" || s.role === "footer" || desc(s.el, NS.a, "t").length || desc(s.el, NS.a, "blip").length)).map((s) => ({
-				el: s.el,
-				box: shapeBox(s, slide)
-			})) : []);
-			for (const snap of snapshots.get(slide) ?? []) {
-				const box = shapeBox(snap.shape, slide);
-				if (!box) continue;
-				const noWrap = path(snap.body, NS.a, "bodyPr")?.getAttribute("wrap") === "none";
-				let room = slideHeight - box.y;
-				let width = slideWidth - box.x;
-				for (const { el, box: other } of obstacles) {
-					if (!other || el === snap.shape.el) continue;
-					if (other.y > box.y && other.x < box.x + box.cx && other.x + other.cx > box.x) room = Math.min(room, other.y - box.y - 50800);
-					if (other.x > box.x && other.y < box.y + box.cy && other.y + other.cy > box.y) width = Math.min(width, other.x - box.x - 50800);
-				}
-				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, width));
-				const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
-				if (fits(now, box.cy)) continue;
-				if (room > box.cy && fits(now, Math.min(now.height, room))) {
-					setShapeBox(snap.shape, {
-						...box,
-						cy: Math.min(now.height, room)
-					});
-					ctx.pkg.touch(slide.path);
-					continue;
-				}
-				ctx.pkg.touch(slide.path);
-				if (wasEnlarged(snap)) {
-					restoreSizes(snap);
-					const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
-					if (fits(smaller, box.cy)) {
-						kept.push({
-							snap,
-							kept: "spacing"
-						});
-						continue;
-					}
-					if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
-						setShapeBox(snap.shape, {
-							...box,
-							cy: Math.min(smaller.height, room)
-						});
-						kept.push({
-							snap,
-							kept: "spacing"
-						});
-						continue;
-					}
-					restoreSpacing(snap);
-					kept.push({
-						snap,
-						kept: "nothing"
-					});
-				} else {
-					restoreSpacing(snap);
-					kept.push({
-						snap,
-						kept: "size"
-					});
-				}
-			}
-			if (!kept.length) continue;
-			flagged.push(slide.number);
-			const min = ctx.settings.minimumPointSize;
-			for (const { snap, kept: what } of kept) {
-				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
-				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				const text = what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
-				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
-			}
-			const snaps = snapshots.get(slide) ?? [];
-			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) {
-				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
-				if (!(item.checkId === "larger-text" ? snaps.some(wasEnlarged) : snaps.some(spacingChanged)) && (item.status === "fixed" || item.status === "needs-review")) item.status = "flag";
-			}
-		}
-		return flagged;
-	}
 	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.slides()) {
@@ -11838,6 +11218,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function isWhite(fill) {
 		return fill.kind === "solid" && fill.rgb.every((c) => c >= 252);
 	}
+	/**
+	* The background colour chosen in Settings, or null when the deck keeps its
+	* own backgrounds (the default) or the Background colour change is off.
+	*/
+	function chosenBackground(ctx) {
+		const choice = ctx.settings.backgroundColour;
+		if (!choice || choice === "default" || !ctx.enabled("background-colour")) return null;
+		const entry = BACKGROUND_COLOURS[choice];
+		return entry ? hexToRgb(entry.hex) : null;
+	}
 	/** Groups slides by where their background is defined, so each part is changed once. */
 	function backgroundSources(ctx) {
 		const groups = /* @__PURE__ */ new Map();
@@ -11875,16 +11265,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "suggestion",
 				detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`
 			})) for (const slide of group.slides) {
-				setBackground(slide.doc, ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
+				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
 					255,
 					255,
 					255
-				]);
+				]));
 				ctx.pkg.touch(slide.path);
 			}
 		}
 	}
 	function checkSoftBackground(ctx) {
+		if (chosenBackground(ctx)) return;
 		for (const group of backgroundSources(ctx)) {
 			if (!isWhite(group.fill)) continue;
 			const slideId = group.source === "slide" ? group.slides[0].number : 0;
@@ -12438,11 +11829,1086 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		"tailEnd",
 		"extLst"
 	];
+	// engine/src/checks-text.ts
+	function slideRuns(slide, filter = () => true) {
+		const out = [];
+		for (const { body, shape } of textBodies(slide.doc)) {
+			if (!filter(shape)) continue;
+			for (const paragraph of kids(body, NS.a, "p")) for (const run of runs(paragraph)) out.push({
+				run,
+				paragraph,
+				shape,
+				body
+			});
+		}
+		return out;
+	}
+	function slideParagraphs(slide, filter = () => true) {
+		const out = [];
+		for (const { body, shape } of textBodies(slide.doc)) {
+			if (!filter(shape)) continue;
+			for (const paragraph of kids(body, NS.a, "p")) out.push({
+				paragraph,
+				shape,
+				body
+			});
+		}
+		return out;
+	}
+	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
+	var isBody = (s) => s.role === "body" || s.role === "subtitle";
+	var isTableShape = (s) => s.kind === "graphicFrame";
+	/**
+	* Text boxes whose growth keepTextOnSlide can measure and correct: plain
+	* shapes, not in a group (group coordinates are scaled), upright (not
+	* rotated or vertical), with a known position. Fixes that make text take more room (larger text, wider line
+	* spacing) only change these, so nothing can be pushed off the slide.
+	*/
+	var canGrowSafely = (slide) => (s) => s.kind === "sp" && !inGroup(s.el) && isUpright(s) && shapeBox(s, slide) !== null;
+	/** First value of a paragraph property found on the paragraph or its inherited styles. */
+	function inheritedParagraph(ctx, slide, shape, paragraph, read) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		if (pPr) {
+			const own = read(pPr);
+			if (own !== null) return own;
+		}
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
+			const value = read(el);
+			if (value !== null) return value;
+		}
+		return null;
+	}
+	/**
+	* Fonts whose glyphs are symbols or icons rather than letters. Replacing them
+	* turns each icon into an empty box or a wrong letter, so they are kept.
+	*/
+	var SYMBOL_FONTS = /^(symbol|wingdings( 2| 3)?|webdings|marlett|mt extra|cambria math|segoe ui (symbol|emoji)|apple color emoji|noto (color )?emoji|segoe (mdl2 assets|fluent icons)|zapf ?dingbats( itc)?|itc zapf dingbats|bookshelf symbol 7|ms reference specialty|ms outlook|symbol mt|sf pro icons|font ?awesome.*|fontawesome.*|material (icons|symbols).*|glyphicons.*|ionicons|icomoon|dashicons|octicons|remixicon|bootstrap-icons|feather)$/i;
+	/** True when every character is in a Private Use Area, where icon fonts keep their icons. */
+	var ICONS_ONLY = /^[\s\u{E000}-\u{F8FF}\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]+$/u;
+	var isIconRun = (latin) => {
+		const run = latin.parentNode?.parentNode;
+		const t = run ? kid(run, NS.a, "t")?.textContent ?? "" : "";
+		return t.trim() !== "" && ICONS_ONLY.test(t);
+	};
+	function checkFont(ctx) {
+		const font = ctx.settings.font;
+		const keep = (face) => face === font || isFontChoice(face);
+		const replaceable = (latin) => {
+			const face = latin.getAttribute("typeface") ?? "";
+			return !keep(face) && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+		};
+		const parts = ctx.pkg.templateParts();
+		const themes = parts.filter((p) => p.kind === "theme");
+		const wrong = [];
+		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
+			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
+			if (latin && !keep(latin.getAttribute("typeface") ?? "")) wrong.push(latin);
+		}
+		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
+			part,
+			latins: desc(part.doc, NS.a, "latin").filter(replaceable)
+		}));
+		const templateLatins = inTemplates.flatMap((t) => t.latins);
+		if (wrong.length || templateLatins.length) {
+			const names = [...new Set([...wrong, ...templateLatins].map((l) => l.getAttribute("typeface")))];
+			const where = wrong.length && templateLatins.length ? "The theme and slide master use" : wrong.length ? "The theme uses" : "The slide master uses";
+			const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+			if (ctx.report("dyslexia-font", 0, {
+				count: wrong.length + templateLatins.length,
+				severity: "suggestion",
+				detail: `${where} ${list}. Text that follows them will use ${font}.`
+			})) {
+				for (const latin of wrong) {
+					latin.setAttribute("typeface", font);
+					latin.removeAttribute("panose");
+				}
+				for (const theme of themes) if (wrong.length) ctx.pkg.touch(theme.path);
+				for (const { part, latins } of inTemplates) {
+					if (!latins.length) continue;
+					for (const latin of latins) setLatinFont(latin.parentNode, font);
+					ctx.pkg.touch(part.path);
+				}
+			}
+		}
+		for (const slide of ctx.slides()) {
+			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => replaceable(latin) && !isIconRun(latin));
+			if (!targets.length) continue;
+			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
+			if (ctx.report("dyslexia-font", slide.number, {
+				count: targets.length,
+				severity: "suggestion",
+				detail: `${plural(targets.length, "text run")} set in ${faces.slice(0, 3).join(", ")}.`
+			})) {
+				for (const latin of targets) setLatinFont(latin.parentNode, font);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkTextSize(ctx) {
+		const min = ctx.settings.minimumPointSize * 100;
+		for (const slide of ctx.slides()) {
+			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
+			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
+			const safe = canGrowSafely(slide);
+			const small = below((s) => isBody(s) && safe(s));
+			const inTables = below((s) => isTableShape(s));
+			const unmeasured = below((s) => isBody(s) && s.kind === "sp" && !safe(s));
+			const inFooters = below((s) => s.role === "footer" && !isAddedSlideNumber(s.name));
+			if (!small.length && !inTables.length && !unmeasured.length && !inFooters.length) continue;
+			const notes = [];
+			if (small.length) {
+				const words = wordCount(small.map((s) => runText(s.run)).join(" "));
+				notes.push(`Smallest body text is ${Math.min(...small.map(sizeOf)) / 100} pt, below ${min / 100} pt.`);
+				if (words > ctx.settings.busySlideWords) notes.push("Check that the text still fits once it is larger.");
+			}
+			if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
+			if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
+			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
+			if (ctx.report("larger-text", slide.number, {
+				count: small.length + inTables.length + unmeasured.length + inFooters.length,
+				severity: "suggestion",
+				canFix: small.length > 0,
+				detail: notes.join(" ")
+			})) {
+				for (const { run, shape } of small) {
+					ensureRunProps(run).setAttribute("sz", String(min));
+					const autofit = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit");
+					autofit?.removeAttribute("fontScale");
+					autofit?.removeAttribute("lnSpcReduction");
+				}
+				if (small.length) ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkLineSpacing(ctx) {
+		for (const slide of ctx.slides()) {
+			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
+				if (!paragraphText(paragraph).trim()) return false;
+				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+					const lnSpc = kid(pPr, NS.a, "lnSpc");
+					if (!lnSpc) return null;
+					const pct = kid(lnSpc, NS.a, "spcPct");
+					return pct ? pct.getAttribute("val") ?? "100000" : "points";
+				});
+				return value === null || value === "points" || Number(value) < 15e4;
+			});
+			if (!tight.length) continue;
+			const safe = canGrowSafely(slide);
+			const fixable = tight.filter(({ shape }) => safe(shape));
+			const skipped = tight.length - fixable.length;
+			const detail = `${plural(tight.length, "paragraph")} with line spacing below 1.5.` + (skipped ? ` ${skipped === 1 ? "1 is" : `${skipped} are`} in a group, a rotated or vertical box, or a box with no known position, so ${skipped === 1 ? "it is" : "they are"} not changed automatically; check ${skipped === 1 ? "it" : "them"} in PowerPoint.` : "");
+			if (ctx.report("line-spacing", slide.number, {
+				count: tight.length,
+				severity: "suggestion",
+				canFix: fixable.length > 0,
+				detail
+			})) {
+				for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var JUSTIFIED = [
+		"just",
+		"dist",
+		"justLow",
+		"thaiDist"
+	];
+	function checkAlignment(ctx) {
+		for (const slide of ctx.slides()) {
+			const justified = slideParagraphs(slide).filter(({ paragraph, shape }) => {
+				if (!paragraphText(paragraph).trim()) return false;
+				const algn = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("algn") || null);
+				return algn !== null && JUSTIFIED.includes(algn);
+			});
+			if (!justified.length) continue;
+			if (ctx.report("left-aligned", slide.number, {
+				count: justified.length,
+				severity: "suggestion",
+				detail: `${plural(justified.length, "justified paragraph")}.`
+			})) {
+				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var on = (v) => v === "1" || v === "true";
+	function checkEmphasis(ctx) {
+		for (const slide of ctx.slides()) {
+			const targets = slideRuns(slide).filter(({ run }) => {
+				const rPr = kid(run, NS.a, "rPr");
+				if (!rPr || !runText(run).trim()) return false;
+				const underline = rPr.getAttribute("u");
+				const isLink = !!kid(rPr, NS.a, "hlinkClick");
+				return on(rPr.getAttribute("i")) || !!underline && underline !== "none" && !isLink;
+			});
+			if (!targets.length) continue;
+			if (ctx.report("bold-emphasis", slide.number, {
+				count: targets.length,
+				severity: "suggestion",
+				detail: `${plural(targets.length, "text run")} in italics or underlined.`
+			})) {
+				for (const { run } of targets) {
+					const rPr = kid(run, NS.a, "rPr");
+					rPr.removeAttribute("i");
+					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
+					rPr.setAttribute("b", "1");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function toSentenceCase(text) {
+		let out = "";
+		let capitaliseNext = true;
+		for (let i = 0; i < text.length; i++) {
+			const ch = text[i];
+			const lower = ch.toLowerCase();
+			const upper = ch.toUpperCase();
+			const mapped = lower.length === 1 ? lower : ch;
+			if (/\p{L}/u.test(ch)) {
+				out += capitaliseNext && upper.length === 1 ? upper : mapped;
+				capitaliseNext = false;
+			} else {
+				out += ch;
+				if (/[.!?\n]/.test(ch)) capitaliseNext = true;
+			}
+		}
+		out = out.replace(/(^|[^\p{L}])i(?=[^\p{L}]|$)/gu, "$1I");
+		for (const word of text.matchAll(/\p{L}+/gu)) if (/^[A-Z]{2,}$/.test(word[0]) && !/[AEIOUY]/.test(word[0])) out = out.slice(0, word.index) + word[0] + out.slice(word.index + word[0].length);
+		return out;
+	}
+	function isAllCapitals(text) {
+		const letters = text.replace(/[^\p{L}]/gu, "");
+		return letters.length >= 6 && wordCount(text) >= 2 && letters === letters.toUpperCase() && letters !== letters.toLowerCase();
+	}
+	function checkCapitals(ctx) {
+		for (const slide of ctx.slides()) {
+			const capsParagraphs = slideParagraphs(slide).filter(({ paragraph }) => isAllCapitals(paragraphText(paragraph)));
+			const capsStyled = slideRuns(slide).filter(({ run, paragraph, shape }) => {
+				if (!runText(run).trim()) return false;
+				const own = kid(run, NS.a, "rPr")?.getAttribute("cap");
+				if (own) return own === "all";
+				const level = Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);
+				for (const { el } of levelChain(shape, slide, ctx.presentation, level)) {
+					const cap = kid(el, NS.a, "defRPr")?.getAttribute("cap");
+					if (cap) return cap === "all";
+				}
+				return false;
+			});
+			const count = capsParagraphs.length + capsStyled.length;
+			if (!count) continue;
+			const sample = capsParagraphs[0] ? `“${paragraphText(capsParagraphs[0].paragraph).slice(0, 40)}”` : "text formatted as All Caps";
+			const rewrites = capsParagraphs.length > 0;
+			const id = `no-capitals:${slide.number}`;
+			const detail = `Capitals used for ${sample}.` + (rewrites ? " Check names and acronyms, which may now be in lower case." : "");
+			if (ctx.report("no-capitals", slide.number, {
+				count,
+				severity: "suggestion",
+				detail,
+				...rewrites ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}
+			})) {
+				for (const { run } of capsStyled) ensureRunProps(run).setAttribute("cap", "none");
+				for (const { paragraph } of capsParagraphs) {
+					const textEls = runs(paragraph).map((r) => kid(r, NS.a, "t")).filter((t) => !!t);
+					const converted = toSentenceCase(textEls.map((t) => t.textContent ?? "").join(""));
+					let offset = 0;
+					for (const t of textEls) {
+						const length = (t.textContent ?? "").length;
+						t.textContent = converted.slice(offset, offset + length);
+						offset += length;
+					}
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	/**
+	* PowerPoint tables mark their first row as headers with tblPr firstRow="1".
+	* When every cell of the first row has text it is very likely a header row,
+	* so it is turned on. A row with an empty cell is only flagged: it may be
+	* data, and guessing wrong would mislead screen reader users.
+	*/
+	function checkTableHeaders(ctx) {
+		for (const slide of ctx.slides()) {
+			const fixable = [];
+			let unclear = 0;
+			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
+				const firstRow = kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow");
+				if (firstRow === "1" || firstRow === "true") continue;
+				const rows = kids(tbl, NS.a, "tr");
+				if (rows.length < 2) continue;
+				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
+				if (cells.length > 0 && cells.every((tc) => desc(tc, NS.a, "t").some((t) => (t.textContent ?? "").trim()))) fixable.push(tbl);
+				else unclear++;
+			}
+			const total = fixable.length + unclear;
+			if (!total) continue;
+			const parts = [];
+			if (fixable.length) parts.push(`${plural(fixable.length, "table")} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
+			if (unclear) parts.push(`${plural(unclear, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+			if (ctx.report("table-headers", slide.number, {
+				count: total,
+				severity: "fail",
+				canFix: fixable.length > 0,
+				detail: parts.join(" ")
+			})) {
+				for (const tbl of fixable) {
+					let tblPr = kid(tbl, NS.a, "tblPr");
+					if (!tblPr) {
+						tblPr = make(slide.doc, NS.a, "a:tblPr");
+						tbl.insertBefore(tblPr, tbl.firstChild);
+					}
+					tblPr.setAttribute("firstRow", "1");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
+	/** Dashes and asterisks start other things too, such as a quote's attribution. */
+	var DASH_BULLET = /^\s*[–\-*]/u;
+	function checkTypedBullets(ctx) {
+		for (const slide of ctx.slides()) {
+			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
+				const pPr = kid(paragraph, NS.a, "pPr");
+				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
+				return TYPED_BULLET.test(paragraphText(paragraph));
+			});
+			const dashes = /* @__PURE__ */ new Map();
+			for (const { paragraph, body } of candidates) if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
+			const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
+			if (!targets.length) continue;
+			if (ctx.report("headings-lists", slide.number, {
+				count: targets.length,
+				severity: "fail",
+				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
+			})) {
+				for (const { paragraph, shape } of targets) {
+					let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
+					for (const run of runs(paragraph)) {
+						if (remaining <= 0) break;
+						const t = kid(run, NS.a, "t");
+						if (!t) continue;
+						const text = t.textContent ?? "";
+						const cut = Math.min(remaining, text.length);
+						t.textContent = text.slice(cut);
+						remaining -= cut;
+					}
+					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+						if (kid(pPr, NS.a, "buNone")) return "none";
+						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
+						return null;
+					}) === "bullet") continue;
+					const pPr = ensureParagraphProps(paragraph);
+					const none = kid(pPr, NS.a, "buNone");
+					if (none) remove(none);
+					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
+					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
+					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	/**
+	* Keeps every language the deck already uses. Text with no language takes
+	* the language of the text around it (its paragraph, then its text box, then
+	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
+	* one language. Where it uses several, nothing is guessed: the slide is
+	* listed for review instead. No language is ever imposed from outside the deck.
+	*/
+	/**
+	* The language the deck itself gives each slide's text, by slide number: the
+	* one language its text runs are tagged with, else the one language of the
+	* whole deck, else the deck's default text style. '' where none is given or
+	* where several are used. Used to choose the language of suggested alt text
+	* and titles when the text is too short to detect.
+	*/
+	function slideLanguages(ctx) {
+		const only = (tags) => {
+			const distinct = new Set(tags.filter(Boolean));
+			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
+		};
+		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
+		const pres = ctx.presentation;
+		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
+		const fallback = only(defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")?.getAttribute("lang") || "") : []);
+		const out = {};
+		ctx.pkg.slides.forEach((slide, index) => {
+			const own = only(runsBySlide[index].map(({ run }) => langOf(run)));
+			const lang = own === null ? "" : own || deck || fallback || "";
+			out[slide.number] = lang;
+		});
+		return out;
+	}
+	function checkLanguage(ctx) {
+		const tagsOf = (els) => els.map((el) => el?.getAttribute("lang") || "").filter(Boolean);
+		/** The one language used, '' when none is, or null when there are several. */
+		const only = (tags) => {
+			const distinct = new Set(tags);
+			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
+		};
+		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
+		const deckLanguage = only(deckTags);
+		const pres = ctx.presentation;
+		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
+		const defaultDefs = defaults ? kids(defaults, NS.a).map((lvl) => kid(lvl, NS.a, "defRPr")).filter((d) => !!d) : [];
+		const defaultLanguage = only(tagsOf(defaultDefs));
+		ctx.pkg.slides.forEach((slide, index) => {
+			const all = runsBySlide[index];
+			const rPr = (run) => kid(run, NS.a, "rPr");
+			const slideLanguage = only(tagsOf(all.map(({ run }) => rPr(run))));
+			const resolved = [];
+			const detected = [];
+			let unresolved = 0;
+			for (const { run, paragraph, body } of all) {
+				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
+				const levels = [
+					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => slideLanguage,
+					() => deckLanguage,
+					() => defaultLanguage
+				];
+				const hint = ctx.options.languageHints?.[String(slide.number)] ?? "";
+				let lang = "";
+				for (const level of levels) {
+					lang = level();
+					if (lang !== "") break;
+				}
+				if (lang) resolved.push({
+					run,
+					lang
+				});
+				else if (lang === "" && hint) detected.push({
+					run,
+					lang: hint
+				});
+				else unresolved++;
+			}
+			const count = resolved.length + detected.length + unresolved;
+			if (!count) return;
+			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
+			const parts = [];
+			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
+			if (detected.length) parts.push(`${plural(detected.length, "text run")} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0].lang}). Check that it is right.`);
+			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
+			const fixable = [...resolved, ...detected];
+			if (ctx.report("language", slide.number, {
+				count,
+				severity: unresolved || detected.length ? "review" : "fail",
+				canFix: fixable.length > 0,
+				detail: parts.join(" ")
+			}) && fixable.length) {
+				for (const { run, lang } of fixable) ensureRunProps(run).setAttribute("lang", lang);
+				ctx.pkg.touch(slide.path);
+			}
+		});
+		if (deckLanguage) {
+			const missing = defaultDefs.filter((def) => !def.getAttribute("lang"));
+			if (missing.length && ctx.report("language", 0, {
+				count: 1,
+				severity: "fail",
+				detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.`
+			})) {
+				for (const def of missing) def.setAttribute("lang", deckLanguage);
+				ctx.pkg.touch("ppt/presentation.xml");
+			}
+		}
+	}
+	function hyperlinkColour(run, slide) {
+		const rPr = kid(run, NS.a, "rPr");
+		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
+		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
+		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
+		ref.setAttribute("val", "hlink");
+		return resolveColour(ref, slide);
+	}
+	/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
+	function contrastFailures(ctx, slide) {
+		const failures = [];
+		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
+			if (!runText(run).trim()) continue;
+			const background = textBackground(body, shape, slide);
+			if (background.kind !== "solid") continue;
+			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
+			const own = hyperlinkColour(run, slide) ?? style.colour;
+			if (!own) continue;
+			const ratio = contrast(style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own, background.rgb);
+			if (ratio < (isLargeText(style) ? 3 : 4.5)) failures.push({
+				run,
+				background: background.rgb,
+				ratio
+			});
+		}
+		return failures;
+	}
+	function checkTextContrast(ctx) {
+		for (const slide of ctx.slides()) {
+			const failures = contrastFailures(ctx, slide);
+			if (!failures.length) continue;
+			const lowest = Math.min(...failures.map((f) => f.ratio));
+			if (ctx.report("text-contrast", slide.number, {
+				count: failures.length,
+				severity: "fail",
+				detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.`
+			})) {
+				for (const { run, background } of failures) setRunColour(run, bestTextColour(background));
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function measure(ctx, slide, shape, body, width) {
+		return estimateText(body, width, (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100, (paragraph) => {
+			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
+			return value ? Number(value) / 1e5 : 1;
+		});
+	}
+	function snapshotText(ctx) {
+		const out = /* @__PURE__ */ new Map();
+		for (const slide of ctx.slides()) {
+			const list = [];
+			for (const { body, shape } of textBodies(slide.doc)) {
+				if (shape.kind !== "sp" || !isUpright(shape)) continue;
+				const box = shapeBox(shape, slide);
+				if (!box) continue;
+				const sizes = /* @__PURE__ */ new Map();
+				const spacing = /* @__PURE__ */ new Map();
+				let smallest = 1e400;
+				for (const paragraph of kids(body, NS.a, "p")) {
+					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
+					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
+					for (const run of runs(paragraph)) {
+						sizes.set(run, kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null);
+						if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
+					}
+				}
+				const normAutofit = path(body, NS.a, "bodyPr", "normAutofit");
+				const autofit = normAutofit ? {
+					fontScale: normAutofit.getAttribute("fontScale"),
+					lnSpcReduction: normAutofit.getAttribute("lnSpcReduction")
+				} : null;
+				const needs = measure(ctx, slide, shape, body, box.cx);
+				list.push({
+					shape,
+					body,
+					box: { ...box },
+					needed: needs.height,
+					widest: needs.widest,
+					sizes,
+					smallest,
+					spacing,
+					autofit
+				});
+			}
+			out.set(slide, list);
+		}
+		return out;
+	}
+	function restoreSizes(snap) {
+		for (const [run, sz] of snap.sizes) {
+			const rPr = kid(run, NS.a, "rPr");
+			if (sz === null) rPr?.removeAttribute("sz");
+			else ensureRunProps(run).setAttribute("sz", sz);
+		}
+		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
+		if (normAutofit && snap.autofit) {
+			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
+		}
+	}
+	function restoreSpacing(snap) {
+		for (const [paragraph, original] of snap.spacing) {
+			const pPr = kid(paragraph, NS.a, "pPr");
+			const current = pPr ? kid(pPr, NS.a, "lnSpc") : null;
+			if (current) remove(current);
+			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
+		}
+	}
+	/** True when a fix changed the size of any run in this text. */
+	function wasEnlarged(snap) {
+		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
+	}
+	/** True when a fix changed the line spacing of any paragraph in this text. */
+	function spacingChanged(snap) {
+		const value = (lnSpc) => lnSpc ? `${kids(lnSpc, NS.a).map((k) => `${k.localName}=${k.getAttribute("val")}`).join()}` : "";
+		return [...snap.spacing].some(([paragraph, original]) => value(path(paragraph, NS.a, "pPr", "lnSpc")) !== value(original));
+	}
+	/** Returns the original slide numbers that were given a comment. */
+	function keepTextOnSlide(ctx, snapshots) {
+		if (ctx.mode !== "apply") return [];
+		const { slideWidth, slideHeight } = ctx.pkg;
+		const flagged = [];
+		for (const slide of ctx.slides()) {
+			const kept = [];
+			const obstacles = [
+				slide.doc,
+				slide.layout,
+				slide.master
+			].flatMap((doc) => doc ? shapes(doc, { intoGroups: false }).filter((s) => (doc === slide.doc || !s.placeholder) && (s.kind !== "sp" || s.role === "footer" || desc(s.el, NS.a, "t").length || desc(s.el, NS.a, "blip").length)).map((s) => ({
+				el: s.el,
+				box: shapeBox(s, slide)
+			})) : []);
+			for (const snap of snapshots.get(slide) ?? []) {
+				const box = shapeBox(snap.shape, slide);
+				if (!box) continue;
+				const noWrap = path(snap.body, NS.a, "bodyPr")?.getAttribute("wrap") === "none";
+				let room = slideHeight - box.y;
+				let width = slideWidth - box.x;
+				for (const { el, box: other } of obstacles) {
+					if (!other || el === snap.shape.el) continue;
+					if (other.y > box.y && other.x < box.x + box.cx && other.x + other.cx > box.x) room = Math.min(room, other.y - box.y - 50800);
+					if (other.x > box.x && other.y < box.y + box.cy && other.y + other.cy > box.y) width = Math.min(width, other.x - box.x - 50800);
+				}
+				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, width));
+				const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
+				if (fits(now, box.cy)) continue;
+				if (room > box.cy && fits(now, Math.min(now.height, room))) {
+					setShapeBox(snap.shape, {
+						...box,
+						cy: Math.min(now.height, room)
+					});
+					ctx.pkg.touch(slide.path);
+					continue;
+				}
+				ctx.pkg.touch(slide.path);
+				if (wasEnlarged(snap)) {
+					restoreSizes(snap);
+					const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
+					if (fits(smaller, box.cy)) {
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
+						setShapeBox(snap.shape, {
+							...box,
+							cy: Math.min(smaller.height, room)
+						});
+						kept.push({
+							snap,
+							kept: "spacing"
+						});
+						continue;
+					}
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "nothing"
+					});
+				} else {
+					restoreSpacing(snap);
+					kept.push({
+						snap,
+						kept: "size"
+					});
+				}
+			}
+			if (!kept.length) continue;
+			flagged.push(slide.number);
+			const min = ctx.settings.minimumPointSize;
+			for (const { snap, kept: what } of kept) {
+				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
+				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
+				const text = what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+			}
+			const snaps = snapshots.get(slide) ?? [];
+			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) {
+				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
+				if (!(item.checkId === "larger-text" ? snaps.some(wasEnlarged) : snaps.some(spacingChanged)) && (item.status === "fixed" || item.status === "needs-review")) item.status = "flag";
+			}
+		}
+		return flagged;
+	}
+	// engine/src/checks-neuro.ts
+	var commentDate = (ctx) => ctx.options.commentDate ?? "2026-01-01T00:00:00.000";
+	function checkBackgroundColour(ctx) {
+		const rgb = chosenBackground(ctx);
+		if (!rgb) return;
+		const choice = BACKGROUND_COLOURS[ctx.settings.backgroundColour];
+		const hex = rgbToHex(rgb).toUpperCase();
+		for (const group of backgroundSources(ctx)) {
+			if (group.fill.kind === "complex") continue;
+			if (group.fill.kind === "solid" && rgbToHex(group.fill.rgb).toUpperCase() === hex) continue;
+			const slides = group.slides.filter((s) => !isAddedSlide(s));
+			if (!slides.length) continue;
+			const slideId = group.source === "slide" ? slides[0].number : 0;
+			const detail = `Background on ${slides.length === 1 ? `slide ${slides[0].number}` : `${slides.length} slides`} set to ${choice.name} (#${hex}), the colour chosen in Settings.`;
+			if (!ctx.report("background-colour", slideId, {
+				count: slides.length,
+				severity: "suggestion",
+				detail
+			})) continue;
+			const kept = [];
+			for (const slide of slides) {
+				const cSld = kid(slide.doc.documentElement, NS.p, "cSld");
+				const before = cSld ? kid(cSld, NS.p, "bg") : null;
+				const saved = before ? before.cloneNode(true) : null;
+				const failingBefore = contrastFailures(ctx, slide).length;
+				setBackground(slide.doc, rgb);
+				if (!ctx.enabled("text-contrast") && contrastFailures(ctx, slide).length > failingBefore) {
+					const added = cSld ? kid(cSld, NS.p, "bg") : null;
+					if (added) remove(added);
+					if (saved && cSld) cSld.insertBefore(saved, cSld.firstChild);
+					kept.push(slide.number);
+					continue;
+				}
+				ctx.pkg.touch(slide.path);
+			}
+			if (kept.length) {
+				const item = ctx.items.find((i) => i.id === `background-colour:${slideId}`);
+				if (item) item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+			}
+		}
+	}
+	/** Abbreviations that end in a full stop without ending the sentence. */
+	var ABBREVIATIONS = /* @__PURE__ */ new Set([
+		"mr",
+		"mrs",
+		"ms",
+		"mx",
+		"dr",
+		"prof",
+		"sr",
+		"jr",
+		"st",
+		"mt",
+		"rev",
+		"hon",
+		"gen",
+		"col",
+		"lt",
+		"sgt",
+		"capt",
+		"vs",
+		"etc",
+		"cf",
+		"al",
+		"fig",
+		"figs",
+		"no",
+		"nos",
+		"vol",
+		"vols",
+		"pp",
+		"p",
+		"ch",
+		"sec",
+		"approx",
+		"dept",
+		"est",
+		"inc",
+		"ltd",
+		"co",
+		"corp",
+		"univ",
+		"ed",
+		"eds",
+		"eq",
+		"min",
+		"max",
+		"misc",
+		"ref",
+		"refs",
+		"tel",
+		"ext",
+		"jan",
+		"feb",
+		"mar",
+		"apr",
+		"jun",
+		"jul",
+		"aug",
+		"sep",
+		"sept",
+		"oct",
+		"nov",
+		"dec"
+	]);
+	/**
+	* Character positions where a new sentence starts. A sentence ends at ., !,
+	* ? or … (and any closing quote or bracket), followed by a space and then a
+	* capital letter, a digit or an opening quote or bracket. Full stops after
+	* abbreviations (Dr., e.g., etc.) and single initials (J. Smith) do not end
+	* a sentence, and decimals (3.5) have no space after the point. When in
+	* doubt, no split is made.
+	*/
+	function sentenceStarts(text) {
+		const starts = [];
+		const end = /([.!?…]+)["”’)\]]*(\s+)/gu;
+		for (let m = end.exec(text); m; m = end.exec(text)) {
+			const next = m.index + m[0].length;
+			if (next >= text.length) break;
+			if (!/^[\p{Lu}\p{N}"“‘(\[]/u.test(text.slice(next, next + 1))) continue;
+			if (m[1] === ".") {
+				const word = /([\p{L}.]+)$/u.exec(text.slice(0, m.index))?.[1] ?? "";
+				const bare = word.replace(/\.$/, "").toLowerCase();
+				if (ABBREVIATIONS.has(bare)) continue;
+				if (/^\p{Lu}$/u.test(word)) continue;
+				if (/^(\p{L}\.)+\p{L}$/u.test(word)) continue;
+			}
+			starts.push(next);
+		}
+		return starts;
+	}
+	/** The paragraph's sentences as [start, end) ranges of its text, without the spaces between them. */
+	function sentenceRanges(text) {
+		const starts = [0, ...sentenceStarts(text)];
+		return starts.map((start, i) => {
+			let stop = i + 1 < starts.length ? starts[i + 1] : text.length;
+			while (stop > start && /\s/u.test(text[stop - 1])) stop--;
+			return [start, stop];
+		}).filter(([a, b]) => b > a && /\p{L}/u.test(text.slice(a, b)));
+	}
+	/** Paragraphs with only plain runs, no bullet or number of their own and three or more sentences. */
+	function candidateParagraphs(ctx, slide, shape, body) {
+		const out = [];
+		for (const paragraph of kids(body, NS.a, "p")) {
+			if (kids(paragraph, NS.a).some((k) => ![
+				"pPr",
+				"r",
+				"endParaRPr"
+			].includes(k.localName ?? ""))) continue;
+			if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+				if (kid(pPr, NS.a, "buAutoNum")) return "number";
+				if (kid(pPr, NS.a, "buNone")) return "none";
+				if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buBlip")) return "bullet";
+				return null;
+			}) === "number") continue;
+			const pPr = kid(paragraph, NS.a, "pPr");
+			if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buBlip"))) continue;
+			const ranges = sentenceRanges(paragraphText(paragraph));
+			if (ranges.length >= 3) out.push({
+				paragraph,
+				ranges
+			});
+		}
+		return out;
+	}
+	var BULLET_INDENT = 342900;
+	/** New paragraphs, one per sentence, with the original formatting and a bullet each. */
+	function splitParagraph(ctx, slide, shape, paragraph, ranges) {
+		const doc = paragraph.ownerDocument;
+		const runEls = kids(paragraph, NS.a, "r");
+		const offsets = [];
+		let pos = 0;
+		for (const run of runEls) {
+			const len = (kid(run, NS.a, "t")?.textContent ?? "").length;
+			offsets.push({
+				run,
+				start: pos,
+				end: pos + len
+			});
+			pos += len;
+		}
+		const pPr = kid(paragraph, NS.a, "pPr");
+		const endPr = kid(paragraph, NS.a, "endParaRPr");
+		const inheritsBullet = inheritedParagraph(ctx, slide, shape, paragraph, (p) => {
+			if (kid(p, NS.a, "buNone")) return "none";
+			if (kid(p, NS.a, "buChar") || kid(p, NS.a, "buBlip")) return "bullet";
+			return null;
+		}) === "bullet" && !(pPr && kid(pPr, NS.a, "buNone"));
+		return ranges.map(([start, end]) => {
+			const p = make(doc, NS.a, "a:p");
+			if (pPr) p.appendChild(pPr.cloneNode(true));
+			if (!inheritsBullet) {
+				const props = ensureParagraphProps(p);
+				const none = kid(props, NS.a, "buNone");
+				if (none) remove(none);
+				if (!props.getAttribute("marL")) props.setAttribute("marL", String(BULLET_INDENT));
+				if (!props.getAttribute("indent")) props.setAttribute("indent", String(-342900));
+				if (!kid(props, NS.a, "buFont")) insertOrdered(props, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+				insertOrdered(props, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+			}
+			for (const { run, start: rs, end: re } of offsets) {
+				const a = Math.max(start, rs);
+				const b = Math.min(end, re);
+				if (b <= a) continue;
+				const copy = run.cloneNode(true);
+				const t = kid(copy, NS.a, "t");
+				if (t) t.textContent = (kid(run, NS.a, "t")?.textContent ?? "").slice(a - rs, b - rs);
+				p.appendChild(copy);
+			}
+			if (endPr) p.appendChild(endPr.cloneNode(true));
+			return p;
+		});
+	}
+	var overlaps = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
+	/**
+	* Everything the text box must not touch: every other object on the slide
+	* (text boxes, pictures, shapes, tables, groups, lines), except empty
+	* placeholders, which do not show in the slide show, and the template's own
+	* text and pictures (logos, footers).
+	*/
+	function obstaclesFor(shape, slide) {
+		const out = [];
+		for (const other of shapes(slide.doc, { intoGroups: false })) {
+			if (other.el === shape.el) continue;
+			if (other.placeholder && other.kind === "sp" && !desc(other.el, NS.a, "t").some((t) => (t.textContent ?? "").trim())) continue;
+			out.push(shapeBox(other, slide));
+		}
+		for (const doc of [slide.layout, slide.master]) {
+			if (!doc) continue;
+			for (const other of shapes(doc, { intoGroups: false })) {
+				if (other.placeholder) continue;
+				if (other.kind === "sp" && !desc(other.el, NS.a, "t").length && !desc(other.el, NS.a, "blip").length) continue;
+				out.push(shapeBox(other, slide));
+			}
+		}
+		return out;
+	}
+	/**
+	* Turns paragraphs of three or more sentences into bullet points, one
+	* sentence each, but only where the text box, grown downwards if the list
+	* needs more room, stays on the slide and touches no other object. Anything
+	* else is left as it is, listed, and (when changes are made) given a
+	* comment on the slide. Runs after the other text changes, so the room
+	* needed is measured with the final font, size and spacing.
+	*/
+	function convertParagraphsToBullets(ctx) {
+		const { slideWidth, slideHeight } = ctx.pkg;
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide)) continue;
+			let converted = 0;
+			const left = [];
+			const applied = [];
+			for (const { shape, body } of textBodies(slide.doc)) {
+				if (shape.role !== "body" && shape.role !== "subtitle") continue;
+				if (shape.kind !== "sp") continue;
+				const found = candidateParagraphs(ctx, slide, shape, body);
+				if (!found.length) continue;
+				const box = shapeBox(shape, slide);
+				if (inGroup(shape.el) || !isUpright(shape) || !box) {
+					for (const f of found) left.push({
+						sentences: f.ranges.length,
+						reason: "its text box is grouped, rotated or has no known position, so there is no safe way to check that the list would fit"
+					});
+					continue;
+				}
+				const changes = found.map(({ paragraph, ranges }) => ({
+					paragraph,
+					parts: splitParagraph(ctx, slide, shape, paragraph, ranges)
+				}));
+				for (const { paragraph, parts } of changes) {
+					for (const part of parts) body.insertBefore(part, paragraph);
+					body.removeChild(paragraph);
+				}
+				const needed = measure(ctx, slide, shape, body, Math.max(1, box.cx - BULLET_INDENT)).height;
+				const grown = {
+					...box,
+					cy: Math.max(box.cy, Math.ceil(needed))
+				};
+				const onSlide = grown.x >= 0 && grown.y >= 0 && grown.x + grown.cx <= slideWidth && grown.y + grown.cy <= slideHeight;
+				const obstacles = obstaclesFor(shape, slide);
+				const unknown = obstacles.some((o) => o === null);
+				const touches = obstacles.some((o) => o !== null && overlaps(grown, o));
+				if (!onSlide || unknown || touches) {
+					for (const { paragraph, parts } of changes) {
+						parts[0].parentNode.insertBefore(paragraph, parts[0]);
+						for (const part of parts) body.removeChild(part);
+					}
+					const reason = !onSlide ? "the bullet points would not fit on the slide" : unknown ? "another object on the slide has no known position, so there is no safe way to check that the list would not overlap it" : "the bullet points would overlap another object on the slide";
+					for (const f of found) left.push({
+						sentences: f.ranges.length,
+						reason
+					});
+					continue;
+				}
+				if (ctx.mode === "analyse") for (const { paragraph, parts } of changes) {
+					parts[0].parentNode.insertBefore(paragraph, parts[0]);
+					for (const part of parts) body.removeChild(part);
+				}
+				applied.push({
+					shape,
+					body,
+					changes,
+					box,
+					grown
+				});
+				converted += changes.length;
+			}
+			if (!converted && !left.length) continue;
+			const parts = [converted ? `${plural(converted, "paragraph")} of three or more sentences ${ctx.mode === "analyse" ? "can be turned" : "turned"} into bullet points, one sentence each.` : "", left.length ? `${plural(left.length, "paragraph")} of three or more sentences left as ${left.length === 1 ? "it is" : "they are"}: ${[...new Set(left.map((l) => l.reason))].join("; ")}.` : ""].filter(Boolean);
+			const fix = ctx.report("paragraph-bullets", slide.number, {
+				count: converted + left.length,
+				severity: "suggestion",
+				canFix: converted > 0,
+				detail: parts.join(" ")
+			});
+			if (ctx.mode !== "apply") continue;
+			if (!fix) {
+				for (const { body, changes } of applied) for (const { paragraph, parts: split } of changes) {
+					split[0].parentNode.insertBefore(paragraph, split[0]);
+					for (const part of split) body.removeChild(part);
+				}
+				if (!ctx.enabled("paragraph-bullets")) continue;
+			} else {
+				for (const { shape, box, grown } of applied) if (grown.cy > box.cy) setShapeBox(shape, grown);
+				if (applied.length) ctx.pkg.touch(slide.path);
+			}
+			if (left.length && ctx.enabled("paragraph-bullets")) {
+				const most = Math.max(...left.map((l) => l.sentences));
+				addSlideComment(ctx.pkg, slide, `${left.length === 1 ? "A paragraph" : `${left.length} paragraphs`} on this slide ${left.length === 1 ? "has" : "have"} three or more sentences (up to ${most}). EverySlide did not turn ${left.length === 1 ? "it" : "them"} into bullet points, because ${left[0].reason}. For easier reading, consider one bullet point per sentence, and move some content to another slide if it does not fit.`, commentDate(ctx));
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	/** Characters that are often used as rewards. Coins (🪙) are left alone. */
+	var REWARD_CHARACTERS = /[★☆⭐🌟✪✯✰🏆🥇🥈🥉🏅🎖🎁🎉🎊💎👑🏵]/u;
+	/** Words in a picture's name or alt text that suggest a reward. */
+	var REWARD_WORDS = /\b(trophy|trophies|medal|medals|rosette|award|reward|prize|gold star|star sticker|sticker|badge|gift ?box|treasure chest)\b/i;
+	/** Preset shapes drawn as stars or awards. */
+	var STAR_SHAPES = /^star\d+$/;
+	var COIN_WORDS = /\bcoins?\b/i;
+	function checkRewardSymbols(ctx) {
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide)) continue;
+			const found = /* @__PURE__ */ new Set();
+			let count = 0;
+			for (const shape of shapes(slide.doc)) {
+				const cNvPr = desc(shape.el, NS.p, "cNvPr")[0];
+				const label = `${cNvPr?.getAttribute("name") ?? ""} ${cNvPr?.getAttribute("descr") ?? ""} ${cNvPr?.getAttribute("title") ?? ""}`;
+				const chars = [...desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" ").matchAll(new RegExp(REWARD_CHARACTERS.source, "gu"))].map((m) => m[0]);
+				for (const c of chars) found.add(c);
+				count += chars.length;
+				if ((shape.kind === "pic" || desc(shape.el, NS.a, "blip").length > 0) && REWARD_WORDS.test(label) && !COIN_WORDS.test(label)) {
+					found.add(`a picture (“${(REWARD_WORDS.exec(label)?.[0] ?? "").toLowerCase()}”)`);
+					count++;
+				}
+				const prst = desc(shape.el, NS.a, "prstGeom")[0]?.getAttribute("prst") ?? "";
+				if (STAR_SHAPES.test(prst)) {
+					found.add("a star shape");
+					count++;
+				}
+			}
+			if (!count) continue;
+			const list = [...found];
+			const what = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
+			ctx.report("reward-symbols", slide.number, {
+				count,
+				severity: "suggestion",
+				canFix: false,
+				detail: `Uses ${what}, which may be meant as a reward. If so, consider a gold coin instead.`
+			});
+			if (ctx.mode === "apply" && ctx.enabled("reward-symbols") && !ctx.options.excluded?.includes(`reward-symbols:${slide.number}`)) {
+				addSlideComment(ctx.pkg, slide, `This slide uses ${what}. If ${list.length === 1 ? "it is" : "these are"} meant as a reward, consider using gold coins instead. In a survey of adults with ADHD, autism, or dyslexia, dyscalculia or dyspraxia, a gold coin was the most preferred reward icon in every group (Otermans et al., 2026).`, commentDate(ctx));
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
 	// engine/src/index.ts
 	var VERSION = "0.1.0";
 	/**
 	* Order matters: timing before motion (so 2.2.2 is reported even when motion
-	* is removed), backgrounds before contrast, and new text (titles, slide
+	* is removed), backgrounds (including the colour chosen in Settings) before contrast, and new text (titles, slide
 	* numbers) before language and contrast so that it is checked too.
 	*/
 	var PIPELINE = [
@@ -12450,6 +12916,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		checkMotion,
 		checkSoundEffects,
 		checkPlainBackgrounds,
+		checkBackgroundColour,
 		checkPatternFills,
 		checkCalmColours,
 		checkSoftBackground,
@@ -12471,6 +12938,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		checkBusySlides,
 		checkLongSentences,
 		checkFigurativeLanguage,
+		checkRewardSymbols,
 		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,
@@ -12496,6 +12964,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			step(ctx);
 		}
 		ctx.pass = "Final layout";
+		convertParagraphsToBullets(ctx);
 		const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
 		const titles = ctx.items.filter((i) => i.checkId === "slide-titles").map((i) => {
 			const slide = pkg.slides.find((s) => s.number === i.slide);
@@ -12536,6 +13005,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		ctx.pass = "Final layout";
 		const commented = keepTextOnSlide(ctx, before);
+		convertParagraphsToBullets(ctx);
 		pkg.saveAsPresentation();
 		const numbered = ctx.items.some((i) => i.checkId === "slide-numbers" && (i.status === "fixed" || i.status === "needs-review"));
 		const reviewSlides = pkg.slides.filter(isReviewSlide).length;
@@ -12679,6 +13149,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	exports.apply = apply;
 	exports.bridge = bridge;
 	exports.media = media;
+	exports.sentenceStarts = sentenceStarts;
 	exports.singleSlide = singleSlide;
 	return exports;
 })({});
