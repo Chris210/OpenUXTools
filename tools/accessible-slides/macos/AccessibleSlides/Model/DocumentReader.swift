@@ -17,6 +17,7 @@
 
 import CoreGraphics
 import Foundation
+import PDFKit
 import Vision
 
 enum DocumentReader {
@@ -55,7 +56,8 @@ enum DocumentReader {
             title: title,
             paragraphs: document.paragraphs.map(\.transcript),
             tables: document.tables.map { table in table.rows.map { row in row.map(\.content.text.transcript) } },
-            lists: document.lists.map { list in list.items.map(\.itemString) }
+            lists: document.lists.map { list in list.items.map(\.itemString) },
+            allText: document.text.transcript
         )
     }
     #endif
@@ -67,12 +69,13 @@ enum DocumentReader {
     /// PDF cannot be opened (for example, when it is password-protected).
     /// Stops early when its task is cancelled (another file was opened).
     static func pageTitles(of url: URL, pages: Int) async -> [Int: String] {
-        guard isAvailable, let pdf = CGPDFDocument(url as CFURL), !pdf.isEncrypted || pdf.isUnlocked else { return [:] }
+        guard isAvailable, let pdf = PDFDocument(url: url), !pdf.isLocked, pdf.pageCount > 0 else { return [:] }
         var titles: [Int: String] = [:]
-        for number in 1...max(1, min(pages, pdf.numberOfPages)) {
+        for number in 1...max(1, min(pages, pdf.pageCount)) {
             if Task.isCancelled { break }
-            guard let page = pdf.page(at: number), let image = render(page) else { continue }
-            if let document = await read(image), let title = DocumentReading.slideTitle(document) {
+            guard let page = pdf.page(at: number - 1), let pageRef = page.pageRef, let image = render(pageRef) else { continue }
+            // The page's own text, to check Vision's title against.
+            if let document = await read(image), let title = DocumentReading.slideTitle(document, pageText: page.string) {
                 titles[number] = title
             }
         }

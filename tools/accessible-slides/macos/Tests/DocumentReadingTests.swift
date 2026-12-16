@@ -105,5 +105,34 @@ check(DocumentReading.slideTitle(ReadDocument(title: "one two three four five si
       "a long title is cut to ten words")
 check(DocumentReading.slideTitle(ReadDocument(title: "设计研究方法")), "设计研究方法", "titles without spaces are kept")
 
+// MARK: Lessons from testing on a Mac (16 December 2026)
+
+// Vision took a window's search field as its title.
+let window = ReadDocument(
+    title: "Search",
+    paragraphs: ["Search", "Displays", "Night Shift Off", "True Tone On", "HDR Off"],
+    tables: [[["Night Shift", "Off"], ["True Tone", "On"], ["HDR", "Off"]]],
+    allText: "Search Wi-Fi Bluetooth Network Displays Sound Focus Screen Time General Appearance Brightness Night Shift Off True Tone On HDR Off"
+)
+check(window.usableTitle, nil, "a one-word title such as a search field is not used")
+check(DocumentReading.tableDescription(window), nil, "a few rows of settings in a window are not described as a table")
+check(DocumentReading.textDescription(window).map { String($0.prefix(22)) }, "Image with the text: “", "the window is described by its text, with no title")
+check(DocumentReading.headings(of: [["Night Shift", "Off"], ["True Tone", "On"], ["HDR", "Off"]])?.joined(separator: ","), nil,
+      "a first row whose values recur below is data, not headings")
+check(ReadDocument(title: "设计方法").usableTitle, "设计方法", "a Chinese heading with no spaces is kept")
+check(ReadDocument(title: "-oughborougr University").usableTitle, nil, "a title starting with punctuation is not used")
+
+let page2 = "CGA016 Mechanical Design\nSession 9\nLoughborough University"
+check(DocumentReading.slideTitle(ReadDocument(title: "-oughborougr"), pageText: page2), nil, "a misread logo is not a slide title")
+check(DocumentReading.slideTitle(ReadDocument(title: "Lougborough Universty"), pageText: page2), nil, "a title not on the page is not used")
+check(DocumentReading.slideTitle(ReadDocument(title: "CGA016 Mechanical  Design"), pageText: page2), "CGA016 Mechanical Design",
+      "a title found in the page's text is used")
+check(DocumentReading.slideTitle(ReadDocument(title: "Lecture 1 Working:"), pageText: "Lecture 1 Working: loads and stresses"), "Lecture 1 Working",
+      "punctuation does not stop a match with the page's text")
+check(DocumentReading.slideTitle(ReadDocument(title: "Mechanical Design"), pageText: "CGA016 Mechanical Designs"), nil,
+      "only whole words match")
+check(DocumentReading.slideTitle(ReadDocument(title: "Gear trains"), pageText: ""), "Gear trains",
+      "a scanned page with no text of its own keeps Vision's title")
+
 print(failures == 0 ? "All \(count) checks passed." : "\(failures) of \(count) checks failed.")
 exit(failures == 0 ? 0 : 1)
