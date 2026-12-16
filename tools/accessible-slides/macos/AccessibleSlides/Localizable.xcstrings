@@ -95210,6 +95210,434 @@
           }
         }
       }
+    },
+    "Text and tables in pictures" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النصوص والجداول في الصور"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text i taules a les imatges"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text a tabulky v obrázcích"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun a thablau mewn lluniau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst og tabeller i billeder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text und Tabellen in Bildern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κείμενο και πίνακες σε εικόνες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto y tablas en imágenes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teksti ja taulukot kuvissa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texte et tableaux dans les images"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "טקסט וטבלאות בתמונות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चित्रों में टेक्स्ट और तालिकाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst i tablice na slikama"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szöveg és táblázatok a képeken"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks dan tabel dalam gambar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testo e tabelle nelle immagini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "画像内のテキストと表"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "그림 속 텍스트와 표"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks dan jadual dalam gambar"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst og tabeller i bilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst en tabellen in afbeeldingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst i tabele na obrazach"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto e tabelas em imagens"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto e tabelas em imagens"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text și tabele în imagini"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Текст и таблицы на изображениях"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text a tabuľky na obrázkoch"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Besedilo in tabele na slikah"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text och tabeller i bildobjekt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ข้อความและตารางในรูปภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Resimlerdeki metin ve tablolar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Текст і таблиці на зображеннях"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Văn bản và bảng trong hình ảnh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "图片中的文字和表格"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "圖片中的文字與表格"
+          }
+        }
+      }
+    },
+    "On macOS 26 and later, Apple’s Vision framework reads the title, text and tables in each picture, such as a screenshot, so alt text suggestions can name them. For a deck converted from a PDF, it also reads the title on each page and suggests it as the slide title. This runs on this Mac and nothing is uploaded. Check every suggestion." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "في macOS 26 والإصدارات الأحدث، يقرأ إطار Vision من Apple العنوان والنص والجداول في كل صورة، مثل لقطة الشاشة، حتى تتمكن اقتراحات النص البديل من ذكرها. وفي العرض المحوَّل من ملف PDF، يقرأ أيضًا العنوان في كل صفحة ويقترحه عنوانًا للشريحة. يجري ذلك على جهاز Mac هذا ولا يُرفع أي شيء. راجع كل اقتراح."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A partir del macOS 26, el framework Vision d’Apple llegeix el títol, el text i les taules de cada imatge, com ara una captura de pantalla, perquè els suggeriments de text alternatiu els puguin esmentar. En una presentació convertida d’un PDF, també llegeix el títol de cada pàgina i el suggereix com a títol de la diapositiva. Tot això es fa en aquest Mac i no es puja res. Revisa cada suggeriment."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V macOS 26 a novějším čte framework Vision od Applu nadpis, text a tabulky v každém obrázku, například ve snímku obrazovky, aby je návrhy alternativního textu mohly uvést. U prezentace převedené z PDF čte také nadpis na každé stránce a navrhne ho jako nadpis snímku. Vše probíhá na tomto Macu a nic se nenahrává. Zkontrolujte každý návrh."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar macOS 26 ac yn ddiweddarach, mae fframwaith Vision Apple yn darllen y teitl, y testun a’r tablau ym mhob llun, fel sgrinlun, fel y gall awgrymiadau testun amgen eu henwi. Ar gyfer cyflwyniad a drosglwyddwyd o PDF, mae hefyd yn darllen y teitl ar bob tudalen ac yn ei awgrymu fel teitl y sleid. Mae hyn yn digwydd ar y Mac hwn ac nid oes dim yn cael ei lwytho i fyny. Gwiriwch bob awgrym."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "På macOS 26 og nyere læser Apples Vision-framework titlen, teksten og tabellerne i hvert billede, f.eks. et skærmbillede, så forslag til alternativ tekst kan nævne dem. I en præsentation, der er konverteret fra en PDF, læser det også titlen på hver side og foreslår den som diasets titel. Det sker på denne Mac, og intet uploades. Tjek hvert forslag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ab macOS 26 liest Apples Vision-Framework den Titel, den Text und die Tabellen in jedem Bild, etwa in einem Bildschirmfoto, damit Vorschläge für Alternativtexte sie nennen können. Bei einer aus einer PDF umgewandelten Präsentation liest es außerdem den Titel auf jeder Seite und schlägt ihn als Folientitel vor. Dies geschieht auf diesem Mac, und nichts wird hochgeladen. Prüfen Sie jeden Vorschlag."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Σε macOS 26 και νεότερες εκδόσεις, το πλαίσιο Vision της Apple διαβάζει τον τίτλο, το κείμενο και τους πίνακες σε κάθε εικόνα, όπως ένα στιγμιότυπο οθόνης, ώστε οι προτάσεις εναλλακτικού κειμένου να τα αναφέρουν. Σε παρουσίαση που μετατράπηκε από PDF, διαβάζει επίσης τον τίτλο σε κάθε σελίδα και τον προτείνει ως τίτλο της διαφάνειας. Αυτό γίνεται σε αυτό το Mac και δεν μεταφορτώνεται τίποτα. Ελέγξτε κάθε πρόταση."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En macOS 26 y posterior, el framework Vision de Apple lee el título, el texto y las tablas de cada imagen, como una captura de pantalla, para que las sugerencias de texto alternativo puedan nombrarlos. En una presentación convertida desde un PDF, también lee el título de cada página y lo sugiere como título de la diapositiva. Todo esto ocurre en este Mac y no se sube nada. Revisa cada sugerencia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 26:ssa ja uudemmissa Applen Vision-kehys lukee jokaisen kuvan, kuten näyttökuvan, otsikon, tekstin ja taulukot, jotta vaihtoehtoisen tekstin ehdotukset voivat mainita ne. PDF-tiedostosta muunnetussa esityksessä se lukee myös jokaisen sivun otsikon ja ehdottaa sitä dian otsikoksi. Tämä tapahtuu tällä Macilla, eikä mitään ladata verkkoon. Tarkista jokainen ehdotus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À partir de macOS 26, le framework Vision d’Apple lit le titre, le texte et les tableaux de chaque image, par exemple une capture d’écran, pour que les suggestions de texte alternatif puissent les mentionner. Pour une présentation convertie depuis un PDF, il lit aussi le titre de chaque page et le propose comme titre de la diapositive. Tout se fait sur ce Mac et rien n’est envoyé. Vérifiez chaque suggestion."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ב‑macOS 26 ואילך, מסגרת Vision של Apple קוראת את הכותרת, הטקסט והטבלאות בכל תמונה, כמו צילום מסך, כדי שהצעות לטקסט חלופי יוכלו לציין אותם. במצגת שהומרה מ‑PDF היא קוראת גם את הכותרת בכל עמוד ומציעה אותה ככותרת השקופית. הכול קורה ב‑Mac הזה ושום דבר לא מועלה. יש לבדוק כל הצעה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 26 और उसके बाद के संस्करणों में Apple का Vision फ़्रेमवर्क हर चित्र, जैसे स्क्रीनशॉट, में शीर्षक, टेक्स्ट और तालिकाएँ पढ़ता है, ताकि वैकल्पिक टेक्स्ट के सुझाव उनका उल्लेख कर सकें। PDF से बदली गई प्रस्तुति में यह हर पेज का शीर्षक भी पढ़ता है और उसे स्लाइड के शीर्षक के रूप में सुझाता है। यह इसी Mac पर होता है और कुछ भी अपलोड नहीं होता। हर सुझाव की जाँच करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na macOS-u 26 i novijem Appleov okvir Vision čita naslov, tekst i tablice na svakoj slici, primjerice na snimci zaslona, kako bi ih prijedlozi zamjenskog teksta mogli navesti. Za prezentaciju pretvorenu iz PDF-a čita i naslov na svakoj stranici te ga predlaže kao naslov slajda. Sve se odvija na ovom Macu i ništa se ne prenosi. Provjerite svaki prijedlog."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A macOS 26-tól az Apple Vision keretrendszere elolvassa minden kép, például egy képernyőkép címét, szövegét és táblázatait, hogy a helyettesítő szöveg javaslatok megnevezhessék őket. PDF-ből átalakított bemutatónál az egyes oldalak címét is elolvassa, és a dia címeként javasolja. Mindez ezen a Macen történik, semmi sem kerül feltöltésre. Ellenőrizzen minden javaslatot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Di macOS 26 dan yang lebih baru, framework Vision dari Apple membaca judul, teks, dan tabel dalam setiap gambar, seperti tangkapan layar, sehingga saran teks alternatif dapat menyebutkannya. Untuk presentasi yang dikonversi dari PDF, framework ini juga membaca judul di setiap halaman dan menyarankannya sebagai judul slide. Proses ini berjalan di Mac ini dan tidak ada yang diunggah. Periksa setiap saran."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da macOS 26 in poi, il framework Vision di Apple legge il titolo, il testo e le tabelle di ogni immagine, ad esempio uno screenshot, perché i suggerimenti di testo alternativo possano citarli. Per una presentazione convertita da un PDF, legge anche il titolo di ogni pagina e lo suggerisce come titolo della diapositiva. Tutto avviene su questo Mac e non viene caricato nulla. Controlla ogni suggerimento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 26以降では、AppleのVisionフレームワークがスクリーンショットなど各画像のタイトル、テキスト、表を読み取り、代替テキストの提案にそれらを含められるようにします。PDFから変換したプレゼンテーションでは、各ページのタイトルも読み取り、スライドのタイトルとして提案します。処理はこのMac上で行われ、何もアップロードされません。すべての提案を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 26 이상에서는 Apple의 Vision 프레임워크가 스크린샷 같은 각 그림의 제목, 텍스트, 표를 읽어 대체 텍스트 제안에 담을 수 있게 합니다. PDF에서 변환한 프레젠테이션에서는 각 페이지의 제목도 읽어 슬라이드 제목으로 제안합니다. 이 작업은 이 Mac에서 이루어지며 아무것도 업로드되지 않습니다. 모든 제안을 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pada macOS 26 dan lebih baharu, rangka kerja Vision Apple membaca tajuk, teks dan jadual dalam setiap gambar, seperti tangkapan skrin, supaya cadangan teks alternatif boleh menyebutnya. Bagi persembahan yang ditukar daripada PDF, ia juga membaca tajuk pada setiap halaman dan mencadangkannya sebagai tajuk slaid. Semua ini berlaku pada Mac ini dan tiada apa-apa dimuat naik. Semak setiap cadangan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "På macOS 26 og nyere leser Apples Vision-rammeverk tittelen, teksten og tabellene i hvert bilde, for eksempel et skjermbilde, slik at forslag til alternativ tekst kan nevne dem. For en presentasjon som er konvertert fra en PDF, leser det også tittelen på hver side og foreslår den som lysbildets tittel. Dette skjer på denne Macen, og ingenting lastes opp. Sjekk hvert forslag."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vanaf macOS 26 leest het Vision-framework van Apple de titel, tekst en tabellen in elke afbeelding, zoals een schermafbeelding, zodat suggesties voor alt-tekst ze kunnen noemen. Bij een presentatie die van een pdf is omgezet, leest het ook de titel op elke pagina en stelt die voor als dia-titel. Dit gebeurt op deze Mac en er wordt niets geüpload. Controleer elke suggestie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W systemie macOS 26 i nowszym framework Vision firmy Apple odczytuje tytuł, tekst i tabele na każdym obrazie, na przykład zrzucie ekranu, aby sugestie tekstu alternatywnego mogły je wymienić. W prezentacji przekonwertowanej z pliku PDF odczytuje też tytuł na każdej stronie i proponuje go jako tytuł slajdu. Dzieje się to na tym Macu i nic nie jest wysyłane. Sprawdź każdą sugestię."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No macOS 26 e posterior, o framework Vision da Apple lê o título, o texto e as tabelas de cada imagem, como uma captura de tela, para que as sugestões de texto alternativo possam mencioná-los. Em uma apresentação convertida de um PDF, ele também lê o título de cada página e o sugere como título do slide. Tudo acontece neste Mac e nada é enviado. Confira cada sugestão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No macOS 26 e posterior, o framework Vision da Apple lê o título, o texto e as tabelas de cada imagem, como uma captura de ecrã, para que as sugestões de texto alternativo os possam mencionar. Numa apresentação convertida de um PDF, lê também o título de cada página e sugere-o como título do diapositivo. Tudo acontece neste Mac e nada é enviado. Verifique cada sugestão."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pe macOS 26 și versiunile ulterioare, framework-ul Vision de la Apple citește titlul, textul și tabelele din fiecare imagine, cum ar fi o captură de ecran, ca sugestiile de text alternativ să le poată menționa. Pentru o prezentare convertită dintr-un PDF, citește și titlul de pe fiecare pagină și îl sugerează ca titlu al diapozitivului. Totul se face pe acest Mac și nu se încarcă nimic. Verificați fiecare sugestie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В macOS 26 и новее фреймворк Vision от Apple читает заголовок, текст и таблицы на каждом изображении, например на снимке экрана, чтобы варианты альтернативного текста могли их назвать. В презентации, преобразованной из PDF, он также читает заголовок на каждой странице и предлагает его как заголовок слайда. Всё это происходит на этом Mac, и ничего не загружается. Проверьте каждое предложение."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V systéme macOS 26 a novšom framework Vision od Applu číta nadpis, text a tabuľky na každom obrázku, napríklad na snímke obrazovky, aby ich návrhy alternatívneho textu mohli uviesť. Pri prezentácii prevedenej z PDF číta aj nadpis na každej strane a navrhne ho ako nadpis snímky. Všetko prebieha na tomto Macu a nič sa neodovzdáva. Skontrolujte každý návrh."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V macOS 26 in novejših ogrodje Vision podjetja Apple prebere naslov, besedilo in tabele na vsaki sliki, na primer na posnetku zaslona, da jih lahko predlogi nadomestnega besedila navedejo. Pri predstavitvi, pretvorjeni iz PDF-ja, prebere tudi naslov na vsaki strani in ga predlaga kot naslov diapozitiva. Vse poteka na tem Macu in nič se ne naloži. Preverite vsak predlog."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I macOS 26 och senare läser Apples Vision-ramverk rubriken, texten och tabellerna i varje bildobjekt, till exempel en skärmbild, så att förslag på alternativtext kan nämna dem. För en presentation som har konverterats från en PDF läser det också rubriken på varje sida och föreslår den som bildens rubrik. Allt sker på den här datorn och inget laddas upp. Kontrollera varje förslag."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ใน macOS 26 ขึ้นไป เฟรมเวิร์ก Vision ของ Apple จะอ่านชื่อเรื่อง ข้อความ และตารางในรูปภาพแต่ละรูป เช่น ภาพหน้าจอ เพื่อให้คำแนะนำข้อความแสดงแทนระบุสิ่งเหล่านั้นได้ สำหรับงานนำเสนอที่แปลงมาจาก PDF จะอ่านชื่อเรื่องในแต่ละหน้าและแนะนำให้เป็นชื่อสไลด์ด้วย ทั้งหมดนี้ทำงานบน Mac เครื่องนี้และไม่มีการอัปโหลดใดๆ โปรดตรวจสอบทุกคำแนะนำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 26 ve sonrasında Apple’ın Vision çerçevesi, ekran görüntüsü gibi her resimdeki başlığı, metni ve tabloları okur; böylece alternatif metin önerileri bunları belirtebilir. PDF’den dönüştürülmüş bir sunumda her sayfadaki başlığı da okur ve slayt başlığı olarak önerir. Bu işlem bu Mac’te yapılır ve hiçbir şey karşıya yüklenmez. Her öneriyi kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У macOS 26 і новіших фреймворк Vision від Apple читає заголовок, текст і таблиці на кожному зображенні, наприклад на знімку екрана, щоб варіанти альтернативного тексту могли їх назвати. У презентації, перетвореній із PDF, він також читає заголовок на кожній сторінці й пропонує його як заголовок слайда. Усе це відбувається на цьому Mac, і нічого не вивантажується. Перевірте кожну пропозицію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trên macOS 26 trở lên, framework Vision của Apple đọc tiêu đề, văn bản và bảng trong mỗi hình ảnh, chẳng hạn ảnh chụp màn hình, để đề xuất văn bản thay thế có thể nêu chúng. Với bản trình chiếu được chuyển đổi từ PDF, nó cũng đọc tiêu đề trên mỗi trang và đề xuất làm tiêu đề trang chiếu. Mọi việc diễn ra trên máy Mac này và không có gì được tải lên. Hãy kiểm tra mọi đề xuất."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在 macOS 26 及更高版本中，Apple 的 Vision 框架会读取每张图片（如屏幕截图）中的标题、文字和表格，让替代文本建议可以提到它们。对于由 PDF 转换而来的演示文稿，它还会读取每页的标题，并建议将其作为幻灯片标题。这一切都在这台 Mac 上进行，不会上传任何内容。请检查每条建议。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在 macOS 26 及以後版本中，Apple 的 Vision 框架會讀取每張圖片（例如螢幕截圖）中的標題、文字與表格，讓替代文字建議可以提及它們。對於由 PDF 轉換而來的簡報，它也會讀取每一頁的標題，並建議作為投影片標題。這一切都在這台 Mac 上進行，不會上傳任何內容。請檢查每一項建議。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

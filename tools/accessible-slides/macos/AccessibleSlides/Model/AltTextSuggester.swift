@@ -8,6 +8,11 @@
 // or not supported), Apple's Vision framework reads any text in the image and
 // names what it may show.
 //
+// On macOS 26 and later, Vision's document recognition (DocumentReader) first
+// reads the picture's title, paragraphs and tables. That makes better drafts
+// for screenshots and pictures of tables, and on macOS 27 the words it reads
+// are given to Apple Intelligence too. Vision also runs only on this Mac.
+//
 // Every suggestion is marked as unreviewed: a person must check that it
 // describes what the image is for, not just what is in it.
 
@@ -33,8 +38,10 @@ enum AltTextSuggester {
             return nil
         default:
             guard let data, let cgImage = cgImage(from: data) else { return nil }
-            if let text = await intelligenceDescription(cgImage, context: context) { return text }
-            return await Task.detached(priority: .userInitiated) { describe(cgImage) }.value
+            // Title, paragraphs and tables, on macOS 26 and later; nil before.
+            let document = await DocumentReader.read(cgImage)
+            if let text = await intelligenceDescription(cgImage, context: context, document: document) { return text }
+            return await Task.detached(priority: .userInitiated) { describe(cgImage, document: document) }.value
         }
     }
 
@@ -73,7 +80,7 @@ enum AltTextSuggester {
 
     // MARK: Apple Intelligence (on-device only)
 
-    private static func intelligenceDescription(_ cgImage: CGImage, context: SlideContext?) async -> String? {
+    private static func intelligenceDescription(_ cgImage: CGImage, context: SlideContext?, document: ReadDocument?) async -> String? {
         #if canImport(FoundationModels) && compiler(>=6.4)
         if #available(macOS 27.0, *) {
             // SystemLanguageModel is the model on this Mac. Do not change this to
@@ -90,6 +97,11 @@ enum AltTextSuggester {
                 if !context.title.isEmpty { slide += "Slide title: \(context.title.prefix(200))\n" }
                 if !text.isEmpty { slide += "Text on the slide:\n\(text.prefix(1200))\n" }
             }
+            // Words Vision read in the image itself. These come from the image,
+            // not the slide, so they are always given, read on this Mac.
+            if let read = document.flatMap({ DocumentReading.promptSummary($0) }) {
+                slide += "Text read in the image (it may contain mistakes):\n\(read)\n"
+            }
             let session = LanguageModelSession(model: model, instructions: """
                 You write alternative text for images in presentation slides, for people \
                 who use screen readers. Write in \(language). Write one or two plain \
@@ -98,7 +110,9 @@ enum AltTextSuggester {
                 matter, include them. Do not start with "Image of" or "Picture of". Do not \
                 guess names of people, or anything you cannot see. If you are given the \
                 slide's title and text, use them only to understand what the image is \
-                for, and do not repeat them. Reply with the alt text only.
+                for, and do not repeat them. If you are given text read in the image, \
+                use it to get its words right; for a table, say what it compares rather \
+                than reading out every cell. Reply with the alt text only.
                 """)
             let request = slide.isEmpty ? "Write alt text for this image from a slide." : "\(slide)\nWrite alt text for this image from this slide."
             do {
@@ -171,7 +185,13 @@ enum AltTextSuggester {
         return parts.joined(separator: ", ") + "."
     }
 
-    private static func describe(_ cgImage: CGImage) -> String? {
+    /// `document` is what Vision's document recognition read (macOS 26 and
+    /// later), or nil. A table comes first, because its numbers would
+    /// otherwise look like a chart's axis; then the chart draft; then the
+    /// picture's title and text in reading order; then the older text and
+    /// classification requests.
+    private static func describe(_ cgImage: CGImage, document: ReadDocument? = nil) -> String? {
+        if let document, let table = DocumentReading.tableDescription(document) { return table }
         let handler = VNImageRequestHandler(cgImage: cgImage)
 
         // Each request runs on its own, so one that fails (for example when
@@ -183,6 +203,7 @@ enum AltTextSuggester {
         try? handler.perform([text])
         let observations = text.results ?? []
         if let chart = chartDescription(observations) { return chart }
+        if let document, let text = DocumentReading.textDescription(document) { return text }
         let words = observations
             .compactMap { $0.topCandidates(1).first }
             .filter { $0.confidence >= 0.5 }
