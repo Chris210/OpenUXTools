@@ -155,6 +155,7 @@ struct AccessibleSlidesApp: App {
         Window("Help and Sources", id: "help") {
             HelpView()
                 .tint(OUX.accentFill)
+                .respectsReduceMotion()
                 .environment(model)
         }
         .defaultSize(width: 720, height: 760)
@@ -163,6 +164,7 @@ struct AccessibleSlidesApp: App {
             SettingsView()
                 .writingToolsSetting()
                 .tint(OUX.accentFill)
+                .respectsReduceMotion()
                 .environment(model)
         }
     }

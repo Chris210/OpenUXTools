@@ -115,6 +115,24 @@ enum Contrast {
         })
     }
 
+    /// The solid colour a translucent tint gives over the window background:
+    /// `base` at `alpha`, laid over the window background and made opaque.
+    /// Used when Reduce Transparency is on, so a tint looks the same but
+    /// nothing behind the window shows through it.
+    static func solid(_ base: NSColor, alpha: CGFloat = 1) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            var result = base
+            appearance.performAsCurrentDrawingAppearance {
+                guard let window = rgb(.windowBackgroundColor, over: RGB(r: 1, g: 1, b: 1)),
+                      let srgb = base.usingColorSpace(.sRGB),
+                      let mixed = rgb(srgb.withAlphaComponent(srgb.alphaComponent * alpha), over: window)
+                else { return }
+                result = nsColor(mixed)
+            }
+            return result
+        })
+    }
+
     /// The opaque backgrounds text sits on, window background first.
     private static func pageBackgrounds() -> [RGB] {
         guard let window = rgb(.windowBackgroundColor, over: RGB(r: 1, g: 1, b: 1)) else { return [] }
@@ -225,11 +243,16 @@ private struct OUXFontModifier: ViewModifier {
     let style: TextStyle
     var weight: Font.Weight?
     @Environment(\.ouxTextScale) private var scale
+    // Bold Text: macOS has no such switch today, so this is normally
+    // .regular. If the system ever asks for bold text, every style goes one
+    // weight heavier.
+    @Environment(\.legibilityWeight) private var legibilityWeight
 
     func body(content: Content) -> some View {
         let size = style.size * scale
+        let base = weight ?? style.weight
         content
-            .font(.custom(OUX.fontFamily, size: size).weight(weight ?? style.weight))
+            .font(.custom(OUX.fontFamily, size: size).weight(legibilityWeight == .bold ? base.bolder : base))
             .lineSpacing(size * style.lineSpacingFactor)
     }
 }

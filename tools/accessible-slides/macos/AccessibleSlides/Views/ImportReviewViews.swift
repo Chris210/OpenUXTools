@@ -245,7 +245,7 @@ private struct ReviewView: View {
         .frame(minWidth: 280, maxWidth: .infinity, alignment: .leading)
         .background(OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
-        .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
     }
 }
 

@@ -102,7 +102,8 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) { content }
             .background(OUX.surface)
             .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.borderSubtle))
+            // Separator colour normally; the 3:1 border with Increase Contrast.
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
     }
 }
 
@@ -136,6 +137,7 @@ struct DisclosureHeader: View {
                         .foregroundStyle(OUX.textMuted)
                         .padding(.horizontal, OUX.space2)
                         .background(Capsule().fill(Color.primary.opacity(0.08)))
+                        .contrastOutline(Capsule())
                         .accessibilityHidden(true)
                 }
                 Spacer(minLength: OUX.space3)
@@ -146,6 +148,8 @@ struct DisclosureHeader: View {
             .padding(.horizontal, OUX.space3)
             .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(hovering ? Color.primary.opacity(0.06) : Color.clear))
+            // The 6% hover tint is faint; with Increase Contrast it gains an edge.
+            .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium), when: hovering)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -318,6 +322,8 @@ private struct PinnedStepActions: ViewModifier {
                     StepActionButtons(spec: spec)
                         .padding(.horizontal, OUX.space6)
                         .padding(.vertical, OUX.space3)
+                        // Reduce Transparency: a solid bar, never see-through.
+                        .solidWithReduceTransparency()
                 }
             }
             .scrollEdgeEffectStyle(.hard, for: .bottom)
@@ -333,6 +339,18 @@ struct DropZone: View {
     let onChoose: () -> Void
     let onDrop: (URL) -> Void
     @State private var isTargeted = false
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
+
+    /// The dashed edge. While a file is held over the box the edge turns to
+    /// the accent colour; with Differentiate Without Colour it also turns
+    /// solid, so the change does not rely on colour. Increase Contrast makes
+    /// it thicker.
+    private var edgeStyle: StrokeStyle {
+        let width: CGFloat = contrast == .increased ? 2.5 : 1.5
+        if isTargeted && differentiateWithoutColour { return StrokeStyle(lineWidth: width + 1) }
+        return StrokeStyle(lineWidth: width, dash: [6, 5])
+    }
 
     private var icon: some View {
         Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
@@ -417,7 +435,7 @@ struct DropZone: View {
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)
-                .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: edgeStyle)
         )
         // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in

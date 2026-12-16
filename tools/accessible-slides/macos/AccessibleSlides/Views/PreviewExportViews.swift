@@ -161,7 +161,7 @@ struct PreviewView: View {
                 // One slide on its own stays a comfortable size.
                 .frame(maxHeight: 560)
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
-                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.borderSubtle))
+                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
                 .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
         }
     }
@@ -502,6 +502,8 @@ struct CopyNameField: View {
 
 struct ExportView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
     @State private var showingReport = false
 
     var body: some View {
@@ -585,7 +587,9 @@ struct ExportView: View {
         }
         .buttonStyle(.plain)
         .disabled(!available)
-        .opacity(available ? 1 : 0.7)
+        // Fading lowers contrast, so with Increase Contrast an unavailable
+        // format is not faded; its "Needs …" line already says why.
+        .opacity(available || contrast == .increased ? 1 : 0.7)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
@@ -600,7 +604,10 @@ struct ExportView: View {
                     row(String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
                     row(String(localized: "Still need your review"), counts.needsReview)
                     row(String(localized: "Turned off"), counts.turnedOff)
-                    Button("View Report") { showingReport = true }
+                    // Differentiate Without Colour: the link is underlined too.
+                    Button { showingReport = true } label: {
+                        Text("View Report").underline(differentiateWithoutColour)
+                    }
                         .buttonStyle(.link)
                         .ouxFont(.body)
                         .foregroundStyle(OUX.accentText)
