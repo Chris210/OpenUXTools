@@ -88,6 +88,20 @@ export const GROUPS: { standard: Standard; name: string; note: string }[] = [
   { standard: 'neurodivergent', name: 'Focus and orientation', note: 'Supports attention and memory' },
 ];
 
+/**
+ * The fonts offered in Settings and on Choose fixes. This is the only list:
+ * the app reads it from the catalogue to fill its font menus, and the
+ * dyslexia-friendly font check leaves text alone when it already uses any of
+ * them (Chris, 16 December 2026). Add a font here and both follow.
+ */
+export const FONT_CHOICES = ['Atkinson Hyperlegible Next', 'Arial', 'Verdana'] as const;
+export type FontChoice = (typeof FONT_CHOICES)[number];
+
+/** True when `face` is one of FONT_CHOICES, ignoring case and spaces at the ends. */
+export const isFontChoice = (face: string) => FONT_CHOICES.some((f) => f.toLowerCase() === face.trim().toLowerCase());
+
+const listed = (names: readonly string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : names[0]);
+
 const BDA = 'BDA Dyslexia Style Guide (2023)';
 const COGA = 'W3C Making Content Usable (2021)';
 const HOME_OFFICE = 'Home Office accessibility posters (2016)';
@@ -160,7 +174,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'dyslexia-font', standard: 'neurodivergent', group: 'Text and type', title: 'Dyslexia-friendly font',
-    description: 'Replaces fonts with a clear sans-serif. Default: Atkinson Hyperlegible Next. Also offers Arial and Verdana.',
+    description: `Replaces other fonts with the clear sans-serif you choose (default: ${FONT_CHOICES[0]}). Text already in ${listed(FONT_CHOICES)} is left as it is.`,
     reference: BDA, behaviour: 'auto', defaultOn: true,
   },
   {
@@ -280,7 +294,7 @@ export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: 
 export const CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c])) as Record<CheckId, CheckDefinition>;
 
 export interface Settings {
-  font: 'Atkinson Hyperlegible Next' | 'Arial' | 'Verdana';
+  font: FontChoice;
   minimumPointSize: number;
   busySlideWords: number;
   busySlideObjects: number;
@@ -291,7 +305,7 @@ export interface Settings {
 export const ENGINE_TEXT_LANGUAGE = 'en-GB';
 
 export const DEFAULT_SETTINGS: Settings = {
-  font: 'Atkinson Hyperlegible Next',
+  font: FONT_CHOICES[0],
   minimumPointSize: 24,
   busySlideWords: 40,
   busySlideObjects: 6,

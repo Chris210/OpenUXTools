@@ -12,7 +12,7 @@
 // Nothing here reads or writes files or the network. The caller passes the
 // presentation in and decides where the result goes.
 
-import { CHECKS, DEFAULT_SETTINGS, GROUPS, SOURCES } from './catalogue.ts';
+import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, SOURCES } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
@@ -294,7 +294,7 @@ const remembered = new Map<string, { version: string; bytes: Uint8Array }>();
 export const bridge = {
   version: VERSION,
   catalogue(): string {
-    return wrap(() => ({ checks: CHECKS, groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS }));
+    return wrap(() => ({ checks: CHECKS, groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
   },
   analyse(base64: string, optionsJson: string): string {
     return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));

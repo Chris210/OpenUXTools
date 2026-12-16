@@ -346,6 +346,14 @@ final class AppModel {
         if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "settings") }
     }
 
+    /// The fonts for the font menus: the engine's list, and the saved font
+    /// too if a later list no longer has it, so the menu always shows it.
+    var fontChoices: [String] {
+        var fonts = catalogue?.fonts ?? [EngineSettings.defaults.font]
+        if !fonts.contains(settings.font) { fonts.append(settings.font) }
+        return fonts
+    }
+
     func isOn(_ id: String) -> Bool { enabled[id] ?? catalogue?.check(id)?.defaultOn ?? false }
 
     func binding(for id: String) -> Binding<Bool> {

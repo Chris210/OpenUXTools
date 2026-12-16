@@ -110,7 +110,7 @@ private struct SettingRow: View {
         switch check.id {
         case "dyslexia-font":
             Picker("Font", selection: $model.settings.font) {
-                ForEach(["Atkinson Hyperlegible Next", "Arial", "Verdana"], id: \.self) { Text($0).tag($0) }
+                ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
             }
             .fixedSize()
             .padding(.top, OUX.space2)

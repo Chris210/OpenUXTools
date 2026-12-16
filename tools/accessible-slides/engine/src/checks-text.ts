@@ -10,6 +10,7 @@ import { bestTextColour, blend, contrast, isLargeText, levelChain, resolveColour
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
+import { isFontChoice } from './catalogue.ts';
 import { estimateText, inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
@@ -86,9 +87,12 @@ const isIconRun = (latin: Element) => {
 
 export function checkFont(ctx: Context): void {
   const font = ctx.settings.font;
+  // Text already in the chosen font, or in any other font offered in
+  // Settings (FONT_CHOICES), is left as it is.
+  const keep = (face: string) => face === font || isFontChoice(face);
   const replaceable = (latin: Element) => {
     const face = latin.getAttribute('typeface') ?? '';
-    return face !== font && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+    return !keep(face) && !face.startsWith('+') && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
   };
   // Theme fonts (headings and body) apply to the whole deck.
   const parts = ctx.pkg.templateParts();
@@ -97,7 +101,7 @@ export function checkFont(ctx: Context): void {
   for (const theme of themes) {
     for (const which of ['majorFont', 'minorFont']) {
       const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, 'latin');
-      if (latin && latin.getAttribute('typeface') !== font) wrong.push(latin);
+      if (latin && !keep(latin.getAttribute('typeface') ?? '')) wrong.push(latin);
     }
   }
   // Slide masters and layouts can name a font outright (in their text
