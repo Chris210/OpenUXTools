@@ -17,6 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var chooseFile: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // macOS 27 hides menu icons unless asked; see MenuIcons.swift.
+        MenuIcons.keepVisible()
         #if DEBUG
         if Diagnostics.isRequested {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Diagnostics.run() }
@@ -29,6 +31,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         let item = NSMenuItem(title: String(localized: "Choose File…"), action: #selector(chooseFromDock), keyEquivalent: "")
         item.target = self
+        // The same folder symbol as File › Open…, so the item matches the
+        // document icons macOS gives the recent files below it.
+        item.image = NSImage(systemSymbolName: "folder", accessibilityDescription: nil)
+        MenuIcons.show(item)
         menu.addItem(item)
         return menu
     }
@@ -90,8 +96,11 @@ struct AccessibleSlidesApp: App {
         // No title text in the toolbar (Chris's choice). The window keeps its
         // title, so VoiceOver and the Window menu still name it.
         .windowToolbarStyle(.unified(showsTitle: false))
-        // Icons on a few key commands only, as the HIG asks ("sparingly and
-        // with purpose"); the text label is still what VoiceOver reads.
+        // Menu icons (Chris, 16 December 2026): every item in a group that
+        // has an icon gets one, as the HIG asks ("provide icons for all menu
+        // items in a group, or none of them", Menus › Icons). The text label
+        // is still what VoiceOver reads, and Label keeps the same localised
+        // string keys as before.
         // Settings… is the system's own item (from the Settings scene, with
         // ⌘,), so there is no second one here. The sidebar uses the same
         // "gear" symbol as that system item.
@@ -100,7 +109,9 @@ struct AccessibleSlidesApp: App {
                 Button { AppInfo.showAboutPanel() } label: {
                     Label("About EverySlide", systemImage: "info.circle")
                 }
-                Button("Check for Updates…", action: updates.checkForUpdates)
+                Button(action: updates.checkForUpdates) {
+                    Label("Check for Updates…", systemImage: "arrow.clockwise.circle")
+                }
                     .disabled(!updates.canCheckForUpdates)
             }
             CommandGroup(replacing: .newItem) {
@@ -110,13 +121,21 @@ struct AccessibleSlidesApp: App {
                 .keyboardShortcut("o")
                 // The same list as the Dock menu. File names are shown as
                 // they are, not translated.
-                Menu("Open Recent") {
+                // Both groups in the submenu have icons too: each recent file
+                // is a document, and Clear Menu empties the list.
+                Menu {
                     ForEach(model.recentDocuments, id: \.self) { url in
-                        Button(url.lastPathComponent) { model.open(url) }
+                        Button { model.open(url) } label: {
+                            Label { Text(verbatim: url.lastPathComponent) } icon: { Image(systemName: "doc") }
+                        }
                     }
                     if !model.recentDocuments.isEmpty { Divider() }
-                    Button("Clear Menu") { model.clearRecents() }
+                    Button { model.clearRecents() } label: {
+                        Label("Clear Menu", systemImage: "xmark.circle")
+                    }
                         .disabled(model.recentDocuments.isEmpty && model.recents.isEmpty)
+                } label: {
+                    Label("Open Recent", systemImage: "clock")
                 }
                 Button { model.closeFile() } label: {
                     Label("Close File", systemImage: "xmark")
@@ -129,12 +148,15 @@ struct AccessibleSlidesApp: App {
             SidebarCommands()
             CommandGroup(after: .sidebar) {
                 Divider()
+                // The same symbols as the app uses for "the app fixes it" and
+                // "the app suggests, you check". They stay toggles, so
+                // VoiceOver still reads which mode is on.
                 Toggle(isOn: Binding(get: { model.mode == .automatic }, set: { if $0 { model.requestMode(.automatic) } })) {
-                    Text("Automatic")
+                    Label("Automatic", systemImage: "wand.and.stars")
                 }
                 .keyboardShortcut("1")
                 Toggle(isOn: Binding(get: { model.mode == .pro }, set: { if $0 { model.requestMode(.pro) } })) {
-                    Text("Review Each Change")
+                    Label("Review Each Change", systemImage: "person.crop.circle.badge.checkmark")
                 }
                 .keyboardShortcut("2")
             }
