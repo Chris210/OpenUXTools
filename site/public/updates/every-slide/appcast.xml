@@ -3,6 +3,19 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.8</title>
+            <pubDate>Wed, 16 Dec 2026 22:00:04 +0000</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.8.zip" length="5084932" type="application/octet-stream" sparkle:edSignature="dsM3kb6it6bwLnljNmffEBjy5vdQfcdBO8C/BPSvRznpi6rMLrmhMld4JSwOFbhbBzOiDPiNF3CKBSUsF46fDQ==" />
+            <description sparkle:format="plain-text">EverySlide now reads text and tables in pictures more accurately, on macOS 26 and later. A picture of a table gets alt text that gives its title, its size and its column headings. A screenshot gets its title and then its text in reading order. On macOS 27, Apple Intelligence also sees the words Vision read, so its alt text gets them right. For a presentation converted from a PDF, the heading printed on each page becomes the suggested slide title. All of this runs on your Mac, and every suggestion is still marked for you to check.
+
+Converting PDFs and opening .ppt, .odp and WPS files with LibreOffice now works. To make this possible, EverySlide no longer runs in the macOS App Sandbox. It is still signed and notarised by Apple, and it still only reads files you choose and saves copies where you say. Your settings, recent files and saved profiles are copied across the first time you open this version.
+
+Not yet checked: updating to this version from inside the app, because earlier versions ran in the sandbox and this one does not. If the update does not install, download EverySlide again from the website.</description>
+        </item>
+        <item>
             <title>1.0.7</title>
             <pubDate>Wed, 16 Dec 2026 17:18:42 +0000</pubDate>
             <sparkle:version>8</sparkle:version>
