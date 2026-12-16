@@ -319,9 +319,9 @@ export const DEFAULT_SETTINGS: Settings = {
  * same reference as plain text.
  */
 const ACCESSED = '9 December 2026';
-const harvard = (parts: { lead: string; title: string; rest?: string; url: string }) => ({
-  harvard: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
-  citation: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
+const harvard = (parts: { lead: string; title: string; rest?: string; url: string; accessed?: string }) => ({
+  harvard: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: [${parts.url}](${parts.url}) (Accessed: ${parts.accessed ?? ACCESSED}).`,
+  citation: `${parts.lead} ${parts.title}${parts.rest ?? ''}. Available at: ${parts.url} (Accessed: ${parts.accessed ?? ACCESSED}).`,
   url: parts.url,
 });
 
@@ -344,10 +344,14 @@ export const SOURCES = [
   },
   {
     id: 'dsm5',
-    ...harvard({ lead: 'American Psychiatric Association (2013)', title: 'Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)', rest: '. Arlington, VA: American Psychiatric Publishing', url: 'https://doi.org/10.1176/appi.books.9780890425596' }),
+    ...harvard({ lead: 'American Psychiatric Association (2013)', title: 'Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)', rest: '. Arlington, VA: American Psychiatric Publishing', url: 'https://doi.org/10.1176/appi.books.9780890425596', accessed: '15 December 2026' }),
   },
   {
     id: 'coga',
     ...harvard({ lead: 'W3C (2021)', title: 'Making Content Usable for People with Cognitive and Learning Disabilities', rest: '. W3C Working Group Note', url: 'https://www.w3.org/TR/coga-usable/' }),
+  },
+  {
+    id: 'otermans2026',
+    ...harvard({ lead: 'Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’,', title: 'Educational Media International', rest: ', 63(1), pp. 6–27', url: 'https://doi.org/10.1080/09523987.2025.2544118', accessed: '16 December 2026' }),
   },
 ];

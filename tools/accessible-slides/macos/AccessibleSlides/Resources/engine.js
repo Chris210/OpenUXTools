@@ -424,8 +424,8 @@ var AccessibleSlidesEngine = (function(exports) {
 	*/
 	var ACCESSED = "9 December 2026";
 	var harvard = (parts) => ({
-		harvard: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: [${parts.url}](${parts.url}) (Accessed: ${ACCESSED}).`,
-		citation: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: ${parts.url} (Accessed: ${ACCESSED}).`,
+		harvard: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: [${parts.url}](${parts.url}) (Accessed: ${parts.accessed ?? ACCESSED}).`,
+		citation: `${parts.lead} ${parts.title}${parts.rest ?? ""}. Available at: ${parts.url} (Accessed: ${parts.accessed ?? ACCESSED}).`,
 		url: parts.url
 	});
 	var SOURCES = [
@@ -470,7 +470,8 @@ var AccessibleSlidesEngine = (function(exports) {
 				lead: "American Psychiatric Association (2013)",
 				title: "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5)",
 				rest: ". Arlington, VA: American Psychiatric Publishing",
-				url: "https://doi.org/10.1176/appi.books.9780890425596"
+				url: "https://doi.org/10.1176/appi.books.9780890425596",
+				accessed: "15 December 2026"
 			})
 		},
 		{
@@ -480,6 +481,16 @@ var AccessibleSlidesEngine = (function(exports) {
 				title: "Making Content Usable for People with Cognitive and Learning Disabilities",
 				rest: ". W3C Working Group Note",
 				url: "https://www.w3.org/TR/coga-usable/"
+			})
+		},
+		{
+			id: "otermans2026",
+			...harvard({
+				lead: "Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’,",
+				title: "Educational Media International",
+				rest: ", 63(1), pp. 6–27",
+				url: "https://doi.org/10.1080/09523987.2025.2544118",
+				accessed: "16 December 2026"
 			})
 		}
 	];
