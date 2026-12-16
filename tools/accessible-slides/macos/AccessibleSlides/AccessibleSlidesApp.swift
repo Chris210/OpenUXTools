@@ -68,6 +68,8 @@ private final class AppUpdater: ObservableObject {
 
 @main
 struct AccessibleSlidesApp: App {
+    // Runs before AppModel reads any settings; see SandboxMigration.swift.
+    private let importedOldSettings = SandboxMigration.importSandboxedSettings()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var updates = AppUpdater()
     @State private var model = AppModel()

@@ -9,6 +9,7 @@
 
 import AppKit
 import Foundation
+import os
 
 enum OfficeConverter {
     static let downloadPage = URL(string: "https://www.libreoffice.org/download/download-libreoffice/")!
@@ -121,6 +122,8 @@ enum OfficeConverter {
         }
     }
 
+    private static let logger = Logger(subsystem: "org.openuxtools.accessibleslides", category: "LibreOffice")
+
     private struct Failed: Error {}
     private struct TimedOut: Error {}
 
@@ -140,13 +143,20 @@ enum OfficeConverter {
             input.path,
         ]
         let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension(fileExtension)
+        // LibreOffice's messages go to a private temporary file (a pipe could
+        // fill up and stall it), so a failure can be explained in the log.
+        let messages = FileManager.default.temporaryDirectory
+            .appendingPathComponent("LibreOffice-\(UUID().uuidString).txt")
+        FileManager.default.createFile(atPath: messages.path, contents: nil)
 
-        try await Task.detached(priority: .userInitiated) {
+        let status: Int32 = try await Task.detached(priority: .userInitiated) {
             let process = Process()
             process.executableURL = soffice
             process.arguments = arguments
             process.standardOutput = FileHandle.nullDevice
-            process.standardError = FileHandle.nullDevice
+            let log = try? FileHandle(forWritingTo: messages)
+            process.standardError = log ?? FileHandle.nullDevice
+            defer { try? log?.close() }
             try process.run()
             // Large decks can take a while; give up after three minutes.
             let deadline = Date().addingTimeInterval(180)
@@ -155,9 +165,15 @@ enum OfficeConverter {
                 process.terminate()
                 throw TimedOut()
             }
+            return process.terminationStatus
         }.value
 
-        guard FileManager.default.fileExists(atPath: output.path) else { throw Failed() }
+        let said = (try? String(contentsOf: messages, encoding: .utf8)) ?? ""
+        try? FileManager.default.removeItem(at: messages)
+        guard FileManager.default.fileExists(atPath: output.path) else {
+            logger.error("LibreOffice exited with status \(status) and wrote no file. Sandboxed: \(ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil). Messages: \(String(said.suffix(2000)), privacy: .private)")
+            throw Failed()
+        }
         return output
     }
 }
