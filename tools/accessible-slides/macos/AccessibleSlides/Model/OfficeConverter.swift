@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Saves the accessible copy as tagged PDF or OpenDocument (.odp), and opens
 // old PowerPoint (.ppt), OpenDocument (.odp) and WPS (.dps, .dpt) files by converting them to
-// .pptx, using
+// .pptx (and PDFs, when the person chooses to), using
 // LibreOffice, which is free and open source. macOS cannot turn a PowerPoint
 // file into a tagged PDF by itself. LibreOffice runs on this Mac only, with
 // no window, and with its own temporary settings so that it works even when
@@ -88,15 +88,53 @@ enum OfficeConverter {
         }
     }
 
+    /// Turns a PDF into a .pptx copy in a private temporary folder, with
+    /// LibreOffice's PDF import for presentations. Only used when the person
+    /// chooses it: a PDF has lost its slide titles, reading order and
+    /// structure, so the result is a best guess. The PDF is copied first and
+    /// LibreOffice reads the copy, so the original is never opened for
+    /// writing and no lock file is left beside it.
+    static func convertPDFToPowerPoint(_ input: URL) async throws -> URL {
+        let name = input.lastPathComponent
+        guard sofficeURL != nil else {
+            throw ConversionError(message: String(localized: "Converting a PDF needs LibreOffice, which is free. Install LibreOffice from libreoffice.org, then try again. Or choose the original PowerPoint, Keynote or OpenDocument file instead."))
+        }
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AccessibleSlidesImport", isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let source = folder.appendingPathComponent("source", isDirectory: true)
+        try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
+        let copy = source.appendingPathComponent(name)
+        do {
+            try FileManager.default.copyItem(at: input, to: copy)
+        } catch {
+            throw ConversionError(message: String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+        }
+        do {
+            let converted = try await run(copy, filter: "pptx:Impress MS PowerPoint 2007 XML", inputFilter: "impress_pdf_import", fileExtension: "pptx", into: folder)
+            try? FileManager.default.removeItem(at: source)
+            return converted
+        } catch is TimedOut {
+            throw ConversionError(message: String(localized: "LibreOffice took too long to convert \(name). Choose the original PowerPoint, Keynote or OpenDocument file instead."))
+        } catch {
+            throw ConversionError(message: String(localized: "LibreOffice could not convert \(name). It may be password-protected or damaged. Choose the original PowerPoint, Keynote or OpenDocument file instead."))
+        }
+    }
+
     private struct Failed: Error {}
     private struct TimedOut: Error {}
 
-    private static func run(_ input: URL, filter: String, fileExtension: String, into folder: URL) async throws -> URL {
+    private static func run(_ input: URL, filter: String, inputFilter: String? = nil, fileExtension: String, into folder: URL) async throws -> URL {
         guard let soffice = sofficeURL else { throw Failed() }
         let profile = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesLibreOffice", isDirectory: true)
-        let arguments = [
+        var arguments = [
             "-env:UserInstallation=\(profile.absoluteString)",
             "--headless", "--norestore", "--nolockcheck", "--nodefault", "--nologo",
+        ]
+        // A PDF opens in LibreOffice Draw unless the import filter says
+        // Impress, and Draw cannot save as PowerPoint.
+        if let inputFilter { arguments.append("--infilter=\(inputFilter)") }
+        arguments += [
             "--convert-to", filter,
             "--outdir", folder.path,
             input.path,

@@ -72,6 +72,7 @@ struct PreviewView: View {
                     title: String(localized: "Preview changes"),
                     intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
+                ConvertedFromPDFNote()
                 HStack(spacing: OUX.space5) {
                     Picker("Layout", selection: $layout) {
                         Text("Before").tag("before")
@@ -493,7 +494,7 @@ struct CopyNameField: View {
             Text("Choose the destination folder in the next window.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
             if let error = model.errorMessage {
-                Text(error).foregroundStyle(OUX.danger).textSelection(.enabled)
+                Text(LibreOfficeLink.text(error)).foregroundStyle(OUX.danger).textSelection(.enabled)
             }
         }
     }
@@ -537,7 +538,7 @@ struct ExportView: View {
                 }
                 if !OfficeConverter.isAvailable {
                     HStack(spacing: OUX.space2) {
-                        Text("PDF and ODP need LibreOffice, which is free.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        Text(LibreOfficeLink.text(String(localized: "PDF and ODP need LibreOffice, which is free."))).ouxFont(.small).foregroundStyle(OUX.textMuted)
                         Link("Get LibreOffice", destination: OfficeConverter.downloadPage).ouxFont(.small)
                     }
                 }

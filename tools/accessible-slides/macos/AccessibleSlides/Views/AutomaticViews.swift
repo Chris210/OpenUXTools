@@ -26,6 +26,7 @@ private struct AutomaticUploadView: View {
                 intro: String(localized: "Add a slide deck. The app makes every accessibility and neurodivergent-friendly change it can, then prepares a copy for you to save.")
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
+            PDFConversionOffer()
             Callout(text: String(localized: "Automatic marks generated alt text and slide titles for review in the saved copy. Some issues can only be listed for you to fix. To check each change yourself, choose Review Each Change at the top right."))
         }
     }
@@ -112,6 +113,7 @@ private struct AutomaticReadyView: View {
                 title: String(localized: "Your accessible copy is ready"),
                 intro: String(localized: "Your original file has not changed.")
             )
+            ConvertedFromPDFNote()
             Picker("Save as", selection: $model.exportFormat) {
                 ForEach(ExportFormat.allCases.filter { $0.isAvailable }) { format in
                     Text(format.label).tag(format)

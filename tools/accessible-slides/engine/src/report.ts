@@ -39,6 +39,11 @@ export function addedSlidesNote(added: AddedSlide[]): string {
   return `Slides ${numbers} of the copy were added by EverySlide: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}.`;
 }
 
+/** Warns that the copy was made from a PDF, so its structure was guessed. */
+export const PDF_NOTE = `<div class="note" role="note">
+<p><strong>Converted from a PDF.</strong> This copy was made from a PDF, which LibreOffice turned into slides. A PDF has lost the slide titles, reading order and structure of the original presentation, so text may be split into separate boxes, the reading order may be wrong and the layout may have changed. Check every slide carefully. If you can get the original PowerPoint, Keynote or OpenDocument file, make the accessible copy from that instead.</p>
+</div>`;
+
 export function buildReport(input: {
   fileName: string;
   outputName: string;
@@ -51,6 +56,8 @@ export function buildReport(input: {
   enabled: (id: Item['checkId']) => boolean;
   settings: Settings;
   date: string;
+  /** Set when the deck was made from a PDF, which has lost its slide structure. */
+  convertedFrom?: 'pdf';
 }): string {
   const { items } = input;
   const offset = input.slidesAddedAtStart ?? 0;
@@ -87,7 +94,7 @@ export function buildReport(input: {
 <p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount === 1 ? '1 slide' : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 ${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ['review'] : ['review', 'overview']))} The slide numbers below are the numbers in the copy.</p>` : ''}
 
-<div class="note" role="note">
+${input.convertedFrom === 'pdf' ? `${PDF_NOTE}\n` : ''}<div class="note" role="note">
 <p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
 </div>
 
