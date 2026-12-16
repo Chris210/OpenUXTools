@@ -3,6 +3,19 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.7</title>
+            <pubDate>Wed, 16 Dec 2026 17:18:42 +0000</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.7.zip" length="5035821" type="application/octet-stream" sparkle:edSignature="VEr75O4989CSTJgOzSCHoipYvZnA/t7dpFzEypoJoxvvi3/p8ANSlI0i+xvvHEt+0HzBdkepzGs0iCx1Ln9tDQ==" />
+            <description sparkle:format="plain-text">EverySlide now follows your Mac's accessibility display settings. With Increase Contrast on, card and preview edges are stronger and pale highlights get an outline. With Reduce Transparency on, the sidebar and the button bar at the bottom of the window are solid. With Differentiate Without Colour on, finished steps show a tick and the drop zone's edge turns solid while you hold a file over it. With Reduce Motion on, nothing in the app animates. The step numbers in the sidebar now grow with the app's text size.
+
+Menu icons are now hidden by default, as in macOS 27. To show them, turn on Settings &gt; Menus &gt; Show menu icons. Every command in each menu group then has an icon.
+
+Not yet checked by eye: how the app looks with each of these accessibility settings switched on, and how the menus look with icons on or off. The new setting's translations have not yet been checked by native speakers.</description>
+        </item>
+        <item>
             <title>1.0.6</title>
             <pubDate>Wed, 16 Dec 2026 12:48:57 +0000</pubDate>
             <sparkle:version>7</sparkle:version>
