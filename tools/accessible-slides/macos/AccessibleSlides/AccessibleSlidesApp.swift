@@ -138,6 +138,15 @@ struct AccessibleSlidesApp: App {
                 }
                 .keyboardShortcut("2")
             }
+            // Tools menu (Chris, 16 December 2026), between View and Window.
+            // Install LibreOffice opens its download page in the browser; it
+            // is needed to open .ppt, .odp, WPS and PDF files and to save as
+            // PDF or ODP. No ellipsis: it opens a web page, not a dialogue.
+            CommandMenu("Tools") {
+                Button { NSWorkspace.shared.open(OfficeConverter.downloadPage) } label: {
+                    Label("Install LibreOffice", systemImage: "arrow.down.circle")
+                }
+            }
             CommandGroup(replacing: .help) {
                 HelpCommand()
             }

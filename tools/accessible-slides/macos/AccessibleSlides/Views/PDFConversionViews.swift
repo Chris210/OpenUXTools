@@ -44,11 +44,11 @@ struct PDFConversionOffer: View {
                     } icon: {
                         Image(systemName: "exclamationmark.triangle").foregroundStyle(OUX.warning)
                     }
-                    Text("Converting a PDF is unreliable. LibreOffice has to guess the slides from the PDF, so slide titles will be missing, text may become separate loose boxes, the reading order may be wrong and the layout may change. Check every slide carefully before you share the copy.")
+                    Text(LibreOfficeLink.text(String(localized: "Converting a PDF is unreliable. LibreOffice has to guess the slides from the PDF, so slide titles will be missing, text may become separate loose boxes, the reading order may be wrong and the layout may change. Check every slide carefully before you share the copy.")))
                         .ouxFont(.body)
                         .fixedSize(horizontal: false, vertical: true)
                     if !hasLibreOffice {
-                        Text("Converting needs LibreOffice, which is free. Install it, then press Convert PDF Anyway.")
+                        Text(LibreOfficeLink.text(String(localized: "Converting needs LibreOffice, which is free. Install it, then press Convert PDF Anyway.")))
                             .ouxFont(.body)
                             .fixedSize(horizontal: false, vertical: true)
                     }

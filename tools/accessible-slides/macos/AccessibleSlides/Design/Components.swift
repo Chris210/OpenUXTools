@@ -349,7 +349,7 @@ struct DropZone: View {
                 Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
                 Text("This file can’t be opened").ouxFont(.body, weight: .bold)
             }
-            Text(error ?? "").ouxFont(.body)
+            Text(LibreOfficeLink.text(error ?? "")).ouxFont(.body)
         }
         .foregroundStyle(OUX.danger)
         .padding(OUX.space3)
@@ -370,7 +370,7 @@ struct DropZone: View {
     }
 
     private var formats: some View {
-        Text("PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")
+        Text(LibreOfficeLink.text(String(localized: "PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")))
             .ouxFont(.small)
             .foregroundStyle(OUX.textMuted)
     }
@@ -429,6 +429,27 @@ struct DropZone: View {
 }
 
 // MARK: - Helpers
+
+/// Chris's choice (16 December 2026): wherever the interface names
+/// LibreOffice, the name links to its download page. The text is localised
+/// first; "LibreOffice" is a product name and is never translated, so the
+/// link is added to every occurrence afterwards and the string keys do not
+/// change. Links are underlined so they do not rely on colour alone
+/// (WCAG 1.4.1), and VoiceOver reads them as links. Links inside text cannot
+/// take keyboard focus, so Tools › Install LibreOffice and the separate Get
+/// LibreOffice buttons give the same link from the keyboard (WCAG 2.1.1).
+enum LibreOfficeLink {
+    static func text(_ string: String) -> AttributedString {
+        var result = AttributedString(string)
+        var searchRange = result.startIndex..<result.endIndex
+        while let found = result[searchRange].range(of: "LibreOffice") {
+            result[found].link = OfficeConverter.downloadPage
+            result[found].underlineStyle = .single
+            searchRange = found.upperBound..<result.endIndex
+        }
+        return result
+    }
+}
 
 func slideList(_ slides: [Int]) -> String {
     let sorted = Array(Set(slides.filter { $0 > 0 })).sorted()

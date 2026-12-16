@@ -73,9 +73,9 @@ struct SettingsView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
-                Text(OfficeConverter.isAvailable
-                     ? "You can still choose a different format, and whether to include the report, each time you export."
-                     : "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")
+                Text(LibreOfficeLink.text(OfficeConverter.isAvailable
+                     ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
+                     : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -123,7 +123,7 @@ struct HelpView: View {
                 section(String(localized: "Alt text suggestions"), String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))"))
                 VStack(alignment: .leading, spacing: OUX.space2) {
                     Text("Saving as PDF or ODP").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                    Text("PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))")
+                    Text(LibreOfficeLink.text(String(localized: "PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))")))
                         .ouxFont(.body).readableWidth()
                     if !OfficeConverter.isAvailable {
                         Link(destination: OfficeConverter.downloadPage) {
@@ -153,7 +153,7 @@ struct HelpView: View {
     private func section(_ title: String, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             Text(title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
-            Text(text).ouxFont(.body).readableWidth()
+            Text(LibreOfficeLink.text(text)).ouxFont(.body).readableWidth()
         }
     }
 }
@@ -187,7 +187,11 @@ struct PrivacySheet: View {
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
                     paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
                     paragraph("The names of files you open also appear in File › Open Recent and in the app’s Dock menu, as with other Mac apps. To remove them, choose File › Open Recent › Clear Menu.")
-                    paragraph("Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")
+                    Text(LibreOfficeLink.text(String(localized: "Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")))
+                        .ouxFont(.body)
+                        .foregroundStyle(OUX.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Text("Check for yourself")
                         .ouxFont(.bodyLarge, weight: .bold)
                         .accessibilityAddTraits(.isHeader)
