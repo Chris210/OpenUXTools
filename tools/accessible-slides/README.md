@@ -183,6 +183,8 @@ The app follows the settings in System Settings › Accessibility › Display in
 
 macOS does not give other apps its Bold Text or Text size settings, so use the app's own text size (Settings › Text size, 100% to 200%).
 
+Menu icons are hidden by default, as in macOS 27. Settings › Menus › Show menu icons turns them on for every item in each menu group.
+
 ## Sources
 
 Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.
