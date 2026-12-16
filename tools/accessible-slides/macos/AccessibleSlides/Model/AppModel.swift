@@ -634,6 +634,30 @@ final class AppModel {
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
+    /// For a deck converted from a PDF, replaces the engine's title
+    /// suggestions with the title Vision reads on each page of the PDF
+    /// (macOS 26 and later, on this Mac only), still unreviewed. LibreOffice
+    /// makes one slide from each page, so page n is slide n; when the counts
+    /// differ nothing is changed. Leaves any title the person has already
+    /// changed or checked. Runs before improveTitles, so a title printed on
+    /// the page is kept rather than replaced by a written one.
+    func readTitlesFromPDF(_ result: AnalysisResult) async {
+        guard convertedFromPDF, DocumentReader.isAvailable, !result.titles.isEmpty,
+              let url = fileURL, url.pathExtension.lowercased() == "pdf",
+              let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == result.slideCount else { return }
+        let titleGeneration = fileGeneration
+        let read = await DocumentReader.pageTitles(of: url, pages: result.slideCount)
+        // Another file may have been opened while Vision was reading.
+        guard !Task.isCancelled, titleGeneration == fileGeneration else { return }
+        for title in result.titles {
+            let key = String(title.slide)
+            guard let text = read[title.slide] else { continue }
+            if let current = titles[key], !current.reviewed, current.text == title.suggestion {
+                titles[key] = TitleDecision(text: text, reviewed: false)
+            }
+        }
+    }
+
     /// Replaces the engine's title suggestions with Apple Intelligence ones,
     /// still unreviewed, where this Mac can make them. Leaves any title the
     /// person has already changed or checked.
@@ -684,8 +708,9 @@ final class AppModel {
     /// screen opens at once.
     private func startOnDeviceSuggestions(_ result: AnalysisResult) {
         suggestionTask?.cancel()
-        guard OnDeviceIntelligence.isOn else { return }
+        guard OnDeviceIntelligence.isOn || (convertedFromPDF && DocumentReader.isAvailable) else { return }
         suggestionTask = Task {
+            await readTitlesFromPDF(result)
             await improveTitles(result)
             await suggestPlainEnglish(result)
         }
@@ -1010,6 +1035,8 @@ final class AppModel {
                 reportSlide(title.slide, result.slideCount)
                 titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false)
             }
+            await readTitlesFromPDF(result)
+            guard generation == fileGeneration else { return }
             await improveTitles(result)
             guard generation == fileGeneration else { return }
             let images = result.images.filter(\.needsAltText)
