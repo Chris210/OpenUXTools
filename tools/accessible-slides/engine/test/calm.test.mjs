@@ -43,8 +43,8 @@ test('every change has a known group, and "Helps" tags only on neurodivergent ch
     if (c.standard === 'wcag') assert.deepEqual(c.helps, [], c.id);
   }
   const autistic = checks.filter((c) => c.helps.includes('autistic')).map((c) => c.id).sort();
-  assert.deepEqual(autistic, ['busy-slides', 'calm-colours', 'consistent-layout', 'figurative-language', 'long-sentences', 'pattern-fills', 'plain-backgrounds', 'reduce-motion', 'sound-effects']);
-  assert.deepEqual(checks.filter((c) => c.group === 'Language').map((c) => c.id), ['long-sentences', 'figurative-language']);
+  assert.deepEqual(autistic, ['background-colour', 'busy-slides', 'calm-colours', 'consistent-layout', 'figurative-language', 'long-sentences', 'paragraph-bullets', 'pattern-fills', 'plain-backgrounds', 'reduce-motion', 'reward-symbols', 'sound-effects']);
+  assert.deepEqual(checks.filter((c) => c.group === 'Language').map((c) => c.id), ['long-sentences', 'figurative-language', 'paragraph-bullets']);
 });
 
 // --- Pattern fills -------------------------------------------------------------

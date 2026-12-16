@@ -55,7 +55,7 @@ const isTableShape = (s: ShapeInfo) => s.kind === 'graphicFrame';
 const canGrowSafely = (slide: Slide) => (s: ShapeInfo) => s.kind === 'sp' && !inGroup(s.el) && isUpright(s) && shapeBox(s, slide) !== null;
 
 /** First value of a paragraph property found on the paragraph or its inherited styles. */
-function inheritedParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, read: (pPr: Element) => string | null): string | null {
+export function inheritedParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, read: (pPr: Element) => string | null): string | null {
   const pPr = kid(paragraph, NS.a, 'pPr');
   if (pPr) {
     const own = read(pPr);
@@ -549,22 +549,28 @@ function hyperlinkColour(run: Element, slide: Slide): RGB | null {
   return resolveColour(ref, slide);
 }
 
+/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
+export function contrastFailures(ctx: Context, slide: Slide): { run: Element; background: RGB; ratio: number }[] {
+  const failures: { run: Element; background: RGB; ratio: number }[] = [];
+  for (const { run, paragraph, shape, body } of slideRuns(slide)) {
+    if (!runText(run).trim()) continue;
+    const background = textBackground(body, shape, slide);
+    if (background.kind !== 'solid') continue;
+    const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
+    const own = hyperlinkColour(run, slide) ?? style.colour;
+    if (!own) continue;
+    // See-through text looks like its colour blended with what is behind.
+    const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
+    const ratio = contrast(colour, background.rgb);
+    const needed = isLargeText(style) ? 3 : 4.5;
+    if (ratio < needed) failures.push({ run, background: background.rgb, ratio });
+  }
+  return failures;
+}
+
 export function checkTextContrast(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const failures: { run: Element; background: RGB; ratio: number }[] = [];
-    for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-      if (!runText(run).trim()) continue;
-      const background = textBackground(body, shape, slide);
-      if (background.kind !== 'solid') continue;
-      const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
-      const own = hyperlinkColour(run, slide) ?? style.colour;
-      if (!own) continue;
-      // See-through text looks like its colour blended with what is behind.
-      const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
-      const ratio = contrast(colour, background.rgb);
-      const needed = isLargeText(style) ? 3 : 4.5;
-      if (ratio < needed) failures.push({ run, background: background.rgb, ratio });
-    }
+    const failures = contrastFailures(ctx, slide);
     if (!failures.length) continue;
     const lowest = Math.min(...failures.map((f) => f.ratio));
     if (ctx.report('text-contrast', slide.number, {
@@ -598,7 +604,7 @@ interface TextSnapshot {
   autofit: { fontScale: string | null; lnSpcReduction: string | null } | null;
 }
 
-function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number) {
+export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number) {
   return estimateText(
     body,
     width,

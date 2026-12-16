@@ -7,12 +7,12 @@ import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, r
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, resolveColour, slideBackground } from './style.ts';
+import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { shapeBox } from './geometry.ts';
-import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
+import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import { isAddedSlide, isReviewSlide } from './review-notes.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
@@ -84,8 +84,19 @@ function isWhite(fill: Fill): boolean {
   return fill.kind === 'solid' && fill.rgb.every((c) => c >= 0xfc);
 }
 
+/**
+ * The background colour chosen in Settings, or null when the deck keeps its
+ * own backgrounds (the default) or the Background colour change is off.
+ */
+export function chosenBackground(ctx: Context): RGB | null {
+  const choice = ctx.settings.backgroundColour;
+  if (!choice || choice === 'default' || !ctx.enabled('background-colour')) return null;
+  const entry = BACKGROUND_COLOURS[choice];
+  return entry ? hexToRgb(entry.hex) : null;
+}
+
 /** Groups slides by where their background is defined, so each part is changed once. */
-function backgroundSources(ctx: Context) {
+export function backgroundSources(ctx: Context) {
   const groups = new Map<string, { path: string; slides: Slide[]; fill: Fill; source: string }>();
   for (const slide of ctx.slides()) {
     // Artwork may have an opaque matte. Keep its original backdrop, including
@@ -117,7 +128,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
       detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`,
     })) {
       for (const slide of group.slides) {
-        setBackground(slide.doc, ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]);
+        setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
         ctx.pkg.touch(slide.path);
       }
     }
@@ -125,6 +136,8 @@ export function checkPlainBackgrounds(ctx: Context): void {
 }
 
 export function checkSoftBackground(ctx: Context): void {
+  // A background colour chosen in Settings wins, including white for autistic readers.
+  if (chosenBackground(ctx)) return;
   for (const group of backgroundSources(ctx)) {
     if (!isWhite(group.fill)) continue;
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;

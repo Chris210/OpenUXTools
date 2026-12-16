@@ -216,7 +216,7 @@ private struct Aside: View {
     }
 
     private var sources: [Source] {
-        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "home-office", "coga", "dsm5"]
+        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "home-office", "coga", "dsm5", "otermans2026", "rello2017"]
         return (model.catalogue?.sources ?? []).filter { ids.contains($0.id) }
     }
 
