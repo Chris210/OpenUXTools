@@ -172,6 +172,17 @@ Colours on the Mac are macOS system colours, not the shared Open UX Tools palett
 
 The app icon is an Icon Composer file (`macos/AccessibleSlides/AppIcon.icon`): a slide card split diagonally into a dark part and a light part, with three text lines on top, on a blue background (dark grey in dark mode). macOS draws the shadows, glass edges and the clear and tinted versions, and Xcode makes the images older versions of macOS need. The main window shows no app name or logo; the window title is still there for VoiceOver. The icon design is licensed CC BY 4.0.
 
+### Your Mac's accessibility settings
+
+The app follows the settings in System Settings › Accessibility › Display inside its own window:
+
+- **Increase Contrast:** card and preview edges use the stronger border colour, and pale highlights (the current step, hover, counts) get a solid outline. Unavailable export formats are no longer faded.
+- **Reduce Transparency:** tints that would let the sidebar's material show through become solid colours, and the Back and Continue bar at the bottom of the window gets a solid backing.
+- **Differentiate Without Colour:** finished steps in the sidebar show a tick instead of a number, the drop zone's edge turns solid while a file is held over it, and View Report is underlined. Severity and status were already shown with a symbol and words as well as colour.
+- **Reduce Motion:** no animation runs anywhere in the app's windows.
+
+macOS does not give other apps its Bold Text or Text size settings, so use the app's own text size (Settings › Text size, 100% to 200%).
+
 ## Sources
 
 Harvard style (Cite Them Right), without italics: the British Dyslexia Association style guide advises against italics, and its guidance takes priority over referencing conventions throughout this tool.

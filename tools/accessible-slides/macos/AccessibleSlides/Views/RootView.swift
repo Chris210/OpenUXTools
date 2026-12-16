@@ -85,6 +85,8 @@ struct RootView: View {
         }
         .navigationTitle(model.windowTitle)
         .environment(\.ouxTextScale, textScale)
+        // Reduce Motion: no animation anywhere in the window.
+        .respectsReduceMotion()
         .frame(minWidth: 640, minHeight: 512)
         .confirmationDialog(
             "Switch to \(model.pendingMode?.label ?? "")?",
@@ -159,7 +161,9 @@ struct Sidebar: View {
                 .foregroundStyle(OUX.textMuted)
                 .padding(OUX.space3)
                 .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.surfaceSunken))
+                // Solid with Reduce Transparency, as the sidebar is see-through.
+                .background(RoundedRectangle(cornerRadius: OUX.radiusMedium).fill(OUX.sidebarSunken))
+                .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 .contentShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             }
             .buttonStyle(.plain)
@@ -193,6 +197,8 @@ private struct StepRowContent: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
     let windowActive: Bool
+    @Environment(\.ouxTextScale) private var textScale
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
 
     private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
 
@@ -217,11 +223,22 @@ private struct StepRowContent: View {
                     } else {
                         Circle().strokeBorder(OUX.border, lineWidth: 1.5)
                     }
-                    Text("\(step.rawValue + 1)")
-                        .ouxFont(.small, weight: .bold)
-                        .foregroundStyle(step == model.step || isDone ? Color.white : OUX.text)
+                    // Differentiate Without Colour: a finished step shows a
+                    // tick instead of its number, so current (filled, number),
+                    // done (filled, tick) and to do (outline, number) differ
+                    // in shape as well as colour.
+                    if isDone && differentiateWithoutColour {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 12 * textScale, weight: .bold))
+                            .foregroundStyle(Color.white)
+                    } else {
+                        Text("\(step.rawValue + 1)")
+                            .ouxFont(.small, weight: .bold)
+                            .foregroundStyle(step == model.step || isDone ? Color.white : OUX.text)
+                    }
                 }
-                .frame(width: 26, height: 26)
+                // Grows with the app's text size, so the number still fits at 200%.
+                .frame(width: 26 * textScale, height: 26 * textScale)
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(step.title).ouxFont(.body, weight: .semibold)
@@ -235,7 +252,13 @@ private struct StepRowContent: View {
             .frame(minHeight: OUX.targetMinimum)
             .background(
                 RoundedRectangle(cornerRadius: OUX.radiusMedium)
-                    .fill(step == model.step ? (windowActive ? Color.accentColor.opacity(0.12) : OUX.inactiveHighlight) : .clear)
+                    .fill(step == model.step ? (windowActive ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.inactiveHighlight)) : AnyShapeStyle(Color.clear))
+            )
+            // Increase Contrast: the pale highlight gains a solid edge.
+            .contrastOutline(
+                RoundedRectangle(cornerRadius: OUX.radiusMedium),
+                colour: windowActive ? OUX.accentText : OUX.border,
+                when: step == model.step
             )
             .contentShape(Rectangle())
         }
