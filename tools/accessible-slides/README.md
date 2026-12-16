@@ -17,7 +17,7 @@ You need a Mac with **Xcode 16 or later** (free from the App Store) and **macOS 
    git switch claude/project-thread-ctttp3   # until the pull request is merged
    ```
    Or, on GitHub, choose **Code > Download ZIP** and unzip it.
-2. In Finder, open `tools/accessible-slides/macos/` and double-click **AccessibleSlides.xcodeproj**. Xcode opens.
+2. In Finder, open `tools/accessible-slides/macos/` and double-click **EverySlide.xcodeproj**. Xcode opens.
 3. At the top of the Xcode window, check that the scheme says **AccessibleSlides** and the destination says **My Mac**.
 4. Press **⌘R** (Product > Run). The first build takes a minute or two. The app window then opens.
 5. Drop a `.pptx` file on the window, or press **⌘O**.
@@ -141,7 +141,7 @@ tools/accessible-slides/
 │   ├── src/                no browser or Node APIs, so it runs anywhere
 │   └── test/               tests and a sample deck with known problems
 └── macos/
-    ├── AccessibleSlides.xcodeproj
+    ├── EverySlide.xcodeproj
     └── AccessibleSlides/   Swift and SwiftUI app
         └── Resources/engine.js   built copy of the engine
 ```

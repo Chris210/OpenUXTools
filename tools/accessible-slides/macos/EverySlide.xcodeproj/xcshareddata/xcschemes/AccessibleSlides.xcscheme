@@ -17,7 +17,7 @@
                BlueprintIdentifier = "A51E00000000000000000010"
                BuildableName = "EverySlide.app"
                BlueprintName = "Every Slide"
-               ReferencedContainer = "container:AccessibleSlides.xcodeproj">
+               ReferencedContainer = "container:EverySlide.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -48,7 +48,7 @@
             BlueprintIdentifier = "A51E00000000000000000010"
             BuildableName = "EverySlide.app"
             BlueprintName = "Every Slide"
-            ReferencedContainer = "container:AccessibleSlides.xcodeproj">
+            ReferencedContainer = "container:EverySlide.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -65,7 +65,7 @@
             BlueprintIdentifier = "A51E00000000000000000010"
             BuildableName = "EverySlide.app"
             BlueprintName = "Every Slide"
-            ReferencedContainer = "container:AccessibleSlides.xcodeproj">
+            ReferencedContainer = "container:EverySlide.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
