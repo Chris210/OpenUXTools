@@ -52,6 +52,7 @@ struct SettingsView: View {
     @AppStorage(IntelligenceSettings.suggestPlainEnglishKey) private var suggestPlainEnglish = false
     @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allowWritingTools = false
     @AppStorage(IntelligenceSettings.readSlideTextKey) private var readSlideText = false
+    @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
 
     var body: some View {
         @Bindable var model = model
@@ -65,6 +66,14 @@ struct SettingsView: View {
                     Text("200%")
                 }
                 .accessibilityValue("\(Int(textScale * 100)) percent")
+            }
+            // Off by default, as macOS 27 hides most menu icons. On: every
+            // item in each of the app's menu groups shows an icon.
+            Section("Menus") {
+                Toggle("Show menu icons", isOn: $showMenuIcons)
+                Text("Shows a symbol beside every command in the app’s menus. Off by default, as in macOS 27.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
             Section("Changes to presentations") {
                 Picker("Dyslexia-friendly font", selection: $model.settings.font) {
@@ -156,6 +165,7 @@ struct SettingsView: View {
                     suggestPlainEnglish = false
                     allowWritingTools = false
                     readSlideText = false
+                    showMenuIcons = false
                 }
             }
         }

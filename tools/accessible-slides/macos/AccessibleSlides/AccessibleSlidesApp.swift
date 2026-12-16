@@ -17,8 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var chooseFile: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // macOS 27 hides menu icons unless asked; see MenuIcons.swift.
-        MenuIcons.keepVisible()
+        // Menu icons follow Settings › Menus; see MenuIcons.swift.
+        MenuIcons.keepInStep()
         #if DEBUG
         if Diagnostics.isRequested {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Diagnostics.run() }
@@ -31,10 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         let item = NSMenuItem(title: String(localized: "Choose File…"), action: #selector(chooseFromDock), keyEquivalent: "")
         item.target = self
-        // The same folder symbol as File › Open…, so the item matches the
-        // document icons macOS gives the recent files below it.
-        item.image = NSImage(systemSymbolName: "folder", accessibilityDescription: nil)
-        MenuIcons.show(item)
+        // With Show menu icons on: the same folder symbol as File › Open….
+        MenuIcons.decorate(item, systemImage: "folder")
         menu.addItem(item)
         return menu
     }
@@ -96,27 +94,27 @@ struct AccessibleSlidesApp: App {
         // No title text in the toolbar (Chris's choice). The window keeps its
         // title, so VoiceOver and the Window menu still name it.
         .windowToolbarStyle(.unified(showsTitle: false))
-        // Menu icons (Chris, 16 December 2026): every item in a group that
-        // has an icon gets one, as the HIG asks ("provide icons for all menu
-        // items in a group, or none of them", Menus › Icons). The text label
-        // is still what VoiceOver reads, and Label keeps the same localised
-        // string keys as before.
+        // Menu icons (Chris, 16 December 2026): hidden by default, as in
+        // macOS 27; Settings › Menus › Show menu icons turns them on for
+        // every item in each group (HIG, Menus › Icons: all or none in a
+        // group). MenuItemLabel shows the icon only when that is on; the
+        // title, VoiceOver name and string key are the same either way.
         // Settings… is the system's own item (from the Settings scene, with
         // ⌘,), so there is no second one here. The sidebar uses the same
         // "gear" symbol as that system item.
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button { AppInfo.showAboutPanel() } label: {
-                    Label("About EverySlide", systemImage: "info.circle")
+                    MenuItemLabel("About EverySlide", systemImage: "info.circle")
                 }
                 Button(action: updates.checkForUpdates) {
-                    Label("Check for Updates…", systemImage: "arrow.clockwise.circle")
+                    MenuItemLabel("Check for Updates…", systemImage: "arrow.clockwise.circle")
                 }
                     .disabled(!updates.canCheckForUpdates)
             }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {
-                    Label("Open…", systemImage: "folder")
+                    MenuItemLabel("Open…", systemImage: "folder")
                 }
                 .keyboardShortcut("o")
                 // The same list as the Dock menu. File names are shown as
@@ -126,19 +124,19 @@ struct AccessibleSlidesApp: App {
                 Menu {
                     ForEach(model.recentDocuments, id: \.self) { url in
                         Button { model.open(url) } label: {
-                            Label { Text(verbatim: url.lastPathComponent) } icon: { Image(systemName: "doc") }
+                            MenuItemLabel(verbatim: url.lastPathComponent, systemImage: "doc")
                         }
                     }
                     if !model.recentDocuments.isEmpty { Divider() }
                     Button { model.clearRecents() } label: {
-                        Label("Clear Menu", systemImage: "xmark.circle")
+                        MenuItemLabel("Clear Menu", systemImage: "xmark.circle")
                     }
                         .disabled(model.recentDocuments.isEmpty && model.recents.isEmpty)
                 } label: {
-                    Label("Open Recent", systemImage: "clock")
+                    MenuItemLabel("Open Recent", systemImage: "clock")
                 }
                 Button { model.closeFile() } label: {
-                    Label("Close File", systemImage: "xmark")
+                    MenuItemLabel("Close File", systemImage: "xmark")
                 }
                 .keyboardShortcut("w", modifiers: [.command, .shift])
                 .disabled(model.fileURL == nil)
@@ -152,11 +150,11 @@ struct AccessibleSlidesApp: App {
                 // "the app suggests, you check". They stay toggles, so
                 // VoiceOver still reads which mode is on.
                 Toggle(isOn: Binding(get: { model.mode == .automatic }, set: { if $0 { model.requestMode(.automatic) } })) {
-                    Label("Automatic", systemImage: "wand.and.stars")
+                    MenuItemLabel("Automatic", systemImage: "wand.and.stars")
                 }
                 .keyboardShortcut("1")
                 Toggle(isOn: Binding(get: { model.mode == .pro }, set: { if $0 { model.requestMode(.pro) } })) {
-                    Label("Review Each Change", systemImage: "person.crop.circle.badge.checkmark")
+                    MenuItemLabel("Review Each Change", systemImage: "person.crop.circle.badge.checkmark")
                 }
                 .keyboardShortcut("2")
             }
@@ -166,7 +164,7 @@ struct AccessibleSlidesApp: App {
             // PDF or ODP. No ellipsis: it opens a web page, not a dialogue.
             CommandMenu("Tools") {
                 Button { NSWorkspace.shared.open(OfficeConverter.downloadPage) } label: {
-                    Label("Install LibreOffice", systemImage: "arrow.down.circle")
+                    MenuItemLabel("Install LibreOffice", systemImage: "arrow.down.circle")
                 }
             }
             CommandGroup(replacing: .help) {
@@ -197,7 +195,7 @@ private struct HelpCommand: View {
 
     var body: some View {
         Button { openWindow(id: "help") } label: {
-            Label("EverySlide Help", systemImage: "questionmark.circle")
+            MenuItemLabel("EverySlide Help", systemImage: "questionmark.circle")
         }
             .keyboardShortcut("?")
         Button {
@@ -205,22 +203,22 @@ private struct HelpCommand: View {
                 NSWorkspace.shared.open(url)
             }
         } label: {
-            Label("What’s New", systemImage: "sparkles")
+            MenuItemLabel("What’s New", systemImage: "sparkles")
         }
         Divider()
         // Opens a new email in the person's own mail app. The app itself
         // sends nothing; the person decides whether to send it.
         Button { AppInfo.provideFeedback() } label: {
-            Label("Provide Feedback…", systemImage: "envelope")
+            MenuItemLabel("Provide Feedback…", systemImage: "envelope")
         }
         // Opens the Gumroad page, where people can pay what they like.
         Button { AppInfo.openSupportPage() } label: {
-            Label("Support EverySlide", systemImage: "heart")
+            MenuItemLabel("Support EverySlide", systemImage: "heart")
         }
         // Opens a new email with no recipient for the person to send to
         // others. The app itself sends nothing.
         Button { AppInfo.shareByEmail() } label: {
-            Label("Share EverySlide…", systemImage: "square.and.arrow.up")
+            MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
         }
     }
 }
