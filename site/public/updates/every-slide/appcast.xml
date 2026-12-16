@@ -3,6 +3,21 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.6</title>
+            <pubDate>Wed, 16 Dec 2026 12:48:57 +0000</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.6.zip" length="5027643" type="application/octet-stream" sparkle:edSignature="unWsb32cyVwUyMM8YNhWQhScRGnOhz5M7wQm9C9mqHvuy8M7NlVE3ujqJzxM3EeuU5iRH3uuiCgEitTU5xjLBg==" />
+            <description sparkle:format="plain-text">EverySlide can now give every slide one background colour, chosen in Settings. Default keeps each slide's own background. Dyslexia uses a pale yellow, ADHD a pale blue and Autism white. The colour is applied first, so text contrast is checked against it. Slides with pictures in their background or template keep their own background. Settings shows the evidence for each colour, and says where a shade is our own choice.
+
+A paragraph of three or more sentences now becomes bullet points, one sentence each, when the longer list still fits without touching anything else on the slide. If it would not fit, the paragraph is left as it is and the slide gets a comment.
+
+Stars, trophies, medals and similar symbols that may be used as rewards now get a comment suggesting gold coins instead. Your text is not changed.
+
+The sources now include Rello and Bigham (2017) on background colours for readers with dyslexia.</description>
+        </item>
+        <item>
             <title>1.0.5</title>
             <pubDate>Tue, 15 Dec 2026 23:36:51 +0000</pubDate>
             <sparkle:version>6</sparkle:version>
