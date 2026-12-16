@@ -115,6 +115,10 @@ struct Catalogue: Codable {
     let groups: [CheckGroup]
     let sources: [Source]
     let settings: EngineSettings
+    /// The fonts offered in Settings and on Choose fixes, from the engine's
+    /// FONT_CHOICES. Text already in one of them is left as it is, so the
+    /// menus and that rule always use the same list.
+    let fonts: [String]?
 
     func check(_ id: String) -> CheckDefinition? { checks.first { $0.id == id } }
 }

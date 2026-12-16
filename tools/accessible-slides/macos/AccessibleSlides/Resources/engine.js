@@ -45,6 +45,20 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "Supports attention and memory"
 		}
 	];
+	/**
+	* The fonts offered in Settings and on Choose fixes. This is the only list:
+	* the app reads it from the catalogue to fill its font menus, and the
+	* dyslexia-friendly font check leaves text alone when it already uses any of
+	* them (Chris, 16 December 2026). Add a font here and both follow.
+	*/
+	var FONT_CHOICES = [
+		"Atkinson Hyperlegible Next",
+		"Arial",
+		"Verdana"
+	];
+	/** True when `face` is one of FONT_CHOICES, ignoring case and spaces at the ends. */
+	var isFontChoice = (face) => FONT_CHOICES.some((f) => f.toLowerCase() === face.trim().toLowerCase());
+	var listed = (names) => names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
 	var BDA = "BDA Dyslexia Style Guide (2023)";
 	var COGA = "W3C Making Content Usable (2021)";
 	var HOME_OFFICE = "Home Office accessibility posters (2016)";
@@ -184,7 +198,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Text and type",
 			title: "Dyslexia-friendly font",
-			description: "Replaces fonts with a clear sans-serif. Default: Atkinson Hyperlegible Next. Also offers Arial and Verdana.",
+			description: `Replaces other fonts with the clear sans-serif you choose (default: ${FONT_CHOICES[0]}). Text already in ${listed(FONT_CHOICES)} is left as it is.`,
 			reference: BDA,
 			behaviour: "auto",
 			defaultOn: true
@@ -396,7 +410,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
 	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
-		font: "Atkinson Hyperlegible Next",
+		font: FONT_CHOICES[0],
 		minimumPointSize: 24,
 		busySlideWords: 40,
 		busySlideObjects: 6,
@@ -11109,16 +11123,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	};
 	function checkFont(ctx) {
 		const font = ctx.settings.font;
+		const keep = (face) => face === font || isFontChoice(face);
 		const replaceable = (latin) => {
 			const face = latin.getAttribute("typeface") ?? "";
-			return face !== font && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
+			return !keep(face) && !face.startsWith("+") && !SYMBOL_FONTS.test(face) && !!latin.parentNode;
 		};
 		const parts = ctx.pkg.templateParts();
 		const themes = parts.filter((p) => p.kind === "theme");
 		const wrong = [];
 		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
 			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
-			if (latin && latin.getAttribute("typeface") !== font) wrong.push(latin);
+			if (latin && !keep(latin.getAttribute("typeface") ?? "")) wrong.push(latin);
 		}
 		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
 			part,
@@ -12587,7 +12602,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				checks: CHECKS,
 				groups: GROUPS,
 				sources: SOURCES,
-				settings: DEFAULT_SETTINGS
+				settings: DEFAULT_SETTINGS,
+				fonts: FONT_CHOICES
 			}));
 		},
 		analyse(base64, optionsJson) {

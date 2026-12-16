@@ -65,7 +65,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 
 | Group | Change | What the app does | Helps |
 | --- | --- | --- | --- |
-| Text and type | Dyslexia-friendly font | Atkinson Hyperlegible Next, Arial or Verdana | Dyslexic |
+| Text and type | Dyslexia-friendly font | Atkinson Hyperlegible Next, Arial or Verdana; text already in one of these is left as it is | Dyslexic |
 | Text and type | Larger text | At least 24 pt (adjustable); text that would no longer fit keeps its size and gets a comment | Dyslexic |
 | Text and type | Line spacing | 1.5 for body text | Dyslexic |
 | Text and type | Left-aligned text | Removes justified alignment so word spacing stays even | Dyslexic |
@@ -111,6 +111,7 @@ Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app use
 - Small text in tables, groups and footers is reported but not enlarged, and table cells and grouped text keep their line spacing, so nothing is pushed off the slide.
 - Text typed in capitals is changed to sentence case and marked for review, because names and acronyms such as UK may become lower case. Capitals with no vowel, such as NHS or GDPR, are kept.
 - A line starting with a dash or asterisk is only treated as a typed bullet when the same text box has at least two such lines, so a quote's attribution (“– Name”) is left alone.
+- The font choices are one list, `FONT_CHOICES` in `engine/src/catalogue.ts`. The app's font menus read it from the engine, and the dyslexia-friendly font check keeps any text, theme, master or layout font that is already in it (matched without regard to case), whichever font is chosen. Add a font there and both follow.
 - Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute; choose Arial or Verdana if the deck will be shared widely.
 - Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
 

@@ -26,7 +26,7 @@ struct SettingsView: View {
             }
             Section("Changes to presentations") {
                 Picker("Dyslexia-friendly font", selection: $model.settings.font) {
-                    ForEach(["Atkinson Hyperlegible Next", "Arial", "Verdana"], id: \.self) { Text($0).tag($0) }
+                    ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
                 }
                 Stepper("Minimum body text: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
                 Stepper("Busy slide threshold: \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
