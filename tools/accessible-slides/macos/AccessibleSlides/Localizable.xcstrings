@@ -4,6 +4,220 @@
     "" : {
 
     },
+    "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original slide deck whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فقد ملف PDF عناوين الشرائح وترتيب القراءة والبنية التي يحتاجها هذا التطبيق، لذا اختر العرض التقديمي الأصلي متى استطعت. إذا لم يكن لديك سوى ملف PDF، فإن شاشة الاستيراد تعرض تحويله إلى شرائح باستخدام LibreOffice المجاني. النتيجة تخمين: ستغيب عناوين الشرائح، وقد ينقسم النص إلى مربعات منفصلة، وقد يتغيّر التخطيط، لذا راجع كل شريحة بعناية. لا يتغيّر ملف PDF نفسه. لا يحوّل إجراء «جعل الشرائح سهلة الوصول» ملفات PDF."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un PDF ha perdut els títols de les diapositives, l’ordre de lectura i l’estructura que necessita aquesta app, així que tria la presentació original sempre que puguis. Si només tens el PDF, la pantalla d’importació ofereix convertir-lo en diapositives amb el LibreOffice, que és gratuït. El resultat és una aproximació: faltaran els títols de les diapositives, el text pot quedar dividit en quadres separats i el disseny pot canviar, així que revisa amb cura cada diapositiva. El PDF no es modifica. L’acció «Fes accessibles les diapositives» no converteix PDF."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF ztratilo nadpisy snímků, pořadí čtení a strukturu, které tato aplikace potřebuje, proto kdykoli můžete, vyberte původní prezentaci. Pokud máte jen PDF, obrazovka importu nabídne jeho převod na snímky pomocí LibreOffice, který je zdarma. Výsledek je odhad: nadpisy snímků budou chybět, text může být rozdělený do samostatných polí a rozvržení se může změnit, proto pečlivě zkontrolujte každý snímek. Samotné PDF se nemění. Akce Zpřístupnit snímky PDF nepřevádí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae PDF wedi colli teitlau’r sleidiau, y drefn ddarllen a’r strwythur sydd eu hangen ar yr ap hwn, felly dewiswch y cyflwyniad gwreiddiol pryd bynnag y gallwch. Os mai dim ond y PDF sydd gennych, mae’r sgrin Mewnforio yn cynnig ei throsi’n sleidiau gyda LibreOffice, sydd am ddim. Dyfaliad yw’r canlyniad: bydd teitlau’r sleidiau ar goll, gall testun gael ei rannu’n flychau ar wahân a gall y gosodiad newid, felly gwiriwch bob sleid yn ofalus. Dydy’r PDF ei hun ddim yn cael ei newid. Dydy’r weithred Gwneud Sleidiau’n Hygyrch ddim yn trosi PDFs."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PDF har mistet de diastitler, den læserækkefølge og den struktur, som denne app har brug for, så vælg den originale præsentation, når du kan. Hvis du kun har PDF’en, tilbyder importskærmen at konvertere den til dias med LibreOffice, som er gratis. Resultatet er et gæt: Diastitler mangler, tekst kan være delt op i separate felter, og layoutet kan ændre sig, så tjek hvert dias omhyggeligt. Selve PDF’en ændres ikke. Handlingen “Gør dias tilgængelige” konverterer ikke PDF’er."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einer PDF fehlen die Folientitel, die Lesereihenfolge und die Struktur, die diese App braucht. Wählen Sie daher nach Möglichkeit die ursprüngliche Präsentation. Wenn Sie nur die PDF haben, bietet der Importbildschirm an, sie mit dem kostenlosen LibreOffice in Folien umzuwandeln. Das Ergebnis ist eine Schätzung: Folientitel fehlen, Text kann auf einzelne Felder verteilt sein und das Layout kann sich ändern. Prüfen Sie daher jede Folie sorgfältig. Die PDF selbst wird nicht verändert. Die Aktion „Folien barrierefrei machen“ wandelt keine PDFs um."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ένα PDF έχει χάσει τους τίτλους διαφανειών, τη σειρά ανάγνωσης και τη δομή που χρειάζεται αυτή η εφαρμογή, οπότε επιλέγετε την αρχική παρουσίαση όποτε μπορείτε. Αν έχετε μόνο το PDF, η οθόνη εισαγωγής προσφέρεται να το μετατρέψει σε διαφάνειες με το δωρεάν LibreOffice. Το αποτέλεσμα είναι εκτίμηση: οι τίτλοι διαφανειών θα λείπουν, το κείμενο μπορεί να χωριστεί σε ξεχωριστά πλαίσια και η διάταξη μπορεί να αλλάξει, οπότε ελέγξτε προσεκτικά κάθε διαφάνεια. Το ίδιο το PDF δεν αλλάζει. Η ενέργεια «Κάνε τις διαφάνειες προσβάσιμες» δεν μετατρέπει PDF."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un PDF ha perdido los títulos de las diapositivas, el orden de lectura y la estructura que necesita esta app, así que elige la presentación original siempre que puedas. Si solo tienes el PDF, la pantalla de importación ofrece convertirlo en diapositivas con LibreOffice, que es gratuito. El resultado es una aproximación: faltarán los títulos de las diapositivas, el texto puede quedar dividido en cuadros separados y el diseño puede cambiar, así que revisa cada diapositiva con atención. El PDF no se modifica. La acción «Hacer accesibles las diapositivas» no convierte PDF."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF:stä puuttuvat diojen otsikot, lukujärjestys ja rakenne, joita tämä appi tarvitsee, joten valitse alkuperäinen esitys aina kun voit. Jos sinulla on vain PDF, tuontinäkymä tarjoaa sen muuntamista dioiksi ilmaisella LibreOfficella. Tulos on arvaus: diojen otsikot puuttuvat, teksti voi jakautua erillisiin laatikoihin ja asettelu voi muuttua, joten tarkista jokainen dia huolellisesti. Itse PDF:ää ei muuteta. Tee dioista saavutettavia -toiminto ei muunna PDF-tiedostoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un PDF a perdu les titres des diapositives, l’ordre de lecture et la structure dont cette app a besoin : choisissez donc la présentation d’origine dès que possible. Si vous n’avez que le PDF, l’écran d’importation propose de le convertir en diapositives avec LibreOffice, qui est gratuit. Le résultat est une estimation : les titres des diapositives manqueront, le texte peut être réparti dans des zones séparées et la mise en page peut changer. Vérifiez donc chaque diapositive avec soin. Le PDF lui-même n’est pas modifié. L’action « Rendre les diapositives accessibles » ne convertit pas les PDF."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קובץ PDF איבד את כותרות השקפים, סדר הקריאה והמבנה שהיישום הזה צריך, ולכן כדאי לבחור את המצגת המקורית בכל פעם שאפשר. אם יש רק PDF, מסך הייבוא מציע להמיר אותו לשקפים באמצעות LibreOffice, שהוא חינמי. התוצאה היא ניחוש: כותרות השקפים יחסרו, הטקסט עלול להתפצל לתיבות נפרדות והפריסה עלולה להשתנות, ולכן יש לבדוק כל שקף בקפידה. ה-PDF עצמו לא משתנה. הפעולה ״להנגיש שקפים״ לא ממירה קובצי PDF."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF में वे स्लाइड शीर्षक, पढ़ने का क्रम और संरचना नहीं रहते जिनकी इस ऐप को ज़रूरत है, इसलिए जब भी हो सके मूल प्रेज़ेंटेशन चुनें। अगर आपके पास सिर्फ़ PDF है, तो इंपोर्ट स्क्रीन उसे मुफ़्त LibreOffice से स्लाइड में बदलने का विकल्प देती है। नतीजा एक अनुमान होता है: स्लाइड के शीर्षक नहीं होंगे, टेक्स्ट अलग-अलग बॉक्स में बँट सकता है और लेआउट बदल सकता है, इसलिए हर स्लाइड को ध्यान से जाँचें। PDF ख़ुद नहीं बदलती। “स्लाइड को सुलभ बनाएँ” क्रिया PDF नहीं बदलती।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF je izgubio naslove slajdova, redoslijed čitanja i strukturu koji su ovoj aplikaciji potrebni, pa kad god možete odaberite izvornu prezentaciju. Ako imate samo PDF, zaslon za uvoz nudi da ga pretvori u slajdove pomoću besplatnog LibreOfficea. Rezultat je procjena: naslovi slajdova će nedostajati, tekst može biti podijeljen u zasebne okvire, a raspored se može promijeniti, pa pažljivo provjerite svaki slajd. Sam PDF se ne mijenja. Radnja Učini slajdove pristupačnima ne pretvara PDF-ove."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A PDF-ből hiányoznak a diacímek, az olvasási sorrend és a szerkezet, amelyekre az appnak szüksége van, ezért amikor csak lehet, az eredeti bemutatót válassza. Ha csak a PDF van meg, az importálási képernyő felajánlja, hogy diákká alakítja az ingyenes LibreOffice-szal. Az eredmény becslés: a diacímek hiányozni fognak, a szöveg különálló mezőkre oszolhat, és az elrendezés megváltozhat, ezért gondosan ellenőrizzen minden diát. Maga a PDF nem módosul. A „Diák akadálymentesítése” művelet nem alakít át PDF-eket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF telah kehilangan judul slide, urutan baca, dan struktur yang diperlukan app ini, jadi pilih presentasi asli kapan pun Anda bisa. Jika Anda hanya memiliki PDF, layar Impor menawarkan untuk mengonversinya menjadi slide dengan LibreOffice, yang gratis. Hasilnya berupa tebakan: judul slide akan hilang, teks dapat terpecah menjadi kotak terpisah, dan tata letak dapat berubah, jadi periksa setiap slide dengan cermat. PDF itu sendiri tidak diubah. Tindakan Jadikan Slide Aksesibel tidak mengonversi PDF."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un PDF ha perso i titoli delle slide, l’ordine di lettura e la struttura di cui questa app ha bisogno, quindi scegli la presentazione originale ogni volta che puoi. Se hai solo il PDF, la schermata di importazione offre di convertirlo in slide con LibreOffice, che è gratuito. Il risultato è una stima: i titoli delle slide mancheranno, il testo potrebbe essere diviso in caselle separate e il layout potrebbe cambiare, quindi controlla con attenzione ogni slide. Il PDF non viene modificato. L’azione “Rendi accessibili le slide” non converte i PDF."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF では、このアプリに必要なスライドのタイトル、読み上げ順序、構造が失われています。できる限り元のプレゼンテーションを選択してください。PDF しかない場合は、読み込み画面で無料の LibreOffice を使ってスライドに変換できます。結果は推測にすぎず、スライドのタイトルがなくなり、テキストが別々のボックスに分かれ、レイアウトが変わることがあるため、すべてのスライドを注意深く確認してください。PDF 自体は変更されません。「スライドをアクセシブルにする」アクションは PDF を変換しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF에는 이 앱에 필요한 슬라이드 제목, 읽기 순서, 구조가 없으므로 가능하면 원본 프레젠테이션을 선택하십시오. PDF만 있다면 가져오기 화면에서 무료인 LibreOffice로 슬라이드로 변환할 수 있습니다. 결과는 추측일 뿐이라 슬라이드 제목이 빠지고, 텍스트가 별도의 상자로 나뉘고, 레이아웃이 바뀔 수 있으므로 모든 슬라이드를 꼼꼼히 확인하십시오. PDF 자체는 변경되지 않습니다. ‘슬라이드를 손쉬운 사용에 맞게 만들기’ 동작은 PDF를 변환하지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF telah kehilangan tajuk slaid, susunan bacaan dan struktur yang diperlukan oleh app ini, jadi pilih persembahan asal apabila boleh. Jika anda hanya mempunyai PDF, skrin Import menawarkan untuk menukarnya kepada slaid dengan LibreOffice, yang percuma. Hasilnya ialah tekaan: tajuk slaid akan hilang, teks mungkin dipecahkan kepada kotak berasingan dan reka letak mungkin berubah, jadi semak setiap slaid dengan teliti. PDF itu sendiri tidak diubah. Tindakan Jadikan Slaid Boleh Diakses tidak menukar PDF."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PDF har mistet lysbildetitlene, leserekkefølgen og strukturen som denne appen trenger, så velg den opprinnelige presentasjonen når du kan. Hvis du bare har PDF-en, tilbyr importskjermen å konvertere den til lysbilder med LibreOffice, som er gratis. Resultatet er en gjetning: Lysbildetitler vil mangle, tekst kan være delt i separate felt og oppsettet kan endres, så sjekk hvert lysbilde nøye. Selve PDF-en endres ikke. Handlingen «Gjør lysbilder tilgjengelige» konverterer ikke PDF-er."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Een pdf mist de diatitels, leesvolgorde en structuur die deze app nodig heeft, dus kies waar mogelijk de oorspronkelijke presentatie. Heb je alleen de pdf, dan biedt het importscherm aan om die met het gratis LibreOffice om te zetten naar dia’s. Het resultaat is een schatting: diatitels ontbreken, tekst kan over losse vakken verdeeld zijn en de opmaak kan veranderen, dus controleer elke dia zorgvuldig. De pdf zelf wordt niet gewijzigd. De actie ‘Maak dia’s toegankelijk’ zet geen pdf’s om."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plik PDF utracił tytuły slajdów, kolejność czytania i strukturę, których potrzebuje ta aplikacja, więc gdy tylko możesz, wybieraj oryginalną prezentację. Jeśli masz tylko plik PDF, ekran importu zaproponuje przekonwertowanie go na slajdy za pomocą bezpłatnego LibreOffice. Wynik jest przybliżeniem: zabraknie tytułów slajdów, tekst może być podzielony na osobne pola, a układ może się zmienić, więc dokładnie sprawdź każdy slajd. Sam plik PDF nie jest zmieniany. Czynność „Uczyń slajdy dostępnymi” nie konwertuje plików PDF."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um PDF perdeu os títulos dos slides, a ordem de leitura e a estrutura de que este app precisa, então escolha a apresentação original sempre que puder. Se você só tiver o PDF, a tela de importação oferece convertê-lo em slides com o LibreOffice, que é gratuito. O resultado é uma estimativa: os títulos dos slides vão faltar, o texto pode ficar dividido em caixas separadas e o layout pode mudar, então confira cada slide com cuidado. O PDF em si não é alterado. A ação “Tornar Slides Acessíveis” não converte PDFs."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um PDF perdeu os títulos dos diapositivos, a ordem de leitura e a estrutura de que esta app precisa, por isso escolha a apresentação original sempre que possível. Se só tiver o PDF, o ecrã de importação propõe convertê-lo em diapositivos com o LibreOffice, que é gratuito. O resultado é uma estimativa: os títulos dos diapositivos vão faltar, o texto pode ficar dividido em caixas separadas e o esquema pode mudar, por isso verifique cada diapositivo com cuidado. O PDF em si não é alterado. A ação “Tornar diapositivos acessíveis” não converte PDF."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un PDF a pierdut titlurile diapozitivelor, ordinea de citire și structura de care are nevoie această aplicație, așa că alege prezentarea originală ori de câte ori poți. Dacă ai doar PDF-ul, ecranul de import se oferă să-l convertească în diapozitive cu LibreOffice, care este gratuit. Rezultatul este o estimare: titlurile diapozitivelor vor lipsi, textul poate fi împărțit în casete separate și aspectul se poate schimba, așa că verifică atent fiecare diapozitiv. PDF-ul în sine nu este modificat. Acțiunea „Fă diapozitivele accesibile” nu convertește PDF-uri."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В PDF утрачены заголовки слайдов, порядок чтения и структура, которые нужны этому приложению, поэтому по возможности выбирайте исходную презентацию. Если у вас есть только PDF, на экране импорта можно преобразовать его в слайды с помощью бесплатного LibreOffice. Результат приблизительный: заголовков слайдов не будет, текст может быть разбит на отдельные поля, а макет может измениться, поэтому внимательно проверьте каждый слайд. Сам PDF не изменяется. Действие «Сделать слайды доступными» не преобразует PDF."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF stratilo nadpisy snímok, poradie čítania a štruktúru, ktoré táto aplikácia potrebuje, preto vždy, keď môžete, vyberte pôvodnú prezentáciu. Ak máte len PDF, obrazovka importu ponúkne jeho prevod na snímky pomocou bezplatného LibreOffice. Výsledok je odhad: nadpisy snímok budú chýbať, text môže byť rozdelený do samostatných polí a rozloženie sa môže zmeniť, preto starostlivo skontrolujte každú snímku. Samotné PDF sa nemení. Akcia Sprístupniť snímky PDF neprevádza."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF je izgubil naslove diapozitivov, vrstni red branja in strukturo, ki jih ta aplikacija potrebuje, zato kadar koli lahko izberite izvirno predstavitev. Če imate samo PDF, zaslon za uvoz ponudi pretvorbo v diapozitive z brezplačnim LibreOfficeom. Rezultat je ocena: naslovi diapozitivov bodo manjkali, besedilo je lahko razdeljeno v ločena polja in postavitev se lahko spremeni, zato natančno preverite vsak diapozitiv. Sam PDF se ne spremeni. Dejanje Naredi diapozitive dostopne ne pretvarja PDF-jev."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En PDF har förlorat de bildrubriker, den läsordning och den struktur som appen behöver, så välj den ursprungliga presentationen när du kan. Om du bara har PDF:en erbjuder importskärmen att konvertera den till bilder med LibreOffice, som är gratis. Resultatet är en gissning: bildrubriker saknas, text kan delas upp i separata rutor och layouten kan ändras, så kontrollera varje bild noggrant. Själva PDF:en ändras inte. Åtgärden ”Gör bilder tillgängliga” konverterar inte PDF:er."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF สูญเสียชื่อสไลด์ ลำดับการอ่าน และโครงสร้างที่แอปนี้ต้องใช้ จึงควรเลือกงานนำเสนอต้นฉบับทุกครั้งที่ทำได้ ถ้าคุณมีเพียง PDF หน้าจอนำเข้าจะเสนอให้แปลงเป็นสไลด์ด้วย LibreOffice ซึ่งใช้งานได้ฟรี ผลลัพธ์เป็นเพียงการเดา ชื่อสไลด์จะหายไป ข้อความอาจแยกเป็นกล่องหลายกล่อง และเลย์เอาต์อาจเปลี่ยน จึงต้องตรวจทุกสไลด์อย่างละเอียด ตัว PDF เองจะไม่ถูกเปลี่ยน การทำงาน ทำให้สไลด์เข้าถึงได้ จะไม่แปลง PDF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir PDF, bu uygulamanın ihtiyaç duyduğu slayt başlıklarını, okuma sırasını ve yapıyı kaybetmiştir; bu nedenle mümkün olduğunda özgün sunuyu seçin. Elinizde yalnızca PDF varsa içe aktarma ekranı, ücretsiz LibreOffice ile onu slaytlara dönüştürmeyi önerir. Sonuç bir tahmindir: slayt başlıkları eksik olur, metin ayrı kutulara bölünebilir ve yerleşim değişebilir; bu nedenle her slaytı dikkatle kontrol edin. PDF’in kendisi değiştirilmez. Slaytları Erişilebilir Yap eylemi PDF dönüştürmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У PDF втрачено заголовки слайдів, порядок читання і структуру, потрібні цій програмі, тож за можливості вибирайте оригінальну презентацію. Якщо у вас є лише PDF, на екрані імпорту можна перетворити його на слайди за допомогою безкоштовного LibreOffice. Результат приблизний: заголовків слайдів не буде, текст може бути розбито на окремі поля, а макет може змінитися, тож уважно перевірте кожен слайд. Сам PDF не змінюється. Дія «Зробити слайди доступними» не перетворює PDF."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF đã mất tiêu đề trang chiếu, thứ tự đọc và cấu trúc mà ứng dụng này cần, nên hãy chọn bản trình chiếu gốc bất cứ khi nào có thể. Nếu bạn chỉ có PDF, màn hình Nhập sẽ đề nghị chuyển đổi nó thành trang chiếu bằng LibreOffice, ứng dụng miễn phí. Kết quả chỉ là phỏng đoán: tiêu đề trang chiếu sẽ bị thiếu, văn bản có thể bị chia thành các hộp riêng và bố cục có thể thay đổi, nên hãy kiểm tra kỹ từng trang chiếu. Bản thân PDF không bị thay đổi. Tác vụ Làm cho trang chiếu trợ năng không chuyển đổi PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 已丢失本 App 所需的幻灯片标题、阅读顺序和结构，因此请尽可能选择原始演示文稿。如果你只有 PDF，导入界面会提供使用免费的 LibreOffice 将其转换为幻灯片的选项。结果只是推测：幻灯片标题会缺失，文本可能被拆分成独立的文本框，版式也可能改变，因此请仔细检查每张幻灯片。PDF 本身不会被更改。“让幻灯片无障碍”操作不会转换 PDF。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 已遺失本 App 所需的投影片標題、閱讀順序和結構，因此請盡可能選擇原始簡報。如果你只有 PDF，匯入畫面會提供使用免費的 LibreOffice 將其轉換為投影片的選項。結果只是推測：投影片標題會遺失，文字可能被拆成獨立的文字框，版面也可能改變，因此請仔細檢查每張投影片。PDF 本身不會被更改。「讓投影片無障礙」動作不會轉換 PDF。"
+          }
+        }
+      }
+    },
     "(beta)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -4967,6 +5181,1932 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@。你的原始檔案不會被更改。"
+          }
+        }
+      }
+    },
+    "Choose Original File…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختيار الملف الأصلي…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triar el fitxer original…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrat původní soubor…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewis y Ffeil Wreiddiol…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vælg originalfil…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Originaldatei auswählen …"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επιλογή αρχικού αρχείου…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir archivo original…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valitse alkuperäinen tiedosto…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir le fichier d’origine…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בחירת הקובץ המקורי…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मूल फ़ाइल चुनें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odaberi izvornu datoteku…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eredeti fájl kiválasztása…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih File Asli…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli file originale…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "元のファイルを選択…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "원본 파일 선택…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih Fail Asal…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velg originalfil…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kies origineel bestand…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz oryginalny plik…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher Arquivo Original…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher ficheiro original…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege fișierul original…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Выбрать исходный файл…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrať pôvodný súbor…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izberi izvirno datoteko …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Välj originalfil…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เลือกไฟล์ต้นฉบับ…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Özgün Dosyayı Seç…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибрати оригінальний файл…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chọn tệp gốc…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择原始文件…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選擇原始檔案⋯"
+          }
+        }
+      }
+    },
+    "Convert PDF Anyway" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحويل PDF على أي حال"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertir el PDF igualment"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přesto převést PDF"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trosi’r PDF Beth Bynnag"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverter PDF alligevel"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF trotzdem umwandeln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μετατροπή PDF παρ’ όλα αυτά"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertir PDF de todos modos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muunna PDF silti"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertir le PDF quand même"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "להמיר PDF בכל זאת"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर भी PDF बदलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ipak pretvori PDF"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF átalakítása mégis"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tetap Konversi PDF"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converti comunque il PDF"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "それでも PDF を変換"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "그래도 PDF 변환"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tukar PDF Juga"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverter PDF likevel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zet pdf toch om"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mimo to przekonwertuj PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter PDF Mesmo Assim"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter PDF mesmo assim"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertește PDF-ul oricum"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Всё равно преобразовать PDF"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napriek tomu previesť PDF"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vseeno pretvori PDF"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertera PDF ändå"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แปลง PDF ต่อไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF’i Yine de Dönüştür"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Усе одно перетворити PDF"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vẫn chuyển đổi PDF"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "仍然转换 PDF"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "仍要轉換 PDF"
+          }
+        }
+      }
+    },
+    "Converted from a PDF" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "محوَّل من ملف PDF"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertit des d’un PDF"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Převedeno z PDF"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i drosi o PDF"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverteret fra en PDF"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aus einer PDF umgewandelt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μετατράπηκε από PDF"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertido desde un PDF"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muunnettu PDF:stä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converti à partir d’un PDF"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הומר מ-PDF"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF से बदला गया"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvoreno iz PDF-a"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-ből átalakítva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dikonversi dari PDF"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertito da un PDF"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF から変換"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF에서 변환됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ditukar daripada PDF"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertert fra en PDF"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Omgezet vanuit een pdf"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Przekonwertowano z pliku PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertido de um PDF"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertido a partir de um PDF"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertit dintr-un PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Преобразовано из PDF"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prevedené z PDF"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvorjeno iz PDF-ja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverterad från en PDF"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แปลงมาจาก PDF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF’ten dönüştürüldü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перетворено з PDF"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Được chuyển đổi từ PDF"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "由 PDF 转换"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "由 PDF 轉換"
+          }
+        }
+      }
+    },
+    "Converting %@ to slides with LibreOffice. Check every slide carefully afterwards." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تحويل %@ إلى شرائح باستخدام LibreOffice. بعد ذلك، راجع كل شريحة بعناية."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’està convertint %@ en diapositives amb el LibreOffice. Després, revisa amb cura cada diapositiva."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubor %@ se převádí na snímky pomocí LibreOffice. Potom pečlivě zkontrolujte každý snímek."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trosi %@ yn sleidiau gyda LibreOffice. Gwiriwch bob sleid yn ofalus wedyn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverterer %@ til dias med LibreOffice. Tjek bagefter hvert dias omhyggeligt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wird mit LibreOffice in Folien umgewandelt. Prüfen Sie danach jede Folie sorgfältig."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μετατροπή του %@ σε διαφάνειες με το LibreOffice. Στη συνέχεια ελέγξτε προσεκτικά κάθε διαφάνεια."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convirtiendo %@ en diapositivas con LibreOffice. Después, revisa cada diapositiva con atención."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muunnetaan %@ dioiksi LibreOfficella. Tarkista sen jälkeen jokainen dia huolellisesti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conversion de %@ en diapositives avec LibreOffice. Vérifiez ensuite chaque diapositive avec soin."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ממיר את %@ לשקפים באמצעות LibreOffice. לאחר מכן יש לבדוק כל שקף בקפידה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को LibreOffice से स्लाइड में बदला जा रहा है। इसके बाद हर स्लाइड को ध्यान से जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvaranje %@ u slajdove pomoću LibreOfficea. Nakon toga pažljivo provjerite svaki slajd."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Átalakítás diákká a LibreOffice-szal: %@. Utána gondosan ellenőrizzen minden diát."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengonversi %@ menjadi slide dengan LibreOffice. Setelah itu, periksa setiap slide dengan cermat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conversione di %@ in slide con LibreOffice. Al termine, controlla con attenzione ogni slide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ をスライドに変換中です。変換後、すべてのスライドを注意深く確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice로 %@을(를) 슬라이드로 변환하는 중입니다. 변환 후 모든 슬라이드를 꼼꼼히 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menukar %@ kepada slaid dengan LibreOffice. Selepas itu, semak setiap slaid dengan teliti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverterer %@ til lysbilder med LibreOffice. Sjekk hvert lysbilde nøye etterpå."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wordt met LibreOffice omgezet naar dia’s. Controleer daarna elke dia zorgvuldig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konwertowanie %@ na slajdy za pomocą LibreOffice. Potem dokładnie sprawdź każdy slajd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertendo %@ em slides com o LibreOffice. Depois, confira cada slide com cuidado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A converter %@ em diapositivos com o LibreOffice. Depois, verifique cada diapositivo com cuidado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se convertește %@ în diapozitive cu LibreOffice. Apoi verifică atent fiecare diapozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Преобразование %@ в слайды с помощью LibreOffice. После этого внимательно проверьте каждый слайд."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbor %@ sa prevádza na snímky pomocou LibreOffice. Potom starostlivo skontrolujte každú snímku."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvarjanje %@ v diapozitive z LibreOfficeom. Nato natančno preverite vsak diapozitiv."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverterar %@ till bilder med LibreOffice. Kontrollera sedan varje bild noggrant."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "กำลังแปลง %@ เป็นสไลด์ด้วย LibreOffice หลังจากนั้นให้ตรวจทุกสไลด์อย่างละเอียด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, LibreOffice ile slaytlara dönüştürülüyor. Sonrasında her slaytı dikkatle kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перетворення %@ на слайди за допомогою LibreOffice. Після цього уважно перевірте кожен слайд."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đang chuyển đổi %@ thành trang chiếu bằng LibreOffice. Sau đó, hãy kiểm tra kỹ từng trang chiếu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在使用 LibreOffice 将 %@ 转换为幻灯片。转换后请仔细检查每张幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在使用 LibreOffice 將 %@ 轉換為投影片。轉換後請仔細檢查每張投影片。"
+          }
+        }
+      }
+    },
+    "Converting a PDF is unreliable. LibreOffice has to guess the slides from the PDF, so slide titles will be missing, text may become separate loose boxes, the reading order may be wrong and the layout may change. Check every slide carefully before you share the copy." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحويل ملف PDF غير موثوق. يضطر LibreOffice إلى تخمين الشرائح من ملف PDF، لذا ستغيب عناوين الشرائح، وقد يتحوّل النص إلى مربعات منفصلة، وقد يكون ترتيب القراءة خاطئًا، وقد يتغيّر التخطيط. راجع كل شريحة بعناية قبل مشاركة النسخة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertir un PDF no és fiable. El LibreOffice ha d’endevinar les diapositives a partir del PDF, de manera que faltaran els títols de les diapositives, el text pot quedar en quadres solts, l’ordre de lectura pot ser incorrecte i el disseny pot canviar. Revisa amb cura cada diapositiva abans de compartir la còpia."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Převod PDF není spolehlivý. LibreOffice musí snímky z PDF odhadnout, takže budou chybět nadpisy snímků, text se může rozpadnout do samostatných polí, pořadí čtení může být špatné a rozvržení se může změnit. Před sdílením kopie pečlivě zkontrolujte každý snímek."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy trosi PDF ddim yn ddibynadwy. Mae’n rhaid i LibreOffice ddyfalu’r sleidiau o’r PDF, felly bydd teitlau’r sleidiau ar goll, gall testun droi’n flychau rhydd ar wahân, gall y drefn ddarllen fod yn anghywir a gall y gosodiad newid. Gwiriwch bob sleid yn ofalus cyn i chi rannu’r copi."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det er upålideligt at konvertere en PDF. LibreOffice må gætte diasene ud fra PDF’en, så diastitler mangler, tekst kan blive til løse felter, læserækkefølgen kan være forkert, og layoutet kan ændre sig. Tjek hvert dias omhyggeligt, før du deler kopien."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Umwandeln einer PDF ist unzuverlässig. LibreOffice muss die Folien aus der PDF erraten: Folientitel fehlen, Text kann in einzelne lose Felder zerfallen, die Lesereihenfolge kann falsch sein und das Layout kann sich ändern. Prüfen Sie jede Folie sorgfältig, bevor Sie die Kopie weitergeben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η μετατροπή PDF δεν είναι αξιόπιστη. Το LibreOffice πρέπει να μαντέψει τις διαφάνειες από το PDF, οπότε οι τίτλοι διαφανειών θα λείπουν, το κείμενο μπορεί να σπάσει σε ξεχωριστά πλαίσια, η σειρά ανάγνωσης μπορεί να είναι λάθος και η διάταξη μπορεί να αλλάξει. Ελέγξτε προσεκτικά κάθε διαφάνεια πριν μοιραστείτε το αντίγραφο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertir un PDF no es fiable. LibreOffice tiene que adivinar las diapositivas a partir del PDF, así que faltarán los títulos de las diapositivas, el texto puede quedar en cuadros sueltos, el orden de lectura puede ser incorrecto y el diseño puede cambiar. Revisa cada diapositiva con atención antes de compartir la copia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF:n muuntaminen on epäluotettavaa. LibreOfficen täytyy arvata diat PDF:stä, joten diojen otsikot puuttuvat, teksti voi hajota erillisiin laatikoihin, lukujärjestys voi olla väärä ja asettelu voi muuttua. Tarkista jokainen dia huolellisesti ennen kuin jaat kopion."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La conversion d’un PDF n’est pas fiable. LibreOffice doit deviner les diapositives à partir du PDF : les titres des diapositives manqueront, le texte peut se retrouver dans des zones séparées, l’ordre de lecture peut être faux et la mise en page peut changer. Vérifiez chaque diapositive avec soin avant de partager la copie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המרת PDF אינה אמינה. LibreOffice צריך לנחש את השקפים מתוך ה-PDF, ולכן כותרות השקפים יחסרו, הטקסט עלול להתפצל לתיבות נפרדות, סדר הקריאה עלול להיות שגוי והפריסה עלולה להשתנות. יש לבדוק כל שקף בקפידה לפני שיתוף העותק."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF को बदलना भरोसेमंद नहीं है। LibreOffice को PDF से स्लाइड का अनुमान लगाना पड़ता है, इसलिए स्लाइड के शीर्षक नहीं होंगे, टेक्स्ट अलग-अलग बॉक्स में बिखर सकता है, पढ़ने का क्रम गलत हो सकता है और लेआउट बदल सकता है। कॉपी शेयर करने से पहले हर स्लाइड को ध्यान से जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvaranje PDF-a nije pouzdano. LibreOffice mora pogađati slajdove iz PDF-a, pa će naslovi slajdova nedostajati, tekst se može raspasti u zasebne okvire, redoslijed čitanja može biti pogrešan, a raspored se može promijeniti. Pažljivo provjerite svaki slajd prije dijeljenja kopije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A PDF átalakítása megbízhatatlan. A LibreOffice-nak ki kell találnia a diákat a PDF-ből, ezért a diacímek hiányozni fognak, a szöveg különálló mezőkre eshet szét, az olvasási sorrend hibás lehet, és az elrendezés megváltozhat. A másolat megosztása előtt gondosan ellenőrizzen minden diát."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengonversi PDF tidak dapat diandalkan. LibreOffice harus menebak slide dari PDF, sehingga judul slide akan hilang, teks dapat menjadi kotak-kotak terpisah, urutan baca dapat salah, dan tata letak dapat berubah. Periksa setiap slide dengan cermat sebelum Anda membagikan salinannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La conversione di un PDF non è affidabile. LibreOffice deve indovinare le slide dal PDF: i titoli delle slide mancheranno, il testo potrebbe finire in caselle separate, l’ordine di lettura potrebbe essere sbagliato e il layout potrebbe cambiare. Controlla con attenzione ogni slide prima di condividere la copia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF の変換は信頼性が低い方法です。LibreOffice は PDF からスライドを推測するため、スライドのタイトルがなくなり、テキストがばらばらのボックスに分かれたり、読み上げ順序が誤っていたり、レイアウトが変わったりすることがあります。コピーを共有する前に、すべてのスライドを注意深く確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 변환은 신뢰할 수 없습니다. LibreOffice가 PDF에서 슬라이드를 추측해야 하므로 슬라이드 제목이 빠지고, 텍스트가 따로 떨어진 상자로 나뉘고, 읽기 순서가 틀리고, 레이아웃이 바뀔 수 있습니다. 사본을 공유하기 전에 모든 슬라이드를 꼼꼼히 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menukar PDF tidak boleh dipercayai. LibreOffice perlu meneka slaid daripada PDF, jadi tajuk slaid akan hilang, teks mungkin menjadi kotak berasingan, susunan bacaan mungkin salah dan reka letak mungkin berubah. Semak setiap slaid dengan teliti sebelum anda berkongsi salinan itu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertering av en PDF er upålitelig. LibreOffice må gjette lysbildene ut fra PDF-en, så lysbildetitler vil mangle, tekst kan bli løse felt, leserekkefølgen kan bli feil og oppsettet kan endres. Sjekk hvert lysbilde nøye før du deler kopien."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het omzetten van een pdf is onbetrouwbaar. LibreOffice moet de dia’s uit de pdf raden: diatitels ontbreken, tekst kan in losse vakken terechtkomen, de leesvolgorde kan onjuist zijn en de opmaak kan veranderen. Controleer elke dia zorgvuldig voordat je de kopie deelt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konwersja pliku PDF jest zawodna. LibreOffice musi odgadnąć slajdy z pliku PDF, więc zabraknie tytułów slajdów, tekst może trafić do osobnych luźnych pól, kolejność czytania może być błędna, a układ może się zmienić. Przed udostępnieniem kopii dokładnie sprawdź każdy slajd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter um PDF não é confiável. O LibreOffice precisa adivinhar os slides a partir do PDF, então os títulos dos slides vão faltar, o texto pode virar caixas soltas, a ordem de leitura pode ficar errada e o layout pode mudar. Confira cada slide com cuidado antes de compartilhar a cópia."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter um PDF não é fiável. O LibreOffice tem de adivinhar os diapositivos a partir do PDF, pelo que os títulos dos diapositivos vão faltar, o texto pode ficar em caixas soltas, a ordem de leitura pode estar errada e o esquema pode mudar. Verifique cada diapositivo com cuidado antes de partilhar a cópia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertirea unui PDF nu este de încredere. LibreOffice trebuie să ghicească diapozitivele din PDF, așa că titlurile diapozitivelor vor lipsi, textul se poate transforma în casete separate, ordinea de citire poate fi greșită și aspectul se poate schimba. Verifică atent fiecare diapozitiv înainte de a partaja copia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Преобразование PDF ненадёжно. LibreOffice приходится угадывать слайды по PDF, поэтому заголовков слайдов не будет, текст может распасться на отдельные поля, порядок чтения может оказаться неверным, а макет — измениться. Внимательно проверьте каждый слайд, прежде чем делиться копией."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prevod PDF nie je spoľahlivý. LibreOffice musí snímky z PDF odhadnúť, takže budú chýbať nadpisy snímok, text sa môže rozpadnúť do samostatných polí, poradie čítania môže byť nesprávne a rozloženie sa môže zmeniť. Pred zdieľaním kópie starostlivo skontrolujte každú snímku."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretvorba PDF-ja ni zanesljiva. LibreOffice mora diapozitive iz PDF-ja ugibati, zato bodo naslovi diapozitivov manjkali, besedilo se lahko razbije v ločena polja, vrstni red branja je lahko napačen in postavitev se lahko spremeni. Pred deljenjem kopije natančno preverite vsak diapozitiv."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Att konvertera en PDF är opålitligt. LibreOffice måste gissa bilderna utifrån PDF:en, så bildrubriker saknas, text kan hamna i lösa rutor, läsordningen kan bli fel och layouten kan ändras. Kontrollera varje bild noggrant innan du delar kopian."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การแปลง PDF ไม่น่าเชื่อถือ LibreOffice ต้องเดาสไลด์จาก PDF ชื่อสไลด์จึงจะหายไป ข้อความอาจแยกเป็นกล่องหลายกล่อง ลำดับการอ่านอาจผิด และเลย์เอาต์อาจเปลี่ยน ตรวจทุกสไลด์อย่างละเอียดก่อนแชร์สำเนา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF dönüştürmek güvenilir değildir. LibreOffice slaytları PDF’ten tahmin etmek zorundadır; bu nedenle slayt başlıkları eksik olur, metin ayrı kutulara bölünebilir, okuma sırası yanlış olabilir ve yerleşim değişebilir. Kopyayı paylaşmadan önce her slaytı dikkatle kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перетворення PDF ненадійне. LibreOffice доводиться вгадувати слайди з PDF, тож заголовків слайдів не буде, текст може розпастися на окремі поля, порядок читання може бути хибним, а макет — змінитися. Уважно перевірте кожен слайд, перш ніж ділитися копією."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chuyển đổi PDF không đáng tin cậy. LibreOffice phải đoán các trang chiếu từ PDF, nên tiêu đề trang chiếu sẽ bị thiếu, văn bản có thể thành các hộp rời rạc, thứ tự đọc có thể sai và bố cục có thể thay đổi. Hãy kiểm tra kỹ từng trang chiếu trước khi chia sẻ bản sao."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "转换 PDF 并不可靠。LibreOffice 只能从 PDF 中推测幻灯片，因此幻灯片标题会缺失，文本可能变成零散的独立文本框，阅读顺序可能出错，版式也可能改变。共享副本前，请仔细检查每张幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "轉換 PDF 並不可靠。LibreOffice 只能從 PDF 推測投影片，因此投影片標題會遺失，文字可能變成零散的獨立文字框，閱讀順序可能出錯，版面也可能改變。分享副本前，請仔細檢查每張投影片。"
+          }
+        }
+      }
+    },
+    "Converting a PDF needs LibreOffice, which is free. Install LibreOffice from libreoffice.org, then try again. Or choose the original PowerPoint, Keynote or OpenDocument file instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلّب تحويل ملف PDF برنامج LibreOffice، وهو مجاني. ثبّت LibreOffice من libreoffice.org، ثم حاول مرة أخرى. أو اختر بدلًا من ذلك ملف PowerPoint أو Keynote أو OpenDocument الأصلي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Per convertir un PDF cal el LibreOffice, que és gratuït. Instal·la el LibreOffice des de libreoffice.org i torna-ho a provar. O tria el fitxer original de PowerPoint, Keynote o OpenDocument."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Převod PDF vyžaduje LibreOffice, který je zdarma. Nainstalujte LibreOffice z libreoffice.org a zkuste to znovu. Nebo místo toho vyberte původní soubor PowerPoint, Keynote nebo OpenDocument."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae trosi PDF angen LibreOffice, sydd am ddim. Gosodwch LibreOffice o libreoffice.org, yna rhowch gynnig arall arni. Neu dewiswch y ffeil PowerPoint, Keynote neu OpenDocument wreiddiol yn lle hynny."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det kræver LibreOffice, som er gratis, at konvertere en PDF. Installer LibreOffice fra libreoffice.org, og prøv igen. Eller vælg den originale PowerPoint-, Keynote- eller OpenDocument-fil i stedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zum Umwandeln einer PDF wird LibreOffice benötigt, das kostenlos ist. Installieren Sie LibreOffice von libreoffice.org und versuchen Sie es erneut. Oder wählen Sie stattdessen die ursprüngliche PowerPoint-, Keynote- oder OpenDocument-Datei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Για τη μετατροπή PDF χρειάζεται το LibreOffice, που είναι δωρεάν. Εγκαταστήστε το LibreOffice από το libreoffice.org και δοκιμάστε ξανά. Ή επιλέξτε αντί γι’ αυτό το αρχικό αρχείο PowerPoint, Keynote ή OpenDocument."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para convertir un PDF se necesita LibreOffice, que es gratuito. Instala LibreOffice desde libreoffice.org y vuelve a intentarlo. O elige en su lugar el archivo original de PowerPoint, Keynote u OpenDocument."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF:n muuntaminen vaatii LibreOfficen, joka on ilmainen. Asenna LibreOffice osoitteesta libreoffice.org ja yritä uudelleen. Tai valitse sen sijaan alkuperäinen PowerPoint-, Keynote- tai OpenDocument-tiedosto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La conversion d’un PDF nécessite LibreOffice, qui est gratuit. Installez LibreOffice depuis libreoffice.org, puis réessayez. Ou choisissez plutôt le fichier PowerPoint, Keynote ou OpenDocument d’origine."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "להמרת PDF נדרש LibreOffice, שהוא חינמי. יש להתקין את LibreOffice מ-libreoffice.org ולנסות שוב. או לבחור במקום זאת את קובץ ה-PowerPoint, Keynote או OpenDocument המקורי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF बदलने के लिए LibreOffice चाहिए, जो मुफ़्त है। libreoffice.org से LibreOffice इंस्टॉल करें, फिर दोबारा कोशिश करें। या इसके बजाय मूल PowerPoint, Keynote या OpenDocument फ़ाइल चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za pretvaranje PDF-a potreban je LibreOffice, koji je besplatan. Instalirajte LibreOffice s libreoffice.org, pa pokušajte ponovno. Ili umjesto toga odaberite izvornu PowerPoint, Keynote ili OpenDocument datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF átalakításához LibreOffice szükséges, amely ingyenes. Telepítse a LibreOffice-t a libreoffice.org oldalról, majd próbálja újra. Vagy válassza inkább az eredeti PowerPoint-, Keynote- vagy OpenDocument-fájlt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengonversi PDF memerlukan LibreOffice, yang gratis. Instal LibreOffice dari libreoffice.org, lalu coba lagi. Atau pilih file PowerPoint, Keynote, atau OpenDocument asli sebagai gantinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Per convertire un PDF serve LibreOffice, che è gratuito. Installa LibreOffice da libreoffice.org, poi riprova. Oppure scegli il file PowerPoint, Keynote o OpenDocument originale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF を変換するには、無料の LibreOffice が必要です。libreoffice.org から LibreOffice をインストールしてから、もう一度試してください。または、元の PowerPoint、Keynote、OpenDocument ファイルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF를 변환하려면 무료인 LibreOffice가 필요합니다. libreoffice.org에서 LibreOffice를 설치한 다음 다시 시도하십시오. 또는 원본 PowerPoint, Keynote 또는 OpenDocument 파일을 선택하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menukar PDF memerlukan LibreOffice, yang percuma. Pasang LibreOffice daripada libreoffice.org, kemudian cuba lagi. Atau pilih fail PowerPoint, Keynote atau OpenDocument asal sebagai ganti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertering av en PDF krever LibreOffice, som er gratis. Installer LibreOffice fra libreoffice.org, og prøv igjen. Eller velg den opprinnelige PowerPoint-, Keynote- eller OpenDocument-filen i stedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voor het omzetten van een pdf is LibreOffice nodig, dat gratis is. Installeer LibreOffice via libreoffice.org en probeer het opnieuw. Of kies in plaats daarvan het oorspronkelijke PowerPoint-, Keynote- of OpenDocument-bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konwersja pliku PDF wymaga LibreOffice, który jest bezpłatny. Zainstaluj LibreOffice ze strony libreoffice.org i spróbuj ponownie. Albo wybierz zamiast tego oryginalny plik PowerPoint, Keynote lub OpenDocument."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter um PDF requer o LibreOffice, que é gratuito. Instale o LibreOffice em libreoffice.org e tente de novo. Ou escolha o arquivo original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Converter um PDF requer o LibreOffice, que é gratuito. Instale o LibreOffice a partir de libreoffice.org e tente novamente. Ou escolha antes o ficheiro original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru convertirea unui PDF este nevoie de LibreOffice, care este gratuit. Instalează LibreOffice de pe libreoffice.org, apoi încearcă din nou. Sau alege în schimb fișierul original PowerPoint, Keynote sau OpenDocument."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для преобразования PDF нужен LibreOffice — он бесплатный. Установите LibreOffice с сайта libreoffice.org и повторите попытку. Или выберите вместо этого исходный файл PowerPoint, Keynote или OpenDocument."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prevod PDF vyžaduje LibreOffice, ktorý je zadarmo. Nainštalujte LibreOffice z libreoffice.org a skúste to znova. Alebo namiesto toho vyberte pôvodný súbor PowerPoint, Keynote alebo OpenDocument."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za pretvorbo PDF-ja potrebujete LibreOffice, ki je brezplačen. Namestite LibreOffice s spletnega mesta libreoffice.org in poskusite znova. Ali pa namesto tega izberite izvirno datoteko PowerPoint, Keynote ali OpenDocument."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "För att konvertera en PDF behövs LibreOffice, som är gratis. Installera LibreOffice från libreoffice.org och försök igen. Eller välj den ursprungliga PowerPoint-, Keynote- eller OpenDocument-filen i stället."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การแปลง PDF ต้องใช้ LibreOffice ซึ่งใช้งานได้ฟรี ติดตั้ง LibreOffice จาก libreoffice.org แล้วลองอีกครั้ง หรือเลือกไฟล์ PowerPoint, Keynote หรือ OpenDocument ต้นฉบับแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF dönüştürmek için ücretsiz olan LibreOffice gerekir. LibreOffice’i libreoffice.org adresinden yükleyin, sonra yeniden deneyin. Ya da bunun yerine özgün PowerPoint, Keynote veya OpenDocument dosyasını seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для перетворення PDF потрібен LibreOffice — він безкоштовний. Установіть LibreOffice із сайту libreoffice.org і спробуйте ще раз. Або виберіть натомість оригінальний файл PowerPoint, Keynote чи OpenDocument."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chuyển đổi PDF cần LibreOffice, ứng dụng miễn phí. Hãy cài đặt LibreOffice từ libreoffice.org rồi thử lại. Hoặc chọn tệp PowerPoint, Keynote hay OpenDocument gốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "转换 PDF 需要免费的 LibreOffice。请从 libreoffice.org 安装 LibreOffice，然后重试。或者改为选择原始的 PowerPoint、Keynote 或 OpenDocument 文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "轉換 PDF 需要免費的 LibreOffice。請從 libreoffice.org 安裝 LibreOffice，然後再試一次。或改為選擇原始的 PowerPoint、Keynote 或 OpenDocument 檔案。"
+          }
+        }
+      }
+    },
+    "Converting needs LibreOffice, which is free. Install it, then press Convert PDF Anyway." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلّب التحويل برنامج LibreOffice، وهو مجاني. ثبّته، ثم اضغط «تحويل PDF على أي حال»."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Per convertir cal el LibreOffice, que és gratuït. Instal·la’l i després prem «Convertir el PDF igualment»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Převod vyžaduje LibreOffice, který je zdarma. Nainstalujte ho a pak klikněte na „Přesto převést PDF“."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae trosi angen LibreOffice, sydd am ddim. Gosodwch ef, yna pwyswch Trosi’r PDF Beth Bynnag."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertering kræver LibreOffice, som er gratis. Installer det, og tryk så på “Konverter PDF alligevel”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zum Umwandeln wird LibreOffice benötigt, das kostenlos ist. Installieren Sie es und klicken Sie dann auf „PDF trotzdem umwandeln“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η μετατροπή χρειάζεται το LibreOffice, που είναι δωρεάν. Εγκαταστήστε το και πατήστε «Μετατροπή PDF παρ’ όλα αυτά»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para convertir se necesita LibreOffice, que es gratuito. Instálalo y pulsa «Convertir PDF de todos modos»."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muuntaminen vaatii LibreOfficen, joka on ilmainen. Asenna se ja paina sitten Muunna PDF silti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La conversion nécessite LibreOffice, qui est gratuit. Installez-le, puis cliquez sur « Convertir le PDF quand même »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ההמרה דורשת את LibreOffice, שהוא חינמי. יש להתקין אותו ואז ללחוץ על ״להמיר PDF בכל זאת״."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलने के लिए LibreOffice चाहिए, जो मुफ़्त है। इसे इंस्टॉल करें, फिर “फिर भी PDF बदलें” दबाएँ।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za pretvaranje je potreban LibreOffice, koji je besplatan. Instalirajte ga, pa kliknite „Ipak pretvori PDF”."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az átalakításhoz LibreOffice szükséges, amely ingyenes. Telepítse, majd kattintson a „PDF átalakítása mégis” gombra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konversi memerlukan LibreOffice, yang gratis. Instal, lalu tekan Tetap Konversi PDF."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Per la conversione serve LibreOffice, che è gratuito. Installalo, poi fai clic su “Converti comunque il PDF”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "変換には無料の LibreOffice が必要です。インストールしてから「それでも PDF を変換」をクリックしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "변환하려면 무료인 LibreOffice가 필요합니다. 설치한 다음 ‘그래도 PDF 변환’을 누르십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penukaran memerlukan LibreOffice, yang percuma. Pasangnya, kemudian tekan Tukar PDF Juga."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konvertering krever LibreOffice, som er gratis. Installer det, og trykk deretter på «Konverter PDF likevel»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voor het omzetten is LibreOffice nodig, dat gratis is. Installeer het en klik dan op ‘Zet pdf toch om’."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konwersja wymaga LibreOffice, który jest bezpłatny. Zainstaluj go, a potem kliknij „Mimo to przekonwertuj PDF”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A conversão requer o LibreOffice, que é gratuito. Instale-o e clique em “Converter PDF Mesmo Assim”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A conversão requer o LibreOffice, que é gratuito. Instale-o e, depois, clique em “Converter PDF mesmo assim”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Convertirea necesită LibreOffice, care este gratuit. Instalează-l, apoi apasă „Convertește PDF-ul oricum”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для преобразования нужен LibreOffice — он бесплатный. Установите его, затем нажмите «Всё равно преобразовать PDF»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prevod vyžaduje LibreOffice, ktorý je zadarmo. Nainštalujte ho a potom kliknite na „Napriek tomu previesť PDF“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za pretvorbo potrebujete LibreOffice, ki je brezplačen. Namestite ga in nato kliknite »Vseeno pretvori PDF«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konverteringen kräver LibreOffice, som är gratis. Installera det och klicka sedan på ”Konvertera PDF ändå”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การแปลงต้องใช้ LibreOffice ซึ่งใช้งานได้ฟรี ติดตั้งแล้วกด แปลง PDF ต่อไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dönüştürme için ücretsiz olan LibreOffice gerekir. Yükleyin, ardından “PDF’i Yine de Dönüştür”e basın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для перетворення потрібен LibreOffice — він безкоштовний. Установіть його, а потім натисніть «Усе одно перетворити PDF»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chuyển đổi cần LibreOffice, ứng dụng miễn phí. Hãy cài đặt rồi bấm Vẫn chuyển đổi PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "转换需要免费的 LibreOffice。请安装后点按“仍然转换 PDF”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "轉換需要免費的 LibreOffice。請安裝後按一下「仍要轉換 PDF」。"
+          }
+        }
+      }
+    },
+    "LibreOffice could not convert %@. It may be password-protected or damaged. Choose the original PowerPoint, Keynote or OpenDocument file instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر على LibreOffice تحويل %@. قد يكون محميًا بكلمة سر أو تالفًا. اختر بدلًا من ذلك ملف PowerPoint أو Keynote أو OpenDocument الأصلي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El LibreOffice no ha pogut convertir %@. Pot estar protegit amb contrasenya o malmès. Tria el fitxer original de PowerPoint, Keynote o OpenDocument."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice nemohl převést soubor %@. Může být chráněný heslem nebo poškozený. Vyberte místo toho původní soubor PowerPoint, Keynote nebo OpenDocument."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd LibreOffice ddim yn gallu trosi %@. Efallai fod cyfrinair arni neu ei bod wedi’i difrodi. Dewiswch y ffeil PowerPoint, Keynote neu OpenDocument wreiddiol yn lle hynny."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice kunne ikke konvertere %@. Den er måske beskyttet med adgangskode eller beskadiget. Vælg den originale PowerPoint-, Keynote- eller OpenDocument-fil i stedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice konnte %@ nicht umwandeln. Die Datei ist eventuell passwortgeschützt oder beschädigt. Wählen Sie stattdessen die ursprüngliche PowerPoint-, Keynote- oder OpenDocument-Datei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το LibreOffice δεν μπόρεσε να μετατρέψει το %@. Ίσως προστατεύεται με συνθηματικό ή είναι κατεστραμμένο. Επιλέξτε αντί γι’ αυτό το αρχικό αρχείο PowerPoint, Keynote ή OpenDocument."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice no pudo convertir %@. Puede estar protegido con contraseña o dañado. Elige en su lugar el archivo original de PowerPoint, Keynote u OpenDocument."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice ei voinut muuntaa tiedostoa %@. Se voi olla salasanasuojattu tai vahingoittunut. Valitse sen sijaan alkuperäinen PowerPoint-, Keynote- tai OpenDocument-tiedosto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice n’a pas pu convertir %@. Il est peut-être protégé par un mot de passe ou endommagé. Choisissez plutôt le fichier PowerPoint, Keynote ou OpenDocument d’origine."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ל-LibreOffice לא הייתה אפשרות להמיר את %@. ייתכן שהקובץ מוגן בסיסמה או פגום. יש לבחור במקום זאת את קובץ ה-PowerPoint, Keynote או OpenDocument המקורי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice %@ को नहीं बदल सका। यह पासवर्ड से सुरक्षित या ख़राब हो सकती है। इसके बजाय मूल PowerPoint, Keynote या OpenDocument फ़ाइल चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice nije mogao pretvoriti %@. Možda je zaštićena lozinkom ili oštećena. Umjesto toga odaberite izvornu PowerPoint, Keynote ili OpenDocument datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A LibreOffice nem tudta átalakítani a következőt: %@. Lehet, hogy jelszóval védett vagy sérült. Válassza inkább az eredeti PowerPoint-, Keynote- vagy OpenDocument-fájlt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice tidak dapat mengonversi %@. File mungkin dilindungi kata sandi atau rusak. Pilih file PowerPoint, Keynote, atau OpenDocument asli sebagai gantinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice non è riuscito a convertire %@. Potrebbe essere protetto da password o danneggiato. Scegli invece il file PowerPoint, Keynote o OpenDocument originale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ を変換できませんでした。パスワードで保護されているか、破損している可能性があります。元の PowerPoint、Keynote、OpenDocument ファイルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice가 %@을(를) 변환할 수 없습니다. 암호로 보호되어 있거나 손상되었을 수 있습니다. 원본 PowerPoint, Keynote 또는 OpenDocument 파일을 선택하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice tidak dapat menukar %@. Fail itu mungkin dilindungi kata laluan atau rosak. Pilih fail PowerPoint, Keynote atau OpenDocument asal sebagai ganti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice kunne ikke konvertere %@. Den kan være passordbeskyttet eller skadet. Velg den opprinnelige PowerPoint-, Keynote- eller OpenDocument-filen i stedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice kon %@ niet omzetten. Het bestand is mogelijk met een wachtwoord beveiligd of beschadigd. Kies in plaats daarvan het oorspronkelijke PowerPoint-, Keynote- of OpenDocument-bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice nie mógł przekonwertować %@. Plik może być chroniony hasłem lub uszkodzony. Wybierz zamiast tego oryginalny plik PowerPoint, Keynote lub OpenDocument."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice não conseguiu converter %@. Ele pode estar protegido por senha ou danificado. Escolha o arquivo original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice não conseguiu converter %@. Pode estar protegido por palavra-passe ou danificado. Escolha antes o ficheiro original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice nu a putut converti %@. Poate fi protejat cu parolă sau deteriorat. Alege în schimb fișierul original PowerPoint, Keynote sau OpenDocument."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice не удалось преобразовать %@. Возможно, файл защищён паролем или повреждён. Выберите вместо этого исходный файл PowerPoint, Keynote или OpenDocument."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice nedokázal previesť súbor %@. Môže byť chránený heslom alebo poškodený. Namiesto toho vyberte pôvodný súbor PowerPoint, Keynote alebo OpenDocument."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice ni mogel pretvoriti %@. Morda je zaščitena z geslom ali poškodovana. Namesto tega izberite izvirno datoteko PowerPoint, Keynote ali OpenDocument."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice kunde inte konvertera %@. Den kan vara lösenordsskyddad eller skadad. Välj den ursprungliga PowerPoint-, Keynote- eller OpenDocument-filen i stället."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice แปลง %@ ไม่ได้ ไฟล์อาจมีรหัสผ่านหรือเสียหาย เลือกไฟล์ PowerPoint, Keynote หรือ OpenDocument ต้นฉบับแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice %@ dosyasını dönüştüremedi. Dosya parola korumalı veya hasarlı olabilir. Bunun yerine özgün PowerPoint, Keynote veya OpenDocument dosyasını seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice не вдалося перетворити %@. Можливо, файл захищено паролем або пошкоджено. Виберіть натомість оригінальний файл PowerPoint, Keynote чи OpenDocument."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice không thể chuyển đổi %@. Tệp có thể được bảo vệ bằng mật khẩu hoặc bị hỏng. Hãy chọn tệp PowerPoint, Keynote hay OpenDocument gốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 无法转换 %@。它可能受密码保护或已损坏。请改为选择原始的 PowerPoint、Keynote 或 OpenDocument 文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 無法轉換 %@。它可能受密碼保護或已損毀。請改為選擇原始的 PowerPoint、Keynote 或 OpenDocument 檔案。"
+          }
+        }
+      }
+    },
+    "LibreOffice took too long to convert %@. Choose the original PowerPoint, Keynote or OpenDocument file instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استغرق LibreOffice وقتًا طويلًا جدًا في تحويل %@. اختر بدلًا من ذلك ملف PowerPoint أو Keynote أو OpenDocument الأصلي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El LibreOffice ha trigat massa a convertir %@. Tria el fitxer original de PowerPoint, Keynote o OpenDocument."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Převod souboru %@ trval LibreOffice příliš dlouho. Vyberte místo toho původní soubor PowerPoint, Keynote nebo OpenDocument."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymerodd LibreOffice ormod o amser i drosi %@. Dewiswch y ffeil PowerPoint, Keynote neu OpenDocument wreiddiol yn lle hynny."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice brugte for lang tid på at konvertere %@. Vælg den originale PowerPoint-, Keynote- eller OpenDocument-fil i stedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice hat zu lange gebraucht, um %@ umzuwandeln. Wählen Sie stattdessen die ursprüngliche PowerPoint-, Keynote- oder OpenDocument-Datei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το LibreOffice χρειάστηκε πολύ χρόνο για να μετατρέψει το %@. Επιλέξτε αντί γι’ αυτό το αρχικό αρχείο PowerPoint, Keynote ή OpenDocument."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice tardó demasiado en convertir %@. Elige en su lugar el archivo original de PowerPoint, Keynote u OpenDocument."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOfficelta kesti liian kauan muuntaa %@. Valitse sen sijaan alkuperäinen PowerPoint-, Keynote- tai OpenDocument-tiedosto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice a mis trop de temps à convertir %@. Choisissez plutôt le fichier PowerPoint, Keynote ou OpenDocument d’origine."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ההמרה של %@ ב-LibreOffice ארכה זמן רב מדי. יש לבחור במקום זאת את קובץ ה-PowerPoint, Keynote או OpenDocument המקורי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice को %@ बदलने में बहुत ज़्यादा समय लगा। इसके बजाय मूल PowerPoint, Keynote या OpenDocument फ़ाइल चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOfficeu je predugo trebalo za pretvaranje %@. Umjesto toga odaberite izvornu PowerPoint, Keynote ili OpenDocument datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A LibreOffice túl sokáig alakította át a következőt: %@. Válassza inkább az eredeti PowerPoint-, Keynote- vagy OpenDocument-fájlt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice terlalu lama mengonversi %@. Pilih file PowerPoint, Keynote, atau OpenDocument asli sebagai gantinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice ha impiegato troppo tempo a convertire %@. Scegli invece il file PowerPoint, Keynote o OpenDocument originale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice で %@ の変換に時間がかかりすぎました。元の PowerPoint、Keynote、OpenDocument ファイルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice가 %@을(를) 변환하는 데 시간이 너무 오래 걸렸습니다. 원본 PowerPoint, Keynote 또는 OpenDocument 파일을 선택하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice mengambil masa terlalu lama untuk menukar %@. Pilih fail PowerPoint, Keynote atau OpenDocument asal sebagai ganti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice brukte for lang tid på å konvertere %@. Velg den opprinnelige PowerPoint-, Keynote- eller OpenDocument-filen i stedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice deed te lang over het omzetten van %@. Kies in plaats daarvan het oorspronkelijke PowerPoint-, Keynote- of OpenDocument-bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konwersja %@ trwała w LibreOffice zbyt długo. Wybierz zamiast tego oryginalny plik PowerPoint, Keynote lub OpenDocument."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice demorou demais para converter %@. Escolha o arquivo original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O LibreOffice demorou demasiado a converter %@. Escolha antes o ficheiro original do PowerPoint, Keynote ou OpenDocument."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice a avut nevoie de prea mult timp pentru a converti %@. Alege în schimb fișierul original PowerPoint, Keynote sau OpenDocument."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice слишком долго преобразовывал %@. Выберите вместо этого исходный файл PowerPoint, Keynote или OpenDocument."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prevod súboru %@ trval LibreOffice príliš dlho. Namiesto toho vyberte pôvodný súbor PowerPoint, Keynote alebo OpenDocument."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice je za pretvorbo %@ potreboval predolgo. Namesto tega izberite izvirno datoteko PowerPoint, Keynote ali OpenDocument."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice tog för lång tid på sig att konvertera %@. Välj den ursprungliga PowerPoint-, Keynote- eller OpenDocument-filen i stället."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice ใช้เวลาแปลง %@ นานเกินไป เลือกไฟล์ PowerPoint, Keynote หรือ OpenDocument ต้นฉบับแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice, %@ dosyasını dönüştürmek için çok uzun süre harcadı. Bunun yerine özgün PowerPoint, Keynote veya OpenDocument dosyasını seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice надто довго перетворював %@. Виберіть натомість оригінальний файл PowerPoint, Keynote чи OpenDocument."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice mất quá nhiều thời gian để chuyển đổi %@. Hãy chọn tệp PowerPoint, Keynote hay OpenDocument gốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 转换 %@ 用时过长。请改为选择原始的 PowerPoint、Keynote 或 OpenDocument 文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LibreOffice 轉換 %@ 花了太久時間。請改為選擇原始的 PowerPoint、Keynote 或 OpenDocument 檔案。"
           }
         }
       }
@@ -53310,6 +55450,220 @@
         }
       }
     },
+    "Or convert the PDF to slides" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أو حوّل ملف PDF إلى شرائح"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O converteix el PDF en diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nebo převeďte PDF na snímky"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neu troswch y PDF yn sleidiau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eller konverter PDF’en til dias"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oder die PDF in Folien umwandeln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ή μετατρέψτε το PDF σε διαφάνειες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O convierte el PDF en diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tai muunna PDF dioiksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ou convertir le PDF en diapositives"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "או להמיר את ה-PDF לשקפים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "या PDF को स्लाइड में बदलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ili pretvorite PDF u slajdove"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vagy alakítsa át a PDF-et diákká"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atau konversi PDF menjadi slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oppure converti il PDF in slide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "または PDF をスライドに変換"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "또는 PDF를 슬라이드로 변환"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atau tukar PDF kepada slaid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eller konverter PDF-en til lysbilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Of zet de pdf om naar dia’s"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Albo przekonwertuj PDF na slajdy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ou converta o PDF em slides"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ou converta o PDF em diapositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sau convertește PDF-ul în diapozitive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Или преобразуйте PDF в слайды"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alebo preveďte PDF na snímky"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ali pa pretvorite PDF v diapozitive"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eller konvertera PDF:en till bilder"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "หรือแปลง PDF เป็นสไลด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya da PDF’i slaytlara dönüştürün"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Або перетворіть PDF на слайди"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoặc chuyển đổi PDF thành trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "或将 PDF 转换为幻灯片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "或將 PDF 轉換為投影片"
+          }
+        }
+      }
+    },
     "or press ⌘O" : {
       "localizations" : {
         "ar" : {
@@ -54162,6 +56516,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "原始檔案"
+          }
+        }
+      }
+    },
+    "PDF files" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملفات PDF"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fitxers PDF"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubory PDF"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffeiliau PDF"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-filer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-Dateien"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αρχεία PDF"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Archivos PDF"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-tiedostot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fichiers PDF"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קובצי PDF"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF फ़ाइलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF datoteke"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-fájlok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File PDF"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File PDF"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF ファイル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 파일"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fail PDF"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-filer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pdf-bestanden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pliki PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arquivos PDF"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ficheiros PDF"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fișiere PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файлы PDF"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbory PDF"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteke PDF"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-filer"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไฟล์ PDF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF dosyaları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Файли PDF"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tệp PDF"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF 檔案"
           }
         }
       }
@@ -59302,6 +61870,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已清除最近使用的檔案。"
+          }
+        }
+      }
+    },
+    "Recommended: choose the original slide deck" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُنصح به: اختر العرض التقديمي الأصلي"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomanat: tria la presentació original"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doporučeno: vyberte původní prezentaci"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Argymhellir: dewiswch y cyflwyniad gwreiddiol"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anbefalet: Vælg den originale præsentation"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empfohlen: Wählen Sie die ursprüngliche Präsentation"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Συνιστάται: επιλέξτε την αρχική παρουσίαση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado: elige la presentación original"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suositus: valitse alkuperäinen esitys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recommandé : choisissez la présentation d’origine"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מומלץ: לבחור את המצגת המקורית"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाव: मूल प्रेज़ेंटेशन चुनें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preporučeno: odaberite izvornu prezentaciju"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajánlott: válassza az eredeti bemutatót"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disarankan: pilih presentasi asli"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consigliato: scegli la presentazione originale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おすすめ：元のプレゼンテーションを選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "권장: 원본 프레젠테이션 선택"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disyorkan: pilih persembahan asal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anbefalt: Velg den opprinnelige presentasjonen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aanbevolen: kies de oorspronkelijke presentatie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zalecane: wybierz oryginalną prezentację"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado: escolha a apresentação original"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado: escolha a apresentação original"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomandat: alege prezentarea originală"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рекомендуем: выберите исходную презентацию"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odporúčané: vyberte pôvodnú prezentáciu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Priporočeno: izberite izvirno predstavitev"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rekommenderas: välj den ursprungliga presentationen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แนะนำ: เลือกงานนำเสนอต้นฉบับ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Önerilen: özgün sunuyu seçin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рекомендовано: виберіть оригінальну презентацію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nên làm: chọn bản trình chiếu gốc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "推荐：选择原始演示文稿"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "建議：選擇原始簡報"
           }
         }
       }
@@ -78829,6 +81611,220 @@
         }
       }
     },
+    "This deck was made from a PDF, so its slide titles, reading order and structure were guessed. Text may be in separate boxes and the layout may have changed. Check every slide carefully before you share the copy. The report says so too." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُنشئ هذا العرض التقديمي من ملف PDF، لذا جرى تخمين عناوين الشرائح وترتيب القراءة والبنية. قد يكون النص في مربعات منفصلة وقد يكون التخطيط قد تغيّر. راجع كل شريحة بعناية قبل مشاركة النسخة. ويذكر التقرير ذلك أيضًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aquesta presentació s’ha creat a partir d’un PDF, de manera que els títols de les diapositives, l’ordre de lectura i l’estructura s’han endevinat. El text pot estar en quadres separats i el disseny pot haver canviat. Revisa amb cura cada diapositiva abans de compartir la còpia. L’informe també ho indica."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato prezentace vznikla z PDF, takže nadpisy snímků, pořadí čtení a struktura byly odhadnuty. Text může být v samostatných polích a rozvržení se mohlo změnit. Před sdílením kopie pečlivě zkontrolujte každý snímek. Uvádí to i zpráva."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cafodd y cyflwyniad hwn ei wneud o PDF, felly cafodd teitlau’r sleidiau, y drefn ddarllen a’r strwythur eu dyfalu. Gall testun fod mewn blychau ar wahân a gall y gosodiad fod wedi newid. Gwiriwch bob sleid yn ofalus cyn i chi rannu’r copi. Mae’r adroddiad yn dweud hyn hefyd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne præsentation blev lavet ud fra en PDF, så diastitler, læserækkefølge og struktur er gættet. Tekst kan stå i separate felter, og layoutet kan have ændret sig. Tjek hvert dias omhyggeligt, før du deler kopien. Det står også i rapporten."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Präsentation wurde aus einer PDF erstellt, daher wurden Folientitel, Lesereihenfolge und Struktur erraten. Text kann in einzelnen Feldern stehen und das Layout kann sich geändert haben. Prüfen Sie jede Folie sorgfältig, bevor Sie die Kopie weitergeben. Das steht auch im Bericht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτή η παρουσίαση φτιάχτηκε από PDF, οπότε οι τίτλοι διαφανειών, η σειρά ανάγνωσης και η δομή μαντεύτηκαν. Το κείμενο μπορεί να βρίσκεται σε ξεχωριστά πλαίσια και η διάταξη μπορεί να έχει αλλάξει. Ελέγξτε προσεκτικά κάθε διαφάνεια πριν μοιραστείτε το αντίγραφο. Το αναφέρει και η αναφορά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta presentación se creó a partir de un PDF, así que los títulos de las diapositivas, el orden de lectura y la estructura se han adivinado. El texto puede estar en cuadros separados y el diseño puede haber cambiado. Revisa cada diapositiva con atención antes de compartir la copia. El informe también lo indica."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tämä esitys tehtiin PDF:stä, joten diojen otsikot, lukujärjestys ja rakenne on arvattu. Teksti voi olla erillisissä laatikoissa ja asettelu on voinut muuttua. Tarkista jokainen dia huolellisesti ennen kuin jaat kopion. Raportissa kerrotaan tästä myös."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette présentation a été créée à partir d’un PDF : les titres des diapositives, l’ordre de lecture et la structure ont donc été devinés. Le texte peut se trouver dans des zones séparées et la mise en page peut avoir changé. Vérifiez chaque diapositive avec soin avant de partager la copie. Le rapport l’indique aussi."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מצגת זו נוצרה מ-PDF, ולכן כותרות השקפים, סדר הקריאה והמבנה נוחשו. הטקסט עשוי להופיע בתיבות נפרדות והפריסה עשויה להשתנות. יש לבדוק כל שקף בקפידה לפני שיתוף העותק. גם הדוח מציין זאת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह प्रेज़ेंटेशन PDF से बनाया गया है, इसलिए स्लाइड के शीर्षक, पढ़ने का क्रम और संरचना अनुमान से तय हुए हैं। टेक्स्ट अलग-अलग बॉक्स में हो सकता है और लेआउट बदल गया हो सकता है। कॉपी शेयर करने से पहले हर स्लाइड को ध्यान से जाँचें। रिपोर्ट में भी यह बताया जाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova je prezentacija nastala iz PDF-a, pa su naslovi slajdova, redoslijed čitanja i struktura pogađani. Tekst može biti u zasebnim okvirima, a raspored se možda promijenio. Pažljivo provjerite svaki slajd prije dijeljenja kopije. To piše i u izvješću."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a bemutató PDF-ből készült, ezért a diacímek, az olvasási sorrend és a szerkezet becsült. A szöveg különálló mezőkben lehet, és az elrendezés megváltozhatott. A másolat megosztása előtt gondosan ellenőrizzen minden diát. A jelentés is jelzi ezt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentasi ini dibuat dari PDF, sehingga judul slide, urutan baca, dan strukturnya ditebak. Teks mungkin berada di kotak terpisah dan tata letak mungkin berubah. Periksa setiap slide dengan cermat sebelum Anda membagikan salinannya. Laporan juga menyebutkan hal ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questa presentazione è stata creata da un PDF, quindi titoli delle slide, ordine di lettura e struttura sono stati indovinati. Il testo potrebbe trovarsi in caselle separate e il layout potrebbe essere cambiato. Controlla con attenzione ogni slide prima di condividere la copia. Lo indica anche il report."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このプレゼンテーションは PDF から作成されたため、スライドのタイトル、読み上げ順序、構造は推測によるものです。テキストが別々のボックスに分かれていたり、レイアウトが変わっていたりする可能性があります。コピーを共有する前に、すべてのスライドを注意深く確認してください。レポートにもこのことが記載されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 프레젠테이션은 PDF에서 만들어졌기 때문에 슬라이드 제목, 읽기 순서, 구조를 추측했습니다. 텍스트가 별도의 상자에 있거나 레이아웃이 바뀌었을 수 있습니다. 사본을 공유하기 전에 모든 슬라이드를 꼼꼼히 확인하십시오. 보고서에도 이 내용이 표시됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persembahan ini dibuat daripada PDF, jadi tajuk slaid, susunan bacaan dan strukturnya diteka. Teks mungkin berada dalam kotak berasingan dan reka letak mungkin telah berubah. Semak setiap slaid dengan teliti sebelum anda berkongsi salinan itu. Laporan juga menyatakannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denne presentasjonen ble laget fra en PDF, så lysbildetitler, leserekkefølge og struktur er gjettet. Tekst kan stå i separate felt, og oppsettet kan ha endret seg. Sjekk hvert lysbilde nøye før du deler kopien. Det står også i rapporten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deze presentatie is gemaakt van een pdf, dus de diatitels, leesvolgorde en structuur zijn geraden. Tekst kan in losse vakken staan en de opmaak kan zijn veranderd. Controleer elke dia zorgvuldig voordat je de kopie deelt. Dat staat ook in het rapport."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta prezentacja powstała z pliku PDF, więc tytuły slajdów, kolejność czytania i struktura zostały odgadnięte. Tekst może być w osobnych polach, a układ mógł się zmienić. Przed udostępnieniem kopii dokładnie sprawdź każdy slajd. Informuje o tym także raport."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta apresentação foi criada a partir de um PDF, então os títulos dos slides, a ordem de leitura e a estrutura foram adivinhados. O texto pode estar em caixas separadas e o layout pode ter mudado. Confira cada slide com cuidado antes de compartilhar a cópia. O relatório também informa isso."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta apresentação foi criada a partir de um PDF, pelo que os títulos dos diapositivos, a ordem de leitura e a estrutura foram adivinhados. O texto pode estar em caixas separadas e o esquema pode ter mudado. Verifique cada diapositivo com cuidado antes de partilhar a cópia. O relatório também o indica."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această prezentare a fost creată dintr-un PDF, așa că titlurile diapozitivelor, ordinea de citire și structura au fost ghicite. Textul poate fi în casete separate și aspectul s-ar putea să se fi schimbat. Verifică atent fiecare diapozitiv înainte de a partaja copia. Raportul menționează și el acest lucru."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Эта презентация создана из PDF, поэтому заголовки слайдов, порядок чтения и структура были угаданы. Текст может находиться в отдельных полях, а макет мог измениться. Внимательно проверьте каждый слайд, прежде чем делиться копией. Об этом сказано и в отчёте."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto prezentácia vznikla z PDF, takže nadpisy snímok, poradie čítania a štruktúra boli odhadnuté. Text môže byť v samostatných poliach a rozloženie sa mohlo zmeniť. Pred zdieľaním kópie starostlivo skontrolujte každú snímku. Uvádza to aj správa."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta predstavitev je bila narejena iz PDF-ja, zato so bili naslovi diapozitivov, vrstni red branja in struktura ugibani. Besedilo je lahko v ločenih poljih in postavitev se je morda spremenila. Pred deljenjem kopije natančno preverite vsak diapozitiv. To piše tudi v poročilu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presentationen skapades från en PDF, så bildrubriker, läsordning och struktur har gissats. Text kan ligga i separata rutor och layouten kan ha ändrats. Kontrollera varje bild noggrant innan du delar kopian. Det står även i rapporten."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "งานนำเสนอนี้สร้างจาก PDF ชื่อสไลด์ ลำดับการอ่าน และโครงสร้างจึงเป็นการเดา ข้อความอาจอยู่ในกล่องแยกกัน และเลย์เอาต์อาจเปลี่ยนไป ตรวจทุกสไลด์อย่างละเอียดก่อนแชร์สำเนา รายงานก็ระบุเรื่องนี้ไว้ด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu sunu bir PDF’ten oluşturuldu; bu nedenle slayt başlıkları, okuma sırası ve yapı tahmin edildi. Metin ayrı kutularda olabilir ve yerleşim değişmiş olabilir. Kopyayı paylaşmadan önce her slaytı dikkatle kontrol edin. Raporda da bu belirtilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цю презентацію створено з PDF, тож заголовки слайдів, порядок читання і структуру було вгадано. Текст може бути в окремих полях, а макет міг змінитися. Уважно перевірте кожен слайд, перш ніж ділитися копією. Про це сказано і у звіті."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bản trình chiếu này được tạo từ PDF, nên tiêu đề trang chiếu, thứ tự đọc và cấu trúc đã được đoán. Văn bản có thể nằm trong các hộp riêng và bố cục có thể đã thay đổi. Hãy kiểm tra kỹ từng trang chiếu trước khi chia sẻ bản sao. Báo cáo cũng ghi rõ điều này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此演示文稿由 PDF 生成，因此幻灯片标题、阅读顺序和结构都是推测的。文本可能位于独立的文本框中，版式也可能已改变。共享副本前，请仔细检查每张幻灯片。报告中也会注明这一点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此簡報由 PDF 產生，因此投影片標題、閱讀順序和結構都是推測的。文字可能位於獨立的文字框中，版面也可能已改變。分享副本前，請仔細檢查每張投影片。報告中也會註明這一點。"
+          }
+        }
+      }
+    },
     "This file" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -81827,6 +84823,220 @@
         }
       }
     },
+    "Use the PowerPoint, Keynote, OpenDocument or Slide Show file the PDF was made from. It keeps the slide titles, reading order and structure, so the accessible copy is much better." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استخدم ملف PowerPoint أو Keynote أو OpenDocument أو عرض الشرائح الذي أُنشئ منه ملف PDF. فهو يحتفظ بعناوين الشرائح وترتيب القراءة والبنية، لذا ستكون النسخة سهلة الوصول أفضل بكثير."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fes servir el fitxer de PowerPoint, Keynote, OpenDocument o de presentació de diapositives a partir del qual es va crear el PDF. Conserva els títols de les diapositives, l’ordre de lectura i l’estructura, de manera que la còpia accessible serà molt millor."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použijte soubor PowerPoint, Keynote, OpenDocument nebo prezentaci, ze které bylo PDF vytvořeno. Zachovává nadpisy snímků, pořadí čtení a strukturu, takže přístupná kopie bude mnohem lepší."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Defnyddiwch y ffeil PowerPoint, Keynote, OpenDocument neu Sioe Sleidiau y gwnaed y PDF ohoni. Mae’n cadw teitlau’r sleidiau, y drefn ddarllen a’r strwythur, felly bydd y copi hygyrch yn llawer gwell."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brug den PowerPoint-, Keynote-, OpenDocument- eller diasshowfil, som PDF’en blev lavet ud fra. Den bevarer diastitler, læserækkefølge og struktur, så den tilgængelige kopi bliver meget bedre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verwenden Sie die PowerPoint-, Keynote-, OpenDocument- oder Bildschirmpräsentationsdatei, aus der die PDF erstellt wurde. Sie enthält die Folientitel, die Lesereihenfolge und die Struktur, sodass die barrierefreie Kopie viel besser wird."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χρησιμοποιήστε το αρχείο PowerPoint, Keynote, OpenDocument ή προβολής διαφανειών από το οποίο φτιάχτηκε το PDF. Διατηρεί τους τίτλους των διαφανειών, τη σειρά ανάγνωσης και τη δομή, οπότε το προσβάσιμο αντίγραφο θα είναι πολύ καλύτερο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa el archivo de PowerPoint, Keynote, OpenDocument o presentación con diapositivas a partir del cual se creó el PDF. Conserva los títulos de las diapositivas, el orden de lectura y la estructura, así que la copia accesible será mucho mejor."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Käytä PowerPoint-, Keynote-, OpenDocument- tai diaesitystiedostoa, josta PDF tehtiin. Siinä säilyvät diojen otsikot, lukujärjestys ja rakenne, joten saavutettavasta kopiosta tulee paljon parempi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisez le fichier PowerPoint, Keynote, OpenDocument ou diaporama à partir duquel le PDF a été créé. Il conserve les titres des diapositives, l’ordre de lecture et la structure : la copie accessible sera bien meilleure."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יש להשתמש בקובץ ה-PowerPoint, Keynote, OpenDocument או הצגת השקפים שממנו נוצר ה-PDF. הוא שומר על כותרות השקפים, סדר הקריאה והמבנה, כך שהעותק הנגיש יהיה טוב בהרבה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वह PowerPoint, Keynote, OpenDocument या स्लाइड शो फ़ाइल इस्तेमाल करें जिससे PDF बनाया गया था। उसमें स्लाइड के शीर्षक, पढ़ने का क्रम और संरचना बनी रहती है, इसलिए सुलभ कॉपी बहुत बेहतर बनती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Upotrijebite PowerPoint, Keynote, OpenDocument datoteku ili dijaprojekciju iz koje je PDF nastao. Ona čuva naslove slajdova, redoslijed čitanja i strukturu, pa će pristupačna kopija biti mnogo bolja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Használja azt a PowerPoint-, Keynote-, OpenDocument- vagy diavetítésfájlt, amelyből a PDF készült. Ez megőrzi a diacímeket, az olvasási sorrendet és a szerkezetet, így az akadálymentes másolat sokkal jobb lesz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gunakan file PowerPoint, Keynote, OpenDocument, atau Slide Show yang menjadi sumber PDF. File tersebut menyimpan judul slide, urutan baca, dan struktur, sehingga salinan yang aksesibel jauh lebih baik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa il file PowerPoint, Keynote, OpenDocument o presentazione da cui è stato creato il PDF. Conserva i titoli delle slide, l’ordine di lettura e la struttura, quindi la copia accessibile sarà molto migliore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF の作成元になった PowerPoint、Keynote、OpenDocument、またはスライドショーのファイルを使ってください。スライドのタイトル、読み上げ順序、構造が保たれるため、アクセシブルなコピーがはるかに良くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF를 만든 원본 PowerPoint, Keynote, OpenDocument 또는 슬라이드 쇼 파일을 사용하십시오. 슬라이드 제목, 읽기 순서, 구조가 유지되므로 접근성 사본이 훨씬 좋아집니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gunakan fail PowerPoint, Keynote, OpenDocument atau Tayangan Slaid yang digunakan untuk membuat PDF itu. Fail itu mengekalkan tajuk slaid, susunan bacaan dan struktur, jadi salinan boleh capai akan jauh lebih baik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bruk PowerPoint-, Keynote-, OpenDocument- eller lysbildefremvisningsfilen som PDF-en ble laget fra. Den beholder lysbildetitler, leserekkefølge og struktur, så den tilgjengelige kopien blir mye bedre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruik het PowerPoint-, Keynote-, OpenDocument- of diavoorstellingsbestand waarvan de pdf is gemaakt. Daarin blijven de diatitels, leesvolgorde en structuur behouden, zodat de toegankelijke kopie veel beter wordt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Użyj pliku PowerPoint, Keynote, OpenDocument lub pokazu slajdów, z którego powstał plik PDF. Zachowuje on tytuły slajdów, kolejność czytania i strukturę, więc dostępna kopia będzie znacznie lepsza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use o arquivo do PowerPoint, Keynote, OpenDocument ou de apresentação de slides a partir do qual o PDF foi criado. Ele mantém os títulos dos slides, a ordem de leitura e a estrutura, e a cópia acessível fica muito melhor."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilize o ficheiro do PowerPoint, Keynote, OpenDocument ou de apresentação de diapositivos a partir do qual o PDF foi criado. Mantém os títulos dos diapositivos, a ordem de leitura e a estrutura, pelo que a cópia acessível fica muito melhor."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folosește fișierul PowerPoint, Keynote, OpenDocument sau de expunere diapozitive din care a fost creat PDF-ul. Păstrează titlurile diapozitivelor, ordinea de citire și structura, așa că versiunea accesibilă va fi mult mai bună."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Используйте файл PowerPoint, Keynote, OpenDocument или демонстрации, из которого был создан PDF. В нём сохранены заголовки слайдов, порядок чтения и структура, поэтому доступная копия получится гораздо лучше."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použite súbor PowerPoint, Keynote, OpenDocument alebo prezentáciu, z ktorej vzniklo PDF. Zachováva nadpisy snímok, poradie čítania a štruktúru, takže prístupná kópia bude oveľa lepšia."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uporabite datoteko PowerPoint, Keynote, OpenDocument ali diaprojekcijo, iz katere je bil narejen PDF. Ohranja naslove diapozitivov, vrstni red branja in strukturo, zato bo dostopna kopija veliko boljša."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Använd PowerPoint-, Keynote-, OpenDocument- eller bildspelsfilen som PDF:en skapades från. Den behåller bildrubriker, läsordning och struktur, så den tillgängliga kopian blir mycket bättre."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ใช้ไฟล์ PowerPoint, Keynote, OpenDocument หรือสไลด์โชว์ที่ใช้สร้าง PDF นี้ ไฟล์นั้นเก็บชื่อสไลด์ ลำดับการอ่าน และโครงสร้างไว้ สำเนาที่เข้าถึงได้จึงดีกว่ามาก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF’in oluşturulduğu PowerPoint, Keynote, OpenDocument veya slayt gösterisi dosyasını kullanın. Bu dosya slayt başlıklarını, okuma sırasını ve yapıyı korur; böylece erişilebilir kopya çok daha iyi olur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Використайте файл PowerPoint, Keynote, OpenDocument або показу слайдів, з якого створено PDF. У ньому збережено заголовки слайдів, порядок читання і структуру, тож доступна копія буде значно кращою."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hãy dùng tệp PowerPoint, Keynote, OpenDocument hoặc Slide Show đã dùng để tạo PDF. Tệp đó giữ nguyên tiêu đề trang chiếu, thứ tự đọc và cấu trúc, nên bản sao trợ năng sẽ tốt hơn nhiều."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请使用生成该 PDF 的 PowerPoint、Keynote、OpenDocument 或幻灯片放映文件。它保留了幻灯片标题、阅读顺序和结构，生成的无障碍副本会好得多。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "請使用產生該 PDF 的 PowerPoint、Keynote、OpenDocument 或投影片放映檔案。它保留了投影片標題、閱讀順序和結構，產生的無障礙副本會好得多。"
+          }
+        }
+      }
+    },
     "Version %@ (beta), build %@" : {
       "localizations" : {
         "ar" : {
@@ -83324,6 +86534,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "將要變更的內容"
+          }
+        }
+      }
+    },
+    "What you can do" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما يمكنك فعله"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Què pots fer"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Co můžete udělat"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beth allwch chi ei wneud"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det kan du gøre"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ihre Möglichkeiten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τι μπορείτε να κάνετε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Qué puedes hacer"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mitä voit tehdä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce que vous pouvez faire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מה אפשר לעשות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप क्या कर सकते हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Što možete učiniti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit tehet"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yang dapat Anda lakukan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cosa puoi fare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "できること"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "할 수 있는 작업"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perkara yang boleh anda lakukan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dette kan du gjøre"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wat je kunt doen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Co możesz zrobić"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O que você pode fazer"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O que pode fazer"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce poți face"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Что можно сделать"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Čo môžete urobiť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaj lahko storite"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det här kan du göra"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สิ่งที่คุณทำได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neler yapabilirsiniz"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Що можна зробити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bạn có thể làm gì"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以怎么做"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以怎麼做"
           }
         }
       }
@@ -86982,6 +90406,220 @@
     },
     "Your original file has not changed." : {
 
+    },
+    "Your PDF is not changed, and nothing leaves this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يتغيّر ملف PDF الخاص بك، ولا يغادر أي شيء هذا الـ Mac."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El PDF no es modifica i res no surt d’aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše PDF se nemění a nic neopouští tento Mac."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy eich PDF ddim yn cael ei newid, a does dim byd yn gadael y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Din PDF ændres ikke, og intet forlader denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ihre PDF wird nicht verändert, und nichts verlässt diesen Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το PDF σας δεν αλλάζει και τίποτα δεν φεύγει από αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu PDF no se modifica y nada sale de este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF:ääsi ei muuteta, eikä mitään lähde tältä Macilta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre PDF n’est pas modifié, et rien ne quitte ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קובץ ה-PDF לא משתנה, ושום דבר לא יוצא מה-Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी PDF नहीं बदलती, और कुछ भी इस Mac से बाहर नहीं जाता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaš PDF se ne mijenja i ništa ne napušta ovaj Mac."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A PDF nem módosul, és semmi sem hagyja el ezt a Macet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF Anda tidak diubah, dan tidak ada yang keluar dari Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il tuo PDF non viene modificato e nulla lascia questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF は変更されず、データがこの Mac の外に出ることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF는 변경되지 않으며 어떤 데이터도 이 Mac 밖으로 나가지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF anda tidak diubah, dan tiada apa-apa yang keluar dari Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-en din endres ikke, og ingenting forlater denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je pdf wordt niet gewijzigd en er verlaat niets deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twój plik PDF nie jest zmieniany i nic nie opuszcza tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu PDF não é alterado e nada sai deste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O seu PDF não é alterado e nada sai deste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF-ul tău nu este modificat și nimic nu părăsește acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш PDF не изменяется, и ничего не покидает этот Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše PDF sa nemení a nič neopúšťa tento Mac."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaš PDF se ne spremeni in nič ne zapusti tega Maca."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Din PDF ändras inte, och inget lämnar den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF ของคุณจะไม่ถูกเปลี่ยน และไม่มีข้อมูลใดออกจาก Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF’iniz değiştirilmez ve hiçbir şey bu Mac’ten çıkmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш PDF не змінюється, і ніщо не залишає цей Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF của bạn không bị thay đổi và không có gì rời khỏi máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的 PDF 不会被更改，也没有任何内容离开这台 Mac。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的 PDF 不會被更改，也沒有任何內容離開這台 Mac。"
+          }
+        }
+      }
     },
     "Your slides stay private" : {
       "localizations" : {

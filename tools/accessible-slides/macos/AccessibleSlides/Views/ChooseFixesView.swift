@@ -20,6 +20,7 @@ struct ChooseFixesView: View {
                     title: String(localized: "Choose fixes"),
                     intro: String(localized: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export.")
                 )
+                ConvertedFromPDFNote()
                 IssueSummaryView()
                 ProfileBox()
                 Picker("Standard", selection: $tab) {

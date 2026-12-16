@@ -30,6 +30,7 @@ struct ImportView: View {
                 intro: String(localized: "Add a slide deck. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
+            PDFConversionOffer()
             if !model.recents.isEmpty {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     GroupHeading(title: String(localized: "Recent"))

@@ -317,10 +317,13 @@ actor Engine {
         return try call("analyse", [file.base64EncodedString(), try json(options)], as: AnalysisResult.self)
     }
 
-    func apply(_ file: Data, options: RunOptions, fileName: String, outputName: String, date: String, progress: ProgressHandler? = nil) throws -> ApplyResult {
+    /// `convertedFrom` is "pdf" when the deck was made from a PDF, so the
+    /// report warns that its structure was guessed.
+    func apply(_ file: Data, options: RunOptions, fileName: String, outputName: String, date: String, convertedFrom: String? = nil, progress: ProgressHandler? = nil) throws -> ApplyResult {
         try installProgress(progress)
         defer { context?.globalObject.deleteProperty("reportSlide") }
-        let names = ["fileName": fileName, "outputName": outputName, "date": date]
+        var names = ["fileName": fileName, "outputName": outputName, "date": date]
+        if let convertedFrom { names["convertedFrom"] = convertedFrom }
         return try call("apply", [file.base64EncodedString(), try json(options), try json(names)], as: ApplyResult.self)
     }
 

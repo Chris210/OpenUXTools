@@ -177,6 +177,12 @@ final class AppModel {
     private func beginBusy() { busyCount += 1 }
     private func endBusy() { busyCount = max(0, busyCount - 1) }
     var errorMessage: String?
+    /// A PDF the person dropped or chose. The Import screen offers to convert
+    /// it with LibreOffice; nothing happens unless they choose to.
+    var pdfToConvert: URL?
+    /// The open deck was made from a PDF, so its titles, reading order and
+    /// structure were guessed. The screens and the report say so.
+    var convertedFromPDF = false
     var saved: SavedCopy?
     var recents: [RecentFile] = []
 
@@ -374,6 +380,7 @@ final class AppModel {
 
     func open(_ url: URL) {
         errorMessage = nil
+        pdfToConvert = nil
         let name = url.lastPathComponent
         switch url.pathExtension.lowercased() {
         case "key":
@@ -385,7 +392,10 @@ final class AppModel {
         case "pdf":
             // A PDF has lost the slide structure (titles, reading order, alt
             // text) that the checks depend on, so ask for the original deck.
+            // The Import screen then offers to convert it anyway, with a
+            // warning; the original deck stays the recommended choice.
             fail(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
+            pdfToConvert = url
             return
         case "pptx", "ppsx", "potx":
             // A PowerPoint show or template is the same kind of file; the
@@ -401,14 +411,25 @@ final class AppModel {
         Task { await load(url) }
     }
 
+    /// Converts the PDF on the Import screen with LibreOffice, after the
+    /// person has read the warning and chosen to. The PDF is never changed.
+    func convertPDF() {
+        guard let url = pdfToConvert, !isBusy else { return }
+        errorMessage = nil
+        Task { await convertAndLoad(url, fromPDF: true) }
+    }
+
     /// Old PowerPoint (.ppt), OpenDocument (.odp) and WPS files are converted
     /// to a temporary .pptx copy with LibreOffice on this Mac; Keynote files
-    /// are converted by Keynote. The accessible copy is still saved next to
-    /// the original file, which is never changed.
-    private func convertAndLoad(_ url: URL, withKeynote: Bool = false) async {
+    /// are converted by Keynote. A PDF is converted with LibreOffice only when
+    /// the person chooses to. The accessible copy is still saved next to the
+    /// original file, which is never changed.
+    private func convertAndLoad(_ url: URL, withKeynote: Bool = false, fromPDF: Bool = false) async {
         let name = url.lastPathComponent
         beginBusy()
-        if withKeynote {
+        if fromPDF {
+            announce(String(localized: "Converting \(name) to slides with LibreOffice. Check every slide carefully afterwards."))
+        } else if withKeynote {
             announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with Keynote."))
         } else {
             announce(String(localized: "Converting \(name) to PowerPoint (.pptx) with LibreOffice."))
@@ -420,26 +441,32 @@ final class AppModel {
         }.value
         do {
             let converted: URL
-            if withKeynote {
+            if fromPDF {
+                converted = try await OfficeConverter.convertPDFToPowerPoint(url)
+            } else if withKeynote {
                 converted = try await KeynoteConverter.convertToPowerPoint(url)
             } else {
                 converted = try await OfficeConverter.convertToPowerPoint(url)
             }
             endBusy()
-            await load(converted, presentedAs: url)
+            pdfToConvert = nil
+            await load(converted, presentedAs: url, fromPDF: fromPDF)
             // load() has read the converted copy into memory, so the
             // temporary folder it was made in is no longer needed.
             try? FileManager.default.removeItem(at: converted.deletingLastPathComponent())
         } catch {
             endBusy()
             fail(error.localizedDescription)
+            // Keep the offer, so the person can install LibreOffice and try
+            // again, or choose the original file.
+            if fromPDF { pdfToConvert = url }
         }
     }
 
     /// Reads the file, downloading it first if it is stored only in iCloud
     /// Drive or OneDrive, then checks that it really is a .pptx file.
     /// `original` is the file the person chose, when `url` is a converted copy.
-    private func load(_ url: URL, presentedAs original: URL? = nil) async {
+    private func load(_ url: URL, presentedAs original: URL? = nil, fromPDF: Bool = false) async {
         let name = (original ?? url).lastPathComponent
         beginBusy()
         let read = await Task.detached(priority: .userInitiated) { () -> Data? in
@@ -467,6 +494,7 @@ final class AppModel {
             return
         }
         resetFileState()
+        convertedFromPDF = fromPDF
         automaticActive = false
         noteRecentDocument(original ?? url)
         fileURL = original ?? url
@@ -487,6 +515,8 @@ final class AppModel {
 
     func closeFile() {
         resetFileState()
+        convertedFromPDF = false
+        pdfToConvert = nil
         fileURL = nil
         fileData = nil
         step = .importFile
@@ -713,7 +743,7 @@ final class AppModel {
         let request = previewRequest
         let generation = fileGeneration
         do {
-            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, progress: progressHandler())
+            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, convertedFrom: convertedFromPDF ? "pdf" : nil, progress: progressHandler())
             // Only the newest request for the file still open may change the
             // preview; an older, slower one would show out-of-date choices.
             guard request == previewRequest, generation == fileGeneration else { return false }
@@ -1017,6 +1047,9 @@ final class AppModel {
         guard let fileURL else { return nil }
         let ext = "." + fileURL.pathExtension.lowercased()
         guard Self.automaticFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
+        // A deck converted from a PDF is saved as an editable .pptx; the
+        // "Converted from a PDF" note already explains where it came from.
+        if fileURL.pathExtension.lowercased() == "pdf" { return nil }
         if ["ppt", "dps", "dpt"].contains(fileURL.pathExtension.lowercased()) {
             return String(localized: "Your copy is saved as PowerPoint (.pptx), because \(ext) is an older format that would lose more of the fixes. PowerPoint, Keynote, LibreOffice and WPS Office all open .pptx.")
         }

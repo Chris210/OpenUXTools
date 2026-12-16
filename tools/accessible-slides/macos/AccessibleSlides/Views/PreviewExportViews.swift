@@ -72,6 +72,7 @@ struct PreviewView: View {
                     title: String(localized: "Preview changes"),
                     intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
+                ConvertedFromPDFNote()
                 HStack(spacing: OUX.space5) {
                     Picker("Layout", selection: $layout) {
                         Text("Before").tag("before")

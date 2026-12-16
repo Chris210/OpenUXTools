@@ -199,7 +199,15 @@ export interface ApplyResult {
   commentedSlides: number[];
 }
 
-export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { fileName: string; outputName: string; date: string } = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
+export interface ApplyNames {
+  fileName: string;
+  outputName: string;
+  date: string;
+  /** Set when the deck was made from another kind of file, such as a PDF converted by LibreOffice. */
+  convertedFrom?: 'pdf';
+}
+
+export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyNames = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
   const pkg = new Package(bytes);
   const ctx = new Context(pkg, 'apply', options);
   rememberImageKeys(ctx);
@@ -234,6 +242,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: { file
     enabled: (id) => ctx.enabled(id),
     settings: ctx.settings,
     date: names.date,
+    convertedFrom: names.convertedFrom,
   });
   const altDecisions = Object.values(options.altText ?? {});
   const titleDecisions = Object.values(options.titles ?? {});
