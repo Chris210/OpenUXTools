@@ -3,6 +3,17 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.9</title>
+            <pubDate>Thu, 17 Dec 2026 21:24:44 +0000</pubDate>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.9.zip" length="5391315" type="application/octet-stream" sparkle:edSignature="UhaNsE3MyA72e2GHItcs9ZpKrwaHZjWdaNRNtbxoKH3bm0brpskr5Lt2vvTyTP0ZXdCT5CcxlDA35acknIvlCA==" />
+            <description sparkle:format="plain-text">On macOS 26 and later, buttons and floating controls now use the new Liquid Glass look. Steps slide in from the side they come from, and switches, counts and the sidebar highlight move smoothly. Reduce Motion and Reduce Transparency are respected, and macOS 14 and 15 look as they did before.
+
+Previews are quicker and more accurate. Slide previews now keep the shape of the slide, so tall boxes no longer appear. Every Slide no longer rebuilds the whole deck each time you enter Preview, export or save, so the saved file matches the slides you previewed.</description>
+        </item>
+        <item>
             <title>1.0.8</title>
             <pubDate>Wed, 16 Dec 2026 22:00:04 +0000</pubDate>
             <sparkle:version>9</sparkle:version>
