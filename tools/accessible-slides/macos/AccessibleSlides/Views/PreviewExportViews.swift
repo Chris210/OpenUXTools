@@ -131,13 +131,23 @@ struct PreviewView: View {
     /// value (16:9 at first) if Quick Look cannot make one.
     private func measureSlide() async {
         guard let url = model.beforeSlideURL else { return }
+        // First choice: the slide size written in the deck itself (PowerPoint
+        // and OpenDocument-converted .pptx files store it in
+        // ppt/presentation.xml). Quick Look sometimes returns the file's
+        // document icon instead of the slide, which gave a tall, mostly
+        // empty preview box (Chris, 17 December 2026).
+        if let aspect = await Task.detached(priority: .utility, operation: { SlideSize.aspect(ofPresentationAt: url) }).value {
+            slideAspect = aspect
+            return
+        }
         let request = QLThumbnailGenerator.Request(fileAt: url, size: CGSize(width: 400, height: 400), scale: 1, representationTypes: .thumbnail)
         guard let thumbnail = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request) else { return }
         let size = thumbnail.nsImage.size
         guard size.width > 0, size.height > 0 else { return }
         let aspect = size.width / size.height
-        // Ignore odd shapes (for example a generic file icon).
-        if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
+        // Ignore odd shapes, such as a document icon (portrait, about 0.7)
+        // or a square generic icon. Slides wider than tall are the norm.
+        if (1.05...3.0).contains(aspect) { slideAspect = aspect }
     }
 
     private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
@@ -152,16 +162,31 @@ struct PreviewView: View {
             // Skeleton handoff: a placeholder slide until the first copy of
             // the slide is ready, then the slide fades in over it. If making
             // the copy failed, the error shows instead and the box is empty.
-            SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
-                QuickLookView(url: url)
-            } placeholder: {
-                SlideSkeleton()
-            }
-            .aspectRatio(slideAspect, contentMode: .fit)
-            // One slide on its own stays a comfortable size.
-            .frame(maxHeight: 560)
-            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            //
+            // The box's shape comes from an empty, fully flexible view given
+            // the slide's aspect ratio, and the slide is laid over it at
+            // exactly that size. Before (17 December 2026), the ratio was set
+            // on the Quick Look view itself, which ignores it and asks for as
+            // much height as it can get, so the box grew to the 560 pt cap
+            // and the slide floated in the middle of it.
+            Color.clear
+                .aspectRatio(slideAspect, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+                .overlay {
+                    SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
+                        QuickLookView(url: url)
+                    } placeholder: {
+                        SlideSkeleton()
+                    }
+                }
+                // One slide on its own stays a comfortable size: at most
+                // 560 pt tall, narrowing to keep the slide's shape.
+                .frame(maxWidth: 560 * slideAspect)
+                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
+            // The slides are what the app is about, so they sit just above
+            // the page like sheets of paper: a soft, short shadow.
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
             .accessibilityLabel(url == nil
                 ? String(localized: "Preparing the preview…")
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
@@ -211,6 +236,9 @@ private struct SlideNavigator: View {
             Text("Slide \(model.previewSlide) of \(model.slideCount)")
                 .ouxFont(.body, weight: .semibold)
                 .monospacedDigit()
+                // The number rolls to the next one, as counters do in macOS 27.
+                .contentTransition(.numericText(value: Double(model.previewSlide)))
+                .animation(OUXMotion.handoff, value: model.previewSlide)
                 .frame(minWidth: 110)
                 .accessibilityAddTraits(.updatesFrequently)
 
@@ -225,6 +253,29 @@ private struct SlideNavigator: View {
             .help("Next slide (⌘])")
         }
         .controlSize(.large)
+        // macOS 26 and later: one floating Liquid Glass capsule holding both
+        // buttons and the slide number, like the playback controls in
+        // QuickTime and Photos. Solid on earlier systems and with Reduce
+        // Transparency (see Glass.swift).
+        .modifier(GlassNavigator())
+    }
+}
+
+/// The slide navigator's glass capsule. On macOS 26 and later the buttons are
+/// borderless inside one glass shape; elsewhere they keep their usual style.
+private struct GlassNavigator: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        if OUXGlassAvailability.isAvailable && !reduceTransparency {
+            content
+                .buttonStyle(.borderless)
+                .padding(.horizontal, OUX.space4)
+                .frame(minHeight: OUX.targetMinimum)
+                .ouxGlass(Capsule(), interactive: true)
+        } else {
+            content
+        }
     }
 }
 
@@ -288,17 +339,17 @@ private struct ReviewPanel: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Needs your review"), note: String(localized: "Suggestions were made on this device"))
                 Card {
-                    if model.isOn("alt-text") {
-                        ForEach(images) { image in
-                            AltTextEditor(image: image, goTo: goTo)
-                            Divider()
-                        }
+                    // Dividers only between rows, never under the last one,
+                    // so the card's own edge closes the list.
+                    let showImages = model.isOn("alt-text") ? images : []
+                    let showTitles = model.isOn("slide-titles") ? titleSlides : []
+                    ForEach(showImages) { image in
+                        AltTextEditor(image: image, goTo: goTo)
+                        if image.id != showImages.last?.id || !showTitles.isEmpty { CardDivider() }
                     }
-                    if model.isOn("slide-titles") {
-                        ForEach(titleSlides, id: \.self) { slide in
-                            TitleEditor(slide: slide, goTo: goTo)
-                            Divider()
-                        }
+                    ForEach(showTitles, id: \.self) { slide in
+                        TitleEditor(slide: slide, goTo: goTo)
+                        if slide != showTitles.last { CardDivider() }
                     }
                 }
             }
@@ -431,7 +482,7 @@ private struct PlainEnglishPanel: View {
                         }
                         .padding(.horizontal, OUX.space5)
                         .padding(.vertical, OUX.space4)
-                        if item.id != model.plainEnglish.last?.id { Divider() }
+                        if item.id != model.plainEnglish.last?.id { CardDivider() }
                     }
                 }
             }
@@ -449,6 +500,8 @@ private struct ChangesList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
             GroupHeading(title: String(localized: "Changes (\(items.count))"))
+                .contentTransition(.numericText(value: Double(items.count)))
+                .animation(OUXMotion.handoff, value: items.count)
             // Skeleton handoff: placeholder rows while the preview is made,
             // then the real list fades in.
             SkeletonHandoff(isLoading: items.isEmpty && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
@@ -458,7 +511,7 @@ private struct ChangesList: View {
                     Card {
                         ForEach(items) { item in
                             ChangeRow(item: item)
-                            if item.id != items.last?.id { Divider() }
+                            if item.id != items.last?.id { CardDivider() }
                         }
                     }
                 }
@@ -466,7 +519,7 @@ private struct ChangesList: View {
                 Card {
                     ForEach(0..<3, id: \.self) { index in
                         SkeletonRow()
-                        if index < 2 { Divider() }
+                        if index < 2 { CardDivider() }
                     }
                 }
             }
@@ -579,7 +632,7 @@ struct ExportView: View {
                 GroupHeading(title: String(localized: "Format"))
                 Card {
                     ForEach(Array(ExportFormat.allCases.enumerated()), id: \.element) { index, format in
-                        if index > 0 { Divider() }
+                        if index > 0 { CardDivider() }
                         formatRow(format)
                     }
                 }
@@ -621,6 +674,8 @@ struct ExportView: View {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .foregroundStyle(selected ? OUX.accentText : OUX.textMuted)
+                    .contentTransition(.symbolEffect(.replace))
+                    .animation(OUXMotion.handoff, value: selected)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(format.label).ouxFont(.body, weight: .semibold)
@@ -632,7 +687,7 @@ struct ExportView: View {
             .padding(OUX.space4)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(HoverRowStyle())
         .disabled(!available)
         // Fading lowers contrast, so with Increase Contrast an unavailable
         // format is not faded; its "Needs …" line already says why.
@@ -676,6 +731,9 @@ struct ExportView: View {
             Text(label).ouxFont(.body)
             Spacer()
             Text("\(value)").ouxFont(.body, weight: .bold)
+                .monospacedDigit()
+                .contentTransition(.numericText(value: Double(value)))
+                .animation(OUXMotion.handoff, value: value)
         }
         .accessibilityElement(children: .combine)
     }
@@ -747,10 +805,7 @@ struct SavedSheet: View {
 
     var body: some View {
         VStack(spacing: OUX.space4) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(OUX.success)
-                .accessibilityHidden(true)
+            SavedTick()
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
             Text(saved.file.path(percentEncoded: false))
                 .ouxFont(.small).textSelection(.enabled)
@@ -809,5 +864,67 @@ struct SavedSheet: View {
                 openFailed = true
             }
         }
+    }
+}
+
+/// The tick on the saved sheet. macOS 26 and later draw it on, stroke by
+/// stroke, with SF Symbols' Draw On effect as the sheet opens; earlier
+/// systems give it one bounce. With Reduce Motion it is simply there.
+private struct SavedTick: View {
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            if shown || reduceMotion {
+                tick
+            }
+        }
+        .frame(width: 52, height: 52)
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.smooth(duration: 0.6)) { shown = true }
+        }
+    }
+
+    @ViewBuilder
+    private var tick: some View {
+        let image = Image(systemName: "checkmark.circle.fill")
+            .font(.system(size: 44))
+            .foregroundStyle(OUX.success)
+        if #available(macOS 26.0, *) {
+            image.transition(.symbolEffect(.drawOn))
+        } else {
+            image.transition(.symbolEffect(.appear.byLayer))
+        }
+    }
+}
+
+/// Reads a PowerPoint file's slide size (`<p:sldSz cx="…" cy="…">` in
+/// ppt/presentation.xml) with the Mac's own `unzip`. Nothing is written.
+enum SlideSize {
+    static func aspect(ofPresentationAt url: URL) -> CGFloat? {
+        guard url.pathExtension.lowercased() == "pptx" else { return nil }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+        process.arguments = ["-p", url.path, "ppt/presentation.xml"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = FileHandle.nullDevice
+        do { try process.run() } catch { return nil }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0, let xml = String(data: data, encoding: .utf8),
+              let tag = xml.range(of: #"<p:sldSz[^>]*>"#, options: .regularExpression) else { return nil }
+        let element = String(xml[tag])
+        func number(_ name: String) -> CGFloat? {
+            guard let match = element.range(of: name + #"="(\d+)""#, options: .regularExpression) else { return nil }
+            let digits = element[match].filter(\.isNumber)
+            return Double(digits).map { CGFloat($0) }
+        }
+        guard let cx = number("cx"), let cy = number("cy"), cx > 0, cy > 0 else { return nil }
+        let aspect = cx / cy
+        return (0.3...4.0).contains(aspect) ? aspect : nil
     }
 }

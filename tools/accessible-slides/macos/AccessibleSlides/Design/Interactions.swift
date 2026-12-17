@@ -149,6 +149,7 @@ private struct SquashSwitch: View {
     let isFocused: Bool
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     private let width: CGFloat = 38
     private let height: CGFloat = 22
@@ -157,17 +158,26 @@ private struct SquashSwitch: View {
     var body: some View {
         let knob = height - inset * 2
         let squash = isPressed && !reduceMotion
+        // macOS 26 and later: while pressed, the knob swells past the track
+        // into a clear glass lens, as the system's own Liquid Glass switches
+        // do, then settles back into a solid white knob. Earlier systems and
+        // Reduce Transparency keep the flat squash.
+        let lens = squash && !reduceTransparency && OUXGlassAvailability.isAvailable
         ZStack(alignment: isOn ? .trailing : .leading) {
             // Off: a pale track with a 3:1 edge (WCAG 1.4.11). On: the
             // accent colour. The knob's side says the state without colour.
             Capsule().fill(isOn ? AnyShapeStyle(OUX.accentFill) : AnyShapeStyle(OUX.surfaceSunken))
             if !isOn { Capsule().strokeBorder(OUX.border, lineWidth: 1) }
             Capsule()
-                .fill(Color.white)
+                .fill(Color.white.opacity(lens ? 0.3 : 1))
                 .overlay(Capsule().strokeBorder(Color.black.opacity(0.12), lineWidth: 0.5))
-                .shadow(color: .black.opacity(0.25), radius: 1, y: 0.5)
-                .frame(width: knob + (squash ? 6 : 0), height: knob - (squash ? 2 : 0))
-                .padding(inset)
+                .modifier(KnobLens(active: lens))
+                .shadow(color: .black.opacity(0.25), radius: lens ? 3 : 1, y: lens ? 1.5 : 0.5)
+                .frame(
+                    width: knob + (lens ? 12 : squash ? 6 : 0),
+                    height: knob + (lens ? 6 : squash ? -2 : 0)
+                )
+                .padding(lens ? inset - 3 : inset)
         }
         .frame(width: width, height: height)
         .overlay {
@@ -178,6 +188,21 @@ private struct SquashSwitch: View {
         .opacity(isEnabled ? 1 : 0.45)
         .animation(reduceMotion ? nil : OUXMotion.glide, value: isOn)
         .animation(reduceMotion ? nil : OUXMotion.press, value: isPressed)
+    }
+}
+
+/// Turns the pressed switch knob into a clear Liquid Glass lens (macOS 26+).
+private struct KnobLens: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            // .identity keeps the same view when not pressed, so the knob
+            // grows into the lens instead of being swapped for it.
+            content.glassEffect(active ? .clear.interactive() : .identity, in: Capsule())
+        } else {
+            content
+        }
     }
 }
 
@@ -358,8 +383,14 @@ struct PillPicker<Value: Hashable>: View {
     let label: String
     @Binding var selection: Value
     let options: [Option]
+    /// In the window's toolbar. On macOS 26 and later the toolbar already
+    /// gives the control its glass capsule, so it draws no track of its own.
+    var inToolbar = false
 
     @Namespace private var namespace
+    /// The pill stretches along its path while it glides, then settles, like
+    /// a drop of liquid (Liquid Glass). Off with Reduce Motion.
+    @State private var stretching = false
     @FocusState private var focused: Value?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorSchemeContrast) private var contrast
@@ -370,8 +401,7 @@ struct PillPicker<Value: Hashable>: View {
             ForEach(options) { option in segment(option) }
         }
         .padding(3)
-        .background(Capsule().fill(OUX.surfaceSunken))
-        .overlay(Capsule().strokeBorder(OUX.edge))
+        .modifier(PillTrack(inToolbar: inToolbar))
         .fixedSize()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
@@ -405,6 +435,7 @@ struct PillPicker<Value: Hashable>: View {
                                 }
                             }
                             .matchedGeometryEffect(id: "pill", in: namespace)
+                            .scaleEffect(x: stretching ? 1.06 : 1, y: stretching ? 0.95 : 1)
                     }
                 }
                 .overlay {
@@ -425,6 +456,12 @@ struct PillPicker<Value: Hashable>: View {
     private func choose(_ value: Value) {
         guard value != selection else { return }
         withAnimation(reduceMotion ? nil : OUXMotion.glide) { selection = value }
+        guard !reduceMotion else { return }
+        withAnimation(.easeOut(duration: 0.12)) {
+            stretching = true
+        } completion: {
+            withAnimation(OUXMotion.glide) { stretching = false }
+        }
     }
 
     private func move(_ step: Int) {
@@ -432,6 +469,21 @@ struct PillPicker<Value: Hashable>: View {
         let next = min(max(index + step, 0), options.count - 1)
         choose(options[next].value)
         focused = options[next].value
+    }
+}
+
+/// The track behind the pills. macOS 26 and later: Liquid Glass, or nothing
+/// in the toolbar (the toolbar's own glass holds it). Earlier systems and
+/// Reduce Transparency: the solid sunken track.
+private struct PillTrack: ViewModifier {
+    let inToolbar: Bool
+
+    func body(content: Content) -> some View {
+        if inToolbar && OUXGlassAvailability.isAvailable {
+            content
+        } else {
+            content.ouxGlass(Capsule(), interactive: true, solidFill: OUX.surfaceSunken)
+        }
     }
 }
 
@@ -643,9 +695,10 @@ struct ExpandingSearchField: View {
         .padding(.leading, 2)
         .padding(.trailing, expanded ? OUX.space2 : 2)
         .frame(minHeight: 32)
-        .background(Capsule().fill(OUX.surface))
-        // A control's edge, so 3:1 (WCAG 1.4.11).
-        .overlay(Capsule().strokeBorder(OUX.border, lineWidth: 1))
+        // A floating control, so Liquid Glass on macOS 26 and later. Solid
+        // with a 3:1 control edge (WCAG 1.4.11) before that and with Reduce
+        // Transparency; glass gains the same edge with Increase Contrast.
+        .ouxGlass(Capsule(), interactive: true, solidFill: OUX.surface, solidEdge: OUX.border)
         .overlay {
             if fieldFocused || buttonFocused {
                 Capsule().strokeBorder(focusRing, lineWidth: 3).padding(-3)

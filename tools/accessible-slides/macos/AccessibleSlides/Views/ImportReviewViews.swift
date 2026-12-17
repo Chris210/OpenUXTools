@@ -6,13 +6,29 @@ import SwiftUI
 
 struct ProScreens: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.layoutDirection) private var layoutDirection
+    /// The step on screen. It follows `model.step` inside an animation, so
+    /// each new step arrives from the side it comes from (see `page`).
+    @State private var shown: ProStep?
+    @State private var forward = true
 
     var body: some View {
-        switch model.step {
-        case .importFile: ImportView()
-        case .chooseFixes: ChooseFixesView()
-        case .preview: PreviewView()
-        case .export: ExportView()
+        let step = shown ?? model.step
+        ZStack(alignment: .topLeading) {
+            Group {
+                switch step {
+                case .importFile: ImportView()
+                case .chooseFixes: ChooseFixesView()
+                case .preview: PreviewView()
+                case .export: ExportView()
+                }
+            }
+            .id(step)
+            .transition(.page(forward: forward, layoutDirection: layoutDirection))
+        }
+        .onChange(of: model.step) { old, new in
+            forward = new > old
+            withAnimation(OUXMotion.page) { shown = new }
         }
     }
 }
@@ -52,7 +68,7 @@ struct ImportView: View {
                                 .frame(minHeight: 56)
                                 .contentShape(Rectangle())
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(HoverRowStyle())
                             // Secondary actions on Control-click, as in Finder.
                             .contextMenu {
                                 Button("Open") { model.open(URL(fileURLWithPath: recent.path)) }
@@ -60,7 +76,7 @@ struct ImportView: View {
                                     NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
                                 }
                             }
-                            if recent != model.recents.last { Divider() }
+                            if recent != model.recents.last { CardDivider() }
                         }
                     }
                 }
@@ -196,7 +212,7 @@ private struct ReviewView: View {
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
-                                    if row.id != rows.last?.id { Divider() }
+                                    if row.id != rows.last?.id { CardDivider() }
                                 }
                             }
                         }

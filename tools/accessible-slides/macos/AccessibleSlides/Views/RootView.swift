@@ -30,12 +30,30 @@ struct RootView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     Color.clear.frame(height: 0).id(Self.top)
-                    Group {
-                        switch model.mode {
-                        case .pro: ProScreens()
-                        case .automatic: AutomaticScreens()
-                        }
+                    VStack(alignment: .leading, spacing: OUX.space5) {
+                    // Conversion progress is part of the page (Chris, 17
+                    // December 2026: not a floating panel). It sits above the
+                    // step's heading, takes its own space and pushes the page
+                    // down while the deck converts, then folds away.
+                    if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
+                        ConversionProgress(done: done, detail: model.slideProgress)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
                     }
+                    ZStack(alignment: .topLeading) {
+                        Group {
+                            switch model.mode {
+                            case .pro: ProScreens()
+                            case .automatic: AutomaticScreens()
+                            }
+                        }
+                        .id(model.mode)
+                        // A mode switch dissolves one screen into the other
+                        // with a brief blur, rather than a cut.
+                        .transition(.blurReplace)
+                    }
+                    .animation(OUXMotion.page, value: model.mode)
+                    }
+                    .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
                     .frame(maxWidth: 1200, alignment: .leading)
@@ -62,12 +80,10 @@ struct RootView: View {
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
-                if model.isBusy {
-                    if model.mode == .pro, let done = model.conversionProgress {
-                        ConversionProgress(done: done, detail: model.slideProgress)
-                    } else {
-                        ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
-                    }
+                // Other work (opening a file, building a preview) shows the
+                // system's thin bar along the top edge, as before.
+                if model.isBusy, !(model.mode == .pro && model.conversionProgress != nil) {
+                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
                 }
             }
         }
@@ -133,7 +149,8 @@ struct ModeSwitch: View {
             PillPicker(
                 label: String(localized: "Mode"),
                 selection: Binding(get: { model.mode }, set: { model.requestMode($0) }),
-                options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) }
+                options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) },
+                inToolbar: true
             )
             .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
@@ -143,6 +160,8 @@ struct ModeSwitch: View {
 struct Sidebar: View {
     @Environment(AppModel.self) private var model
     @State private var showPrivacy = false
+    /// The current-step highlight is one shape that glides from step to step.
+    @Namespace private var highlight
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -150,7 +169,7 @@ struct Sidebar: View {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(ProStep.allCases) { step in
-                    StepRow(step: step)
+                    StepRow(step: step, highlight: highlight)
                 }
             }
 
@@ -180,15 +199,17 @@ struct Sidebar: View {
         }
         .padding([.horizontal, .bottom], OUX.space3)
         .padding(.top, model.mode == .pro ? 2 : OUX.space3)
+        .animation(OUXMotion.glide, value: model.step)
     }
 }
 
 private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
+    let highlight: Namespace.ID
 
     var body: some View {
-        WindowActive { active in StepRowContent(step: step, windowActive: active) }
+        WindowActive { active in StepRowContent(step: step, windowActive: active, highlight: highlight) }
     }
 }
 
@@ -199,6 +220,7 @@ private struct StepRowContent: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
     let windowActive: Bool
+    let highlight: Namespace.ID
     @Environment(\.ouxTextScale) private var textScale
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
 
@@ -233,6 +255,7 @@ private struct StepRowContent: View {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12 * textScale, weight: .bold))
                             .foregroundStyle(Color.white)
+                            .transition(.symbolEffect(.appear))
                     } else {
                         Text("\(step.rawValue + 1)")
                             .ouxFont(.small, weight: .bold)
@@ -252,16 +275,20 @@ private struct StepRowContent: View {
             }
             .padding(.horizontal, OUX.space2)
             .frame(minHeight: OUX.targetMinimum)
-            .background(
-                RoundedRectangle(cornerRadius: OUX.radiusMedium)
-                    .fill(step == model.step ? (windowActive ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.inactiveHighlight)) : AnyShapeStyle(Color.clear))
-            )
-            // Increase Contrast: the pale highlight gains a solid edge.
-            .contrastOutline(
-                RoundedRectangle(cornerRadius: OUX.radiusMedium),
-                colour: windowActive ? OUX.accentText : OUX.border,
-                when: step == model.step
-            )
+            .background {
+                if step == model.step {
+                    // One highlight for the whole list: it glides to the new
+                    // step when the step changes (matched geometry).
+                    RoundedRectangle(cornerRadius: OUX.radiusMedium)
+                        .fill(windowActive ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.inactiveHighlight))
+                        // Increase Contrast: the pale highlight gains a solid edge.
+                        .contrastOutline(
+                            RoundedRectangle(cornerRadius: OUX.radiusMedium),
+                            colour: windowActive ? OUX.accentText : OUX.border
+                        )
+                        .matchedGeometryEffect(id: "current-step", in: highlight)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -312,22 +339,29 @@ struct ConversionProgress: View {
     private var percent: Int { Int((done * 100).rounded(.down)) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space1) {
+        // Read top to bottom: what is happening and how far, the bar, then
+        // the detail in a quieter colour.
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                Text("Converting the deck").ouxFont(.body, weight: .semibold)
+                Spacer(minLength: OUX.space3)
+                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
+                    .contentTransition(.numericText(value: Double(percent)))
+                    .animation(OUXMotion.handoff, value: percent)
+            }
             ProgressView(value: done, total: 1)
                 .progressViewStyle(.linear)
-            HStack(spacing: OUX.space2) {
-                Text("Converting the deck").ouxFont(.small, weight: .semibold)
-                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
-                if let detail {
-                    Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
-                }
+                .animation(OUXMotion.glide, value: done)
+            if let detail {
+                Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
             }
         }
-        .padding(.horizontal, OUX.space4)
-        .padding(.vertical, OUX.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(OUX.background.opacity(0.96))
-        .overlay(alignment: .bottom) { Rectangle().fill(OUX.borderSubtle).frame(height: 1) }
+        .padding(OUX.space4)
+        // A quiet sunken box on the page itself: no glass, no shadow, so it
+        // reads as part of the step rather than something laid over it.
+        .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Converting the deck"))
         .accessibilityValue(Text("\(percent)% complete") + Text(detail.map { ", " + $0 } ?? ""))

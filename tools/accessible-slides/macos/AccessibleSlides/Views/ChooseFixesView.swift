@@ -66,7 +66,7 @@ struct ChooseFixesView: View {
                         Card {
                             ForEach(rows) { check in
                                 SettingRow(check: check)
-                                if check.id != rows.last?.id { Divider() }
+                                if check.id != rows.last?.id { CardDivider() }
                             }
                         }
                     }
