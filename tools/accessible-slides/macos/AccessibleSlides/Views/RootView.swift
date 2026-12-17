@@ -128,15 +128,13 @@ struct ModeSwitch: View {
 
     var body: some View {
         HStack(spacing: OUX.space2) {
-            Picker("Mode", selection: Binding(get: { model.mode }, set: { model.requestMode($0) })) {
-                ForEach(Mode.allCases) { Text($0.label).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            // The segmented control moves as soon as it is clicked. Rebuilding
-            // it after a cancelled switch puts it back on the real mode.
-            .id(model.modeControlVersion)
-            .accessibilityLabel("Mode")
+            // The pill follows the real mode, so it glides only once a
+            // switch is confirmed, and stays put if it is cancelled.
+            PillPicker(
+                label: String(localized: "Mode"),
+                selection: Binding(get: { model.mode }, set: { model.requestMode($0) }),
+                options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) }
+            )
             .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
     }

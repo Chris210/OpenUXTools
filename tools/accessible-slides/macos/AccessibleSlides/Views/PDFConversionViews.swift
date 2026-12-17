@@ -53,9 +53,12 @@ struct PDFConversionOffer: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     HStack(spacing: OUX.space3) {
-                        Button("Convert PDF Anyway") { model.convertPDF() }
-                            .controlSize(.large)
-                            .disabled(model.isBusy)
+                        // Button to progress: shows "Converting…" while LibreOffice works.
+                        Button { model.convertPDF() } label: {
+                            WorkingLabel(title: String(localized: "Convert PDF Anyway"), workingTitle: String(localized: "Converting…"), isWorking: model.isBusy)
+                        }
+                        .controlSize(.large)
+                        .allowsHitTesting(!model.isBusy)
                         if !hasLibreOffice {
                             Link("Get LibreOffice", destination: OfficeConverter.downloadPage)
                         }

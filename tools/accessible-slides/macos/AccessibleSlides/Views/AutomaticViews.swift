@@ -170,11 +170,15 @@ private struct AutomaticReadyView: View {
                 Spacer()
                 Button("Start Again") { model.closeFile() }
                     .controlSize(.large)
-                Button("Save Accessible Copy") { Task { await model.export() } }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(model.isBusy)
+                // Button to progress: shows "Saving…" while the copy is made.
+                Button { Task { await model.export() } } label: {
+                    WorkingLabel(title: String(localized: "Save Accessible Copy"), workingTitle: String(localized: "Saving…"), isWorking: model.isExporting)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+                .disabled(model.isBusy && !model.isExporting)
+                .allowsHitTesting(!model.isExporting)
             }
             }
             .frame(maxWidth: .infinity)
@@ -223,6 +227,7 @@ private struct AutomaticFixSheet: View {
                         Text("Slide \(key) title").ouxFont(.body, weight: .semibold)
                         TextField("Title for slide \(key)", text: title).textFieldStyle(.roundedBorder)
                         Toggle("Mark title as checked", isOn: Binding(get: { titles[key]?.reviewed == true }, set: { titles[key]?.reviewed = $0 }))
+                            .toggleStyle(.squashCheckbox)
                             .disabled(title.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         Divider()
                     }
@@ -270,8 +275,10 @@ private struct AutomaticFixSheet: View {
                 Toggle("Decorative image (screen readers skip it)", isOn: Binding(get: { value.wrappedValue.decorative }, set: { flag in
                     value.wrappedValue = AltTextDecision(text: value.wrappedValue.text, decorative: flag, reviewed: flag)
                 }))
+                .toggleStyle(.squashCheckbox)
                 if !value.wrappedValue.decorative && !value.wrappedValue.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Toggle("Mark alt text as checked", isOn: value.reviewed)
+                        .toggleStyle(.squashCheckbox)
                 }
             }
         }

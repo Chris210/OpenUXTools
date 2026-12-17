@@ -149,13 +149,22 @@ struct PreviewView: View {
             if isAfter, model.previewParts > 1 {
                 SplitSlideParts()
             }
-            QuickLookView(url: url)
-                .aspectRatio(slideAspect, contentMode: .fit)
-                // One slide on its own stays a comfortable size.
-                .frame(maxHeight: 560)
-                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
-                .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
-                .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
+            // Skeleton handoff: a placeholder slide until the first copy of
+            // the slide is ready, then the slide fades in over it. If making
+            // the copy failed, the error shows instead and the box is empty.
+            SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
+                QuickLookView(url: url)
+            } placeholder: {
+                SlideSkeleton()
+            }
+            .aspectRatio(slideAspect, contentMode: .fit)
+            // One slide on its own stays a comfortable size.
+            .frame(maxHeight: 560)
+            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
+            .accessibilityLabel(url == nil
+                ? String(localized: "Preparing the preview…")
+                : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
         }
     }
 }
@@ -171,15 +180,14 @@ private struct SplitSlideParts: View {
                 .ouxFont(.small)
                 .foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
-            Picker("Part", selection: Binding(
-                get: { model.previewPart },
-                set: { part in Task { await model.showSlide(model.previewSlide, part: part) } }
-            )) {
-                ForEach(1...model.previewParts, id: \.self) { part in
-                    Text("Part \(part)").tag(part)
-                }
-            }
-            .pickerStyle(.segmented)
+            PillPicker(
+                label: String(localized: "Part"),
+                selection: Binding(
+                    get: { model.previewPart },
+                    set: { part in Task { await model.showSlide(model.previewSlide, part: part) } }
+                ),
+                options: (1...model.previewParts).map { .init(value: $0, title: String(localized: "Part \($0)")) }
+            )
             .fixedSize()
         }
     }
@@ -258,6 +266,7 @@ private struct CheckedToggle: View {
             Label(isChecked ? "Checked" : "Mark as Checked", systemImage: isChecked ? "checkmark.circle.fill" : "circle")
         }
         .toggleStyle(.button)
+        .squashOnChange(of: isChecked)
         .disabled(!isChecked && !canCheck)
         // Visible label starts the accessible name (SC 2.5.3).
         .accessibilityLabel("\(isChecked ? String(localized: "Checked") : String(localized: "Mark as Checked")), \(what)")
@@ -333,6 +342,7 @@ private struct AltTextEditor: View {
                     .onChange(of: decision.wrappedValue.text) { _, _ in model.altText[image.key]?.reviewed = false }
                 Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
+                    .toggleStyle(.squashCheckbox)
                 HStack {
                     Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
                     Spacer()
@@ -439,13 +449,24 @@ private struct ChangesList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
             GroupHeading(title: String(localized: "Changes (\(items.count))"))
-            if items.isEmpty {
-                Text(model.isBusy ? "Preparing the preview…" : "No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
-            } else {
+            // Skeleton handoff: placeholder rows while the preview is made,
+            // then the real list fades in.
+            SkeletonHandoff(isLoading: items.isEmpty && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
+                if items.isEmpty {
+                    Text("No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+                } else {
+                    Card {
+                        ForEach(items) { item in
+                            ChangeRow(item: item)
+                            if item.id != items.last?.id { Divider() }
+                        }
+                    }
+                }
+            } placeholder: {
                 Card {
-                    ForEach(items) { item in
-                        ChangeRow(item: item)
-                        if item.id != items.last?.id { Divider() }
+                    ForEach(0..<3, id: \.self) { index in
+                        SkeletonRow()
+                        if index < 2 { Divider() }
                     }
                 }
             }
@@ -539,7 +560,13 @@ struct ExportView: View {
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: String(localized: "Automatic checks cannot prove that a presentation is fully accessible. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
-            StepActions(nextTitle: String(localized: "Export Accessible Copy"), nextDisabled: model.isBusy || model.preview == nil, back: { model.back() }) {
+            StepActions(
+                nextTitle: String(localized: "Export Accessible Copy"),
+                nextDisabled: (model.isBusy && !model.isExporting) || model.preview == nil,
+                isWorking: model.isExporting,
+                workingTitle: String(localized: "Exporting…"),
+                back: { model.back() }
+            ) {
                 Task { await model.export() }
             }
         }
@@ -566,7 +593,9 @@ struct ExportView: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Include"))
                 Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
+                    .toggleStyle(.squashCheckbox)
                 Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
+                    .toggleStyle(.squashCheckbox)
             }
             .ouxFont(.body)
             CopyNameField()

@@ -148,14 +148,16 @@ struct IssueSummaryView: View {
 private struct ReviewView: View {
     @Environment(AppModel.self) private var model
     @State private var filter = "all"
+    @State private var query = ""
     let groups: [IssueGroup]
 
     private var filtered: [IssueGroup] {
-        switch filter {
+        let shown: [IssueGroup] = switch filter {
         case "wcag": groups.filter { $0.check.standard == .wcag }
         case "nd": groups.filter { $0.check.standard == .neurodivergent }
         default: groups
         }
+        return shown.filter { $0.check.matches(query) }
     }
 
     var body: some View {
@@ -168,17 +170,22 @@ private struct ReviewView: View {
                 if !groups.isEmpty { summary }
                 HStack(spacing: OUX.space3) {
                     Text("Show").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-                    Picker("Show", selection: $filter) {
-                        Text("All (\(groups.count))").tag("all")
-                        Text("Accessibility (\(groups.filter { $0.check.standard == .wcag }.count))").tag("wcag")
-                        Text("Neurodivergent (\(groups.filter { $0.check.standard == .neurodivergent }.count))").tag("nd")
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    .frame(maxWidth: .infinity)
+                    PillPicker(
+                        label: String(localized: "Show"),
+                        selection: $filter,
+                        options: [
+                            .init(value: "all", title: String(localized: "All (\(groups.count))")),
+                            .init(value: "wcag", title: String(localized: "Accessibility (\(groups.filter { $0.check.standard == .wcag }.count))")),
+                            .init(value: "nd", title: String(localized: "Neurodivergent (\(groups.filter { $0.check.standard == .neurodivergent }.count))")),
+                        ]
+                    )
+                    Spacer(minLength: OUX.space3)
+                    ExpandingSearchField(text: $query, prompt: String(localized: "Find an issue"))
                 }
                 if groups.isEmpty {
                     Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the deck is fully accessible, so still check it with a screen reader."))
+                } else if filtered.isEmpty && !query.isEmpty {
+                    Text("No issues match “\(query)”.").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }
                 ForEach(catalogue.groups, id: \.name) { group in
                     let rows = filtered.filter { $0.check.group == group.name }

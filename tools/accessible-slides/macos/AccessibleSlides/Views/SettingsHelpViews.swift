@@ -170,6 +170,8 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        // Every switch in Settings, saved profiles included, squashes when pressed.
+        .toggleStyle(.squashSwitch())
         .frame(width: 520)
         .padding(.vertical)
     }
