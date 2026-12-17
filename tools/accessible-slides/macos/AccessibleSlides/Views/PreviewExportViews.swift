@@ -58,7 +58,6 @@ struct QuickLookView: NSViewRepresentable {
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var layout = "side"
     @State private var hasTrackpad = false
     /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
     /// so each preview box is exactly the height of its slide.
@@ -73,24 +72,15 @@ struct PreviewView: View {
                     intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
                 ConvertedFromPDFNote()
-                HStack(spacing: OUX.space5) {
-                    Picker("Layout", selection: $layout) {
-                        Text("Before").tag("before")
-                        Text("After").tag("after")
-                        Text("Side by Side").tag("side")
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    .fixedSize()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .id("slides")
+                // Before and After always sit side by side (Chris, 2026-12-17:
+                // no Before / After / Side by Side switch in step 3).
                 SlideNavigator()
                     .frame(maxWidth: .infinity)
+                    .id("slides")
 
                 HStack(spacing: OUX.space4) {
-                    if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
-                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true) }
+                    pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
+                    pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // Two-finger swipe left or right on the trackpad changes slide,
@@ -752,9 +742,9 @@ struct SavedSheet: View {
                 Button("Done") {
                     dismiss()
                     model.saved = nil
-                    // Automatic is one pass: once the copy is saved, go back
-                    // to the start page, ready for the next deck.
-                    if model.mode == .automatic { model.closeFile() }
+                    // Once the copy is saved, go back to the start page, ready
+                    // for the next deck, in both Automatic and Review Each Change.
+                    model.closeFile()
                 }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
