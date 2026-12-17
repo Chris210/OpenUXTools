@@ -623,7 +623,10 @@ final class AppModel {
         guard step.rawValue <= furthestStep.rawValue + 1 else { return }
         self.step = step
         furthestStep = max(furthestStep, step)
-        if step == .preview || step == .export { Task { await buildPreview() } }
+        // The fixes are applied once, on the way into Preview. Moving on to
+        // Export, or back and forth, reuses that copy unless a choice has
+        // changed since (Chris, 17 December 2026: fewer waits between steps).
+        if step == .preview || step == .export { Task { await ensurePreview() } }
     }
 
     func next() {
@@ -796,6 +799,33 @@ final class AppModel {
         }
     }
 
+    /// What the preview on hand was made from (see `buildFingerprint`).
+    @ObservationIgnored private var builtFingerprint: String?
+
+    /// Everything the engine is given to make the copy, as one string: the
+    /// choices (with lists sorted, so order never matters), the copy's name,
+    /// today's date, the PDF flag and which file is open. Only the time
+    /// stamped on slide comments is left out, as it changes every second.
+    private var buildFingerprint: String? {
+        var choices = options
+        choices.commentDate = nil
+        choices.excluded.sort()
+        choices.reviewed.sort()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let data = try? encoder.encode(choices), let json = String(data: data, encoding: .utf8) else { return nil }
+        return [json, pptxName, Self.today, convertedFromPDF ? "pdf" : "", "\(fileGeneration)"].joined(separator: "|")
+    }
+
+    /// Makes the accessible copy only if the one on hand was made from
+    /// different choices. The preview and the export are then the very same
+    /// bytes, so the preview always matches what is saved.
+    @discardableResult
+    func ensurePreview() async -> Bool {
+        if preview != nil, afterData != nil, let built = builtFingerprint, built == buildFingerprint { return true }
+        return await buildPreview()
+    }
+
     /// Makes the accessible copy with the current choices. Returns false if
     /// it failed (the error is shown) or a newer request replaced it.
     @discardableResult
@@ -805,6 +835,7 @@ final class AppModel {
         defer { endBusy() }
         previewRequest += 1
         let request = previewRequest
+        let fingerprint = buildFingerprint
         let generation = fileGeneration
         do {
             let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, convertedFrom: convertedFromPDF ? "pdf" : nil, progress: progressHandler())
@@ -821,6 +852,7 @@ final class AppModel {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try data.write(to: url)
             preview = result
+            builtFingerprint = fingerprint
             afterData = data
             let oldVersion = afterVersion
             afterVersion = UUID().uuidString
@@ -991,7 +1023,8 @@ final class AppModel {
         defer { isExporting = false }
         var destination = folder.appendingPathComponent(name)
         let generation = fileGeneration
-        guard await buildPreview(), generation == fileGeneration,
+        // Reuses the preview's copy when nothing has changed since it was made.
+        guard await ensurePreview(), generation == fileGeneration,
               let preview, let data = preview.fileData else { return }
         do {
             if destination.standardizedFileURL == fileURL.standardizedFileURL {

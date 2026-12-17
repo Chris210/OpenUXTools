@@ -162,15 +162,27 @@ struct PreviewView: View {
             // Skeleton handoff: a placeholder slide until the first copy of
             // the slide is ready, then the slide fades in over it. If making
             // the copy failed, the error shows instead and the box is empty.
-            SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
-                QuickLookView(url: url)
-            } placeholder: {
-                SlideSkeleton()
-            }
-            .aspectRatio(slideAspect, contentMode: .fit)
-            // One slide on its own stays a comfortable size.
-            .frame(maxHeight: 560)
-            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            //
+            // The box's shape comes from an empty, fully flexible view given
+            // the slide's aspect ratio, and the slide is laid over it at
+            // exactly that size. Before (17 December 2026), the ratio was set
+            // on the Quick Look view itself, which ignores it and asks for as
+            // much height as it can get, so the box grew to the 560 pt cap
+            // and the slide floated in the middle of it.
+            Color.clear
+                .aspectRatio(slideAspect, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+                .overlay {
+                    SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
+                        QuickLookView(url: url)
+                    } placeholder: {
+                        SlideSkeleton()
+                    }
+                }
+                // One slide on its own stays a comfortable size: at most
+                // 560 pt tall, narrowing to keep the slide's shape.
+                .frame(maxWidth: 560 * slideAspect)
+                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
             // The slides are what the app is about, so they sit just above
             // the page like sheets of paper: a soft, short shadow.
