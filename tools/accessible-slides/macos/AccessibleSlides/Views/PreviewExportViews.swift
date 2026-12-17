@@ -211,6 +211,9 @@ private struct SlideNavigator: View {
             Text("Slide \(model.previewSlide) of \(model.slideCount)")
                 .ouxFont(.body, weight: .semibold)
                 .monospacedDigit()
+                // The number rolls to the next one, as counters do in macOS 27.
+                .contentTransition(.numericText(value: Double(model.previewSlide)))
+                .animation(OUXMotion.handoff, value: model.previewSlide)
                 .frame(minWidth: 110)
                 .accessibilityAddTraits(.updatesFrequently)
 
@@ -225,6 +228,29 @@ private struct SlideNavigator: View {
             .help("Next slide (⌘])")
         }
         .controlSize(.large)
+        // macOS 26 and later: one floating Liquid Glass capsule holding both
+        // buttons and the slide number, like the playback controls in
+        // QuickTime and Photos. Solid on earlier systems and with Reduce
+        // Transparency (see Glass.swift).
+        .modifier(GlassNavigator())
+    }
+}
+
+/// The slide navigator's glass capsule. On macOS 26 and later the buttons are
+/// borderless inside one glass shape; elsewhere they keep their usual style.
+private struct GlassNavigator: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        if OUXGlassAvailability.isAvailable && !reduceTransparency {
+            content
+                .buttonStyle(.borderless)
+                .padding(.horizontal, OUX.space4)
+                .frame(minHeight: OUX.targetMinimum)
+                .ouxGlass(Capsule(), interactive: true)
+        } else {
+            content
+        }
     }
 }
 
@@ -449,6 +475,8 @@ private struct ChangesList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
             GroupHeading(title: String(localized: "Changes (\(items.count))"))
+                .contentTransition(.numericText(value: Double(items.count)))
+                .animation(OUXMotion.handoff, value: items.count)
             // Skeleton handoff: placeholder rows while the preview is made,
             // then the real list fades in.
             SkeletonHandoff(isLoading: items.isEmpty && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
@@ -621,6 +649,8 @@ struct ExportView: View {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .foregroundStyle(selected ? OUX.accentText : OUX.textMuted)
+                    .contentTransition(.symbolEffect(.replace))
+                    .animation(OUXMotion.handoff, value: selected)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(format.label).ouxFont(.body, weight: .semibold)
@@ -632,7 +662,7 @@ struct ExportView: View {
             .padding(OUX.space4)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(HoverRowStyle())
         .disabled(!available)
         // Fading lowers contrast, so with Increase Contrast an unavailable
         // format is not faded; its "Needs …" line already says why.
@@ -676,6 +706,9 @@ struct ExportView: View {
             Text(label).ouxFont(.body)
             Spacer()
             Text("\(value)").ouxFont(.body, weight: .bold)
+                .monospacedDigit()
+                .contentTransition(.numericText(value: Double(value)))
+                .animation(OUXMotion.handoff, value: value)
         }
         .accessibilityElement(children: .combine)
     }
@@ -747,10 +780,7 @@ struct SavedSheet: View {
 
     var body: some View {
         VStack(spacing: OUX.space4) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(OUX.success)
-                .accessibilityHidden(true)
+            SavedTick()
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
             Text(saved.file.path(percentEncoded: false))
                 .ouxFont(.small).textSelection(.enabled)
@@ -808,6 +838,40 @@ struct SavedSheet: View {
                 openFailureMessage = String(localized: "\(name) could not be opened. It may have been moved or renamed. Use Show in Finder to find it.")
                 openFailed = true
             }
+        }
+    }
+}
+
+/// The tick on the saved sheet. macOS 26 and later draw it on, stroke by
+/// stroke, with SF Symbols' Draw On effect as the sheet opens; earlier
+/// systems give it one bounce. With Reduce Motion it is simply there.
+private struct SavedTick: View {
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            if shown || reduceMotion {
+                tick
+            }
+        }
+        .frame(width: 52, height: 52)
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.smooth(duration: 0.6)) { shown = true }
+        }
+    }
+
+    @ViewBuilder
+    private var tick: some View {
+        let image = Image(systemName: "checkmark.circle.fill")
+            .font(.system(size: 44))
+            .foregroundStyle(OUX.success)
+        if #available(macOS 26.0, *) {
+            image.transition(.symbolEffect(.drawOn))
+        } else {
+            image.transition(.symbolEffect(.appear.byLayer))
         }
     }
 }

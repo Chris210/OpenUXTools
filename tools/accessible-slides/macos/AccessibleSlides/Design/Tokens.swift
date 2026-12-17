@@ -54,9 +54,12 @@ enum OUX {
 
     // MARK: Shape and interaction
 
+    // macOS 26 and later draw rounder windows, controls and grouped boxes
+    // (Liquid Glass), so the app's corners follow them there; earlier
+    // systems keep the old, tighter corners so nothing looks out of place.
     static let radiusSmall: CGFloat = 4
-    static let radiusMedium: CGFloat = 8
-    static let radiusLarge: CGFloat = 12
+    static var radiusMedium: CGFloat { if #available(macOS 26.0, *) { 12 } else { 8 } }
+    static var radiusLarge: CGFloat { if #available(macOS 26.0, *) { 18 } else { 12 } }
     /// Controls are at least 44 × 44 pt (WCAG 2.2 SC 2.5.8 asks for 24 × 24).
     static let targetMinimum: CGFloat = 44
     /// About 60–70 characters at body size (BDA, 2023).

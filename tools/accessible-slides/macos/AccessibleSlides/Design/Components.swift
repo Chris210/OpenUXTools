@@ -81,6 +81,10 @@ struct Badge: View {
         Label(kind.label, systemImage: kind.symbol)
             .ouxFont(.small, weight: .bold)
             .foregroundStyle(kind.colour)
+            // A change of state (such as Needs your review → Done) swaps the
+            // symbol with the system's replace effect rather than a cut.
+            .contentTransition(.symbolEffect(.replace))
+            .animation(OUXMotion.handoff, value: kind)
             .padding(.horizontal, OUX.space3)
             .padding(.vertical, OUX.space1)
             .overlay {
@@ -127,6 +131,7 @@ struct DisclosureHeader: View {
                 // The symbol is swapped, not rotated, so it never points up.
                 Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
                     .font(.system(size: 13, weight: .semibold))
+                    .contentTransition(.symbolEffect(.replace.downUp))
                     .foregroundStyle(.secondary)
                     .frame(width: 16)
                     .accessibilityHidden(true)
@@ -279,39 +284,65 @@ struct StepActionsKey: PreferenceKey {
 }
 
 /// Back and the primary action, 12 pt apart at the trailing edge. Primary last.
+/// When `floating` (the pinned bar on macOS 26 and later) they are Liquid
+/// Glass buttons in one glass group, so Back melts in and out of the bar as
+/// steps gain or lose it; see Glass.swift for the solid fallbacks.
 struct StepActionButtons: View {
     let spec: StepActionsSpec
+    var floating = false
 
     var body: some View {
-        HStack(spacing: OUX.space3) {
-            Spacer()
-            if let backTitle = spec.backTitle, let back = spec.back {
-                // No Esc shortcut: on the Mac, Esc cancels or closes; it
-                // does not go back a page (HIG, Keyboards). Tab reaches it.
-                Button(backTitle, action: back)
-                    .controlSize(.large)
+        OUXGlassGroup(spacing: OUX.space3) {
+            HStack(spacing: OUX.space3) {
+                Spacer()
+                if let backTitle = spec.backTitle, let back = spec.back {
+                    // No Esc shortcut: on the Mac, Esc cancels or closes; it
+                    // does not go back a page (HIG, Keyboards). Tab reaches it.
+                    Button(backTitle, action: back)
+                        .controlSize(.large)
+                        .modifier(FloatingIf(floating: floating, prominent: false))
+                        .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .trailing)))
+                }
+                Button(action: spec.next) {
+                    WorkingLabel(title: spec.nextTitle, workingTitle: spec.workingTitle ?? spec.nextTitle, isWorking: spec.isWorking)
+                }
+                .modifier(FloatingIf(floating: floating, prominent: true))
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+                .disabled(spec.nextDisabled)
+                // While working the button keeps its colour, so the progress
+                // inside it stays readable; a second click does nothing.
+                .allowsHitTesting(!spec.isWorking)
             }
-            Button(action: spec.next) {
-                WorkingLabel(title: spec.nextTitle, workingTitle: spec.workingTitle ?? spec.nextTitle, isWorking: spec.isWorking)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .keyboardShortcut(.defaultAction)
-            .disabled(spec.nextDisabled)
-            // While working the button keeps its colour, so the progress
-            // inside it stays readable; a second click does nothing.
-            .allowsHitTesting(!spec.isWorking)
+            .animation(OUXMotion.glide, value: spec.backTitle)
+        }
+    }
+}
+
+/// Glass buttons in the floating bar; the usual bordered buttons elsewhere.
+private struct FloatingIf: ViewModifier {
+    let floating: Bool
+    let prominent: Bool
+
+    func body(content: Content) -> some View {
+        if floating {
+            content.ouxFloatingButton(prominent: prominent)
+        } else if prominent {
+            content.buttonStyle(.borderedProminent)
+        } else {
+            content
         }
     }
 }
 
 extension View {
     /// macOS 26 and later: pins the current step's Back and primary buttons in
-    /// a bar at the bottom of the scroll view, with a hard scroll edge (an
-    /// opaque backing and a crisp line, not a blur), so the buttons stay
-    /// legible with Reduce Transparency on or off. safeAreaBar also insets the
-    /// scroll content, so a focused row is never hidden behind the bar (WCAG
-    /// 2.2 SC 2.4.11). Earlier systems keep the buttons at the end of the page.
+    /// a bar at the bottom of the scroll view. The buttons are Liquid Glass and
+    /// float over the page, which fades softly beneath them (a soft scroll
+    /// edge). With Reduce Transparency the bar is solid with a hard edge and
+    /// the buttons are solid too. safeAreaBar also insets the scroll content,
+    /// so a focused row is never hidden behind the bar (WCAG 2.2 SC 2.4.11).
+    /// Earlier systems keep the buttons at the end of the page.
     @ViewBuilder
     func pinnedStepActions() -> some View {
         if #available(macOS 26.0, *) {
@@ -331,14 +362,14 @@ private struct PinnedStepActions: ViewModifier {
             .onPreferenceChange(StepActionsKey.self) { spec = $0 }
             .safeAreaBar(edge: .bottom) {
                 if let spec {
-                    StepActionButtons(spec: spec)
+                    StepActionButtons(spec: spec, floating: true)
                         .padding(.horizontal, OUX.space6)
                         .padding(.vertical, OUX.space3)
                         // Reduce Transparency: a solid bar, never see-through.
                         .solidWithReduceTransparency()
                 }
             }
-            .scrollEdgeEffectStyle(.hard, for: .bottom)
+            .ouxScrollEdges([.top, .bottom])
     }
 }
 
@@ -353,6 +384,7 @@ struct DropZone: View {
     @State private var isTargeted = false
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The dashed edge. While a file is held over the box the edge turns to
     /// the accent colour; with Differentiate Without Colour it also turns
@@ -368,8 +400,15 @@ struct DropZone: View {
         Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
             .font(.system(size: compact ? 20 : 26, weight: .medium))
             .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
+            // The arrow hops when a file is held over the box (once, not a loop).
+            .symbolEffect(.bounce, value: isTargeted)
             .frame(width: compact ? 48 : 72, height: compact ? 48 : 72)
-            .background(Circle().fill(OUX.surfaceSunken))
+            // A glass lens on macOS 26 and later that swells a little while a
+            // file is held over the box; a solid circle before that and with
+            // Reduce Transparency.
+            .ouxGlass(Circle(), tint: isTargeted ? Color.accentColor.opacity(0.18) : nil, solidFill: OUX.surfaceSunken, solidEdge: .clear)
+            .scaleEffect(isTargeted && !reduceMotion ? 1.08 : 1)
+            .animation(reduceMotion ? nil : OUXMotion.glide, value: isTargeted)
             .accessibilityHidden(true)
     }
 

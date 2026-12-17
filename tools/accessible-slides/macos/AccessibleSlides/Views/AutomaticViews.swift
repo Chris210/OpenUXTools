@@ -7,13 +7,33 @@ import SwiftUI
 struct AutomaticScreens: View {
     @Environment(AppModel.self) private var model
 
-    var body: some View {
+    /// Which screen is showing, ignoring progress within the working screen,
+    /// so only a move to a different screen animates.
+    private var screen: Int {
         switch model.automaticStage {
-        case .upload: AutomaticUploadView()
-        case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
-        case .ready: AutomaticReadyView()
+        case .upload: 0
+        case .working: 1
+        case .ready: 2
         }
     }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Group {
+                switch model.automaticStage {
+                case .upload: AutomaticUploadView()
+                case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
+                case .ready: AutomaticReadyView()
+                }
+            }
+            .id(screen)
+            // Each screen arrives as the next page does in Review Each Change.
+            .transition(.page(forward: true, layoutDirection: layoutDirection))
+        }
+        .animation(OUXMotion.page, value: screen)
+    }
+
+    @Environment(\.layoutDirection) private var layoutDirection
 }
 
 private struct AutomaticUploadView: View {
@@ -61,8 +81,11 @@ private struct AutomaticWorkingView: View {
             // A determinate bar with text, never motion alone.
             ProgressView(value: Double(step - 1), total: Double(stages.count)) {
                 Text("Stage \(step) of \(stages.count): \(detail)").ouxFont(.body, weight: .semibold)
+                    .contentTransition(.numericText(value: Double(step)))
             }
             .frame(maxWidth: .infinity)
+            // The bar fills smoothly to each new stage.
+            .animation(OUXMotion.glide, value: step)
             Card {
                 ForEach(stages.indices, id: \.self) { index in
                     let number = index + 1
@@ -166,19 +189,19 @@ private struct AutomaticReadyView: View {
                     text: autoAltCount + autoTitleCount > 0
                         ? String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Alt text and titles you have not checked are marked for review in the file. Check them here or in the saved copy before sharing.")
                         : String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
-            HStack(spacing: OUX.space3) {
-                Spacer()
-                Button("Start Again") { model.closeFile() }
-                    .controlSize(.large)
-                // Button to progress: shows "Saving…" while the copy is made.
-                Button { Task { await model.export() } } label: {
-                    WorkingLabel(title: String(localized: "Save Accessible Copy"), workingTitle: String(localized: "Saving…"), isWorking: model.isExporting)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .keyboardShortcut(.defaultAction)
-                .disabled(model.isBusy && !model.isExporting)
-                .allowsHitTesting(!model.isExporting)
+            // Start Again and Save sit in the same pinned bar as Back and
+            // Continue in Review Each Change: floating Liquid Glass buttons
+            // on macOS 26 and later, the end of the page before that.
+            // Button to progress: Save shows "Saving…" while the copy is made.
+            StepActions(
+                backTitle: String(localized: "Start Again"),
+                nextTitle: String(localized: "Save Accessible Copy"),
+                nextDisabled: model.isBusy && !model.isExporting,
+                isWorking: model.isExporting,
+                workingTitle: String(localized: "Saving…"),
+                back: { model.closeFile() }
+            ) {
+                Task { await model.export() }
             }
             }
             .frame(maxWidth: .infinity)

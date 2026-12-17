@@ -30,12 +30,19 @@ struct RootView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     Color.clear.frame(height: 0).id(Self.top)
-                    Group {
-                        switch model.mode {
-                        case .pro: ProScreens()
-                        case .automatic: AutomaticScreens()
+                    ZStack(alignment: .topLeading) {
+                        Group {
+                            switch model.mode {
+                            case .pro: ProScreens()
+                            case .automatic: AutomaticScreens()
+                            }
                         }
+                        .id(model.mode)
+                        // A mode switch dissolves one screen into the other
+                        // with a brief blur, rather than a cut.
+                        .transition(.blurReplace)
                     }
+                    .animation(OUXMotion.page, value: model.mode)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
                     .frame(maxWidth: 1200, alignment: .leading)
@@ -62,13 +69,17 @@ struct RootView: View {
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
-                if model.isBusy {
-                    if model.mode == .pro, let done = model.conversionProgress {
-                        ConversionProgress(done: done, detail: model.slideProgress)
-                    } else {
-                        ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                OUXGlassGroup {
+                    if model.isBusy {
+                        if model.mode == .pro, let done = model.conversionProgress {
+                            ConversionProgress(done: done, detail: model.slideProgress)
+                                .transition(.originAware(.top))
+                        } else {
+                            ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                        }
                     }
                 }
+                .animation(OUXMotion.glide, value: model.isBusy)
             }
         }
         // Measures the window width, to spot split screen.
@@ -133,7 +144,8 @@ struct ModeSwitch: View {
             PillPicker(
                 label: String(localized: "Mode"),
                 selection: Binding(get: { model.mode }, set: { model.requestMode($0) }),
-                options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) }
+                options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) },
+                inToolbar: true
             )
             .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
@@ -143,6 +155,8 @@ struct ModeSwitch: View {
 struct Sidebar: View {
     @Environment(AppModel.self) private var model
     @State private var showPrivacy = false
+    /// The current-step highlight is one shape that glides from step to step.
+    @Namespace private var highlight
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -150,7 +164,7 @@ struct Sidebar: View {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(ProStep.allCases) { step in
-                    StepRow(step: step)
+                    StepRow(step: step, highlight: highlight)
                 }
             }
 
@@ -180,15 +194,17 @@ struct Sidebar: View {
         }
         .padding([.horizontal, .bottom], OUX.space3)
         .padding(.top, model.mode == .pro ? 2 : OUX.space3)
+        .animation(OUXMotion.glide, value: model.step)
     }
 }
 
 private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
+    let highlight: Namespace.ID
 
     var body: some View {
-        WindowActive { active in StepRowContent(step: step, windowActive: active) }
+        WindowActive { active in StepRowContent(step: step, windowActive: active, highlight: highlight) }
     }
 }
 
@@ -199,6 +215,7 @@ private struct StepRowContent: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
     let windowActive: Bool
+    let highlight: Namespace.ID
     @Environment(\.ouxTextScale) private var textScale
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
 
@@ -233,6 +250,7 @@ private struct StepRowContent: View {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12 * textScale, weight: .bold))
                             .foregroundStyle(Color.white)
+                            .transition(.symbolEffect(.appear))
                     } else {
                         Text("\(step.rawValue + 1)")
                             .ouxFont(.small, weight: .bold)
@@ -252,16 +270,20 @@ private struct StepRowContent: View {
             }
             .padding(.horizontal, OUX.space2)
             .frame(minHeight: OUX.targetMinimum)
-            .background(
-                RoundedRectangle(cornerRadius: OUX.radiusMedium)
-                    .fill(step == model.step ? (windowActive ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.inactiveHighlight)) : AnyShapeStyle(Color.clear))
-            )
-            // Increase Contrast: the pale highlight gains a solid edge.
-            .contrastOutline(
-                RoundedRectangle(cornerRadius: OUX.radiusMedium),
-                colour: windowActive ? OUX.accentText : OUX.border,
-                when: step == model.step
-            )
+            .background {
+                if step == model.step {
+                    // One highlight for the whole list: it glides to the new
+                    // step when the step changes (matched geometry).
+                    RoundedRectangle(cornerRadius: OUX.radiusMedium)
+                        .fill(windowActive ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.inactiveHighlight))
+                        // Increase Contrast: the pale highlight gains a solid edge.
+                        .contrastOutline(
+                            RoundedRectangle(cornerRadius: OUX.radiusMedium),
+                            colour: windowActive ? OUX.accentText : OUX.border
+                        )
+                        .matchedGeometryEffect(id: "current-step", in: highlight)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -323,14 +345,37 @@ struct ConversionProgress: View {
                 }
             }
         }
-        .padding(.horizontal, OUX.space4)
-        .padding(.vertical, OUX.space2)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(OUX.background.opacity(0.96))
-        .overlay(alignment: .bottom) { Rectangle().fill(OUX.borderSubtle).frame(height: 1) }
+        .modifier(ProgressChrome())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Converting the deck"))
         .accessibilityValue(Text("\(percent)% complete") + Text(detail.map { ", " + $0 } ?? ""))
         .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+
+/// Where the conversion status sits. macOS 26 and later: a floating Liquid
+/// Glass panel just under the toolbar, which the page scrolls beneath.
+/// Earlier systems and Reduce Transparency: the solid full-width bar with a
+/// rule below it, as before.
+private struct ProgressChrome: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        if OUXGlassAvailability.isAvailable && !reduceTransparency {
+            content
+                .padding(.horizontal, OUX.space4)
+                .padding(.vertical, OUX.space3)
+                .frame(maxWidth: 560, alignment: .leading)
+                .ouxGlass(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+                .padding(.horizontal, OUX.space6)
+                .padding(.top, OUX.space2)
+        } else {
+            content
+                .padding(.horizontal, OUX.space4)
+                .padding(.vertical, OUX.space2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(OUX.background.opacity(0.96))
+                .overlay(alignment: .bottom) { Rectangle().fill(OUX.borderSubtle).frame(height: 1) }
+        }
     }
 }
