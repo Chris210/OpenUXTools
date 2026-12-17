@@ -6,3 +6,4 @@ dist/
 # Rust / Tauri build output
 target/
 **/src-tauri/gen/
+__pycache__/
