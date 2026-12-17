@@ -10,6 +10,7 @@ import UniformTypeIdentifiers
 struct ChooseFixesView: View {
     @Environment(AppModel.self) private var model
     @State private var tab: Standard = .wcag
+    @State private var query = ""
 
     var body: some View {
         if let catalogue = model.catalogue {
@@ -23,13 +24,22 @@ struct ChooseFixesView: View {
                 ConvertedFromPDFNote()
                 IssueSummaryView()
                 ProfileBox()
-                Picker("Standard", selection: $tab) {
-                    Text("Accessibility (\(catalogue.checks.filter { $0.standard == .wcag }.count))").tag(Standard.wcag)
-                    Text("Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))").tag(Standard.neurodivergent)
+                HStack(spacing: OUX.space3) {
+                    PillPicker(
+                        label: String(localized: "Standard"),
+                        selection: $tab,
+                        options: [
+                            .init(value: .wcag, title: String(localized: "Accessibility (\(catalogue.checks.filter { $0.standard == .wcag }.count))")),
+                            .init(value: .neurodivergent, title: String(localized: "Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))")),
+                        ]
+                    )
+                    Spacer(minLength: OUX.space3)
+                    // Search expand: finds a fix by name, description or reference.
+                    ExpandingSearchField(text: $query, prompt: String(localized: "Find a fix"))
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
+                if !query.isEmpty, !checks.contains(where: { $0.matches(query) }) {
+                    noMatches(catalogue: catalogue)
+                }
 
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: OUX.space6) {
@@ -49,18 +59,50 @@ struct ChooseFixesView: View {
     private func settingsList(catalogue: Catalogue) -> some View {
         VStack(alignment: .leading, spacing: OUX.space6) {
             ForEach(catalogue.groups.filter { $0.standard == tab }, id: \.name) { group in
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
-                    Card {
-                        let rows = catalogue.checks.filter { $0.group == group.name }
-                        ForEach(rows) { check in
-                            SettingRow(check: check)
-                            if check.id != rows.last?.id { Divider() }
+                let rows = catalogue.checks.filter { $0.group == group.name && $0.matches(query) }
+                if !rows.isEmpty {
+                    VStack(alignment: .leading, spacing: OUX.space3) {
+                        GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
+                        Card {
+                            ForEach(rows) { check in
+                                SettingRow(check: check)
+                                if check.id != rows.last?.id { Divider() }
+                            }
                         }
                     }
                 }
             }
         }
+    }
+
+    /// Nothing on this tab matches the search. If the other tab has matches,
+    /// a button goes there.
+    @ViewBuilder
+    private func noMatches(catalogue: Catalogue) -> some View {
+        let other: Standard = tab == .wcag ? .neurodivergent : .wcag
+        let elsewhere = catalogue.checks.contains { $0.standard == other && $0.matches(query) }
+        HStack(spacing: OUX.space3) {
+            Text("No fixes on this tab match “\(query)”.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+            if elsewhere {
+                Button(other == .wcag
+                       ? String(localized: "Show Matches on the Accessibility Tab")
+                       : String(localized: "Show Matches on the Neurodivergent-friendly Tab")) {
+                    tab = other
+                }
+            }
+        }
+    }
+}
+
+extension CheckDefinition {
+    /// True when every search word appears in the fix's name, description,
+    /// reference or group, ignoring case and accents. An empty search
+    /// matches every fix.
+    func matches(_ query: String) -> Bool {
+        let words = query.split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return true }
+        let text = [displayTitle, displayDescription, reference, group.regionalSpelling].joined(separator: " ")
+        return words.allSatisfy { text.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 }
 
@@ -77,8 +119,7 @@ private struct SettingRow: View {
                 }
                 Spacer(minLength: 0)
                 Toggle(check.displayTitle, isOn: model.binding(for: check.id))
-                    .toggleStyle(.switch)
-                    .labelsHidden()
+                    .toggleStyle(.squashSwitch(labelHidden: true))
                     .accessibilityLabel(check.displayTitle)
                     .accessibilityHint(check.displayDescription)
             }

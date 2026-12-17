@@ -229,11 +229,15 @@ struct StepActions: View {
     var backTitle: String? = String(localized: "Back")
     let nextTitle: String
     var nextDisabled = false
+    /// True while the work the primary button started is running: the button
+    /// then shows a spinner and `workingTitle` (button to progress).
+    var isWorking = false
+    var workingTitle: String? = nil
     var back: (() -> Void)?
     let next: () -> Void
 
     private var spec: StepActionsSpec {
-        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, back: back, next: next)
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, back: back, next: next)
     }
 
     var body: some View {
@@ -254,6 +258,8 @@ struct StepActionsSpec: Equatable {
     let backTitle: String?
     let nextTitle: String
     let nextDisabled: Bool
+    let isWorking: Bool
+    let workingTitle: String?
     let back: (() -> Void)?
     let next: () -> Void
 
@@ -261,6 +267,7 @@ struct StepActionsSpec: Equatable {
     // the titles and state are enough to tell two specs apart.
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
+            && lhs.isWorking == rhs.isWorking && lhs.workingTitle == rhs.workingTitle
     }
 }
 
@@ -284,11 +291,16 @@ struct StepActionButtons: View {
                 Button(backTitle, action: back)
                     .controlSize(.large)
             }
-            Button(spec.nextTitle, action: spec.next)
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .keyboardShortcut(.defaultAction)
-                .disabled(spec.nextDisabled)
+            Button(action: spec.next) {
+                WorkingLabel(title: spec.nextTitle, workingTitle: spec.workingTitle ?? spec.nextTitle, isWorking: spec.isWorking)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .keyboardShortcut(.defaultAction)
+            .disabled(spec.nextDisabled)
+            // While working the button keeps its colour, so the progress
+            // inside it stays readable; a second click does nothing.
+            .allowsHitTesting(!spec.isWorking)
         }
     }
 }
