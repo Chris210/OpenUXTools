@@ -63,7 +63,11 @@ struct RootView: View {
             .background(OUX.background)
             .overlay(alignment: .top) {
                 if model.isBusy {
-                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                    if model.mode == .pro, let done = model.conversionProgress {
+                        ConversionProgress(done: done, detail: model.slideProgress)
+                    } else {
+                        ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                    }
                 }
             }
         }
@@ -295,3 +299,38 @@ private struct ControlActiveReader<Content: View>: View {
     var body: some View { content(state != .inactive) }
 }
 
+
+/// How far the engine has got with the deck in Review Each Change, from 0 to
+/// 100%, so a long conversion shows that it is moving and why it takes time.
+/// The bar only fills; it never sweeps back and forth, so it has no motion to
+/// reduce. VoiceOver reads it as "Converting the deck", with the percentage
+/// and the slide being worked on.
+struct ConversionProgress: View {
+    let done: Double
+    let detail: String?
+
+    private var percent: Int { Int((done * 100).rounded(.down)) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space1) {
+            ProgressView(value: done, total: 1)
+                .progressViewStyle(.linear)
+            HStack(spacing: OUX.space2) {
+                Text("Converting the deck").ouxFont(.small, weight: .semibold)
+                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
+                if let detail {
+                    Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
+                }
+            }
+        }
+        .padding(.horizontal, OUX.space4)
+        .padding(.vertical, OUX.space2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(OUX.background.opacity(0.96))
+        .overlay(alignment: .bottom) { Rectangle().fill(OUX.borderSubtle).frame(height: 1) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Converting the deck"))
+        .accessibilityValue(Text("\(percent)% complete") + Text(detail.map { ", " + $0 } ?? ""))
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+}

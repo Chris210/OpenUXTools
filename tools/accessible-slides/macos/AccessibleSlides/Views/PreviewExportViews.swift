@@ -58,7 +58,6 @@ struct QuickLookView: NSViewRepresentable {
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var layout = "side"
     @State private var hasTrackpad = false
     /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
     /// so each preview box is exactly the height of its slide.
@@ -73,25 +72,15 @@ struct PreviewView: View {
                     intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
                 ConvertedFromPDFNote()
-                HStack(spacing: OUX.space5) {
-                    PillPicker(
-                        label: String(localized: "Layout"),
-                        selection: $layout,
-                        options: [
-                            .init(value: "before", title: String(localized: "Before")),
-                            .init(value: "after", title: String(localized: "After")),
-                            .init(value: "side", title: String(localized: "Side by Side")),
-                        ]
-                    )
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .id("slides")
+                // Before and After always sit side by side (Chris, 2026-12-17:
+                // no Before / After / Side by Side switch in step 3).
                 SlideNavigator()
                     .frame(maxWidth: .infinity)
+                    .id("slides")
 
                 HStack(spacing: OUX.space4) {
-                    if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
-                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
+                    pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
+                    pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // Two-finger swipe left or right on the trackpad changes slide,
@@ -151,11 +140,14 @@ struct PreviewView: View {
         if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
     }
 
-    private func pane(title: String, subtitle: String, url: URL?) -> some View {
+    private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).ouxFont(.bodyLarge, weight: .bold)
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            if isAfter, model.previewParts > 1 {
+                SplitSlideParts()
             }
             // Skeleton handoff: a placeholder slide until the first copy of
             // the slide is ready, then the slide fades in over it. If making
@@ -173,6 +165,30 @@ struct PreviewView: View {
             .accessibilityLabel(url == nil
                 ? String(localized: "Preparing the preview…")
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
+        }
+    }
+}
+
+/// Shown above the After preview when the slide's text was moved onto new
+/// slides in the copy, so every slide it became can be checked.
+private struct SplitSlideParts: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text("Split into \(model.previewParts) slides so the text stays on the slide")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+            PillPicker(
+                label: String(localized: "Part"),
+                selection: Binding(
+                    get: { model.previewPart },
+                    set: { part in Task { await model.showSlide(model.previewSlide, part: part) } }
+                ),
+                options: (1...model.previewParts).map { .init(value: $0, title: String(localized: "Part \($0)")) }
+            )
+            .fixedSize()
         }
     }
 }
@@ -755,9 +771,9 @@ struct SavedSheet: View {
                 Button("Done") {
                     dismiss()
                     model.saved = nil
-                    // Automatic is one pass: once the copy is saved, go back
-                    // to the start page, ready for the next deck.
-                    if model.mode == .automatic { model.closeFile() }
+                    // Once the copy is saved, go back to the start page, ready
+                    // for the next deck, in both Automatic and Review Each Change.
+                    model.closeFile()
                 }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)

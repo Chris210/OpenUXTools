@@ -19,14 +19,14 @@ const OLD_AUTHOR = 'Accessible Slides';
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hex = (rgb: RGB) => rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
-const relative = (fromDir: string, target: string) => {
+export const relative = (fromDir: string, target: string) => {
   const from = fromDir.split('/');
   const to = target.split('/');
   while (from.length && to.length && from[0] === to[0]) { from.shift(); to.shift(); }
   return [...from.map(() => '..'), ...to].join('/');
 };
 
-function nextFreePath(pkg: Package, pattern: (n: number) => string): string {
+export function nextFreePath(pkg: Package, pattern: (n: number) => string): string {
   let n = 1;
   while (pkg.has(pattern(n))) n++;
   return pattern(n);

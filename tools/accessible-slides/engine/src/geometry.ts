@@ -161,44 +161,113 @@ export interface TextNeeds {
 }
 
 /**
- * A deliberately cautious estimate of the height the text needs. Average
- * glyph width is taken as 0.6 em, which suits wide, legible fonts such as
- * Atkinson Hyperlegible; lines are 1.2 em times the line spacing.
+ * Average advance width of English text, in em, measured from the font files
+ * (or from a metric-compatible font with the same widths). Used so a change
+ * of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
+ * when deciding whether text still fits. Fonts not listed use 0.6 em, which
+ * is wider than any listed font, so unknown fonts are measured cautiously.
  */
-export function estimateText(txBody: Element, width: number, sizeOf: (run: Element, paragraph: Element) => number, spacingOf: (paragraph: Element) => number): TextNeeds {
+const AVERAGE_WIDTH: Record<string, number> = {
+  'atkinson hyperlegible next': 0.441, // the font file the Mac app ships
+  'atkinson hyperlegible': 0.441, // assumed the same as Next; not measured
+  calibri: 0.408, // Carlito, metric-compatible with Calibri
+  'calibri light': 0.408,
+  arial: 0.443, // Liberation Sans, metric-compatible with Arial
+  helvetica: 0.443,
+  'helvetica neue': 0.443,
+  'times new roman': 0.406, // Liberation Serif, metric-compatible
+  verdana: 0.506, // DejaVu Sans, close to Verdana's proportions; approximate
+  'open sans': 0.465,
+  lexend: 0.486,
+  lato: 0.44,
+  'comic neue': 0.429,
+};
+
+/** Average glyph width in em for a font name (theme font names resolved first). */
+export function averageGlyphWidth(font: string | null | undefined): number {
+  return (font && AVERAGE_WIDTH[font.trim().toLowerCase()]) || 0.6;
+}
+
+/** Room each paragraph takes besides its lines: its indent and the space before and after it. */
+export interface ParagraphRoom {
+  indent: number; // EMU taken from the left of every line (marL)
+  before: number; // EMU above the paragraph
+  after: number; // EMU below the paragraph
+}
+
+/**
+ * An estimate of the height the text needs. Each run's characters are given
+ * the average width of its font (bold 6% wider) with a 5% margin for
+ * caution, and lines break between words, as PowerPoint does, so a long word
+ * that does not fit on a line starts the next one. Lines are 1.2 em times
+ * the line spacing. Paragraph indents and the space before and after
+ * paragraphs are counted when `roomOf` is given.
+ */
+export function estimateText(
+  txBody: Element,
+  width: number,
+  sizeOf: (run: Element, paragraph: Element) => number,
+  spacingOf: (paragraph: Element) => number,
+  glyphOf: (run: Element, paragraph: Element) => number = () => 0.6,
+  roomOf: (paragraph: Element, index: number) => ParagraphRoom = () => ({ indent: 0, before: 0, after: 0 }),
+): TextNeeds {
   const bodyPr = kid(txBody, NS.a, 'bodyPr');
   const wrap = bodyPr?.getAttribute('wrap') !== 'none';
   const lIns = Number(bodyPr?.getAttribute('lIns') ?? 91440);
   const rIns = Number(bodyPr?.getAttribute('rIns') ?? 91440);
   const tIns = Number(bodyPr?.getAttribute('tIns') ?? 45720);
   const bIns = Number(bodyPr?.getAttribute('bIns') ?? 45720);
-  const usable = Math.max(1, width - lIns - rIns);
   let height = tIns + bIns;
   let widest = 0;
-  for (const paragraph of paragraphs(txBody)) {
+  paragraphs(txBody).forEach((paragraph, index) => {
+    const room = roomOf(paragraph, index);
+    const usable = Math.max(1, width - lIns - rIns - room.indent);
     const runs = kids(paragraph, NS.a).filter((k) => k.localName === 'r' || k.localName === 'fld');
     const sizes = runs.map((r) => sizeOf(r, paragraph));
     const endSize = Number(kid(paragraph, NS.a, 'endParaRPr')?.getAttribute('sz') ?? 0) / 100;
     const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
     // A line break (a:br, Shift+Return) starts a new line within the
-    // paragraph, so each stretch between breaks wraps on its own.
-    const stretches: number[] = [0];
+    // paragraph, so each stretch between breaks wraps on its own. Each
+    // stretch is a list of words with their widths; spaces end words.
+    const stretches: { words: number[]; spaces: number[] }[] = [{ words: [0], spaces: [0] }];
     let i = 0;
     for (const child of kids(paragraph, NS.a)) {
-      if (child.localName === 'br') stretches.push(0);
+      if (child.localName === 'br') stretches.push({ words: [0], spaces: [0] });
       else if (child.localName === 'r' || child.localName === 'fld') {
         const t = kid(child, NS.a, 't')?.textContent ?? '';
-        stretches[stretches.length - 1]! += t.length * 0.6 * sizes[i]! * EMU_PER_POINT;
+        const rPr = kid(child, NS.a, 'rPr');
+        const bold = rPr?.getAttribute('b') === '1' || rPr?.getAttribute('b') === 'true';
+        const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i]! * EMU_PER_POINT;
+        const stretch = stretches[stretches.length - 1]!;
+        for (const ch of t) {
+          if (ch === ' ' || ch === '\t') {
+            stretch.spaces[stretch.spaces.length - 1]! += glyph;
+            if (stretch.words[stretch.words.length - 1]! > 0) { stretch.words.push(0); stretch.spaces.push(0); }
+          } else {
+            stretch.words[stretch.words.length - 1]! += glyph;
+          }
+        }
         i++;
       }
     }
     let lines = 0;
-    for (const textWidth of stretches) {
-      widest = Math.max(widest, textWidth + lIns + rIns);
-      lines += wrap ? Math.max(1, Math.ceil(textWidth / usable)) : 1;
+    for (const { words, spaces } of stretches) {
+      const total = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0);
+      widest = Math.max(widest, total + lIns + rIns + room.indent);
+      if (!wrap) { lines += 1; continue; }
+      let count = 1;
+      let line = 0;
+      words.forEach((word, n) => {
+        if (line > 0 && line + word > usable) { count++; line = 0; }
+        // A word wider than the line is broken across lines.
+        if (word > usable) { count += Math.ceil(word / usable) - 1; line = word % usable; }
+        else line += word;
+        line += spaces[n]!;
+      });
+      lines += count;
     }
-    height += lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT;
-  }
+    height += room.before + lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT + room.after;
+  });
   return { height, widest };
 }
 

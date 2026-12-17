@@ -377,7 +377,9 @@ test('fonts named in the slide master and layouts are replaced, so every slide c
 test('text that only needs more line spacing keeps its size, and the comment says it is the line spacing', () => {
   // 32 pt text that fills a box at the bottom of the slide: 1.5 line spacing
   // would push it off, and nothing was enlarged.
-  const lines = Array.from({ length: 3 }, (_, n) => `<a:p><a:r><a:rPr lang="en-GB" sz="3200"/><a:t>Line ${n + 1} of the closing note</a:t></a:r></a:p>`).join('');
+  // One paragraph with line breaks, so there is no level 1 bullet to move
+  // onto a new slide.
+  const lines = `<a:p>${Array.from({ length: 3 }, (_, n) => `<a:r><a:rPr lang="en-GB" sz="3200"/><a:t>Line ${n + 1} of the closing note</a:t></a:r>`).join('<a:br><a:rPr lang="en-GB" sz="3200"/></a:br>')}</a:p>`;
   const note = `<p:sp><p:nvSpPr><p:cNvPr id="93" name="Closing note"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="8"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(400000, SLIDE_HEIGHT - 1700000, 11000000, 1700000)}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${lines}</p:txBody></p:sp>`;
   const result = call('apply', deckWith(5, note), JSON.stringify({ commentDate: '2026-12-10T10:00:00.000' }), names);
   const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));

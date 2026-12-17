@@ -605,8 +605,10 @@ var AccessibleSlidesEngine = (function(exports) {
 	// engine/src/context.ts
 	var Context = class {
 		*slides() {
+			const total = this.pkg.slides.length;
 			for (const slide of this.pkg.slides) {
-				if (typeof reportSlide === "function") reportSlide(slide.number, this.pkg.slides.length, this.pass);
+				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
+				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
 				yield slide;
 			}
 		}
@@ -615,6 +617,13 @@ var AccessibleSlidesEngine = (function(exports) {
 			_defineProperty(this, "mode", void 0);
 			_defineProperty(this, "options", void 0);
 			_defineProperty(this, "pass", "Preparing slides");
+			_defineProperty(
+				this,
+				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
+				"step",
+				0
+			);
+			_defineProperty(this, "steps", 1);
 			_defineProperty(this, "items", []);
 			_defineProperty(
 				this,
@@ -9413,15 +9422,18 @@ var AccessibleSlidesEngine = (function(exports) {
 		">": "&gt;",
 		"\"": "&quot;"
 	})[c]);
-	/** Slide numbers as they are in the saved copy, which may start with an added review slide. */
-	function where(item, offset) {
-		return item.slide === 0 ? "Whole deck" : `Slide ${item.slide + offset}`;
+	/**
+	* Slide numbers as they are in the saved copy, which may start with an added
+	* review slide and have slides added where text was moved onto a new slide.
+	*/
+	function where(item, at) {
+		return item.slide === 0 ? "Whole deck" : `Slide ${at(item.slide)}`;
 	}
-	function list(items, empty, offset) {
+	function list(items, empty, at) {
 		if (!items.length) return `<p>${escape$1(empty)}</p>`;
 		return `<ul>${items.map((i) => {
 			const check = CHECK_BY_ID[i.checkId];
-			return `<li><strong>${escape$1(where(i, offset))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
+			return `<li><strong>${escape$1(where(i, at))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
 	var ADDED_SLIDE_NAMES = {
@@ -9441,6 +9453,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
+		const at = input.outputSlide ?? ((slide) => slide + offset);
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
 		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
@@ -9479,17 +9492,17 @@ ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="n
 
 <h2>Still needs your review (${review.length})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
-${list(review, "Nothing is waiting for review.", offset)}
+${list(review, "Nothing is waiting for review.", at)}
 
 <h2>Changes applied (${fixed.length})</h2>
-${list(fixed, "No changes were applied.", offset)}
+${list(fixed, "No changes were applied.", at)}
 
 <h2>Changes you undid (${excluded.length})</h2>
-${list(excluded, "You kept every change.", offset)}
+${list(excluded, "You kept every change.", at)}
 
 <h2>Checks turned off (${off.length})</h2>
 ${off.length ? `<ul>${off.map((c) => `<li>${escape$1(c.title)} (${escape$1(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
-${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", offset)}` : ""}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", at)}` : ""}
 ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>" : ""}
 
 <h2>Settings used</h2>
@@ -9656,39 +9669,105 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return null;
 	}
 	/**
-	* A deliberately cautious estimate of the height the text needs. Average
-	* glyph width is taken as 0.6 em, which suits wide, legible fonts such as
-	* Atkinson Hyperlegible; lines are 1.2 em times the line spacing.
+	* Average advance width of English text, in em, measured from the font files
+	* (or from a metric-compatible font with the same widths). Used so a change
+	* of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
+	* when deciding whether text still fits. Fonts not listed use 0.6 em, which
+	* is wider than any listed font, so unknown fonts are measured cautiously.
 	*/
-	function estimateText(txBody, width, sizeOf, spacingOf) {
+	var AVERAGE_WIDTH = {
+		"atkinson hyperlegible next": .441,
+		"atkinson hyperlegible": .441,
+		calibri: .408,
+		"calibri light": .408,
+		arial: .443,
+		helvetica: .443,
+		"helvetica neue": .443,
+		"times new roman": .406,
+		verdana: .506,
+		"open sans": .465,
+		lexend: .486,
+		lato: .44,
+		"comic neue": .429
+	};
+	/** Average glyph width in em for a font name (theme font names resolved first). */
+	function averageGlyphWidth(font) {
+		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || .6;
+	}
+	/**
+	* An estimate of the height the text needs. Each run's characters are given
+	* the average width of its font (bold 6% wider) with a 5% margin for
+	* caution, and lines break between words, as PowerPoint does, so a long word
+	* that does not fit on a line starts the next one. Lines are 1.2 em times
+	* the line spacing. Paragraph indents and the space before and after
+	* paragraphs are counted when `roomOf` is given.
+	*/
+	function estimateText(txBody, width, sizeOf, spacingOf, glyphOf = () => .6, roomOf = () => ({
+		indent: 0,
+		before: 0,
+		after: 0
+	})) {
 		const bodyPr = kid(txBody, NS.a, "bodyPr");
 		const wrap = bodyPr?.getAttribute("wrap") !== "none";
 		const lIns = Number(bodyPr?.getAttribute("lIns") ?? 91440);
 		const rIns = Number(bodyPr?.getAttribute("rIns") ?? 91440);
-		const tIns = Number(bodyPr?.getAttribute("tIns") ?? 45720);
-		const bIns = Number(bodyPr?.getAttribute("bIns") ?? 45720);
-		const usable = Math.max(1, width - lIns - rIns);
-		let height = tIns + bIns;
+		let height = Number(bodyPr?.getAttribute("tIns") ?? 45720) + Number(bodyPr?.getAttribute("bIns") ?? 45720);
 		let widest = 0;
-		for (const paragraph of paragraphs(txBody)) {
+		paragraphs(txBody).forEach((paragraph, index) => {
+			const room = roomOf(paragraph, index);
+			const usable = Math.max(1, width - lIns - rIns - room.indent);
 			const sizes = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld").map((r) => sizeOf(r, paragraph));
 			const endSize = Number(kid(paragraph, NS.a, "endParaRPr")?.getAttribute("sz") ?? 0) / 100;
 			const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
-			const stretches = [0];
+			const stretches = [{
+				words: [0],
+				spaces: [0]
+			}];
 			let i = 0;
-			for (const child of kids(paragraph, NS.a)) if (child.localName === "br") stretches.push(0);
+			for (const child of kids(paragraph, NS.a)) if (child.localName === "br") stretches.push({
+				words: [0],
+				spaces: [0]
+			});
 			else if (child.localName === "r" || child.localName === "fld") {
 				const t = kid(child, NS.a, "t")?.textContent ?? "";
-				stretches[stretches.length - 1] += t.length * .6 * sizes[i] * EMU_PER_POINT;
+				const rPr = kid(child, NS.a, "rPr");
+				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
+				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i] * EMU_PER_POINT;
+				const stretch = stretches[stretches.length - 1];
+				for (const ch of t) if (ch === " " || ch === "	") {
+					stretch.spaces[stretch.spaces.length - 1] += glyph;
+					if (stretch.words[stretch.words.length - 1] > 0) {
+						stretch.words.push(0);
+						stretch.spaces.push(0);
+					}
+				} else stretch.words[stretch.words.length - 1] += glyph;
 				i++;
 			}
 			let lines = 0;
-			for (const textWidth of stretches) {
-				widest = Math.max(widest, textWidth + lIns + rIns);
-				lines += wrap ? Math.max(1, Math.ceil(textWidth / usable)) : 1;
+			for (const { words, spaces } of stretches) {
+				const total = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0);
+				widest = Math.max(widest, total + lIns + rIns + room.indent);
+				if (!wrap) {
+					lines += 1;
+					continue;
+				}
+				let count = 1;
+				let line = 0;
+				words.forEach((word, n) => {
+					if (line > 0 && line + word > usable) {
+						count++;
+						line = 0;
+					}
+					if (word > usable) {
+						count += Math.ceil(word / usable) - 1;
+						line = word % usable;
+					} else line += word;
+					line += spaces[n];
+				});
+				lines += count;
 			}
-			height += lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT;
-		}
+			height += room.before + lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT + room.after;
+		});
 		return {
 			height,
 			widest
@@ -10167,7 +10246,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (size === null && el.getAttribute("sz")) size = Number(el.getAttribute("sz"));
 			if (bold === null && el.getAttribute("b")) bold = el.getAttribute("b") === "1" || el.getAttribute("b") === "true";
 		}
-		const scale = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit")?.getAttribute("fontScale");
+		const scale = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit")?.getAttribute("fontScale");
 		if (size !== null && scale) size = Math.round(size * Number(scale) / 1e5);
 		const near = props.filter((p) => p.origin === "run" || p.origin === "paragraph" || p.origin === "shape");
 		const far = props.filter((p) => !near.includes(p));
@@ -10208,6 +10287,31 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function isLargeText(style) {
 		const pt = (style.sizeHundredths ?? 1800) / 100;
 		return pt >= 18 || style.bold && pt >= 14;
+	}
+	/**
+	* The Latin font a run is drawn in: its own, else the paragraph's, shape's,
+	* layout's or master's, else the theme's heading or body font. Null when
+	* none is named anywhere.
+	*/
+	function runFont(run, paragraph, shape, slide, presentation) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		const candidates = [
+			run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr"),
+			kid(pPr, NS.a, "defRPr"),
+			...levelChain(shape, slide, presentation, level).map((e) => kid(e.el, NS.a, "defRPr"))
+		];
+		let face = null;
+		for (const el of candidates) {
+			const named = kid(el, NS.a, "latin")?.getAttribute("typeface");
+			if (named) {
+				face = named;
+				break;
+			}
+		}
+		if (face && !face.startsWith("+")) return face;
+		const heading = face ? face.startsWith("+mj") : shape.role === "title";
+		return kid(slide.theme?.getElementsByTagNameNS(NS.a, heading ? "majorFont" : "minorFont").item(0), NS.a, "latin")?.getAttribute("typeface") || null;
 	}
 	// engine/src/edit.ts
 	/** a:rPr must be the first child of a:r, a:fld and a:br. */
@@ -10431,8 +10535,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return zipSync(out);
 	}
 	// engine/src/review-notes.ts
-	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
+	var REL$1 = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+	var CT$1 = "application/vnd.openxmlformats-officedocument.presentationml";
 	var AUTHOR = "EverySlide";
 	/** The author name used before the app was called EverySlide. */
 	var OLD_AUTHOR = "Accessible Slides";
@@ -10460,8 +10564,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			authorsPath = "ppt/commentAuthors.xml";
 			doc = parseXml(`<p:cmAuthorLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
 			pkg.putXml(authorsPath, doc);
-			pkg.addRelationship("ppt/presentation.xml", `${REL}/commentAuthors`, "commentAuthors.xml");
-			pkg.addContentType(authorsPath, `${CT}.commentAuthors+xml`);
+			pkg.addRelationship("ppt/presentation.xml", `${REL$1}/commentAuthors`, "commentAuthors.xml");
+			pkg.addContentType(authorsPath, `${CT$1}.commentAuthors+xml`);
 		}
 		const root = doc.documentElement;
 		const authors = kids(root, NS.p, "cmAuthor");
@@ -10503,8 +10607,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			commentsPath = nextFreePath(pkg, (n) => `ppt/comments/comment${n}.xml`);
 			doc = parseXml(`<p:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
 			pkg.putXml(commentsPath, doc);
-			pkg.addRelationship(slide.path, `${REL}/comments`, relative("ppt/slides", commentsPath));
-			pkg.addContentType(commentsPath, `${CT}.comments+xml`);
+			pkg.addRelationship(slide.path, `${REL$1}/comments`, relative("ppt/slides", commentsPath));
+			pkg.addContentType(commentsPath, `${CT$1}.comments+xml`);
 		}
 		const cm = doc.createElementNS(NS.p, "p:cm");
 		cm.setAttribute("authorId", author);
@@ -10592,9 +10696,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (!presDoc || !list) return false;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
-		pkg.addRelationship(slidePath, `${REL}/slideLayout`, relative("ppt/slides", layoutPath));
-		pkg.addContentType(slidePath, `${CT}.slide+xml`);
-		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL}/slide`, relative("ppt", slidePath));
+		pkg.addRelationship(slidePath, `${REL$1}/slideLayout`, relative("ppt/slides", layoutPath));
+		pkg.addContentType(slidePath, `${CT$1}.slide+xml`);
+		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$1}/slide`, relative("ppt", slidePath));
 		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
@@ -10628,6 +10732,277 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
 		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+	}
+	// engine/src/split.ts
+	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
+	/** Relationship types a copied slide can share with the slide it copies. */
+	var SHAREABLE = /\/(slideLayout|image|hyperlink|media|audio|video)$/;
+	/** Relationship types that belong to one slide and are not copied. */
+	var NOT_COPIED = /\/(notesSlide|comments)$/;
+	var level = (paragraph) => Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);
+	var hasText = (paragraph) => paragraphText(paragraph).trim() !== "";
+	/**
+	* The paragraphs of a text box in groups: each group is a level 1 paragraph
+	* with the deeper paragraphs and empty paragraphs that follow it. Paragraphs
+	* before the first level 1 paragraph join the first group.
+	*/
+	function bulletGroups(body) {
+		const groups = [];
+		for (const paragraph of kids(body, NS.a, "p")) if (level(paragraph) === 0 && hasText(paragraph) && groups.length && groups[groups.length - 1].some(hasText)) groups.push([paragraph]);
+		else if (groups.length) groups[groups.length - 1].push(paragraph);
+		else groups.push([paragraph]);
+		return groups;
+	}
+	/** A group's paragraphs without the empty paragraphs at its end. */
+	var trimmed = (group) => {
+		const out = [...group];
+		while (out.length > 1 && !hasText(out[out.length - 1])) out.pop();
+		return out;
+	};
+	/** A copy of `body` holding only `paragraphs` (copied). */
+	function bodyWith(body, paragraphs) {
+		const copy = body.cloneNode(false);
+		for (const child of kids(body)) if (child.localName !== "p") copy.appendChild(child.cloneNode(true));
+		for (const paragraph of paragraphs) copy.appendChild(paragraph.cloneNode(true));
+		return copy;
+	}
+	/**
+	* Works out how to share a text box's bullets between this slide and new
+	* slides after it, so that no text runs below `limit` (EMU of height the box
+	* may take). Null when the text has fewer than two level 1 bullets, or one
+	* paragraph on its own is too long for a slide.
+	*/
+	function planSplit(body, limit, heightOf) {
+		const bullets = bulletGroups(body).filter((g) => g.some(hasText));
+		if (bullets.length < 2) return null;
+		const groups = [];
+		for (const group of bullets) {
+			if (heightOf(bodyWith(body, trimmed(group))) <= limit) {
+				groups.push(group);
+				continue;
+			}
+			for (const paragraph of group) if (groups.length && groups[groups.length - 1] !== void 0 && !hasText(paragraph)) groups[groups.length - 1].push(paragraph);
+			else groups.push([paragraph]);
+		}
+		const pages = [];
+		const heights = [];
+		let current = [];
+		let currentHeight = 0;
+		for (const group of groups) {
+			const tryGroups = [...current, group];
+			const height = heightOf(bodyWith(body, trimmed(tryGroups.flat())));
+			if (height <= limit) {
+				current = tryGroups;
+				currentHeight = height;
+				continue;
+			}
+			if (!current.length) return null;
+			pages.push(trimmed(current.flat()));
+			heights.push(currentHeight);
+			current = [group];
+			currentHeight = heightOf(bodyWith(body, trimmed(group)));
+			if (currentHeight > limit) return null;
+		}
+		if (current.length) {
+			pages.push(trimmed(current.flat()));
+			heights.push(currentHeight);
+		}
+		return pages.length > 1 ? {
+			pages,
+			heights
+		} : null;
+	}
+	/** True when the slide can be copied: it uses nothing that a copy could not share. */
+	function canCopySlide(slide) {
+		return slide.rels.every((r) => r.external || SHAREABLE.test(r.type) || NOT_COPIED.test(r.type));
+	}
+	/** Keeps only the first page's paragraphs in the slide's own text box. */
+	function applyFirstPage(plan) {
+		const body = path(plan.shape.el, NS.p, "txBody");
+		if (!body) return;
+		const keep = new Set(plan.pages[0]);
+		for (const paragraph of kids(body, NS.a, "p")) if (!keep.has(paragraph)) remove(paragraph);
+		if (plan.heights[0] > plan.box.cy) setShapeBox(plan.shape, {
+			...plan.box,
+			cy: plan.heights[0]
+		});
+	}
+	/** Index of a shape among all shapes of its slide, to find it again in a copy. */
+	var shapeIndex = (doc, el) => shapes(doc, { intoGroups: true }).findIndex((s) => s.el === el);
+	/**
+	* Adds the new slides of every plan to the deck, each straight after the
+	* slide it continues, and returns how many slides follow each original slide
+	* (by original slide number). Call after every other change to the slides,
+	* as the copies are made from the slides as they are then.
+	*/
+	function insertContinuations(pkg, plans, titleLanguage) {
+		const added = /* @__PURE__ */ new Map();
+		const copies = [];
+		const presDoc = pkg.xml("ppt/presentation.xml");
+		const list = path(presDoc?.documentElement, NS.p, "sldIdLst");
+		if (!presDoc || !list) return {
+			added,
+			copies
+		};
+		const presRels = pkg.rels("ppt/presentation.xml");
+		for (const plan of plans) {
+			const { slide } = plan;
+			const sldId = kids(list, NS.p, "sldId").find((el) => presRels.find((r) => r.id === el.getAttributeNS(NS.r, "id"))?.target === slide.path);
+			if (!sldId) continue;
+			const index = shapeIndex(slide.doc, plan.shape.el);
+			let after = sldId;
+			const total = plan.pages.length;
+			for (let page = 1; page < total; page++) {
+				const doc = parseXml(serializeXml(slide.doc));
+				const shape = shapes(doc, { intoGroups: true })[index];
+				const body = shape ? path(shape.el, NS.p, "txBody") : null;
+				if (!shape || !body) break;
+				for (const paragraph of kids(body, NS.a, "p")) remove(paragraph);
+				for (const paragraph of plan.pages[page]) body.appendChild(doc.importNode(paragraph, true));
+				setShapeBox(shape, {
+					...plan.box,
+					cy: Math.max(plan.box.cy, plan.heights[page])
+				});
+				markContinued(doc, page + 1, total, titleLanguage);
+				const { sldId: next, path: copyPath } = addSlideAfter(pkg, presDoc, list, after, doc, slide);
+				after = next;
+				copies.push({
+					source: slide,
+					doc,
+					path: copyPath
+				});
+				added.set(slide.number, (added.get(slide.number) ?? 0) + 1);
+			}
+		}
+		return {
+			added,
+			copies
+		};
+	}
+	/** Every slide part in the order the deck shows them. */
+	function finalSlideOrder(pkg) {
+		const list = path(pkg.xml("ppt/presentation.xml")?.documentElement, NS.p, "sldIdLst");
+		const rels = pkg.rels("ppt/presentation.xml");
+		return list ? kids(list, NS.p, "sldId").map((el) => rels.find((r) => r.id === el.getAttributeNS(NS.r, "id"))?.target ?? "").filter(Boolean) : [];
+	}
+	/** Adds " (continued)" to the copy's title, or " (continued, 2 of 3)" when the slide was split more than once. */
+	function markContinued(doc, page, total, language) {
+		const title = textBodies(doc).find(({ shape }) => shape.role === "title");
+		const paragraphs = title ? kids(title.body, NS.a, "p").filter((p) => paragraphText(p).trim()) : [];
+		const last = paragraphs[paragraphs.length - 1];
+		if (!last) return;
+		const runs = kids(last, NS.a).filter((k) => k.localName === "r");
+		const lastRun = runs[runs.length - 1];
+		if (!lastRun) return;
+		const run = lastRun.cloneNode(true);
+		ensureRunProps(run).setAttribute("lang", language);
+		const t = kid(run, NS.a, "t");
+		if (!t) return;
+		t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+		last.insertBefore(run, lastRun.nextSibling);
+	}
+	/** Saves `doc` as a new slide after the slide `after` in the slide list, with the same relationships as `source` (less its notes and comments). */
+	function addSlideAfter(pkg, presDoc, list, after, doc, source) {
+		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
+		pkg.putXml(slidePath, doc);
+		pkg.addContentType(slidePath, `${CT}.slide+xml`);
+		const slash = source.path.lastIndexOf("/");
+		const sourceRels = pkg.xml(`${source.path.slice(0, slash)}/_rels/${source.path.slice(slash + 1)}.rels`);
+		if (sourceRels?.documentElement) {
+			const rels = parseXml(serializeXml(sourceRels));
+			for (const rel of kids(rels.documentElement, NS.rel, "Relationship")) if (NOT_COPIED.test(rel.getAttribute("Type") ?? "")) remove(rel);
+			pkg.putXml(`ppt/slides/_rels/${slidePath.slice(11)}.rels`, rels);
+		}
+		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL}/slide`, relative("ppt", slidePath));
+		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
+		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
+		sldId.setAttribute("id", String(id));
+		sldId.setAttributeNS(NS.r, "r:id", rid);
+		list.insertBefore(sldId, after.nextSibling);
+		const previous = after.getAttribute("id");
+		for (const entry of desc(presDoc, NS.p14, "sldId")) {
+			if (entry.getAttribute("id") !== previous) continue;
+			const added = presDoc.createElementNS(NS.p14, "p14:sldId");
+			added.setAttribute("id", String(id));
+			entry.parentNode.insertBefore(added, entry.nextSibling);
+		}
+		pkg.touch("ppt/presentation.xml");
+		return {
+			sldId,
+			path: slidePath
+		};
+	}
+	/**
+	* Renumbers the "Slide N of T" text EverySlide adds, after new slides were
+	* inserted. `slidePaths` is every slide in its final order, without the
+	* review slide; `shift` counts an overview slide that will go first.
+	*/
+	function renumberAddedSlideNumbers(pkg, slidePaths, shift) {
+		const total = slidePaths.length + shift;
+		slidePaths.forEach((slidePath, index) => {
+			const doc = pkg.xml(slidePath);
+			if (!doc) return;
+			for (const shape of shapes(doc)) {
+				if (shape.name !== "Slide number (EverySlide)") continue;
+				const t = desc(shape.el, NS.a, "t")[0];
+				if (!t || !/^Slide \d+ of \d+$/.test(t.textContent ?? "")) continue;
+				t.textContent = `Slide ${index + 1 + shift} of ${total}`;
+				pkg.touch(slidePath);
+			}
+		});
+	}
+	/**
+	* Writes the text sizes and line spacing that PowerPoint's "shrink text on
+	* overflow" would use into the text itself, and removes the stored scale, so
+	* every viewer draws the text at the same size. `slide` gives the layout,
+	* master and theme the sizes are inherited from; `doc` may be a copy of it.
+	*/
+	function writeOutAutofit(slide, doc, presentation) {
+		let changed = false;
+		const view = {
+			...slide,
+			doc
+		};
+		for (const { body, shape } of textBodies(doc)) {
+			const autofit = path(body, NS.a, "bodyPr", "normAutofit");
+			if (!autofit) continue;
+			const scale = autofit.getAttribute("fontScale");
+			const reduction = Number(autofit.getAttribute("lnSpcReduction") ?? 0);
+			if (!scale && !reduction) continue;
+			for (const paragraph of kids(body, NS.a, "p")) {
+				if (scale) {
+					const targets = [...kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld"), ...kids(paragraph, NS.a, "endParaRPr")];
+					for (const run of targets) {
+						const size = runStyle(run, paragraph, shape, view, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
+						(run.localName === "endParaRPr" ? run : ensureRunProps(run)).setAttribute("sz", String(Math.max(100, size)));
+					}
+				}
+				if (reduction) {
+					const inherited = path(paragraph, NS.a, "pPr", "lnSpc") ?? inheritedSpacing(shape, view, presentation, paragraph);
+					if (inherited && kid(inherited, NS.a, "spcPts")) continue;
+					const pct = Number(inherited ? kid(inherited, NS.a, "spcPct")?.getAttribute("val") ?? 1e5 : 1e5);
+					setLineSpacing(kid(paragraph, NS.a, "pPr") ?? insertParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1e3)));
+				}
+			}
+			autofit.removeAttribute("fontScale");
+			autofit.removeAttribute("lnSpcReduction");
+			changed = true;
+		}
+		return changed;
+	}
+	function insertParagraphProps(paragraph) {
+		const pPr = paragraph.ownerDocument.createElementNS(NS.a, "a:pPr");
+		paragraph.insertBefore(pPr, paragraph.firstChild);
+		return pPr;
+	}
+	function inheritedSpacing(shape, slide, presentation, paragraph) {
+		const lvl = level(paragraph);
+		for (const { el } of levelChain(shape, slide, presentation, lvl)) {
+			const lnSpc = kid(el, NS.a, "lnSpc");
+			if (lnSpc) return lnSpc;
+		}
+		return null;
 	}
 	// engine/src/figurative.ts
 	var P = (phrase, plain, pattern) => ({
@@ -11973,7 +12348,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) {
 				for (const { run, shape } of small) {
 					ensureRunProps(run).setAttribute("sz", String(min));
-					const autofit = path(shape.el, NS.p, "txBody", "bodyPr", "normAutofit");
+					const autofit = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit");
 					autofit?.removeAttribute("fontScale");
 					autofit?.removeAttribute("lnSpcReduction");
 				}
@@ -12365,10 +12740,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 	}
 	function measure(ctx, slide, shape, body, width) {
-		return estimateText(body, width, (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100, (paragraph) => {
+		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
+		const reduction = Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0) / 1e5;
+		const spacing = (paragraph) => {
 			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
-			return value ? Number(value) / 1e5 : 1;
-		});
+			return Math.max(.5, (value ? Number(value) / 1e5 : 1) - reduction);
+		};
+		const gap = (paragraph, which) => {
+			const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+				const el = kid(pPr, NS.a, which);
+				if (!el) return null;
+				const pts = kid(el, NS.a, "spcPts")?.getAttribute("val");
+				if (pts) return `pt:${pts}`;
+				const pct = kid(el, NS.a, "spcPct")?.getAttribute("val");
+				return pct ? `pct:${pct}` : null;
+			});
+			if (!points) return 0;
+			const [kind, value] = points.split(":");
+			if (kind === "pt") return Number(value) / 100 * 12700;
+			const size = Math.max(...runs(paragraph).map((r) => sizeOf(r, paragraph)), 18);
+			return Number(value) / 1e5 * size * 1.2 * 12700;
+		};
+		return estimateText(body, width, sizeOf, spacing, (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation)), (paragraph, index) => ({
+			indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("marL")) ?? 0)),
+			before: index === 0 ? 0 : gap(paragraph, "spcBef"),
+			after: gap(paragraph, "spcAft")
+		}));
 	}
 	function snapshotText(ctx) {
 		const out = /* @__PURE__ */ new Map();
@@ -12439,12 +12836,20 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const value = (lnSpc) => lnSpc ? `${kids(lnSpc, NS.a).map((k) => `${k.localName}=${k.getAttribute("val")}`).join()}` : "";
 		return [...snap.spacing].some(([paragraph, original]) => value(path(paragraph, NS.a, "pPr", "lnSpc")) !== value(original));
 	}
-	/** Returns the original slide numbers that were given a comment. */
-	function keepTextOnSlide(ctx, snapshots) {
+	/** Space kept clear at the bottom of the slide when text grows or is split, in EMU (0.25 inch). */
+	var BOTTOM_MARGIN = 228600;
+	/**
+	* Returns the original slide numbers that were given a comment. When `plans`
+	* is given, a list that would run below the slide is split instead: the
+	* first level 1 bullet that does not fit, and everything after it, is kept
+	* for new slides (see split.ts), and its plan is added to `plans`.
+	*/
+	function keepTextOnSlide(ctx, snapshots, plans) {
 		if (ctx.mode !== "apply") return [];
 		const { slideWidth, slideHeight } = ctx.pkg;
 		const flagged = [];
 		for (const slide of ctx.slides()) {
+			let splitHere = false;
 			const kept = [];
 			const obstacles = [
 				slide.doc,
@@ -12465,6 +12870,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (other.y > box.y && other.x < box.x + box.cx && other.x + other.cx > box.x) room = Math.min(room, other.y - box.y - 50800);
 					if (other.x > box.x && other.y < box.y + box.cy && other.y + other.cy > box.y) width = Math.min(width, other.x - box.x - 50800);
 				}
+				room = Math.min(room, Math.max(slideHeight - BOTTOM_MARGIN - box.y, box.cy));
 				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, width));
 				const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
 				if (fits(now, box.cy)) continue;
@@ -12474,6 +12880,35 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						cy: Math.min(now.height, room)
 					});
 					ctx.pkg.touch(slide.path);
+					continue;
+				}
+				if (plans && !splitHere && snap.shape.role === "body" && snap.shape.placeholder && canCopySlide(slide)) {
+					const plan = planSplit(snap.body, room, (body) => measure(ctx, slide, snap.shape, body, box.cx).height);
+					if (plan) {
+						const split = {
+							slide,
+							shape: snap.shape,
+							box,
+							...plan
+						};
+						applyFirstPage(split);
+						plans.push(split);
+						splitHere = true;
+						ctx.pkg.touch(slide.path);
+						const note = ` Text that would have run below the slide was moved onto ${plan.pages.length === 2 ? "a new slide" : `${plan.pages.length - 1} new slides`} after it, from the first level 1 bullet that did not fit.`;
+						const item = ctx.items.find((i) => i.slide === slide.number && ["larger-text", "line-spacing"].includes(i.checkId) && (i.status === "fixed" || i.status === "needs-review")) ?? ctx.items.find((i) => i.checkId === "dyslexia-font" && (i.slide === slide.number || i.slide === 0));
+						if (item && !item.detail.includes(note)) item.detail += note;
+						continue;
+					}
+				}
+				if (!wasEnlarged(snap) && !spacingChanged(snap)) {
+					if (snap.shape.role !== "title") {
+						kept.push({
+							snap,
+							kept: "font"
+						});
+						ctx.pkg.touch(slide.path);
+					}
 					continue;
 				}
 				ctx.pkg.touch(slide.path);
@@ -12517,7 +12952,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				const text = what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
 				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
 			const snaps = snapshots.get(slide) ?? [];
@@ -12958,12 +13393,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function analyse(bytes, options = {}) {
 		const pkg = new Package(bytes);
 		const ctx = new Context(pkg, "analyse", options);
+		ctx.steps = PIPELINE.length + 2;
 		rememberImageKeys(ctx);
-		for (const step of PIPELINE) {
+		PIPELINE.forEach((step, index) => {
+			ctx.step = index + 1;
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
 			step(ctx);
-		}
+		});
 		ctx.pass = "Final layout";
+		ctx.step = PIPELINE.length + 1;
 		convertParagraphsToBullets(ctx);
 		const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
 		const titles = ctx.items.filter((i) => i.checkId === "slide-titles").map((i) => {
@@ -12997,29 +13435,43 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}) {
 		const pkg = new Package(bytes);
 		const ctx = new Context(pkg, "apply", options);
+		ctx.steps = PIPELINE.length + 3;
 		rememberImageKeys(ctx);
 		const before = snapshotText(ctx);
-		for (const step of PIPELINE) {
+		PIPELINE.forEach((step, index) => {
+			ctx.step = index + 1;
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
 			step(ctx);
-		}
+		});
 		ctx.pass = "Final layout";
-		const commented = keepTextOnSlide(ctx, before);
+		ctx.step = PIPELINE.length + 1;
+		const plans = [];
+		const commented = keepTextOnSlide(ctx, before, plans);
+		ctx.step = PIPELINE.length + 2;
 		convertParagraphsToBullets(ctx);
 		pkg.saveAsPresentation();
+		const { added, copies } = insertContinuations(pkg, plans, ENGINE_TEXT_LANGUAGE);
+		const addedBefore = (slide) => [...added].reduce((n, [s, count]) => n + (s < slide ? count : 0), 0);
+		for (const slide of pkg.slides) if (writeOutAutofit(slide, slide.doc, ctx.presentation)) pkg.touch(slide.path);
+		for (const copy of copies) writeOutAutofit(copy.source, copy.doc, ctx.presentation);
 		const numbered = ctx.items.some((i) => i.checkId === "slide-numbers" && (i.status === "fixed" || i.status === "needs-review"));
 		const reviewSlides = pkg.slides.filter(isReviewSlide).length;
-		const overviewAdded = ctx.overview && pkg.slides[0] ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || "en-GB", numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null) : 0;
-		const reviewAdded = commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0;
+		const willAddOverview = !!(ctx.overview && pkg.slides[0]);
+		if (numbered && copies.length) renumberAddedSlideNumbers(pkg, finalSlideOrder(pkg).filter((p) => !pkg.slides.some((s) => s.path === p && isReviewSlide(s))), willAddOverview ? 1 : 0);
+		const overviewAdded = willAddOverview ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || "en-GB", numbered ? { total: pkg.slides.length + copies.length - reviewSlides + 1 } : null) : 0;
+		const reviewAdded = commented.length ? addReviewSlide(pkg, commented.map((n) => n + addedBefore(n)), ctx.settings, overviewAdded) : 0;
 		const slidesAddedAtStart = overviewAdded + reviewAdded;
+		const slideMap = pkg.slides.map((s) => s.number + slidesAddedAtStart + addedBefore(s.number));
+		const slideParts = pkg.slides.map((s) => 1 + (added.get(s.number) ?? 0));
 		const addedSlides = [...reviewAdded ? ["review"] : [], ...overviewAdded ? ["overview"] : []];
 		const output = pkg.save();
 		const items = ctx.items;
 		const reportHtml = buildReport({
 			fileName: names.fileName,
 			outputName: names.outputName,
-			slideCount: pkg.slides.length + slidesAddedAtStart,
+			slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
 			slidesAddedAtStart,
+			outputSlide: (slide) => slide + slidesAddedAtStart + addedBefore(slide),
 			addedSlides,
 			items,
 			enabled: (id) => ctx.enabled(id),
@@ -13035,6 +13487,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			reportHtml,
 			slidesAddedAtStart,
 			commentedSlides: commented,
+			slideMap,
+			slideParts,
 			counts: {
 				changesApplied: items.filter((i) => i.status === "fixed" || i.status === "needs-review").reduce((n, i) => n + i.count, 0),
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
@@ -13099,7 +13553,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					reportHtml: result.reportHtml,
 					counts: result.counts,
 					slidesAddedAtStart: result.slidesAddedAtStart,
-					commentedSlides: result.commentedSlides
+					commentedSlides: result.commentedSlides,
+					slideMap: result.slideMap,
+					slideParts: result.slideParts
 				};
 			});
 		},
