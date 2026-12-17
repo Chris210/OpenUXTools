@@ -52,24 +52,20 @@ struct SaveProfileButton: View {
     }
 }
 
-/// Removing a profile cannot be undone, so it asks first (HIG, Alerts).
+/// Removing a profile cannot be undone, so the button works only when
+/// pressed and held (hold to confirm). With the keyboard or VoiceOver it
+/// asks first in a dialogue instead (HIG, Alerts).
 private struct RemoveProfileButton: View {
     @Environment(AppModel.self) private var model
     let profile: AppModel.SavedProfile
-    @State private var confirming = false
 
     var body: some View {
-        Button("Remove Profile", role: .destructive) { confirming = true }
-            .confirmationDialog(
-                String(localized: "Remove “\(profile.name)”?"),
-                isPresented: $confirming,
-                titleVisibility: .visible
-            ) {
-                Button("Remove Profile", role: .destructive) { model.deleteProfile(profile.id) }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("This can’t be undone.")
-            }
+        HoldToConfirmButton(
+            title: String(localized: "Remove Profile"),
+            confirmTitle: String(localized: "Remove “\(profile.name)”?")
+        ) {
+            model.deleteProfile(profile.id)
+        }
     }
 }
 

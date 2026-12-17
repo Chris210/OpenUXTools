@@ -934,8 +934,12 @@ final class AppModel {
 
     // MARK: Export
 
+    /// True from the moment a folder is chosen until the copy is saved, so
+    /// the Export button can show its progress (button to progress).
+    var isExporting = false
+
     func export() async {
-        guard !isBusy, let fileURL else { return }
+        guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
         // A folder grant also covers the optional report and profile.
         let panel = NSOpenPanel()
@@ -947,6 +951,8 @@ final class AppModel {
         let name = safeBaseName + "." + exportFormat.fileExtension
         panel.message = String(localized: "Choose a folder for \(name)")
         guard panel.runModal() == .OK, let folder = panel.url else { return }
+        isExporting = true
+        defer { isExporting = false }
         var destination = folder.appendingPathComponent(name)
         let generation = fileGeneration
         guard await buildPreview(), generation == fileGeneration,
