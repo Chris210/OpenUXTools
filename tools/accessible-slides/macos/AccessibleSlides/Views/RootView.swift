@@ -30,6 +30,15 @@ struct RootView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     Color.clear.frame(height: 0).id(Self.top)
+                    VStack(alignment: .leading, spacing: OUX.space5) {
+                    // Conversion progress is part of the page (Chris, 17
+                    // December 2026: not a floating panel). It sits above the
+                    // step's heading, takes its own space and pushes the page
+                    // down while the deck converts, then folds away.
+                    if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
+                        ConversionProgress(done: done, detail: model.slideProgress)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
                     ZStack(alignment: .topLeading) {
                         Group {
                             switch model.mode {
@@ -43,6 +52,8 @@ struct RootView: View {
                         .transition(.blurReplace)
                     }
                     .animation(OUXMotion.page, value: model.mode)
+                    }
+                    .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
                     .frame(maxWidth: 1200, alignment: .leading)
@@ -69,17 +80,11 @@ struct RootView: View {
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
-                OUXGlassGroup {
-                    if model.isBusy {
-                        if model.mode == .pro, let done = model.conversionProgress {
-                            ConversionProgress(done: done, detail: model.slideProgress)
-                                .transition(.originAware(.top))
-                        } else {
-                            ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
-                        }
-                    }
+                // Other work (opening a file, building a preview) shows the
+                // system's thin bar along the top edge, as before.
+                if model.isBusy, !(model.mode == .pro && model.conversionProgress != nil) {
+                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
                 }
-                .animation(OUXMotion.glide, value: model.isBusy)
             }
         }
         // Measures the window width, to spot split screen.
@@ -334,48 +339,32 @@ struct ConversionProgress: View {
     private var percent: Int { Int((done * 100).rounded(.down)) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space1) {
+        // Read top to bottom: what is happening and how far, the bar, then
+        // the detail in a quieter colour.
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                Text("Converting the deck").ouxFont(.body, weight: .semibold)
+                Spacer(minLength: OUX.space3)
+                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
+                    .contentTransition(.numericText(value: Double(percent)))
+                    .animation(OUXMotion.handoff, value: percent)
+            }
             ProgressView(value: done, total: 1)
                 .progressViewStyle(.linear)
-            HStack(spacing: OUX.space2) {
-                Text("Converting the deck").ouxFont(.small, weight: .semibold)
-                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
-                if let detail {
-                    Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
-                }
+                .animation(OUXMotion.glide, value: done)
+            if let detail {
+                Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
             }
         }
-        .modifier(ProgressChrome())
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(OUX.space4)
+        // A quiet sunken box on the page itself: no glass, no shadow, so it
+        // reads as part of the step rather than something laid over it.
+        .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Converting the deck"))
         .accessibilityValue(Text("\(percent)% complete") + Text(detail.map { ", " + $0 } ?? ""))
         .accessibilityAddTraits(.updatesFrequently)
-    }
-}
-
-/// Where the conversion status sits. macOS 26 and later: a floating Liquid
-/// Glass panel just under the toolbar, which the page scrolls beneath.
-/// Earlier systems and Reduce Transparency: the solid full-width bar with a
-/// rule below it, as before.
-private struct ProgressChrome: ViewModifier {
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-
-    func body(content: Content) -> some View {
-        if OUXGlassAvailability.isAvailable && !reduceTransparency {
-            content
-                .padding(.horizontal, OUX.space4)
-                .padding(.vertical, OUX.space3)
-                .frame(maxWidth: 560, alignment: .leading)
-                .ouxGlass(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-                .padding(.horizontal, OUX.space6)
-                .padding(.top, OUX.space2)
-        } else {
-            content
-                .padding(.horizontal, OUX.space4)
-                .padding(.vertical, OUX.space2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(OUX.background.opacity(0.96))
-                .overlay(alignment: .bottom) { Rectangle().fill(OUX.borderSubtle).frame(height: 1) }
-        }
     }
 }

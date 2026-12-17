@@ -162,6 +162,9 @@ struct PreviewView: View {
             .frame(maxHeight: 560)
             .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
+            // The slides are what the app is about, so they sit just above
+            // the page like sheets of paper: a soft, short shadow.
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
             .accessibilityLabel(url == nil
                 ? String(localized: "Preparing the preview…")
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
@@ -314,17 +317,17 @@ private struct ReviewPanel: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Needs your review"), note: String(localized: "Suggestions were made on this device"))
                 Card {
-                    if model.isOn("alt-text") {
-                        ForEach(images) { image in
-                            AltTextEditor(image: image, goTo: goTo)
-                            Divider()
-                        }
+                    // Dividers only between rows, never under the last one,
+                    // so the card's own edge closes the list.
+                    let showImages = model.isOn("alt-text") ? images : []
+                    let showTitles = model.isOn("slide-titles") ? titleSlides : []
+                    ForEach(showImages) { image in
+                        AltTextEditor(image: image, goTo: goTo)
+                        if image.id != showImages.last?.id || !showTitles.isEmpty { CardDivider() }
                     }
-                    if model.isOn("slide-titles") {
-                        ForEach(titleSlides, id: \.self) { slide in
-                            TitleEditor(slide: slide, goTo: goTo)
-                            Divider()
-                        }
+                    ForEach(showTitles, id: \.self) { slide in
+                        TitleEditor(slide: slide, goTo: goTo)
+                        if slide != showTitles.last { CardDivider() }
                     }
                 }
             }
@@ -457,7 +460,7 @@ private struct PlainEnglishPanel: View {
                         }
                         .padding(.horizontal, OUX.space5)
                         .padding(.vertical, OUX.space4)
-                        if item.id != model.plainEnglish.last?.id { Divider() }
+                        if item.id != model.plainEnglish.last?.id { CardDivider() }
                     }
                 }
             }
@@ -486,7 +489,7 @@ private struct ChangesList: View {
                     Card {
                         ForEach(items) { item in
                             ChangeRow(item: item)
-                            if item.id != items.last?.id { Divider() }
+                            if item.id != items.last?.id { CardDivider() }
                         }
                     }
                 }
@@ -494,7 +497,7 @@ private struct ChangesList: View {
                 Card {
                     ForEach(0..<3, id: \.self) { index in
                         SkeletonRow()
-                        if index < 2 { Divider() }
+                        if index < 2 { CardDivider() }
                     }
                 }
             }
@@ -607,7 +610,7 @@ struct ExportView: View {
                 GroupHeading(title: String(localized: "Format"))
                 Card {
                     ForEach(Array(ExportFormat.allCases.enumerated()), id: \.element) { index, format in
-                        if index > 0 { Divider() }
+                        if index > 0 { CardDivider() }
                         formatRow(format)
                     }
                 }

@@ -435,7 +435,7 @@ struct PillPicker<Value: Hashable>: View {
                                 }
                             }
                             .matchedGeometryEffect(id: "pill", in: namespace)
-                            .scaleEffect(x: stretching ? 1.1 : 1, y: stretching ? 0.9 : 1)
+                            .scaleEffect(x: stretching ? 1.06 : 1, y: stretching ? 0.95 : 1)
                     }
                 }
                 .overlay {

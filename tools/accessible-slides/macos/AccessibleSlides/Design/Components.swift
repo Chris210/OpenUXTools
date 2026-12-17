@@ -106,8 +106,28 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) { content }
             .background(OUX.surface)
             .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-            // Separator colour normally; the 3:1 border with Increase Contrast.
-            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
+            // macOS 26 and later: no hairline. The card is told apart from
+            // the window by its fill alone, as grouped boxes are in macOS 27
+            // (design polish, 17 December 2026). Earlier systems keep the
+            // separator line. Increase Contrast always adds the 3:1 border.
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(CardEdge()))
+    }
+}
+
+/// A card's edge: none on macOS 26 and later, the separator before that,
+/// the 3:1 border with Increase Contrast everywhere.
+private struct CardEdge: ShapeStyle {
+    func resolve(in environment: EnvironmentValues) -> Color {
+        if environment.colorSchemeContrast == .increased { return OUX.border }
+        return OUXGlassAvailability.isAvailable ? .clear : OUX.borderSubtle
+    }
+}
+
+/// A divider between rows in a card, inset from the leading edge so it lines
+/// up with the rows' text, as list separators do in macOS 27.
+struct CardDivider: View {
+    var body: some View {
+        Divider().padding(.leading, OUX.space4)
     }
 }
 
@@ -202,7 +222,9 @@ struct PageHeading: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             if let stepLabel {
-                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.accentText)
+                // Muted, so the accent colour is kept for the current step
+                // and the one primary button (design polish, 17 December 2026).
+                Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
             }
             Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
             Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)

@@ -76,7 +76,7 @@ struct ImportView: View {
                                     NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
                                 }
                             }
-                            if recent != model.recents.last { Divider() }
+                            if recent != model.recents.last { CardDivider() }
                         }
                     }
                 }
@@ -212,7 +212,7 @@ private struct ReviewView: View {
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
-                                    if row.id != rows.last?.id { Divider() }
+                                    if row.id != rows.last?.id { CardDivider() }
                                 }
                             }
                         }

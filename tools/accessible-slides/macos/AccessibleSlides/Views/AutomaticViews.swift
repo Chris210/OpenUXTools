@@ -101,7 +101,7 @@ private struct AutomaticWorkingView: View {
                         Badge(kind: number < step ? .done : number == step ? .inProgress : .waiting)
                     }
                     .padding(OUX.space4)
-                    if index < stages.count - 1 { Divider() }
+                    if index < stages.count - 1 { CardDivider() }
                 }
             }
             .frame(maxWidth: .infinity)
