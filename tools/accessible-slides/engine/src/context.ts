@@ -62,14 +62,21 @@ export interface Item {
   suggestion?: string;
 }
 
-declare const reportSlide: undefined | ((slide: number, total: number, pass: string) => void);
+declare const reportSlide: undefined | ((slide: number, total: number, pass: string, done: number) => void);
 
 export class Context {
   pass = 'Preparing slides';
+  /** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
+  step = 0;
+  steps = 1;
 
   *slides() {
+    const total = this.pkg.slides.length;
     for (const slide of this.pkg.slides) {
-      if (typeof reportSlide === 'function') reportSlide(slide.number, this.pkg.slides.length, this.pass);
+      // How much of the whole run is done, from 0 to 1: every pass looks at
+      // every slide, so each slide of each pass is one equal share.
+      const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
+      if (typeof reportSlide === 'function') reportSlide(slide.number, total, this.pass, done);
       yield slide;
     }
   }

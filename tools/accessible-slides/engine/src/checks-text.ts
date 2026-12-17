@@ -6,14 +6,16 @@ import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } fro
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, blend, contrast, isLargeText, levelChain, resolveColour, runStyle, textBackground } from './style.ts';
+import { bestTextColour, blend, contrast, isLargeText, levelChain, resolveColour, runFont, runStyle, textBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
-import { estimateText, inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
+import { averageGlyphWidth, estimateText, inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
+import { applyFirstPage, canCopySlide, planSplit } from './split.ts';
+import type { SplitPlan } from './split.ts';
 
 interface TextRun {
   run: Element;
@@ -177,7 +179,7 @@ export function checkTextSize(ctx: Context): void {
     })) {
       for (const { run, shape } of small) {
         ensureRunProps(run).setAttribute('sz', String(min));
-        const autofit = path(shape.el, NS.p, 'txBody', 'bodyPr', 'normAutofit');
+        const autofit = path(path(shape.el, NS.p, 'txBody'), NS.a, 'bodyPr', 'normAutofit');
         autofit?.removeAttribute('fontScale');
         autofit?.removeAttribute('lnSpcReduction');
       }
@@ -605,14 +607,41 @@ interface TextSnapshot {
 }
 
 export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number) {
+  const sizeOf = (run: Element, paragraph: Element) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
+  // PowerPoint's shrink on overflow takes this many percentage points off
+  // every paragraph's line spacing, as well as scaling the text.
+  const reduction = Number(path(body, NS.a, 'bodyPr', 'normAutofit')?.getAttribute('lnSpcReduction') ?? 0) / 100000;
+  const spacing = (paragraph: Element) => {
+    const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null);
+    return Math.max(0.5, (value ? Number(value) / 100000 : 1) - reduction);
+  };
+  const gap = (paragraph: Element, which: 'spcBef' | 'spcAft') => {
+    const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+      const el = kid(pPr, NS.a, which);
+      if (!el) return null;
+      const pts = kid(el, NS.a, 'spcPts')?.getAttribute('val');
+      if (pts) return `pt:${pts}`;
+      const pct = kid(el, NS.a, 'spcPct')?.getAttribute('val');
+      return pct ? `pct:${pct}` : null;
+    });
+    if (!points) return 0;
+    const [kind, value] = points.split(':') as [string, string];
+    if (kind === 'pt') return (Number(value) / 100) * 12700;
+    const size = Math.max(...runs(paragraph).map((r) => sizeOf(r, paragraph)), 18);
+    return (Number(value) / 100000) * size * 1.2 * 12700;
+  };
   return estimateText(
     body,
     width,
-    (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100,
-    (paragraph) => {
-      const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null);
-      return value ? Number(value) / 100000 : 1;
-    },
+    sizeOf,
+    spacing,
+    (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation)),
+    (paragraph, index) => ({
+      indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute('marL')) ?? 0)),
+      // PowerPoint leaves out the space before the first paragraph in a box.
+      before: index === 0 ? 0 : gap(paragraph, 'spcBef'),
+      after: gap(paragraph, 'spcAft'),
+    }),
   );
 }
 
@@ -677,16 +706,25 @@ function spacingChanged(snap: TextSnapshot): boolean {
   return [...snap.spacing].some(([paragraph, original]) => value(path(paragraph, NS.a, 'pPr', 'lnSpc')) !== value(original));
 }
 
-/** Returns the original slide numbers that were given a comment. */
-export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot[]>): number[] {
+/** Space kept clear at the bottom of the slide when text grows or is split, in EMU (0.25 inch). */
+const BOTTOM_MARGIN = 228600;
+
+/**
+ * Returns the original slide numbers that were given a comment. When `plans`
+ * is given, a list that would run below the slide is split instead: the
+ * first level 1 bullet that does not fit, and everything after it, is kept
+ * for new slides (see split.ts), and its plan is added to `plans`.
+ */
+export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot[]>, plans?: SplitPlan[]): number[] {
   if (ctx.mode !== 'apply') return [];
   const { slideWidth, slideHeight } = ctx.pkg;
   const flagged: number[] = [];
   for (const slide of ctx.slides()) {
+    let splitHere = false;
     // What each text that could not fit still keeps: its 1.5 line spacing
     // (only the larger size was given back), its size (it was never
     // enlarged; only the line spacing was given back), or neither.
-    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' }[] = [];
+    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' | 'font' }[] = [];
     const obstacles = [slide.doc, slide.layout, slide.master].flatMap(doc => doc ?
       shapes(doc, { intoGroups: false }).filter(s => (doc === slide.doc || !s.placeholder) && (s.kind !== 'sp' || s.role === 'footer' || desc(s.el, NS.a, 't').length || desc(s.el, NS.a, 'blip').length))
         .map(s => ({ el: s.el, box: shapeBox(s, slide) })) : []);
@@ -704,6 +742,9 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         if (other.x > box.x && other.y < box.y + box.cy && other.y + other.cy > box.y)
           width = Math.min(width, other.x - box.x - 50800);
       }
+      // Keep a margin at the bottom of the slide, unless the box already
+      // reaches into it.
+      room = Math.min(room, Math.max(slideHeight - BOTTOM_MARGIN - box.y, box.cy));
       // Only overflow that the fixes caused counts; text that already ran
       // past its box keeps the room it had.
       const fits = (n: { height: number; widest: number }, cy: number) =>
@@ -715,6 +756,31 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       if (room > box.cy && fits(now, Math.min(now.height, room))) {
         setShapeBox(snap.shape, { ...box, cy: Math.min(now.height, room) });
         ctx.pkg.touch(slide.path);
+        continue;
+      }
+      // Chris's rule (2026-12-17): where text would run below the slide,
+      // the level 1 bullet that runs over, with everything after it, moves
+      // to a new slide, so the text keeps its accessible size and spacing.
+      if (plans && !splitHere && snap.shape.role === 'body' && snap.shape.placeholder && canCopySlide(slide)) {
+        const plan = planSplit(snap.body, room, (body) => measure(ctx, slide, snap.shape, body, box.cx).height);
+        if (plan) {
+          const split = { slide, shape: snap.shape, box, ...plan };
+          applyFirstPage(split);
+          plans.push(split);
+          splitHere = true;
+          ctx.pkg.touch(slide.path);
+          const note = ` Text that would have run below the slide was moved onto ${plan.pages.length === 2 ? 'a new slide' : `${plan.pages.length - 1} new slides`} after it, from the first level 1 bullet that did not fit.`;
+          const item = ctx.items.find((i) => i.slide === slide.number && ['larger-text', 'line-spacing'].includes(i.checkId) && (i.status === 'fixed' || i.status === 'needs-review'))
+            ?? ctx.items.find((i) => i.checkId === 'dyslexia-font' && (i.slide === slide.number || i.slide === 0));
+          if (item && !item.detail.includes(note)) item.detail += note;
+          continue;
+        }
+      }
+      // Text that no fix made larger or more widely spaced (it grew with a
+      // wider font or a longer title) has nothing to give back. Titles are
+      // left to PowerPoint's own shrinking; other text gets a comment.
+      if (!wasEnlarged(snap) && !spacingChanged(snap)) {
+        if (snap.shape.role !== 'title') { kept.push({ snap, kept: 'font' }); ctx.pkg.touch(slide.path); }
         continue;
       }
       // It cannot fit. Give back the larger sizes first and keep the 1.5
@@ -746,7 +812,9 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
     for (const { snap, kept: what } of kept) {
       const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : '';
       const where = snap.shape.name ? `"${snap.shape.name}"` : 'this text box';
-      const text = what === 'size'
+      const text = what === 'font'
+        ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.`
+        : what === 'size'
         ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.`
         : what === 'spacing'
           ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.`

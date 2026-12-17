@@ -367,7 +367,7 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
     if (size === null && el.getAttribute('sz')) size = Number(el.getAttribute('sz'));
     if (bold === null && el.getAttribute('b')) bold = el.getAttribute('b') === '1' || el.getAttribute('b') === 'true';
   }
-  const scale = path(shape.el, NS.p, 'txBody', 'bodyPr', 'normAutofit')?.getAttribute('fontScale');
+  const scale = path(path(shape.el, NS.p, 'txBody'), NS.a, 'bodyPr', 'normAutofit')?.getAttribute('fontScale');
   if (size !== null && scale) size = Math.round((size * Number(scale)) / 100000);
 
   const near = props.filter((p) => p.origin === 'run' || p.origin === 'paragraph' || p.origin === 'shape');
@@ -401,4 +401,25 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
 export function isLargeText(style: RunStyle): boolean {
   const pt = (style.sizeHundredths ?? 1800) / 100;
   return pt >= 18 || (style.bold && pt >= 14);
+}
+
+/**
+ * The Latin font a run is drawn in: its own, else the paragraph's, shape's,
+ * layout's or master's, else the theme's heading or body font. Null when
+ * none is named anywhere.
+ */
+export function runFont(run: Element, paragraph: Element, shape: ShapeInfo, slide: Slide, presentation: Document | null): string | null {
+  const pPr = kid(paragraph, NS.a, 'pPr');
+  const level = Number(pPr?.getAttribute('lvl') ?? 0);
+  const rPr = run.localName === 'endParaRPr' ? run : kid(run, NS.a, 'rPr');
+  const candidates = [rPr, kid(pPr, NS.a, 'defRPr'), ...levelChain(shape, slide, presentation, level).map((e) => kid(e.el, NS.a, 'defRPr'))];
+  let face: string | null = null;
+  for (const el of candidates) {
+    const named = kid(el, NS.a, 'latin')?.getAttribute('typeface');
+    if (named) { face = named; break; }
+  }
+  if (face && !face.startsWith('+')) return face;
+  const heading = face ? face.startsWith('+mj') : shape.role === 'title';
+  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, heading ? 'majorFont' : 'minorFont').item(0);
+  return kid(scheme, NS.a, 'latin')?.getAttribute('typeface') || null;
 }

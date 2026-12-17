@@ -88,18 +88,28 @@ final class AppModel {
         didSet { slideProgress = nil; progressToken = UUID() }
     }
 
+    /// How much of the current conversion is done, from 0 to 1, while the
+    /// engine works in Review Each Change. Nil when nothing is converting or
+    /// the work cannot be measured.
+    var conversionProgress: Double?
+
     private func reportSlide(_ number: Int, _ total: Int, _ pass: String = "") {
         guard number > 0, number <= total else { return }
         slideProgress = String(localized: "Working on slide \(number) out of \(total)") + (pass.isEmpty ? "" : " · " + pass)
     }
 
     private func progressHandler() -> Engine.ProgressHandler? {
-        guard case .working = automaticStage else { return nil }
+        let automatic: Bool
+        if case .working = automaticStage { automatic = true } else { automatic = false }
+        guard automatic || mode == .pro else { return nil }
+        if mode == .pro { conversionProgress = 0 }
         let token = progressToken
-        return { [weak self] number, total, pass in
+        return { [weak self] number, total, pass, done in
             Task { @MainActor in
                 guard let self, self.progressToken == token else { return }
                 self.reportSlide(number, total, pass)
+                // Only ever forward: a newer run starts again from 0 itself.
+                if self.mode == .pro, self.isBusy { self.conversionProgress = max(self.conversionProgress ?? 0, done) }
             }
         }
     }
@@ -117,6 +127,14 @@ final class AppModel {
     /// The slide shown in the Before and After previews (1-based). Both panes
     /// always show the same slide.
     var previewSlide = 1
+    /// Which of the slides the After preview shows (from 1), when the
+    /// slide's text was moved onto new slides in the copy.
+    var previewPart = 1
+    /// How many slides the previewed slide became in the copy.
+    var previewParts: Int {
+        guard previewSlide >= 1, let parts = preview?.slideParts, previewSlide <= parts.count else { return 1 }
+        return max(1, parts[previewSlide - 1])
+    }
     var beforeSlideURL: URL?
     var afterSlideURL: URL?
     /// One-slide copies, made once and reused, keyed by deck version and slide.
@@ -129,6 +147,15 @@ final class AppModel {
     /// Changes whenever another file is opened or the file is closed.
     private var fileGeneration = 0
     private var afterOffset: Int { preview?.slidesAddedAtStart ?? 0 }
+    /// The slide in the copy that shows `part` (from 1) of original slide `number`.
+    private func afterSlideNumber(_ number: Int, part: Int = 1) -> Int {
+        if let map = preview?.slideMap, number >= 1, number <= map.count {
+            let parts = preview?.slideParts?[number - 1] ?? 1
+            return map[number - 1] + min(max(part, 1), max(parts, 1)) - 1
+        }
+        // A "Slides to review" slide at the start moves every slide on by one.
+        return number + afterOffset
+    }
     var thumbnails: [String: NSImage] = [:]
 
     // MARK: Choices
@@ -175,7 +202,10 @@ final class AppModel {
     private var busyCount = 0
     var isBusy: Bool { busyCount > 0 }
     private func beginBusy() { busyCount += 1 }
-    private func endBusy() { busyCount = max(0, busyCount - 1) }
+    private func endBusy() {
+        busyCount = max(0, busyCount - 1)
+        if busyCount == 0 { conversionProgress = nil; if mode == .pro { slideProgress = nil } }
+    }
     var errorMessage: String?
     /// A PDF the person dropped or chose. The Import screen offers to convert
     /// it with LibreOffice; nothing happens unless they choose to.
@@ -540,6 +570,7 @@ final class AppModel {
         preview = nil
         previewFile = nil
         previewSlide = 1
+        previewPart = 1
         beforeSlideURL = nil
         afterSlideURL = nil
         slideCopies = [:]
@@ -795,7 +826,7 @@ final class AppModel {
             afterVersion = UUID().uuidString
             if let old = previewFile { try? FileManager.default.removeItem(at: old.deletingLastPathComponent()) }
             previewFile = url
-            await showSlide(previewSlide, announcing: false)
+            await showSlide(previewSlide, part: previewPart, announcing: false)
             if let oldVersion { discardSlideCopies(version: oldVersion) }
             return true
         } catch {
@@ -859,24 +890,29 @@ final class AppModel {
     /// which page to show, so each pane gets a one-slide copy of its deck.
     /// Both copies are ready before either pane changes, so Before and After
     /// always move together.
-    func showSlide(_ number: Int, announcing: Bool = true) async {
+    func showSlide(_ number: Int, part: Int = 1, announcing: Bool = true) async {
         guard let fileData, slideCount > 0 else { return }
         let number = min(max(number, 1), slideCount)
         previewSlide = number
+        previewPart = min(max(part, 1), previewParts)
+        let shownPart = previewPart
         slideRequest += 1
         let request = slideRequest
         do {
             let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
             var after: URL?
             if let afterData, let afterVersion {
-                // A "Slides to review" slide at the start moves every slide on by one.
-                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: number + afterOffset)
+                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: afterSlideNumber(number, part: shownPart))
             }
             // A quicker, later click wins; an older request never overwrites it.
             guard request == slideRequest else { return }
             beforeSlideURL = beforeURL
             afterSlideURL = after
-            if announcing { announce(String(localized: "Slide \(number) of \(slideCount)")) }
+            if announcing {
+                var message = String(localized: "Slide \(number) of \(slideCount)")
+                if previewParts > 1 { message += ". " + String(localized: "After: part \(shownPart) of \(previewParts)") }
+                announce(message)
+            }
         } catch {
             guard request == slideRequest else { return }
             fail(error.localizedDescription)
@@ -892,7 +928,7 @@ final class AppModel {
             Task {
                 _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
                 if let afterData, let afterVersion {
-                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: neighbour + afterOffset)
+                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: afterSlideNumber(neighbour))
                 }
             }
         }

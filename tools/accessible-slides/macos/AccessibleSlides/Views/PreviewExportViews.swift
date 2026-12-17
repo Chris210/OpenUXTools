@@ -90,7 +90,7 @@ struct PreviewView: View {
 
                 HStack(spacing: OUX.space4) {
                     if layout != "after" { pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL) }
-                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL) }
+                    if layout != "before" { pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // Two-finger swipe left or right on the trackpad changes slide,
@@ -150,11 +150,14 @@ struct PreviewView: View {
         if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
     }
 
-    private func pane(title: String, subtitle: String, url: URL?) -> some View {
+    private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).ouxFont(.bodyLarge, weight: .bold)
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            if isAfter, model.previewParts > 1 {
+                SplitSlideParts()
             }
             QuickLookView(url: url)
                 .aspectRatio(slideAspect, contentMode: .fit)
@@ -163,6 +166,31 @@ struct PreviewView: View {
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
                 .accessibilityLabel("\(title): \(subtitle), slide \(model.previewSlide)")
+        }
+    }
+}
+
+/// Shown above the After preview when the slide's text was moved onto new
+/// slides in the copy, so every slide it became can be checked.
+private struct SplitSlideParts: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text("Split into \(model.previewParts) slides so the text stays on the slide")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+            Picker("Part", selection: Binding(
+                get: { model.previewPart },
+                set: { part in Task { await model.showSlide(model.previewSlide, part: part) } }
+            )) {
+                ForEach(1...model.previewParts, id: \.self) { part in
+                    Text("Part \(part)").tag(part)
+                }
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
         }
     }
 }

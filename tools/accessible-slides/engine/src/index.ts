@@ -22,6 +22,9 @@ import { buildReport } from './report.ts';
 import type { AddedSlide } from './report.ts';
 import { quickSingleSlide } from './slidecopy.ts';
 import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
+import { finalSlideOrder, insertContinuations, renumberAddedSlideNumbers, writeOutAutofit } from './split.ts';
+import type { SplitPlan } from './split.ts';
+import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import {
   checkCalmColours,
   checkConsistentLayout,
@@ -153,12 +156,16 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
   const pkg = new Package(bytes);
   // Analysis looks for everything, whatever is switched on.
   const ctx = new Context(pkg, 'analyse', options);
+  // Passes for the progress bar: finding pictures, every check, final layout.
+  ctx.steps = PIPELINE.length + 2;
   rememberImageKeys(ctx);
-  for (const step of PIPELINE) {
+  PIPELINE.forEach((step, index) => {
+    ctx.step = index + 1;
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
     step(ctx);
-  }
+  });
   ctx.pass = 'Final layout';
+  ctx.step = PIPELINE.length + 1;
   convertParagraphsToBullets(ctx);
   const images = pkg.slides.flatMap((slide) => listImages(ctx, slide));
   const titles = ctx.items
@@ -202,6 +209,10 @@ export interface ApplyResult {
   slidesAddedAtStart: number;
   /** Original slide numbers that were given a comment to review. */
   commentedSlides: number[];
+  /** For each original slide (index 0 = slide 1), its slide number in the copy. */
+  slideMap: number[];
+  /** For each original slide, how many slides it became (more than 1 when text was moved onto new slides). */
+  slideParts: number[];
 }
 
 export interface ApplyNames {
@@ -215,27 +226,50 @@ export interface ApplyNames {
 export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyNames = { fileName: 'presentation.pptx', outputName: 'presentation-accessible.pptx', date: '' }): ApplyResult {
   const pkg = new Package(bytes);
   const ctx = new Context(pkg, 'apply', options);
+  // Passes for the progress bar: reading the slides, every check, fitting
+  // text on the slides, and bullet points.
+  ctx.steps = PIPELINE.length + 3;
   rememberImageKeys(ctx);
   const before = snapshotText(ctx);
-  for (const step of PIPELINE) {
+  PIPELINE.forEach((step, index) => {
+    ctx.step = index + 1;
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
     step(ctx);
-  }
+  });
   ctx.pass = 'Final layout';
-  const commented = keepTextOnSlide(ctx, before);
+  ctx.step = PIPELINE.length + 1;
+  const plans: SplitPlan[] = [];
+  const commented = keepTextOnSlide(ctx, before, plans);
   // After the other text changes, so the room bullet points need is
   // measured with the final font, size and spacing.
+  ctx.step = PIPELINE.length + 2;
   convertParagraphsToBullets(ctx);
   pkg.saveAsPresentation();
+  // Slides continued onto a new slide get their copies now, after every
+  // other change, so each copy matches its slide.
+  const { added, copies } = insertContinuations(pkg, plans, ENGINE_TEXT_LANGUAGE);
+  const addedBefore = (slide: number) => [...added].reduce((n, [s, count]) => n + (s < slide ? count : 0), 0);
+  // Sizes and spacing written out in full, so Quick Look (the preview) and
+  // PowerPoint draw the text the same.
+  for (const slide of pkg.slides) if (writeOutAutofit(slide, slide.doc, ctx.presentation)) pkg.touch(slide.path);
+  for (const copy of copies) writeOutAutofit(copy.source, copy.doc, ctx.presentation);
   // The overview slide goes first, then the review slide in front of it, as
   // the review slide is meant to be deleted.
   const numbered = ctx.items.some((i) => i.checkId === 'slide-numbers' && (i.status === 'fixed' || i.status === 'needs-review'));
   const reviewSlides = pkg.slides.filter(isReviewSlide).length;
-  const overviewAdded = ctx.overview && pkg.slides[0]
-    ? addOverviewSlide(pkg, ctx.overview, ctx.settings, mainLanguage(ctx, pkg.slides[0]) || 'en-GB', numbered ? { total: pkg.slides.length - reviewSlides + 1 } : null)
+  const willAddOverview = !!(ctx.overview && pkg.slides[0]);
+  if (numbered && copies.length) {
+    const order = finalSlideOrder(pkg).filter((p) => !pkg.slides.some((s) => s.path === p && isReviewSlide(s)));
+    renumberAddedSlideNumbers(pkg, order, willAddOverview ? 1 : 0);
+  }
+  const overviewAdded = willAddOverview
+    ? addOverviewSlide(pkg, ctx.overview!, ctx.settings, mainLanguage(ctx, pkg.slides[0]!) || 'en-GB', numbered ? { total: pkg.slides.length + copies.length - reviewSlides + 1 } : null)
     : 0;
-  const reviewAdded = commented.length ? addReviewSlide(pkg, commented, ctx.settings, overviewAdded) : 0;
+  const reviewAdded = commented.length ? addReviewSlide(pkg, commented.map((n) => n + addedBefore(n)), ctx.settings, overviewAdded) : 0;
   const slidesAddedAtStart = overviewAdded + reviewAdded;
+  // Where each original slide is in the copy, and how many slides it became.
+  const slideMap = pkg.slides.map((s) => s.number + slidesAddedAtStart + addedBefore(s.number));
+  const slideParts = pkg.slides.map((s) => 1 + (added.get(s.number) ?? 0));
   // The review slide goes in front of the overview slide.
   const addedSlides: AddedSlide[] = [...(reviewAdded ? ['review' as const] : []), ...(overviewAdded ? ['overview' as const] : [])];
   const output = pkg.save();
@@ -243,8 +277,9 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   const reportHtml = buildReport({
     fileName: names.fileName,
     outputName: names.outputName,
-    slideCount: pkg.slides.length + slidesAddedAtStart,
+    slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
     slidesAddedAtStart,
+    outputSlide: (slide) => slide + slidesAddedAtStart + addedBefore(slide),
     addedSlides,
     items,
     enabled: (id) => ctx.enabled(id),
@@ -260,6 +295,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     reportHtml,
     slidesAddedAtStart,
     commentedSlides: commented,
+    slideMap,
+    slideParts,
     counts: {
       changesApplied: items.filter((i) => i.status === 'fixed' || i.status === 'needs-review').reduce((n, i) => n + i.count, 0),
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
@@ -310,7 +347,7 @@ export const bridge = {
   apply(base64: string, optionsJson: string, namesJson: string): string {
     return wrap(() => {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
-      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides };
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
     });
   },
   slide(base64: string, number: number): string {

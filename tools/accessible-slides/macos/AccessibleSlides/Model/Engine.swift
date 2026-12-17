@@ -250,6 +250,11 @@ struct ApplyResult: Codable {
     let slidesAddedAtStart: Int?
     /// Original slide numbers that were given a comment to review.
     let commentedSlides: [Int]?
+    /// For each original slide (index 0 = slide 1), its slide number in the copy.
+    let slideMap: [Int]?
+    /// For each original slide, how many slides it became. More than 1 when
+    /// text that would have run below the slide was moved onto new slides.
+    let slideParts: [Int]?
 
     var fileData: Data? { Data(base64Encoded: fileBase64) }
 }
@@ -264,18 +269,20 @@ struct EngineError: Error, LocalizedError, Codable {
 
 /// One JavaScriptCore context, used from one task at a time.
 actor Engine {
-    typealias ProgressHandler = @Sendable (Int, Int, String) -> Void
+    /// Slide number, number of slides, the pass running, and how much of the
+    /// whole run is done (0 to 1), for the progress bar.
+    typealias ProgressHandler = @Sendable (Int, Int, String, Double) -> Void
 
     // The engine runs serially. Limit UI traffic during fast passes over large decks.
     private func installProgress(_ handler: ProgressHandler?) throws {
         guard let handler else { return }
         _ = try load()
         var last = Date.distantPast
-        let callback: @convention(block) (Int32, Int32, String) -> Void = { number, total, pass in
+        let callback: @convention(block) (Int32, Int32, String, Double) -> Void = { number, total, pass, done in
             let now = Date()
             guard now.timeIntervalSince(last) >= 0.08 else { return }
             last = now
-            handler(Int(number), Int(total), pass)
+            handler(Int(number), Int(total), pass, done.isFinite ? min(max(done, 0), 1) : 0)
         }
         context?.setObject(callback, forKeyedSubscript: "reportSlide" as NSString)
     }
