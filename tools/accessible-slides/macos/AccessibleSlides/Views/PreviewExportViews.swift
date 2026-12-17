@@ -131,13 +131,23 @@ struct PreviewView: View {
     /// value (16:9 at first) if Quick Look cannot make one.
     private func measureSlide() async {
         guard let url = model.beforeSlideURL else { return }
+        // First choice: the slide size written in the deck itself (PowerPoint
+        // and OpenDocument-converted .pptx files store it in
+        // ppt/presentation.xml). Quick Look sometimes returns the file's
+        // document icon instead of the slide, which gave a tall, mostly
+        // empty preview box (Chris, 17 December 2026).
+        if let aspect = await Task.detached(priority: .utility, operation: { SlideSize.aspect(ofPresentationAt: url) }).value {
+            slideAspect = aspect
+            return
+        }
         let request = QLThumbnailGenerator.Request(fileAt: url, size: CGSize(width: 400, height: 400), scale: 1, representationTypes: .thumbnail)
         guard let thumbnail = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request) else { return }
         let size = thumbnail.nsImage.size
         guard size.width > 0, size.height > 0 else { return }
         let aspect = size.width / size.height
-        // Ignore odd shapes (for example a generic file icon).
-        if (0.5...3.0).contains(aspect), abs(aspect - 1) > 0.01 { slideAspect = aspect }
+        // Ignore odd shapes, such as a document icon (portrait, about 0.7)
+        // or a square generic icon. Slides wider than tall are the norm.
+        if (1.05...3.0).contains(aspect) { slideAspect = aspect }
     }
 
     private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
@@ -876,5 +886,33 @@ private struct SavedTick: View {
         } else {
             image.transition(.symbolEffect(.appear.byLayer))
         }
+    }
+}
+
+/// Reads a PowerPoint file's slide size (`<p:sldSz cx="…" cy="…">` in
+/// ppt/presentation.xml) with the Mac's own `unzip`. Nothing is written.
+enum SlideSize {
+    static func aspect(ofPresentationAt url: URL) -> CGFloat? {
+        guard url.pathExtension.lowercased() == "pptx" else { return nil }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+        process.arguments = ["-p", url.path, "ppt/presentation.xml"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = FileHandle.nullDevice
+        do { try process.run() } catch { return nil }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0, let xml = String(data: data, encoding: .utf8),
+              let tag = xml.range(of: #"<p:sldSz[^>]*>"#, options: .regularExpression) else { return nil }
+        let element = String(xml[tag])
+        func number(_ name: String) -> CGFloat? {
+            guard let match = element.range(of: name + #"="(\d+)""#, options: .regularExpression) else { return nil }
+            let digits = element[match].filter(\.isNumber)
+            return Double(digits).map { CGFloat($0) }
+        }
+        guard let cx = number("cx"), let cy = number("cy"), cx > 0, cy > 0 else { return nil }
+        let aspect = cx / cy
+        return (0.3...4.0).contains(aspect) ? aspect : nil
     }
 }

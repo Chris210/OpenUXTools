@@ -320,9 +320,11 @@ struct StepActionButtons: View {
                 if let backTitle = spec.backTitle, let back = spec.back {
                     // No Esc shortcut: on the Mac, Esc cancels or closes; it
                     // does not go back a page (HIG, Keyboards). Tab reaches it.
+                    // Back is a plain bordered button (grey, never accent),
+                    // so only the way forward is coloured.
                     Button(backTitle, action: back)
                         .controlSize(.large)
-                        .modifier(FloatingIf(floating: floating, prominent: false))
+                        .buttonStyle(.bordered)
                         .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .trailing)))
                 }
                 Button(action: spec.next) {
@@ -387,11 +389,25 @@ private struct PinnedStepActions: ViewModifier {
                     StepActionButtons(spec: spec, floating: true)
                         .padding(.horizontal, OUX.space6)
                         .padding(.vertical, OUX.space3)
-                        // Reduce Transparency: a solid bar, never see-through.
+                        // A strip of its own (Chris, 17 December 2026: not
+                        // buttons hovering over the page): a frosted bar
+                        // material with a hairline on top, so the page can
+                        // be glimpsed behind it but the strip is always seen.
+                        // Reduce Transparency makes it solid.
+                        .background {
+                            VStack(spacing: 0) {
+                                Divider()
+                                Rectangle().fill(.bar)
+                            }
+                            .ignoresSafeArea()
+                        }
                         .solidWithReduceTransparency()
                 }
             }
-            .ouxScrollEdges([.top, .bottom])
+            // The page fades softly under the toolbar at the top; the strip
+            // at the bottom has a hard edge, as it is a bar of its own.
+            .ouxScrollEdges(.top)
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
     }
 }
 
