@@ -214,7 +214,7 @@ struct HelpView: View {
                         .accessibilityHint("Opens in your web browser.")
                     }
                 }
-                section(String(localized: "Privacy"), String(localized: "EverySlide checks and fixes your presentation on this Mac. LibreOffice and Keynote, when used to convert files, also run on this Mac. Sparkle connects to GitHub to check for and download updates.") + (AppInfo.userTestingAvailable ? " " + String(localized: "Help › User Testing… sends your anonymous questionnaire answers, your comment and the app’s version number, but only when you choose Submit.") : ""))
+                section(String(localized: "Privacy"), String(localized: "EverySlide checks and fixes your presentation on this Mac. LibreOffice and Keynote, when used to convert files, also run on this Mac. Sparkle connects to GitHub to check for and download updates.") + " " + String(localized: "Help › Provide Feedback… opens a feedback form in your web browser. Microsoft hosts the form on Microsoft Forms, and Microsoft’s privacy statement applies to what you enter there."))
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     Text("Sources").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     ForEach(model.catalogue?.sources ?? []) { source in
@@ -267,9 +267,7 @@ struct PrivacySheet: View {
                     paragraph("Apple Intelligence reads a slide’s title and text when it writes alt text only if you turn that on in Settings. It still runs on this Mac only.")
                     paragraph("Apple’s Writing Tools are off in this app unless you turn them on in Settings. Writing Tools can send the text you select to Apple’s Private Cloud Compute servers, or to ChatGPT if you have turned that on.")
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
-                    if AppInfo.userTestingAvailable {
-                        paragraph("Help › User Testing… is an optional, anonymous questionnaire. Only when you choose Submit does it send your answers, your comment and the app’s version number. It sends nothing about you, your Mac or your slides.")
-                    }
+                    paragraph("Help › Provide Feedback… opens a feedback form in your web browser. Microsoft hosts the form on Microsoft Forms, and Microsoft’s privacy statement applies to what you enter there.")
                     paragraph("Confidential information in your slides stays confidential. The app reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies.")
                     paragraph("The names of files you open also appear in File › Open Recent and in the app’s Dock menu, as with other Mac apps. To remove them, choose File › Open Recent › Clear Menu.")
                     Text(LibreOfficeLink.text(String(localized: "Keynote, older PowerPoint, OpenDocument and WPS files are opened with Keynote or LibreOffice on this Mac. If you save the copy in a folder that syncs, such as iCloud Drive or OneDrive, that service copies it like any other file.")))

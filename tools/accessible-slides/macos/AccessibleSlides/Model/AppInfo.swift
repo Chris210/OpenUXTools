@@ -19,37 +19,15 @@ enum AppInfo {
     static let orcid = URL(string: "https://orcid.org/0000-0002-3435-1883")!
     /// The public source code, so anyone can check what the app does.
     static let sourceCode = URL(string: "https://github.com/Chris210/OpenUXTools")!
-    /// Where feedback goes (Chris's choice). The subject stays in English so
-    /// feedback is easy to sort.
-    static let feedbackAddress = "778tcbfs2@relay.firefox.com"
-    static let feedbackSubject = "EverySlide Feedback"
+    /// The feedback form (Chris's choice, 2026-12-18): a Microsoft Forms
+    /// questionnaire that opens in the default web browser. Microsoft hosts
+    /// it; the app itself sends nothing.
+    static let feedbackForm = URL(string: "https://forms.cloud.microsoft/e/xfM25qpPKQ")!
 
-    /// Where Help › User Testing… sends its anonymous answers: the relay in
-    /// tools/accessible-slides/feedback/relay, once it is deployed. Until then
-    /// this is nil and the window says sending is not set up, keeping the
-    /// answers. The app holds no token; the relay does.
-    static let susEndpoint: URL? = nil
-
-    /// Help › User Testing… is shown in every release (Chris, 2026-12-18).
-    /// Until susEndpoint is set, the window says sending is not set up,
-    /// keeps the answers on this Mac and turns Submit off.
-    static let userTestingAvailable = true
-
-    /// Opens a new email to the feedback address in the default mail app.
-    /// If no mail app can open it, the address is copied and shown instead.
+    /// Opens the feedback form in the default web browser.
     @MainActor
     static func provideFeedback() {
-        var parts = URLComponents()
-        parts.scheme = "mailto"
-        parts.path = feedbackAddress
-        parts.queryItems = [URLQueryItem(name: "subject", value: feedbackSubject)]
-        if let url = parts.url, NSWorkspace.shared.urlForApplication(toOpen: url) != nil, NSWorkspace.shared.open(url) { return }
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(feedbackAddress, forType: .string)
-        let alert = NSAlert()
-        alert.messageText = String(localized: "No mail app is set up on this Mac")
-        alert.informativeText = String(localized: "The feedback address has been copied: \(feedbackAddress). Paste it into your email, with the subject “\(feedbackSubject)”.")
-        alert.runModal()
+        NSWorkspace.shared.open(feedbackForm)
     }
 
     /// The public download page, where people can pay what they like
