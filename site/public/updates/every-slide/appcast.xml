@@ -3,6 +3,15 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.12</title>
+            <pubDate>Fri, 18 Dec 2026 14:57:11 +0000</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.0.12</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.12.zip" length="5387286" type="application/octet-stream" sparkle:edSignature="82+huAuJmZLKtseKxBAGXT7WhcyFfzAdVEadFS3DnMjYKcekE+/ZeGwbBsh9QIYauEIyj5QFgBw/x7XMLe3IBg==" />
+            <description sparkle:format="plain-text">Help &gt; User Testing… has been removed. Help &gt; Provide Feedback… now opens a short feedback form in your web browser instead of a new email. Microsoft hosts the form on Microsoft Forms. Nothing changes in how EverySlide checks or fixes your slides.</description>
+        </item>
+        <item>
             <title>1.0.11</title>
             <pubDate>Fri, 18 Dec 2026 13:54:19 +0000</pubDate>
             <sparkle:version>12</sparkle:version>
