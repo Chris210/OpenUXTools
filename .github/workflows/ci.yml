@@ -22,3 +22,19 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:pages
+
+  # Help › User Testing…: the SUS relay and the spreadsheet script.
+  sus-feedback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node --test tools/accessible-slides/feedback/relay/test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "openpyxl==3.1.5"
+      - run: python3 -m unittest discover -s scripts
+        working-directory: tools/accessible-slides/feedback/repo-template

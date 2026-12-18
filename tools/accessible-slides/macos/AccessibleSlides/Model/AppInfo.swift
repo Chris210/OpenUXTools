@@ -24,6 +24,12 @@ enum AppInfo {
     static let feedbackAddress = "778tcbfs2@relay.firefox.com"
     static let feedbackSubject = "EverySlide Feedback"
 
+    /// Where Help › User Testing… sends its anonymous answers: the relay in
+    /// tools/accessible-slides/feedback/relay, once it is deployed. Until then
+    /// this is nil and the window says sending is not set up, keeping the
+    /// answers. The app holds no token; the relay does.
+    static let susEndpoint: URL? = nil
+
     /// Opens a new email to the feedback address in the default mail app.
     /// If no mail app can open it, the address is copied and shown instead.
     @MainActor
