@@ -3,6 +3,15 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.10</title>
+            <pubDate>Fri, 18 Dec 2026 13:09:28 +0000</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>1.0.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.10.zip" length="5551656" type="application/octet-stream" sparkle:edSignature="Lr4ULLK8nrM/WynnkBWxCXQLaPt4GMAuPqzMptK9TM9RoyYKKSgwFlvlztkyF4+QpDdLExLqVOyIoSYwL/9UAQ==" />
+            <description sparkle:format="plain-text">This update prepares EverySlide for an optional, anonymous usability questionnaire, which will appear in the Help menu in a later update. Nothing changes in how EverySlide checks or fixes your slides.</description>
+        </item>
+        <item>
             <title>1.0.9</title>
             <pubDate>Thu, 17 Dec 2026 21:24:44 +0000</pubDate>
             <sparkle:version>10</sparkle:version>
