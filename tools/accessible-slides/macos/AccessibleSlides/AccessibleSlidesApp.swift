@@ -227,7 +227,7 @@ private struct HelpCommand: View {
         }
         // The anonymous SUS questionnaire. Sends nothing until the person
         // answers every statement and chooses Submit.
-        // Hidden until the relay is deployed (AppInfo.susEndpoint).
+        // Shown always; without a relay the window explains that sending is not set up.
         if AppInfo.userTestingAvailable {
             Button { openWindow(id: "user-testing") } label: {
                 MenuItemLabel("User Testing…", systemImage: "checklist")
