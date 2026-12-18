@@ -25,6 +25,8 @@ struct UsabilitySurveyView: View {
 // MARK: - Questionnaire
 
 private struct QuestionnaireView: View {
+    @Environment(UsabilitySurvey.self) private var survey
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: OUX.space5) {
@@ -32,6 +34,11 @@ private struct QuestionnaireView: View {
                     Text("User testing").ouxFont(.title).accessibilityAddTraits(.isHeader)
                     Text("Ten short statements about EverySlide, then space for any further comments. It takes about two minutes.")
                         .ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted).readableWidth()
+                }
+
+                // Before the relay is live: say so before anyone answers.
+                if !survey.canSend {
+                    Callout(symbol: "exclamationmark.triangle", text: SubmitBar.notSetUpMessage)
                 }
 
                 Callout(
@@ -200,9 +207,9 @@ private struct SubmitBar: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
-                .disabled(!survey.isComplete || survey.phase == .sending)
-                .help(survey.isComplete ? String(localized: "Sends your anonymous answers.") : String(localized: "Answer all ten statements first."))
-                .accessibilityHint(survey.isComplete ? Text("Sends your anonymous answers.") : Text("Answer all ten statements first."))
+                .disabled(!survey.canSend || !survey.isComplete || survey.phase == .sending)
+                .help(submitHelp)
+                .accessibilityHint(Text(submitHelp))
             }
         }
         .padding(.horizontal, OUX.space6)
@@ -221,6 +228,15 @@ private struct SubmitBar: View {
                 AccessibilityNotification.Announcement(message(for: errorOf(phase))).post()
             }
         }
+    }
+
+    static var notSetUpMessage: String {
+        String(localized: "Sending feedback is not set up in this version of EverySlide. Your answers are kept on this Mac.")
+    }
+
+    private var submitHelp: String {
+        if !survey.canSend { return Self.notSetUpMessage }
+        return survey.isComplete ? String(localized: "Sends your anonymous answers.") : String(localized: "Answer all ten statements first.")
     }
 
     private var isRetry: Bool {
@@ -242,7 +258,7 @@ private struct SubmitBar: View {
         case .failed:
             String(localized: "Something went wrong while saving your answers. Please try again later. Your answers are kept on this Mac until they are sent.")
         case .notSetUp:
-            String(localized: "Sending feedback is not set up in this version of EverySlide. Your answers are kept on this Mac.")
+            Self.notSetUpMessage
         }
     }
 }

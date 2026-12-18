@@ -110,6 +110,11 @@ final class UsabilitySurvey {
         self.session = session ?? URLSession(configuration: .ephemeral)
     }
 
+    /// False while this build has no relay address. The window then says so
+    /// before anyone answers, keeps the answers on this Mac and turns Submit
+    /// off, so it never claims to have sent anything.
+    var canSend: Bool { endpoint != nil }
+
     var answeredCount: Int { draft.answers.compactMap { $0 }.count }
     var isComplete: Bool { answeredCount == SUS.items.count }
 
