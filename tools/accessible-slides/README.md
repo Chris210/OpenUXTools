@@ -186,15 +186,9 @@ macOS does not give other apps its Bold Text or Text size settings, so use the a
 
 Menu icons are hidden by default, as in macOS 27. Settings › Menus › Show menu icons turns them on for every item in each menu group.
 
-## User testing (SUS)
+## Feedback
 
-Help › User Testing… opens an optional, anonymous questionnaire. Until the app is built with a relay address in `AppInfo.susEndpoint`, the window says at the top that sending is not set up in this version, keeps the answers on this Mac and turns Submit off, so it never shows the thank-you message. The questionnaire holds the ten statements of the System Usability Scale (SUS; Brooke, 1996), each answered on a 1 to 5 radio scale (strongly disagree to strongly agree), then a free-text box for any further comments. Submit stays off until all ten statements are answered, following Brooke's instruction that every item is answered and that a person who cannot decide marks the centre point (3).
-
-- **Wording:** the statements are Brooke's (1996) standard wording, including “system”, and stay in English in every interface language, because the published SUS norms rest on that wording and our own translations would not be validated. The text around them is translated.
-- **What is sent:** only when the person chooses Submit, and only the ten answers, the comment, the app version and the build number. The app replaces the headers macOS would add (its version, CFNetwork version and preferred languages) and uses an ephemeral connection (no cookies or cache). The window warns people not to type anything that could identify them in the comment.
-- **Where it goes:** a small relay (`feedback/relay`, a Cloudflare Worker) checks the request (4 KB limit, exactly four fields, answers 1 to 5, comment up to 2,000 characters, five responses a minute in total) and starts a GitHub Actions workflow in a private repository. The app holds no token; the relay holds the only one, limited to that one repository. The relay reads no IP address and keeps no logs. The workflow checks the response again, saves it with the date only (no time), rebuilds the spreadsheet and emails the feedback address. Setup: [`feedback/README.md`](feedback/README.md).
-- **Scoring:** for each response, odd items score (answer − 1), even items score (5 − answer), and the total × 2.5 gives 0 to 100 (Brooke, 1996). The spreadsheet (`sus-responses.xlsx`) works this out with formulas for each response, and gives the number of responses, mean, standard deviation, median, range and a 95% confidence interval (t), the mean for each app version, and the mean answer for each statement.
-- **Offline:** answers are kept on the Mac (in the app's settings) until they are sent, so closing the window, quitting or losing the connection loses nothing. A failed send says why and offers Try Again.
+Help › Provide Feedback… opens a feedback form in the default web browser (https://forms.cloud.microsoft/e/xfM25qpPKQ). Microsoft hosts the form on Microsoft Forms, so Microsoft's privacy statement applies to what people enter there. The app itself sends nothing: it only asks macOS to open the link.
 
 ## Sources
 
@@ -208,7 +202,6 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
 - Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17). New York: ACM, pp. 72–80. Available at: [https://doi.org/10.1145/3132525.3132546](https://doi.org/10.1145/3132525.3132546) (Accessed: 16 December 2026).
 - Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’, Educational Media International, 63(1), pp. 6–27. Available at: [https://doi.org/10.1080/09523987.2025.2544118](https://doi.org/10.1080/09523987.2025.2544118) (Accessed: 16 December 2026).
-- Brooke, J. (1996) ‘SUS: a “quick and dirty” usability scale’, in Jordan, P.W., Thomas, B., Weerdmeester, B.A. and McClelland, I.L. (eds) Usability Evaluation in Industry. London: Taylor & Francis, pp. 189–194.
 
 ## Sidebar
 
