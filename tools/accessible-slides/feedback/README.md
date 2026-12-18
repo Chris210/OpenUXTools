@@ -65,7 +65,7 @@ Costs: Cloudflare Workers' free plan and GitHub Actions' free minutes for privat
 
 ## Files
 
-- `relay/src/index.js`: the Worker. Tests: `node --test tools/accessible-slides/feedback/relay/test` (from the repository root).
+- `relay/src/index.js`: the Worker. Tests: `node --test tools/accessible-slides/feedback/relay/test/relay.test.mjs` (from the repository root).
 - `relay/wrangler.toml`: Worker settings: target repository, no logs, rate limit.
 - `repo-template/`: the content of the private repository. `scripts/record_sus.py` saves a response and rebuilds `sus-responses.csv`, `sus-responses.xlsx` (with formulas) and `SUMMARY.md`; tests: `python3 -m unittest discover -s scripts` from `repo-template` (needs `openpyxl`).
 
