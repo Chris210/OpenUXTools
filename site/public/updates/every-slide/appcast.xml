@@ -3,6 +3,15 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.11</title>
+            <pubDate>Fri, 18 Dec 2026 13:54:19 +0000</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.0.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.11.zip" length="5552380" type="application/octet-stream" sparkle:edSignature="XfPbfGkBxEOWCfY5d0opGSejngxwrG82cMho+zQxV32p+8lnOjsUf9U2v9XFLz+lRMOcGImABiX2iLMJf7rcBQ==" />
+            <description sparkle:format="plain-text">Help &gt; User Testing… is now in the Help menu. It is an optional, anonymous questionnaire of ten short statements about EverySlide, with space for comments. Sending answers is not set up yet: you can fill it in now, your answers are kept on this Mac, and a later update will let you send them. Nothing changes in how EverySlide checks or fixes your slides.</description>
+        </item>
+        <item>
             <title>1.0.10</title>
             <pubDate>Fri, 18 Dec 2026 13:09:28 +0000</pubDate>
             <sparkle:version>11</sparkle:version>
