@@ -227,8 +227,11 @@ private struct HelpCommand: View {
         }
         // The anonymous SUS questionnaire. Sends nothing until the person
         // answers every statement and chooses Submit.
-        Button { openWindow(id: "user-testing") } label: {
-            MenuItemLabel("User Testing…", systemImage: "checklist")
+        // Hidden until the relay is deployed (AppInfo.susEndpoint).
+        if AppInfo.userTestingAvailable {
+            Button { openWindow(id: "user-testing") } label: {
+                MenuItemLabel("User Testing…", systemImage: "checklist")
+            }
         }
         // Opens the Gumroad page, where people can pay what they like.
         Button { AppInfo.openSupportPage() } label: {
