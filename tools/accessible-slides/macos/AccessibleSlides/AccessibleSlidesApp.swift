@@ -73,6 +73,9 @@ struct AccessibleSlidesApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var updates = AppUpdater()
     @State private var model = AppModel()
+    /// Help › User Testing…: kept for the life of the app, so closing the
+    /// window keeps the answers (they are also saved on this Mac).
+    @State private var survey = UsabilitySurvey()
 
     init() {
         OUX.registerFonts()
@@ -182,6 +185,15 @@ struct AccessibleSlidesApp: App {
         }
         .defaultSize(width: 720, height: 760)
 
+        // Help › User Testing…: the anonymous System Usability Scale.
+        Window("User Testing", id: "user-testing") {
+            UsabilitySurveyView()
+                .tint(OUX.accentFill)
+                .respectsReduceMotion()
+                .environment(survey)
+        }
+        .defaultSize(width: 760, height: 880)
+
         Settings {
             SettingsView()
                 .writingToolsSetting()
@@ -212,6 +224,11 @@ private struct HelpCommand: View {
         // sends nothing; the person decides whether to send it.
         Button { AppInfo.provideFeedback() } label: {
             MenuItemLabel("Provide Feedback…", systemImage: "envelope")
+        }
+        // The anonymous SUS questionnaire. Sends nothing until the person
+        // answers every statement and chooses Submit.
+        Button { openWindow(id: "user-testing") } label: {
+            MenuItemLabel("User Testing…", systemImage: "checklist")
         }
         // Opens the Gumroad page, where people can pay what they like.
         Button { AppInfo.openSupportPage() } label: {
