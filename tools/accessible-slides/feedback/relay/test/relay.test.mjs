@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Tests for the SUS relay. Run: node --test tools/accessible-slides/feedback/relay/test/relay.test.mjs/relay.test.mjs
+// Tests for the SUS relay. Run: node --test tools/accessible-slides/feedback/relay/test/relay.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import relay, { validate } from "../src/index.js";
