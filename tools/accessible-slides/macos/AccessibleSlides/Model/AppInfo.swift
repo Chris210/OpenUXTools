@@ -30,6 +30,11 @@ enum AppInfo {
     /// answers. The app holds no token; the relay does.
     static let susEndpoint: URL? = nil
 
+    /// Help › User Testing… and its privacy wording appear only once answers
+    /// can be sent. Releases made before the relay is live hide it, so no one
+    /// meets a questionnaire that cannot submit.
+    static var userTestingAvailable: Bool { susEndpoint != nil }
+
     /// Opens a new email to the feedback address in the default mail app.
     /// If no mail app can open it, the address is copied and shown instead.
     @MainActor
