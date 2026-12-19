@@ -2,7 +2,8 @@
 // Suggests alt text, on this Mac only.
 //
 // On macOS 27 with Apple Intelligence turned on, Apple's on-device language
-// model looks at the image and writes a short description. Only the on-device
+// model looks at the image and writes a short description, filling in the
+// GeneratedAltText type (guided generation, see OnDeviceIntelligence.swift). Only the on-device
 // SystemLanguageModel is used, never Private Cloud Compute, so the image never
 // leaves the Mac. Everywhere else (macOS 14 to 26, or Apple Intelligence off
 // or not supported), Apple's Vision framework reads any text in the image and
@@ -102,30 +103,44 @@ enum AltTextSuggester {
             if let read = document.flatMap({ DocumentReading.promptSummary($0) }) {
                 slide += "Text read in the image (it may contain mistakes):\n\(read)\n"
             }
-            let session = LanguageModelSession(model: model, instructions: """
+            let instructions = """
                 You write alternative text for images in presentation slides, for people \
-                who use screen readers. Write in \(language). Write one or two plain \
-                sentences, no more than 150 characters in all. Say what the image shows \
-                and anything a viewer needs from it. If the image contains words that \
-                matter, include them. Do not start with "Image of" or "Picture of". Do not \
-                guess names of people, or anything you cannot see. If you are given the \
-                slide's title and text, use them only to understand what the image is \
-                for, and do not repeat them. If you are given text read in the image, \
-                use it to get its words right; for a table, say what it compares rather \
-                than reading out every cell. Reply with the alt text only.
-                """)
-            let request = slide.isEmpty ? "Write alt text for this image from a slide." : "\(slide)\nWrite alt text for this image from this slide."
-            do {
-                let response = try await session.respond {
-                    request
-                    Attachment(cgImage)
+                who use screen readers. Write in \(language). Do not guess names of people, \
+                or anything you cannot see. If you are given the slide's title and text, use \
+                them only to understand what the image is for, and do not repeat them. If \
+                you are given text read in the image, use it to get its words right; for a \
+                table, say what it compares rather than reading out every cell. \
+                \(OnDeviceIntelligence.untrustedTextRule)
+                """
+            let ask = "Write alt text for this image from this slide."
+            // With the slide's text first; if that is too long for the model's
+            // context window together with the image, once more with the image
+            // alone, so a wordy slide still gets a suggestion.
+            let attempts = slide.isEmpty ? ["Write alt text for this image from a slide."] : ["\(slide)\n\(ask)", ask]
+            for request in attempts {
+                // A new session for each image: one image's description never
+                // colours the next, and each request starts with an empty context.
+                let session = LanguageModelSession(model: model, instructions: instructions)
+                do {
+                    let response = try await session.respond(
+                        generating: GeneratedAltText.self,
+                        options: OnDeviceIntelligence.steadyOptions
+                    ) {
+                        request
+                        Attachment(cgImage)
+                    }
+                    return tidy(response.content.altText)
+                } catch let error as LanguageModelSession.GenerationError {
+                    if case .exceededContextWindowSize = error { continue }
+                    // Guardrails, an unsupported language or a model that is
+                    // still downloading: fall back to Vision.
+                    return nil
+                } catch {
+                    // Anything else, such as an unsupported image: fall back to Vision.
+                    return nil
                 }
-                return tidy(response.content)
-            } catch {
-                // Guardrails, an unsupported image or a model that is still
-                // downloading: fall back to Vision.
-                return nil
             }
+            return nil
         }
         #endif
         return nil
