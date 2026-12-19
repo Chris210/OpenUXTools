@@ -56,6 +56,10 @@ enum ExportFormat: String, CaseIterable, Identifiable, Codable {
         if needsKeynote { return KeynoteConverter.isAvailable }
         return true
     }
+    /// This format, or PowerPoint when the app it needs is not on this Mac
+    /// (for example LibreOffice was removed after PDF was made the default),
+    /// so Export never starts on a format that is greyed out and would fail.
+    var orPowerPointIfUnavailable: ExportFormat { isAvailable ? self : .pptx }
 }
 
 struct SavedCopy: Identifiable {
@@ -146,6 +150,11 @@ final class AppModel {
     private var previewRequest = 0
     /// Changes whenever another file is opened or the file is closed.
     private var fileGeneration = 0
+    /// Changes each time the person asks to open or close a file. A file
+    /// still being converted or read when a newer request comes is dropped,
+    /// so a slow .ppt, Keynote or iCloud file can never replace the one the
+    /// person opened after it.
+    private var openRequest = 0
     private var afterOffset: Int { preview?.slidesAddedAtStart ?? 0 }
     /// The slide in the copy that shows `part` (from 1) of original slide `number`.
     private func afterSlideNumber(_ number: Int, part: Int = 1) -> Int {
@@ -179,7 +188,7 @@ final class AppModel {
     var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
         didSet {
             UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
-            exportFormat = defaultExportFormat
+            exportFormat = defaultExportFormat.orPowerPointIfUnavailable
         }
     }
     var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
@@ -188,7 +197,7 @@ final class AppModel {
             includeReport = includeReportByDefault
         }
     }
-    var exportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+    var exportFormat: ExportFormat = (ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx).orPowerPointIfUnavailable {
         didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
     }
     var includeReport = UserDefaults.standard.bool(forKey: "includeReportByDefault")
@@ -419,13 +428,15 @@ final class AppModel {
     func open(_ url: URL) {
         errorMessage = nil
         pdfToConvert = nil
+        openRequest += 1
+        let request = openRequest
         let name = url.lastPathComponent
         switch url.pathExtension.lowercased() {
         case "key":
-            Task { await convertAndLoad(url, withKeynote: true) }
+            Task { await convertAndLoad(url, withKeynote: true, request: request) }
             return
         case "ppt", "odp", "dps", "dpt":
-            Task { await convertAndLoad(url) }
+            Task { await convertAndLoad(url, request: request) }
             return
         case "pdf":
             // A PDF has lost the slide structure (titles, reading order, alt
@@ -446,7 +457,7 @@ final class AppModel {
             fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
             return
         }
-        Task { await load(url) }
+        Task { await load(url, request: request) }
     }
 
     /// Converts the PDF on the Import screen with LibreOffice, after the
@@ -454,7 +465,9 @@ final class AppModel {
     func convertPDF() {
         guard let url = pdfToConvert, !isBusy else { return }
         errorMessage = nil
-        Task { await convertAndLoad(url, fromPDF: true) }
+        openRequest += 1
+        let request = openRequest
+        Task { await convertAndLoad(url, fromPDF: true, request: request) }
     }
 
     /// Old PowerPoint (.ppt), OpenDocument (.odp) and WPS files are converted
@@ -462,7 +475,7 @@ final class AppModel {
     /// are converted by Keynote. A PDF is converted with LibreOffice only when
     /// the person chooses to. The accessible copy is still saved next to the
     /// original file, which is never changed.
-    private func convertAndLoad(_ url: URL, withKeynote: Bool = false, fromPDF: Bool = false) async {
+    private func convertAndLoad(_ url: URL, withKeynote: Bool = false, fromPDF: Bool = false, request: Int) async {
         let name = url.lastPathComponent
         beginBusy()
         if fromPDF {
@@ -487,13 +500,20 @@ final class AppModel {
                 converted = try await OfficeConverter.convertToPowerPoint(url)
             }
             endBusy()
+            // The person opened or closed another file while this one was
+            // converting: leave theirs alone and drop the converted copy.
+            guard request == openRequest else {
+                try? FileManager.default.removeItem(at: converted.deletingLastPathComponent())
+                return
+            }
             pdfToConvert = nil
-            await load(converted, presentedAs: url, fromPDF: fromPDF)
+            await load(converted, presentedAs: url, fromPDF: fromPDF, request: request)
             // load() has read the converted copy into memory, so the
             // temporary folder it was made in is no longer needed.
             try? FileManager.default.removeItem(at: converted.deletingLastPathComponent())
         } catch {
             endBusy()
+            guard request == openRequest else { return }
             fail(error.localizedDescription)
             // Keep the offer, so the person can install LibreOffice and try
             // again, or choose the original file.
@@ -504,7 +524,7 @@ final class AppModel {
     /// Reads the file, downloading it first if it is stored only in iCloud
     /// Drive or OneDrive, then checks that it really is a .pptx file.
     /// `original` is the file the person chose, when `url` is a converted copy.
-    private func load(_ url: URL, presentedAs original: URL? = nil, fromPDF: Bool = false) async {
+    private func load(_ url: URL, presentedAs original: URL? = nil, fromPDF: Bool = false, request: Int) async {
         let name = (original ?? url).lastPathComponent
         beginBusy()
         let read = await Task.detached(priority: .userInitiated) { () -> Data? in
@@ -516,6 +536,8 @@ final class AppModel {
             return data ?? (try? Data(contentsOf: url))
         }.value
         endBusy()
+        // A newer open or close came while this file was being read.
+        guard request == openRequest else { return }
         guard let data = read else {
             fail(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
             return
@@ -537,7 +559,7 @@ final class AppModel {
         noteRecentDocument(original ?? url)
         fileURL = original ?? url
         fileData = data
-        exportFormat = defaultExportFormat
+        exportFormat = defaultExportFormat.orPowerPointIfUnavailable
         includeReport = includeReportByDefault
         outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
         switch mode {
@@ -552,6 +574,7 @@ final class AppModel {
     }
 
     func closeFile() {
+        openRequest += 1
         resetFileState()
         convertedFromPDF = false
         pdfToConvert = nil
@@ -1183,10 +1206,17 @@ final class AppModel {
         pendingMode = nil
         mode = newMode
         guard fileURL != nil else { return }
+        // A check, title or alt text pass still running for the other mode
+        // must stop, or it would finish later and change this mode's screens
+        // (Automatic's run setting its stage to ready inside Review Each
+        // Change, or an older preview replacing a newer one).
+        fileGeneration += 1
+        suggestionTask?.cancel()
+        suggestionTask = nil
         if newMode == .pro {
             automaticActive = false
             preview = nil
-            exportFormat = defaultExportFormat
+            exportFormat = defaultExportFormat.orPowerPointIfUnavailable
             Task { await analyse() }
         } else {
             Task { await runAutomatic() }
