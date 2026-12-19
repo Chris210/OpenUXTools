@@ -61,11 +61,12 @@ struct SettingsView: View {
                 Slider(value: $textScale, in: 1...2, step: 0.25) {
                     Text("Text size")
                 } minimumValueLabel: {
-                    Text("100%")
+                    // Percentages follow the Mac's language (100 %, %100, ١٠٠٪).
+                    Text(1.0, format: .percent)
                 } maximumValueLabel: {
-                    Text("200%")
+                    Text(2.0, format: .percent)
                 }
-                .accessibilityValue("\(Int(textScale * 100)) percent")
+                .accessibilityValue(Text(textScale, format: .percent))
             }
             // Off by default, as macOS 27 hides most menu icons. On: every
             // item in each of the app's menu groups shows an icon.

@@ -1009,16 +1009,23 @@ final class AppModel {
     func export() async {
         guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
-        // A folder grant also covers the optional report and profile.
-        let panel = NSOpenPanel()
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.canCreateDirectories = true
-        panel.allowsMultipleSelection = false
-        panel.prompt = String(localized: "Save Here")
         let name = safeBaseName + "." + exportFormat.fileExtension
-        panel.message = String(localized: "Choose a folder for \(name)")
-        guard panel.runModal() == .OK, let folder = panel.url else { return }
+        let folder: URL
+        if let testFolder = UITestSupport.exportFolder {
+            // Debug builds only: the UI tests cannot use the folder picker.
+            folder = testFolder
+        } else {
+            // A folder grant also covers the optional report and profile.
+            let panel = NSOpenPanel()
+            panel.canChooseDirectories = true
+            panel.canChooseFiles = false
+            panel.canCreateDirectories = true
+            panel.allowsMultipleSelection = false
+            panel.prompt = String(localized: "Save Here")
+            panel.message = String(localized: "Choose a folder for \(name)")
+            guard panel.runModal() == .OK, let chosen = panel.url else { return }
+            folder = chosen
+        }
         isExporting = true
         defer { isExporting = false }
         var destination = folder.appendingPathComponent(name)
@@ -1115,7 +1122,7 @@ final class AppModel {
             await improveTitles(result)
             guard generation == fileGeneration else { return }
             let images = result.images.filter(\.needsAltText)
-            automaticStage = .working(step: 3, detail: images.count == 1 ? String(localized: "Writing alt text for 1 image") : String(localized: "Writing alt text for \(images.count) images"))
+            automaticStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
             guard generation == fileGeneration else { return }
             automaticStage = .working(step: 4, detail: String(localized: "Applying fixes and preparing your copy"))
@@ -1214,6 +1221,8 @@ final class AppModel {
 
     /// Adds a file the person opened to File › Open Recent and the Dock menu.
     private func noteRecentDocument(_ url: URL) {
+        // Test decks stay out of the person's Open Recent menu.
+        guard !UITestSupport.isActive else { return }
         NSDocumentController.shared.noteNewRecentDocumentURL(url)
         recentDocuments = NSDocumentController.shared.recentDocumentURLs
     }
@@ -1229,7 +1238,7 @@ final class AppModel {
     }
 
     private func addRecent(note: String) {
-        guard let fileURL else { return }
+        guard let fileURL, !UITestSupport.isActive else { return }
         recents.removeAll { $0.path == fileURL.path }
         recents.insert(RecentFile(path: fileURL.path, name: fileURL.lastPathComponent, note: note), at: 0)
         recents = Array(recents.prefix(5))

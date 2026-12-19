@@ -337,6 +337,9 @@ struct ConversionProgress: View {
     let detail: String?
 
     private var percent: Int { Int((done * 100).rounded(.down)) }
+    /// Formatted for the Mac's language: 45 %, %45 and ٤٥٪ are all correct
+    /// somewhere, so the number and its sign are never written by hand.
+    private var percentText: String { (Double(percent) / 100).formatted(.percent) }
 
     var body: some View {
         // Read top to bottom: what is happening and how far, the bar, then
@@ -345,7 +348,7 @@ struct ConversionProgress: View {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                 Text("Converting the deck").ouxFont(.body, weight: .semibold)
                 Spacer(minLength: OUX.space3)
-                Text("\(percent)% complete").ouxFont(.small).monospacedDigit()
+                Text("\(percentText) complete").ouxFont(.small).monospacedDigit()
                     .contentTransition(.numericText(value: Double(percent)))
                     .animation(OUXMotion.handoff, value: percent)
             }
@@ -364,7 +367,9 @@ struct ConversionProgress: View {
         .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Converting the deck"))
-        .accessibilityValue(Text("\(percent)% complete") + Text(detail.map { ", " + $0 } ?? ""))
+        // Whole sentences, not glued fragments, so each language can order
+        // and punctuate them its own way.
+        .accessibilityValue(detail.map { String(localized: "\(percentText) complete, \($0)") } ?? String(localized: "\(percentText) complete"))
         .accessibilityAddTraits(.updatesFrequently)
     }
 }

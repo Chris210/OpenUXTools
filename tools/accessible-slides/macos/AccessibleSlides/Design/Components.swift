@@ -323,6 +323,8 @@ struct StepActionButtons: View {
                     // Back is a plain bordered button (grey, never accent),
                     // so only the way forward is coloured.
                     Button(backTitle, action: back)
+                        // Not translated: lets the UI tests find the button in any language.
+                        .accessibilityIdentifier("step-back")
                         .controlSize(.large)
                         .buttonStyle(.bordered)
                         .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .trailing)))
@@ -331,6 +333,7 @@ struct StepActionButtons: View {
                     WorkingLabel(title: spec.nextTitle, workingTitle: spec.workingTitle ?? spec.nextTitle, isWorking: spec.isWorking)
                 }
                 .modifier(FloatingIf(floating: floating, prominent: true))
+                .accessibilityIdentifier("step-next")
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
                 .disabled(spec.nextDisabled)

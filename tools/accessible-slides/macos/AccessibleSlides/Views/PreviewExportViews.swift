@@ -787,26 +787,23 @@ struct SavedSheet: View {
     @Environment(\.dismiss) private var dismiss
     let saved: SavedCopy
 
-    /// Whole sentences, so each language can word them its own way.
+    /// Whole sentences, so each language can word them its own way. The
+    /// count's plural forms (one, few, many and so on) are in the String
+    /// Catalog, so languages with more than two forms get them right.
     private var savedMessage: String {
         let name = saved.file.lastPathComponent
         let count = saved.reviewCount
-        switch (saved.report != nil, count == 1) {
-        case (true, true):
-            return String(localized: "\(name) and its accessibility report were saved. 1 item is listed in the report for you to check.")
-        case (true, false):
+        if saved.report != nil {
             return String(localized: "\(name) and its accessibility report were saved. \(count) items are listed in the report for you to check.")
-        case (false, true):
-            return String(localized: "\(name) was saved. 1 item still needs your review.")
-        case (false, false):
-            return String(localized: "\(name) was saved. \(count) items still need your review.")
         }
+        return String(localized: "\(name) was saved. \(count) items still need your review.")
     }
 
     var body: some View {
         VStack(spacing: OUX.space4) {
             SavedTick()
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("saved-heading")
             Text(saved.file.path(percentEncoded: false))
                 .ouxFont(.small).textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
@@ -830,6 +827,7 @@ struct SavedSheet: View {
                     // for the next deck, in both Automatic and Review Each Change.
                     model.closeFile()
                 }
+                .accessibilityIdentifier("saved-done")
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
             }
