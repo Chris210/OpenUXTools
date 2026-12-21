@@ -6,7 +6,7 @@ Free, open-source accessibility and inclusive-design tools for UX designers, res
 
 EverySlide is a native macOS application that checks PowerPoint presentations against 13 selected WCAG 2.2 AA criteria and offers 21 neurodivergent-friendly changes. It helps improve contrast, reading order, slide structure and readability, then saves an improved copy alongside your original presentation.
 
-**[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide)**
+**[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=repo-readme)**
 
 [EverySlide documentation](tools/accessible-slides/README.md) · [Accessibility guides](docs/accessibility/README.md) · [Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/)
 
@@ -75,7 +75,7 @@ The reusable foundation supports browser-based and future desktop tools, with of
 ```
 OpenUXTools/
 ├── packages/common/     Shared design tokens, base styles, offline support, build settings
-├── tools/<tool-name>/   One folder per tool (web app + desktop wrapper in src-tauri/)
+├── tools/<tool-name>/   One folder per tool (native macOS or shared web/desktop foundation)
 ├── site/                Landing page that lists every tool on GitHub Pages
 ├── scripts/             Build and quality-check scripts
 └── .github/workflows/   Automatic checks, web deployment and desktop builds
@@ -110,7 +110,7 @@ The shared web foundation uses one token file, [`packages/common/src/tokens.css`
 - **WCAG 2.2.** World Wide Web Consortium (2023) *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. <https://www.w3.org/TR/WCAG22/>. Colour pairs are tested against SC 1.4.3 (contrast, minimum) and SC 1.4.11 (non-text contrast) by `npm run check:contrast`. Focus is always visible (SC 2.4.7), and controls are at least 44 px, well above the 24 px of SC 2.5.8 (target size, minimum).
 - **Dyslexia-friendly text.** British Dyslexia Association (2023) *Dyslexia friendly style guide*. <https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide>. The guide's advice is followed for sans-serif type, body text at 12 to 14 pt, about 16 to 19 px (18 px here), line spacing of at least 1.5 (1.6 here), left-aligned rather than justified text, off-white backgrounds, bold rather than italic emphasis, and line lengths of 60 to 70 characters.
 - **Typeface.** Atkinson Hyperlegible Next, designed by the Braille Institute of America to maximise character recognition, released under the SIL Open Font License 1.1. See <https://fonts.adobe.com/fonts/atkinson-hyperlegible-next> and, for the original family, <https://github.com/googlefonts/atkinson-hyperlegible>.
-- **User preferences.** Tools follow the system light or dark setting, reduced motion and Windows high contrast (forced colours), and let users choose a colour scheme. That choice is stored on the device only.
+- **User preferences.** The shared web foundation follows the system light or dark setting, reduced motion and Windows high contrast (forced colours), and lets users choose a colour scheme. That choice is stored on the device only.
 
 ## Licences
 

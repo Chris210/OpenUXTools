@@ -18,7 +18,7 @@ Avoid automatic slide advancement and unnecessary motion. Make sure linked text 
 ## Run checks, then verify the output
 
 1. In PowerPoint, use **Review → Check Accessibility** if available in your version. Inspect each warning and the suggested solution.
-2. On a Mac, optionally open a copy in [EverySlide](https://openuxtools.gumroad.com/l/EverySlide) to review supported checks and improvements. It can save a separate improved deck; it never changes the original.
+2. On a Mac, optionally open a copy in [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=powerpoint-accessibility) to review supported checks and improvements. It can save a separate improved deck; it never changes the original.
 3. Open the exported file and confirm that content has not been clipped, that charts and images retain meaning, and that navigation and title structure work as expected.
 4. Test using a screen reader, such as VoiceOver on Mac, and ask a colleague or audience member to try the presentation. Review any unresolved warnings before distribution.
 

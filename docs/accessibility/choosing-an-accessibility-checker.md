@@ -20,7 +20,7 @@ A useful checker is one that helps you locate problems and review the result in 
 - Can I inspect the changes and test the final result?
 - Does it help with readability as well as technical accessibility?
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide) is free and open source, with optional contributions. It works on macOS 14 or later, with no account. Its optional report and review modes can support an existing accessibility workflow, not replace one. [Read its documented checks, requirements and limitations](../../tools/accessible-slides/README.md).
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=choosing-an-accessibility-checker) is free and open source, with optional contributions. It works on macOS 14 or later, with no account. Its optional report and review modes can support an existing accessibility workflow, not replace one. [Read its documented checks, requirements and limitations](../../tools/accessible-slides/README.md).
 
 ## Further reading
 

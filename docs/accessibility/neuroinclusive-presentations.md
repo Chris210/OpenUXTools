@@ -23,7 +23,7 @@ For lecture slides, distribute materials in advance and offer an editable or acc
 
 Different people may prefer different background colours, text sizes and levels of information density. Ask your audience and avoid assuming that a colour scheme or font uniquely benefits a diagnostic group. [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) provides additional approaches to reducing barriers for people with cognitive and learning disabilities.
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide) offers configurable neuroinclusive adjustments and flags content that requires human judgement. Its [technical documentation](../../tools/accessible-slides/README.md) explains the sources and separates published recommendations from adjustable design defaults.
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=neuroinclusive-presentations) offers configurable neuroinclusive adjustments and flags content that requires human judgement. Its [technical documentation](../../tools/accessible-slides/README.md) explains the sources and separates published recommendations from adjustable design defaults.
 
 ## Further reading
 

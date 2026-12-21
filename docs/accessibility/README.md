@@ -13,6 +13,6 @@ Practical, evidence-informed resources for educators, designers and presentation
 
 ## Free macOS tool
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide) checks supported accessibility criteria and can apply common corrections locally. It is free, open source and in beta. See [the detailed documentation](../../tools/accessible-slides/README.md) for capabilities, format limitations, and evidence underpinning its defaults.
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=README) checks supported accessibility criteria and can apply common corrections locally. It is free, open source and in beta. See [the detailed documentation](../../tools/accessible-slides/README.md) for capabilities, format limitations, and evidence underpinning its defaults.
 
 No automated checker can establish that every aspect of a deck conforms to an accessibility standard. Use these resources alongside manual and assistive-technology testing.

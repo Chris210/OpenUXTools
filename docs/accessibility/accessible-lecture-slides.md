@@ -13,7 +13,7 @@ An inclusive teaching workflow for lecturers, learning technologists and univers
 
 ## With a deck that already exists
 
-Save a working copy. Run PowerPoint's Accessibility Checker or, on macOS, [EverySlide](https://openuxtools.gumroad.com/l/EverySlide). Review reported issues and selectively apply fixes. Check busy slides, title uniqueness, images, contrast, reading order and font size. Don't remove essential disciplinary detail merely to reduce word count: instead, provide supplementary accessible notes.
+Save a working copy. Run PowerPoint's Accessibility Checker or, on macOS, [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=accessible-lecture-slides). Review reported issues and selectively apply fixes. Check busy slides, title uniqueness, images, contrast, reading order and font size. Don't remove essential disciplinary detail merely to reduce word count: instead, provide supplementary accessible notes.
 
 Check the final deck using keyboard navigation and a screen reader. When publishing through a virtual learning environment, use a descriptive file name and clear link text. If sharing a PDF, verify the PDF itself rather than assuming accessibility is inherited from PowerPoint or Keynote.
 
