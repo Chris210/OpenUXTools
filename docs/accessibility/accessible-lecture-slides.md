@@ -1,0 +1,29 @@
+# How to make lecture slides accessible
+
+An inclusive teaching workflow for lecturers, learning technologists and university teams preparing presentations.
+
+## Before a teaching session
+
+- Start from an accessible slide template with consistent title and content placeholders.
+- Use informative titles and clear learning objectives. Provide an outline before complex material.
+- Keep core instructions easy to find. Avoid relying on colour, pointer position or a live explanation to convey essential meaning.
+- Give diagrams, images and graphs useful descriptions or provide the underlying accessible data.
+- Caption relevant media and offer equivalent resources where needed.
+- Share accessible slides or supporting notes in advance, so students can adjust zoom, use text-to-speech or prepare at their own pace.
+
+## With a deck that already exists
+
+Save a working copy. Run PowerPoint's Accessibility Checker or, on macOS, [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=accessible-lecture-slides). Review reported issues and selectively apply fixes. Check busy slides, title uniqueness, images, contrast, reading order and font size. Don't remove essential disciplinary detail merely to reduce word count: instead, provide supplementary accessible notes.
+
+Check the final deck using keyboard navigation and a screen reader. When publishing through a virtual learning environment, use a descriptive file name and clear link text. If sharing a PDF, verify the PDF itself rather than assuming accessibility is inherited from PowerPoint or Keynote.
+
+## During and after the session
+
+Speak important information shown visually, avoid asking learners to rely on colour alone, and give them time to orient to new content. Share accessible versions of updates, invite feedback and document issues that could not be resolved. Where students request an alternative format, work with local support services to meet individual needs.
+
+## Resources
+
+- [Jisc: Accessibility community group](https://www.jisc.ac.uk/get-involved/accessibility-community-group)
+- [Microsoft: Accessible PowerPoint presentations](https://support.microsoft.com/en-us/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities)
+- [WCAG-based presentation checklist](wcag-presentation-checklist.md)
+- [Neuroinclusive presentation design](neuroinclusive-presentations.md)

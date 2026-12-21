@@ -14,6 +14,7 @@ interface ToolEntry {
   name: string;
   description: string;
   placeholder: boolean;
+  href: string;
 }
 
 const toolsDir = fileURLToPath(new URL('../tools/', import.meta.url));
@@ -26,13 +27,16 @@ function listTools(): ToolEntry[] {
     .map((file) => {
       const pkg = JSON.parse(readFileSync(file, 'utf8'));
       const id = file.split(/[\\/]/).at(-2) ?? '';
+      const link = pkg.openuxtools?.link;
       return {
         id,
         name: pkg.openuxtools?.name ?? id,
         description: pkg.openuxtools?.description ?? pkg.description ?? '',
         placeholder: Boolean(pkg.openuxtools?.placeholder),
+        href: id === 'accessible-slides' ? './everyslide/' : pkg.openuxtools?.web === false ? (typeof link === 'string' && link.startsWith('https://') ? link : '') : `./${id}/`,
       };
     })
+    .filter((tool) => tool.href !== '')
     .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
 }
 
@@ -43,12 +47,13 @@ function toolListPlugin(): Plugin {
   return {
     name: 'openuxtools:tool-list',
     transformIndexHtml(html) {
+      if (!html.includes('<!-- tool-list -->')) return html;
       const tools = listTools();
       const items = tools
         .map(
           (tool) => `
           <li class="oux-card site-tool">
-            <h3><a href="./${escape(tool.id)}/">${escape(tool.name)}</a></h3>
+            <h3><a href="${escape(tool.href)}">${escape(tool.name)}</a></h3>
             <p>${escape(tool.description)}</p>
             ${tool.placeholder ? '<p class="site-tag">Placeholder, not a real tool</p>' : ''}
           </li>`,
@@ -71,7 +76,17 @@ export default defineConfig(
       plugins: [toolListPlugin()],
       build: {
         rolldownOptions: {
-          input: ['index.html', 'updates/every-slide/index.html'],
+          input: [
+            'index.html',
+            'updates/every-slide/index.html',
+            'everyslide/index.html',
+            'everyslide/guides/powerpoint-accessibility/index.html',
+            'everyslide/guides/keynote-accessibility/index.html',
+            'everyslide/guides/wcag-presentation-checklist/index.html',
+            'everyslide/guides/neuroinclusive-presentations/index.html',
+            'everyslide/guides/accessible-lecture-slides/index.html',
+            'everyslide/guides/choosing-an-accessibility-checker/index.html',
+          ],
         },
       },
     },

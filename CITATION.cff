@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use EverySlide in research or teaching, please cite this software."
+title: "EverySlide: an open source macOS tool for making presentations accessible"
+type: software
+authors:
+  - family-names: Parker
+    given-names: Chris
+repository-code: "https://github.com/Chris210/OpenUXTools"
+url: "https://openuxtools.gumroad.com/l/EverySlide"
+license: GPL-3.0-or-later
+abstract: "EverySlide is a native macOS application for checking selected accessibility criteria and improving presentation readability. Automated checks support, but do not replace, manual accessibility review."
+keywords:
+  - accessibility
+  - presentations
+  - PowerPoint
+  - inclusive design
+  - macOS
+  - neurodiversity
