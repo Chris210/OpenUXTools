@@ -8,7 +8,7 @@ EverySlide is a native macOS application that checks PowerPoint presentations ag
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=repo-readme)**
 
-**[EverySlide website](https://chris210.github.io/OpenUXTools/everyslide/)** · [EverySlide documentation](tools/accessible-slides/README.md) · [Accessibility guides](docs/accessibility/README.md) · [Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/)
+**[EverySlide website](https://everyslide.co.uk/)** · [EverySlide documentation](tools/accessible-slides/README.md) · [Accessibility guides](docs/accessibility/README.md) · [Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/)
 
 ### What EverySlide can help with
 
