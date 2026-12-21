@@ -1,10 +1,25 @@
-# EverySlide (beta)
+# EverySlide — free presentation accessibility checker for Mac
 
-A Mac app that checks a PowerPoint deck against WCAG 2.2 AA, applies neurodivergent-friendly changes and saves an accessible copy. The original file is never changed. Everything runs on your Mac: no accounts, no tracking, no internet connection.
+EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It checks 13 selected WCAG 2.2 AA criteria, applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+
+**[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide)**
+
+**Requirements:** macOS 14 Sonoma or later. Keynote and LibreOffice are needed only for relevant conversions. The Mac application is currently in beta.
+
+Your slides are processed on-device, with no account or cloud upload. Optional Apple Intelligence features are disabled by default, and the app may connect to GitHub to check for updates. Review suggested image descriptions and unresolved accessibility issues before sharing a deck. The tool cannot prove WCAG conformance.
+
+[Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/) · [Accessibility guides](../../docs/accessibility/README.md) · [Open UX Tools](../../README.md)
+
+### A quick start for presentation authors
+
+1. Download the app from the link above, open it and choose a PowerPoint deck.
+2. Select Automatic for supported fixes, or Review Each Change to inspect issues before export.
+3. Review suggested titles and descriptions; check the layout and the reading order in the exported copy.
+4. Use the optional report to identify unresolved issues and test the result with assistive technology.
 
 EverySlide was called Accessible Slides during early development. The code still lives in `tools/accessible-slides/`, the Xcode project and module are still named `AccessibleSlides`, and the bundle identifier is still `org.openuxtools.accessibleslides`, so settings, saved fix profiles, recent files and the Keynote permission carry over. Decks saved under the old name are recognised, so their slide numbers and comments are not added twice.
 
-**Status:** first beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
+**Status:** macOS beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
 
 ## Open and run it in Xcode
 
@@ -14,7 +29,6 @@ You need a Mac with **Xcode 16 or later** (free from the App Store) and **macOS 
    ```sh
    git clone https://github.com/Chris210/OpenUXTools.git
    cd OpenUXTools
-   git switch claude/project-thread-ctttp3   # until the pull request is merged
    ```
    Or, on GitHub, choose **Code > Download ZIP** and unzip it.
 2. In Finder, open `tools/accessible-slides/macos/` and double-click **EverySlide.xcodeproj**. Xcode opens.
