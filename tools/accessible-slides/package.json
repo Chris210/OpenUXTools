@@ -2,14 +2,14 @@
   "name": "@openuxtools/accessible-slides",
   "version": "0.1.0",
   "private": true,
-  "description": "Checks PowerPoint decks against WCAG 2.2 AA and applies neurodivergent-friendly changes. Native macOS app (beta).",
+  "description": "Checks PowerPoint decks against WCAG 2.2 AA and applies neurodivergent-friendly changes. Native macOS app.",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "openuxtools": {
     "name": "EverySlide",
-    "description": "Check a PowerPoint deck against WCAG 2.2 AA, apply neurodivergent-friendly changes and save an accessible copy. Mac app, in beta.",
+    "description": "Check a PowerPoint deck against WCAG 2.2 AA, apply neurodivergent-friendly changes and save an accessible copy. Native Mac app.",
     "web": false,
-    "platforms": "macOS (beta)",
+    "platforms": "macOS",
     "link": "https://github.com/Chris210/OpenUXTools/tree/main/tools/accessible-slides"
   },
   "scripts": {
