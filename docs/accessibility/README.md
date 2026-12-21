@@ -2,6 +2,8 @@
 
 Practical, evidence-informed resources for educators, designers and presentation authors. You can follow these guides with your existing presentation software; using EverySlide is optional.
 
+Read the [accessible, web-formatted guides](https://chris210.github.io/OpenUXTools/everyslide/#guides) on GitHub Pages.
+
 | Guide | Use it when… |
 | --- | --- |
 | [PowerPoint accessibility](powerpoint-accessibility.md) | You need to check and repair an existing PowerPoint deck |
