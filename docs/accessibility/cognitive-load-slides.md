@@ -1,0 +1,37 @@
+# How to reduce unnecessary cognitive load in presentation slides
+
+Use hierarchy, chunking and clear instructions without removing important evidence or disciplinary complexity.
+
+Open UX Tools · Published 21 December 2026
+
+Good presentation design reduces effort spent locating, interpreting and navigating information, while preserving the effort needed to learn the subject. W3C's cognitive accessibility guidance supports clear language, purpose, structure and fewer distractions.
+
+## Redesign a busy slide
+Imagine a slide with an entire research-method paragraph, five photographs, a chart and a long citation. First identify the slide's purpose: compare methods. Keep a meaningful comparison table with clear labels and a concise main takeaway. Move explanation, extra images and references to subsequent slides or accessible notes where the learner can revisit them.
+
+## Use a review framework
+| Question | Action |
+| --- | --- |
+| What should the reader learn or do? | Give the slide a specific title and clear focal content |
+| What do they need at the same time? | Keep related labels and evidence close together |
+| Is there redundant information? | Remove decoration, repeated labels and unnecessary words |
+| Is an instruction sequential? | Use short ordered steps that preserve logic |
+| Does the detail need to stay available? | Provide supplementary notes or a linked accessible resource |
+
+A fixed maximum number of words or items is not a universal accessibility requirement. Dense data may be essential; split it logically, or let users examine a companion resource.
+
+EverySlide can flag busy slides, long sentences and certain figurative language, with configurable defaults. It also offers optional formatting changes. It cannot decide which scientific or teaching details can be omitted. Use the flags to start a human review, not as a reason to delete necessary content.
+
+## Sources and further reading
+
+- [W3C: Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
+- [UK government: Dos and don’ts on designing for accessibility](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/)
+- [EverySlide: documented capabilities, source and limitations](https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md)
+
+## Related guides
+
+- [Designing ADHD-friendly PowerPoint presentations](adhd-friendly-presentations.md)
+- [What font size makes a PowerPoint presentation accessible?](presentation-font-size.md)
+- [How to make existing lecture slides accessible](accessible-lecture-slides.md)
+
+[Download EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=cognitive-load-slides) · [Web version of this guide](https://chris210.github.io/OpenUXTools/everyslide/guides/cognitive-load-slides/)

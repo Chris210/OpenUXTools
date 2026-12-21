@@ -196,7 +196,7 @@
 .es-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
 .es-footer p { font-size: .94rem; color: var(--es-muted); margin: 0; }
 
-/* All six indexable guide pages share the same appearance. */
+/* All indexable guide pages share the same appearance. */
 .es-guide { padding-block: 2rem 3rem; }
 .es-breadcrumb { display: flex; gap: .8rem; align-items: center; margin-bottom: 2rem; }
 .es-breadcrumb a { display: inline-flex; min-height: 44px; align-items: center; }
@@ -295,3 +295,17 @@
   .es-page :focus-visible { outline-color: Highlight; }
   .es-lines i, .es-circle, .es-window-step b { border: 1px solid CanvasText; }
 }
+
+/* Knowledge centre: static topic navigation and consistent, readable cards. */
+.es-directory-intro { padding-block: 1rem 2rem; }
+.es-directory-intro h1 { max-width: 22ch; }
+.es-directory-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.75rem; }
+.es-directory-nav a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem 1rem; border-radius:2rem; border:1px solid var(--es-control-edge); background:var(--es-surface); }
+.es-directory-group { padding-block:1.5rem 2rem; scroll-margin-top:7rem; border-top:1px solid var(--es-border); }
+.es-directory-group h2 { margin:0; }
+.es-directory-group .es-grid { margin-top:1rem; }
+.es-guide-card h3 { line-height:1.25; overflow-wrap:anywhere; }
+.es-article-meta { font-size:.9rem; color:var(--es-muted); }
+.es-article-summary { font-size:1.12rem; color:var(--es-muted); padding-bottom:.75rem; border-bottom:1px solid var(--es-border); }
+.es-print-list { list-style:none; padding-inline-start:0!important; }
+@media print { .es-header,.es-breadcrumb,.es-guide-cta,.es-related,.es-footer,.es-skip { display:none!important; } .es-page,.es-prose { background:white!important;color:black!important; } .es-container,.es-prose { max-width:none;width:100%;padding:0;border:0;margin:0; } .es-table { overflow:visible; } .es-table table { min-width:0; } .es-prose h2 { break-after:avoid; } .es-prose tr { break-inside:avoid; } .es-prose a { color:black!important; } }

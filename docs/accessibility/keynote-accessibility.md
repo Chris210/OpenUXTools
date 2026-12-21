@@ -24,3 +24,9 @@ If possible, retain the original editable presentation, add descriptions in the 
 - [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)
 - [EverySlide format and conversion limitations](../../tools/accessible-slides/README.md)
 - [Presentation accessibility checklist](wcag-presentation-checklist.md)
+
+## Related guides
+
+- [How to fix PowerPoint reading order](powerpoint-reading-order.md)
+- [How to test PowerPoint slides with VoiceOver on Mac](voiceover-powerpoint.md)
+- [Check PowerPoint accessibility without uploading confidential slides](privacy-accessibility-checker.md)

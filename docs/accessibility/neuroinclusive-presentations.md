@@ -30,3 +30,10 @@ Different people may prefer different background colours, text sizes and levels 
 - [British Dyslexia Association: Dyslexia friendly style guide](https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide)
 - [W3C: Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
 - [Accessible lecture slides](accessible-lecture-slides.md)
+
+## Related guides
+
+- [How to make PowerPoint slides dyslexia-friendly](dyslexia-friendly-powerpoint.md)
+- [Designing ADHD-friendly PowerPoint presentations](adhd-friendly-presentations.md)
+- [Designing autism-inclusive PowerPoint presentations](autism-inclusive-presentations.md)
+- [How to reduce unnecessary cognitive load in presentation slides](cognitive-load-slides.md)

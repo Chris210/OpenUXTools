@@ -29,3 +29,26 @@ For each problem, note the slide number, the issue, the action you took, and whe
 - [W3C: Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
 - [W3C: Understanding WCAG](https://www.w3.org/WAI/WCAG22/Understanding/)
 - [EverySlide checks and limitations](../../tools/accessible-slides/README.md)
+
+## How to check a deck and record the result
+
+WCAG2ICT gives informative guidance for applying WCAG 2 to non-web documents. Use this checklist to prioritise barriers: it is not an official certification. Start with the original deck, run your chosen checker, repair supported issues on a copy, then test the actual file you will share.
+
+## Print-ready review record
+
+- [ ] File name and version recorded; original preserved.
+- [ ] Unique and meaningful titles, real lists, table headers and languages checked.
+- [ ] Contrast, colour-only information, text size and chart labels checked.
+- [ ] Informative images described; decoration marked; equivalent data provided.
+- [ ] Reading sequence tested with assistive technology.
+- [ ] Links, captions, timing, movement and media reviewed.
+- [ ] Export tested in the audience's intended viewer; issues and alternatives recorded.
+
+Read the [EverySlide coverage matrix](wcag-coverage-matrix.md) and [W3C WCAG2ICT guidance](https://www.w3.org/TR/wcag2ict-22/).
+
+
+## Related guides
+
+- [EverySlide WCAG 2.2 coverage matrix: checks, fixes and manual review](wcag-coverage-matrix.md)
+- [What automated presentation accessibility checkers can and cannot fix](automatic-checker-limitations.md)
+- [How to test PowerPoint slides with VoiceOver on Mac](voiceover-powerpoint.md)

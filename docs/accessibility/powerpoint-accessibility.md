@@ -28,3 +28,10 @@ Avoid automatic slide advancement and unnecessary motion. Make sure linked text 
 - [W3C: WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WCAG presentation checklist](wcag-presentation-checklist.md)
 - [EverySlide documentation and limitations](../../tools/accessible-slides/README.md)
+
+## Related guides
+
+- [How to automatically fix PowerPoint accessibility issues on Mac](automatic-powerpoint-accessibility.md)
+- [How to fix PowerPoint reading order](powerpoint-reading-order.md)
+- [How to write effective alt text for PowerPoint images](alt-text-powerpoint.md)
+- [WCAG 2.2 presentation accessibility checklist](wcag-presentation-checklist.md)

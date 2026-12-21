@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What automated presentation accessibility checkers can and cannot fix · EverySlide</title>
+<meta name="description" content="Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chris210.github.io/OpenUXTools/everyslide/guides/automatic-checker-limitations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EverySlide · Open UX Tools">
+<meta property="og:title" content="What automated presentation accessibility checkers can and cannot fix · EverySlide">
+<meta property="og:description" content="Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.">
+<meta property="og:url" content="https://chris210.github.io/OpenUXTools/everyslide/guides/automatic-checker-limitations/">
+<meta property="og:image" content="https://chris210.github.io/OpenUXTools/everyslide/social-preview-macos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EverySlide: make every slide easier to read. Illustrative presentation layouts with clearer structure.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What automated presentation accessibility checkers can and cannot fix · EverySlide">
+<meta name="twitter:description" content="Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.">
+<meta name="twitter:image" content="https://chris210.github.io/OpenUXTools/everyslide/social-preview-macos.png">
+<link rel="icon" href="../../app-icon.png" type="image/png">
+<link rel="stylesheet" href="../../../src/marketing.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What automated presentation accessibility checkers can and cannot fix","description":"Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.","mainEntityOfPage":"https://chris210.github.io/OpenUXTools/everyslide/guides/automatic-checker-limitations/","author":{"@type":"Organization","name":"Open UX Tools","url":"https://chris210.github.io/OpenUXTools/"},"publisher":{"@type":"Organization","name":"Open UX Tools"},"image":"https://chris210.github.io/OpenUXTools/everyslide/social-preview-macos.png","inLanguage":"en-GB","dateModified":"2026-12-21","datePublished":"2026-12-21"}</script>
+</head><body class="es-page"><a class="es-skip" href="#main">Skip to main content</a>
+<header class="es-header"><div class="es-container es-header-inner">
+<a class="es-brand" href="../../"><img class="es-mark" src="../../app-icon.png" alt="" width="36" height="36">EverySlide</a>
+<nav aria-label="Main navigation"><a href="../../#features">Features</a><a href="../../#how-it-works">How it works</a><a href="../">Guides</a><a href="../../#faq">FAQ</a></nav>
+<a class="es-button" href="https://openuxtools.gumroad.com/l/EverySlide?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=everyslide_discovery&amp;utm_content=nav">Download free for Mac <span aria-hidden="true">↗</span></a>
+</div></header><main id="main" tabindex="-1" class="es-container es-guide">
+<nav class="es-breadcrumb" aria-label="Breadcrumb"><a href="../../">EverySlide</a> <span aria-hidden="true">/</span> <a href="../">Guides</a></nav>
+<article class="es-prose"><p class="es-kicker">Tools</p><h1>What automated presentation accessibility checkers can and cannot fix</h1><p class="es-article-meta">Open UX Tools · <time datetime="2026-12-21">Published 21 December 2026</time></p><p class="es-article-summary">Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.</p>
+<p>An automated accessibility checker can inspect properties of a presentation, identify common patterns and sometimes change those properties. It cannot decide whether every learner can understand the presentation or whether every criterion is met. A report with no findings is not proof of accessibility.</p>
+<h2>Three kinds of finding</h2>
+<div class="es-table" role="region" tabindex="0" aria-label="Guide comparison table"><table><thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">How to respond</th></tr></thead><tbody><tr><th scope="row">Rule-based</th><td>Text is too faint against a known solid background</td><td>Correct the colours and verify rendering</td></tr><tr><th scope="row">Suggested correction</th><td>A slide has a missing title</td><td>Supply or review a title that expresses the slide’s actual purpose</td></tr><tr><th scope="row">Human judgement required</th><td>A diagram’s sequence or a video’s captions are meaningful</td><td>Test the content with its intended audience and assistive technology</td></tr></tbody></table></div>
+<h2>Common false reassurance</h2>
+<p>A populated alt text field can contain the wrong description. A text box can be visually first but read last. A large font on a crowded slide can still be unreadable. A tagged PDF can still have incorrect reading order. A checklist measures parts of the task, not the total experience.</p>
+<p>EverySlide implements 13 selected WCAG A/AA checks and 21 neuroinclusive adjustments; some findings are flags rather than automatic fixes. It leaves some uncertain values alone, for example when contrast cannot be reliably derived. Check the documentation for limitations.</p>
+<h2>Manual checks to retain</h2>
+<ul><li>Listen to the slide sequence in the program your audience will use.</li><li>Read the title and text alternative without looking at the visual. Does the meaning still make sense?</li><li>Confirm that tables, colour keys and links can be understood without visual guessing.</li><li>Verify captions and other appropriate alternatives, and test any converted presentation or PDF.</li><li>Ask people with relevant access needs to review where possible; act on their feedback.</li></ul>
+<p>Avoid converting the number of findings into a percentage of compliance. For procurement or formal audits, determine the applicable requirements and use qualified review rather than relying on tool output alone.</p>
+<h2>Sources and further reading</h2><ul><li><a href="https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md">EverySlide: documented capabilities, source and limitations</a></li><li><a href="https://www.w3.org/TR/wcag2ict-22/">W3C: Applying WCAG 2 to non-web documents and software (WCAG2ICT)</a></li><li><a href="https://webaim.org/techniques/powerpoint/">WebAIM: PowerPoint accessibility</a></li></ul></article><aside class="es-card es-guide-cta"><h2>Check an existing deck with EverySlide</h2><p>Free, open-source accessibility checker and neuroinclusive adjustments for macOS 14 or later. Manual review is still essential.</p><a class="es-button" href="https://openuxtools.gumroad.com/l/EverySlide?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=everyslide_discovery&amp;utm_content=automatic-checker-limitations_cta">Download free for Mac <span aria-hidden="true">↗</span></a></aside>
+<section class="es-related"><h2>Related guides</h2><ul><li><a href="../wcag-coverage-matrix/">EverySlide WCAG 2.2 coverage matrix: checks, fixes and manual review</a></li><li><a href="../accessibility-checker-benchmark/">A reproducible presentation accessibility checker benchmark</a></li><li><a href="../voiceover-powerpoint/">How to test PowerPoint slides with VoiceOver on Mac</a></li><li><a href="../">Browse all accessibility guides</a></li></ul></section></main><footer class="es-footer"><div class="es-container es-footer-inner"><div><a class="es-brand" href="../../">EverySlide</a><p>Made by Open UX Tools · Free and open source.</p></div><nav aria-label="Footer navigation"><a href="https://github.com/Chris210/OpenUXTools">GitHub source</a><a href="https://chris210.github.io/OpenUXTools/updates/every-slide/">Release history</a><a href="https://chris210.github.io/OpenUXTools/">Open UX Tools</a></nav></div></footer></body></html>
