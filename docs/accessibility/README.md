@@ -1,6 +1,6 @@
 # Presentation accessibility knowledge centre
 
-Evidence-informed resources for educators, designers and presentation authors, from Open UX Tools. EverySlide is optional. Read the [web-formatted guide collection](https://chris210.github.io/OpenUXTools/everyslide/guides/).
+Evidence-informed resources for educators, designers and presentation authors, from Open UX Tools. EverySlide is optional. Read the [web-formatted guide collection](https://everyslide.co.uk/guides/).
 
 ## Tools
 
@@ -59,6 +59,6 @@ Evidence-informed resources for educators, designers and presentation authors, f
 
 ## About EverySlide
 
-[EverySlide](https://chris210.github.io/OpenUXTools/everyslide/) is a free open-source native macOS app for supported PowerPoint accessibility checks and configurable neuroinclusive adjustments. It works locally, preserves the original and offers an optional report. No automated checker establishes complete accessibility; review and test the final presentation.
+[EverySlide](https://everyslide.co.uk/) is a free open-source native macOS app for supported PowerPoint accessibility checks and configurable neuroinclusive adjustments. It works locally, preserves the original and offers an optional report. No automated checker establishes complete accessibility; review and test the final presentation.
 
 **Editorial note:** These practical guides have been developed using AI-assisted content creation, drawing on published accessibility standards, research and official software documentation. They are informational resources, not peer-reviewed academic publications.

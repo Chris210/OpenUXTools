@@ -4,6 +4,8 @@ EverySlide is an open-source native macOS application for improving PowerPoint p
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
 
+[Official EverySlide website](https://everyslide.co.uk/) · [Presentation accessibility knowledge centre](https://everyslide.co.uk/guides/)
+
 **Requirements:** macOS 14 Sonoma or later. Keynote and LibreOffice are needed only for relevant conversions. The Mac application is currently in beta.
 
 Your slides are processed on-device, with no account or cloud upload. Optional Apple Intelligence features are disabled by default, and the app may connect to GitHub to check for updates. Review suggested image descriptions and unresolved accessibility issues before sharing a deck. The tool cannot prove WCAG conformance.

@@ -33,7 +33,7 @@ function listTools(): ToolEntry[] {
         name: pkg.openuxtools?.name ?? id,
         description: pkg.openuxtools?.description ?? pkg.description ?? '',
         placeholder: Boolean(pkg.openuxtools?.placeholder),
-        href: id === 'accessible-slides' ? './everyslide/' : pkg.openuxtools?.web === false ? (typeof link === 'string' && link.startsWith('https://') ? link : '') : `./${id}/`,
+        href: id === 'accessible-slides' ? 'https://everyslide.co.uk/' : pkg.openuxtools?.web === false ? (typeof link === 'string' && link.startsWith('https://') ? link : '') : `./${id}/`,
       };
     })
     .filter((tool) => tool.href !== '')
