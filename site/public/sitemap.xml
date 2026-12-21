@@ -1,12 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chris210.github.io/OpenUXTools/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-accessibility/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/keynote-accessibility/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/wcag-presentation-checklist/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/neuroinclusive-presentations/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-lecture-slides/</loc></url>
-  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/choosing-an-accessibility-checker/</loc></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/choosing-an-accessibility-checker/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/automatic-powerpoint-accessibility/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/everyslide-vs-powerpoint-checker/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/free-open-source-accessibility-tools/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/privacy-accessibility-checker/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/fix-entire-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/automatic-checker-limitations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/university-accessibility-software/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-colour-contrast/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-presentation-fonts/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-powerpoint-colours/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/presentation-font-size/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/colour-blind-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-reading-order/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/alt-text-powerpoint/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-slide-titles/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/voiceover-powerpoint/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-charts-tables/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/dyslexia-friendly-powerpoint/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/adhd-friendly-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/autism-inclusive-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/cognitive-load-slides/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-slide-animations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/conference-presentation-accessibility/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-moodle-canvas-slides/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-corporate-training/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/learning-technologist-workflow/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/wcag-coverage-matrix/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessibility-checker-benchmark/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/presentation-accessibility-research/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/before-after-slide-accessibility/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-powerpoint-template/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-accessibility/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/keynote-accessibility/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/wcag-presentation-checklist/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/neuroinclusive-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chris210.github.io/OpenUXTools/everyslide/guides/accessible-lecture-slides/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://chris210.github.io/OpenUXTools/updates/every-slide/</loc></url>
 </urlset>

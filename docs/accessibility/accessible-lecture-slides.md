@@ -27,3 +27,16 @@ Speak important information shown visually, avoid asking learners to rely on col
 - [Microsoft: Accessible PowerPoint presentations](https://support.microsoft.com/en-us/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities)
 - [WCAG-based presentation checklist](wcag-presentation-checklist.md)
 - [Neuroinclusive presentation design](neuroinclusive-presentations.md)
+
+## Rescue an existing lecture deck
+
+For a legacy presentation, keep the original and sample a typical content slide, a diagram, a dense result and any media. First repair recurring layout or template problems; then review slide-specific titles, visual descriptions, links and reading order. Use supported automatic fixes selectively and open the exported copy in the software your students will use.
+
+Example: when a methods lecture contains a screenshot of a detailed process, preserve the technical content but add the steps as real, structured text. When a chart has dense data, add a short takeaway and supply the underlying data in an accessible companion file. Check with a screen reader and record unresolved issues. See the [Moodle and Canvas publication workflow](accessible-moodle-canvas-slides.md).
+
+
+## Related guides
+
+- [How to publish accessible PowerPoint teaching materials in Moodle and Canvas](accessible-moodle-canvas-slides.md)
+- [Presentation accessibility software for universities](university-accessibility-software.md)
+- [Presentation accessibility workflow for learning technologists](learning-technologist-workflow.md)

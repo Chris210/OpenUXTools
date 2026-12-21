@@ -1,0 +1,42 @@
+# How to fix accessibility issues across an entire PowerPoint presentation
+
+A whole-deck review workflow for existing presentations, including prioritisation, consistency and export checks.
+
+Open UX Tools · Published 21 December 2026
+
+Fixing a presentation one object at a time can obscure repeated problems. Start by inspecting representative slides and their layout templates, then review the whole deck. EverySlide can process the supported elements of an individual existing PowerPoint deck on a Mac; it is not a promise to process a folder of decks automatically.
+
+## Diagnose repeatable problems first
+1. Keep the original deck. Record the target file format, deck version and intended audience.
+2. Sample a title slide, a typical content slide, a dense chart, a table and a slide with media.
+3. In PowerPoint, check the slide master and layouts. If low-contrast titles or small text originate in a template, correct the source first.
+4. Run a checker over the entire deck. Group findings by recurring issue: missing titles, contrast, descriptions or order.
+5. Fix shared design problems and apply supported changes with EverySlide when useful. Enable the optional report and keep it with the review record.
+
+## Prioritise the work
+| Finding | First action |
+| --- | --- |
+| Critical content only exists in an image | Supply an equivalent description or accessible data |
+| Text on many slides is unreadable | Repair common template colours and verify exceptions |
+| Reading order garbles the explanation | Repair the affected slides in context |
+| Long blocks of text | Simplify where possible or provide supplementary notes |
+| Media without alternatives | Arrange captions, transcript and other appropriate alternatives |
+
+## Verify the result systematically
+Reopen the saved copy, compare slide count and meaning with the source, and inspect a representative sample for clipping, fonts and layout. Then check every slide requiring interpretation, descriptions or unusual navigation. Test the actual distribution format. Log anything outstanding and assign an owner. If the deck is edited again, repeat the review.
+
+For teams with many presentations, a register of file name, owner, last audit date and unresolved issues is more useful than an unverified completion percentage.
+
+## Sources and further reading
+
+- [EverySlide: documented capabilities, source and limitations](https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md)
+- [Microsoft: Make PowerPoint presentations accessible](https://support.microsoft.com/en-gb/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities)
+- [WebAIM: PowerPoint accessibility](https://webaim.org/techniques/powerpoint/)
+
+## Related guides
+
+- [How to automatically fix PowerPoint accessibility issues on Mac](automatic-powerpoint-accessibility.md)
+- [How to make existing lecture slides accessible](accessible-lecture-slides.md)
+- [WCAG 2.2 presentation accessibility checklist](wcag-presentation-checklist.md)
+
+[Download EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=fix-entire-presentation) · [Web version of this guide](https://chris210.github.io/OpenUXTools/everyslide/guides/fix-entire-presentation/)
