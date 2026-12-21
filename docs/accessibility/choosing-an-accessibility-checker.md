@@ -7,7 +7,7 @@ A useful checker is one that helps you locate problems and review the result in 
 | Approach | Useful for | Important limitation |
 | --- | --- | --- |
 | PowerPoint's built-in Accessibility Checker | Finding accessibility issues while editing PowerPoint slides | Requires reviewing and correcting issues in the presentation; capabilities vary by product version |
-| EverySlide for Mac | Applying supported fixes to an existing deck, reviewing changes and optional neuroinclusive adjustments | Native macOS beta; supports a selected set of criteria; conversions and suggestions require review |
+| EverySlide for Mac | Applying supported fixes to an existing deck, reviewing changes and optional neuroinclusive adjustments | Native macOS app; supports a selected set of criteria; conversions and suggestions require review |
 | Manual review with a screen reader | Verifying meaningful navigation, content, descriptions and reading sequence | Requires time and judgement; automated results do not remove this need |
 | PDF accessibility checker | Checking a PDF after final export | Does not replace checking the original presentation or the usefulness of content |
 
