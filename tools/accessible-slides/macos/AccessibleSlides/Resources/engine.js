@@ -9699,24 +9699,44 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || unlisted;
 	}
 	/**
+	* Height of a line of single-spaced text, in em, read from the font files
+	* (or from a metric-compatible font). Fonts not listed use 1.2 em.
+	*/
+	var LINE_HEIGHT = {
+		"atkinson hyperlegible next": 1.3,
+		"atkinson hyperlegible": 1.24,
+		calibri: 1.22,
+		arial: 1.15,
+		"times new roman": 1.15,
+		verdana: 1.16,
+		"open sans": 1.36,
+		lexend: 1.25,
+		"comic neue": 1.15
+	};
+	/** Height of a single-spaced line in em for a font name (theme font names resolved first). */
+	function lineHeight(font) {
+		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
+	}
+	/**
 	* An estimate of the height the text needs. Each run's characters are given
 	* the average width of its font (bold 6% wider) with a 5% margin for
 	* caution, and lines break between words, as PowerPoint does, so a long word
-	* that does not fit on a line starts the next one. Lines are 1.2 em times
-	* the line spacing. Paragraph indents and the space before and after
+	* that does not fit on a line starts the next one. Lines are 1.2 em, or the
+	* height `lineOf` gives, times the line spacing. Paragraph indents and the space before and after
 	* paragraphs are counted when `roomOf` is given.
 	*/
 	function estimateText(txBody, width, sizeOf, spacingOf, glyphOf = () => .6, roomOf = () => ({
 		indent: 0,
 		before: 0,
 		after: 0
-	})) {
+	}), lineOf = () => 1.2) {
 		const bodyPr = kid(txBody, NS.a, "bodyPr");
 		const wrap = bodyPr?.getAttribute("wrap") !== "none";
 		const lIns = Number(bodyPr?.getAttribute("lIns") ?? 91440);
 		const rIns = Number(bodyPr?.getAttribute("rIns") ?? 91440);
 		let height = Number(bodyPr?.getAttribute("tIns") ?? 45720) + Number(bodyPr?.getAttribute("bIns") ?? 45720);
 		let widest = 0;
+		const widths = /* @__PURE__ */ new Map();
 		paragraphs(txBody).forEach((paragraph, index) => {
 			const room = roomOf(paragraph, index);
 			const usable = Math.max(1, width - lIns - rIns - room.indent);
@@ -9749,8 +9769,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 			let lines = 0;
 			for (const { words, spaces } of stretches) {
-				const total = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0);
-				widest = Math.max(widest, total + lIns + rIns + room.indent);
+				const unwrapped = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0) + lIns + rIns + room.indent;
+				widest = Math.max(widest, unwrapped);
+				widths.set(paragraph, Math.max(widths.get(paragraph) ?? 0, unwrapped));
 				if (!wrap) {
 					lines += 1;
 					continue;
@@ -9770,11 +9791,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				});
 				lines += count;
 			}
-			height += room.before + lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT + room.after;
+			height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT + room.after;
 		});
 		return {
 			height,
-			widest
+			widest,
+			widths
 		};
 	}
 	/** Gives the shape its own position (copied from its placeholder if inherited) and sets its height. */
@@ -10161,6 +10183,25 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		};
 		if (behind?.kind === "solid") return ownFill(behind.el, slide);
 		return slideBackground(slide).fill;
+	}
+	/** The shape itself and the layout and master placeholders it takes its look from. */
+	function lookFrom(shape, slide) {
+		const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder)?.el) : [];
+		return [shape.el, ...inherited].filter((el) => !!el);
+	}
+	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
+	function hasInvisibleEdges(shape, slide) {
+		const looks = lookFrom(shape, slide);
+		const outline = (el) => {
+			const own = fillOf(path(el, NS.p, "spPr") && kid(path(el, NS.p, "spPr"), NS.a, "ln"), slide);
+			if (own) return own;
+			return Number(path(el, NS.p, "style", "lnRef")?.getAttribute("idx") ?? 0) > 0 ? {
+				kind: "complex",
+				type: "style"
+			} : void 0;
+		};
+		const shown = (read) => (looks.map(read).find((f) => f !== void 0)?.kind ?? "none") !== "none";
+		return !shown((el) => ownFill(el, slide)) && !shown(outline);
 	}
 	/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
 	var NO_TABLE_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
@@ -12795,33 +12836,37 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
-	function measure(ctx, slide, shape, body, width, unlistedWidth) {
+	/** The space before or after a paragraph, in EMU, from its own or inherited settings. */
+	function paragraphGap(ctx, slide, shape, paragraph, which) {
+		const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+			const el = kid(pPr, NS.a, which);
+			if (!el) return null;
+			const pts = kid(el, NS.a, "spcPts")?.getAttribute("val");
+			if (pts) return `pt:${pts}`;
+			const pct = kid(el, NS.a, "spcPct")?.getAttribute("val");
+			return pct ? `pct:${pct}` : null;
+		});
+		if (!points) return 0;
+		const [kind, value] = points.split(":");
+		if (kind === "pt") return Number(value) / 100 * 12700;
+		const size = Math.max(...runs(paragraph).map((r) => (runStyle(r, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100), 18);
+		return Number(value) / 1e5 * size * 1.2 * 12700;
+	}
+	/** Height in em of a paragraph's single-spaced lines: that of its tallest font. */
+	var lineEm = (ctx, slide, shape, paragraph) => Math.max(0, ...runs(paragraph).map((r) => lineHeight(runFont(r, paragraph, shape, slide, ctx.presentation)))) || 1.2;
+	function measure(ctx, slide, shape, body, width, unlistedWidth, realLines = false) {
 		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
 		const reduction = Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0) / 1e5;
 		const spacing = (paragraph) => {
 			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
 			return Math.max(.5, (value ? Number(value) / 1e5 : 1) - reduction);
 		};
-		const gap = (paragraph, which) => {
-			const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-				const el = kid(pPr, NS.a, which);
-				if (!el) return null;
-				const pts = kid(el, NS.a, "spcPts")?.getAttribute("val");
-				if (pts) return `pt:${pts}`;
-				const pct = kid(el, NS.a, "spcPct")?.getAttribute("val");
-				return pct ? `pct:${pct}` : null;
-			});
-			if (!points) return 0;
-			const [kind, value] = points.split(":");
-			if (kind === "pt") return Number(value) / 100 * 12700;
-			const size = Math.max(...runs(paragraph).map((r) => sizeOf(r, paragraph)), 18);
-			return Number(value) / 1e5 * size * 1.2 * 12700;
-		};
+		const gap = (paragraph, which) => paragraphGap(ctx, slide, shape, paragraph, which);
 		return estimateText(body, width, sizeOf, spacing, (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation), unlistedWidth), (paragraph, index) => ({
 			indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("marL")) ?? 0)),
 			before: index === 0 ? 0 : gap(paragraph, "spcBef"),
 			after: gap(paragraph, "spcAft")
-		}));
+		}), realLines ? (paragraph) => lineEm(ctx, slide, shape, paragraph) : void 0);
 	}
 	function snapshotText(ctx) {
 		const out = /* @__PURE__ */ new Map();
@@ -12833,9 +12878,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				if (!box) continue;
 				const sizes = /* @__PURE__ */ new Map();
 				const spacing = /* @__PURE__ */ new Map();
+				const lines = /* @__PURE__ */ new Map();
 				let smallest = 1e400;
 				for (const paragraph of kids(body, NS.a, "p")) {
 					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
+					lines.set(paragraph, lineEm(ctx, slide, shape, paragraph));
 					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
 					for (const run of runs(paragraph)) {
 						sizes.set(run, kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null);
@@ -12856,6 +12903,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					widest: needs.widest,
 					atLeast: measure(ctx, slide, shape, body, box.cx, NARROWEST_WIDTH),
 					sizes,
+					lines,
 					smallest,
 					spacing,
 					autofit
@@ -12917,6 +12965,82 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return rows.filter((r) => r.length > 1);
 	}
+	/** Extra width allowed for list items whose letters are wider than average, such as "Secondary Navigation". */
+	var WIDTH_CAUTION = 1.1;
+	/**
+	* Lists side by side stay level only while their items take the same number
+	* of lines. Where the fixes made an item wider, so that it may now wrap, the
+	* text box is widened into the empty space to its right, by at most half of
+	* it, so the columns still read as separate. Nothing visible moves: only
+	* left-aligned text in boxes with no fill or outline is widened.
+	*/
+	function widenColumns(ctx, slide, row) {
+		const around = [
+			slide.doc,
+			slide.layout,
+			slide.master
+		].flatMap((doc) => doc ? shapes(doc, { intoGroups: false }).filter((s) => doc === slide.doc || !s.placeholder).map((s) => ({
+			el: s.el,
+			box: shapeBox(s, slide)
+		})) : []);
+		for (const column of row) {
+			const { snap, box } = column;
+			const right = box.x + box.cx;
+			const now = measure(ctx, slide, snap.shape, snap.body, box.cx, NARROWEST_WIDTH).widths;
+			const grown = [...now].filter(([p, width]) => {
+				const was = snap.atLeast.widths.get(p);
+				return was !== void 0 && was <= box.cx && width > was;
+			}).map(([, width]) => width);
+			if (!grown.some((width) => width * WIDTH_CAUTION > box.cx)) continue;
+			if (![...now.keys()].every((p) => {
+				const read = (name) => inheritedParagraph(ctx, slide, snap.shape, p, (pPr) => pPr.getAttribute(name) || null);
+				return ["l", null].includes(read("algn")) && !on(read("rtl"));
+			}) || path(snap.body, NS.a, "bodyPr")?.getAttribute("wrap") === "none" || !hasInvisibleEdges(snap.shape, slide)) continue;
+			let limit = ctx.pkg.slideWidth;
+			for (const { el, box: other } of around) {
+				if (!other || el === snap.shape.el || other.y >= box.y + box.cy || other.y + other.cy <= box.y) continue;
+				if (other.x >= right) limit = Math.min(limit, other.x);
+				else if (other.x + other.cx >= right) limit = Math.min(limit, other.x + other.cx);
+			}
+			const widest = right + (limit - right) / 2 - box.x;
+			const wanted = Math.max(0, ...grown.filter((width) => width <= widest).map((width) => width * WIDTH_CAUTION));
+			const cx = Math.min(widest, wanted);
+			if (cx <= box.cx) continue;
+			column.box = {
+				...box,
+				cx
+			};
+			setShapeBox(snap.shape, column.box);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	/**
+	* A font with taller lines moves every item of a list down a little more than
+	* the last. Where that brings lists side by side close to the bottom of the
+	* slide, the extra line height is taken out of the space between the items of
+	* all of them, so items keep the step they had and stay level. At least half
+	* of each space is kept.
+	*/
+	function keepSteps(ctx, slide, row) {
+		const { slideHeight } = ctx.pkg;
+		const lowest = slideHeight * (1 - BOTTOM_MARGIN / 6858e3);
+		if (row.some(({ snap }) => wasEnlarged(snap) || spacingChanged(snap))) return;
+		if (!row.some(({ snap, box }) => box.y + measure(ctx, slide, snap.shape, snap.body, box.cx, void 0, true).height > lowest)) return;
+		for (const { snap } of row) kids(snap.body, NS.a, "p").forEach((paragraph, index) => {
+			const taller = lineEm(ctx, slide, snap.shape, paragraph) - (snap.lines.get(paragraph) ?? 1e400);
+			const gap = paragraphGap(ctx, slide, snap.shape, paragraph, "spcBef");
+			if (index === 0 || taller <= 0 || gap <= 0) return;
+			const size = Math.max(0, ...runs(paragraph).map((r) => (runStyle(r, paragraph, snap.shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100));
+			const less = Math.max(gap / 2, gap - taller * size * 12700);
+			const pPr = ensureParagraphProps(paragraph);
+			const own = kid(pPr, NS.a, "spcBef");
+			if (own) remove(own);
+			const spcBef = make(slide.doc, NS.a, "a:spcBef");
+			spcBef.appendChild(make(slide.doc, NS.a, "a:spcPts", { val: String(Math.round(less / 12700 * 100)) }));
+			insertOrdered(pPr, spcBef, PPR_ORDER);
+			ctx.pkg.touch(slide.path);
+		});
+	}
 	/**
 	* Returns the original slide numbers that were given a comment. When `plans`
 	* is given, a list that would run below the slide is split instead: the
@@ -12960,16 +13084,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			};
 			const matched = /* @__PURE__ */ new Set();
 			for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
-				if (!row.some(({ snap, box }) => {
+				widenColumns(ctx, slide, row);
+				if (row.some(({ snap, box }) => {
 					const { room, fits } = roomFor(snap, box);
 					const needs = measure(ctx, slide, snap.shape, snap.body, box.cx);
 					return spacingChanged(snap) && !fits(needs, Math.max(box.cy, Math.min(needs.height, room)));
-				})) continue;
-				for (const { snap } of row) if (spacingChanged(snap)) {
-					restoreSpacing(snap);
-					matched.add(snap);
+				})) {
+					for (const { snap } of row) if (spacingChanged(snap)) {
+						restoreSpacing(snap);
+						matched.add(snap);
+					}
+					ctx.pkg.touch(slide.path);
 				}
-				ctx.pkg.touch(slide.path);
+				keepSteps(ctx, slide, row);
 			}
 			for (const snap of snapshots.get(slide) ?? []) {
 				const box = shapeBox(snap.shape, slide);

@@ -158,6 +158,7 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
 export interface TextNeeds {
   height: number; // EMU
   widest: number; // EMU, the widest unbreakable line when wrapping is off
+  widths: Map<Element, number>; // EMU of box width each paragraph needs to stay unwrapped
 }
 
 /**
@@ -194,6 +195,27 @@ export function averageGlyphWidth(font: string | null | undefined, unlisted = 0.
   return (font && AVERAGE_WIDTH[font.trim().toLowerCase()]) || unlisted;
 }
 
+/**
+ * Height of a line of single-spaced text, in em, read from the font files
+ * (or from a metric-compatible font). Fonts not listed use 1.2 em.
+ */
+const LINE_HEIGHT: Record<string, number> = {
+  'atkinson hyperlegible next': 1.3, // the font file the Mac app ships
+  'atkinson hyperlegible': 1.24,
+  calibri: 1.22, // Carlito
+  arial: 1.15, // Liberation Sans
+  'times new roman': 1.15, // Liberation Serif
+  verdana: 1.16, // DejaVu Sans; approximate
+  'open sans': 1.36,
+  lexend: 1.25,
+  'comic neue': 1.15,
+};
+
+/** Height of a single-spaced line in em for a font name (theme font names resolved first). */
+export function lineHeight(font: string | null | undefined): number {
+  return (font && LINE_HEIGHT[font.trim().toLowerCase()]) || 1.2;
+}
+
 /** Room each paragraph takes besides its lines: its indent and the space before and after it. */
 export interface ParagraphRoom {
   indent: number; // EMU taken from the left of every line (marL)
@@ -205,8 +227,8 @@ export interface ParagraphRoom {
  * An estimate of the height the text needs. Each run's characters are given
  * the average width of its font (bold 6% wider) with a 5% margin for
  * caution, and lines break between words, as PowerPoint does, so a long word
- * that does not fit on a line starts the next one. Lines are 1.2 em times
- * the line spacing. Paragraph indents and the space before and after
+ * that does not fit on a line starts the next one. Lines are 1.2 em, or the
+ * height `lineOf` gives, times the line spacing. Paragraph indents and the space before and after
  * paragraphs are counted when `roomOf` is given.
  */
 export function estimateText(
@@ -216,6 +238,7 @@ export function estimateText(
   spacingOf: (paragraph: Element) => number,
   glyphOf: (run: Element, paragraph: Element) => number = () => 0.6,
   roomOf: (paragraph: Element, index: number) => ParagraphRoom = () => ({ indent: 0, before: 0, after: 0 }),
+  lineOf: (paragraph: Element) => number = () => 1.2,
 ): TextNeeds {
   const bodyPr = kid(txBody, NS.a, 'bodyPr');
   const wrap = bodyPr?.getAttribute('wrap') !== 'none';
@@ -225,6 +248,7 @@ export function estimateText(
   const bIns = Number(bodyPr?.getAttribute('bIns') ?? 45720);
   let height = tIns + bIns;
   let widest = 0;
+  const widths = new Map<Element, number>();
   paragraphs(txBody).forEach((paragraph, index) => {
     const room = roomOf(paragraph, index);
     const usable = Math.max(1, width - lIns - rIns - room.indent);
@@ -259,7 +283,9 @@ export function estimateText(
     let lines = 0;
     for (const { words, spaces } of stretches) {
       const total = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0);
-      widest = Math.max(widest, total + lIns + rIns + room.indent);
+      const unwrapped = total + lIns + rIns + room.indent;
+      widest = Math.max(widest, unwrapped);
+      widths.set(paragraph, Math.max(widths.get(paragraph) ?? 0, unwrapped));
       if (!wrap) { lines += 1; continue; }
       let count = 1;
       let line = 0;
@@ -272,9 +298,9 @@ export function estimateText(
       });
       lines += count;
     }
-    height += room.before + lines * size * 1.2 * spacingOf(paragraph) * EMU_PER_POINT + room.after;
+    height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT + room.after;
   });
-  return { height, widest };
+  return { height, widest, widths };
 }
 
 /** Gives the shape its own position (copied from its placeholder if inherited) and sets its height. */

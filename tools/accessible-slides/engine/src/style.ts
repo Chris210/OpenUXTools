@@ -285,6 +285,25 @@ export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
   return slideBackground(slide).fill;
 }
 
+/** The shape itself and the layout and master placeholders it takes its look from. */
+function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
+  const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder!)?.el) : [];
+  return [shape.el, ...inherited].filter((el): el is Element => !!el);
+}
+
+/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
+export function hasInvisibleEdges(shape: ShapeInfo, slide: Slide): boolean {
+  const looks = lookFrom(shape, slide);
+  const outline = (el: Element): Fill | undefined => {
+    const own = fillOf(path(el, NS.p, 'spPr') && kid(path(el, NS.p, 'spPr')!, NS.a, 'ln'), slide);
+    if (own) return own;
+    return Number(path(el, NS.p, 'style', 'lnRef')?.getAttribute('idx') ?? 0) > 0 ? { kind: 'complex', type: 'style' } : undefined;
+  };
+  // The nearest shape that sets a fill (or an outline) decides.
+  const shown = (read: (el: Element) => Fill | undefined) => (looks.map(read).find((f) => f !== undefined)?.kind ?? 'none') !== 'none';
+  return !shown((el) => ownFill(el, slide)) && !shown(outline);
+}
+
 /** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
 const NO_TABLE_STYLE = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}';
 
