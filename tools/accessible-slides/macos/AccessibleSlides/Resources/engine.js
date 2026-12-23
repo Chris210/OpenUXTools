@@ -8950,7 +8950,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		/**
 		* Records a finding and says whether the caller should change the file.
 		* `reviewed` overrides the default review state for checks whose changes
-		* need a person to confirm them.
+		* need a person to confirm them. `changes` is how many of the things found
+		* the caller will change, when that is not all of them.
 		*/
 		report(checkId, slide, finding) {
 			const id = `${checkId}:${slide}`;
@@ -8966,15 +8967,19 @@ var AccessibleSlidesEngine = (function(exports) {
 				fix = true;
 				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
 			}
+			const changed = fix ? finding.changes ?? finding.count : 0;
 			const existing = this.items.find((i) => i.id === id);
 			if (existing) {
 				existing.count += finding.count;
-				existing.detail = finding.detail;
+				existing.changed += changed;
+				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
+				if (existing.status === "flag" || status === "needs-review") existing.status = status;
 			} else this.items.push({
 				id,
 				checkId,
 				slide,
 				count: finding.count,
+				changed,
 				severity: finding.severity,
 				detail: finding.detail,
 				status,
@@ -9366,6 +9371,10 @@ var AccessibleSlidesEngine = (function(exports) {
 	var OLD_SLIDE_NUMBER = "Slide number (Accessible Slides)";
 	/** True for a slide number this app added, under its current or old name. */
 	var isAddedSlideNumber = (name) => name === "Slide number (EverySlide)" || name === OLD_SLIDE_NUMBER;
+	/** What is added to the title of a slide that carries on from the one before. */
+	var continuedLabel = (page, total) => total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+	/** True for a run holding only that label, which is English whatever the deck. */
+	var isContinuedLabel = (run) => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, "t")?.textContent ?? "");
 	var SHAPE_KINDS = [
 		"sp",
 		"pic",
@@ -11479,7 +11488,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ensureRunProps(run).setAttribute("lang", language);
 		const t = kid(run, NS.a, "t");
 		if (!t) return;
-		t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+		t.textContent = continuedLabel(page, total);
 		last.insertBefore(run, lastRun.nextSibling);
 	}
 	/** Saves `doc` as a new slide after the slide `after` in the slide list, with the same relationships as `source` (less its notes and comments). */
@@ -11545,36 +11554,48 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			doc
 		};
 		for (const { body, shape } of textBodies(doc)) {
-			const autofit = path(body, NS.a, "bodyPr", "normAutofit");
-			if (!autofit) continue;
-			const scale = autofit.getAttribute("fontScale");
-			const reduction = Number(autofit.getAttribute("lnSpcReduction") ?? 0);
-			if (!scale && !reduction) continue;
-			for (const paragraph of kids(body, NS.a, "p")) {
-				if (scale) {
-					const targets = [...kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld"), ...kids(paragraph, NS.a, "endParaRPr")];
-					for (const run of targets) {
-						const size = runStyle(run, paragraph, shape, view, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
-						(run.localName === "endParaRPr" ? run : ensureRunProps(run)).setAttribute("sz", String(Math.max(100, size)));
-					}
-				}
-				if (reduction) {
-					const inherited = path(paragraph, NS.a, "pPr", "lnSpc") ?? inheritedSpacing(shape, view, presentation, paragraph);
-					if (inherited && kid(inherited, NS.a, "spcPts")) continue;
-					const pct = Number(inherited ? kid(inherited, NS.a, "spcPct")?.getAttribute("val") ?? 1e5 : 1e5);
-					setLineSpacing(kid(paragraph, NS.a, "pPr") ?? insertParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1e3)));
-				}
-			}
-			autofit.removeAttribute("fontScale");
-			autofit.removeAttribute("lnSpcReduction");
-			changed = true;
+			const sizes = writeOutSizes(body, shape, view, presentation);
+			const spacing = writeOutSpacing(body, shape, view, presentation);
+			changed || (changed = sizes || spacing);
 		}
 		return changed;
 	}
-	function insertParagraphProps(paragraph) {
-		const pPr = paragraph.ownerDocument.createElementNS(NS.a, "a:pPr");
-		paragraph.insertBefore(pPr, paragraph.firstChild);
-		return pPr;
+	/** Everything in a paragraph with a text size: its runs, fields, line breaks and the mark at its end. */
+	function sizedParts(paragraph) {
+		return kids(paragraph, NS.a).filter((k) => [
+			"r",
+			"fld",
+			"br",
+			"endParaRPr"
+		].includes(k.localName ?? ""));
+	}
+	/** The element that holds the text size of one of the `sizedParts`. */
+	var sizeHolder = (part) => part.localName === "endParaRPr" ? part : kid(part, NS.a, "rPr");
+	/** Writes the scaled text sizes of one text box into its text, and removes the scale. */
+	function writeOutSizes(body, shape, slide, presentation) {
+		const autofit = path(body, NS.a, "bodyPr", "normAutofit");
+		const scale = autofit?.getAttribute("fontScale");
+		if (!autofit || !scale) return false;
+		for (const paragraph of kids(body, NS.a, "p")) for (const part of sizedParts(paragraph)) {
+			const size = runStyle(part, paragraph, shape, slide, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
+			(sizeHolder(part) ?? ensureRunProps(part)).setAttribute("sz", String(Math.max(100, size)));
+		}
+		autofit.removeAttribute("fontScale");
+		return true;
+	}
+	/** Writes the reduced line spacing of one text box into its paragraphs, and removes the reduction. */
+	function writeOutSpacing(body, shape, slide, presentation) {
+		const autofit = path(body, NS.a, "bodyPr", "normAutofit");
+		const reduction = Number(autofit?.getAttribute("lnSpcReduction") ?? 0);
+		if (!autofit || !reduction) return false;
+		for (const paragraph of kids(body, NS.a, "p")) {
+			const inherited = path(paragraph, NS.a, "pPr", "lnSpc") ?? inheritedSpacing(shape, slide, presentation, paragraph);
+			if (inherited && kid(inherited, NS.a, "spcPts")) continue;
+			const pct = Number(inherited ? kid(inherited, NS.a, "spcPct")?.getAttribute("val") ?? 1e5 : 1e5);
+			setLineSpacing(ensureParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1e3)));
+		}
+		autofit.removeAttribute("lnSpcReduction");
+		return true;
 	}
 	function inheritedSpacing(shape, slide, presentation, paragraph) {
 		const lvl = level(paragraph);
@@ -11885,6 +11906,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: sounds + autoplay,
 				severity: "suggestion",
 				canFix: sounds > 0,
+				changes: sounds,
 				detail
 			})) continue;
 			for (const snd of transitionSounds) remove(snd);
@@ -12164,6 +12186,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: transitions.length + animations,
 				severity: "suggestion",
 				canFix: transitions.length > 0 || animations > 0 && !keepAnimations,
+				changes: transitions.length + (keepAnimations ? 0 : animations),
 				detail
 			})) {
 				for (const t of transitions) remove(t);
@@ -12277,11 +12300,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function commonestLanguage(slides) {
 		const counts = /* @__PURE__ */ new Map();
-		for (const slide of slides) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+		for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
 			if (isAddedSlideNumber(shape.name)) continue;
 			for (const rPr of desc(shape.el, NS.a, "rPr")) {
 				const lang = rPr.getAttribute("lang");
-				if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+				if (lang && !isContinuedLabel(rPr.parentNode)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
 			}
 		}
 		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
@@ -12570,6 +12593,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "fail",
 				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				canFix: answered.length > 0,
+				changes: answered.length,
 				reviewed: allReviewed && answered.length === missing.length
 			});
 			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
@@ -12953,21 +12977,22 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: small.length + inTables.length + unmeasured.length + inFooters.length,
 				severity: "suggestion",
 				canFix: small.length > 0,
+				changes: small.length,
 				detail: notes.join(" ")
 			})) {
-				for (const { run, shape } of small) {
+				for (const { run, shape, body } of small) {
+					writeOutSizes(body, shape, slide, ctx.presentation);
 					ensureRunProps(run).setAttribute("sz", String(min));
-					const autofit = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit");
-					autofit?.removeAttribute("fontScale");
-					autofit?.removeAttribute("lnSpcReduction");
 				}
 				if (small.length) ctx.pkg.touch(slide.path);
 			}
 		}
 	}
+	/** What PowerPoint's shrink on overflow takes off the line spacing of a text box, in thousandths of a percent. */
+	var spacingReduction = (body) => Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0);
 	function checkLineSpacing(ctx) {
 		for (const slide of ctx.slides()) {
-			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
+			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape, body }) => {
 				if (!paragraphText(paragraph).trim()) return false;
 				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 					const lnSpc = kid(pPr, NS.a, "lnSpc");
@@ -12975,7 +13000,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					const pct = kid(lnSpc, NS.a, "spcPct");
 					return pct ? pct.getAttribute("val") ?? "100000" : "points";
 				});
-				return value === null || value === "points" || Number(value) < 15e4;
+				return value === null || value === "points" || Number(value) - spacingReduction(body) < 15e4;
 			});
 			if (!tight.length) continue;
 			const safe = canGrowSafely(slide);
@@ -12986,9 +13011,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: tight.length,
 				severity: "suggestion",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail
 			})) {
-				for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
+				for (const { paragraph, shape, body } of fixable) {
+					writeOutSpacing(body, shape, slide, ctx.presentation);
+					setLineSpacing(ensureParagraphProps(paragraph), 150);
+				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -13139,6 +13168,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: total,
 				severity: "fail",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail: parts.join(" ")
 			})) {
 				for (const tbl of fixable) {
@@ -13195,6 +13225,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 	}
 	/**
+	* Text the engine wrote is English whatever the deck, so it never decides the
+	* deck's language: slide numbers, the slides it added at the start, and the
+	* "(continued)" at the end of a title.
+	*/
+	var ownRuns = (paragraph) => runs(paragraph).filter((run) => !isContinuedLabel(run));
+	var deckRuns = (slide) => isAddedSlide(slide) ? [] : slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)).filter(({ run }) => !isContinuedLabel(run));
+	/**
 	* Keeps every language the deck already uses. Text with no language takes
 	* the language of the text around it (its paragraph, then its text box, then
 	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
@@ -13214,7 +13251,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
 		};
 		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
 		const pres = ctx.presentation;
 		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
@@ -13234,7 +13271,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const distinct = new Set(tags);
 			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
 		};
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
 		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
@@ -13251,8 +13288,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { run, paragraph, body } of all) {
 				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
 				const levels = [
-					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
-					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => only(tagsOf([...ownRuns(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => ownRuns(p).map(rPr)))),
 					() => slideLanguage,
 					() => deckLanguage,
 					() => defaultLanguage
@@ -13285,6 +13322,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count,
 				severity: unresolved || detected.length ? "review" : "fail",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail: parts.join(" ")
 			}) && fixable.length) {
 				for (const { run, lang } of fixable) ensureRunProps(run).setAttribute("lang", lang);
@@ -13379,7 +13417,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var lineEm = (ctx, slide, shape, paragraph) => Math.max(0, ...runs(paragraph).map((r) => lineHeight(runFont(r, paragraph, shape, slide, ctx.presentation)))) || 1.2;
 	function measure(ctx, slide, shape, body, width, unlistedWidth, realLines = false) {
 		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
-		const reduction = Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0) / 1e5;
+		const reduction = spacingReduction(body) / 1e5;
 		const spacing = (paragraph) => {
 			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
 			return Math.max(.5, (value ? Number(value) / 1e5 : 1) - reduction);
@@ -13407,10 +13445,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
 					lines.set(paragraph, lineEm(ctx, slide, shape, paragraph));
 					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
-					for (const run of runs(paragraph)) {
-						sizes.set(run, kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null);
-						if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
-					}
+					for (const part of sizedParts(paragraph)) sizes.set(part, sizeHolder(part)?.getAttribute("sz") ?? null);
+					for (const run of runs(paragraph)) if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
 				}
 				const normAutofit = path(body, NS.a, "bodyPr", "normAutofit");
 				const autofit = normAutofit ? {
@@ -13437,15 +13473,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return out;
 	}
 	function restoreSizes(snap) {
-		for (const [run, sz] of snap.sizes) {
-			const rPr = kid(run, NS.a, "rPr");
-			if (sz === null) rPr?.removeAttribute("sz");
-			else ensureRunProps(run).setAttribute("sz", sz);
-		}
-		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
-		if (normAutofit && snap.autofit) {
-			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-		}
+		for (const [part, sz] of snap.sizes) if (sz === null) sizeHolder(part)?.removeAttribute("sz");
+		else (sizeHolder(part) ?? ensureRunProps(part)).setAttribute("sz", sz);
+		restoreAutofit(snap, "fontScale");
+	}
+	/** Puts back PowerPoint's own shrinking: the text scale with the sizes, the reduction with the line spacing. */
+	function restoreAutofit(snap, name) {
+		const value = snap.autofit?.[name];
+		if (value) path(snap.body, NS.a, "bodyPr", "normAutofit")?.setAttribute(name, value);
 	}
 	function restoreSpacing(snap) {
 		for (const [paragraph, original] of snap.spacing) {
@@ -13454,10 +13489,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (current) remove(current);
 			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
 		}
+		restoreAutofit(snap, "lnSpcReduction");
 	}
 	/** True when a fix changed the size of any run in this text. */
 	function wasEnlarged(snap) {
-		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
+		return [...snap.sizes].some(([part, sz]) => (sizeHolder(part)?.getAttribute("sz") ?? null) !== sz);
+	}
+	/** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */
+	function changesLeft(snap, min) {
+		const lnSpc = (el) => path(el, NS.a, "spcPct")?.getAttribute("val") ?? null;
+		return {
+			sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => runText(part).trim() && sizeHolder(part)?.getAttribute("sz") === String(min) && sz !== String(min)).length : 0,
+			spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, "pPr", "lnSpc")) === "150000" && lnSpc(original) !== "150000").length : 0
+		};
 	}
 	/** True when a fix changed the line spacing of any paragraph in this text. */
 	function spacingChanged(snap) {
@@ -13577,6 +13621,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.slides()) {
 			let splitHere = false;
 			const kept = [];
+			/** What the comment can truthfully say about the line spacing of text that gave back its larger size. */
+			const afterSizes = (snap) => {
+				if (matched.has(snap)) return "nothing";
+				return kids(snap.body, NS.a, "p").filter((p) => paragraphText(p).trim()).every((p) => Number(inheritedParagraph(ctx, slide, snap.shape, p, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null) ?? 0) - spacingReduction(snap.body) >= 15e4) ? "spacing" : "original";
+			};
 			const obstacles = [
 				slide.doc,
 				slide.layout,
@@ -13606,6 +13655,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				};
 			};
 			const matched = /* @__PURE__ */ new Set();
+			const enlargedBefore = (snapshots.get(slide) ?? []).filter(wasEnlarged);
+			const spacedBefore = (snapshots.get(slide) ?? []).filter(spacingChanged);
 			for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
 				widenColumns(ctx, slide, row);
 				if (row.some(({ snap, box }) => {
@@ -13671,7 +13722,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (fits(smaller, box.cy)) {
 						kept.push({
 							snap,
-							kept: matched.has(snap) ? "nothing" : "spacing"
+							kept: afterSizes(snap)
 						});
 						continue;
 					}
@@ -13682,14 +13733,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						});
 						kept.push({
 							snap,
-							kept: matched.has(snap) ? "nothing" : "spacing"
+							kept: afterSizes(snap)
 						});
 						continue;
 					}
+					const spaced = spacingChanged(snap);
 					restoreSpacing(snap);
 					kept.push({
 						snap,
-						kept: "nothing"
+						kept: spaced ? "nothing" : afterSizes(snap)
 					});
 				} else {
 					restoreSpacing(snap);
@@ -13709,13 +13761,24 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "matched" ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "matched" ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "original" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
 				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
-			const snaps = snapshots.get(slide) ?? [];
-			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) {
+			for (const [checkId, before, kind] of [[
+				"larger-text",
+				enlargedBefore,
+				"sizes"
+			], [
+				"line-spacing",
+				spacedBefore,
+				"spacing"
+			]]) {
+				const item = ctx.items.find((i) => i.slide === slide.number && i.checkId === checkId);
+				const gaveBack = before.some((snap) => !(kind === "sizes" ? wasEnlarged(snap) : spacingChanged(snap)));
+				if (!item || !item.changed || !gaveBack) continue;
 				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
-				if (!(item.checkId === "larger-text" ? snaps.some(wasEnlarged) : snaps.some(spacingChanged)) && (item.status === "fixed" || item.status === "needs-review")) item.status = "flag";
+				item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
+				if (!item.changed) item.status = "flag";
 			}
 		}
 		return flagged;
@@ -13757,7 +13820,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 			if (kept.length) {
 				const item = ctx.items.find((i) => i.id === `background-colour:${slideId}`);
-				if (item) item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+				if (item) {
+					item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+					item.changed -= kept.length;
+					if (!item.changed) item.status = "flag";
+				}
 			}
 		}
 	}
@@ -14041,6 +14108,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: converted + left.length,
 				severity: "suggestion",
 				canFix: converted > 0,
+				changes: converted,
 				detail: parts.join(" ")
 			});
 			if (ctx.mode !== "apply") continue;
@@ -14259,12 +14327,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			slideMap,
 			slideParts,
 			counts: {
-				changesApplied: items.filter((i) => i.status === "fixed" || i.status === "needs-review").reduce((n, i) => n + i.count, 0),
+				changesApplied: items.reduce((n, i) => n + i.changed, 0),
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
 				titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
 				needsReview: items.filter((i) => i.status === "needs-review" || i.status === "flag").length,
 				turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
-				slidesChanged: new Set(items.filter((i) => (i.status === "fixed" || i.status === "needs-review") && i.slide > 0).map((i) => i.slide)).size
+				slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size
 			}
 		};
 	}

@@ -270,6 +270,11 @@ const OLD_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
 /** True for a slide number this app added, under its current or old name. */
 export const isAddedSlideNumber = (name: string | null | undefined): boolean => name === ADDED_SLIDE_NUMBER || name === OLD_SLIDE_NUMBER;
 
+/** What is added to the title of a slide that carries on from the one before. */
+export const continuedLabel = (page: number, total: number): string => (total > 2 ? ` (continued, ${page} of ${total})` : ' (continued)');
+/** True for a run holding only that label, which is English whatever the deck. */
+export const isContinuedLabel = (run: Element): boolean => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, 't')?.textContent ?? '');
+
 export type ShapeRole = 'title' | 'subtitle' | 'body' | 'footer' | 'other';
 
 export interface ShapeInfo {

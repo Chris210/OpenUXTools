@@ -17,7 +17,7 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, parseXml, path, remove, serializeXml } from './xml.ts';
 import type { Document, Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, continuedLabel, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
 import type { Package, ShapeInfo, Slide } from './pptx.ts';
 import { levelChain, runStyle } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLineSpacing } from './edit.ts';
@@ -268,7 +268,7 @@ function markContinued(doc: Document, page: number, total: number, language: str
   rPr.setAttribute('lang', language);
   const t = kid(run, NS.a, 't');
   if (!t) return;
-  t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : ' (continued)';
+  t.textContent = continuedLabel(page, total);
   last.insertBefore(run, lastRun.nextSibling);
 }
 
@@ -333,41 +333,50 @@ export function writeOutAutofit(slide: Slide, doc: Document, presentation: Docum
   let changed = false;
   const view: Slide = { ...slide, doc };
   for (const { body, shape } of textBodies(doc)) {
-    const autofit = path(body, NS.a, 'bodyPr', 'normAutofit');
-    if (!autofit) continue;
-    const scale = autofit.getAttribute('fontScale');
-    const reduction = Number(autofit.getAttribute('lnSpcReduction') ?? 0);
-    if (!scale && !reduction) continue;
-    for (const paragraph of kids(body, NS.a, 'p')) {
-      if (scale) {
-        const targets = [...kids(paragraph, NS.a).filter((k) => k.localName === 'r' || k.localName === 'fld'), ...kids(paragraph, NS.a, 'endParaRPr')];
-        for (const run of targets) {
-          // runStyle applies the scale; with no size anywhere, PowerPoint uses 18 pt.
-          const size = runStyle(run, paragraph, shape, view, presentation).sizeHundredths ?? Math.round((1800 * Number(scale)) / 100000);
-          const rPr = run.localName === 'endParaRPr' ? run : ensureRunProps(run);
-          rPr.setAttribute('sz', String(Math.max(100, size)));
-        }
-      }
-      if (reduction) {
-        const own = path(paragraph, NS.a, 'pPr', 'lnSpc');
-        const inherited = own ?? inheritedSpacing(shape, view, presentation, paragraph);
-        if (inherited && kid(inherited, NS.a, 'spcPts')) continue; // exact spacing is not reduced
-        const pct = Number(inherited ? (kid(inherited, NS.a, 'spcPct')?.getAttribute('val') ?? 100000) : 100000);
-        const pPr = kid(paragraph, NS.a, 'pPr') ?? insertParagraphProps(paragraph);
-        setLineSpacing(pPr, Math.max(50, Math.round((pct - reduction) / 1000)));
-      }
-    }
-    autofit.removeAttribute('fontScale');
-    autofit.removeAttribute('lnSpcReduction');
-    changed = true;
+    const sizes = writeOutSizes(body, shape, view, presentation);
+    const spacing = writeOutSpacing(body, shape, view, presentation);
+    changed ||= sizes || spacing;
   }
   return changed;
 }
 
-function insertParagraphProps(paragraph: Element): Element {
-  const pPr = paragraph.ownerDocument!.createElementNS(NS.a, 'a:pPr');
-  paragraph.insertBefore(pPr, paragraph.firstChild);
-  return pPr;
+/** Everything in a paragraph with a text size: its runs, fields, line breaks and the mark at its end. */
+export function sizedParts(paragraph: Element): Element[] {
+  return kids(paragraph, NS.a).filter((k) => ['r', 'fld', 'br', 'endParaRPr'].includes(k.localName ?? ''));
+}
+
+/** The element that holds the text size of one of the `sizedParts`. */
+export const sizeHolder = (part: Element): Element | null => (part.localName === 'endParaRPr' ? part : kid(part, NS.a, 'rPr'));
+
+/** Writes the scaled text sizes of one text box into its text, and removes the scale. */
+export function writeOutSizes(body: Element, shape: ShapeInfo, slide: Slide, presentation: Document | null): boolean {
+  const autofit = path(body, NS.a, 'bodyPr', 'normAutofit');
+  const scale = autofit?.getAttribute('fontScale');
+  if (!autofit || !scale) return false;
+  for (const paragraph of kids(body, NS.a, 'p')) {
+    for (const part of sizedParts(paragraph)) {
+      // runStyle applies the scale; with no size anywhere, PowerPoint uses 18 pt.
+      const size = runStyle(part, paragraph, shape, slide, presentation).sizeHundredths ?? Math.round((1800 * Number(scale)) / 100000);
+      (sizeHolder(part) ?? ensureRunProps(part)).setAttribute('sz', String(Math.max(100, size)));
+    }
+  }
+  autofit.removeAttribute('fontScale');
+  return true;
+}
+
+/** Writes the reduced line spacing of one text box into its paragraphs, and removes the reduction. */
+export function writeOutSpacing(body: Element, shape: ShapeInfo, slide: Slide, presentation: Document | null): boolean {
+  const autofit = path(body, NS.a, 'bodyPr', 'normAutofit');
+  const reduction = Number(autofit?.getAttribute('lnSpcReduction') ?? 0);
+  if (!autofit || !reduction) return false;
+  for (const paragraph of kids(body, NS.a, 'p')) {
+    const inherited = path(paragraph, NS.a, 'pPr', 'lnSpc') ?? inheritedSpacing(shape, slide, presentation, paragraph);
+    if (inherited && kid(inherited, NS.a, 'spcPts')) continue; // exact spacing is not reduced
+    const pct = Number(inherited ? (kid(inherited, NS.a, 'spcPct')?.getAttribute('val') ?? 100000) : 100000);
+    setLineSpacing(ensureParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1000)));
+  }
+  autofit.removeAttribute('lnSpcReduction');
+  return true;
 }
 
 function inheritedSpacing(shape: ShapeInfo, slide: Slide, presentation: Document | null, paragraph: Element): Element | null {

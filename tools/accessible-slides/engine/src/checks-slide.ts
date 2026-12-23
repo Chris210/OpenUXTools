@@ -5,7 +5,7 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -71,7 +71,7 @@ export function checkMotion(ctx: Context): void {
     const keepAnimations = animations > 0 && playsMedia;
     const parts = [transitions.length ? 'a slide transition' : '', animations ? plural(animations, 'animation effect') : ''].filter(Boolean);
     const detail = `Has ${parts.join(' and ')}.` + (keepAnimations ? ' The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays.' : '');
-    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), detail })) {
+    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), changes: transitions.length + (keepAnimations ? 0 : animations), detail })) {
       for (const t of transitions) remove(t);
       if (animations && timing && !keepAnimations) remove(timing);
       ctx.pkg.touch(slide.path);
@@ -194,11 +194,12 @@ function deckLanguage(ctx: Context): string {
 
 function commonestLanguage(slides: Slide[]): string {
   const counts = new Map<string, number>();
-  for (const slide of slides) for (const shape of shapes(slide.doc, { intoGroups: true })) {
-    if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
+  // Text the engine added is English whatever the deck, so it is not counted.
+  for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+    if (isAddedSlideNumber(shape.name)) continue;
     for (const rPr of desc(shape.el, NS.a, 'rPr')) {
       const lang = rPr.getAttribute('lang');
-      if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+      if (lang && !isContinuedLabel(rPr.parentNode as Element)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
     }
   }
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
@@ -534,6 +535,7 @@ export function checkAltText(ctx: Context): void {
       // Nothing changes until someone (or the Mac's suggester) gives alt
       // text: until then the images are listed, not counted as changed.
       canFix: answered.length > 0,
+      changes: answered.length,
       reviewed: allReviewed && answered.length === missing.length,
     });
     if (commentOnly && ctx.mode === 'apply' && ctx.enabled('alt-text') && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {

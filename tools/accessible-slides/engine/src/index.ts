@@ -298,12 +298,12 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     slideMap,
     slideParts,
     counts: {
-      changesApplied: items.filter((i) => i.status === 'fixed' || i.status === 'needs-review').reduce((n, i) => n + i.count, 0),
+      changesApplied: items.reduce((n, i) => n + i.changed, 0),
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
       titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
       needsReview: items.filter((i) => i.status === 'needs-review' || i.status === 'flag').length,
       turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
-      slidesChanged: new Set(items.filter((i) => (i.status === 'fixed' || i.status === 'needs-review') && i.slide > 0).map((i) => i.slide)).size,
+      slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size,
     },
   };
 }
