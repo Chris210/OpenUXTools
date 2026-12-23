@@ -182,9 +182,17 @@ final class AppModel {
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
+    /// Title suggestions for Review Each Change (read from a PDF, or written
+    /// by Apple Intelligence), in the background like `altTextTask`. Making
+    /// the copy waits for them too, so a title never reaches the saved file
+    /// without having been in the preview.
+    private var titleTask: Task<Void, Never>?
+    /// How many slide titles have been looked at so far while `titleTask`
+    /// runs; nil otherwise.
+    var titleProgress: (done: Int, total: Int)?
     /// Alt text suggestions for Review Each Change, written in the background
     /// so Choose Fixes can be used meanwhile. Making the copy waits for them
-    /// (see `finishAltTextSuggestions`), so the preview always has them and
+    /// (see `finishSuggestions`), so the preview always has them and
     /// the saved file matches the preview.
     private var altTextTask: Task<Void, Never>?
     /// How many of the images that need alt text have a suggestion so far,
@@ -617,6 +625,7 @@ final class AppModel {
         titles = [:]
         suggestionTask?.cancel()
         suggestionTask = nil
+        stopTitleSuggestions()
         stopAltTextSuggestions()
         languageHints = [:]
         plainEnglish = []
@@ -739,10 +748,12 @@ final class AppModel {
         guard OnDeviceIntelligence.isOn else { return }
         let slides = Dictionary((result.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
         let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
-        for title in result.titles {
+        for (index, title) in result.titles.enumerated() {
             if Task.isCancelled { return }
             guard titleGeneration == fileGeneration else { return }
             if case .working(step: 2, detail: _) = automaticStage { reportSlide(title.slide, result.slideCount) }
+            // Only set (and so only counted) for Review Each Change's task.
+            if let progress = titleProgress { titleProgress = (index, progress.total) }
             let key = String(title.slide)
             guard let paragraphs = slides[title.slide],
                   let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
@@ -781,12 +792,31 @@ final class AppModel {
     /// screen opens at once.
     private func startOnDeviceSuggestions(_ result: AnalysisResult) {
         suggestionTask?.cancel()
+        stopTitleSuggestions()
         guard OnDeviceIntelligence.isOn || (convertedFromPDF && DocumentReader.isAvailable) else { return }
-        suggestionTask = Task {
+        let generation = fileGeneration
+        if !result.titles.isEmpty { titleProgress = (0, result.titles.count) }
+        let titles = Task {
             await readTitlesFromPDF(result)
             await improveTitles(result)
+            // A newer file or mode has its own task and progress.
+            guard generation == fileGeneration else { return }
+            titleProgress = nil
+            titleTask = nil
+        }
+        titleTask = titles
+        // Plain-English suggestions are only shown, never applied, so the
+        // copy does not wait for them. They follow the titles, as before.
+        suggestionTask = Task {
+            await titles.value
             await suggestPlainEnglish(result)
         }
+    }
+
+    private func stopTitleSuggestions() {
+        titleTask?.cancel()
+        titleTask = nil
+        titleProgress = nil
     }
 
     func analyse() async {
@@ -836,10 +866,12 @@ final class AppModel {
         altTextProgress = nil
     }
 
-    /// Waits for alt text suggestions still being written, so a copy is
-    /// never made without them and then made again, differently, on export.
-    private func finishAltTextSuggestions() async {
+    /// Waits for alt text and title suggestions still being written, so a
+    /// copy is never made without them and then made again, differently, on
+    /// export.
+    private func finishSuggestions() async {
         await altTextTask?.value
+        await titleTask?.value
     }
 
     /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
@@ -906,7 +938,7 @@ final class AppModel {
         previewRequest += 1
         let request = previewRequest
         let generation = fileGeneration
-        await finishAltTextSuggestions()
+        await finishSuggestions()
         guard request == previewRequest, generation == fileGeneration else { return false }
         // Taken after the suggestions, which are part of the choices.
         let fingerprint = buildFingerprint
@@ -1318,6 +1350,7 @@ final class AppModel {
         fileGeneration += 1
         suggestionTask?.cancel()
         suggestionTask = nil
+        stopTitleSuggestions()
         stopAltTextSuggestions()
         if newMode == .pro {
             automaticActive = false

@@ -41,7 +41,10 @@ struct RootView: View {
                     } else if model.mode == .pro, let progress = model.altTextProgress {
                         // Said in the same place as the conversion, so a
                         // greyed-out Preview or Export always has a reason.
-                        AltTextProgress(done: progress.done, total: progress.total)
+                        SuggestionProgress(title: String(localized: "Writing alt text"), done: progress.done, total: progress.total)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    } else if model.mode == .pro, let progress = model.titleProgress {
+                        SuggestionProgress(title: String(localized: "Preparing slide titles"), done: progress.done, total: progress.total)
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                     ZStack(alignment: .topLeading) {
@@ -59,7 +62,7 @@ struct RootView: View {
                     .animation(OUXMotion.page, value: model.mode)
                     }
                     .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
-                    .animation(OUXMotion.glide, value: model.altTextProgress == nil)
+                    .animation(OUXMotion.glide, value: model.altTextProgress == nil && model.titleProgress == nil)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
                     // Preview uses the whole width of the window, so the two
@@ -92,7 +95,7 @@ struct RootView: View {
             .overlay(alignment: .top) {
                 // Other work (opening a file, building a preview) shows the
                 // system's thin bar along the top edge, as before.
-                if model.isBusy, !(model.mode == .pro && (model.conversionProgress != nil || model.altTextProgress != nil)) {
+                if model.isBusy, !(model.mode == .pro && (model.conversionProgress != nil || model.altTextProgress != nil || model.titleProgress != nil)) {
                     ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
                 }
             }
@@ -337,17 +340,19 @@ private struct ControlActiveReader<Content: View>: View {
 }
 
 
-/// Alt text suggestions still being written in Review Each Change. Choose
-/// Fixes can be used meanwhile; Preview waits for them, so this says why.
-/// Styled like `ConversionProgress`, which takes its place while converting.
-struct AltTextProgress: View {
+/// Alt text or title suggestions still being written in Review Each Change.
+/// Choose Fixes can be used meanwhile; Preview waits for them, so this says
+/// why. Styled like `ConversionProgress`, which takes its place while
+/// converting.
+struct SuggestionProgress: View {
+    let title: String
     let done: Int
     let total: Int
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-                Text("Writing alt text").ouxFont(.body, weight: .semibold)
+                Text(title).ouxFont(.body, weight: .semibold)
                 Spacer(minLength: OUX.space3)
                 Text("\(done) of \(total)").ouxFont(.small).monospacedDigit()
                     .contentTransition(.numericText(value: Double(done)))
@@ -365,7 +370,7 @@ struct AltTextProgress: View {
         .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Writing alt text"))
+        .accessibilityLabel(Text(title))
         .accessibilityValue(Text("\(done) of \(total)"))
         .accessibilityAddTraits(.updatesFrequently)
     }
