@@ -5,7 +5,7 @@
 // functions return null, and the checks leave that text alone rather than
 // guess.
 
-import { NS, FILL, kid, kids, parseXml, path } from './xml.ts';
+import { NS, FILL, firstDesc, kid, kids, parseXml, path } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import { findPlaceholder } from './pptx.ts';
 import { whatIsBehind } from './geometry.ts';
@@ -128,13 +128,13 @@ function colourMap(slide: Slide): Record<string, string> {
   };
   apply(masterMap);
   for (const doc of [slide.layout, slide.doc]) {
-    apply(path(doc?.documentElement, NS.p, 'clrMapOvr')?.getElementsByTagNameNS(NS.a, 'overrideClrMapping').item(0) ?? null);
+    apply(firstDesc(path(doc?.documentElement, NS.p, 'clrMapOvr'), NS.a, 'overrideClrMapping'));
   }
   return map;
 }
 
 function themeColour(slide: Slide, name: string): RGB | null {
-  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, 'clrScheme').item(0);
+  const scheme = firstDesc(slide.theme, NS.a, 'clrScheme');
   if (!scheme) return null;
   const mapped = colourMap(slide)[name] ?? name;
   const el = kid(scheme, NS.a, mapped);
@@ -223,7 +223,7 @@ function backgroundOf(doc: Document | null, slide: Slide): Fill | undefined {
   if (bgRef) {
     const idx = Number(bgRef.getAttribute('idx') ?? 0);
     const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
-    const list = slide.theme?.getElementsByTagNameNS(NS.a, 'bgFillStyleLst').item(0);
+    const list = firstDesc(slide.theme, NS.a, 'bgFillStyleLst');
     const style = list && idx > 1000 ? kids(list, NS.a)[idx - 1001] : null;
     if (style?.localName === 'solidFill') {
       const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
@@ -442,6 +442,6 @@ export function runFont(run: Element, paragraph: Element, shape: ShapeInfo, slid
   }
   if (face && !face.startsWith('+')) return face;
   const heading = face ? face.startsWith('+mj') : shape.role === 'title';
-  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, heading ? 'majorFont' : 'minorFont').item(0);
+  const scheme = firstDesc(slide.theme, NS.a, heading ? 'majorFont' : 'minorFont');
   return kid(scheme, NS.a, 'latin')?.getAttribute('typeface') || null;
 }

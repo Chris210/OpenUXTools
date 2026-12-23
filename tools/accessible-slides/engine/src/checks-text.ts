@@ -2,7 +2,7 @@
 // Checks that look at text: fonts, size, spacing, alignment, emphasis,
 // capitals, lists, language and contrast.
 
-import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } from './xml.ts';
+import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
@@ -102,7 +102,7 @@ export function checkFont(ctx: Context): void {
   const wrong: Element[] = [];
   for (const theme of themes) {
     for (const which of ['majorFont', 'minorFont']) {
-      const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, 'latin');
+      const latin = path(firstDesc(theme.doc, NS.a, which), NS.a, 'latin');
       if (latin && !keep(latin.getAttribute('typeface') ?? '')) wrong.push(latin);
     }
   }

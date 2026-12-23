@@ -135,8 +135,9 @@ function existingReviewSlide(pkg: Package): Slide | undefined {
 /** True for a "Slides to review" slide this tool added on an earlier run. */
 export function isReviewSlide(slide: Slide): boolean {
   const cSld = path(slide.doc.documentElement, NS.p, 'cSld');
+  if (cSld?.getAttribute('name') !== REVIEW_SLIDE_NAME) return false;
   const text = slide.doc.documentElement?.textContent ?? '';
-  return cSld?.getAttribute('name') === REVIEW_SLIDE_NAME && (text.includes('a comment from EverySlide') || text.includes('a comment from Accessible Slides'));
+  return (text.includes('a comment from EverySlide') || text.includes('a comment from Accessible Slides'));
 }
 
 /** Name of the overview slide this tool adds (p:cSld name). */

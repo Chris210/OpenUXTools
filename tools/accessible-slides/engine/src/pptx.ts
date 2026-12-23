@@ -3,10 +3,9 @@
 // Only parts that a fix changes are re-serialised; everything else is copied
 // byte for byte, so untouched content cannot be damaged.
 
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import type { Zippable } from 'fflate';
-import { NS, desc, kid, kids, parseXml, path, serializeXml } from './xml.ts';
+import { NS, desc, kid, kids, parseXml, parseXmlBytes, path, xmlBytes } from './xml.ts';
 import type { Document, Element } from './xml.ts';
+import { Zip } from './zip.ts';
 
 export interface Relationship {
   id: string;
@@ -42,8 +41,7 @@ const MAIN_TYPE = 'application/vnd.openxmlformats-officedocument.presentationml.
 const STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
 
 export class Package {
-  private readonly files: Record<string, Uint8Array>;
-  private readonly order: string[];
+  private readonly files: Zip;
   private readonly docs = new Map<string, Document>();
   private readonly dirty = new Set<string>();
   readonly slides: Slide[] = [];
@@ -55,12 +53,11 @@ export class Package {
       throw new OpenError('This file is password-protected or in the old .ppt format.', 'encrypted');
     }
     try {
-      this.files = unzipSync(bytes);
+      this.files = new Zip(bytes);
     } catch {
       throw new OpenError('This file is not a PowerPoint (.pptx) file.', 'not-zip');
     }
-    this.order = Object.keys(this.files);
-    if (!this.files['ppt/presentation.xml']) {
+    if (!this.files.has('ppt/presentation.xml')) {
       throw new OpenError('This file is not a PowerPoint (.pptx) presentation.', 'not-pptx');
     }
     try {
@@ -79,23 +76,23 @@ export class Package {
   }
 
   has(partPath: string): boolean {
-    return partPath in this.files;
+    return this.files.has(partPath);
   }
 
   bytes(partPath: string): Uint8Array | undefined {
-    return this.files[partPath];
+    return this.files.get(partPath);
   }
 
   partPaths(): string[] {
-    return [...this.order];
+    return this.files.names();
   }
 
   xml(partPath: string): Document | null {
     const cached = this.docs.get(partPath);
     if (cached) return cached;
-    const raw = this.files[partPath];
+    const raw = this.files.get(partPath);
     if (!raw) return null;
-    const doc = parseXml(strFromU8(raw));
+    const doc = parseXmlBytes(raw);
     this.docs.set(partPath, doc);
     return doc;
   }
@@ -106,10 +103,7 @@ export class Package {
 
   /** Adds a new XML part, or replaces one, to be written on save. */
   putXml(partPath: string, doc: Document): void {
-    if (!(partPath in this.files)) {
-      this.files[partPath] = new Uint8Array();
-      this.order.push(partPath);
-    }
+    if (!this.files.has(partPath)) this.files.set(partPath, new Uint8Array());
     this.docs.set(partPath, doc);
     this.dirty.add(partPath);
   }
@@ -176,7 +170,7 @@ export class Package {
       const rel = presRels.find((r) => r.id === rid);
       // A listed slide whose part is missing is skipped, as PowerPoint does,
       // so slide numbers count only the slides that are really there.
-      if (!rel || !this.files[rel.target]) return;
+      if (!rel || !this.files.has(rel.target)) return;
       const rels = this.rels(rel.target);
       const layoutPath = rels.find((r) => r.type.endsWith('/slideLayout'))?.target ?? null;
       const masterPath = layoutPath ? (this.rels(layoutPath).find((r) => r.type.endsWith('/slideMaster'))?.target ?? null) : null;
@@ -232,13 +226,11 @@ export class Package {
   }
 
   save(): Uint8Array {
-    const out: Zippable = {};
-    for (const name of this.order) {
-      const doc = this.dirty.has(name) ? this.docs.get(name) : undefined;
-      const data = doc ? strToU8(serializeXml(doc)) : this.files[name]!;
-      out[name] = [data, { level: STORE_EXTENSIONS.test(name) ? 0 : 6 }];
+    for (const name of this.dirty) {
+      const doc = this.docs.get(name);
+      if (doc) this.files.set(name, xmlBytes(doc));
     }
-    return zipSync(out);
+    return this.files.write((name) => STORE_EXTENSIONS.test(name));
   }
 }
 
@@ -343,9 +335,22 @@ export function shapes(doc: Document, options: { intoGroups?: boolean } = {}): S
   return out;
 }
 
+/**
+ * The placeholders of a layout or master, kept once read: every run of text
+ * asks for them, and no check adds, removes or renames one on a template.
+ */
+const templatePlaceholders = new WeakMap<Document, ShapeInfo[]>();
+
+function placeholdersOf(template: Document): ShapeInfo[] {
+  let all = templatePlaceholders.get(template);
+  if (!all) templatePlaceholders.set(template, (all = shapes(template).filter((s) => s.placeholder)));
+  return all;
+}
+
+/** The layout's or master's own version of a slide's placeholder. */
 export function findPlaceholder(doc: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
   if (!doc) return null;
-  const all = shapes(doc).filter((s) => s.placeholder);
+  const all = placeholdersOf(doc);
   return (
     all.find((s) => s.placeholder!.idx === ph.idx && ph.idx !== '0') ??
     all.find((s) => s.placeholder!.type === ph.type) ??

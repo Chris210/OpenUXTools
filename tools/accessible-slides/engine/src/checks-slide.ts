@@ -196,8 +196,8 @@ export function mainLanguage(ctx: Context, slide: Slide): string {
     return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
   };
   const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, 'defaultTextStyle') : null;
-  const fallback = defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '';
-  return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+  const fallback = () => (defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '');
+  return commonest([slide]) || commonest(ctx.pkg.slides) || fallback();
 }
 
 export function checkTitles(ctx: Context): void {
