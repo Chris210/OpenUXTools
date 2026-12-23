@@ -20654,216 +20654,216 @@
         }
       }
     },
-    "Apple Intelligence reads a slide’s title and text when it writes alt text only if you turn that on in Settings. It still runs on this Mac only." : {
+    "When Apple Intelligence writes alt text, it also reads the slide’s title and text, unless you turn that off in Settings. It still runs on this Mac only." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يقرأ Apple Intelligence عنوان الشريحة ونصها عند كتابة النص البديل إلا إذا شغّلت ذلك في الإعدادات. ويظل يعمل على جهاز Mac هذا فقط."
+            "value" : "عندما يكتب Apple Intelligence النص البديل، يقرأ أيضًا عنوان الشريحة ونصها، ما لم توقف ذلك في الإعدادات. ويظل يعمل على جهاز Mac هذا فقط."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence només llegeix el títol i el text d’una diapositiva quan escriu el text alternatiu si ho actives a Configuració. Igualment, funciona només en aquest Mac."
+            "value" : "Quan Apple Intelligence escriu el text alternatiu, també llegeix el títol i el text de la diapositiva, tret que ho desactivis a Configuració. Igualment, funciona només en aquest Mac."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence čte nadpis a text snímku při psaní alternativního textu, jen pokud to zapnete v Nastavení. I tak běží jen na tomto Macu."
+            "value" : "Když Apple Intelligence píše alternativní text, čte také nadpis a text snímku, pokud to nevypnete v Nastavení. I tak běží jen na tomto Macu."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dim ond os ydych chi’n troi hynny ymlaen yn y Gosodiadau y bydd Apple Intelligence yn darllen teitl a thestun sleid wrth ysgrifennu testun amgen. Mae’n dal i redeg ar y Mac hwn yn unig."
+            "value" : "Pan fydd Apple Intelligence yn ysgrifennu testun amgen, mae hefyd yn darllen teitl a thestun y sleid, oni bai eich bod yn troi hynny i ffwrdd yn y Gosodiadau. Mae’n dal i redeg ar y Mac hwn yn unig."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence læser kun et dias’ titel og tekst, når den skriver alternativ tekst, hvis du slår det til i Indstillinger. Den kører stadig kun på denne Mac."
+            "value" : "Når Apple Intelligence skriver alternativ tekst, læser den også diassets titel og tekst, medmindre du slår det fra i Indstillinger. Den kører stadig kun på denne Mac."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence liest Titel und Text einer Folie beim Schreiben von Alternativtexten nur, wenn Sie das in den Einstellungen einschalten. Es läuft weiterhin nur auf diesem Mac."
+            "value" : "Wenn Apple Intelligence Alternativtexte schreibt, liest es auch Titel und Text der Folie, außer Sie schalten das in den Einstellungen aus. Es läuft weiterhin nur auf diesem Mac."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Το Apple Intelligence διαβάζει τον τίτλο και το κείμενο μιας διαφάνειας όταν γράφει εναλλακτικό κείμενο μόνο αν το ενεργοποιήσετε στις Ρυθμίσεις. Εξακολουθεί να λειτουργεί μόνο σε αυτό το Mac."
+            "value" : "Όταν το Apple Intelligence γράφει εναλλακτικό κείμενο, διαβάζει επίσης τον τίτλο και το κείμενο της διαφάνειας, εκτός αν το απενεργοποιήσετε στις Ρυθμίσεις. Εξακολουθεί να λειτουργεί μόνο σε αυτό το Mac."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence solo lee el título y el texto de una diapositiva al escribir el texto alternativo si lo activas en Ajustes. Aun así, funciona solo en este Mac."
+            "value" : "Cuando Apple Intelligence escribe el texto alternativo, también lee el título y el texto de la diapositiva, salvo que lo desactives en Ajustes. Aun así, funciona solo en este Mac."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence lukee dian otsikon ja tekstin vaihtoehtoista tekstiä kirjoittaessaan vain, jos laitat sen päälle asetuksista. Se toimii silti vain tällä Macilla."
+            "value" : "Kun Apple Intelligence kirjoittaa vaihtoehtoista tekstiä, se lukee myös dian otsikon ja tekstin, ellet laita sitä pois päältä asetuksista. Se toimii silti vain tällä Macilla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence ne lit le titre et le texte d’une diapositive pour écrire le texte alternatif que si vous l’activez dans les Réglages. Il fonctionne toujours uniquement sur ce Mac."
+            "value" : "Quand Apple Intelligence écrit le texte alternatif, il lit aussi le titre et le texte de la diapositive, sauf si vous désactivez cette option dans les Réglages. Il fonctionne toujours uniquement sur ce Mac."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence קורא את הכותרת והטקסט של שקופית כשהוא כותב טקסט חלופי רק אם הפעלת זאת בהגדרות. הוא עדיין פועל רק ב‑Mac הזה."
+            "value" : "כש‑Apple Intelligence כותב טקסט חלופי, הוא קורא גם את הכותרת והטקסט של השקופית, אלא אם תכבה זאת בהגדרות. הוא עדיין פועל רק ב‑Mac הזה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence वैकल्पिक टेक्स्ट लिखते समय स्लाइड का शीर्षक और टेक्स्ट तभी पढ़ता है जब आप इसे सेटिंग्ज़ में चालू करें। यह फिर भी केवल इसी Mac पर चलता है।"
+            "value" : "जब Apple Intelligence वैकल्पिक टेक्स्ट लिखता है, तो वह स्लाइड का शीर्षक और टेक्स्ट भी पढ़ता है, जब तक आप इसे सेटिंग्ज़ में बंद न करें। यह फिर भी केवल इसी Mac पर चलता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence čita naslov i tekst slajda kad piše alternativni tekst samo ako to uključite u Postavkama. I dalje radi samo na ovom Macu."
+            "value" : "Kad Apple Intelligence piše alternativni tekst, čita i naslov i tekst slajda, osim ako to ne isključite u Postavkama. I dalje radi samo na ovom Macu."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az Apple Intelligence csak akkor olvassa el a dia címét és szövegét helyettesítő szöveg írásakor, ha ezt bekapcsolja a Beállításokban. Ekkor is csak ezen a Macen fut."
+            "value" : "Amikor az Apple Intelligence helyettesítő szöveget ír, a dia címét és szövegét is elolvassa, hacsak ki nem kapcsolja ezt a Beállításokban. Ekkor is csak ezen a Macen fut."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence hanya membaca judul dan teks slide saat menulis teks alternatif jika Anda menyalakannya di Pengaturan. Tetap berjalan hanya di Mac ini."
+            "value" : "Saat Apple Intelligence menulis teks alternatif, ia juga membaca judul dan teks slide, kecuali Anda mematikannya di Pengaturan. Tetap berjalan hanya di Mac ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence legge il titolo e il testo di una slide quando scrive il testo alternativo solo se lo attivi in Impostazioni. Funziona comunque solo su questo Mac."
+            "value" : "Quando Apple Intelligence scrive il testo alternativo, legge anche il titolo e il testo della slide, a meno che tu non lo disattivi in Impostazioni. Funziona comunque solo su questo Mac."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligenceが代替テキストを書くときにスライドのタイトルとテキストを読むのは、設定でオンにした場合だけです。その場合も、このMac上でのみ動作します。"
+            "value" : "Apple Intelligenceは代替テキストを書くとき、設定でオフにしない限り、スライドのタイトルとテキストも読みます。その場合も、このMac上でのみ動作します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence는 설정에서 켠 경우에만 대체 텍스트를 작성할 때 슬라이드의 제목과 텍스트를 읽습니다. 이때도 이 Mac에서만 실행됩니다."
+            "value" : "Apple Intelligence는 대체 텍스트를 작성할 때 설정에서 끄지 않는 한 슬라이드의 제목과 텍스트도 읽습니다. 이때도 이 Mac에서만 실행됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence membaca tajuk dan teks slaid semasa menulis teks alternatif hanya jika anda menghidupkannya dalam Seting. Ia tetap berjalan pada Mac ini sahaja."
+            "value" : "Apabila Apple Intelligence menulis teks alternatif, ia turut membaca tajuk dan teks slaid, melainkan anda mematikannya dalam Seting. Ia tetap berjalan pada Mac ini sahaja."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence leser tittelen og teksten på et lysbilde når den skriver alternativ tekst, bare hvis du slår det på i Innstillinger. Den kjører fortsatt bare på denne Macen."
+            "value" : "Når Apple Intelligence skriver alternativ tekst, leser den også tittelen og teksten på lysbildet, med mindre du slår det av i Innstillinger. Den kjører fortsatt bare på denne Macen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence leest de titel en tekst van een dia bij het schrijven van alternatieve tekst alleen als je dat aanzet in Instellingen. Het werkt nog steeds alleen op deze Mac."
+            "value" : "Als Apple Intelligence alternatieve tekst schrijft, leest het ook de titel en tekst van de dia, tenzij je dat uitzet in Instellingen. Het werkt nog steeds alleen op deze Mac."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence czyta tytuł i tekst slajdu podczas pisania tekstu alternatywnego tylko wtedy, gdy włączysz to w Ustawieniach. Nadal działa tylko na tym Macu."
+            "value" : "Gdy Apple Intelligence pisze tekst alternatywny, czyta też tytuł i tekst slajdu, chyba że wyłączysz to w Ustawieniach. Nadal działa tylko na tym Macu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Apple Intelligence só lê o título e o texto de um slide ao escrever o texto alternativo se você ativar isso nos Ajustes. Mesmo assim, funciona apenas neste Mac."
+            "value" : "Quando a Apple Intelligence escreve o texto alternativo, ela também lê o título e o texto do slide, a menos que você desative isso nos Ajustes. Mesmo assim, funciona apenas neste Mac."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Apple Intelligence só lê o título e o texto de um diapositivo ao escrever o texto alternativo se ativar essa opção nas Definições. Continua a funcionar apenas neste Mac."
+            "value" : "Quando o Apple Intelligence escreve o texto alternativo, também lê o título e o texto do diapositivo, a menos que desative essa opção nas Definições. Continua a funcionar apenas neste Mac."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence citește titlul și textul unui diapozitiv când scrie textul alternativ doar dacă activezi asta în Configurări. Rulează în continuare doar pe acest Mac."
+            "value" : "Când Apple Intelligence scrie textul alternativ, citește și titlul și textul diapozitivului, dacă nu dezactivezi asta în Configurări. Rulează în continuare doar pe acest Mac."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence читает заголовок и текст слайда при написании альтернативного текста, только если вы включите это в Настройках. Всё по-прежнему работает только на этом Mac."
+            "value" : "Когда Apple Intelligence пишет альтернативный текст, он также читает заголовок и текст слайда, если вы не выключите это в Настройках. Всё по-прежнему работает только на этом Mac."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence číta nadpis a text snímky pri písaní alternatívneho textu, len ak to zapnete v Nastaveniach. Aj tak beží len na tomto Macu."
+            "value" : "Keď Apple Intelligence píše alternatívny text, číta aj nadpis a text snímky, ak to nevypnete v Nastaveniach. Aj tak beží len na tomto Macu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence prebere naslov in besedilo diapozitiva, ko piše nadomestno besedilo, samo če to vklopite v Nastavitvah. Še vedno deluje samo v tem Macu."
+            "value" : "Ko Apple Intelligence piše nadomestno besedilo, prebere tudi naslov in besedilo diapozitiva, razen če to izklopite v Nastavitvah. Še vedno deluje samo v tem Macu."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence läser en bilds rubrik och text när den skriver alternativ text bara om du slår på det i Inställningar. Den körs fortfarande bara på den här Macen."
+            "value" : "När Apple Intelligence skriver alternativ text läser den också bildens rubrik och text, om du inte stänger av det i Inställningar. Den körs fortfarande bara på den här Macen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence จะอ่านชื่อและข้อความของสไลด์เมื่อเขียนข้อความแสดงแทนก็ต่อเมื่อคุณเปิดใช้ในการตั้งค่าเท่านั้น และยังคงทำงานบน Mac เครื่องนี้เท่านั้น"
+            "value" : "เมื่อ Apple Intelligence เขียนข้อความแสดงแทน ก็จะอ่านชื่อและข้อความของสไลด์ด้วย เว้นแต่คุณจะปิดในการตั้งค่า ยังคงทำงานบน Mac เครื่องนี้เท่านั้น"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence, alternatif metin yazarken bir slaydın başlığını ve metnini yalnızca bunu Ayarlar’da açarsanız okur. Yine yalnızca bu Mac’te çalışır."
+            "value" : "Apple Intelligence alternatif metin yazarken, bunu Ayarlar’da kapatmadığınız sürece slaydın başlığını ve metnini de okur. Yine yalnızca bu Mac’te çalışır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence читає заголовок і текст слайда під час написання альтернативного тексту, лише якщо ви ввімкнете це в Параметрах. Усе й далі працює лише на цьому Mac."
+            "value" : "Коли Apple Intelligence пише альтернативний текст, він також читає заголовок і текст слайда, якщо ви не вимкнете це в Параметрах. Усе й далі працює лише на цьому Mac."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence chỉ đọc tiêu đề và văn bản của trang chiếu khi viết văn bản thay thế nếu bạn bật tùy chọn đó trong Cài đặt. Nó vẫn chỉ chạy trên máy Mac này."
+            "value" : "Khi Apple Intelligence viết văn bản thay thế, nó cũng đọc tiêu đề và văn bản của trang chiếu, trừ khi bạn tắt tùy chọn đó trong Cài đặt. Nó vẫn chỉ chạy trên máy Mac này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "只有在“设置”中打开此项后，Apple 智能才会在编写替代文本时读取幻灯片的标题和文本。它仍然只在这台 Mac 上运行。"
+            "value" : "Apple 智能编写替代文本时，也会读取幻灯片的标题和文本，除非你在“设置”中关闭此项。它仍然只在这台 Mac 上运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "只有在「設定」中開啟此項後，Apple Intelligence 才會在撰寫替代文字時讀取投影片的標題和文字。它仍然只在這部 Mac 上執行。"
+            "value" : "Apple Intelligence 撰寫替代文字時，也會讀取投影片的標題和文字，除非你在「設定」中關閉此項。它仍然只在這部 Mac 上執行。"
           }
         }
       }

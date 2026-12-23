@@ -264,7 +264,7 @@ struct PrivacySheet: View {
                 VStack(alignment: .leading, spacing: OUX.space4) {
                     paragraph("EverySlide checks and fixes your presentation on this Mac. It does not upload, share or keep your slides anywhere else, and it has no accounts, tracking or analytics. Sparkle connects to GitHub to check for and download updates.")
                     paragraph("Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. Apple Intelligence suggestions are off unless you turn them on in Settings.")
-                    paragraph("Apple Intelligence reads a slide’s title and text when it writes alt text only if you turn that on in Settings. It still runs on this Mac only.")
+                    paragraph("When Apple Intelligence writes alt text, it also reads the slide’s title and text, unless you turn that off in Settings. It still runs on this Mac only.")
                     paragraph("Apple’s Writing Tools are off in this app unless you turn them on in Settings. Writing Tools can send the text you select to Apple’s Private Cloud Compute servers, or to ChatGPT if you have turned that on.")
                     paragraph("The Make Slides Accessible action in Shortcuts, Siri and Spotlight works the same way, on this Mac.")
                     paragraph("Help › Provide Feedback… opens a feedback form in your web browser. Microsoft hosts the form on Microsoft Forms, and Microsoft’s privacy statement applies to what you enter there.")
