@@ -171,7 +171,7 @@ private struct AutomaticReadyView: View {
             if missingAltCount + autoAltCount + autoTitleCount > 0 {
                 VStack(alignment: .leading, spacing: OUX.space3) {
                     if missingAltCount > 0 {
-                        Label(missingAltCount == 1 ? String(localized: "1 image needs alt text.") : String(localized: "\(missingAltCount) images need alt text."), systemImage: "photo")
+                        Label(String(localized: "\(missingAltCount) images need alt text."), systemImage: "photo")
                             .ouxFont(.body, weight: .semibold)
                     }
                     Button(missingAltCount > 0 ? "Add Alt Text" : "Check Alt Text and Titles") { fixing = true }

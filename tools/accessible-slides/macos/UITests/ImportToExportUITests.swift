@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// UI tests for EverySlide's whole journey, from opening a deck to saving the
+// accessible copy, in both modes. Written with Swift Testing and
+// XCUIAutomation (Xcode 27.3 and later).
+//
+// The app is launched with environment variables that open the test deck
+// and name the folder to save in (see UITestSupport.swift, Debug builds
+// only), because a UI test cannot use Finder or the folder picker. Buttons
+// are found by accessibility identifiers, which are not translated, so the
+// tests pass whatever language the Mac uses. Apple Intelligence is turned
+// off for the run so results do not depend on the Mac.
+//
+// Run in Xcode with Product › Test (⌘U), or from Terminal in
+// tools/accessible-slides/macos:
+//   xcodebuild test -project EverySlide.xcodeproj -scheme AccessibleSlides \
+//     -destination 'platform=macOS' -only-testing:EverySlideUITests
+
+import Foundation
+import Testing
+import XCUIAutomation
+
+/// Finds the test bundle, which holds the deck in Fixtures/.
+private final class BundleToken {}
+
+@MainActor
+@Suite("Import to export", .serialized, .timeLimit(.minutes(5)))
+struct ImportToExportUITests {
+    /// How long the engine may take to check or fix the deck.
+    private static let workTimeout: TimeInterval = 120
+
+    /// A fresh folder with a copy of the test deck, and an empty "Saved"
+    /// folder for the accessible copy. The fixture itself is never touched.
+    private func makeWorkFolder() throws -> (folder: URL, deck: URL, saved: URL) {
+        let bundle = Bundle(for: BundleToken.self)
+        let fixture = try #require(bundle.url(forResource: "problem-deck", withExtension: "pptx"),
+                                   "The test deck is missing from the UI test bundle.")
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("EverySlideUITests-\(UUID().uuidString)", isDirectory: true)
+        let saved = folder.appendingPathComponent("Saved", isDirectory: true)
+        try FileManager.default.createDirectory(at: saved, withIntermediateDirectories: true)
+        let deck = folder.appendingPathComponent("problem-deck.pptx")
+        try FileManager.default.copyItem(at: fixture, to: deck)
+        return (folder, deck, saved)
+    }
+
+    private func launch(mode: String, deck: URL, saveIn saved: URL, includeReport: Bool = false) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += [
+            // UserDefaults read these before anything saved on the Mac.
+            "-mode", mode,
+            "-useAppleIntelligence", "NO",
+            "-includeReportByDefault", includeReport ? "YES" : "NO",
+            "-ApplePersistenceIgnoreState", "YES",
+        ]
+        app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
+        app.launchEnvironment["EVERYSLIDE_UI_TEST_OPEN"] = deck.path
+        app.launchEnvironment["EVERYSLIDE_UI_TEST_EXPORT_FOLDER"] = saved.path
+        app.launch()
+        return app
+    }
+
+    /// Waits until the pinned primary button is the one for the expected
+    /// step and can be pressed, then presses it. Several labels are allowed
+    /// where the wording differs between builds (for example with and
+    /// without an ellipsis when the step opens a dialog).
+    private func pressNext(in app: XCUIApplication, expecting labels: [String], _ comment: Comment) {
+        let next = app.buttons["step-next"].firstMatch
+        #expect(next.waitForExistence(timeout: Self.workTimeout), comment)
+        let labelled = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label IN %@", labels)).firstMatch
+        #expect(labelled.waitForExistence(timeout: Self.workTimeout), comment)
+        #expect(labelled.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), comment)
+        labelled.click()
+    }
+
+    /// The saved copy is a real PowerPoint package (a ZIP file) and the
+    /// original deck is unchanged.
+    private func checkSavedCopy(in saved: URL, original deck: URL, originalBytes: Data) throws {
+        let copy = saved.appendingPathComponent("problem-deck-accessible.pptx")
+        #expect(FileManager.default.fileExists(atPath: copy.path), "The accessible copy was not saved in the chosen folder.")
+        let bytes = try Data(contentsOf: copy)
+        #expect(bytes.prefix(4) == Data([0x50, 0x4B, 0x03, 0x04]), "The saved copy is not a .pptx (ZIP) file.")
+        #expect(bytes != originalBytes, "The saved copy is identical to the original, so no fixes were applied.")
+        #expect(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
+    }
+
+    @Test("Review Each Change: import, choose fixes, preview and export")
+    func reviewEachChange() throws {
+        let (folder, deck, saved) = try makeWorkFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let originalBytes = try Data(contentsOf: deck)
+        let app = launch(mode: "pro", deck: deck, saveIn: saved, includeReport: true)
+        defer { app.terminate() }
+
+        // Import: the deck is checked, then the app moves on to Choose fixes.
+        pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
+        // Preview: the fixed copy is made on the way in.
+        pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
+        // Export: the folder comes from the test, not the folder picker.
+        pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
+
+        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
+        #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
+        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
+        let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
+        #expect(FileManager.default.fileExists(atPath: report.path), "The accessibility report was not saved next to the copy.")
+
+        // Done returns to the start, ready for the next deck.
+        app.buttons["saved-done"].firstMatch.click()
+        #expect(heading.waitForNonExistence(timeout: 10), "The saved sheet did not close.")
+    }
+
+    @Test("Automatic: import and save with no decisions")
+    func automatic() throws {
+        let (folder, deck, saved) = try makeWorkFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let originalBytes = try Data(contentsOf: deck)
+        let app = launch(mode: "automatic", deck: deck, saveIn: saved)
+        defer { app.terminate() }
+
+        // Automatic checks, writes titles and alt text, and fixes the deck,
+        // then offers to save.
+        // Builds that suggest unchecked answers as comments name the save
+        // button "save-without-checking"; earlier builds use the pinned
+        // primary button.
+        let saveWithoutChecking = app.buttons["save-without-checking"].firstMatch
+        let primarySave = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Save Accessible Copy'")).firstMatch
+        let deadline = Date().addingTimeInterval(Self.workTimeout)
+        while !saveWithoutChecking.exists && !primarySave.exists && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        let save = saveWithoutChecking.exists ? saveWithoutChecking : primarySave
+        #expect(save.exists, "Automatic did not reach the ready screen.")
+        #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
+        save.click()
+
+        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
+        #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
+        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
+        // No report unless the person asks for one.
+        let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
+        #expect(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
+    }
+}
