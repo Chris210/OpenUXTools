@@ -9690,9 +9690,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		lato: .44,
 		"comic neue": .429
 	};
+	/** True when the font's width has been measured, so an estimate can rely on it. */
+	var isMeasuredFont = (font) => !!font && font.trim().toLowerCase() in AVERAGE_WIDTH;
+	/** The width used for unlisted fonts when a low estimate is the cautious one: that of the narrowest listed font. */
+	var NARROWEST_WIDTH = Math.min(...Object.values(AVERAGE_WIDTH));
 	/** Average glyph width in em for a font name (theme font names resolved first). */
-	function averageGlyphWidth(font) {
-		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || .6;
+	function averageGlyphWidth(font, unlisted = .6) {
+		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || unlisted;
 	}
 	/**
 	* An estimate of the height the text needs. Each run's characters are given
@@ -10188,6 +10192,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function levelStyle(container, level) {
 		return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
 	}
+	/** A shape's own list style. Its text body is in the p: namespace, the list style inside it in a:. */
+	var listStyle = (el) => path(path(el, NS.p, "txBody"), NS.a, "lstStyle");
 	/**
 	* The paragraph-level styles that apply to text in this shape, most specific
 	* first. Each entry is an a:lvlNpPr element and where it came from.
@@ -10195,14 +10201,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function levelChain(shape, slide, presentation, level) {
 		const chain = [];
 		chain.push({
-			el: levelStyle(path(shape.el, NS.p, "txBody", "lstStyle"), level),
+			el: levelStyle(listStyle(shape.el), level),
 			origin: "shape"
 		});
 		if (shape.placeholder) {
 			for (const [doc, origin] of [[slide.layout, "layout"], [slide.master, "master"]]) {
 				const ph = findPlaceholder(doc, shape.placeholder);
 				chain.push({
-					el: levelStyle(ph ? path(ph.el, NS.p, "txBody", "lstStyle") : null, level),
+					el: levelStyle(ph ? listStyle(ph.el) : null, level),
 					origin
 				});
 			}
@@ -12739,7 +12745,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
-	function measure(ctx, slide, shape, body, width) {
+	function measure(ctx, slide, shape, body, width, unlistedWidth) {
 		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
 		const reduction = Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0) / 1e5;
 		const spacing = (paragraph) => {
@@ -12761,7 +12767,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const size = Math.max(...runs(paragraph).map((r) => sizeOf(r, paragraph)), 18);
 			return Number(value) / 1e5 * size * 1.2 * 12700;
 		};
-		return estimateText(body, width, sizeOf, spacing, (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation)), (paragraph, index) => ({
+		return estimateText(body, width, sizeOf, spacing, (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation), unlistedWidth), (paragraph, index) => ({
 			indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("marL")) ?? 0)),
 			before: index === 0 ? 0 : gap(paragraph, "spcBef"),
 			after: gap(paragraph, "spcAft")
@@ -12798,6 +12804,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					box: { ...box },
 					needed: needs.height,
 					widest: needs.widest,
+					atLeast: measure(ctx, slide, shape, body, box.cx, NARROWEST_WIDTH),
 					sizes,
 					smallest,
 					spacing,
@@ -12871,7 +12878,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (other.x > box.x && other.y < box.y + box.cy && other.y + other.cy > box.y) width = Math.min(width, other.x - box.x - 50800);
 				}
 				room = Math.min(room, Math.max(slideHeight - BOTTOM_MARGIN - box.y, box.cy));
-				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, width));
+				const before = kids(snap.body, NS.a, "p").every((p) => runs(p).every((r) => isMeasuredFont(runFont(r, p, snap.shape, slide, ctx.presentation)))) ? snap.atLeast : {
+					height: snap.needed,
+					widest: snap.widest
+				};
+				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), before.height) && (!noWrap || n.widest <= Math.max(before.widest, width));
 				const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
 				if (fits(now, box.cy)) continue;
 				if (room > box.cy && fits(now, Math.min(now.height, room))) {

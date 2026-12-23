@@ -183,9 +183,15 @@ const AVERAGE_WIDTH: Record<string, number> = {
   'comic neue': 0.429,
 };
 
+/** True when the font's width has been measured, so an estimate can rely on it. */
+export const isMeasuredFont = (font: string | null | undefined): boolean => !!font && font.trim().toLowerCase() in AVERAGE_WIDTH;
+
+/** The width used for unlisted fonts when a low estimate is the cautious one: that of the narrowest listed font. */
+export const NARROWEST_WIDTH = Math.min(...Object.values(AVERAGE_WIDTH));
+
 /** Average glyph width in em for a font name (theme font names resolved first). */
-export function averageGlyphWidth(font: string | null | undefined): number {
-  return (font && AVERAGE_WIDTH[font.trim().toLowerCase()]) || 0.6;
+export function averageGlyphWidth(font: string | null | undefined, unlisted = 0.6): number {
+  return (font && AVERAGE_WIDTH[font.trim().toLowerCase()]) || unlisted;
 }
 
 /** Room each paragraph takes besides its lines: its indent and the space before and after it. */

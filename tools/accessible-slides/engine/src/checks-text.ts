@@ -11,7 +11,7 @@ import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
-import { averageGlyphWidth, estimateText, inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
+import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit } from './split.ts';
@@ -600,13 +600,15 @@ interface TextSnapshot {
   box: Box;
   needed: number; // EMU of height the text needed before any fix
   widest: number;
+  /** The same, with fonts of unknown width taken as narrow rather than wide. */
+  atLeast: { height: number; widest: number };
   sizes: Map<Element, string | null>; // run -> its own sz before any fix
   smallest: number; // smallest effective size in points before any fix
   spacing: Map<Element, Element | null>; // paragraph -> its own line spacing before any fix
   autofit: { fontScale: string | null; lnSpcReduction: string | null } | null;
 }
 
-export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number) {
+export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number, unlistedWidth?: number) {
   const sizeOf = (run: Element, paragraph: Element) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
   // PowerPoint's shrink on overflow takes this many percentage points off
   // every paragraph's line spacing, as well as scaling the text.
@@ -635,7 +637,7 @@ export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Elem
     width,
     sizeOf,
     spacing,
-    (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation)),
+    (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation), unlistedWidth),
     (paragraph, index) => ({
       indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute('marL')) ?? 0)),
       // PowerPoint leaves out the space before the first paragraph in a box.
@@ -667,7 +669,7 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
       const normAutofit = path(body, NS.a, 'bodyPr', 'normAutofit');
       const autofit = normAutofit ? { fontScale: normAutofit.getAttribute('fontScale'), lnSpcReduction: normAutofit.getAttribute('lnSpcReduction') } : null;
       const needs = measure(ctx, slide, shape, body, box.cx);
-      list.push({ shape, body, box: { ...box }, needed: needs.height, widest: needs.widest, sizes, smallest, spacing, autofit });
+      list.push({ shape, body, box: { ...box }, needed: needs.height, widest: needs.widest, atLeast: measure(ctx, slide, shape, body, box.cx, NARROWEST_WIDTH), sizes, smallest, spacing, autofit });
     }
     out.set(slide, list);
   }
@@ -746,9 +748,15 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       // reaches into it.
       room = Math.min(room, Math.max(slideHeight - BOTTOM_MARGIN - box.y, box.cy));
       // Only overflow that the fixes caused counts; text that already ran
-      // past its box keeps the room it had.
+      // past its box keeps the room it had. When the old font's width is not
+      // known but the new one's is, the old text is measured as narrow:
+      // guessing wide made it look as if it had already run over, so new
+      // text was let run off the slide ("Account Information" on slide 5 of
+      // Chris's Common UI Elements deck, 23 December 2026).
+      const measured = kids(snap.body, NS.a, 'p').every((p) => runs(p).every((r) => isMeasuredFont(runFont(r, p, snap.shape, slide, ctx.presentation))));
+      const before = measured ? snap.atLeast : { height: snap.needed, widest: snap.widest };
       const fits = (n: { height: number; widest: number }, cy: number) =>
-        n.height <= Math.max(Math.min(cy, room), snap.needed) && (!noWrap || n.widest <= Math.max(snap.widest, width));
+        n.height <= Math.max(Math.min(cy, room), before.height) && (!noWrap || n.widest <= Math.max(before.widest, width));
       const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
       if (fits(now, box.cy)) continue;
       // Grow downwards, never past the bottom of the slide.
