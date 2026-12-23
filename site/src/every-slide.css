@@ -94,3 +94,28 @@ footer {
   color: var(--oux-color-text);
   line-height: 1.6;
 }
+
+/* Release history adopts the same neutral Mac surfaces and app-blue accent.
+ * Feed href, release parsing and downloads are unchanged. */
+.es-release {
+  --oux-color-bg: #f5f6f8;
+  --oux-color-surface: #fff;
+  --oux-color-text: #10141d;
+  --oux-color-text-muted: #485260;
+  --oux-color-accent: #1457bd;
+  --oux-color-accent-hover: #123f92;
+  --oux-color-focus: #1d57c9;
+  --oux-color-border-subtle: #c7cdd6;
+  background: var(--oux-color-bg);
+  color: var(--oux-color-text);
+}
+.es-release header { margin-top: .75rem; padding: .75rem 1rem; border: 1px solid var(--oux-color-border-subtle); border-radius: 2rem; background: var(--oux-color-surface); box-shadow: 0 7px 24px rgba(16,20,29,.06); }
+.es-release .intro { gap: 2rem; }
+.es-release .slides { width: min(29%, 11rem); height: auto; }
+.es-release #releases li { padding: 1.25rem; background: var(--oux-color-surface); border: 1px solid var(--oux-color-border-subtle); border-radius: 18px; margin-bottom: .75rem; }
+@media (max-width: 40rem) { .es-release .slides { width: 5rem; } .es-release header { border-radius: 1.125rem; } }
+@media (prefers-color-scheme: dark) {
+  .es-release { --oux-color-bg: #17191e; --oux-color-surface: #242830; --oux-color-text: #f2f4f8; --oux-color-text-muted: #c0c7d3; --oux-color-accent: #a6c8ff; --oux-color-accent-hover: #c0d7ff; --oux-color-focus: #a6c8ff; --oux-color-border-subtle: #535c6b; }
+}
+@media (prefers-contrast: more) { .es-release { --oux-color-border-subtle: currentColor; } }
+@media (forced-colors: active) { .es-release header, .es-release #releases li { border-color: CanvasText; } }

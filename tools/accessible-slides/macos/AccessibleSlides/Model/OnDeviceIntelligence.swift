@@ -28,10 +28,11 @@ enum IntelligenceSettings {
     static let allowWritingToolsKey = "allowWritingTools"
     static let readSlideTextKey = "appleIntelligenceReadsSlideText"
 
-    /// On by default: alt text and title suggestions, on this Mac only.
+    /// Off by default (opt-in): alt text and title suggestions, on this Mac only.
     static var useAppleIntelligence: Bool {
-        // bool(forKey:) also reads YES/NO given on the command line (the UI tests do).
-        UserDefaults.standard.object(forKey: useAppleIntelligenceKey) == nil ? true : UserDefaults.standard.bool(forKey: useAppleIntelligenceKey)
+        // bool(forKey:) is false when nothing is saved, and also reads YES/NO
+        // given on the command line (the UI tests do).
+        UserDefaults.standard.bool(forKey: useAppleIntelligenceKey)
     }
     /// Off by default.
     static var suggestPlainEnglish: Bool {
@@ -104,7 +105,7 @@ enum OnDeviceIntelligence {
         return false
     }
 
-    /// True when the model is ready and the person has not turned it off.
+    /// True when the model is ready and the person has turned it on in Settings.
     static var isOn: Bool { isSupported && IntelligenceSettings.useAppleIntelligence }
 
     /// The language to write in, named in English for the model, or nil when

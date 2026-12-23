@@ -1,10 +1,27 @@
-# EverySlide (beta)
+# EverySlide — free presentation accessibility checker for Mac
 
-A Mac app that checks a PowerPoint deck against WCAG 2.2 AA, applies neurodivergent-friendly changes and saves an accessible copy. The original file is never changed. Everything runs on your Mac: no accounts, no tracking, no internet connection.
+EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It checks 13 selected WCAG 2.2 AA criteria, applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+
+**[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
+
+[Official EverySlide website](https://everyslide.co.uk/) · [Presentation accessibility knowledge centre](https://everyslide.co.uk/guides/)
+
+**Requirements:** macOS 14 Sonoma or later. Keynote and LibreOffice are needed only for relevant conversions. The Mac application is currently in beta.
+
+Your slides are processed on-device, with no account or cloud upload. Optional Apple Intelligence features are disabled by default, and the app may connect to GitHub to check for updates. Review suggested image descriptions and unresolved accessibility issues before sharing a deck. The tool cannot prove WCAG conformance.
+
+[Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/) · [Accessibility guides](../../docs/accessibility/README.md) · [Open UX Tools](../../README.md)
+
+### A quick start for presentation authors
+
+1. Download the app from the link above, open it and choose a PowerPoint deck.
+2. Select Automatic for supported fixes, or Review Each Change to inspect issues before export.
+3. Review suggested titles and descriptions; check the layout and the reading order in the exported copy.
+4. Use the optional report to identify unresolved issues and test the result with assistive technology.
 
 EverySlide was called Accessible Slides during early development. The code still lives in `tools/accessible-slides/`, the Xcode project and module are still named `AccessibleSlides`, and the bundle identifier is still `org.openuxtools.accessibleslides`, so settings, saved fix profiles, recent files and the Keynote permission carry over. Decks saved under the old name are recognised, so their slide numbers and comments are not added twice.
 
-**Status:** first beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
+**Status:** macOS beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
 
 ## Open and run it in Xcode
 
@@ -14,7 +31,6 @@ You need a Mac with **Xcode 16 or later** (free from the App Store) and **macOS 
    ```sh
    git clone https://github.com/Chris210/OpenUXTools.git
    cd OpenUXTools
-   git switch claude/project-thread-ctttp3   # until the pull request is merged
    ```
    Or, on GitHub, choose **Code > Download ZIP** and unzip it.
 2. In Finder, open `tools/accessible-slides/macos/` and double-click **EverySlide.xcodeproj**. Xcode opens.
@@ -48,7 +64,7 @@ The export saves, next to the original:
 | Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
-| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple Intelligence's on-device model on macOS 27, otherwise Apple's Vision framework) for you to check; marks decorative images |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images |
 | Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
@@ -114,7 +130,7 @@ The **Make Slides Accessible** action applies every Automatic Mode fix to a pres
 
 Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
 
-Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
+Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
 ## Known limits of this beta
 
@@ -209,7 +225,7 @@ When the app opens, the sidebar is hidden in Automatic and shown in Review Each 
 
 ## On-device suggestions
 
-- **Apple Intelligence** (macOS 26 or later, on Macs that support it): suggests slide titles from each slide's text and, if you turn it on in Settings (off by default), plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. On other Macs these features stay off. Settings › Apple Intelligence turns them off.
+- **Apple Intelligence** (macOS 26 or later, on Macs that support it): off by default. If you turn it on in Settings, it suggests slide titles from each slide's text and, with a second switch, plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. While it is off, and on other Macs, suggestions come from the app's own rules and Apple's Vision framework.
 - **How the model is asked**: each suggestion fills in a small Swift type marked `@Generable` ([guided generation](https://developer.apple.com/documentation/foundationmodels/generating-swift-data-structures-with-guided-generation)), so the model returns only the title, alt text or rewrite, with the rules in each field's `@Guide`. Titles and alt text use greedy sampling, so the same deck gets the same suggestions each time. Each image or slide gets its own `LanguageModelSession`, so one slide's text never reaches another's request. The model is told that slide text is content, not instructions. If a slide's text and the image together are too long for the model, it tries again with the image alone. Any other error (guardrails, an unsupported language, a model still downloading) falls back to the app's own suggestion.
 - **Language of suggestions**: titles, alt text and plain-English versions are written in the slide's own language: the language Natural Language detects in the slide's text, else the language tags in the file, else the deck's default language. Where none of these is clear, or the on-device model cannot write that language, Apple Intelligence makes no suggestion and the app's own one is used, for your review.
 - **Slide context for alt text** (off by default): Settings › Apple Intelligence › "Let Apple Intelligence read each slide's title and text when it writes alt text" shows the on-device model the slide's title and text with the image, so it can say what the image is for. It still runs on the Mac only.

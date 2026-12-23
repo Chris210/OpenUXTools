@@ -1,0 +1,36 @@
+# How to fix PowerPoint reading order
+
+Check and correct the order that slide objects are exposed to assistive technologies.
+
+Open UX Tools · Published 21 December 2026
+
+Reading order is the sequence in which a screen reader encounters content. It should convey the same intended meaning as the visual layout. Moving an object visually does not necessarily change that sequence.
+
+## Review and repair
+1. Open a working copy in PowerPoint. Run Review → Check Accessibility. Review any reading-order findings and use the reading-order or selection tools available in your version.
+2. Identify the intended sequence: meaningful title first, then introduction, main information, chart explanation and supporting references.
+3. Reorder the objects using the available controls. Be careful with overlapping objects, because changing stacking order can change their appearance. Use the correct panel for your PowerPoint version.
+4. Mark strictly decorative images appropriately rather than inserting unnecessary audible clutter.
+5. Test navigation in the delivered application with a screen reader; confirm that nothing is omitted or announced in a misleading sequence.
+
+## Example: two-column slide
+A slide titled "Two approaches to prototyping" has the left column explaining paper prototypes and the right explaining digital prototypes. The intended order is title, complete paper example, then complete digital example. A naive alternating sequence between columns will jumble the comparison, even if it looks correct on screen.
+
+EverySlide can propose supported order changes based on spatial arrangement and preserve overlap where needed. In unusual layouts, a person needs to decide the intended meaning; inspect the proposed order and do not rely on geometric sorting alone.
+
+If you convert to Keynote or PDF, recheck the result. Reading-order corrections may not survive conversions.
+
+## Sources and further reading
+
+- [Microsoft: Make PowerPoint presentations accessible](https://support.microsoft.com/en-gb/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities)
+- [Microsoft: Use the Reading Order pane](https://support.microsoft.com/en-us/powerpoint/make-slides-easier-to-read-by-using-the-reading-order-pane)
+- [WebAIM: PowerPoint accessibility](https://webaim.org/techniques/powerpoint/)
+- [EverySlide: documented capabilities, source and limitations](https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md)
+
+## Related guides
+
+- [How to test PowerPoint slides with VoiceOver on Mac](voiceover-powerpoint.md)
+- [How to add accessible slide titles in PowerPoint](powerpoint-slide-titles.md)
+- [How to make Keynote presentations accessible on Mac](keynote-accessibility.md)
+
+[Download EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=powerpoint-reading-order) · [Web version of this guide](https://chris210.github.io/OpenUXTools/everyslide/guides/powerpoint-reading-order/)
