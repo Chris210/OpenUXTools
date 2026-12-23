@@ -38,6 +38,11 @@ struct RootView: View {
                     if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
                         ConversionProgress(done: done, detail: model.slideProgress)
                             .transition(.opacity.combined(with: .move(edge: .top)))
+                    } else if model.mode == .pro, let progress = model.altTextProgress {
+                        // Said in the same place as the conversion, so a
+                        // greyed-out Preview or Export always has a reason.
+                        AltTextProgress(done: progress.done, total: progress.total)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                     ZStack(alignment: .topLeading) {
                         Group {
@@ -54,6 +59,7 @@ struct RootView: View {
                     .animation(OUXMotion.page, value: model.mode)
                     }
                     .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
+                    .animation(OUXMotion.glide, value: model.altTextProgress == nil)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
                     // Preview uses the whole width of the window, so the two
@@ -86,7 +92,7 @@ struct RootView: View {
             .overlay(alignment: .top) {
                 // Other work (opening a file, building a preview) shows the
                 // system's thin bar along the top edge, as before.
-                if model.isBusy, !(model.mode == .pro && model.conversionProgress != nil) {
+                if model.isBusy, !(model.mode == .pro && (model.conversionProgress != nil || model.altTextProgress != nil)) {
                     ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
                 }
             }
@@ -330,6 +336,40 @@ private struct ControlActiveReader<Content: View>: View {
     var body: some View { content(state != .inactive) }
 }
 
+
+/// Alt text suggestions still being written in Review Each Change. Choose
+/// Fixes can be used meanwhile; Preview waits for them, so this says why.
+/// Styled like `ConversionProgress`, which takes its place while converting.
+struct AltTextProgress: View {
+    let done: Int
+    let total: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                Text("Writing alt text").ouxFont(.body, weight: .semibold)
+                Spacer(minLength: OUX.space3)
+                Text("\(done) of \(total)").ouxFont(.small).monospacedDigit()
+                    .contentTransition(.numericText(value: Double(done)))
+                    .animation(OUXMotion.handoff, value: done)
+            }
+            ProgressView(value: Double(done), total: Double(max(total, 1)))
+                .progressViewStyle(.linear)
+                .animation(OUXMotion.glide, value: done)
+            Text("The preview opens when the suggestions are ready.")
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(OUX.space4)
+        .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Writing alt text"))
+        .accessibilityValue(Text("\(done) of \(total)"))
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+}
 
 /// How far the engine has got with the deck in Review Each Change, from 0 to
 /// 100%, so a long conversion shows that it is moving and why it takes time.
