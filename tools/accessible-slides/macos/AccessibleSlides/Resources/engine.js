@@ -8953,6 +8953,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
 		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
 		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
+		ahyp: "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor",
 		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
 	};
 	var ELEMENT_NODE = 1;
@@ -9369,6 +9370,23 @@ var AccessibleSlidesEngine = (function(exports) {
 		const all = shapes(doc).filter((s) => s.placeholder);
 		return all.find((s) => s.placeholder.idx === ph.idx && ph.idx !== "0") ?? all.find((s) => s.placeholder.type === ph.type) ?? (ph.type === "ctrTitle" ? all.find((s) => s.placeholder.type === "title") : void 0) ?? (ph.type === "title" ? all.find((s) => s.placeholder.type === "ctrTitle") : void 0) ?? null;
 	}
+	/**
+	* The master placeholder that a slide or layout placeholder takes its look
+	* from. A master has one of each kind (title, body, date, footer, number) and
+	* its idx values mean nothing outside it: idx 2 is its date, but the second
+	* column on a Two Content slide. So the kind decides, never the idx.
+	*/
+	function findMasterPlaceholder(master, ph) {
+		if (!master) return null;
+		const type = ph.type === "ctrTitle" ? "title" : [
+			"title",
+			"dt",
+			"ftr",
+			"sldNum",
+			"hdr"
+		].includes(ph.type) ? ph.type : "body";
+		return shapes(master).find((s) => s.placeholder?.type === type) ?? null;
+	}
 	function paragraphs(txBody) {
 		return kids(txBody, NS.a, "p");
 	}
@@ -9572,15 +9590,68 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (vert && vert !== "horz") return false;
 		return Number(bodyPr?.getAttribute("rot") ?? 0) % 216e5 === 0;
 	}
+	/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
+	function placedBy(shape, slide) {
+		const own = xfrmOf(shape.el);
+		if (boxOf(own) || !shape.placeholder) return own;
+		const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
+		if (boxOf(fromLayout)) return fromLayout;
+		return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
+	}
 	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 	function shapeBox(shape, slide) {
-		if (inGroup(shape.el)) return null;
-		const own = boxOf(xfrmOf(shape.el));
-		if (own) return own;
-		if (!shape.placeholder) return null;
-		const fromLayout = boxOf(xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el));
-		if (fromLayout) return fromLayout;
-		return boxOf(xfrmOf(findPlaceholder(slide.master, shape.placeholder)?.el));
+		return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
+	}
+	/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
+	function turned(box, rot) {
+		const angle = rot / 6e4 % 180 * (Math.PI / 180);
+		if (!angle) return {
+			...box,
+			exact: true
+		};
+		const cos = Math.abs(Math.cos(angle));
+		const sin = Math.abs(Math.sin(angle));
+		const cx = box.cx * cos + box.cy * sin;
+		const cy = box.cx * sin + box.cy * cos;
+		return {
+			x: box.x + (box.cx - cx) / 2,
+			y: box.y + (box.cy - cy) / 2,
+			cx,
+			cy,
+			exact: rot % 54e5 === 0
+		};
+	}
+	/**
+	* Where the shape is drawn on the slide, with its rotation and the scaling of
+	* any groups it is in worked out. Null if unknown, including inside a group
+	* that is itself turned. For seeing what lies behind what; text is only ever
+	* resized using shapeBox().
+	*/
+	function drawnBox(shape, slide) {
+		const xfrm = placedBy(shape, slide);
+		const box = boxOf(xfrm);
+		if (!box) return null;
+		let out = turned(box, Number(xfrm?.getAttribute("rot") ?? 0));
+		for (let node = shape.el.parentNode; node && node.localName !== "spTree"; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const group = xfrmOf(node);
+			if (!group) continue;
+			const at = boxOf(group);
+			const chOff = kid(group, NS.a, "chOff");
+			const chExt = kid(group, NS.a, "chExt");
+			if (!at || !chOff || !chExt || Number(group.getAttribute("rot") ?? 0) || ["1", "true"].includes(group.getAttribute("flipH") ?? "") || ["1", "true"].includes(group.getAttribute("flipV") ?? "")) return null;
+			const scale = (size, inside) => inside > 0 ? size / inside : 1;
+			const sx = scale(at.cx, Number(chExt.getAttribute("cx")));
+			const sy = scale(at.cy, Number(chExt.getAttribute("cy")));
+			out = {
+				x: at.x + (out.x - Number(chOff.getAttribute("x"))) * sx,
+				y: at.y + (out.y - Number(chOff.getAttribute("y"))) * sy,
+				cx: out.cx * sx,
+				cy: out.cy * sy,
+				exact: out.exact
+			};
+		}
+		return out;
 	}
 	function overlapShare(inner, outer) {
 		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
@@ -9588,25 +9659,35 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
 		return w * h / (inner.cx * inner.cy);
 	}
+	var DRAWN = [
+		"sp",
+		"pic",
+		"graphicFrame",
+		"cxnSp"
+	];
+	/**
+	* Every shape in the order it is drawn, with the shapes in groups and in
+	* mc:AlternateContent (whose first choice PowerPoint draws) in their place.
+	*/
+	function drawingOrder(parent, out = []) {
+		for (const el of kids(parent)) if (el.namespaceURI === NS.mc && el.localName === "AlternateContent") {
+			const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+			if (choice) drawingOrder(choice, out);
+		} else if (el.localName === "grpSp") drawingOrder(el, out);
+		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
+		return out;
+	}
 	/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
 	function shapesBehind(shape, slide) {
 		const out = [];
 		const tree = spTree(slide.doc);
 		if (tree) {
-			const top = kids(tree, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			const index = top.indexOf(shape.el);
-			const below = index >= 0 ? top.slice(0, index) : [];
-			for (const el of below.reverse()) {
+			const all = drawingOrder(tree);
+			for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
 				const info = shapeInfo(el);
 				out.push({
 					info,
-					box: shapeBox(info, slide)
+					box: drawnBox(info, slide)
 				});
 			}
 		}
@@ -9614,19 +9695,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const artwork = (doc) => {
 			const t = doc ? spTree(doc) : null;
 			if (!t) return;
-			const els = kids(t, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			for (const el of els.reverse()) {
+			for (const el of drawingOrder(t).reverse()) {
 				const info = shapeInfo(el);
 				if (info.placeholder) continue;
 				out.push({
 					info,
-					box: boxOf(xfrmOf(el))
+					box: drawnBox(info, slide)
 				});
 			}
 		};
@@ -9644,23 +9718,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Share of a text box a shape must cover to count as the whole background. */
 	var FULLY_BEHIND = .9;
 	function whatIsBehind(shape, slide, fillKind) {
-		const box = shapeBox(shape, slide);
-		if (!box) return { kind: "complex" };
+		const drawn = drawnBox(shape, slide);
+		if (!drawn) return { kind: "complex" };
+		const box = {
+			...drawn,
+			cx: Math.max(1, drawn.cx),
+			cy: Math.max(1, drawn.cy)
+		};
 		for (const { info, box: other } of shapesBehind(shape, slide)) {
 			if (!other) {
 				if (info.kind === "cxnSp") continue;
-				if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 				if (fillKind(info.el) === "none") continue;
 				return { kind: "complex" };
 			}
 			const share = overlapShare(box, other);
 			if (share < .25) continue;
-			if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+			if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 			if (info.kind === "cxnSp") continue;
 			const kind = fillKind(info.el);
 			if (kind === "none") continue;
 			if (kind === "complex") return { kind: "complex" };
-			if (share < FULLY_BEHIND) return { kind: "complex" };
+			if (share < FULLY_BEHIND || !other.exact) return { kind: "complex" };
 			return {
 				kind: "solid",
 				el: info.el
@@ -9845,6 +9924,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const s = v / 255;
 		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
 	}
+	/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
+	function fromLinear(v) {
+		return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
+	}
 	function luminance([r, g, b]) {
 		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
 	}
@@ -9938,10 +10021,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					]);
 					break;
 				}
-				case "shade":
-					out = out.map((c) => c * val);
+				case "satMod": {
+					const [h, s, l] = rgbToHsl$1(out);
+					out = hslToRgb$1([
+						h,
+						Math.min(1, s * val),
+						l
+					]);
 					break;
-				case "tint": out = out.map((c) => c + (255 - c) * (1 - val));
+				}
+				case "shade":
+					out = out.map((c) => fromLinear(channel(c) * val));
+					break;
+				case "tint": out = out.map((c) => fromLinear(channel(c) * val + (1 - val)));
 			}
 		}
 		return out.map((c) => Math.round(c));
@@ -10143,10 +10235,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			source: "default"
 		};
 	}
+	/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
+	function groupFill(el, slide) {
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const props = kid(node, NS.p, "grpSpPr");
+			if (!kid(props, NS.a, "grpFill")) return fillOf(props, slide);
+		}
+	}
 	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
 	function ownFill(el, slide) {
 		const own = fillOf(kid(el, NS.p, "spPr"), slide);
 		if (own) return own;
+		if (kid(kid(el, NS.p, "spPr"), NS.a, "grpFill")) return groupFill(el, slide);
 		const fillRef = path(el, NS.p, "style", "fillRef");
 		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
 			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
@@ -10171,11 +10272,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const onLayout = findPlaceholder(slide.layout, shape.placeholder);
 			own = onLayout ? ownFill(onLayout.el, slide) : void 0;
 			if (!own) {
-				const onMaster = findPlaceholder(slide.master, shape.placeholder);
+				const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
 				own = onMaster ? ownFill(onMaster.el, slide) : void 0;
 			}
 		}
 		if (own && own.kind !== "none") return own;
+		return fillBehind(shape, slide);
+	}
+	/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
+	function fillBehind(shape, slide) {
 		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
 		if (behind?.kind === "complex") return {
 			kind: "complex",
@@ -10186,7 +10291,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	/** The shape itself and the layout and master placeholders it takes its look from. */
 	function lookFrom(shape, slide) {
-		const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder)?.el) : [];
+		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
 		return [shape.el, ...inherited].filter((el) => !!el);
 	}
 	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
@@ -10246,13 +10351,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			origin: "shape"
 		});
 		if (shape.placeholder) {
-			for (const [doc, origin] of [[slide.layout, "layout"], [slide.master, "master"]]) {
-				const ph = findPlaceholder(doc, shape.placeholder);
-				chain.push({
-					el: levelStyle(ph ? listStyle(ph.el) : null, level),
-					origin
-				});
-			}
+			for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), "layout"], [findMasterPlaceholder(slide.master, shape.placeholder), "master"]]) chain.push({
+				el: levelStyle(ph ? listStyle(ph.el) : null, level),
+				origin
+			});
 			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
 			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
 			chain.push({
@@ -10387,8 +10489,33 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
 		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
 	}
+	var LINK_COLOUR_URI = "{A12FA001-AC4F-418D-AE19-62706E023703}";
+	/**
+	* True when a link is drawn in its text's own colour. PowerPoint draws links
+	* in the theme's link colour, whatever colour the text has, unless the link
+	* has this setting (PowerPoint 2019 and later).
+	*/
+	function linkUsesTextColour(link) {
+		return kids(kid(link, NS.a, "extLst") ?? link, NS.a, "ext").some((ext) => kids(ext, NS.ahyp, "hlinkClr").some((c) => c.getAttribute("val") === "tx"));
+	}
+	function useTextColour(link) {
+		if (linkUsesTextColour(link)) return;
+		const doc = link.ownerDocument;
+		let extLst = kid(link, NS.a, "extLst");
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			link.appendChild(extLst);
+		}
+		for (const old of kids(extLst, NS.a, "ext")) if (old.getAttribute("uri") === LINK_COLOUR_URI) remove(old);
+		const ext = make(doc, NS.a, "a:ext", { uri: LINK_COLOUR_URI });
+		ext.appendChild(make(doc, NS.ahyp, "ahyp:hlinkClr", { val: "tx" }));
+		extLst.appendChild(ext);
+	}
 	function setRunColour(run, rgb) {
-		setFill(ensureRunProps(run), rgb, RPR_ORDER);
+		const rPr = ensureRunProps(run);
+		setFill(rPr, rgb, RPR_ORDER);
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (link) useTextColour(link);
 	}
 	function setLatinFont(rPr, typeface) {
 		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
@@ -11882,7 +12009,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					el,
 					index,
 					info,
-					box: el.localName === "AlternateContent" ? null : shapeBox(info, slide),
+					box: el.localName === "AlternateContent" ? null : drawnBox(info, slide),
 					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
 					rank: 0
 				};
@@ -12243,8 +12370,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	function checkNonTextContrast(ctx) {
 		for (const slide of ctx.slides()) {
-			const bg = slideBackground(slide).fill;
-			if (bg.kind !== "solid") continue;
 			const weak = [];
 			let lowest = 21;
 			for (const shape of shapes(slide.doc)) {
@@ -12260,6 +12385,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
 				}
 				if (!lineColour) continue;
+				const bg = fillBehind(shape, slide);
+				if (bg.kind !== "solid") continue;
 				const ownFill = fillOf(spPr, slide);
 				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
 				if (ownFill?.kind === "complex") continue;
@@ -12269,7 +12396,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				lowest = Math.min(lowest, ratio);
 				weak.push({
 					spPr,
-					ln
+					ln,
+					colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT
 				});
 			}
 			if (!weak.length) continue;
@@ -12278,8 +12406,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "fail",
 				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
 			})) {
-				const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
-				for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
+				for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12796,18 +12923,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function hyperlinkColour(run, slide) {
 		const rPr = kid(run, NS.a, "rPr");
-		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
-		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (!rPr || !link || linkUsesTextColour(link)) return null;
 		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
 		ref.setAttribute("val", "hlink");
 		return resolveColour(ref, slide);
+	}
+	/** The highlighter colour behind a run, which hides whatever is behind the text box. */
+	function highlightOf(run, slide) {
+		const highlight = kid(kid(run, NS.a, "rPr"), NS.a, "highlight");
+		if (!highlight) return null;
+		const choice = kids(highlight, NS.a)[0];
+		const rgb = resolveColour(choice, slide);
+		return rgb && opacity(choice) >= 1 ? {
+			kind: "solid",
+			rgb
+		} : {
+			kind: "complex",
+			type: "highlight"
+		};
 	}
 	/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
 	function contrastFailures(ctx, slide) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 			if (!runText(run).trim()) continue;
-			const background = textBackground(body, shape, slide);
+			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
 			if (background.kind !== "solid") continue;
 			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 			const own = hyperlinkColour(run, slide) ?? style.colour;

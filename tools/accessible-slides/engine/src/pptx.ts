@@ -355,6 +355,18 @@ export function findPlaceholder(doc: Document | null, ph: { type: string; idx: s
   );
 }
 
+/**
+ * The master placeholder that a slide or layout placeholder takes its look
+ * from. A master has one of each kind (title, body, date, footer, number) and
+ * its idx values mean nothing outside it: idx 2 is its date, but the second
+ * column on a Two Content slide. So the kind decides, never the idx.
+ */
+export function findMasterPlaceholder(master: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
+  if (!master) return null;
+  const type = ph.type === 'ctrTitle' ? 'title' : ['title', 'dt', 'ftr', 'sldNum', 'hdr'].includes(ph.type) ? ph.type : 'body';
+  return shapes(master).find((s) => s.placeholder?.type === type) ?? null;
+}
+
 export function paragraphs(txBody: Element): Element[] {
   return kids(txBody, NS.a, 'p');
 }

@@ -15,6 +15,7 @@ export const NS = {
   c: 'http://schemas.openxmlformats.org/drawingml/2006/chart',
   mc: 'http://schemas.openxmlformats.org/markup-compatibility/2006',
   p14: 'http://schemas.microsoft.com/office/powerpoint/2010/main',
+  ahyp: 'http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor',
   adec: 'http://schemas.microsoft.com/office/drawing/2017/decorative',
 } as const;
 

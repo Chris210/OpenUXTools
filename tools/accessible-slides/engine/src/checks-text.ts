@@ -6,9 +6,9 @@ import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } fro
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, resolveColour, runFont, runStyle, textBackground } from './style.ts';
-import type { RGB } from './style.ts';
-import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
+import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, runFont, runStyle, textBackground } from './style.ts';
+import type { Fill, RGB } from './style.ts';
+import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
 import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
@@ -544,11 +544,20 @@ export function checkLanguage(ctx: Context): void {
 
 function hyperlinkColour(run: Element, slide: Slide): RGB | null {
   const rPr = kid(run, NS.a, 'rPr');
-  if (!rPr || !kid(rPr, NS.a, 'hlinkClick')) return null;
-  if (kids(rPr, NS.a).some((k) => k.localName === 'solidFill')) return null; // explicit colour wins
+  const link = kid(rPr, NS.a, 'hlinkClick');
+  if (!rPr || !link || linkUsesTextColour(link)) return null;
   const ref = rPr.ownerDocument!.createElementNS(NS.a, 'a:schemeClr');
   ref.setAttribute('val', 'hlink');
   return resolveColour(ref, slide);
+}
+
+/** The highlighter colour behind a run, which hides whatever is behind the text box. */
+function highlightOf(run: Element, slide: Slide): Fill | null {
+  const highlight = kid(kid(run, NS.a, 'rPr'), NS.a, 'highlight');
+  if (!highlight) return null;
+  const choice = kids(highlight, NS.a)[0];
+  const rgb = resolveColour(choice, slide);
+  return rgb && opacity(choice) >= 1 ? { kind: 'solid', rgb } : { kind: 'complex', type: 'highlight' };
 }
 
 /** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
@@ -556,7 +565,7 @@ export function contrastFailures(ctx: Context, slide: Slide): { run: Element; ba
   const failures: { run: Element; background: RGB; ratio: number }[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
     if (!runText(run).trim()) continue;
-    const background = textBackground(body, shape, slide);
+    const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
     if (background.kind !== 'solid') continue;
     const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
     const own = hyperlinkColour(run, slide) ?? style.colour;
