@@ -5,7 +5,22 @@
 # Swift toolchain on Linux. Run from tools/accessible-slides/macos.
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
+model="$here/../AccessibleSlides/Model"
+sample="$here/../../engine/test/fixtures/problem-deck.pptx"
 out=$(mktemp -d)
-cp "$here/DocumentReadingTests.swift" "$out/main.swift"
-swiftc -o "$out/tests" "$here/../AccessibleSlides/Model/DocumentReading.swift" "$out/main.swift"
-"$out/tests"
+trap 'rm -rf "$out"' EXIT
+
+# Each test file is a script, so it is compiled as main.swift in its own folder.
+build() {
+  mkdir "$out/$1"
+  cp "$here/$1Tests.swift" "$out/$1/main.swift"
+  swiftc -o "$out/$1/tests" "$model/$1.swift" "$out/$1/main.swift"
+}
+
+build DocumentReading
+"$out/DocumentReading/tests"
+
+build DeckPackage
+"$out/DeckPackage/tests" "$sample" "$out"
+# unzip checks every part's checksum.
+for file in made light whole; do unzip -tqq "$out/$file.zip"; done

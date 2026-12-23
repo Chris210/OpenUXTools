@@ -167,6 +167,8 @@ The checks and fixes live in one TypeScript engine. The Mac app runs it inside J
 
 **Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. CI checks that.
 
+**Large decks.** The engine reads only a deck's XML parts, but a file has to cross into JavaScriptCore as text. `Model/DeckPackage.swift` therefore gives the engine a copy in which pictures, video and sound are present but empty, and puts the original bytes back, unchanged, into the result. GIFs are sent whole, because the engine looks inside them for animation. If a check ever needs another kind of file, add it to `engineReads` there and in `engine/test/large-media.test.mjs`. One-slide previews show a video as its poster picture, without the video itself; the saved copy keeps it.
+
 Dependencies (all MIT, compatible with GPL 3.0): [fflate](https://github.com/101arrowz/fflate) for ZIP files and [@xmldom/xmldom](https://github.com/xmldom/xmldom) for XML. The Mac app uses only Apple frameworks (SwiftUI, JavaScriptCore, Vision, Quick Look, App Intents, and Foundation Models on macOS 27).
 
 ### Changing the engine
@@ -178,6 +180,8 @@ npm install
 npm test -w @openuxtools/accessible-slides        # builds engine.js, copies it into Xcode, runs tests
 npm run typecheck -w @openuxtools/accessible-slides
 ```
+
+The parts of the Mac app that use only Foundation have their own tests: run `sh Tests/run.sh` from `macos` (Xcode's command line tools, or Swift on Linux).
 
 To rebuild the sample deck: `pip install python-pptx pillow`, then `python3 engine/test/fixtures/make_fixture.py`.
 
