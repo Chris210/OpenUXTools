@@ -2809,7 +2809,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن في اختيار الإصلاحات إعطاء كل شريحة لون خلفية واحدًا، ضمن الخلفية الهادئة، يُطبَّق قبل فحص التباين. ويُعرض هناك كل لون والأدلة عليه. تأتي الألوان من استطلاع واحد للتفضيلات (Otermans et al., 2026)، لذا تحقّق مع جمهورك."
+            "value" : "يمكن في اختيار الإصلاحات إعطاء كل شريحة لون خلفية واحدًا، ضمن «خلفية هادئة»، يُطبَّق قبل فحص التباين. ويُعرض هناك كل لون والأدلة عليه. تأتي الألوان من استطلاع واحد للتفضيلات (Otermans et al., 2026)، لذا تحقّق مع جمهورك."
           }
         },
         "ca" : {
@@ -2839,7 +2839,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unter „Korrekturen auswählen“ kann jede Folie bei „Sanfter Hintergrund“ eine Hintergrundfarbe erhalten, die vor der Kontrastprüfung angewendet wird. Dort sehen Sie jede Farbe und die Belege dafür. Die Farben stammen aus einer einzigen Umfrage zu Vorlieben (Otermans et al., 2026), fragen Sie also Ihr Publikum."
+            "value" : "Unter „Korrekturen auswählen“ kann jede Folie bei „Weicher Hintergrund“ eine Hintergrundfarbe erhalten, die vor der Kontrastprüfung angewendet wird. Dort sehen Sie jede Farbe und die Belege dafür. Die Farben stammen aus einer einzigen Umfrage zu Vorlieben (Otermans et al., 2026), fragen Sie also Ihr Publikum."
           }
         },
         "el" : {
@@ -2881,13 +2881,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़िक्स चुनें में, सॉफ़्ट बैकग्राउंड के अंतर्गत, हर स्लाइड को एक बैकग्राउंड रंग दिया जा सकता है, जो कंट्रास्ट जाँचने से पहले लगाया जाता है। वहाँ हर रंग और उसके पक्ष में प्रमाण दिखते हैं। ये रंग पसंद के एक ही सर्वे से लिए गए हैं (Otermans et al., 2026), इसलिए अपने दर्शकों से पूछ लें।"
+            "value" : "फ़िक्स चुनें में, “हल्का बैकग्राउंड” के अंतर्गत, हर स्लाइड को एक बैकग्राउंड रंग दिया जा सकता है, जो कंट्रास्ट जाँचने से पहले लगाया जाता है। वहाँ हर रंग और उसके पक्ष में प्रमाण दिखते हैं। ये रंग पसंद के एक ही सर्वे से लिए गए हैं (Otermans et al., 2026), इसलिए अपने दर्शकों से पूछ लें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "U Odaberite ispravke svaki slajd može dobiti jednu boju pozadine, pod Blaga pozadina, primijenjenu prije provjere kontrasta. Ondje se prikazuje svaka boja i dokazi za nju. Boje potječu iz jedne ankete o sklonostima (Otermans et al., 2026), pa provjerite sa svojom publikom."
+            "value" : "U Odaberite ispravke svaki slajd može dobiti jednu boju pozadine, pod „Meka pozadina”, primijenjenu prije provjere kontrasta. Ondje se prikazuje svaka boja i dokazi za nju. Boje potječu iz jedne ankete o sklonostima (Otermans et al., 2026), pa provjerite sa svojom publikom."
           }
         },
         "hu" : {
@@ -2941,7 +2941,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "W Wybierz poprawki można nadać każdemu slajdowi jeden kolor tła, w opcji Łagodne tło, stosowany przed sprawdzeniem kontrastu. Widać tam każdy kolor i dowody na jego korzyść. Kolory pochodzą z jednego badania preferencji (Otermans et al., 2026), więc skonsultuj je z odbiorcami."
+            "value" : "W Wybierz poprawki można nadać każdemu slajdowi jeden kolor tła, w opcji „Miękkie tło”, stosowany przed sprawdzeniem kontrastu. Widać tam każdy kolor i dowody na jego korzyść. Kolory pochodzą z jednego badania preferencji (Otermans et al., 2026), więc skonsultuj je z odbiorcami."
           }
         },
         "pt-BR" : {
@@ -2959,7 +2959,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alegeți corecturile poate da fiecărui diapozitiv o culoare de fundal, la Fundal blând, aplicată înainte de verificarea contrastului. Acolo apare fiecare culoare și dovezile pentru ea. Culorile provin dintr-un singur sondaj de preferințe (Otermans et al., 2026), așa că verificați cu publicul dvs."
+            "value" : "Alegeți corecturile poate da fiecărui diapozitiv o culoare de fundal, la „Fundal delicat”, aplicată înainte de verificarea contrastului. Acolo apare fiecare culoare și dovezile pentru ea. Culorile provin dintr-un singur sondaj de preferințe (Otermans et al., 2026), așa că verificați cu publicul dvs."
           }
         },
         "ru" : {
@@ -2989,7 +2989,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เลือกการแก้ไขสามารถกำหนดสีพื้นหลังหนึ่งสีให้ทุกสไลด์ได้ ภายใต้พื้นหลังแบบนุ่มนวล โดยใช้ก่อนตรวจความต่างของสี ที่นั่นจะแสดงแต่ละสีพร้อมหลักฐาน สีเหล่านี้มาจากการสำรวจความชอบเพียงครั้งเดียว (Otermans et al., 2026) จึงควรสอบถามผู้ชมของคุณ"
+            "value" : "เลือกการแก้ไขสามารถกำหนดสีพื้นหลังหนึ่งสีให้ทุกสไลด์ได้ ภายใต้ “พื้นหลังนุ่มนวล” โดยใช้ก่อนตรวจความต่างของสี ที่นั่นจะแสดงแต่ละสีพร้อมหลักฐาน สีเหล่านี้มาจากการสำรวจความชอบเพียงครั้งเดียว (Otermans et al., 2026) จึงควรสอบถามผู้ชมของคุณ"
           }
         },
         "tr" : {
