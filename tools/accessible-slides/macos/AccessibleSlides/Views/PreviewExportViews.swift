@@ -197,6 +197,9 @@ struct PreviewView: View {
             // The slides are what the app is about, so they sit just above
             // the page like sheets of paper: a soft, short shadow.
             .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+            // Makes the pane a labelled group. Without this the label is dropped,
+            // because the shape it sits on is not an accessibility element.
+            .accessibilityElement(children: .contain)
             .accessibilityLabel(url == nil
                 ? (model.errorMessage ?? String(localized: "Preparing the preview…"))
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
