@@ -186,6 +186,8 @@ private struct AutomaticReadyView: View {
                 Button("Save Without Checking…") { Task { await model.export(chooseFormat: true) } }
                     .controlSize(.large)
                     .disabled(model.isBusy || model.isExporting)
+                    // For the UI tests (PR 37), which press it on a deck with suggestions.
+                    .accessibilityIdentifier("save-without-checking")
             }
             ExportError()
             // One next step: check the suggestions while any are unchecked,
