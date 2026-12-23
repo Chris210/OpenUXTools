@@ -9,7 +9,7 @@ func check(_ passed: Bool, _ what: String) {
 }
 let shell = URL(fileURLWithPath: "/bin/sh")
 let log = URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent("messages.txt")
-FileManager.default.createFile(atPath: log.path, contents: nil)
+_ = FileManager.default.createFile(atPath: log.path, contents: nil)
 let trace = URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent("trace.txt")
 func seconds(since start: Date) -> TimeInterval { Date().timeIntervalSince(start) }
 
@@ -24,13 +24,17 @@ do {
 } catch is CommandRun.TimedOut {}
 check(seconds(since: start) < 4, "a slow program is stopped")
 
+// "exec" leaves one process, not a shell and a child: on Linux, Foundation
+// counts a program as running until its children have gone too.
 start = Date()
-let unwanted = Task { try await CommandRun.run(shell, ["-c", "sleep 2; echo done > '\(trace.path)'"], timeout: 30, messages: log) }
+let unwanted = Task { try await CommandRun.run(shell, ["-c", "exec sleep 30"], timeout: 30, messages: log) }
 try await Task.sleep(nanoseconds: 500_000_000)
 unwanted.cancel()
 let result = await unwanted.result
 if case .success = result { check(false, "a cancelled run ends with an error") }
 check(seconds(since: start) < 2, "a cancelled run stops at once")
+
+do { _ = try await CommandRun.run(shell, ["-c", "sleep 2; echo done > '\(trace.path)'"], timeout: 0.5, messages: log) } catch {}
 try await Task.sleep(nanoseconds: 2_500_000_000)
 check(!FileManager.default.fileExists(atPath: trace.path), "a stopped program does not carry on")
 

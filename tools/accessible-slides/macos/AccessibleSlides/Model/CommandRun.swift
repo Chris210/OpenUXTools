@@ -20,7 +20,7 @@ enum CommandRun {
         let log = try? FileHandle(forWritingTo: messages)
         process.standardError = log ?? FileHandle.nullDevice
         defer { try? log?.close() }
-        try process.run()
+        try launch(process)
         let deadline = Date().addingTimeInterval(timeout)
         do {
             while process.isRunning {
@@ -32,6 +32,17 @@ enum CommandRun {
             throw error
         }
         return process.terminationStatus
+    }
+
+    /// Starts the program with no signals blocked. A program inherits the blocked
+    /// signals of the thread that starts it, and the threads that run Swift
+    /// tasks can block them all, so it would never hear the request to quit.
+    private static func launch(_ process: Process) throws {
+        var none = sigset_t(), before = sigset_t()
+        sigemptyset(&none)
+        pthread_sigmask(SIG_SETMASK, &none, &before)
+        defer { pthread_sigmask(SIG_SETMASK, &before, nil) }
+        try process.run()
     }
 
     /// Asks the program to quit and waits for it to go. One that has not gone
