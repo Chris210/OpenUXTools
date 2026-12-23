@@ -8781,6 +8781,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
 	};
 	var ELEMENT_NODE = 1;
+	var TEXT_NODE = 3;
 	function parseXml(text) {
 		return new import_lib.DOMParser({
 			locator: false,
@@ -8888,6 +8889,14 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 		parent.appendChild(child);
 		return child;
+	}
+	/** An element's text, '' for none. Nearly every a:t holds a single text node, which is read directly. */
+	function textOf(el) {
+		if (!el) return "";
+		const only = el.firstChild;
+		if (!only) return "";
+		if (only.nodeType === TEXT_NODE && !only.nextSibling) return only.nodeValue ?? "";
+		return el.textContent ?? "";
 	}
 	var FILL = [
 		"noFill",
@@ -9116,6 +9125,12 @@ var AccessibleSlidesEngine = (function(exports) {
 			_defineProperty(this, "files", void 0);
 			_defineProperty(this, "docs", /* @__PURE__ */ new Map());
 			_defineProperty(this, "dirty", /* @__PURE__ */ new Set());
+			_defineProperty(
+				this,
+				/** Relationships read so far, by the path of their own part. */
+				"links",
+				/* @__PURE__ */ new Map()
+			);
 			_defineProperty(this, "slides", []);
 			_defineProperty(this, "slideWidth", void 0);
 			_defineProperty(this, "slideHeight", void 0);
@@ -9157,13 +9172,14 @@ var AccessibleSlidesEngine = (function(exports) {
 			return doc;
 		}
 		touch(partPath) {
+			this.links.delete(partPath);
 			this.dirty.add(partPath);
 		}
 		/** Adds a new XML part, or replaces one, to be written on save. */
 		putXml(partPath, doc) {
 			if (!this.files.has(partPath)) this.files.set(partPath, /* @__PURE__ */ new Uint8Array());
 			this.docs.set(partPath, doc);
-			this.dirty.add(partPath);
+			this.touch(partPath);
 		}
 		/** Adds a relationship from one part to another and returns its id. */
 		addRelationship(partPath, type, target) {
@@ -9202,9 +9218,11 @@ var AccessibleSlidesEngine = (function(exports) {
 			const slash = partPath.lastIndexOf("/");
 			const dir = partPath.slice(0, slash);
 			const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+			const known = this.links.get(relsPath);
+			if (known) return known;
 			const doc = this.xml(relsPath);
 			if (!doc?.documentElement) return [];
-			return kids(doc.documentElement, NS.rel, "Relationship").map((rel) => {
+			const links = kids(doc.documentElement, NS.rel, "Relationship").map((rel) => {
 				const external = rel.getAttribute("TargetMode") === "External";
 				const target = rel.getAttribute("Target") ?? "";
 				return {
@@ -9214,6 +9232,8 @@ var AccessibleSlidesEngine = (function(exports) {
 					external
 				};
 			});
+			this.links.set(relsPath, links);
+			return links;
 		}
 		loadSlides(pres) {
 			const presRels = this.rels("ppt/presentation.xml");
@@ -9397,7 +9417,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	}
 	function paragraphText(p) {
 		let text = "";
-		for (const child of kids(p, NS.a)) if (child.localName === "r" || child.localName === "fld") text += kid(child, NS.a, "t")?.textContent ?? "";
+		for (const child of kids(p, NS.a)) if (child.localName === "r" || child.localName === "fld") text += textOf(kid(child, NS.a, "t"));
 		else if (child.localName === "br") text += "\n";
 		return text;
 	}
@@ -9776,7 +9796,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				spaces: [0]
 			});
 			else if (child.localName === "r" || child.localName === "fld") {
-				const t = kid(child, NS.a, "t")?.textContent ?? "";
+				const t = textOf(kid(child, NS.a, "t"));
 				const rPr = kid(child, NS.a, "rPr");
 				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
 				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i] * EMU_PER_POINT;
@@ -11139,6 +11159,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var P = (phrase, plain, pattern) => ({
 		phrase,
 		plain,
+		...pattern ? {} : { word: phrase.toLowerCase().split(/[^a-z]+/).reduce((a, b) => b.length > a.length ? b : a) },
 		pattern: pattern ?? phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")
 	});
 	var COMPILED = [
@@ -11235,7 +11256,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Idioms found in the text, each listed once, in list order. */
 	function findIdioms(text) {
 		const plain = text.replace(/[‘’ʼ]/g, "'").replace(/\s+/g, " ");
-		return COMPILED.filter(({ re }) => re.test(plain)).map(({ idiom }) => idiom);
+		const lower = plain.toLowerCase();
+		return COMPILED.filter(({ idiom, re }) => (!idiom.word || lower.includes(idiom.word)) && re.test(plain)).map(({ idiom }) => idiom);
 	}
 	// engine/src/checks-calm.ts
 	/** Slides of the original deck, leaving out the review and overview slides this tool writes. */
@@ -11841,21 +11863,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-	function mainLanguage(ctx, slide) {
-		const commonest = (docs) => {
-			const counts = /* @__PURE__ */ new Map();
-			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-				if (isAddedSlideNumber(shape.name)) continue;
-				for (const rPr of desc(shape.el, NS.a, "rPr")) {
-					const lang = rPr.getAttribute("lang");
-					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
-				}
-			}
-			return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
-		};
+	function mainLanguage(ctx, slide, rest = () => deckLanguage(ctx)) {
+		return commonestLanguage([slide]) || rest();
+	}
+	function deckLanguage(ctx) {
 		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
-		const fallback = () => defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "";
-		return commonest([slide]) || commonest(ctx.pkg.slides) || fallback();
+		return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "");
+	}
+	function commonestLanguage(slides) {
+		const counts = /* @__PURE__ */ new Map();
+		for (const slide of slides) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+			if (isAddedSlideNumber(shape.name)) continue;
+			for (const rPr of desc(shape.el, NS.a, "rPr")) {
+				const lang = rPr.getAttribute("lang");
+				if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+			}
+		}
+		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
@@ -11948,8 +11972,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	*/
 	function checkReadingOrder(ctx) {
 		const rowTolerance = ctx.pkg.slideHeight * .05;
+		let deck;
 		for (const slide of ctx.slides()) {
-			const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
 			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
@@ -11977,6 +12001,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				else rows.push([e]);
 			}
 			let rank = 0;
+			const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => deck ?? (deck = deckLanguage(ctx))));
 			for (const row of rows) {
 				row.sort((a, b) => rtl ? b.box.x + b.box.cx - (a.box.x + a.box.cx) : a.box.x - b.box.x);
 				for (const e of row) e.rank = ++rank;
@@ -12236,7 +12261,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function isAnimatedGif(bytes) {
 		if (!bytes) return false;
 		let frames = 0;
-		for (let i = 0; i < bytes.length - 3; i++) if (bytes[i] === 33 && bytes[i + 1] === 249 && bytes[i + 2] === 4) {
+		for (let i = bytes.indexOf(33); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(33, i + 1)) if (bytes[i + 1] === 249 && bytes[i + 2] === 4) {
 			frames++;
 			if (frames > 1) return true;
 		}
@@ -12409,7 +12434,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
+	var runText = (run) => textOf(kid(run, NS.a, "t"));
 	var isBody = (s) => s.role === "body" || s.role === "subtitle";
 	var isTableShape = (s) => s.kind === "graphicFrame";
 	/**

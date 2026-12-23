@@ -183,21 +183,25 @@ export function suggestTitle(slide: Slide): string {
 const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 /** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-export function mainLanguage(ctx: Context, slide: Slide): string {
-  const commonest = (docs: Slide[]) => {
-    const counts = new Map<string, number>();
-    for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-      if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
-      for (const rPr of desc(shape.el, NS.a, 'rPr')) {
-        const lang = rPr.getAttribute('lang');
-        if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
-      }
-    }
-    return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
-  };
+export function mainLanguage(ctx: Context, slide: Slide, rest = () => deckLanguage(ctx)): string {
+  return commonestLanguage([slide]) || rest();
+}
+
+function deckLanguage(ctx: Context): string {
   const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, 'defaultTextStyle') : null;
-  const fallback = () => (defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '');
-  return commonest([slide]) || commonest(ctx.pkg.slides) || fallback();
+  return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '');
+}
+
+function commonestLanguage(slides: Slide[]): string {
+  const counts = new Map<string, number>();
+  for (const slide of slides) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+    if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
+    for (const rPr of desc(shape.el, NS.a, 'rPr')) {
+      const lang = rPr.getAttribute('lang');
+      if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
 }
 
 export function checkTitles(ctx: Context): void {
@@ -311,8 +315,9 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  */
 export function checkReadingOrder(ctx: Context): void {
   const rowTolerance = ctx.pkg.slideHeight * 0.05;
+  // Moving shapes changes no language, so the deck's is worked out once.
+  let deck: string | undefined;
   for (const slide of ctx.slides()) {
-    const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
@@ -334,6 +339,8 @@ export function checkReadingOrder(ctx: Context): void {
       else rows.push([e]);
     }
     let rank = 0;
+    // Reading direction only matters where shapes sit side by side.
+    const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
     for (const row of rows) {
       row.sort((a, b) => (rtl ? b.box!.x + b.box!.cx - (a.box!.x + a.box!.cx) : a.box!.x - b.box!.x));
       for (const e of row) e.rank = ++rank;
@@ -619,9 +626,10 @@ export function checkMedia(ctx: Context): void {
 export function isAnimatedGif(bytes: Uint8Array | undefined): boolean {
   if (!bytes) return false;
   let frames = 0;
-  for (let i = 0; i < bytes.length - 3; i++) {
+  // indexOf is built in, so a large picture is searched quickly.
+  for (let i = bytes.indexOf(0x21); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(0x21, i + 1)) {
     // Graphic Control Extension: 0x21 0xF9 0x04
-    if (bytes[i] === 0x21 && bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
+    if (bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
       frames++;
       if (frames > 1) return true;
     }

@@ -3,7 +3,7 @@
 // Only parts that a fix changes are re-serialised; everything else is copied
 // byte for byte, so untouched content cannot be damaged.
 
-import { NS, desc, kid, kids, parseXml, parseXmlBytes, path, xmlBytes } from './xml.ts';
+import { NS, desc, kid, kids, parseXml, parseXmlBytes, path, textOf, xmlBytes } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import { Zip } from './zip.ts';
 
@@ -44,6 +44,8 @@ export class Package {
   private readonly files: Zip;
   private readonly docs = new Map<string, Document>();
   private readonly dirty = new Set<string>();
+  /** Relationships read so far, by the path of their own part. */
+  private readonly links = new Map<string, Relationship[]>();
   readonly slides: Slide[] = [];
   readonly slideWidth: number;
   readonly slideHeight: number;
@@ -98,6 +100,7 @@ export class Package {
   }
 
   touch(partPath: string): void {
+    this.links.delete(partPath);
     this.dirty.add(partPath);
   }
 
@@ -105,7 +108,7 @@ export class Package {
   putXml(partPath: string, doc: Document): void {
     if (!this.files.has(partPath)) this.files.set(partPath, new Uint8Array());
     this.docs.set(partPath, doc);
-    this.dirty.add(partPath);
+    this.touch(partPath);
   }
 
   /** Adds a relationship from one part to another and returns its id. */
@@ -147,9 +150,11 @@ export class Package {
     const slash = partPath.lastIndexOf('/');
     const dir = partPath.slice(0, slash);
     const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+    const known = this.links.get(relsPath);
+    if (known) return known;
     const doc = this.xml(relsPath);
     if (!doc?.documentElement) return [];
-    return kids(doc.documentElement, NS.rel, 'Relationship').map((rel) => {
+    const links = kids(doc.documentElement, NS.rel, 'Relationship').map((rel) => {
       const external = rel.getAttribute('TargetMode') === 'External';
       const target = rel.getAttribute('Target') ?? '';
       return {
@@ -159,6 +164,8 @@ export class Package {
         external,
       };
     });
+    this.links.set(relsPath, links);
+    return links;
   }
 
   private loadSlides(pres: Document): void {
@@ -367,7 +374,7 @@ export function paragraphs(txBody: Element): Element[] {
 export function paragraphText(p: Element): string {
   let text = '';
   for (const child of kids(p, NS.a)) {
-    if (child.localName === 'r' || child.localName === 'fld') text += kid(child, NS.a, 't')?.textContent ?? '';
+    if (child.localName === 'r' || child.localName === 'fld') text += textOf(kid(child, NS.a, 't'));
     else if (child.localName === 'br') text += '\n';
   }
   return text;

@@ -20,6 +20,7 @@ export const NS = {
 } as const;
 
 const ELEMENT_NODE = 1;
+const TEXT_NODE = 3;
 
 export function parseXml(text: string): Document {
   const parser = new DOMParser({
@@ -161,7 +162,12 @@ export function ensureKid(parent: Element, ns: string, qualifiedName: string, or
   return kid(parent, ns, local) ?? insertOrdered(parent, make(parent.ownerDocument!, ns, qualifiedName), order);
 }
 
-export function textOf(el: Element): string {
+/** An element's text, '' for none. Nearly every a:t holds a single text node, which is read directly. */
+export function textOf(el: Element | null | undefined): string {
+  if (!el) return '';
+  const only = el.firstChild;
+  if (!only) return '';
+  if (only.nodeType === TEXT_NODE && !only.nextSibling) return only.nodeValue ?? '';
   return el.textContent ?? '';
 }
 

@@ -17,11 +17,15 @@ export interface Idiom {
   phrase: string;
   /** A plainer way to say it. */
   plain: string;
+  /** A word every match contains, so that most text is ruled out without running the pattern. */
+  word?: string;
 }
 
 const P = (phrase: string, plain: string, pattern?: string): Idiom => ({
   phrase,
   plain,
+  // Only where the pattern is the phrase itself: others allow different words.
+  ...(pattern ? {} : { word: phrase.toLowerCase().split(/[^a-z]+/).reduce((a, b) => (b.length > a.length ? b : a)) }),
   pattern: pattern ?? phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'),
 });
 
@@ -119,5 +123,6 @@ const COMPILED = IDIOMS.map((idiom) => ({ idiom, re: new RegExp(`(?<![\\p{L}\\p{
 /** Idioms found in the text, each listed once, in list order. */
 export function findIdioms(text: string): Idiom[] {
   const plain = text.replace(/[‘’ʼ]/g, "'").replace(/\s+/g, ' ');
-  return COMPILED.filter(({ re }) => re.test(plain)).map(({ idiom }) => idiom);
+  const lower = plain.toLowerCase();
+  return COMPILED.filter(({ idiom, re }) => (!idiom.word || lower.includes(idiom.word)) && re.test(plain)).map(({ idiom }) => idiom);
 }
