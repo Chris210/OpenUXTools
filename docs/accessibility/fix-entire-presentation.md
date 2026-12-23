@@ -13,6 +13,12 @@ Fixing a presentation one object at a time can obscure repeated problems. Start 
 4. Run a checker over the entire deck. Group findings by recurring issue: missing titles, contrast, descriptions or order.
 5. Fix shared design problems and apply supported changes with EverySlide when useful. Enable the optional report and keep it with the review record.
 
+For example, EverySlide flagged all 63 slides in one real lecture. The findings came down to 18 types of issue, which is a much shorter list to work through.
+
+![Issues summary. Checks flagged 63 of 63 slides: 5 accessibility failures, 3 items to check and 10 suggestions, counted by issue type.](https://everyslide.co.uk/screenshots/case-study/issues-summary.webp)
+
+*The issues summary for a 63-slide lecture, counted by type of issue.*
+
 ## Prioritise the work
 | Finding | First action |
 | --- | --- |
@@ -21,6 +27,10 @@ Fixing a presentation one object at a time can obscure repeated problems. Start 
 | Reading order garbles the explanation | Repair the affected slides in context |
 | Long blocks of text | Simplify where possible or provide supplementary notes |
 | Media without alternatives | Arrange captions, transcript and other appropriate alternatives |
+
+![Export summary headed What will change. Changes applied: 526. Alt text confirmed: 0. Slide titles confirmed: 0. Still need your review: 93. Turned off: 4.](https://everyslide.co.uk/screenshots/case-study/export-totals.webp)
+
+*The totals for the same lecture before export. EverySlide applied 526 changes and left 93 items for a person to check.*
 
 ## Verify the result systematically
 Reopen the saved copy, compare slide count and meaning with the source, and inspect a representative sample for clipping, fonts and layout. Then check every slide requiring interpretation, descriptions or unusual navigation. Test the actual distribution format. Log anything outstanding and assign an owner. If the deck is edited again, repeat the review.

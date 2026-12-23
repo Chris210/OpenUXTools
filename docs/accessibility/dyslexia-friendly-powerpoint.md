@@ -12,12 +12,30 @@ A dyslexia-friendly deck reduces unnecessary reading effort while preserving the
 - Avoid justified body text and prolonged italic or uppercase passages. Use bold or a clear heading for emphasis.
 - Break long instructions into individually meaningful steps. Keep necessary technical detail in accessible supporting material.
 
+## Real example
+
+EverySlide changed this lecture slide to Atkinson Hyperlegible Next, widened the line spacing and softened the background. The words are the same.
+
+**Before**
+
+![Original slide titled 4. Design Trends, with four bullet points in a thin grey font on a white background.](https://everyslide.co.uk/screenshots/case-study/slide-55-before.webp)
+
+**After**
+
+![The same slide after EverySlide. The words are unchanged. The letters are heavier, the lines are further apart and the background is soft off-white.](https://everyslide.co.uk/screenshots/case-study/slide-55-after.webp)
+
+*One lecture slide in the EverySlide preview, before and after.*
+
 ## Example layout
 If a slide presents five instructions in a single dense paragraph, separate each instruction into a short bullet with sufficient spacing. Keep the same order and meaning. If the paragraph contains an argument that depends on its full prose, retain it in an accessible companion document.
 
 Consider a plain background, which may be tinted to suit learner preferences. Research comparing background preferences and reading performance does not establish one universal colour. Measure actual text contrast after a change and offer alternatives if needed.
 
 EverySlide offers configurable font, size, line-spacing and alignment options, as well as certain paragraph-to-list changes. It may flag content rather than change it when space or structure is uncertain. Export and review, including any names or acronyms affected by case changes.
+
+![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
+
+*The font change in EverySlide names the guidance behind it and lets you choose the font.*
 
 ## Sources and further reading
 
