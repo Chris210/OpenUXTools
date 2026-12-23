@@ -9844,6 +9844,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function lineHeight(font) {
 		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
 	}
+	/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
+	var FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
 	/**
 	* An estimate of the height the text needs. Each run's characters are given
 	* the average width of its font (bold 6% wider) with a 5% margin for
@@ -9868,8 +9870,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const room = roomOf(paragraph, index);
 			const usable = Math.max(1, width - lIns - rIns - room.indent);
 			const sizes = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld").map((r) => sizeOf(r, paragraph));
-			const endSize = Number(kid(paragraph, NS.a, "endParaRPr")?.getAttribute("sz") ?? 0) / 100;
-			const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
+			const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, "endParaRPr") ?? paragraph, paragraph);
 			const stretches = [{
 				words: [0],
 				spaces: [0]
@@ -9883,7 +9884,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const t = kid(child, NS.a, "t")?.textContent ?? "";
 				const rPr = kid(child, NS.a, "rPr");
 				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
-				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i] * EMU_PER_POINT;
+				const em = sizes[i] * EMU_PER_POINT;
+				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
 				const stretch = stretches[stretches.length - 1];
 				for (const ch of t) if (ch === " " || ch === "	") {
 					stretch.spaces[stretch.spaces.length - 1] += glyph;
@@ -9891,7 +9893,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						stretch.words.push(0);
 						stretch.spaces.push(0);
 					}
-				} else stretch.words[stretch.words.length - 1] += glyph;
+				} else stretch.words[stretch.words.length - 1] += FULL_WIDTH.test(ch) ? em : glyph;
 				i++;
 			}
 			let lines = 0;
@@ -11170,8 +11172,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	// engine/src/split.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
-	/** Relationship types a copied slide can share with the slide it copies. */
-	var SHAREABLE = /\/(slideLayout|image|hyperlink|media|audio|video)$/;
+	/** Relationship types a copied slide can share with the slide it copies (a "slide" one is a link to another slide). */
+	var SHAREABLE = /\/(slide|slideLayout|image|hyperlink|media|audio|video)$/;
 	/** Relationship types that belong to one slide and are not copied. */
 	var NOT_COPIED = /\/(notesSlide|comments)$/;
 	var level = (paragraph) => Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);

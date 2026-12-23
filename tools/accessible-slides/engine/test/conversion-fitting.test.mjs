@@ -72,3 +72,22 @@ test('the number of changes counts what changed, not what was found', () => {
   assert.equal(result.counts.changesApplied, result.items.reduce((n, i) => n + i.changed, 0));
   assert.ok(result.items.every((i) => i.changed <= i.count && (i.changed > 0) === ['fixed', 'needs-review'].includes(i.status)));
 });
+
+test('Chinese text is measured at its real width', () => {
+  // Bug: each character was taken as under half as wide as it is, so text
+  // that needed twice the room was enlarged and ran off the slide.
+  const words = '这个段落需要更多的空间'.repeat(9);
+  const paras = para(run(words, { sz: 1800 }));
+  const { slide } = apply(onSlide(2, box({ id: 60, name: 'Full', y: 5000000, cx: 6000000, cy: 1500000, paras })), { enabled: only('larger-text') }, 2);
+  assert.match(shapeXml(slide, 'Full'), /sz="1800"/);
+});
+
+test('an oversized mark at the end of a paragraph does not count as text', () => {
+  // Bug: the hidden end mark's size set the height of every line, so text
+  // that fitted was given back its small size.
+  const paras = para(`${run('Two short lines of text that fit well in this box', { sz: 1800 })}<a:endParaRPr lang="en-GB" sz="9600"/>`);
+  const { slide, result } = apply(onSlide(2, box({ id: 60, name: 'Fits', y: 5000000, cx: 6000000, cy: 1100000, paras })), { enabled: only('larger-text') }, 2);
+  assert.match(shapeXml(slide, 'Fits'), /<a:rPr [^>]*sz="2400"/);
+  assert.match(shapeXml(slide, 'Fits'), /cy="1100000"/);
+  assert.deepEqual(result.commentedSlides, []);
+});

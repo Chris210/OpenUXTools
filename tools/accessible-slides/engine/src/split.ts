@@ -29,8 +29,8 @@ import { nextFreePath, relative, removeCommentLink } from './review-notes.ts';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
 
-/** Relationship types a copied slide can share with the slide it copies. */
-const SHAREABLE = /\/(slideLayout|image|hyperlink|media|audio|video)$/;
+/** Relationship types a copied slide can share with the slide it copies (a "slide" one is a link to another slide). */
+const SHAREABLE = /\/(slide|slideLayout|image|hyperlink|media|audio|video)$/;
 /** Relationship types that belong to one slide and are not copied. */
 const NOT_COPIED = /\/(notesSlide|comments)$/;
 

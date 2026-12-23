@@ -122,3 +122,17 @@ test('English text the app added never becomes the language of the deck', () => 
   assert.deepEqual(again.items.filter((i) => i.checkId === 'language' && i.changed), []);
   assert.deepEqual([...new Set(call('analyse', first.base64, '{}').slides.map((s) => s.lang))], ['']);
 });
+
+test('a long list on a slide with a link to another slide can still be split', () => {
+  // Bug: a link to another slide stopped the split, so the text was given
+  // back its small size instead of moving onto a new slide.
+  const files = listDeck(Array.from({ length: 8 }, (_, n) => para(run(`Point ${n + 1}: ${LONG}`))).join('')
+    + para(run('See slide 1', { fill: '<a:hlinkClick r:id="rId90" action="ppaction://hlinksldjump"/>' })));
+  edit(files, 'ppt/slides/_rels/slide5.xml.rels', (x) => x.replace('</Relationships>', '<Relationship Id="rId90" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slide1.xml"/></Relationships>'));
+  const { pages, files: saved } = apply(files, {}, 5);
+  assert.ok(pages.length > 1);
+  assert.match(pages.at(-1), /r:id="rId90"[^>]*action="ppaction:\/\/hlinksldjump"/);
+  const rels = Object.keys(saved).filter((n) => /slides\/_rels/.test(n) && new TextDecoder().decode(saved[n]).includes('Id="rId90"'));
+  assert.equal(rels.length, pages.length);
+  assert.ok(rels.every((n) => /Id="rId90"[^>]*Target="slide1\.xml"/.test(new TextDecoder().decode(saved[n]))));
+});
