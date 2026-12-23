@@ -9,7 +9,7 @@ import AppIntents
 struct MakeSlidesAccessibleIntent: AppIntent {
     static let title: LocalizedStringResource = "Make Slides Accessible"
     static let description = IntentDescription(
-        "Makes an accessible copy of a presentation with every Automatic Mode fix, and saves it next to the original. Suggested alt text and slide titles are marked for you to review. Everything runs on this Mac.",
+        "Makes an accessible copy of a presentation with every Automatic Mode fix, and saves it next to the original. Suggested alt text and slide titles are left as comments on their slides for you to check. Everything runs on this Mac.",
         categoryName: "Accessibility"
     )
     /// Runs without bringing the app's window forward.
@@ -61,7 +61,7 @@ struct MakeSlidesAccessibleIntent: AppIntent {
         if output.needsReview == 0 {
             dialog = IntentDialog("Saved \(name). Nothing needs your review.")
         } else {
-            dialog = IntentDialog("Saved \(name). Items to review: \(output.needsReview). Open it in EverySlide or PowerPoint to check them.")
+            dialog = IntentDialog("Saved \(name). Items to review: \(output.needsReview). Suggested alt text and slide titles are left as comments on their slides for you to check.")
         }
         return .result(value: file, dialog: dialog)
     }

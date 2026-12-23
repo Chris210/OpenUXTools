@@ -51,7 +51,7 @@ struct SettingsView: View {
     @AppStorage(IntelligenceSettings.useAppleIntelligenceKey) private var useAppleIntelligence = false
     @AppStorage(IntelligenceSettings.suggestPlainEnglishKey) private var suggestPlainEnglish = false
     @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allowWritingTools = false
-    @AppStorage(IntelligenceSettings.readSlideTextKey) private var readSlideText = false
+    @AppStorage(IntelligenceSettings.readSlideTextKey) private var readSlideText = true
     @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
 
     var body: some View {
@@ -123,7 +123,7 @@ struct SettingsView: View {
                 Text("Suggestions are written in each slide’s own language. Where that is unclear, or Apple Intelligence cannot write it, the app’s own suggestion is used instead.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                Text("This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. Off unless you turn it on. Title and plain-English suggestions always read the slide’s text, because they are made from it.")
+                Text("This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. On unless you turn it off. Title and plain-English suggestions always read the slide’s text, because they are made from it.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Text(OnDeviceIntelligence.isSupported
@@ -164,7 +164,7 @@ struct SettingsView: View {
                     useAppleIntelligence = false
                     suggestPlainEnglish = false
                     allowWritingTools = false
-                    readSlideText = false
+                    readSlideText = true
                     showMenuIcons = false
                 }
             }
@@ -200,7 +200,7 @@ struct HelpView: View {
                 section(String(localized: "Background colours"), String(localized: "Settings can give every slide one background colour, applied before contrast is checked. Settings shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience."))
                 section(String(localized: "Bullet points and reward symbols"), String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them."))
                 section(String(localized: "PDF files"), String(localized: "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original slide deck whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs."))
-                section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
+                section(String(localized: "Shortcuts, Siri, Spotlight and Finder"), String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. No one checks this copy before it is saved, so suggested alt text and slide titles are never written into it: each is left as a comment on its slide for you to check. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions."))
                 section(String(localized: "Alt text suggestions"), String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))"))
                 section(String(localized: "Text and tables in pictures"), String(localized: "On macOS 26 and later, Apple’s Vision framework reads the title, text and tables in each picture, such as a screenshot, so alt text suggestions can name them. For a deck converted from a PDF, it also reads the title on each page and suggests it as the slide title. This runs on this Mac and nothing is uploaded. Check every suggestion."))
                 VStack(alignment: .leading, spacing: OUX.space2) {

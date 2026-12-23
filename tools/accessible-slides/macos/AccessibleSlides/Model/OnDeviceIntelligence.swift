@@ -34,10 +34,11 @@ enum IntelligenceSettings {
     static var suggestPlainEnglish: Bool {
         UserDefaults.standard.bool(forKey: suggestPlainEnglishKey)
     }
-    /// Off by default (opt-in): lets the on-device model read a slide's title
-    /// and text when it writes alt text for an image on that slide.
+    /// On by default: lets the on-device model read a slide's title and text
+    /// when it writes alt text for an image on that slide, so it can say what
+    /// the image is for, in the slide's language. Nothing leaves the Mac.
     static var readSlideText: Bool {
-        UserDefaults.standard.bool(forKey: readSlideTextKey)
+        UserDefaults.standard.object(forKey: readSlideTextKey) as? Bool ?? true
     }
 }
 

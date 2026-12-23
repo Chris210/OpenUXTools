@@ -11727,13 +11727,20 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			let text = decision?.text?.trim() || suggestion;
 			if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
 			else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
-			if (!ctx.report("slide-titles", slide.number, {
+			const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
+			const fix = ctx.report("slide-titles", slide.number, {
 				count: 1,
 				severity: "fail",
 				detail: `${problem} Suggested title: “${text}”.`,
 				suggestion: text,
-				reviewed: decision?.reviewed ?? false
-			})) continue;
+				reviewed: decision?.reviewed ?? false,
+				...commentOnly ? { canFix: false } : {}
+			});
+			if (commentOnly && ctx.mode === "apply" && ctx.enabled("slide-titles") && !ctx.options.excluded?.includes(`slide-titles:${slide.number}`)) {
+				addSlideComment(ctx.pkg, slide, `${problem} Suggested title, not yet checked: “${text}”. If it fits, add it as the slide’s title. Screen readers use slide titles to move between slides.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				ctx.pkg.touch(slide.path);
+			}
+			if (!fix) continue;
 			if (shape) {
 				const body = kid(shape.el, NS.p, "txBody");
 				if (body) setBodyText(body, text, mainLanguage(ctx, slide));
@@ -11965,18 +11972,35 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				});
 				continue;
 			}
-			const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
+			const commentOnly = !!ctx.options.suggestAsComments;
+			const usable = (d) => !!d && (!commentOnly || d.reviewed);
+			const decisions = missing.map((i) => {
+				const d = ctx.options.altText?.[i.key];
+				return usable(d) ? d : void 0;
+			});
 			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
 			const allReviewed = decisions.every((d) => d?.reviewed);
-			if (!ctx.report("alt-text", slide.number, {
+			const fix = ctx.report("alt-text", slide.number, {
 				count: missing.length,
 				severity: "fail",
 				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				canFix: answered.length > 0,
 				reviewed: allReviewed && answered.length === missing.length
-			})) continue;
+			});
+			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
+				const unchecked = missing.filter((i) => {
+					const d = ctx.options.altText?.[i.key];
+					return d && !d.reviewed && !d.decorative && d.text.trim();
+				});
+				for (const image of unchecked) {
+					const text = ctx.options.altText[image.key].text.trim();
+					addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				}
+				if (unchecked.length) ctx.pkg.touch(slide.path);
+			}
+			if (!fix) continue;
 			for (const { info: image, shape } of found) {
-				const decision = ctx.options.altText?.[image.key];
+				const decision = decisions[missing.indexOf(image)];
 				if (!decision || !shape.cNvPr) continue;
 				if (decision.decorative) {
 					shape.cNvPr.setAttribute("descr", "");

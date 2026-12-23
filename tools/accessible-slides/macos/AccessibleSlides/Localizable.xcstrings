@@ -50753,216 +50753,216 @@
         }
       }
     },
-    "Makes an accessible copy of a presentation with every Automatic Mode fix, and saves it next to the original. Suggested alt text and slide titles are marked for you to review. Everything runs on this Mac." : {
+    "Makes an accessible copy of a presentation with every Automatic Mode fix, and saves it next to the original. Suggested alt text and slide titles are left as comments on their slides for you to check. Everything runs on this Mac." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينشئ نسخة سهلة الوصول من العرض التقديمي مع كل إصلاحات الوضع التلقائي ويحفظها بجانب الملف الأصلي. يتم تمييز النص البديل وعناوين الشرائح المقترحة لتراجعها. كل شيء يعمل على جهاز Mac هذا."
+            "value" : "ينشئ نسخة سهلة الوصول من العرض التقديمي مع كل إصلاحات الوضع التلقائي ويحفظها بجانب الملف الأصلي. يُترك النص البديل وعناوين الشرائح المقترحة تعليقاتٍ على شرائحها لتتحقق منها. كل شيء يعمل على جهاز Mac هذا."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea una còpia accessible d’una presentació amb totes les correccions del mode automàtic i la desa al costat de l’original. El text alternatiu i els títols de diapositiva suggerits queden marcats perquè els revisis. Tot funciona en aquest Mac."
+            "value" : "Crea una còpia accessible d’una presentació amb totes les correccions del mode automàtic i la desa al costat de l’original. El text alternatiu i els títols de diapositiva suggerits es deixen com a comentaris a les diapositives perquè els revisis. Tot funciona en aquest Mac."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vytvoří přístupnou kopii prezentace se všemi opravami automatického režimu a uloží ji vedle originálu. Navržený alternativní text a nadpisy snímků jsou označeny ke kontrole. Vše probíhá na tomto Macu."
+            "value" : "Vytvoří přístupnou kopii prezentace se všemi opravami automatického režimu a uloží ji vedle originálu. Navržený alternativní text a nadpisy snímků zůstanou jako komentáře na snímcích, abyste je zkontrolovali. Vše probíhá na tomto Macu."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn gwneud copi hygyrch o gyflwyniad gyda phob trwsiad Modd Awtomatig, ac yn ei gadw wrth ymyl y gwreiddiol. Mae testun amgen a theitlau sleidiau a awgrymir wedi’u marcio i chi eu hadolygu. Mae popeth yn rhedeg ar y Mac hwn."
+            "value" : "Yn gwneud copi hygyrch o gyflwyniad gyda phob trwsiad Modd Awtomatig, ac yn ei gadw wrth ymyl y gwreiddiol. Mae testun amgen a theitlau sleidiau a awgrymir yn cael eu gadael fel sylwadau ar eu sleidiau i chi eu gwirio. Mae popeth yn rhedeg ar y Mac hwn."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Laver en tilgængelig kopi af en præsentation med alle rettelser fra automatisk tilstand og gemmer den ved siden af originalen. Foreslået alternativ tekst og diastitler er markeret, så du kan gennemgå dem. Alt foregår på denne Mac."
+            "value" : "Laver en tilgængelig kopi af en præsentation med alle rettelser fra automatisk tilstand og gemmer den ved siden af originalen. Foreslået alternativ tekst og diastitler efterlades som kommentarer på diasene, så du kan tjekke dem. Alt foregår på denne Mac."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erstellt eine barrierefreie Kopie einer Präsentation mit allen Korrekturen des automatischen Modus und speichert sie neben dem Original. Vorgeschlagene Alternativtexte und Folientitel sind zur Prüfung markiert. Alles läuft auf diesem Mac."
+            "value" : "Erstellt eine barrierefreie Kopie einer Präsentation mit allen Korrekturen des automatischen Modus und speichert sie neben dem Original. Vorgeschlagene Alternativtexte und Folientitel werden als Kommentare auf den Folien hinterlassen, damit Sie sie prüfen können. Alles läuft auf diesem Mac."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Δημιουργεί ένα προσβάσιμο αντίγραφο μιας παρουσίασης με όλες τις διορθώσεις της αυτόματης λειτουργίας και το αποθηκεύει δίπλα στο πρωτότυπο. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών επισημαίνονται για να τα ελέγξετε. Όλα εκτελούνται σε αυτό το Mac."
+            "value" : "Δημιουργεί ένα προσβάσιμο αντίγραφο μιας παρουσίασης με όλες τις διορθώσεις της αυτόματης λειτουργίας και το αποθηκεύει δίπλα στο πρωτότυπο. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών αφήνονται ως σχόλια στις διαφάνειες για να τα ελέγξετε. Όλα εκτελούνται σε αυτό το Mac."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea una copia accesible de una presentación con todas las correcciones del modo automático y la guarda junto al original. El texto alternativo y los títulos de diapositiva sugeridos quedan marcados para que los revises. Todo se ejecuta en este Mac."
+            "value" : "Crea una copia accesible de una presentación con todas las correcciones del modo automático y la guarda junto al original. El texto alternativo y los títulos de diapositiva sugeridos se dejan como comentarios en sus diapositivas para que los revises. Todo se ejecuta en este Mac."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tekee esityksestä saavutettavan kopion kaikilla automaattisen tilan korjauksilla ja tallentaa sen alkuperäisen viereen. Ehdotetut vaihtoehtoiset tekstit ja diojen otsikot on merkitty tarkistettaviksi. Kaikki tapahtuu tällä Macilla."
+            "value" : "Tekee esityksestä saavutettavan kopion kaikilla automaattisen tilan korjauksilla ja tallentaa sen alkuperäisen viereen. Ehdotetut vaihtoehtoiset tekstit ja diojen otsikot jätetään kommenteiksi dioihin tarkistettaviksi. Kaikki tapahtuu tällä Macilla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crée une copie accessible d’une présentation avec toutes les corrections du mode automatique et l’enregistre à côté de l’original. Les textes alternatifs et titres de diapositive suggérés sont signalés pour que vous les vérifiiez. Tout se passe sur ce Mac."
+            "value" : "Crée une copie accessible d’une présentation avec toutes les corrections du mode automatique et l’enregistre à côté de l’original. Les textes alternatifs et titres de diapositive suggérés sont laissés en commentaires sur leurs diapositives pour que vous les vérifiiez. Tout se passe sur ce Mac."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "יוצר עותק נגיש של מצגת עם כל התיקונים של המצב האוטומטי ושומר אותו ליד המקור. טקסט חלופי וכותרות שקפים מוצעים מסומנים לבדיקה. הכול פועל ב‑Mac הזה."
+            "value" : "יוצר עותק נגיש של מצגת עם כל התיקונים של המצב האוטומטי ושומר אותו ליד המקור. טקסט חלופי וכותרות שקפים מוצעים נשארים כהערות בשקפים לבדיקה. הכול פועל ב‑Mac הזה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक मोड के सभी सुधारों के साथ प्रेज़ेंटेशन की सुलभ कॉपी बनाता है और उसे मूल फ़ाइल के बगल में सहेजता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी समीक्षा के लिए चिह्नित होते हैं। सब कुछ इसी Mac पर चलता है।"
+            "value" : "ऑटोमैटिक मोड के सभी सुधारों के साथ प्रेज़ेंटेशन की सुलभ कॉपी बनाता है और उसे मूल फ़ाइल के बगल में सहेजता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी जाँच के लिए उनकी स्लाइडों पर टिप्पणियों के रूप में छोड़े जाते हैं। सब कुछ इसी Mac पर चलता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Izrađuje pristupačnu kopiju prezentacije sa svim ispravcima automatskog načina i sprema je pokraj izvornika. Predloženi zamjenski tekst i naslovi slajdova označeni su kako biste ih pregledali. Sve se izvodi na ovom Macu."
+            "value" : "Izrađuje pristupačnu kopiju prezentacije sa svim ispravcima automatskog načina i sprema je pokraj izvornika. Predloženi zamjenski tekst i naslovi slajdova ostavljaju se kao komentari na slajdovima kako biste ih provjerili. Sve se izvodi na ovom Macu."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akadálymentes másolatot készít egy bemutatóról az automatikus mód összes javításával, és az eredeti mellé menti. A javasolt helyettesítő szövegek és diacímek ellenőrzésre vannak megjelölve. Minden ezen a Macen fut."
+            "value" : "Akadálymentes másolatot készít egy bemutatóról az automatikus mód összes javításával, és az eredeti mellé menti. A javasolt helyettesítő szövegek és diacímek megjegyzésként kerülnek a diákra, hogy ellenőrizhesse őket. Minden ezen a Macen fut."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuat salinan presentasi yang aksesibel dengan semua perbaikan Mode Otomatis, lalu menyimpannya di sebelah file asli. Teks alternatif dan judul slide yang disarankan ditandai agar Anda tinjau. Semuanya berjalan di Mac ini."
+            "value" : "Membuat salinan presentasi yang aksesibel dengan semua perbaikan Mode Otomatis, lalu menyimpannya di sebelah file asli. Teks alternatif dan judul slide yang disarankan ditinggalkan sebagai komentar di slidenya agar Anda periksa. Semuanya berjalan di Mac ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea una copia accessibile di una presentazione con tutte le correzioni della modalità automatica e la salva accanto all’originale. Il testo alternativo e i titoli delle slide suggeriti sono segnalati perché tu li controlli. Tutto avviene su questo Mac."
+            "value" : "Crea una copia accessibile di una presentazione con tutte le correzioni della modalità automatica e la salva accanto all’originale. Il testo alternativo e i titoli delle slide suggeriti vengono lasciati come commenti sulle slide perché tu li controlli. Tutto avviene su questo Mac."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動モードのすべての修正を適用したアクセシブルなコピーを作成し、元のファイルの隣に保存します。提案された代替テキストとスライドタイトルには確認用の印が付きます。すべてこのMac上で実行されます。"
+            "value" : "自動モードのすべての修正を適用したアクセシブルなコピーを作成し、元のファイルの隣に保存します。提案された代替テキストとスライドタイトルは、確認用のコメントとして各スライドに残されます。すべてこのMac上で実行されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "자동 모드의 모든 수정 사항을 적용한 프레젠테이션의 접근 가능한 사본을 만들어 원본 옆에 저장합니다. 제안된 대체 텍스트와 슬라이드 제목은 검토할 수 있도록 표시됩니다. 모든 작업은 이 Mac에서 실행됩니다."
+            "value" : "자동 모드의 모든 수정 사항을 적용한 프레젠테이션의 접근 가능한 사본을 만들어 원본 옆에 저장합니다. 제안된 대체 텍스트와 슬라이드 제목은 확인할 수 있도록 해당 슬라이드에 메모로 남겨집니다. 모든 작업은 이 Mac에서 실행됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuat salinan pembentangan yang boleh diakses dengan semua pembetulan Mod Automatik dan menyimpannya di sebelah fail asal. Teks alternatif dan tajuk slaid yang dicadangkan ditanda untuk anda semak. Semuanya berjalan pada Mac ini."
+            "value" : "Membuat salinan pembentangan yang boleh diakses dengan semua pembetulan Mod Automatik dan menyimpannya di sebelah fail asal. Teks alternatif dan tajuk slaid yang dicadangkan ditinggalkan sebagai ulasan pada slaidnya untuk anda semak. Semuanya berjalan pada Mac ini."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lager en tilgjengelig kopi av en presentasjon med alle rettelser fra automatisk modus og arkiverer den ved siden av originalen. Foreslått alternativ tekst og lysbildetitler er merket slik at du kan gå gjennom dem. Alt skjer på denne Macen."
+            "value" : "Lager en tilgjengelig kopi av en presentasjon med alle rettelser fra automatisk modus og arkiverer den ved siden av originalen. Foreslått alternativ tekst og lysbildetitler legges igjen som kommentarer på lysbildene, slik at du kan sjekke dem. Alt skjer på denne Macen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Maakt een toegankelijke kopie van een presentatie met alle correcties van de automatische modus en bewaart die naast het origineel. Voorgestelde alt-tekst en diatitels zijn gemarkeerd zodat je ze kunt controleren. Alles gebeurt op deze Mac."
+            "value" : "Maakt een toegankelijke kopie van een presentatie met alle correcties van de automatische modus en bewaart die naast het origineel. Voorgestelde alt-tekst en diatitels worden als opmerkingen op de dia’s gezet, zodat je ze kunt controleren. Alles gebeurt op deze Mac."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tworzy dostępną kopię prezentacji ze wszystkimi poprawkami trybu automatycznego i zachowuje ją obok oryginału. Sugerowany tekst alternatywny i tytuły slajdów są oznaczone do sprawdzenia. Wszystko działa na tym Macu."
+            "value" : "Tworzy dostępną kopię prezentacji ze wszystkimi poprawkami trybu automatycznego i zachowuje ją obok oryginału. Sugerowany tekst alternatywny i tytuły slajdów zostają jako komentarze na slajdach do sprawdzenia. Wszystko działa na tym Macu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e a salva ao lado do original. O texto alternativo e os títulos de slide sugeridos ficam marcados para você revisar. Tudo é executado neste Mac."
+            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e a salva ao lado do original. O texto alternativo e os títulos de slide sugeridos ficam como comentários nos slides para você verificar. Tudo é executado neste Mac."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e guarda-a ao lado do original. O texto alternativo e os títulos de diapositivo sugeridos ficam assinalados para os rever. Tudo é executado neste Mac."
+            "value" : "Cria uma cópia acessível de uma apresentação com todas as correções do modo automático e guarda-a ao lado do original. O texto alternativo e os títulos de diapositivo sugeridos ficam como comentários nos diapositivos para os verificar. Tudo é executado neste Mac."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Creează o copie accesibilă a unei prezentări cu toate corecturile modului automat și o salvează lângă original. Textul alternativ și titlurile de diapozitiv sugerate sunt marcate ca să le verifici. Totul rulează pe acest Mac."
+            "value" : "Creează o copie accesibilă a unei prezentări cu toate corecturile modului automat și o salvează lângă original. Textul alternativ și titlurile de diapozitiv sugerate sunt lăsate ca comentarii pe diapozitive ca să le verifici. Totul rulează pe acest Mac."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Создаёт доступную копию презентации со всеми исправлениями автоматического режима и сохраняет её рядом с оригиналом. Предложенный альтернативный текст и заголовки слайдов отмечены, чтобы вы их проверили. Всё выполняется на этом Mac."
+            "value" : "Создаёт доступную копию презентации со всеми исправлениями автоматического режима и сохраняет её рядом с оригиналом. Предложенный альтернативный текст и заголовки слайдов остаются комментариями на слайдах, чтобы вы их проверили. Всё выполняется на этом Mac."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vytvorí prístupnú kópiu prezentácie so všetkými opravami automatického režimu a uloží ju vedľa originálu. Navrhnutý alternatívny text a nadpisy snímok sú označené na kontrolu. Všetko prebieha na tomto Macu."
+            "value" : "Vytvorí prístupnú kópiu prezentácie so všetkými opravami automatického režimu a uloží ju vedľa originálu. Navrhnutý alternatívny text a nadpisy snímok zostanú ako komentáre na snímkach, aby ste ich skontrolovali. Všetko prebieha na tomto Macu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ustvari dostopno kopijo predstavitve z vsemi popravki samodejnega načina in jo shrani poleg izvirnika. Predlagano nadomestno besedilo in naslovi diapozitivov so označeni, da jih pregledate. Vse poteka na tem Macu."
+            "value" : "Ustvari dostopno kopijo predstavitve z vsemi popravki samodejnega načina in jo shrani poleg izvirnika. Predlagano nadomestno besedilo in naslovi diapozitivov ostanejo kot komentarji na diapozitivih, da jih preverite. Vse poteka na tem Macu."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skapar en tillgänglig kopia av en presentation med alla korrigeringar från automatiskt läge och sparar den bredvid originalet. Föreslagen alternativtext och bildrubriker är markerade så att du kan granska dem. Allt sker på den här datorn."
+            "value" : "Skapar en tillgänglig kopia av en presentation med alla korrigeringar från automatiskt läge och sparar den bredvid originalet. Föreslagen alternativtext och bildrubriker lämnas som kommentarer på bilderna så att du kan kontrollera dem. Allt sker på den här datorn."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "สร้างสำเนาของงานนำเสนอที่เข้าถึงได้ด้วยการแก้ไขทั้งหมดของโหมดอัตโนมัติ แล้วบันทึกไว้ข้างไฟล์ต้นฉบับ ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจะถูกทำเครื่องหมายให้คุณตรวจทาน ทุกอย่างทำงานบน Mac เครื่องนี้"
+            "value" : "สร้างสำเนาของงานนำเสนอที่เข้าถึงได้ด้วยการแก้ไขทั้งหมดของโหมดอัตโนมัติ แล้วบันทึกไว้ข้างไฟล์ต้นฉบับ ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจะถูกเก็บไว้เป็นความคิดเห็นบนสไลด์ให้คุณตรวจสอบ ทุกอย่างทำงานบน Mac เครื่องนี้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir sunumun, Otomatik Mod’un tüm düzeltmelerini içeren erişilebilir bir kopyasını oluşturur ve özgün dosyanın yanına kaydeder. Önerilen alternatif metinler ve slayt başlıkları incelemeniz için işaretlenir. Her şey bu Mac’te çalışır."
+            "value" : "Bir sunumun, Otomatik Mod’un tüm düzeltmelerini içeren erişilebilir bir kopyasını oluşturur ve özgün dosyanın yanına kaydeder. Önerilen alternatif metinler ve slayt başlıkları, kontrol etmeniz için slaytlarına yorum olarak bırakılır. Her şey bu Mac’te çalışır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Створює доступну копію презентації з усіма виправленнями автоматичного режиму та зберігає її поруч з оригіналом. Запропонований альтернативний текст і заголовки слайдів позначено, щоб ви їх перевірили. Усе виконується на цьому Mac."
+            "value" : "Створює доступну копію презентації з усіма виправленнями автоматичного режиму та зберігає її поруч з оригіналом. Запропонований альтернативний текст і заголовки слайдів залишаються коментарями на слайдах, щоб ви їх перевірили. Усе виконується на цьому Mac."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tạo bản sao trợ năng của bài thuyết trình với mọi sửa đổi của Chế độ tự động và lưu cạnh tệp gốc. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được đánh dấu để bạn xem lại. Mọi thứ chạy trên máy Mac này."
+            "value" : "Tạo bản sao trợ năng của bài thuyết trình với mọi sửa đổi của Chế độ tự động và lưu cạnh tệp gốc. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được để lại dưới dạng nhận xét trên trang chiếu để bạn kiểm tra. Mọi thứ chạy trên máy Mac này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "用自动模式的全部修正制作演示文稿的无障碍副本，并保存在原文件旁边。建议的替代文本和幻灯片标题会被标记，供你检查。一切都在这台 Mac 上运行。"
+            "value" : "用自动模式的全部修正制作演示文稿的无障碍副本，并保存在原文件旁边。建议的替代文本和幻灯片标题会作为批注留在相应幻灯片上，供你检查。一切都在这台 Mac 上运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "以自動模式的所有修正製作簡報的無障礙副本，並儲存在原始檔案旁。建議的替代文字和投影片標題會加上標記，供你檢查。一切都在這台 Mac 上執行。"
+            "value" : "以自動模式的所有修正製作簡報的無障礙副本，並儲存在原始檔案旁。建議的替代文字和投影片標題會以註解形式留在相應投影片上，供你檢查。一切都在這台 Mac 上執行。"
           }
         }
       }
@@ -69611,216 +69611,216 @@
         }
       }
     },
-    "Saved %@. Items to review: %lld. Open it in EverySlide or PowerPoint to check them." : {
+    "Saved %@. Items to review: %lld. Suggested alt text and slide titles are left as comments on their slides for you to check." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حفظ %@. عدد العناصر للمراجعة: %lld. افتحه في EverySlide أو PowerPoint لمراجعتها."
+            "value" : "تم حفظ %@. عدد العناصر للمراجعة: %lld. يُترك النص البديل وعناوين الشرائح المقترحة تعليقاتٍ على شرائحها لتتحقق منها."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S’ha desat %@. Elements per revisar: %lld. Obre’l a l’EverySlide o al PowerPoint per revisar-los."
+            "value" : "S’ha desat %@. Elements per revisar: %lld. El text alternatiu i els títols de diapositiva suggerits es deixen com a comentaris a les diapositives perquè els revisis."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soubor %@ byl uložen. Položky ke kontrole: %lld. Otevřete ho v EverySlide nebo PowerPointu a zkontrolujte je."
+            "value" : "Soubor %@ byl uložen. Položky ke kontrole: %lld. Navržený alternativní text a nadpisy snímků zůstanou jako komentáře na snímcích, abyste je zkontrolovali."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wedi cadw %@. Eitemau i’w hadolygu: %lld. Agorwch ef yn EverySlide neu PowerPoint i’w gwirio."
+            "value" : "Wedi cadw %@. Eitemau i’w hadolygu: %lld. Mae testun amgen a theitlau sleidiau a awgrymir yn cael eu gadael fel sylwadau ar eu sleidiau i chi eu gwirio."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ er gemt. Punkter at gennemgå: %lld. Åbn den i EverySlide eller PowerPoint for at tjekke dem."
+            "value" : "%@ er gemt. Punkter at gennemgå: %lld. Foreslået alternativ tekst og diastitler efterlades som kommentarer på diasene, så du kan tjekke dem."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ gesichert. Zu prüfende Punkte: %lld. Öffnen Sie die Datei in EverySlide oder PowerPoint, um sie zu prüfen."
+            "value" : "%@ gesichert. Zu prüfende Punkte: %lld. Vorgeschlagene Alternativtexte und Folientitel werden als Kommentare auf den Folien hinterlassen, damit Sie sie prüfen können."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Το %@ αποθηκεύτηκε. Στοιχεία για έλεγχο: %lld. Ανοίξτε το στο EverySlide ή στο PowerPoint για να τα ελέγξετε."
+            "value" : "Το %@ αποθηκεύτηκε. Στοιχεία για έλεγχο: %lld. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών αφήνονται ως σχόλια στις διαφάνειες για να τα ελέγξετε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se ha guardado %@. Elementos que revisar: %lld. Ábrelo en EverySlide o PowerPoint para revisarlos."
+            "value" : "Se ha guardado %@. Elementos que revisar: %lld. El texto alternativo y los títulos de diapositiva sugeridos se dejan como comentarios en sus diapositivas para que los revises."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tallennettu. Tarkistettavia kohteita: %lld. Avaa se EverySlidessa tai PowerPointissa tarkistaaksesi ne."
+            "value" : "%@ tallennettu. Tarkistettavia kohteita: %lld. Ehdotetut vaihtoehtoiset tekstit ja diojen otsikot jätetään kommenteiksi dioihin tarkistettaviksi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ enregistré. Éléments à vérifier : %lld. Ouvrez-le dans EverySlide ou PowerPoint pour les vérifier."
+            "value" : "%@ enregistré. Éléments à vérifier : %lld. Les textes alternatifs et titres de diapositive suggérés sont laissés en commentaires sur leurs diapositives pour que vous les vérifiiez."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הקובץ %@ נשמר. פריטים לבדיקה: %lld. יש לפתוח אותו ב‑EverySlide או ב‑PowerPoint כדי לבדוק אותם."
+            "value" : "הקובץ %@ נשמר. פריטים לבדיקה: %lld. טקסט חלופי וכותרות שקפים מוצעים נשארים כהערות בשקפים לבדיקה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ सहेजा गया। समीक्षा के लिए आइटम: %lld। उन्हें जाँचने के लिए इसे EverySlide या PowerPoint में खोलें।"
+            "value" : "%@ सहेजा गया। समीक्षा के लिए आइटम: %lld। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी जाँच के लिए उनकी स्लाइडों पर टिप्पणियों के रूप में छोड़े जाते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datoteka %@ spremljena je. Stavke za pregled: %lld. Otvorite je u EverySlide ili PowerPointu da biste ih provjerili."
+            "value" : "Datoteka %@ spremljena je. Stavke za pregled: %lld. Predloženi zamjenski tekst i naslovi slajdova ostavljaju se kao komentari na slajdovima kako biste ih provjerili."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ mentve. Ellenőrizendő elemek: %lld. Nyissa meg az EverySlide-ban vagy a PowerPointban az ellenőrzésükhöz."
+            "value" : "%@ mentve. Ellenőrizendő elemek: %lld. A javasolt helyettesítő szövegek és diacímek megjegyzésként kerülnek a diákra, hogy ellenőrizhesse őket."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ disimpan. Item untuk ditinjau: %lld. Buka di EverySlide atau PowerPoint untuk memeriksanya."
+            "value" : "%@ disimpan. Item untuk ditinjau: %lld. Teks alternatif dan judul slide yang disarankan ditinggalkan sebagai komentar di slidenya agar Anda periksa."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ salvato. Elementi da controllare: %lld. Aprilo in EverySlide o PowerPoint per controllarli."
+            "value" : "%@ salvato. Elementi da controllare: %lld. Il testo alternativo e i titoli delle slide suggeriti vengono lasciati come commenti sulle slide perché tu li controlli."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@を保存しました。確認が必要な項目：%lld。EverySlideまたはPowerPointで開いて確認してください。"
+            "value" : "%@を保存しました。確認が必要な項目：%lld。提案された代替テキストとスライドタイトルは、確認用のコメントとして各スライドに残されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@을(를) 저장했습니다. 검토할 항목: %lld. EverySlide 또는 PowerPoint에서 열어 확인하십시오."
+            "value" : "%@을(를) 저장했습니다. 검토할 항목: %lld. 제안된 대체 텍스트와 슬라이드 제목은 확인할 수 있도록 해당 슬라이드에 메모로 남겨집니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ disimpan. Item untuk disemak: %lld. Bukanya dalam EverySlide atau PowerPoint untuk menyemaknya."
+            "value" : "%@ disimpan. Item untuk disemak: %lld. Teks alternatif dan tajuk slaid yang dicadangkan ditinggalkan sebagai ulasan pada slaidnya untuk anda semak."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ er arkivert. Punkter å gå gjennom: %lld. Åpne den i EverySlide eller PowerPoint for å sjekke dem."
+            "value" : "%@ er arkivert. Punkter å gå gjennom: %lld. Foreslått alternativ tekst og lysbildetitler legges igjen som kommentarer på lysbildene, slik at du kan sjekke dem."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ bewaard. Te controleren onderdelen: %lld. Open het in EverySlide of PowerPoint om ze te controleren."
+            "value" : "%@ bewaard. Te controleren onderdelen: %lld. Voorgestelde alt-tekst en diatitels worden als opmerkingen op de dia’s gezet, zodat je ze kunt controleren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zachowano %@. Elementy do sprawdzenia: %lld. Otwórz plik w EverySlide lub PowerPoincie, aby je sprawdzić."
+            "value" : "Zachowano %@. Elementy do sprawdzenia: %lld. Sugerowany tekst alternatywny i tytuły slajdów zostają jako komentarze na slajdach do sprawdzenia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ salvo. Itens para revisar: %lld. Abra-o no EverySlide ou no PowerPoint para verificá-los."
+            "value" : "%@ salvo. Itens para revisar: %lld. O texto alternativo e os títulos de slide sugeridos ficam como comentários nos slides para você verificar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ guardado. Elementos a rever: %lld. Abra-o no EverySlide ou no PowerPoint para os verificar."
+            "value" : "%@ guardado. Elementos a rever: %lld. O texto alternativo e os títulos de diapositivo sugeridos ficam como comentários nos diapositivos para os verificar."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ a fost salvat. Elemente de verificat: %lld. Deschide-l în EverySlide sau PowerPoint ca să le verifici."
+            "value" : "%@ a fost salvat. Elemente de verificat: %lld. Textul alternativ și titlurile de diapozitiv sugerate sunt lăsate ca comentarii pe diapozitive ca să le verifici."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Файл %@ сохранён. Пунктов для проверки: %lld. Откройте его в EverySlide или PowerPoint, чтобы проверить их."
+            "value" : "Файл %@ сохранён. Пунктов для проверки: %lld. Предложенный альтернативный текст и заголовки слайдов остаются комментариями на слайдах, чтобы вы их проверили."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Súbor %@ bol uložený. Položky na kontrolu: %lld. Otvorte ho v EverySlide alebo PowerPointe a skontrolujte ich."
+            "value" : "Súbor %@ bol uložený. Položky na kontrolu: %lld. Navrhnutý alternatívny text a nadpisy snímok zostanú ako komentáre na snímkach, aby ste ich skontrolovali."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datoteka %@ je shranjena. Elementi za pregled: %lld. Odprite jo v EverySlide ali PowerPointu, da jih preverite."
+            "value" : "Datoteka %@ je shranjena. Elementi za pregled: %lld. Predlagano nadomestno besedilo in naslovi diapozitivov ostanejo kot komentarji na diapozitivih, da jih preverite."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ har sparats. Objekt att granska: %lld. Öppna den i EverySlide eller PowerPoint för att kontrollera dem."
+            "value" : "%@ har sparats. Objekt att granska: %lld. Föreslagen alternativtext och bildrubriker lämnas som kommentarer på bilderna så att du kan kontrollera dem."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "บันทึก %@ แล้ว รายการที่ต้องตรวจทาน: %lld เปิดไฟล์ใน EverySlide หรือ PowerPoint เพื่อตรวจสอบ"
+            "value" : "บันทึก %@ แล้ว รายการที่ต้องตรวจทาน: %lld ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจะถูกเก็บไว้เป็นความคิดเห็นบนสไลด์ให้คุณตรวจสอบ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ kaydedildi. İncelenecek öğe sayısı: %lld. Kontrol etmek için EverySlide veya PowerPoint’te açın."
+            "value" : "%@ kaydedildi. İncelenecek öğe sayısı: %lld. Önerilen alternatif metinler ve slayt başlıkları, kontrol etmeniz için slaytlarına yorum olarak bırakılır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Файл %@ збережено. Пунктів для перевірки: %lld. Відкрийте його в EverySlide або PowerPoint, щоб перевірити їх."
+            "value" : "Файл %@ збережено. Пунктів для перевірки: %lld. Запропонований альтернативний текст і заголовки слайдів залишаються коментарями на слайдах, щоб ви їх перевірили."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Đã lưu %@. Mục cần xem lại: %lld. Mở tệp trong EverySlide hoặc PowerPoint để kiểm tra."
+            "value" : "Đã lưu %@. Mục cần xem lại: %lld. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được để lại dưới dạng nhận xét trên trang chiếu để bạn kiểm tra."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已存储 %@。需检查的项目：%lld。请在 EverySlide 或 PowerPoint 中打开它进行检查。"
+            "value" : "已存储 %@。需检查的项目：%lld。建议的替代文本和幻灯片标题会作为批注留在相应幻灯片上，供你检查。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已儲存 %@。待檢查的項目：%lld。請在 EverySlide 或 PowerPoint 中打開它進行檢查。"
+            "value" : "已儲存 %@。待檢查的項目：%lld。建議的替代文字和投影片標題會以註解形式留在相應投影片上，供你檢查。"
           }
         }
       }
@@ -84057,216 +84057,216 @@
         }
       }
     },
-    "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions." : {
+    "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. No one checks this copy before it is saved, so suggested alt text and slide titles are never written into it: each is left as a comment on its slide for you to check. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يطبّق إجراء «جعل الشرائح سهلة الوصول» كل إصلاحات الوضع التلقائي على العرض التقديمي دون فتح نافذة، ويحفظ النسخة بجانب الملف الأصلي. ستجده في تطبيق الاختصارات، أو اطلب من Siri «اجعل الشرائح سهلة الوصول باستخدام EverySlide»، أو ابحث عنه في Spotlight. لاستخدامه في Finder، أنشئ اختصارًا بهذا الإجراء، ثم شغّل «استخدام كإجراء سريع» و«Finder» في تفاصيل الاختصار. بعد ذلك يمكنك النقر على العرض التقديمي مع الضغط على Control واختيار الإجراءات السريعة."
+            "value" : "يطبّق إجراء «جعل الشرائح سهلة الوصول» كل إصلاحات الوضع التلقائي على العرض التقديمي دون فتح نافذة، ويحفظ النسخة بجانب الملف الأصلي. لا أحد يراجع هذه النسخة قبل حفظها، لذا لا يُكتب فيها النص البديل وعناوين الشرائح المقترحة أبدًا: يُترك كلٌّ منها تعليقًا على شريحته لتتحقق منه. ستجده في تطبيق الاختصارات، أو اطلب من Siri «اجعل الشرائح سهلة الوصول باستخدام EverySlide»، أو ابحث عنه في Spotlight. لاستخدامه في Finder، أنشئ اختصارًا بهذا الإجراء، ثم شغّل «استخدام كإجراء سريع» و«Finder» في تفاصيل الاختصار. بعد ذلك يمكنك النقر على العرض التقديمي مع الضغط على Control واختيار الإجراءات السريعة."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’acció «Fes accessibles les diapositives» aplica totes les correccions del mode automàtic a una presentació sense obrir cap finestra i desa la còpia al costat de l’original. La trobaràs a l’app Dreceres, pots demanar a Siri «Fes accessibles les diapositives amb EverySlide» o cercar-la a Spotlight. Per fer-la servir al Finder, crea una drecera amb aquesta acció i, als detalls de la drecera, activa «Utilitzar com a acció ràpida» i «Finder». Després podràs fer clic amb la tecla Control premuda en una presentació i triar Accions ràpides."
+            "value" : "L’acció «Fes accessibles les diapositives» aplica totes les correccions del mode automàtic a una presentació sense obrir cap finestra i desa la còpia al costat de l’original. Ningú no revisa aquesta còpia abans de desar-la, així que el text alternatiu i els títols de diapositiva suggerits no s’hi escriuen mai: cadascun es deixa com a comentari a la seva diapositiva perquè el revisis. La trobaràs a l’app Dreceres, pots demanar a Siri «Fes accessibles les diapositives amb EverySlide» o cercar-la a Spotlight. Per fer-la servir al Finder, crea una drecera amb aquesta acció i, als detalls de la drecera, activa «Utilitzar com a acció ràpida» i «Finder». Després podràs fer clic amb la tecla Control premuda en una presentació i triar Accions ràpides."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akce Zpřístupnit snímky použije na prezentaci všechny opravy automatického režimu bez otevření okna a uloží kopii vedle originálu. Najdete ji v aplikaci Zkratky, můžete Siri požádat „Zpřístupni snímky pomocí EverySlide“ nebo ji vyhledat ve Spotlightu. Chcete‑li ji použít ve Finderu, vytvořte zkratku s touto akcí a v jejích podrobnostech zapněte „Použít jako rychlou akci“ a „Finder“. Pak můžete na prezentaci kliknout s klávesou Control a vybrat Rychlé akce."
+            "value" : "Akce Zpřístupnit snímky použije na prezentaci všechny opravy automatického režimu bez otevření okna a uloží kopii vedle originálu. Tuto kopii před uložením nikdo nekontroluje, proto se do ní navržený alternativní text a nadpisy snímků nikdy nezapisují: každý zůstane jako komentář na svém snímku, abyste ho zkontrolovali. Najdete ji v aplikaci Zkratky, můžete Siri požádat „Zpřístupni snímky pomocí EverySlide“ nebo ji vyhledat ve Spotlightu. Chcete‑li ji použít ve Finderu, vytvořte zkratku s touto akcí a v jejích podrobnostech zapněte „Použít jako rychlou akci“ a „Finder“. Pak můžete na prezentaci kliknout s klávesou Control a vybrat Rychlé akce."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae’r weithred Gwneud Sleidiau’n Hygyrch yn rhoi pob trwsiad Modd Awtomatig ar waith ar gyflwyniad heb agor ffenestr, ac yn cadw’r copi wrth ymyl y gwreiddiol. Dewch o hyd iddi yn yr ap Shortcuts, gofynnwch i Siri “Make slides accessible with EverySlide”, neu chwiliwch amdani yn Spotlight. I’w defnyddio yn Finder, gwnewch lwybr byr gyda’r weithred hon, yna ym manylion y llwybr byr trowch Use as Quick Action a Finder ymlaen. Wedyn gallwch glicio ar gyflwyniad gan ddal Control a dewis Quick Actions."
+            "value" : "Mae’r weithred Gwneud Sleidiau’n Hygyrch yn rhoi pob trwsiad Modd Awtomatig ar waith ar gyflwyniad heb agor ffenestr, ac yn cadw’r copi wrth ymyl y gwreiddiol. Does neb yn gwirio’r copi hwn cyn ei gadw, felly nid yw testun amgen a theitlau sleidiau a awgrymir byth yn cael eu hysgrifennu ynddo: mae pob un yn cael ei adael fel sylw ar ei sleid i chi ei wirio. Dewch o hyd iddi yn yr ap Shortcuts, gofynnwch i Siri “Make slides accessible with EverySlide”, neu chwiliwch amdani yn Spotlight. I’w defnyddio yn Finder, gwnewch lwybr byr gyda’r weithred hon, yna ym manylion y llwybr byr trowch Use as Quick Action a Finder ymlaen. Wedyn gallwch glicio ar gyflwyniad gan ddal Control a dewis Quick Actions."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Handlingen “Gør dias tilgængelige” anvender alle rettelser fra automatisk tilstand på en præsentation uden at åbne et vindue og gemmer kopien ved siden af originalen. Find den i appen Genveje, bed Siri om at “Gøre dias tilgængelige med EverySlide”, eller søg efter den i Spotlight. For at bruge den i Finder skal du lave en genvej med handlingen og slå “Brug som hurtig handling” og “Finder” til i genvejens detaljer. Derefter kan du ctrl-klikke på en præsentation og vælge Hurtige handlinger."
+            "value" : "Handlingen “Gør dias tilgængelige” anvender alle rettelser fra automatisk tilstand på en præsentation uden at åbne et vindue og gemmer kopien ved siden af originalen. Ingen tjekker denne kopi, før den gemmes, så foreslået alternativ tekst og diastitler skrives aldrig ind i den: hver efterlades som en kommentar på sit dias, så du kan tjekke den. Find den i appen Genveje, bed Siri om at “Gøre dias tilgængelige med EverySlide”, eller søg efter den i Spotlight. For at bruge den i Finder skal du lave en genvej med handlingen og slå “Brug som hurtig handling” og “Finder” til i genvejens detaljer. Derefter kan du ctrl-klikke på en præsentation og vælge Hurtige handlinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Aktion „Folien barrierefrei machen“ wendet alle Korrekturen des automatischen Modus auf eine Präsentation an, ohne ein Fenster zu öffnen, und sichert die Kopie neben dem Original. Sie finden sie in der App „Kurzbefehle“, können Siri bitten: „Mache Folien barrierefrei mit EverySlide“, oder in Spotlight danach suchen. Für den Finder erstellen Sie einen Kurzbefehl mit dieser Aktion und aktivieren in seinen Details „Als Schnellaktion verwenden“ und „Finder“. Dann können Sie bei gedrückter Ctrl-Taste auf eine Präsentation klicken und „Schnellaktionen“ wählen."
+            "value" : "Die Aktion „Folien barrierefrei machen“ wendet alle Korrekturen des automatischen Modus auf eine Präsentation an, ohne ein Fenster zu öffnen, und sichert die Kopie neben dem Original. Niemand prüft diese Kopie, bevor sie gesichert wird. Deshalb werden vorgeschlagene Alternativtexte und Folientitel nie hineingeschrieben: Jeder Vorschlag bleibt als Kommentar auf seiner Folie, damit Sie ihn prüfen können. Sie finden sie in der App „Kurzbefehle“, können Siri bitten: „Mache Folien barrierefrei mit EverySlide“, oder in Spotlight danach suchen. Für den Finder erstellen Sie einen Kurzbefehl mit dieser Aktion und aktivieren in seinen Details „Als Schnellaktion verwenden“ und „Finder“. Dann können Sie bei gedrückter Ctrl-Taste auf eine Präsentation klicken und „Schnellaktionen“ wählen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Η ενέργεια «Κάνε τις διαφάνειες προσβάσιμες» εφαρμόζει σε μια παρουσίαση όλες τις διορθώσεις της αυτόματης λειτουργίας χωρίς να ανοίξει παράθυρο και αποθηκεύει το αντίγραφο δίπλα στο πρωτότυπο. Θα τη βρείτε στην εφαρμογή Συντομεύσεις, μπορείτε να ζητήσετε από τη Siri «Κάνε τις διαφάνειες προσβάσιμες με το EverySlide» ή να την αναζητήσετε στο Spotlight. Για να τη χρησιμοποιήσετε στο Finder, δημιουργήστε μια συντόμευση με αυτή την ενέργεια και, στις λεπτομέρειές της, ενεργοποιήστε τα «Χρήση ως Γρήγορη ενέργεια» και «Finder». Έπειτα μπορείτε να κάνετε Control-κλικ σε μια παρουσίαση και να επιλέξετε Γρήγορες ενέργειες."
+            "value" : "Η ενέργεια «Κάνε τις διαφάνειες προσβάσιμες» εφαρμόζει σε μια παρουσίαση όλες τις διορθώσεις της αυτόματης λειτουργίας χωρίς να ανοίξει παράθυρο και αποθηκεύει το αντίγραφο δίπλα στο πρωτότυπο. Κανείς δεν ελέγχει αυτό το αντίγραφο πριν αποθηκευτεί, οπότε το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών δεν γράφονται ποτέ σε αυτό: το καθένα αφήνεται ως σχόλιο στη διαφάνειά του για να το ελέγξετε. Θα τη βρείτε στην εφαρμογή Συντομεύσεις, μπορείτε να ζητήσετε από τη Siri «Κάνε τις διαφάνειες προσβάσιμες με το EverySlide» ή να την αναζητήσετε στο Spotlight. Για να τη χρησιμοποιήσετε στο Finder, δημιουργήστε μια συντόμευση με αυτή την ενέργεια και, στις λεπτομέρειές της, ενεργοποιήστε τα «Χρήση ως Γρήγορη ενέργεια» και «Finder». Έπειτα μπορείτε να κάνετε Control-κλικ σε μια παρουσίαση και να επιλέξετε Γρήγορες ενέργειες."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La acción «Hacer accesibles las diapositivas» aplica todas las correcciones del modo automático a una presentación sin abrir ninguna ventana y guarda la copia junto al original. Búscala en la app Atajos, pide a Siri «Haz accesibles las diapositivas con EverySlide» o búscala en Spotlight. Para usarla en el Finder, crea un atajo con esta acción y, en sus detalles, activa «Usar como acción rápida» y «Finder». Después podrás hacer clic con la tecla Control pulsada en una presentación y elegir Acciones rápidas."
+            "value" : "La acción «Hacer accesibles las diapositivas» aplica todas las correcciones del modo automático a una presentación sin abrir ninguna ventana y guarda la copia junto al original. Nadie revisa esta copia antes de guardarla, así que el texto alternativo y los títulos de diapositiva sugeridos nunca se escriben en ella: cada uno se deja como comentario en su diapositiva para que lo revises. Búscala en la app Atajos, pide a Siri «Haz accesibles las diapositivas con EverySlide» o búscala en Spotlight. Para usarla en el Finder, crea un atajo con esta acción y, en sus detalles, activa «Usar como acción rápida» y «Finder». Después podrás hacer clic con la tecla Control pulsada en una presentación y elegir Acciones rápidas."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tee dioista saavutettavia -toiminto tekee esitykseen kaikki automaattisen tilan korjaukset avaamatta ikkunaa ja tallentaa kopion alkuperäisen viereen. Löydät sen Pikakomennot-apista, voit pyytää Siriä ”Tee dioista saavutettavia EverySlidella” tai etsiä sitä Spotlightilla. Jos haluat käyttää sitä Finderissa, tee pikakomento tällä toiminnolla ja laita sen tiedoissa päälle ”Käytä pikatoimintona” ja ”Finder”. Sen jälkeen voit ctrl-osoittaa esitystä ja valita Pikatoiminnot."
+            "value" : "Tee dioista saavutettavia -toiminto tekee esitykseen kaikki automaattisen tilan korjaukset avaamatta ikkunaa ja tallentaa kopion alkuperäisen viereen. Kukaan ei tarkista tätä kopiota ennen tallennusta, joten ehdotettuja vaihtoehtoisia tekstejä ja diojen otsikoita ei koskaan kirjoiteta siihen: kukin jätetään kommentiksi omaan diaansa tarkistettavaksi. Löydät sen Pikakomennot-apista, voit pyytää Siriä ”Tee dioista saavutettavia EverySlidella” tai etsiä sitä Spotlightilla. Jos haluat käyttää sitä Finderissa, tee pikakomento tällä toiminnolla ja laita sen tiedoissa päälle ”Käytä pikatoimintona” ja ”Finder”. Sen jälkeen voit ctrl-osoittaa esitystä ja valita Pikatoiminnot."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’action « Rendre les diapositives accessibles » applique toutes les corrections du mode automatique à une présentation sans ouvrir de fenêtre, et enregistre la copie à côté de l’original. Trouvez-la dans l’app Raccourcis, demandez à Siri « Rends les diapositives accessibles avec EverySlide », ou cherchez-la dans Spotlight. Pour l’utiliser dans le Finder, créez un raccourci avec cette action, puis dans ses détails activez « Utiliser comme action rapide » et « Finder ». Vous pourrez alors cliquer sur une présentation en maintenant la touche Contrôle et choisir Actions rapides."
+            "value" : "L’action « Rendre les diapositives accessibles » applique toutes les corrections du mode automatique à une présentation sans ouvrir de fenêtre, et enregistre la copie à côté de l’original. Personne ne vérifie cette copie avant son enregistrement : les textes alternatifs et titres de diapositive suggérés n’y sont donc jamais écrits. Chacun est laissé en commentaire sur sa diapositive pour que vous le vérifiiez. Trouvez-la dans l’app Raccourcis, demandez à Siri « Rends les diapositives accessibles avec EverySlide », ou cherchez-la dans Spotlight. Pour l’utiliser dans le Finder, créez un raccourci avec cette action, puis dans ses détails activez « Utiliser comme action rapide » et « Finder ». Vous pourrez alors cliquer sur une présentation en maintenant la touche Contrôle et choisir Actions rapides."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הפעולה ״להנגיש שקפים״ מחילה על מצגת את כל התיקונים של המצב האוטומטי בלי לפתוח חלון, ושומרת את העותק ליד המקור. אפשר למצוא אותה ביישום ״קיצורים״, לבקש מ‑Siri ״להנגיש שקפים עם EverySlide״ או לחפש אותה ב‑Spotlight. כדי להשתמש בה ב‑Finder, יש ליצור קיצור עם הפעולה הזו ולהפעיל בפרטי הקיצור את ״שימוש כפעולה מהירה״ ואת ״Finder״. לאחר מכן אפשר ללחוץ על מצגת תוך החזקת Control ולבחור ״פעולות מהירות״."
+            "value" : "הפעולה ״להנגיש שקפים״ מחילה על מצגת את כל התיקונים של המצב האוטומטי בלי לפתוח חלון, ושומרת את העותק ליד המקור. אף אחד לא בודק את העותק הזה לפני השמירה, ולכן טקסט חלופי וכותרות שקפים מוצעים לעולם לא נכתבים בו: כל אחד נשאר כהערה בשקף שלו לבדיקה. אפשר למצוא אותה ביישום ״קיצורים״, לבקש מ‑Siri ״להנגיש שקפים עם EverySlide״ או לחפש אותה ב‑Spotlight. כדי להשתמש בה ב‑Finder, יש ליצור קיצור עם הפעולה הזו ולהפעיל בפרטי הקיצור את ״שימוש כפעולה מהירה״ ואת ״Finder״. לאחר מכן אפשר ללחוץ על מצגת תוך החזקת Control ולבחור ״פעולות מהירות״."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“स्लाइड को सुलभ बनाएँ” क्रिया बिना कोई विंडो खोले प्रेज़ेंटेशन पर ऑटोमैटिक मोड के सभी सुधार लागू करती है और कॉपी को मूल फ़ाइल के बगल में सहेजती है। इसे शॉर्टकट ऐप में ढूँढें, Siri से कहें “EverySlide से स्लाइड को सुलभ बनाओ”, या Spotlight में खोजें। Finder में उपयोग करने के लिए, इस क्रिया से एक शॉर्टकट बनाएँ, फिर शॉर्टकट के विवरण में “क्विक ऐक्शन के रूप में उपयोग करें” और “Finder” चालू करें। इसके बाद आप किसी प्रेज़ेंटेशन पर Control‑क्लिक करके क्विक ऐक्शन चुन सकते हैं।"
+            "value" : "“स्लाइड को सुलभ बनाएँ” क्रिया बिना कोई विंडो खोले प्रेज़ेंटेशन पर ऑटोमैटिक मोड के सभी सुधार लागू करती है और कॉपी को मूल फ़ाइल के बगल में सहेजती है। सहेजने से पहले इस प्रति को कोई नहीं जाँचता, इसलिए सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक इसमें कभी नहीं लिखे जाते: हर एक आपकी जाँच के लिए उसकी स्लाइड पर टिप्पणी के रूप में छोड़ा जाता है। इसे शॉर्टकट ऐप में ढूँढें, Siri से कहें “EverySlide से स्लाइड को सुलभ बनाओ”, या Spotlight में खोजें। Finder में उपयोग करने के लिए, इस क्रिया से एक शॉर्टकट बनाएँ, फिर शॉर्टकट के विवरण में “क्विक ऐक्शन के रूप में उपयोग करें” और “Finder” चालू करें। इसके बाद आप किसी प्रेज़ेंटेशन पर Control‑क्लिक करके क्विक ऐक्शन चुन सकते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Radnja Učini slajdove pristupačnima primjenjuje sve ispravke automatskog načina na prezentaciju bez otvaranja prozora i sprema kopiju pokraj izvornika. Pronađite je u aplikaciji Prečaci, zamolite Siri „Učini slajdove pristupačnima s EverySlide” ili je potražite u Spotlightu. Za upotrebu u Finderu izradite prečac s ovom radnjom, a zatim u pojedinostima prečaca uključite „Upotrijebi kao brzu radnju” i „Finder”. Nakon toga možete kliknuti prezentaciju uz tipku Control i odabrati Brze radnje."
+            "value" : "Radnja Učini slajdove pristupačnima primjenjuje sve ispravke automatskog načina na prezentaciju bez otvaranja prozora i sprema kopiju pokraj izvornika. Nitko ne provjerava ovu kopiju prije spremanja, pa se predloženi zamjenski tekst i naslovi slajdova nikad ne upisuju u nju: svaki se ostavlja kao komentar na svom slajdu kako biste ga provjerili. Pronađite je u aplikaciji Prečaci, zamolite Siri „Učini slajdove pristupačnima s EverySlide” ili je potražite u Spotlightu. Za upotrebu u Finderu izradite prečac s ovom radnjom, a zatim u pojedinostima prečaca uključite „Upotrijebi kao brzu radnju” i „Finder”. Nakon toga možete kliknuti prezentaciju uz tipku Control i odabrati Brze radnje."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A „Diák akadálymentesítése” művelet ablak megnyitása nélkül alkalmazza egy bemutatóra az automatikus mód összes javítását, és a másolatot az eredeti mellé menti. Megtalálja a Parancsok appban, megkérheti Sirit: „Akadálymentesítsd a diákat az EverySlide-dal”, vagy rákereshet a Spotlightban. A Finderben való használathoz hozzon létre egy parancsot ezzel a művelettel, majd a parancs részleteiben kapcsolja be a „Használat gyorsműveletként” és a „Finder” lehetőséget. Ezután a Control billentyűt nyomva tartva rákattinthat egy bemutatóra, és kiválaszthatja a Gyorsműveletek lehetőséget."
+            "value" : "A „Diák akadálymentesítése” művelet ablak megnyitása nélkül alkalmazza egy bemutatóra az automatikus mód összes javítását, és a másolatot az eredeti mellé menti. Mentés előtt senki sem ellenőrzi ezt a másolatot, ezért a javasolt helyettesítő szövegek és diacímek soha nem kerülnek bele: mindegyik megjegyzésként marad a saját diáján, hogy ellenőrizhesse. Megtalálja a Parancsok appban, megkérheti Sirit: „Akadálymentesítsd a diákat az EverySlide-dal”, vagy rákereshet a Spotlightban. A Finderben való használathoz hozzon létre egy parancsot ezzel a művelettel, majd a parancs részleteiben kapcsolja be a „Használat gyorsműveletként” és a „Finder” lehetőséget. Ezután a Control billentyűt nyomva tartva rákattinthat egy bemutatóra, és kiválaszthatja a Gyorsműveletek lehetőséget."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tindakan Jadikan Slide Aksesibel menerapkan semua perbaikan Mode Otomatis pada presentasi tanpa membuka jendela, lalu menyimpan salinannya di sebelah file asli. Temukan di app Pintasan, minta Siri “Jadikan slide aksesibel dengan EverySlide”, atau cari di Spotlight. Untuk menggunakannya di Finder, buat pintasan dengan tindakan ini, lalu di detail pintasan nyalakan Gunakan sebagai Tindakan Cepat dan Finder. Setelah itu, Anda dapat Control-klik presentasi dan memilih Tindakan Cepat."
+            "value" : "Tindakan Jadikan Slide Aksesibel menerapkan semua perbaikan Mode Otomatis pada presentasi tanpa membuka jendela, lalu menyimpan salinannya di sebelah file asli. Tidak ada yang memeriksa salinan ini sebelum disimpan, jadi teks alternatif dan judul slide yang disarankan tidak pernah ditulis ke dalamnya: masing-masing ditinggalkan sebagai komentar di slidenya agar Anda periksa. Temukan di app Pintasan, minta Siri “Jadikan slide aksesibel dengan EverySlide”, atau cari di Spotlight. Untuk menggunakannya di Finder, buat pintasan dengan tindakan ini, lalu di detail pintasan nyalakan Gunakan sebagai Tindakan Cepat dan Finder. Setelah itu, Anda dapat Control-klik presentasi dan memilih Tindakan Cepat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’azione “Rendi accessibili le slide” applica tutte le correzioni della modalità automatica a una presentazione senza aprire finestre e salva la copia accanto all’originale. La trovi nell’app Comandi Rapidi, puoi chiedere a Siri “Rendi accessibili le slide con EverySlide” o cercarla in Spotlight. Per usarla nel Finder, crea un comando rapido con questa azione e nei suoi dettagli attiva “Usa come azione rapida” e “Finder”. Potrai poi fare clic su una presentazione tenendo premuto Ctrl e scegliere Azioni rapide."
+            "value" : "L’azione “Rendi accessibili le slide” applica tutte le correzioni della modalità automatica a una presentazione senza aprire finestre e salva la copia accanto all’originale. Nessuno controlla questa copia prima del salvataggio, quindi il testo alternativo e i titoli delle slide suggeriti non vengono mai scritti al suo interno: ognuno viene lasciato come commento sulla sua slide perché tu lo controlli. La trovi nell’app Comandi Rapidi, puoi chiedere a Siri “Rendi accessibili le slide con EverySlide” o cercarla in Spotlight. Per usarla nel Finder, crea un comando rapido con questa azione e nei suoi dettagli attiva “Usa come azione rapida” e “Finder”. Potrai poi fare clic su una presentazione tenendo premuto Ctrl e scegliere Azioni rapide."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「スライドをアクセシブルにする」アクションは、ウインドウを開かずにプレゼンテーションに自動モードのすべての修正を適用し、コピーを元のファイルの隣に保存します。ショートカットAppで見つけるか、Siriに「EverySlideでスライドをアクセシブルにして」と頼むか、Spotlightで検索してください。Finderで使うには、このアクションでショートカットを作成し、ショートカットの詳細で「クイックアクションとして使用」と「Finder」をオンにします。その後、プレゼンテーションをControlキーを押しながらクリックし、「クイックアクション」を選択できます。"
+            "value" : "「スライドをアクセシブルにする」アクションは、ウインドウを開かずにプレゼンテーションに自動モードのすべての修正を適用し、コピーを元のファイルの隣に保存します。このコピーは保存前に誰も確認しないため、提案された代替テキストとスライドタイトルがファイルに書き込まれることはありません。それぞれ確認用のコメントとして各スライドに残されます。ショートカットAppで見つけるか、Siriに「EverySlideでスライドをアクセシブルにして」と頼むか、Spotlightで検索してください。Finderで使うには、このアクションでショートカットを作成し、ショートカットの詳細で「クイックアクションとして使用」と「Finder」をオンにします。その後、プレゼンテーションをControlキーを押しながらクリックし、「クイックアクション」を選択できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "‘슬라이드를 손쉬운 사용에 맞게 만들기’ 동작은 윈도우를 열지 않고 프레젠테이션에 자동 모드의 모든 수정 사항을 적용하고 사본을 원본 옆에 저장합니다. 단축어 앱에서 찾거나, Siri에게 “EverySlide로 슬라이드를 접근 가능하게 만들어 줘”라고 요청하거나, Spotlight에서 검색하십시오. Finder에서 사용하려면 이 동작으로 단축어를 만든 다음 단축어 세부사항에서 ‘빠른 동작으로 사용’과 ‘Finder’를 켜십시오. 그런 다음 프레젠테이션을 Control-클릭하고 빠른 동작을 선택할 수 있습니다."
+            "value" : "‘슬라이드를 손쉬운 사용에 맞게 만들기’ 동작은 윈도우를 열지 않고 프레젠테이션에 자동 모드의 모든 수정 사항을 적용하고 사본을 원본 옆에 저장합니다. 이 사본은 저장 전에 아무도 확인하지 않으므로 제안된 대체 텍스트와 슬라이드 제목은 사본에 절대 기록되지 않습니다. 각각 확인할 수 있도록 해당 슬라이드에 메모로 남겨집니다. 단축어 앱에서 찾거나, Siri에게 “EverySlide로 슬라이드를 접근 가능하게 만들어 줘”라고 요청하거나, Spotlight에서 검색하십시오. Finder에서 사용하려면 이 동작으로 단축어를 만든 다음 단축어 세부사항에서 ‘빠른 동작으로 사용’과 ‘Finder’를 켜십시오. 그런 다음 프레젠테이션을 Control-클릭하고 빠른 동작을 선택할 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tindakan Jadikan Slaid Boleh Diakses menggunakan semua pembetulan Mod Automatik pada pembentangan tanpa membuka tetingkap dan menyimpan salinan di sebelah fail asal. Cari dalam app Pintasan, minta Siri “Jadikan slaid boleh diakses dengan EverySlide”, atau cari dalam Spotlight. Untuk menggunakannya dalam Finder, buat pintasan dengan tindakan ini, kemudian dalam butiran pintasan hidupkan Guna sebagai Tindakan Pantas dan Finder. Selepas itu anda boleh Control-klik pembentangan dan pilih Tindakan Pantas."
+            "value" : "Tindakan Jadikan Slaid Boleh Diakses menggunakan semua pembetulan Mod Automatik pada pembentangan tanpa membuka tetingkap dan menyimpan salinan di sebelah fail asal. Tiada sesiapa menyemak salinan ini sebelum disimpan, jadi teks alternatif dan tajuk slaid yang dicadangkan tidak pernah ditulis ke dalamnya: setiap satu ditinggalkan sebagai ulasan pada slaidnya untuk anda semak. Cari dalam app Pintasan, minta Siri “Jadikan slaid boleh diakses dengan EverySlide”, atau cari dalam Spotlight. Untuk menggunakannya dalam Finder, buat pintasan dengan tindakan ini, kemudian dalam butiran pintasan hidupkan Guna sebagai Tindakan Pantas dan Finder. Selepas itu anda boleh Control-klik pembentangan dan pilih Tindakan Pantas."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Handlingen «Gjør lysbilder tilgjengelige» bruker alle rettelser fra automatisk modus på en presentasjon uten å åpne et vindu, og arkiverer kopien ved siden av originalen. Finn den i Snarveier-appen, be Siri om å «Gjøre lysbilder tilgjengelige med EverySlide», eller søk etter den i Spotlight. For å bruke den i Finder lager du en snarvei med handlingen og slår på «Bruk som hurtighandling» og «Finder» i detaljene til snarveien. Deretter kan du kontroll-klikke på en presentasjon og velge Hurtighandlinger."
+            "value" : "Handlingen «Gjør lysbilder tilgjengelige» bruker alle rettelser fra automatisk modus på en presentasjon uten å åpne et vindu, og arkiverer kopien ved siden av originalen. Ingen sjekker denne kopien før den lagres, så foreslått alternativ tekst og lysbildetitler skrives aldri inn i den: hver legges igjen som en kommentar på sitt lysbilde, slik at du kan sjekke den. Finn den i Snarveier-appen, be Siri om å «Gjøre lysbilder tilgjengelige med EverySlide», eller søk etter den i Spotlight. For å bruke den i Finder lager du en snarvei med handlingen og slår på «Bruk som hurtighandling» og «Finder» i detaljene til snarveien. Deretter kan du kontroll-klikke på en presentasjon og velge Hurtighandlinger."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De actie ‘Maak dia’s toegankelijk’ past alle correcties van de automatische modus toe op een presentatie zonder een venster te openen, en bewaart de kopie naast het origineel. Je vindt haar in de app Opdrachten, je kunt Siri vragen ‘Maak dia’s toegankelijk met EverySlide’, of je zoekt haar in Spotlight. Om haar in de Finder te gebruiken, maak je een opdracht met deze actie en zet je in de details ‘Gebruik als snelle taak’ en ‘Finder’ aan. Daarna kun je met de Control-toets ingedrukt op een presentatie klikken en ‘Snelle taken’ kiezen."
+            "value" : "De actie ‘Maak dia’s toegankelijk’ past alle correcties van de automatische modus toe op een presentatie zonder een venster te openen, en bewaart de kopie naast het origineel. Niemand controleert deze kopie voordat die wordt bewaard, dus voorgestelde alt-tekst en diatitels worden er nooit in gezet: elk voorstel blijft als opmerking op de dia staan, zodat je het kunt controleren. Je vindt haar in de app Opdrachten, je kunt Siri vragen ‘Maak dia’s toegankelijk met EverySlide’, of je zoekt haar in Spotlight. Om haar in de Finder te gebruiken, maak je een opdracht met deze actie en zet je in de details ‘Gebruik als snelle taak’ en ‘Finder’ aan. Daarna kun je met de Control-toets ingedrukt op een presentatie klikken en ‘Snelle taken’ kiezen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Czynność „Uczyń slajdy dostępnymi” stosuje w prezentacji wszystkie poprawki trybu automatycznego bez otwierania okna i zachowuje kopię obok oryginału. Znajdziesz ją w aplikacji Skróty, możesz poprosić Siri „Uczyń slajdy dostępnymi za pomocą EverySlide” lub wyszukać ją w Spotlight. Aby używać jej w Finderze, utwórz skrót z tą czynnością, a następnie w szczegółach skrótu włącz „Użyj jako szybkiej czynności” i „Finder”. Potem możesz kliknąć prezentację z klawiszem Control i wybrać Szybkie czynności."
+            "value" : "Czynność „Uczyń slajdy dostępnymi” stosuje w prezentacji wszystkie poprawki trybu automatycznego bez otwierania okna i zachowuje kopię obok oryginału. Nikt nie sprawdza tej kopii przed zapisaniem, więc sugerowany tekst alternatywny i tytuły slajdów nigdy nie są do niej wpisywane: każdy zostaje jako komentarz na swoim slajdzie do sprawdzenia. Znajdziesz ją w aplikacji Skróty, możesz poprosić Siri „Uczyń slajdy dostępnymi za pomocą EverySlide” lub wyszukać ją w Spotlight. Aby używać jej w Finderze, utwórz skrót z tą czynnością, a następnie w szczegółach skrótu włącz „Użyj jako szybkiej czynności” i „Finder”. Potem możesz kliknąć prezentację z klawiszem Control i wybrać Szybkie czynności."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ação “Tornar Slides Acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e salva a cópia ao lado do original. Encontre-a no app Atalhos, peça à Siri “Torne os slides acessíveis com o EverySlide” ou procure-a no Spotlight. Para usá-la no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como Ação Rápida” e “Finder”. Depois, clique com a tecla Control pressionada numa apresentação e escolha Ações Rápidas."
+            "value" : "A ação “Tornar Slides Acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e salva a cópia ao lado do original. Ninguém verifica esta cópia antes de ela ser salva, então o texto alternativo e os títulos de slide sugeridos nunca são escritos nela: cada um fica como comentário no seu slide para você verificar. Encontre-a no app Atalhos, peça à Siri “Torne os slides acessíveis com o EverySlide” ou procure-a no Spotlight. Para usá-la no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como Ação Rápida” e “Finder”. Depois, clique com a tecla Control pressionada numa apresentação e escolha Ações Rápidas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ação “Tornar diapositivos acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e guarda a cópia ao lado do original. Encontre-a na app Atalhos, peça à Siri “Torna os diapositivos acessíveis com o EverySlide” ou procure-a no Spotlight. Para a usar no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como ação rápida” e “Finder”. Depois, pode clicar com a tecla Control premida numa apresentação e escolher Ações rápidas."
+            "value" : "A ação “Tornar diapositivos acessíveis” aplica todas as correções do modo automático a uma apresentação sem abrir nenhuma janela e guarda a cópia ao lado do original. Ninguém verifica esta cópia antes de ser guardada, por isso o texto alternativo e os títulos de diapositivo sugeridos nunca são escritos nela: cada um fica como comentário no seu diapositivo para o verificar. Encontre-a na app Atalhos, peça à Siri “Torna os diapositivos acessíveis com o EverySlide” ou procure-a no Spotlight. Para a usar no Finder, crie um atalho com esta ação e, nos detalhes do atalho, ative “Usar como ação rápida” e “Finder”. Depois, pode clicar com a tecla Control premida numa apresentação e escolher Ações rápidas."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Acțiunea „Fă diapozitivele accesibile” aplică toate corecturile modului automat unei prezentări fără să deschidă o fereastră și salvează copia lângă original. O găsești în aplicația Scurtături, îi poți cere lui Siri „Fă diapozitivele accesibile cu EverySlide” sau o poți căuta în Spotlight. Ca s-o folosești în Finder, creează o scurtătură cu această acțiune, apoi în detaliile ei activează „Utilizează ca acțiune rapidă” și „Finder”. Apoi poți face clic cu tasta Control apăsată pe o prezentare și alege Acțiuni rapide."
+            "value" : "Acțiunea „Fă diapozitivele accesibile” aplică toate corecturile modului automat unei prezentări fără să deschidă o fereastră și salvează copia lângă original. Nimeni nu verifică această copie înainte de salvare, așa că textul alternativ și titlurile de diapozitiv sugerate nu sunt scrise niciodată în ea: fiecare este lăsat ca un comentariu pe diapozitivul său, ca să îl verifici. O găsești în aplicația Scurtături, îi poți cere lui Siri „Fă diapozitivele accesibile cu EverySlide” sau o poți căuta în Spotlight. Ca s-o folosești în Finder, creează o scurtătură cu această acțiune, apoi în detaliile ei activează „Utilizează ca acțiune rapidă” și „Finder”. Apoi poți face clic cu tasta Control apăsată pe o prezentare și alege Acțiuni rapide."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Действие «Сделать слайды доступными» применяет к презентации все исправления автоматического режима, не открывая окна, и сохраняет копию рядом с оригиналом. Найдите его в приложении «Быстрые команды», попросите Siri «Сделай слайды доступными с EverySlide» или найдите его в Spotlight. Чтобы использовать его в Finder, создайте быструю команду с этим действием и в её сведениях включите «Использовать как быстрое действие» и «Finder». Затем можно нажать на презентацию, удерживая Control, и выбрать «Быстрые действия»."
+            "value" : "Действие «Сделать слайды доступными» применяет к презентации все исправления автоматического режима, не открывая окна, и сохраняет копию рядом с оригиналом. Эту копию никто не проверяет перед сохранением, поэтому предложенный альтернативный текст и заголовки слайдов никогда не записываются в неё: каждое предложение остаётся комментарием на своём слайде, чтобы вы его проверили. Найдите его в приложении «Быстрые команды», попросите Siri «Сделай слайды доступными с EverySlide» или найдите его в Spotlight. Чтобы использовать его в Finder, создайте быструю команду с этим действием и в её сведениях включите «Использовать как быстрое действие» и «Finder». Затем можно нажать на презентацию, удерживая Control, и выбрать «Быстрые действия»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akcia Sprístupniť snímky použije na prezentáciu všetky opravy automatického režimu bez otvorenia okna a uloží kópiu vedľa originálu. Nájdete ju v aplikácii Skratky, môžete Siri požiadať „Sprístupni snímky pomocou EverySlide“ alebo ju vyhľadať v Spotlighte. Ak ju chcete použiť vo Finderi, vytvorte skratku s touto akciou a v jej podrobnostiach zapnite „Použiť ako rýchlu akciu“ a „Finder“. Potom môžete kliknúť na prezentáciu s klávesom Control a vybrať Rýchle akcie."
+            "value" : "Akcia Sprístupniť snímky použije na prezentáciu všetky opravy automatického režimu bez otvorenia okna a uloží kópiu vedľa originálu. Túto kópiu pred uložením nikto nekontroluje, preto sa do nej navrhnutý alternatívny text a nadpisy snímok nikdy nezapisujú: každý zostane ako komentár na svojej snímke, aby ste ho skontrolovali. Nájdete ju v aplikácii Skratky, môžete Siri požiadať „Sprístupni snímky pomocou EverySlide“ alebo ju vyhľadať v Spotlighte. Ak ju chcete použiť vo Finderi, vytvorte skratku s touto akciou a v jej podrobnostiach zapnite „Použiť ako rýchlu akciu“ a „Finder“. Potom môžete kliknúť na prezentáciu s klávesom Control a vybrať Rýchle akcie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dejanje Naredi diapozitive dostopne uporabi vse popravke samodejnega načina na predstavitvi, ne da bi odprlo okno, in shrani kopijo poleg izvirnika. Najdete ga v aplikaciji Bližnjice, Siri lahko prosite »Naredi diapozitive dostopne z EverySlide« ali ga poiščete v Spotlightu. Če ga želite uporabiti v Finderju, ustvarite bližnjico s tem dejanjem in v njenih podrobnostih vklopite »Uporabi kot hitro dejanje« in »Finder«. Nato lahko kliknete predstavitev s tipko Control in izberete Hitra dejanja."
+            "value" : "Dejanje Naredi diapozitive dostopne uporabi vse popravke samodejnega načina na predstavitvi, ne da bi odprlo okno, in shrani kopijo poleg izvirnika. Te kopije pred shranjevanjem nihče ne preveri, zato se predlagano nadomestno besedilo in naslovi diapozitivov vanjo nikoli ne zapišejo: vsak ostane kot komentar na svojem diapozitivu, da ga preverite. Najdete ga v aplikaciji Bližnjice, Siri lahko prosite »Naredi diapozitive dostopne z EverySlide« ali ga poiščete v Spotlightu. Če ga želite uporabiti v Finderju, ustvarite bližnjico s tem dejanjem in v njenih podrobnostih vklopite »Uporabi kot hitro dejanje« in »Finder«. Nato lahko kliknete predstavitev s tipko Control in izberete Hitra dejanja."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Åtgärden ”Gör bilder tillgängliga” tillämpar alla korrigeringar från automatiskt läge på en presentation utan att öppna något fönster och sparar kopian bredvid originalet. Du hittar den i appen Genvägar, kan be Siri att ”Göra bilder tillgängliga med EverySlide” eller söka efter den i Spotlight. Om du vill använda den i Finder skapar du en genväg med åtgärden och slår på ”Använd som snabbåtgärd” och ”Finder” i genvägens detaljer. Sedan kan du kontrollklicka på en presentation och välja Snabbåtgärder."
+            "value" : "Åtgärden ”Gör bilder tillgängliga” tillämpar alla korrigeringar från automatiskt läge på en presentation utan att öppna något fönster och sparar kopian bredvid originalet. Ingen kontrollerar den här kopian innan den sparas, så föreslagen alternativtext och bildrubriker skrivs aldrig in i den: var och en lämnas som en kommentar på sin bild så att du kan kontrollera den. Du hittar den i appen Genvägar, kan be Siri att ”Göra bilder tillgängliga med EverySlide” eller söka efter den i Spotlight. Om du vill använda den i Finder skapar du en genväg med åtgärden och slår på ”Använd som snabbåtgärd” och ”Finder” i genvägens detaljer. Sedan kan du kontrollklicka på en presentation och välja Snabbåtgärder."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การทำงาน ทำให้สไลด์เข้าถึงได้ จะใช้การแก้ไขทั้งหมดของโหมดอัตโนมัติกับงานนำเสนอโดยไม่เปิดหน้าต่าง และบันทึกสำเนาไว้ข้างไฟล์ต้นฉบับ ค้นหาได้ในแอปคำสั่งลัด ขอให้ Siri “ทำให้สไลด์เข้าถึงได้ด้วย EverySlide” หรือค้นหาใน Spotlight หากต้องการใช้ใน Finder ให้สร้างคำสั่งลัดด้วยการทำงานนี้ แล้วเปิด ใช้เป็นการทำงานด่วน และ Finder ในรายละเอียดของคำสั่งลัด จากนั้นคุณสามารถกด Control ค้างแล้วคลิกงานนำเสนอ และเลือก การทำงานด่วน"
+            "value" : "การทำงาน ทำให้สไลด์เข้าถึงได้ จะใช้การแก้ไขทั้งหมดของโหมดอัตโนมัติกับงานนำเสนอโดยไม่เปิดหน้าต่าง และบันทึกสำเนาไว้ข้างไฟล์ต้นฉบับ ไม่มีใครตรวจสอบสำเนานี้ก่อนบันทึก ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจึงไม่ถูกเขียนลงในไฟล์ แต่ละรายการจะถูกเก็บไว้เป็นความคิดเห็นบนสไลด์ให้คุณตรวจสอบ ค้นหาได้ในแอปคำสั่งลัด ขอให้ Siri “ทำให้สไลด์เข้าถึงได้ด้วย EverySlide” หรือค้นหาใน Spotlight หากต้องการใช้ใน Finder ให้สร้างคำสั่งลัดด้วยการทำงานนี้ แล้วเปิด ใช้เป็นการทำงานด่วน และ Finder ในรายละเอียดของคำสั่งลัด จากนั้นคุณสามารถกด Control ค้างแล้วคลิกงานนำเสนอ และเลือก การทำงานด่วน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slaytları Erişilebilir Yap eylemi, pencere açmadan bir sunuma Otomatik Mod’un tüm düzeltmelerini uygular ve kopyayı özgün dosyanın yanına kaydeder. Eylemi Kestirmeler uygulamasında bulabilir, Siri’den “EverySlide ile slaytları erişilebilir yap” isteyebilir ya da Spotlight’ta arayabilirsiniz. Finder’da kullanmak için bu eylemle bir kestirme oluşturun, ardından kestirmenin ayrıntılarında “Hızlı Eylem Olarak Kullan” ve “Finder” seçeneklerini açın. Sonra bir sunuma Control tuşuyla tıklayıp Hızlı Eylemler’i seçebilirsiniz."
+            "value" : "Slaytları Erişilebilir Yap eylemi, pencere açmadan bir sunuma Otomatik Mod’un tüm düzeltmelerini uygular ve kopyayı özgün dosyanın yanına kaydeder. Bu kopya kaydedilmeden önce kimse tarafından kontrol edilmez, bu yüzden önerilen alternatif metinler ve slayt başlıkları asla içine yazılmaz: her biri, kontrol etmeniz için kendi slaytına yorum olarak bırakılır. Eylemi Kestirmeler uygulamasında bulabilir, Siri’den “EverySlide ile slaytları erişilebilir yap” isteyebilir ya da Spotlight’ta arayabilirsiniz. Finder’da kullanmak için bu eylemle bir kestirme oluşturun, ardından kestirmenin ayrıntılarında “Hızlı Eylem Olarak Kullan” ve “Finder” seçeneklerini açın. Sonra bir sunuma Control tuşuyla tıklayıp Hızlı Eylemler’i seçebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Дія «Зробити слайди доступними» застосовує до презентації всі виправлення автоматичного режиму, не відкриваючи вікна, і зберігає копію поруч з оригіналом. Знайдіть її в програмі «Швидкі команди», попросіть Siri «Зроби слайди доступними з EverySlide» або знайдіть її в Spotlight. Щоб використовувати її у Finder, створіть швидку команду з цією дією та в її відомостях увімкніть «Використовувати як швидку дію» і «Finder». Після цього можна клацнути презентацію, утримуючи Control, і вибрати «Швидкі дії»."
+            "value" : "Дія «Зробити слайди доступними» застосовує до презентації всі виправлення автоматичного режиму, не відкриваючи вікна, і зберігає копію поруч з оригіналом. Цю копію ніхто не перевіряє перед збереженням, тому запропонований альтернативний текст і заголовки слайдів ніколи не записуються в неї: кожна пропозиція залишається коментарем на своєму слайді, щоб ви її перевірили. Знайдіть її в програмі «Швидкі команди», попросіть Siri «Зроби слайди доступними з EverySlide» або знайдіть її в Spotlight. Щоб використовувати її у Finder, створіть швидку команду з цією дією та в її відомостях увімкніть «Використовувати як швидку дію» і «Finder». Після цього можна клацнути презентацію, утримуючи Control, і вибрати «Швидкі дії»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tác vụ Làm cho trang chiếu trợ năng áp dụng mọi sửa đổi của Chế độ tự động cho bài thuyết trình mà không mở cửa sổ, và lưu bản sao cạnh tệp gốc. Hãy tìm tác vụ trong ứng dụng Phím tắt, yêu cầu Siri “Làm cho trang chiếu trợ năng bằng EverySlide”, hoặc tìm trong Spotlight. Để dùng trong Finder, hãy tạo một phím tắt với tác vụ này, sau đó trong chi tiết phím tắt, bật Sử dụng làm Tác vụ nhanh và Finder. Sau đó bạn có thể Control-bấm vào bài thuyết trình và chọn Tác vụ nhanh."
+            "value" : "Tác vụ Làm cho trang chiếu trợ năng áp dụng mọi sửa đổi của Chế độ tự động cho bài thuyết trình mà không mở cửa sổ, và lưu bản sao cạnh tệp gốc. Không ai kiểm tra bản sao này trước khi lưu, nên văn bản thay thế và tiêu đề trang chiếu được đề xuất không bao giờ được ghi vào đó: mỗi mục được để lại dưới dạng nhận xét trên trang chiếu của nó để bạn kiểm tra. Hãy tìm tác vụ trong ứng dụng Phím tắt, yêu cầu Siri “Làm cho trang chiếu trợ năng bằng EverySlide”, hoặc tìm trong Spotlight. Để dùng trong Finder, hãy tạo một phím tắt với tác vụ này, sau đó trong chi tiết phím tắt, bật Sử dụng làm Tác vụ nhanh và Finder. Sau đó bạn có thể Control-bấm vào bài thuyết trình và chọn Tác vụ nhanh."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“让幻灯片无障碍”操作无需打开窗口即可对演示文稿应用自动模式的全部修正，并将副本保存在原文件旁边。你可以在“快捷指令” App 中找到它，对 Siri 说“用 EverySlide 让幻灯片无障碍”，或在聚焦中搜索它。要在访达中使用，请用此操作创建一个快捷指令，然后在快捷指令详细信息中打开“用作快速操作”和“访达”。之后，你可以按住 Control 键点按演示文稿并选取“快速操作”。"
+            "value" : "“让幻灯片无障碍”操作无需打开窗口即可对演示文稿应用自动模式的全部修正，并将副本保存在原文件旁边。保存前没有人检查这份副本，因此建议的替代文本和幻灯片标题绝不会写入其中：每一项都会作为批注留在相应幻灯片上，供你检查。你可以在“快捷指令” App 中找到它，对 Siri 说“用 EverySlide 让幻灯片无障碍”，或在聚焦中搜索它。要在访达中使用，请用此操作创建一个快捷指令，然后在快捷指令详细信息中打开“用作快速操作”和“访达”。之后，你可以按住 Control 键点按演示文稿并选取“快速操作”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「讓投影片無障礙」動作不需打開視窗即可對簡報套用自動模式的所有修正，並將副本儲存在原始檔案旁。你可以在「捷徑」App 中找到它、對 Siri 說「用 EverySlide 讓投影片無障礙」，或在 Spotlight 中搜尋它。若要在 Finder 中使用，請用此動作建立捷徑，然後在捷徑詳細資訊中開啟「作為快速動作使用」和「Finder」。之後，你可以按住 Control 鍵並按一下簡報，然後選擇「快速動作」。"
+            "value" : "「讓投影片無障礙」動作不需打開視窗即可對簡報套用自動模式的所有修正，並將副本儲存在原始檔案旁。儲存前沒有人檢查這份副本，因此建議的替代文字和投影片標題絕不會寫入其中：每一項都會以註解形式留在相應投影片上，供你檢查。你可以在「捷徑」App 中找到它、對 Siri 說「用 EverySlide 讓投影片無障礙」，或在 Spotlight 中搜尋它。若要在 Finder 中使用，請用此動作建立捷徑，然後在捷徑詳細資訊中開啟「作為快速動作使用」和「Finder」。之後，你可以按住 Control 鍵並按一下簡報，然後選擇「快速動作」。"
           }
         }
       }
@@ -87058,216 +87058,216 @@
         }
       }
     },
-    "This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. Off unless you turn it on. Title and plain-English suggestions always read the slide’s text, because they are made from it." : {
+    "This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. On unless you turn it off. Title and plain-English suggestions always read the slide’s text, because they are made from it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يساعده هذا على توضيح الغرض من الصورة، لا ما تُظهره فقط. يقرأ النموذج الشريحة على جهاز Mac هذا فقط، ولا يغادر أي شيء جهاز Mac هذا. يبقى هذا الخيار متوقفًا ما لم تشغّله. تقرأ اقتراحات العناوين والصياغة المبسطة نص الشريحة دائمًا، لأنها تُبنى عليه."
+            "value" : "يساعده هذا على توضيح الغرض من الصورة، لا ما تُظهره فقط. يقرأ النموذج الشريحة على جهاز Mac هذا فقط، ولا يغادر أي شيء جهاز Mac هذا. يبقى هذا الخيار مشغّلًا ما لم توقفه. تقرأ اقتراحات العناوين والصياغة المبسطة نص الشريحة دائمًا، لأنها تُبنى عليه."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Això l’ajuda a dir per a què serveix una imatge, no només què mostra. El model llegeix la diapositiva només en aquest Mac; res no surt d’aquest Mac. Està desactivat si no l’actives. Els suggeriments de títols i de llenguatge planer sempre llegeixen el text de la diapositiva, perquè es fan a partir d’aquest text."
+            "value" : "Això l’ajuda a dir per a què serveix una imatge, no només què mostra. El model llegeix la diapositiva només en aquest Mac; res no surt d’aquest Mac. Està activat si no el desactives. Els suggeriments de títols i de llenguatge planer sempre llegeixen el text de la diapositiva, perquè es fan a partir d’aquest text."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Díky tomu může říct, k čemu obrázek slouží, nejen co ukazuje. Model čte snímek jen na tomto Macu; nic tento Mac neopouští. Je vypnuto, dokud to nezapnete. Návrhy nadpisů a jednodušší češtiny čtou text snímku vždy, protože z něj vycházejí."
+            "value" : "Díky tomu může říct, k čemu obrázek slouží, nejen co ukazuje. Model čte snímek jen na tomto Macu; nic tento Mac neopouští. Je zapnuto, dokud to nevypnete. Návrhy nadpisů a jednodušší češtiny čtou text snímku vždy, protože z něj vycházejí."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae hyn yn ei helpu i ddweud beth yw pwrpas delwedd, nid dim ond beth mae’n ei ddangos. Mae’r model yn darllen y sleid ar y Mac hwn yn unig; does dim yn gadael y Mac hwn. Mae i ffwrdd oni bai eich bod yn ei droi ymlaen. Mae awgrymiadau teitlau ac iaith glir bob amser yn darllen testun y sleid, oherwydd cânt eu gwneud ohono."
+            "value" : "Mae hyn yn ei helpu i ddweud beth yw pwrpas delwedd, nid dim ond beth mae’n ei ddangos. Mae’r model yn darllen y sleid ar y Mac hwn yn unig; does dim yn gadael y Mac hwn. Mae ymlaen oni bai eich bod yn ei droi i ffwrdd. Mae awgrymiadau teitlau ac iaith glir bob amser yn darllen testun y sleid, oherwydd cânt eu gwneud ohono."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Det hjælper den med at sige, hvad et billede er til, ikke kun hvad det viser. Modellen læser diasset på denne Mac alene; intet forlader denne Mac. Slået fra, medmindre du slår det til. Forslag til titler og klart sprog læser altid diassets tekst, fordi de laves ud fra den."
+            "value" : "Det hjælper den med at sige, hvad et billede er til, ikke kun hvad det viser. Modellen læser diasset på denne Mac alene; intet forlader denne Mac. Slået til, medmindre du slår det fra. Forslag til titler og klart sprog læser altid diassets tekst, fordi de laves ud fra den."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "So kann es sagen, wozu ein Bild dient, nicht nur, was es zeigt. Das Modell liest die Folie nur auf diesem Mac; nichts verlässt diesen Mac. Aus, bis Sie es einschalten. Vorschläge für Titel und einfache Sprache lesen den Folientext immer, weil sie daraus entstehen."
+            "value" : "So kann es sagen, wozu ein Bild dient, nicht nur, was es zeigt. Das Modell liest die Folie nur auf diesem Mac; nichts verlässt diesen Mac. An, bis Sie es ausschalten. Vorschläge für Titel und einfache Sprache lesen den Folientext immer, weil sie daraus entstehen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αυτό το βοηθά να λέει σε τι χρησιμεύει μια εικόνα, όχι μόνο τι δείχνει. Το μοντέλο διαβάζει τη διαφάνεια μόνο σε αυτό το Mac· τίποτα δεν φεύγει από αυτό το Mac. Είναι απενεργοποιημένο, εκτός αν το ενεργοποιήσετε. Οι προτάσεις τίτλων και απλής γλώσσας διαβάζουν πάντα το κείμενο της διαφάνειας, γιατί βασίζονται σε αυτό."
+            "value" : "Αυτό το βοηθά να λέει σε τι χρησιμεύει μια εικόνα, όχι μόνο τι δείχνει. Το μοντέλο διαβάζει τη διαφάνεια μόνο σε αυτό το Mac· τίποτα δεν φεύγει από αυτό το Mac. Είναι ενεργοποιημένο, εκτός αν το απενεργοποιήσετε. Οι προτάσεις τίτλων και απλής γλώσσας διαβάζουν πάντα το κείμενο της διαφάνειας, γιατί βασίζονται σε αυτό."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Así puede decir para qué sirve una imagen, no solo qué muestra. El modelo lee la diapositiva solo en este Mac; nada sale de este Mac. Desactivado salvo que lo actives. Las sugerencias de títulos y de lenguaje claro siempre leen el texto de la diapositiva, porque se crean a partir de él."
+            "value" : "Así puede decir para qué sirve una imagen, no solo qué muestra. El modelo lee la diapositiva solo en este Mac; nada sale de este Mac. Activado salvo que lo desactives. Las sugerencias de títulos y de lenguaje claro siempre leen el texto de la diapositiva, porque se crean a partir de él."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Näin se voi kertoa, mihin kuva on tarkoitettu, eikä vain sitä, mitä siinä näkyy. Malli lukee dian vain tällä Macilla; mikään ei lähde tältä Macilta. Pois päältä, ellei sitä laiteta päälle. Otsikko- ja selkokieliehdotukset lukevat aina dian tekstin, koska ne tehdään siitä."
+            "value" : "Näin se voi kertoa, mihin kuva on tarkoitettu, eikä vain sitä, mitä siinä näkyy. Malli lukee dian vain tällä Macilla; mikään ei lähde tältä Macilta. Päällä, ellei sitä laiteta pois päältä. Otsikko- ja selkokieliehdotukset lukevat aina dian tekstin, koska ne tehdään siitä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cela l’aide à dire à quoi sert une image, et pas seulement ce qu’elle montre. Le modèle lit la diapositive sur ce Mac uniquement ; rien ne quitte ce Mac. Désactivé tant que vous ne l’activez pas. Les suggestions de titres et de langage clair lisent toujours le texte de la diapositive, car elles en sont tirées."
+            "value" : "Cela l’aide à dire à quoi sert une image, et pas seulement ce qu’elle montre. Le modèle lit la diapositive sur ce Mac uniquement ; rien ne quitte ce Mac. Activé tant que vous ne le désactivez pas. Les suggestions de titres et de langage clair lisent toujours le texte de la diapositive, car elles en sont tirées."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "כך הוא יכול לומר למה התמונה משמשת, ולא רק מה היא מציגה. המודל קורא את השקופית רק ב‑Mac הזה; שום דבר לא יוצא מה‑Mac הזה. כבוי אלא אם תפעיל אותו. הצעות לכותרות ולשפה פשוטה תמיד קוראות את טקסט השקופית, כי הן נוצרות ממנו."
+            "value" : "כך הוא יכול לומר למה התמונה משמשת, ולא רק מה היא מציגה. המודל קורא את השקופית רק ב‑Mac הזה; שום דבר לא יוצא מה‑Mac הזה. פועל אלא אם תכבה אותו. הצעות לכותרות ולשפה פשוטה תמיד קוראות את טקסט השקופית, כי הן נוצרות ממנו."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इससे यह बता पाता है कि इमेज किस लिए है, सिर्फ़ यह नहीं कि उसमें क्या दिखता है। मॉडल स्लाइड को केवल इसी Mac पर पढ़ता है; कुछ भी इस Mac से बाहर नहीं जाता। जब तक आप इसे चालू न करें, यह बंद रहता है। शीर्षक और सरल भाषा के सुझाव हमेशा स्लाइड का टेक्स्ट पढ़ते हैं, क्योंकि वे उसी से बनते हैं।"
+            "value" : "इससे यह बता पाता है कि इमेज किस लिए है, सिर्फ़ यह नहीं कि उसमें क्या दिखता है। मॉडल स्लाइड को केवल इसी Mac पर पढ़ता है; कुछ भी इस Mac से बाहर नहीं जाता। जब तक आप इसे बंद न करें, यह चालू रहता है। शीर्षक और सरल भाषा के सुझाव हमेशा स्लाइड का टेक्स्ट पढ़ते हैं, क्योंकि वे उसी से बनते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tako može reći čemu slika služi, a ne samo što prikazuje. Model čita slajd samo na ovom Macu; ništa ne napušta ovaj Mac. Isključeno je dok to ne uključite. Prijedlozi naslova i jednostavnog jezika uvijek čitaju tekst slajda jer nastaju iz njega."
+            "value" : "Tako može reći čemu slika služi, a ne samo što prikazuje. Model čita slajd samo na ovom Macu; ništa ne napušta ovaj Mac. Uključeno je dok to ne isključite. Prijedlozi naslova i jednostavnog jezika uvijek čitaju tekst slajda jer nastaju iz njega."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Így meg tudja mondani, mire szolgál egy kép, nem csak azt, hogy mit mutat. A modell csak ezen a Macen olvassa a diát; semmi sem hagyja el ezt a Macet. Ki van kapcsolva, amíg be nem kapcsolja. A cím- és a közérthető nyelvi javaslatok mindig olvassák a dia szövegét, mert abból készülnek."
+            "value" : "Így meg tudja mondani, mire szolgál egy kép, nem csak azt, hogy mit mutat. A modell csak ezen a Macen olvassa a diát; semmi sem hagyja el ezt a Macet. Be van kapcsolva, amíg ki nem kapcsolja. A cím- és a közérthető nyelvi javaslatok mindig olvassák a dia szövegét, mert abból készülnek."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini membantunya menjelaskan untuk apa sebuah gambar, bukan hanya apa yang ditampilkannya. Model membaca slide hanya di Mac ini; tidak ada yang meninggalkan Mac ini. Mati kecuali Anda menyalakannya. Saran judul dan bahasa sederhana selalu membaca teks slide, karena dibuat dari teks itu."
+            "value" : "Ini membantunya menjelaskan untuk apa sebuah gambar, bukan hanya apa yang ditampilkannya. Model membaca slide hanya di Mac ini; tidak ada yang meninggalkan Mac ini. Aktif kecuali Anda mematikannya. Saran judul dan bahasa sederhana selalu membaca teks slide, karena dibuat dari teks itu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Così può dire a cosa serve un’immagine, non solo cosa mostra. Il modello legge la slide solo su questo Mac; nulla esce da questo Mac. Disattivato finché non lo attivi. I suggerimenti di titoli e di linguaggio semplice leggono sempre il testo della slide, perché nascono da quel testo."
+            "value" : "Così può dire a cosa serve un’immagine, non solo cosa mostra. Il modello legge la slide solo su questo Mac; nulla esce da questo Mac. Attivato finché non lo disattivi. I suggerimenti di titoli e di linguaggio semplice leggono sempre il testo della slide, perché nascono da quel testo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "画像が何を示しているかだけでなく、何のための画像かを伝えやすくなります。モデルはこのMac上でのみスライドを読み、何もこのMacの外に出ません。オンにしない限りオフです。タイトルとわかりやすい言葉の提案は、スライドのテキストから作るため、常にそのテキストを読みます。"
+            "value" : "画像が何を示しているかだけでなく、何のための画像かを伝えやすくなります。モデルはこのMac上でのみスライドを読み、何もこのMacの外に出ません。オフにしない限りオンです。タイトルとわかりやすい言葉の提案は、スライドのテキストから作るため、常にそのテキストを読みます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "이렇게 하면 이미지가 무엇을 보여 주는지뿐 아니라 무엇을 위한 것인지 말할 수 있습니다. 모델은 이 Mac에서만 슬라이드를 읽으며, 어떤 것도 이 Mac 밖으로 나가지 않습니다. 직접 켜지 않으면 꺼져 있습니다. 제목과 쉬운 말 제안은 슬라이드 텍스트로 만들어지므로 항상 그 텍스트를 읽습니다."
+            "value" : "이렇게 하면 이미지가 무엇을 보여 주는지뿐 아니라 무엇을 위한 것인지 말할 수 있습니다. 모델은 이 Mac에서만 슬라이드를 읽으며, 어떤 것도 이 Mac 밖으로 나가지 않습니다. 직접 끄지 않으면 켜져 있습니다. 제목과 쉬운 말 제안은 슬라이드 텍스트로 만들어지므로 항상 그 텍스트를 읽습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini membantunya menyatakan tujuan sesuatu imej, bukan sekadar apa yang ditunjukkannya. Model membaca slaid pada Mac ini sahaja; tiada apa-apa yang meninggalkan Mac ini. Dimatikan melainkan anda menghidupkannya. Cadangan tajuk dan bahasa mudah sentiasa membaca teks slaid kerana ia dibuat daripadanya."
+            "value" : "Ini membantunya menyatakan tujuan sesuatu imej, bukan sekadar apa yang ditunjukkannya. Model membaca slaid pada Mac ini sahaja; tiada apa-apa yang meninggalkan Mac ini. Dihidupkan melainkan anda mematikannya. Cadangan tajuk dan bahasa mudah sentiasa membaca teks slaid kerana ia dibuat daripadanya."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Da kan den si hva et bilde er til, ikke bare hva det viser. Modellen leser lysbildet bare på denne Macen; ingenting forlater denne Macen. Av med mindre du slår det på. Forslag til titler og klarspråk leser alltid teksten på lysbildet, fordi de lages ut fra den."
+            "value" : "Da kan den si hva et bilde er til, ikke bare hva det viser. Modellen leser lysbildet bare på denne Macen; ingenting forlater denne Macen. På med mindre du slår det av. Forslag til titler og klarspråk leser alltid teksten på lysbildet, fordi de lages ut fra den."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zo kan het zeggen waarvoor een afbeelding dient, niet alleen wat erop staat. Het model leest de dia alleen op deze Mac; niets verlaat deze Mac. Uit, tenzij je het aanzet. Suggesties voor titels en eenvoudige taal lezen altijd de tekst van de dia, omdat ze daarop gebaseerd zijn."
+            "value" : "Zo kan het zeggen waarvoor een afbeelding dient, niet alleen wat erop staat. Het model leest de dia alleen op deze Mac; niets verlaat deze Mac. Aan, tenzij je het uitzet. Suggesties voor titels en eenvoudige taal lezen altijd de tekst van de dia, omdat ze daarop gebaseerd zijn."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dzięki temu może powiedzieć, do czego służy obraz, a nie tylko co pokazuje. Model czyta slajd tylko na tym Macu; nic nie opuszcza tego Maca. Wyłączone, dopóki tego nie włączysz. Sugestie tytułów i prostego języka zawsze czytają tekst slajdu, bo powstają na jego podstawie."
+            "value" : "Dzięki temu może powiedzieć, do czego służy obraz, a nie tylko co pokazuje. Model czyta slajd tylko na tym Macu; nic nie opuszcza tego Maca. Włączone, dopóki tego nie wyłączysz. Sugestie tytułów i prostego języka zawsze czytają tekst slajdu, bo powstają na jego podstawie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isso a ajuda a dizer para que serve uma imagem, e não só o que ela mostra. O modelo lê o slide apenas neste Mac; nada sai deste Mac. Desativado, a menos que você ative. As sugestões de títulos e de linguagem simples sempre leem o texto do slide, porque são criadas a partir dele."
+            "value" : "Isso a ajuda a dizer para que serve uma imagem, e não só o que ela mostra. O modelo lê o slide apenas neste Mac; nada sai deste Mac. Ativado, a menos que você desative. As sugestões de títulos e de linguagem simples sempre leem o texto do slide, porque são criadas a partir dele."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assim pode dizer para que serve uma imagem, e não apenas o que mostra. O modelo lê o diapositivo apenas neste Mac; nada sai deste Mac. Desativado, a menos que o ative. As sugestões de títulos e de linguagem simples leem sempre o texto do diapositivo, porque são feitas a partir dele."
+            "value" : "Assim pode dizer para que serve uma imagem, e não apenas o que mostra. O modelo lê o diapositivo apenas neste Mac; nada sai deste Mac. Ativado, a menos que o desative. As sugestões de títulos e de linguagem simples leem sempre o texto do diapositivo, porque são feitas a partir dele."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Astfel poate spune la ce folosește o imagine, nu doar ce arată. Modelul citește diapozitivul doar pe acest Mac; nimic nu părăsește acest Mac. Dezactivat dacă nu îl activezi. Sugestiile de titluri și de limbaj simplu citesc mereu textul diapozitivului, pentru că sunt create din el."
+            "value" : "Astfel poate spune la ce folosește o imagine, nu doar ce arată. Modelul citește diapozitivul doar pe acest Mac; nimic nu părăsește acest Mac. Activat dacă nu îl dezactivezi. Sugestiile de titluri și de limbaj simplu citesc mereu textul diapozitivului, pentru că sunt create din el."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Так модель может сказать, для чего нужно изображение, а не только что на нём. Модель читает слайд только на этом Mac; ничто не покидает этот Mac. Выключено, пока вы это не включите. Предложения заголовков и простого языка всегда читают текст слайда, потому что создаются из него."
+            "value" : "Так модель может сказать, для чего нужно изображение, а не только что на нём. Модель читает слайд только на этом Mac; ничто не покидает этот Mac. Включено, пока вы это не выключите. Предложения заголовков и простого языка всегда читают текст слайда, потому что создаются из него."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vďaka tomu môže povedať, na čo obrázok slúži, nielen čo ukazuje. Model číta snímku len na tomto Macu; nič tento Mac neopúšťa. Vypnuté, kým to nezapnete. Návrhy nadpisov a jednoduchšieho jazyka čítajú text snímky vždy, pretože z neho vychádzajú."
+            "value" : "Vďaka tomu môže povedať, na čo obrázok slúži, nielen čo ukazuje. Model číta snímku len na tomto Macu; nič tento Mac neopúšťa. Zapnuté, kým to nevypnete. Návrhy nadpisov a jednoduchšieho jazyka čítajú text snímky vždy, pretože z neho vychádzajú."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tako lahko pove, čemu slika služi, ne le, kaj prikazuje. Model prebere diapozitiv samo v tem Macu; nič ne zapusti tega Maca. Izklopljeno, dokler tega ne vklopite. Predlogi naslovov in preprostega jezika vedno preberejo besedilo diapozitiva, ker nastanejo iz njega."
+            "value" : "Tako lahko pove, čemu slika služi, ne le, kaj prikazuje. Model prebere diapozitiv samo v tem Macu; nič ne zapusti tega Maca. Vklopljeno, dokler tega ne izklopite. Predlogi naslovov in preprostega jezika vedno preberejo besedilo diapozitiva, ker nastanejo iz njega."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Det hjälper den att säga vad en bild är till för, inte bara vad den visar. Modellen läser bilden bara på den här Macen; inget lämnar den här Macen. Av om du inte slår på det. Förslag på rubriker och klarspråk läser alltid bildens text, eftersom de görs utifrån den."
+            "value" : "Det hjälper den att säga vad en bild är till för, inte bara vad den visar. Modellen läser bilden bara på den här Macen; inget lämnar den här Macen. På om du inte stänger av det. Förslag på rubriker och klarspråk läser alltid bildens text, eftersom de görs utifrån den."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ช่วยให้บอกได้ว่ารูปภาพมีไว้เพื่ออะไร ไม่ใช่แค่ว่ามีอะไรอยู่ในภาพ โมเดลอ่านสไลด์บน Mac เครื่องนี้เท่านั้น ไม่มีสิ่งใดออกจาก Mac เครื่องนี้ ปิดอยู่จนกว่าคุณจะเปิด คำแนะนำชื่อและภาษาที่เข้าใจง่ายจะอ่านข้อความของสไลด์เสมอ เพราะสร้างขึ้นจากข้อความนั้น"
+            "value" : "ช่วยให้บอกได้ว่ารูปภาพมีไว้เพื่ออะไร ไม่ใช่แค่ว่ามีอะไรอยู่ในภาพ โมเดลอ่านสไลด์บน Mac เครื่องนี้เท่านั้น ไม่มีสิ่งใดออกจาก Mac เครื่องนี้ เปิดอยู่จนกว่าคุณจะปิด คำแนะนำชื่อและภาษาที่เข้าใจง่ายจะอ่านข้อความของสไลด์เสมอ เพราะสร้างขึ้นจากข้อความนั้น"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Böylece bir görselin yalnızca neyi gösterdiğini değil, ne işe yaradığını da söyleyebilir. Model slaydı yalnızca bu Mac’te okur; hiçbir şey bu Mac’ten çıkmaz. Siz açmadıkça kapalıdır. Başlık ve sade dil önerileri slayt metninden üretildiği için her zaman bu metni okur."
+            "value" : "Böylece bir görselin yalnızca neyi gösterdiğini değil, ne işe yaradığını da söyleyebilir. Model slaydı yalnızca bu Mac’te okur; hiçbir şey bu Mac’ten çıkmaz. Siz kapatmadıkça açıktır. Başlık ve sade dil önerileri slayt metninden üretildiği için her zaman bu metni okur."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Так модель може сказати, для чого зображення, а не лише що на ньому. Модель читає слайд лише на цьому Mac; ніщо не залишає цей Mac. Вимкнено, доки ви це не ввімкнете. Пропозиції заголовків і простої мови завжди читають текст слайда, бо створюються з нього."
+            "value" : "Так модель може сказати, для чого зображення, а не лише що на ньому. Модель читає слайд лише на цьому Mac; ніщо не залишає цей Mac. Увімкнено, доки ви це не вимкнете. Пропозиції заголовків і простої мови завжди читають текст слайда, бо створюються з нього."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Điều này giúp nó cho biết hình ảnh dùng để làm gì, chứ không chỉ hình ảnh có gì. Mô hình chỉ đọc trang chiếu trên máy Mac này; không có gì rời khỏi máy Mac này. Tắt trừ khi bạn bật. Gợi ý tiêu đề và ngôn ngữ dễ hiểu luôn đọc văn bản của trang chiếu, vì chúng được tạo từ văn bản đó."
+            "value" : "Điều này giúp nó cho biết hình ảnh dùng để làm gì, chứ không chỉ hình ảnh có gì. Mô hình chỉ đọc trang chiếu trên máy Mac này; không có gì rời khỏi máy Mac này. Bật trừ khi bạn tắt. Gợi ý tiêu đề và ngôn ngữ dễ hiểu luôn đọc văn bản của trang chiếu, vì chúng được tạo từ văn bản đó."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "这有助于它说明图像的用途，而不只是图像中有什么。模型仅在这台 Mac 上读取幻灯片，任何内容都不会离开这台 Mac。除非你打开，否则此项保持关闭。标题建议和浅白语言建议始终会读取幻灯片文本，因为它们由这些文本生成。"
+            "value" : "这有助于它说明图像的用途，而不只是图像中有什么。模型仅在这台 Mac 上读取幻灯片，任何内容都不会离开这台 Mac。除非你关闭，否则此项保持打开。标题建议和浅白语言建议始终会读取幻灯片文本，因为它们由这些文本生成。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "這有助於說明圖片的用途，而不只是圖片中有什麼。模型只會在這部 Mac 上讀取投影片，任何內容都不會離開這部 Mac。除非你開啟，否則保持關閉。標題建議和淺白語言建議一律會讀取投影片文字，因為它們由這些文字產生。"
+            "value" : "這有助於說明圖片的用途，而不只是圖片中有什麼。模型只會在這部 Mac 上讀取投影片，任何內容都不會離開這部 Mac。除非你關閉，否則保持開啟。標題建議和淺白語言建議一律會讀取投影片文字，因為它們由這些文字產生。"
           }
         }
       }

@@ -80,6 +80,9 @@ enum AutomaticPipeline {
         }
         var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: commentDate())
+        // No one reviews this copy before it is saved, so suggested alt text and
+        // titles go into slide comments, never into the file as if checked.
+        options.suggestAsComments = true
 
         // 3. Check, then suggest titles and alt text (all unreviewed). Where
         // Natural Language finds slides clearly in one language, check again

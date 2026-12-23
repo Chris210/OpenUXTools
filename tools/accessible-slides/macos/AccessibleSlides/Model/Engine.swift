@@ -230,6 +230,10 @@ struct RunOptions: Codable {
     var commentDate: String?
     /// Language detected from each slide's text (Natural Language), by slide number.
     var languageHints: [String: String]? = nil
+    /// True for the windowless run (Shortcuts, Siri, Quick Actions), where no one
+    /// checks the copy before it is saved. The engine then leaves unchecked alt
+    /// text and slide titles as comments on their slides instead of writing them.
+    var suggestAsComments: Bool? = nil
 }
 
 struct ApplyCounts: Codable, Hashable {

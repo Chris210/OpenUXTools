@@ -39,6 +39,13 @@ export interface RunOptions {
    * for text with no language where nothing in the deck says which it is.
    */
   languageHints?: Record<string, string>;
+  /**
+   * True when no one will check the copy before it is saved (the Shortcuts,
+   * Siri and Quick Action route). Alt text and slide titles that nobody has
+   * checked are then left as comments on their slides, never written into
+   * the file, so a screen reader never reads an unchecked guess as fact.
+   */
+  suggestAsComments?: boolean;
 }
 
 export type Severity = 'fail' | 'review' | 'suggestion';

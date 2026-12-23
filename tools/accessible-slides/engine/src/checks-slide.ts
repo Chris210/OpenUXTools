@@ -11,9 +11,10 @@ import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillO
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
+import type { AltTextDecision } from './context.ts';
 import { shapeBox } from './geometry.ts';
 import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
-import { isAddedSlide, isReviewSlide } from './review-notes.ts';
+import { addSlideComment, isAddedSlide, isReviewSlide } from './review-notes.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -228,13 +229,21 @@ export function checkTitles(ctx: Context): void {
     // person checked is kept as they wrote it.
     if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
     else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
+    // With no one to check it (Shortcuts), an unchecked title is suggested
+    // in a comment and the slide is listed, not changed.
+    const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
     const fix = ctx.report('slide-titles', slide.number, {
       count: 1,
       severity: 'fail',
       detail: `${problem} Suggested title: “${text}”.`,
       suggestion: text,
       reviewed: decision?.reviewed ?? false,
+      ...(commentOnly ? { canFix: false } : {}),
     });
+    if (commentOnly && ctx.mode === 'apply' && ctx.enabled('slide-titles') && !ctx.options.excluded?.includes(`slide-titles:${slide.number}`)) {
+      addSlideComment(ctx.pkg, slide, `${problem} Suggested title, not yet checked: “${text}”. If it fits, add it as the slide’s title. Screen readers use slide titles to move between slides.`, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
+      ctx.pkg.touch(slide.path);
+    }
     if (!fix) continue;
     if (shape) {
       const body = kid(shape.el, NS.p, 'txBody');
@@ -501,7 +510,11 @@ export function checkAltText(ctx: Context): void {
       if (notes.length) ctx.report('alt-text', slide.number, { count: notes.length, severity: 'review', canFix: false, detail: notes.join(' ') });
       continue;
     }
-    const decisions = missing.map((i) => ctx.options.altText?.[i.key]);
+    // With no one to check them (Shortcuts), unchecked suggestions go in a
+    // comment on the slide instead of the image's alt text.
+    const commentOnly = !!ctx.options.suggestAsComments;
+    const usable = (d: AltTextDecision | undefined) => !!d && (!commentOnly || d.reviewed);
+    const decisions = missing.map((i) => { const d = ctx.options.altText?.[i.key]; return usable(d) ? d : undefined; });
     const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
     const allReviewed = decisions.every((d) => d?.reviewed);
     const fix = ctx.report('alt-text', slide.number, {
@@ -516,9 +529,17 @@ export function checkAltText(ctx: Context): void {
       canFix: answered.length > 0,
       reviewed: allReviewed && answered.length === missing.length,
     });
+    if (commentOnly && ctx.mode === 'apply' && ctx.enabled('alt-text') && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
+      const unchecked = missing.filter((i) => { const d = ctx.options.altText?.[i.key]; return d && !d.reviewed && !d.decorative && d.text.trim(); });
+      for (const image of unchecked) {
+        const text = ctx.options.altText![image.key]!.text.trim();
+        addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
+      }
+      if (unchecked.length) ctx.pkg.touch(slide.path);
+    }
     if (!fix) continue;
     for (const { info: image, shape } of found) {
-      const decision = ctx.options.altText?.[image.key];
+      const decision = decisions[missing.indexOf(image)];
       if (!decision || !shape.cNvPr) continue;
       if (decision.decorative) {
         shape.cNvPr.setAttribute('descr', '');
