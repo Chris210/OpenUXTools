@@ -47,7 +47,9 @@ private struct AutomaticUploadView: View {
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
-            Callout(text: String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
+            Callout(text: AutomaticChoices.leavesSuggestionsAsComments
+                    ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
+                    : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
     }
 }
@@ -153,7 +155,10 @@ private struct AutomaticReadyView: View {
         if suggestionCount > 0 { sentences.append(String(localized: "Suggested alt text and titles not yet checked: \(suggestionCount).")) }
         if otherReviewCount > 0 { sentences.append(String(localized: "Other items to check: \(otherReviewCount).")) }
         if suggestionCount > 0 {
-            sentences.append(String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
+            // Says what Settings › Automatic chose to do with them.
+            sentences.append(AutomaticChoices.leavesSuggestionsAsComments
+                ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
+                : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
         } else {
             sentences.append(String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
         }

@@ -646,8 +646,9 @@ final class AppModel {
 
     var options: RunOptions {
         var effective = enabled
-        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = check.automatic } }
-        return RunOptions(
+        // Settings › Automatic decides which changes Automatic makes.
+        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = AutomaticChoices.isOn(check) } }
+        var options = RunOptions(
             enabled: effective,
             settings: settings,
             excluded: Array(excluded),
@@ -657,6 +658,10 @@ final class AppModel {
             commentDate: Self.commentDate(),
             languageHints: languageHints.isEmpty ? nil : languageHints
         )
+        // Settings › Automatic can leave unchecked alt text and titles as
+        // slide comments instead of writing them into the file (the default).
+        if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
+        return options
     }
 
     /// Checks the deck. When Natural Language finds slides clearly in one

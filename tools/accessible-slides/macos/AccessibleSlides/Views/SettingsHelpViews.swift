@@ -53,20 +53,110 @@ enum SlideBackground: String, CaseIterable, Identifiable {
 /// in the screens they affect).
 struct SettingsView: View {
     var body: some View {
+        // Tabs in the order people are most likely to change them (Chris,
+        // 23 December 2026): what Automatic does, then how copies are saved,
+        // Apple Intelligence, saved profiles, and the app itself.
         TabView {
-            GeneralSettingsPane()
-                .tabItem { Label("General", systemImage: "gearshape") }
+            AutomaticSettingsPane()
+                .tabItem { Label("Automatic", systemImage: "wand.and.stars") }
+            SavingSettingsPane()
+                .tabItem { Label("Saving", systemImage: "square.and.arrow.down") }
             IntelligenceSettingsPane()
                 .tabItem { Label("Apple Intelligence", systemImage: "sparkles") }
             ProfilesSettingsPane()
                 .tabItem { Label("Profiles", systemImage: "slider.horizontal.3") }
+            GeneralSettingsPane()
+                .tabItem { Label("General", systemImage: "gearshape") }
         }
         // Every switch in Settings, saved profiles included, squashes when pressed.
         .toggleStyle(.squashSwitch())
-        .frame(width: 520)
+        .frame(width: 560)
     }
 }
 
+/// What Automatic mode does. The defaults are the app's own choices.
+/// Font, minimum size and background colour are the same settings as on
+/// Choose fixes, so the two places always agree.
+private struct AutomaticSettingsPane: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
+    /// Bumped on each change, so the switches redraw from UserDefaults.
+    @State private var version = 0
+
+    var body: some View {
+        @Bindable var model = model
+        Form {
+            Section {
+                Picker("Unchecked alt text and titles", selection: $unchecked) {
+                    Text("Write them into the file").tag("write")
+                    Text("Leave them as comments on their slides").tag("comments")
+                }
+                Text("Shortcuts, Siri and Quick Actions always leave them as comments, because no one checks those copies.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Section("Text and background") {
+                Picker("Font", selection: $model.settings.font) {
+                    ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
+                }
+                Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
+                BackgroundColourControl()
+                Text("Review Each Change uses the same font, size and background colour.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                ForEach(model.catalogue?.checks ?? []) { check in
+                    Toggle(check.displayTitle, isOn: Binding(
+                        get: { _ = version; return AutomaticChoices.isOn(check) },
+                        set: { AutomaticChoices.set(check, on: $0); version += 1 }
+                    ))
+                }
+            } header: {
+                Text("Changes Automatic makes")
+            } footer: {
+                Text("Changes that are off at first add a slide or change brand colours, so they wait for your choice.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                Button("Restore Automatic Defaults") {
+                    AutomaticChoices.restoreDefaults()
+                    unchecked = "write"
+                    version += 1
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .frame(height: 560)
+    }
+}
+
+/// How copies are saved.
+private struct SavingSettingsPane: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Form {
+            Section {
+                Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
+                    ForEach(ExportFormat.allCases) { Text($0.label).tag($0) }
+                }
+                Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
+                Text(LibreOfficeLink.text(OfficeConverter.isAvailable
+                     ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
+                     : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The app itself: its text size and menus, and restoring every default.
 private struct GeneralSettingsPane: View {
     @Environment(AppModel.self) private var model
     @AppStorage("textScale") private var textScale = 1.0
@@ -77,7 +167,6 @@ private struct GeneralSettingsPane: View {
     @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
 
     var body: some View {
-        @Bindable var model = model
         Form {
             Section("Text in this app") {
                 // macOS gives other apps no text size to follow, so the app
@@ -91,17 +180,6 @@ private struct GeneralSettingsPane: View {
                 }
                 .accessibilityValue("\(Int(textScale * 100)) percent")
             }
-            Section("Export") {
-                Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
-                    ForEach(ExportFormat.allCases) { Text($0.label).tag($0) }
-                }
-                Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
-                Text(LibreOfficeLink.text(OfficeConverter.isAvailable
-                     ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
-                     : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
             // Off by default, as macOS 27 hides most menu icons (Chris's
             // choice, 16 December 2026). On: every item in each of the app's
             // menu groups shows an icon.
@@ -113,6 +191,7 @@ private struct GeneralSettingsPane: View {
                     model.settings = .defaults
                     model.defaultExportFormat = .pptx
                     model.includeReportByDefault = false
+                    AutomaticChoices.restoreDefaults()
                     textScale = 1
                     useAppleIntelligence = false
                     suggestPlainEnglish = false
@@ -120,7 +199,7 @@ private struct GeneralSettingsPane: View {
                     readSlideText = true
                     showMenuIcons = false
                 }
-                Text("Also restores the font, sizes and background colour set on Choose fixes.")
+                Text("Restores every setting in every tab, including the font, sizes and background colour on Choose fixes.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -239,8 +318,8 @@ struct HelpTopic: Identifiable {
     @MainActor static var all: [HelpTopic] {
         [
             HelpTopic(id: "what", title: String(localized: "What this app does"), text: String(localized: "EverySlide checks a PowerPoint deck against WCAG 2.2 AA and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
-            HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes every change it can and takes you straight to saving. Suggested alt text and titles are written into the copy, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice.")),
-            HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles suggested by the app may be wrong, and nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
+            HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes the changes chosen in Settings › Automatic and takes you straight to saving. Suggested alt text and titles are written into the copy unless you choose there to leave them as comments, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice.")),
+            HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles suggested by the app may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
             HelpTopic(id: "formats", title: String(localized: "Keynote and OpenDocument"), text: String(localized: "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it.")),
             HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Soft background, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),
             HelpTopic(id: "bullets", title: String(localized: "Bullet points and reward symbols"), text: String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them.")),
