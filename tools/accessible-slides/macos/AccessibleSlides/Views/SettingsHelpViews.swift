@@ -303,7 +303,7 @@ struct HelpView: View {
 
     var body: some View {
         let topics = HelpTopic.all.filter { $0.matches(query) }
-        let sources = (model.catalogue?.sources ?? []).filter { query.isEmpty || HelpTopic(id: $0.id, title: "", text: $0.reference).matches(query) }
+        let sources = (model.catalogue?.sources ?? []).filter { query.isEmpty || HelpTopic(id: $0.id, title: "", text: String($0.reference.characters)).matches(query) }
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: OUX.space5) {

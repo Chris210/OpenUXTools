@@ -143,11 +143,6 @@ private struct SettingRow: View {
         switch check.id {
         case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report.")
         case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words or more than \(model.settings.busySlideObjects) objects (text boxes, pictures, charts, tables) so you can decide where to split them.")
-        case "soft-background":
-            // The slide background colour is chosen here, beside the change
-            // that softens white backgrounds (one place for backgrounds).
-            BackgroundColourControl()
-                .padding(.top, OUX.space2)
         case "long-sentences": String(localized: "Lists sentences of more than \(model.settings.longSentenceWords) words so you can split them. Wording is never changed automatically.")
         default: check.displayDescription
         }
@@ -180,6 +175,11 @@ private struct SettingRow: View {
             }
             .ouxFont(.body)
             .padding(.top, OUX.space2)
+        case "soft-background":
+            // The slide background colour is chosen here, beside the change
+            // that softens white backgrounds (one place for backgrounds).
+            BackgroundColourControl()
+                .padding(.top, OUX.space2)
         case "long-sentences":
             Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: 12...40, step: 1)
                 .ouxFont(.body)
