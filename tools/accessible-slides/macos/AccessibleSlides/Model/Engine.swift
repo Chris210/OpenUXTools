@@ -111,6 +111,17 @@ struct EngineSettings: Codable, Equatable {
         backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
     }
 
+    /// The same settings, with each number inside the range its control
+    /// allows. A profile file can hold anything.
+    var withinLimits: EngineSettings {
+        var value = self
+        value.minimumPointSize = min(max(minimumPointSize, 18), 40)
+        value.busySlideWords = min(max(busySlideWords, 20), 150)
+        value.busySlideObjects = min(max(busySlideObjects, 3), 20)
+        value.longSentenceWords = min(max(longSentenceWords, 12), 40)
+        return value
+    }
+
     static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, busySlideObjects: 6, longSentenceWords: 20)
 }
 
@@ -305,6 +316,11 @@ actor Engine {
     private var context: JSContext?
     private var bridge: JSValue?
 
+    /// What JavaScript last threw outside the engine's own error handling,
+    /// such as running out of memory.
+    private final class Thrown { var message: String? }
+    private let thrown = Thrown()
+
     private func load() throws -> JSValue {
         if let bridge { return bridge }
         guard let url = Bundle.main.url(forResource: "engine", withExtension: "js"),
@@ -315,12 +331,11 @@ actor Engine {
         guard let context = JSContext() else {
             throw EngineError(code: "internal", message: "JavaScriptCore could not start.")
         }
-        var loadError: String?
-        context.exceptionHandler = { _, exception in
-            loadError = exception?.toString()
+        context.exceptionHandler = { [thrown] _, exception in
+            thrown.message = exception?.toString()
         }
         _ = context.evaluateScript(source, withSourceURL: url)
-        if let loadError { throw EngineError(code: "internal", message: "The engine failed to load: \(loadError)") }
+        if let loadError = thrown.message { throw EngineError(code: "internal", message: "The engine failed to load: \(loadError)") }
         guard let bridge = context.objectForKeyedSubscript("AccessibleSlidesEngine")?.objectForKeyedSubscript("bridge"),
               !bridge.isUndefined
         else {
@@ -339,7 +354,12 @@ actor Engine {
 
     private func call<T: Decodable>(_ method: String, _ arguments: [Any], as type: T.Type) throws -> T {
         let bridge = try load()
-        guard let output = bridge.invokeMethod(method, withArguments: arguments)?.toString(),
+        thrown.message = nil
+        let returned = bridge.invokeMethod(method, withArguments: arguments)
+        // Without this the text "undefined" would be read as the answer, and
+        // the person told that the data is not in the correct format.
+        if let message = thrown.message { throw EngineError(code: "internal", message: "The engine failed: \(message)") }
+        guard let output = returned?.toString(),
               let data = output.data(using: .utf8)
         else {
             throw EngineError(code: "internal", message: "The engine returned nothing.")

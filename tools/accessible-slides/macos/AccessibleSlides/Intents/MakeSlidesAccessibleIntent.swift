@@ -49,7 +49,7 @@ struct MakeSlidesAccessibleIntent: AppIntent {
         } else {
             let folder = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesShortcut-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            source = folder.appendingPathComponent(presentation.filename)
+            source = folder.appendingPathComponent((presentation.filename as NSString).lastPathComponent)
             try presentation.data.write(to: source, options: .atomic)
         }
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }

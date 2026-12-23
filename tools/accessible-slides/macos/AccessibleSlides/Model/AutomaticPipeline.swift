@@ -124,7 +124,10 @@ enum AutomaticPipeline {
             let detail = String(localized: "The fixed file was empty.")
             throw Failure(message: String(localized: "The accessible copy could not be saved: \(detail)"))
         }
-        let destination = AppModel.unusedURL(url.deletingLastPathComponent().appendingPathComponent(outputName))
+        // Chosen just before the file is written: the same shortcut may be
+        // running on another file whose copy has the same name.
+        func destination() -> URL { AppModel.unusedURL(url.deletingLastPathComponent().appendingPathComponent(outputName)) }
+        let saved: URL
         if format.needsKeynote || format.needsLibreOffice {
             let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
@@ -134,11 +137,13 @@ enum AutomaticPipeline {
             let converted = format.needsKeynote
                 ? try await KeynoteConverter.convertToKeynote(pptx)
                 : try await OfficeConverter.convert(pptx, to: format)
-            try FileManager.default.moveItem(at: converted, to: destination)
+            saved = destination()
+            try FileManager.default.moveItem(at: converted, to: saved)
         } else {
-            try fixed.write(to: destination, options: .atomic)
+            saved = destination()
+            try fixed.write(to: saved, options: .atomic)
         }
-        return Output(file: destination, changes: result.counts.changesApplied, needsReview: result.counts.needsReview)
+        return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview)
     }
 
     private static func commentDate() -> String {

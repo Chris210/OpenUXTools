@@ -134,5 +134,16 @@ check(DocumentReading.slideTitle(ReadDocument(title: "Mechanical Design"), pageT
 check(DocumentReading.slideTitle(ReadDocument(title: "Gear trains"), pageText: ""), "Gear trains",
       "a scanned page with no text of its own keeps Vision's title")
 
+// MARK: Quotation marks round a suggestion
+
+for (raw, wanted) in [
+    ("“A red bus”", "A red bus"), ("\"A red bus\"", "A red bus"), ("'“A red bus”'", "A red bus"),
+    ("A sign saying “Stop”", "A sign saying “Stop”"), ("“Stop” and “Go” signs", "“Stop” and “Go” signs"),
+    ("“Stop” and “Go”", "“Stop” and “Go”"), ("Work by students’", "Work by students’"),
+    ("‘It’s raining’", "It’s raining"), ("”", "”"), ("", ""),
+] {
+    check(DocumentReading.withoutSurroundingQuotes(raw), wanted, "quotation marks in \(raw)")
+}
+
 print(failures == 0 ? "All \(count) checks passed." : "\(failures) of \(count) checks failed.")
 exit(failures == 0 ? 0 : 1)

@@ -407,6 +407,8 @@ private struct AltTextEditor: View {
                 Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
                     .toggleStyle(.squashCheckbox)
+                    // A different answer, so the old tick no longer covers it.
+                    .onChange(of: decision.wrappedValue.decorative) { _, _ in model.altText[image.key]?.reviewed = false }
                 HStack {
                     // The Checked control says the state, so there is no second
                     // "Needs review" or "Done" badge beside it (say it once).
@@ -821,11 +823,26 @@ struct ReportSheet: View {
 private struct ReportWebView: NSViewRepresentable {
     let html: String
 
+    /// The report's links (its sources) open in the web browser. In the sheet
+    /// they would replace the report, with no way back.
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            guard action.navigationType == .linkActivated, let url = action.request.url, ["http", "https"].contains(url.scheme) else {
+                return decisionHandler(.allow)
+            }
+            NSWorkspace.shared.open(url)
+            decisionHandler(.cancel)
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
         configuration.defaultWebpagePreferences.allowsContentJavaScript = false
         let view = WKWebView(frame: .zero, configuration: configuration)
+        view.navigationDelegate = context.coordinator
         view.loadHTMLString(html, baseURL: nil)
         return view
     }
@@ -873,10 +890,9 @@ struct SavedSheet: View {
                     .accessibilityLabel(Text("Open the accessible copy"))
                 Button("Done") {
                     dismiss()
-                    model.saved = nil
                     // Once the copy is saved, go back to the start page, ready
                     // for the next deck, in both Automatic and Review Each Change.
-                    model.closeFile()
+                    model.finishSaved(saved)
                 }
                 .accessibilityIdentifier("saved-done")
                 .buttonStyle(.borderedProminent)

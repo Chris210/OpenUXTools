@@ -152,10 +152,7 @@ enum AltTextSuggester {
         for prefix in ["Alt text:", "Alt-text:", "Alternative text:"] where text.lowercased().hasPrefix(prefix.lowercased()) {
             text = String(text.dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
         }
-        let quotes: Set<Character> = ["\"", "“", "”", "'", "‘", "’"]
-        while let first = text.first, quotes.contains(first) { text.removeFirst() }
-        while let last = text.last, quotes.contains(last) { text.removeLast() }
-        text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        text = DocumentReading.withoutSurroundingQuotes(text).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         if text.count > 250 { text = String(text.prefix(249)) + "…" }
         return text
@@ -174,7 +171,8 @@ enum AltTextSuggester {
             .filter { !$0.text.isEmpty }
         func number(_ s: String) -> Double? {
             let cleaned = s.replacingOccurrences(of: ",", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "%£$€ "))
-            return Double(cleaned)
+            // "inf" and "nan" are numbers to Double, but not on a chart.
+            return Double(cleaned).flatMap { $0.isFinite ? $0 : nil }
         }
         let numbers = words.filter { number($0.text) != nil }
         let labels = words.filter { number($0.text) == nil }
@@ -194,7 +192,7 @@ enum AltTextSuggester {
             parts.append("showing " + names.dropLast().joined(separator: ", ") + " and " + names.last!)
         }
         if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
-            let format: (Double) -> String = { $0.rounded() == $0 ? String(Int($0)) : String($0) }
+            let format: (Double) -> String = { Int(exactly: $0).map(String.init) ?? String($0) }
             parts.append("with values from \(format(low)) to \(format(high))")
         }
         return parts.joined(separator: ", ") + "."

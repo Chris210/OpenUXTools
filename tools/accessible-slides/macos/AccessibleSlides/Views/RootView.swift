@@ -133,6 +133,21 @@ struct RootView: View {
                 ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
                 : "Review Each Change lets you check each change before you export. Your file stays open and the original is not changed.")
         }
+        // A file that could not be opened while another one is open. The start
+        // page says the same thing itself when no file is open.
+        .alert("This file can’t be opened", isPresented: Binding(get: { model.openProblem != nil }, set: { if !$0 { model.openProblem = nil } }), presenting: model.openProblem) { problem in
+            Button("OK", role: .cancel) {}
+            if let pdf = problem.pdf, OfficeConverter.isAvailable {
+                Button("Convert PDF Anyway") { model.convertPDF(pdf) }
+            }
+        } message: { problem in
+            // The warning always goes with the button.
+            if problem.pdf != nil, OfficeConverter.isAvailable {
+                Text(verbatim: problem.message + "\n\n" + String(localized: "Converting a PDF is unreliable. LibreOffice has to guess the slides from the PDF, so slide titles will be missing, text may become separate loose boxes, the reading order may be wrong and the layout may change. Check every slide carefully before you share the copy."))
+            } else {
+                Text(verbatim: problem.message)
+            }
+        }
         .sheet(item: $model.saved) { saved in
             SavedSheet(saved: saved)
         }
