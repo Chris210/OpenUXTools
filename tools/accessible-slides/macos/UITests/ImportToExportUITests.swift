@@ -60,13 +60,16 @@ struct ImportToExportUITests {
     }
 
     /// Waits until the pinned primary button is the one for the expected
-    /// step and can be pressed, then presses it.
-    private func pressNext(in app: XCUIApplication, expecting label: String, _ comment: Comment) {
+    /// step and can be pressed, then presses it. Several labels are allowed
+    /// where the wording differs between builds (for example with and
+    /// without an ellipsis when the step opens a dialog).
+    private func pressNext(in app: XCUIApplication, expecting labels: [String], _ comment: Comment) {
         let next = app.buttons["step-next"].firstMatch
         #expect(next.waitForExistence(timeout: Self.workTimeout), comment)
-        #expect(next.wait(for: \.label, toEqual: label, timeout: Self.workTimeout), comment)
-        #expect(next.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), comment)
-        next.click()
+        let labelled = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label IN %@", labels)).firstMatch
+        #expect(labelled.waitForExistence(timeout: Self.workTimeout), comment)
+        #expect(labelled.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), comment)
+        labelled.click()
     }
 
     /// The saved copy is a real PowerPoint package (a ZIP file) and the
@@ -89,11 +92,11 @@ struct ImportToExportUITests {
         defer { app.terminate() }
 
         // Import: the deck is checked, then the app moves on to Choose fixes.
-        pressNext(in: app, expecting: "Preview Changes", "Choose fixes did not appear after the deck was checked.")
+        pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
         // Preview: the fixed copy is made on the way in.
-        pressNext(in: app, expecting: "Continue to Export", "Preview did not finish.")
+        pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
         // Export: the folder comes from the test, not the folder picker.
-        pressNext(in: app, expecting: "Export Accessible Copy", "Export was not ready.")
+        pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
 
         let heading = app.staticTexts["saved-heading"].firstMatch
         #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
@@ -116,7 +119,19 @@ struct ImportToExportUITests {
 
         // Automatic checks, writes titles and alt text, and fixes the deck,
         // then offers to save.
-        pressNext(in: app, expecting: "Save Accessible Copy", "Automatic did not reach the ready screen.")
+        // Builds that suggest unchecked answers as comments name the save
+        // button "save-without-checking"; earlier builds use the pinned
+        // primary button.
+        let saveWithoutChecking = app.buttons["save-without-checking"].firstMatch
+        let primarySave = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Save Accessible Copy'")).firstMatch
+        let deadline = Date().addingTimeInterval(Self.workTimeout)
+        while !saveWithoutChecking.exists && !primarySave.exists && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        let save = saveWithoutChecking.exists ? saveWithoutChecking : primarySave
+        #expect(save.exists, "Automatic did not reach the ready screen.")
+        #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
+        save.click()
 
         let heading = app.staticTexts["saved-heading"].firstMatch
         #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
