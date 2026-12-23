@@ -182,6 +182,16 @@ final class AppModel {
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
+    /// Alt text suggestions for Review Each Change, written in the background
+    /// so Choose Fixes can be used meanwhile. Making the copy waits for them
+    /// (see `finishAltTextSuggestions`), so the preview always has them and
+    /// the saved file matches the preview.
+    private var altTextTask: Task<Void, Never>?
+    /// How many of the images that need alt text have a suggestion so far,
+    /// while `altTextTask` runs; nil otherwise. The first run after a macOS
+    /// update can take a minute while the Mac prepares text recognition, so
+    /// the wait is shown rather than left as a greyed-out button.
+    var altTextProgress: (done: Int, total: Int)?
 
     // MARK: Export choices
 
@@ -607,6 +617,7 @@ final class AppModel {
         titles = [:]
         suggestionTask?.cancel()
         suggestionTask = nil
+        stopAltTextSuggestions()
         languageHints = [:]
         plainEnglish = []
         saved = nil
@@ -794,7 +805,7 @@ final class AppModel {
             furthestStep = .chooseFixes
             announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
             addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
-            await loadImages(suggest: true)
+            startAltTextSuggestions()
         } catch {
             guard generation == fileGeneration else { return }
             fail(error.localizedDescription)
@@ -805,13 +816,42 @@ final class AppModel {
         Set(result.items.map(\.checkId)).count
     }
 
+    /// Starts the thumbnails and alt text suggestions in the background, so
+    /// the Choose Fixes screen is ready (and not busy) at once.
+    private func startAltTextSuggestions() {
+        stopAltTextSuggestions()
+        let generation = fileGeneration
+        altTextTask = Task {
+            await loadImages(suggest: true, showProgress: true)
+            // A newer file or mode has its own task and progress.
+            guard generation == fileGeneration else { return }
+            altTextProgress = nil
+            altTextTask = nil
+        }
+    }
+
+    private func stopAltTextSuggestions() {
+        altTextTask?.cancel()
+        altTextTask = nil
+        altTextProgress = nil
+    }
+
+    /// Waits for alt text suggestions still being written, so a copy is
+    /// never made without them and then made again, differently, on export.
+    private func finishAltTextSuggestions() async {
+        await altTextTask?.value
+    }
+
     /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
-    func loadImages(suggest: Bool) async {
+    func loadImages(suggest: Bool, showProgress: Bool = false) async {
         guard let fileData, let analysis else { return }
         let generation = fileGeneration
         let paths = analysis.images.compactMap(\.mediaPath)
         let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
         let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
+        let toSuggest = suggest ? analysis.images.filter { $0.needsAltText && altText[$0.key] == nil }.count : 0
+        var suggested = 0
+        if showProgress, toSuggest > 0 { altTextProgress = (0, toSuggest) }
         for image in analysis.images {
             guard generation == fileGeneration else { return }
             if case .working(step: 3, detail: _) = automaticStage {
@@ -824,6 +864,8 @@ final class AppModel {
             let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
             guard generation == fileGeneration else { return }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
+            suggested += 1
+            if showProgress { altTextProgress = (min(suggested, toSuggest), toSuggest) }
         }
     }
 
@@ -863,8 +905,11 @@ final class AppModel {
         defer { endBusy() }
         previewRequest += 1
         let request = previewRequest
-        let fingerprint = buildFingerprint
         let generation = fileGeneration
+        await finishAltTextSuggestions()
+        guard request == previewRequest, generation == fileGeneration else { return false }
+        // Taken after the suggestions, which are part of the choices.
+        let fingerprint = buildFingerprint
         do {
             let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, convertedFrom: convertedFromPDF ? "pdf" : nil, progress: progressHandler())
             // Only the newest request for the file still open may change the
@@ -1273,6 +1318,7 @@ final class AppModel {
         fileGeneration += 1
         suggestionTask?.cancel()
         suggestionTask = nil
+        stopAltTextSuggestions()
         if newMode == .pro {
             automaticActive = false
             preview = nil
