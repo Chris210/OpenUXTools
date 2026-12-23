@@ -17,14 +17,14 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, parseXml, path, remove, serializeXml } from './xml.ts';
 import type { Document, Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, paragraphText, shapes, textBodies } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
 import type { Package, ShapeInfo, Slide } from './pptx.ts';
 import { levelChain, runStyle } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLineSpacing } from './edit.ts';
 import { animatesParagraphs, moveParagraphAnimations } from './animations.ts';
 import { setShapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
-import { nextFreePath, relative } from './review-notes.ts';
+import { nextFreePath, relative, removeCommentLink } from './review-notes.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -233,6 +233,7 @@ export function insertContinuations(pkg: Package, plans: SplitPlan[], titleLangu
       for (const paragraph of kids(body, NS.a, 'p')) remove(paragraph);
       const moved = plan.pages[page]!.map((paragraph) => body.appendChild(doc.importNode(paragraph, true)) as Element);
       continueNumbers(plan, page, moved, presDoc);
+      removeCommentLink(doc); // comments stay with the slide itself
       if (plan.timings) setTiming(doc, plan.timings[page]!);
       setShapeBox(shape, { ...plan.box, cy: Math.max(plan.box.cy, plan.heights[page]!) });
       markContinued(doc, page + 1, total, titleLanguage);
@@ -284,8 +285,7 @@ function addSlideAfter(pkg: Package, presDoc: Document, list: Element, after: El
     pkg.putXml(`ppt/slides/_rels/${slidePath.slice('ppt/slides/'.length)}.rels`, rels);
   }
   const rid = pkg.addRelationship('ppt/presentation.xml', `${REL}/slide`, relative('ppt', slidePath));
-  const ids = kids(list, NS.p, 'sldId');
-  const id = ids.reduce((max, el) => Math.max(max, Number(el.getAttribute('id') ?? 255)), 255) + 1;
+  const id = nextSlideId(list);
   const sldId = presDoc.createElementNS(NS.p, 'p:sldId');
   sldId.setAttribute('id', String(id));
   sldId.setAttributeNS(NS.r, 'r:id', rid);

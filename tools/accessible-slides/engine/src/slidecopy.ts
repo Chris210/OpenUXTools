@@ -4,9 +4,9 @@
 // parts that only the other slides used (their pictures, notes, charts) are
 // left out so the copy stays small and is fast to write.
 
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import type { Zippable } from 'fflate';
-import { NS, kids, parseXml, path, remove, serializeXml } from './xml.ts';
+import { NS, kids, parseXml, path, remove, serializeXml, xmlText } from './xml.ts';
 import { levelChain } from './style.ts';
 import { ensureRunProps, setLatinFont } from './edit.ts';
 import { kid, desc } from './xml.ts';
@@ -21,7 +21,7 @@ const dirOf = (part: string) => part.slice(0, Math.max(0, part.lastIndexOf('/'))
 function relationships(files: Record<string, Uint8Array>, part: string): { id: string; type: string; target: string; external: boolean }[] {
   const rels = files[relsPathOf(part)];
   if (!rels) return [];
-  const doc = parseXml(strFromU8(rels));
+  const doc = parseXml(xmlText(rels));
   return kids(doc.documentElement!).map((el) => {
     const external = el.getAttribute('TargetMode') === 'External';
     const target = el.getAttribute('Target') ?? '';
@@ -47,7 +47,7 @@ function dropPlayableMedia(files: Record<string, Uint8Array>, part: string, slid
     if (el.localName === 'timing' || el.localName === 'transition' || inside.length) remove(el);
   }
   const relsPath = relsPathOf(part);
-  const relsDoc = parseXml(strFromU8(files[relsPath]!));
+  const relsDoc = parseXml(xmlText(files[relsPath]!));
   for (const el of kids(relsDoc.documentElement!)) if (ids.has(el.getAttribute('Id') ?? '')) remove(el);
   files[relsPath] = strToU8(serializeXml(relsDoc));
 }
@@ -57,7 +57,7 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
   const presPath = 'ppt/presentation.xml';
   const presBytes = files[presPath];
   if (!presBytes) throw new Error('This file is not a PowerPoint (.pptx) presentation.');
-  const pres = parseXml(strFromU8(presBytes));
+  const pres = parseXml(xmlText(presBytes));
   const root = pres.documentElement!;
   const list = path(root, NS.p, 'sldIdLst');
   if (!list) return bytes;
@@ -75,7 +75,7 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
   if (selected && files[selected.target]) {
     const related = (part: string | null, type: string) => part ?
       relationships(files, part).find(r => !r.external && r.type.endsWith('/' + type))?.target ?? null : null;
-    const read = (part: string | null) => part && files[part] ? parseXml(strFromU8(files[part]!)) : null;
+    const read = (part: string | null) => part && files[part] ? parseXml(xmlText(files[part]!)) : null;
     const layoutPath = related(selected.target, 'slideLayout');
     const masterPath = related(layoutPath, 'slideMaster');
     const slide: Slide = { number, path: selected.target, doc: read(selected.target)!, rels: relationships(files, selected.target),
@@ -119,7 +119,7 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
 
   // Drop the other slides' relationships from the presentation.
   const presRelsPath = relsPathOf(presPath);
-  const relsDoc = parseXml(strFromU8(files[presRelsPath]!));
+  const relsDoc = parseXml(xmlText(files[presRelsPath]!));
   for (const el of kids(relsDoc.documentElement!)) {
     if (dropped.has(el.getAttribute('Id') ?? '')) relsDoc.documentElement!.removeChild(el);
   }
@@ -146,20 +146,20 @@ export function quickSingleSlide(bytes: Uint8Array, number: number): Uint8Array 
     if (!keep.has(relsPath) || !/\.xml$/.test(part)) continue;
     const links = relationships(files, part).filter((r) => !r.external && droppedTargets.has(r.target)).map((r) => r.id);
     if (!links.length) continue;
-    const relsXml = parseXml(strFromU8(files[relsPath]!));
+    const relsXml = parseXml(xmlText(files[relsPath]!));
     for (const el of kids(relsXml.documentElement!)) {
       if (links.includes(el.getAttribute('Id') ?? '')) relsXml.documentElement!.removeChild(el);
     }
     files[relsPath] = strToU8(serializeXml(relsXml));
-    const doc = parseXml(strFromU8(files[part]!));
+    const doc = parseXml(xmlText(files[part]!));
     for (const el of desc(doc, NS.a, 'hlinkClick').concat(desc(doc, NS.a, 'hlinkMouseOver'))) {
-      if (links.includes(el.getAttributeNS(NS.r, 'id') ?? '')) el.removeAttributeNS(NS.r, 'id');
+      if (links.includes(el.getAttributeNS(NS.r, 'id') ?? '')) el.setAttributeNS(NS.r, 'r:id', ''); // empty is allowed, missing is not
     }
     files[part] = strToU8(serializeXml(doc));
   }
 
   // Remove content-type overrides for parts that are gone.
-  const typesDoc = parseXml(strFromU8(files['[Content_Types].xml']!));
+  const typesDoc = parseXml(xmlText(files['[Content_Types].xml']!));
   for (const el of kids(typesDoc.documentElement!)) {
     const partName = el.getAttribute('PartName');
     if (el.localName === 'Override' && partName && !keep.has(partName.replace(/^\//, ''))) typesDoc.documentElement!.removeChild(el);

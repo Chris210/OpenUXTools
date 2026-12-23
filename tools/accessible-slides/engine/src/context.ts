@@ -4,6 +4,7 @@
 import { CHECK_BY_ID, DEFAULT_SETTINGS } from './catalogue.ts';
 import type { CheckId, Settings } from './catalogue.ts';
 import type { Package } from './pptx.ts';
+import { plainText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
 export interface AltTextDecision {
@@ -91,6 +92,7 @@ export class Context {
   readonly items: Item[] = [];
   /** Entries for the overview slide, set when one will be added at the end of the run. */
   overview: string[] | null = null;
+  readonly options: RunOptions;
   readonly settings: Settings;
   readonly presentation: Document | null;
   /**
@@ -104,8 +106,14 @@ export class Context {
   constructor(
     readonly pkg: Package,
     readonly mode: 'analyse' | 'apply',
-    readonly options: RunOptions,
+    options: RunOptions,
   ) {
+    // Words from outside the deck, made safe to write into it.
+    this.options = {
+      ...options,
+      ...(options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '') }])) } : {}),
+      ...(options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '').replace(/\s+/g, ' ') }])) } : {}),
+    };
     this.settings = { ...DEFAULT_SETTINGS, ...(options.settings ?? {}) };
     this.presentation = pkg.xml('ppt/presentation.xml');
   }

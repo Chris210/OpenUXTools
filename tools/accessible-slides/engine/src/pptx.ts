@@ -3,9 +3,9 @@
 // Only parts that a fix changes are re-serialised; everything else is copied
 // byte for byte, so untouched content cannot be damaged.
 
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import type { Zippable } from 'fflate';
-import { NS, desc, kid, kids, parseXml, path, serializeXml } from './xml.ts';
+import { NS, desc, kid, kids, parseXml, path, serializeXml, xmlText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
 export interface Relationship {
@@ -95,7 +95,7 @@ export class Package {
     if (cached) return cached;
     const raw = this.files[partPath];
     if (!raw) return null;
-    const doc = parseXml(strFromU8(raw));
+    const doc = parseXml(xmlText(raw));
     this.docs.set(partPath, doc);
     return doc;
   }
@@ -418,4 +418,12 @@ export function maxShapeId(doc: Document): number {
   let max = 0;
   for (const el of desc(doc, NS.p, 'cNvPr')) max = Math.max(max, Number(el.getAttribute('id') ?? 0));
   return max;
+}
+
+/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+export function nextSlideId(list: Element): number {
+  const used = new Set(kids(list, NS.p, 'sldId').map((el) => Number(el.getAttribute('id') ?? 0)));
+  let id = Math.max(255, ...used) + 1;
+  if (id >= 2147483648) for (id = 256; used.has(id); ) id++;
+  return id;
 }

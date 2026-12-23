@@ -3,6 +3,7 @@
 // order, so every insertion goes through insertOrdered().
 
 import { DOMParser, XMLSerializer } from '@xmldom/xmldom';
+import { strFromU8 } from 'fflate';
 import type { Document, Element, Node } from '@xmldom/xmldom';
 
 export type { Document, Element };
@@ -30,11 +31,39 @@ export function parseXml(text: string): Document {
   return parser.parseFromString(text, 'text/xml');
 }
 
+/**
+ * The text of an XML part. Parts are UTF-8, sometimes with a byte order mark
+ * at the start (which is not part of the text), or UTF-16, which always has
+ * one. JavaScriptCore on the Mac has no TextDecoder to deal with either.
+ */
+export function xmlText(bytes: Uint8Array): string {
+  const big = bytes[0] === 0xfe && bytes[1] === 0xff;
+  if (big || (bytes[0] === 0xff && bytes[1] === 0xfe)) {
+    const out: string[] = [];
+    for (let i = 2; i + 1 < bytes.length; i += 2) out.push(String.fromCharCode(big ? (bytes[i]! << 8) | bytes[i + 1]! : bytes[i]! | (bytes[i + 1]! << 8)));
+    return out.join('');
+  }
+  const marked = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+  return strFromU8(marked ? bytes.subarray(3) : bytes);
+}
+
+/**
+ * Text from outside the deck (typed, pasted or suggested), without the
+ * characters XML cannot hold. One of them, such as the vertical tab Word uses
+ * for a line break, would make the whole file unreadable.
+ */
+export function plainText(text: string): string {
+  return text
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+    .replace(/[ ]*[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]+[ ]*/g, ' ');
+}
+
 const DECLARATION = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';
 
 export function serializeXml(doc: Document): string {
   const text = new XMLSerializer().serializeToString(doc);
-  return text.startsWith('<?xml') ? text : DECLARATION + text;
+  // Parts are always saved as UTF-8, whatever the original said.
+  return text.startsWith('<?xml') ? text.replace(/^(<\?xml[^>]*?encoding=)(["'])[^"']*\2/, '$1$2UTF-8$2') : DECLARATION + text;
 }
 
 export function isElement(node: Node | null | undefined): node is Element {
