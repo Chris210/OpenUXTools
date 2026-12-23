@@ -91,3 +91,60 @@ test('a list that is not level with the one that runs over keeps its own 1.5 lin
   const result = call('apply', deckWithColumns(['Menus', 'Tabs'], { top: 3000000 }), '{}', names);
   assert.deepEqual(spacingOf(result).Beside, ['150000']);
 });
+
+/**
+ * Lists side by side in a 25 pt font narrower than the new one, placed
+ * as on Chris's slide 5 at half the scale. `extra` goes in every box's
+ * properties and `algn` is every paragraph's alignment.
+ */
+function deckWithRow({ lists, top = 1562100, before = 2950, algn = 'l', extra = '', shapes = '' }) {
+  const files = unzipSync(fixture('problem-deck.pptx'));
+  const slide = 'ppt/slides/slide5.xml';
+  const xml = strFromU8(unzipSync(Buffer.from(deckIn('Arial'), 'base64'))[slide]);
+  const start = xml.indexOf('<p:sp><p:nvSpPr><p:cNvPr id="3"');
+  const boxes = lists.map((items, i) => `<p:sp><p:nvSpPr><p:cNvPr id="${10 + i}" name="List ${i + 1}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${533400 + i * 3874828}" y="${top}"/><a:ext cx="3375545" cy="4686300"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${extra}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>`
+    + items.map((t) => `<a:p><a:pPr marL="317500" indent="-317500" algn="${algn}"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="${before}"/></a:spcBef></a:pPr><a:r><a:rPr lang="en-GB" sz="2500"><a:latin typeface="Helvetica Neue Light"/></a:rPr><a:t>${t}</a:t></a:r></a:p>`).join('')
+    + '</p:txBody></p:sp>').join('');
+  files[slide] = strToU8(`${xml.slice(0, start)}${shapes}${boxes}${xml.slice(xml.indexOf('</p:spTree>'))}`);
+  return Buffer.from(zipSync(files)).toString('base64');
+}
+/** Width in EMU and spaces before paragraphs of each list on original slide 5. */
+function rowOf(result) {
+  const xml = strFromU8(unzipSync(Buffer.from(result.fileBase64, 'base64'))['ppt/slides/slide5.xml']);
+  return xml.split('<p:sp>').filter((part) => part.includes('name="List ')).map((part) => ({
+    width: Number(part.match(/<a:ext cx="(\d+)"/)[1]),
+    spaces: [...part.matchAll(/<a:spcBef><a:spcPts val="(\d+)"/g)].map(([, v]) => Number(v)),
+  }));
+}
+const SHORT = ['Menus', 'Tabs', 'Trees'];
+const LONG = ['Headers', 'Secondary Navigation', 'Search'];
+const WIDTH = 3375545;
+const GAP = 3874828 - WIDTH;
+
+test('a list item that may wrap in the new font gets room from the gap beside its list', () => {
+  const [first, second] = rowOf(call('apply', deckWithRow({ lists: [LONG, SHORT] }), '{}', names));
+  assert.ok(first.width > WIDTH, 'the list with the long item is wider');
+  assert.ok(first.width <= WIDTH + GAP / 2 + 1, 'at least half the gap stays empty');
+  assert.equal(second.width, WIDTH, 'a list with room to spare is left alone');
+});
+
+test('a list is not widened where that would show, or past the panel it sits on', () => {
+  const widthWith = (options) => rowOf(call('apply', deckWithRow({ lists: [LONG, SHORT], ...options }), '{}', names))[0].width;
+  assert.equal(widthWith({ extra: '<a:solidFill><a:srgbClr val="EEEEEE"/></a:solidFill>' }), WIDTH, 'filled box');
+  assert.equal(widthWith({ extra: '<a:ln w="12700"><a:solidFill><a:srgbClr val="333333"/></a:solidFill></a:ln>' }), WIDTH, 'outlined box');
+  assert.equal(widthWith({ algn: 'ctr' }), WIDTH, 'centred text would move');
+  const panel = `<p:sp><p:nvSpPr><p:cNvPr id="30" name="Panel"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="533400" y="1562100"/><a:ext cx="${WIDTH}" cy="4686300"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></p:spPr></p:sp>`;
+  assert.equal(widthWith({ shapes: panel }), WIDTH, 'list on a panel of its own width');
+});
+
+test('lists side by side that a taller font brings close to the bottom keep their steps, all alike', () => {
+  const lists = [SHORT, ['Galleries', 'Forms', 'Tabs', 'Lights']];
+  // Single-spaced text needs 1.5 spacing, so that check is off here: only the font changes.
+  const off = JSON.stringify({ enabled: { 'line-spacing': false } });
+  const low = rowOf(call('apply', deckWithRow({ lists, top: 3480000 }), off, names));
+  for (const { spaces } of low) assert.deepEqual([...new Set(spaces.slice(1))], [spaces[1]]);
+  assert.equal(low[0].spaces[1], low[1].spaces[1]);
+  assert.ok(low[0].spaces[1] < 2950 && low[0].spaces[1] >= 1475);
+  const high = rowOf(call('apply', deckWithRow({ lists }), off, names));
+  for (const { spaces } of high) assert.deepEqual([...new Set(spaces)], [2950]);
+});

@@ -6,12 +6,12 @@ import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } fro
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, blend, contrast, isLargeText, levelChain, resolveColour, runFont, runStyle, textBackground } from './style.ts';
+import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, resolveColour, runFont, runStyle, textBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
-import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, setShapeBox, shapeBox } from './geometry.ts';
+import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit } from './split.ts';
@@ -601,14 +601,36 @@ interface TextSnapshot {
   needed: number; // EMU of height the text needed before any fix
   widest: number;
   /** The same, with fonts of unknown width taken as narrow rather than wide. */
-  atLeast: { height: number; widest: number };
+  atLeast: { height: number; widest: number; widths: Map<Element, number> };
   sizes: Map<Element, string | null>; // run -> its own sz before any fix
+  lines: Map<Element, number>; // paragraph -> height of its lines in em before any fix
   smallest: number; // smallest effective size in points before any fix
   spacing: Map<Element, Element | null>; // paragraph -> its own line spacing before any fix
   autofit: { fontScale: string | null; lnSpcReduction: string | null } | null;
 }
 
-export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number, unlistedWidth?: number) {
+/** The space before or after a paragraph, in EMU, from its own or inherited settings. */
+function paragraphGap(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, which: 'spcBef' | 'spcAft'): number {
+  const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+    const el = kid(pPr, NS.a, which);
+    if (!el) return null;
+    const pts = kid(el, NS.a, 'spcPts')?.getAttribute('val');
+    if (pts) return `pt:${pts}`;
+    const pct = kid(el, NS.a, 'spcPct')?.getAttribute('val');
+    return pct ? `pct:${pct}` : null;
+  });
+  if (!points) return 0;
+  const [kind, value] = points.split(':') as [string, string];
+  if (kind === 'pt') return (Number(value) / 100) * 12700;
+  const size = Math.max(...runs(paragraph).map((r) => (runStyle(r, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100), 18);
+  return (Number(value) / 100000) * size * 1.2 * 12700;
+}
+
+/** Height in em of a paragraph's single-spaced lines: that of its tallest font. */
+const lineEm = (ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element): number =>
+  Math.max(0, ...runs(paragraph).map((r) => lineHeight(runFont(r, paragraph, shape, slide, ctx.presentation)))) || 1.2;
+
+export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element, width: number, unlistedWidth?: number, realLines = false) {
   const sizeOf = (run: Element, paragraph: Element) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
   // PowerPoint's shrink on overflow takes this many percentage points off
   // every paragraph's line spacing, as well as scaling the text.
@@ -617,21 +639,7 @@ export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Elem
     const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null);
     return Math.max(0.5, (value ? Number(value) / 100000 : 1) - reduction);
   };
-  const gap = (paragraph: Element, which: 'spcBef' | 'spcAft') => {
-    const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-      const el = kid(pPr, NS.a, which);
-      if (!el) return null;
-      const pts = kid(el, NS.a, 'spcPts')?.getAttribute('val');
-      if (pts) return `pt:${pts}`;
-      const pct = kid(el, NS.a, 'spcPct')?.getAttribute('val');
-      return pct ? `pct:${pct}` : null;
-    });
-    if (!points) return 0;
-    const [kind, value] = points.split(':') as [string, string];
-    if (kind === 'pt') return (Number(value) / 100) * 12700;
-    const size = Math.max(...runs(paragraph).map((r) => sizeOf(r, paragraph)), 18);
-    return (Number(value) / 100000) * size * 1.2 * 12700;
-  };
+  const gap = (paragraph: Element, which: 'spcBef' | 'spcAft') => paragraphGap(ctx, slide, shape, paragraph, which);
   return estimateText(
     body,
     width,
@@ -644,6 +652,7 @@ export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Elem
       before: index === 0 ? 0 : gap(paragraph, 'spcBef'),
       after: gap(paragraph, 'spcAft'),
     }),
+    realLines ? (paragraph) => lineEm(ctx, slide, shape, paragraph) : undefined,
   );
 }
 
@@ -657,9 +666,11 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
       if (!box) continue;
       const sizes = new Map<Element, string | null>();
       const spacing = new Map<Element, Element | null>();
+      const lines = new Map<Element, number>();
       let smallest = Infinity;
       for (const paragraph of kids(body, NS.a, 'p')) {
         const lnSpc = path(paragraph, NS.a, 'pPr', 'lnSpc');
+        lines.set(paragraph, lineEm(ctx, slide, shape, paragraph));
         spacing.set(paragraph, lnSpc ? (lnSpc.cloneNode(true) as Element) : null);
         for (const run of runs(paragraph)) {
           sizes.set(run, kid(run, NS.a, 'rPr')?.getAttribute('sz') ?? null);
@@ -669,7 +680,7 @@ export function snapshotText(ctx: Context): Map<Slide, TextSnapshot[]> {
       const normAutofit = path(body, NS.a, 'bodyPr', 'normAutofit');
       const autofit = normAutofit ? { fontScale: normAutofit.getAttribute('fontScale'), lnSpcReduction: normAutofit.getAttribute('lnSpcReduction') } : null;
       const needs = measure(ctx, slide, shape, body, box.cx);
-      list.push({ shape, body, box: { ...box }, needed: needs.height, widest: needs.widest, atLeast: measure(ctx, slide, shape, body, box.cx, NARROWEST_WIDTH), sizes, smallest, spacing, autofit });
+      list.push({ shape, body, box: { ...box }, needed: needs.height, widest: needs.widest, atLeast: measure(ctx, slide, shape, body, box.cx, NARROWEST_WIDTH), sizes, lines, smallest, spacing, autofit });
     }
     out.set(slide, list);
   }
@@ -732,6 +743,87 @@ function sideBySide(snaps: TextSnapshot[], slide: Slide, slideHeight: number): {
   return rows.filter((r) => r.length > 1);
 }
 
+/** Extra width allowed for list items whose letters are wider than average, such as "Secondary Navigation". */
+const WIDTH_CAUTION = 1.1;
+
+/**
+ * Lists side by side stay level only while their items take the same number
+ * of lines. Where the fixes made an item wider, so that it may now wrap, the
+ * text box is widened into the empty space to its right, by at most half of
+ * it, so the columns still read as separate. Nothing visible moves: only
+ * left-aligned text in boxes with no fill or outline is widened.
+ */
+function widenColumns(ctx: Context, slide: Slide, row: { snap: TextSnapshot; box: Box }[]): void {
+  const around = [slide.doc, slide.layout, slide.master].flatMap((doc) => doc ?
+    shapes(doc, { intoGroups: false }).filter((s) => doc === slide.doc || !s.placeholder).map((s) => ({ el: s.el, box: shapeBox(s, slide) })) : []);
+  for (const column of row) {
+    const { snap, box } = column;
+    const right = box.x + box.cx;
+    const now = measure(ctx, slide, snap.shape, snap.body, box.cx, NARROWEST_WIDTH).widths;
+    // Items that fitted on one line and are wider than they were.
+    const grown = [...now].filter(([p, width]) => {
+      const was = snap.atLeast.widths.get(p);
+      return was !== undefined && was <= box.cx && width > was;
+    }).map(([, width]) => width);
+    if (!grown.some((width) => width * WIDTH_CAUTION > box.cx)) continue;
+    const leftAligned = [...now.keys()].every((p) => {
+      const read = (name: string) => inheritedParagraph(ctx, slide, snap.shape, p, (pPr) => pPr.getAttribute(name) || null);
+      return ['l', null].includes(read('algn')) && !on(read('rtl'));
+    });
+    if (!leftAligned || path(snap.body, NS.a, 'bodyPr')?.getAttribute('wrap') === 'none' || !hasInvisibleEdges(snap.shape, slide)) continue;
+    // The empty space ends at the next shape, at the edge of a panel the
+    // list sits on, or at the edge of the slide.
+    let limit = ctx.pkg.slideWidth;
+    for (const { el, box: other } of around) {
+      if (!other || el === snap.shape.el || other.y >= box.y + box.cy || other.y + other.cy <= box.y) continue;
+      if (other.x >= right) limit = Math.min(limit, other.x);
+      else if (other.x + other.cx >= right) limit = Math.min(limit, other.x + other.cx);
+    }
+    const widest = right + (limit - right) / 2 - box.x;
+    // An item too long even for that wraps whatever is done.
+    const wanted = Math.max(0, ...grown.filter((width) => width <= widest).map((width) => width * WIDTH_CAUTION));
+    const cx = Math.min(widest, wanted);
+    if (cx <= box.cx) continue;
+    column.box = { ...box, cx };
+    setShapeBox(snap.shape, column.box);
+    ctx.pkg.touch(slide.path);
+  }
+}
+
+/**
+ * A font with taller lines moves every item of a list down a little more than
+ * the last. Where that brings lists side by side close to the bottom of the
+ * slide, the extra line height is taken out of the space between the items of
+ * all of them, so items keep the step they had and stay level. At least half
+ * of each space is kept.
+ */
+function keepSteps(ctx: Context, slide: Slide, row: { snap: TextSnapshot; box: Box }[]): void {
+  const { slideHeight } = ctx.pkg;
+  // The same share of the height as BOTTOM_MARGIN on a 7.5 inch slide, so
+  // that decks set up at a larger size keep a margin that looks the same.
+  const lowest = slideHeight * (1 - BOTTOM_MARGIN / 6858000);
+  // Larger text and wider spacing are meant to take more room.
+  if (row.some(({ snap }) => wasEnlarged(snap) || spacingChanged(snap))) return;
+  const tooLow = row.some(({ snap, box }) => box.y + measure(ctx, slide, snap.shape, snap.body, box.cx, undefined, true).height > lowest);
+  if (!tooLow) return;
+  for (const { snap } of row) {
+    kids(snap.body, NS.a, 'p').forEach((paragraph, index) => {
+      const taller = lineEm(ctx, slide, snap.shape, paragraph) - (snap.lines.get(paragraph) ?? Infinity);
+      const gap = paragraphGap(ctx, slide, snap.shape, paragraph, 'spcBef');
+      if (index === 0 || taller <= 0 || gap <= 0) return;
+      const size = Math.max(0, ...runs(paragraph).map((r) => (runStyle(r, paragraph, snap.shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100));
+      const less = Math.max(gap / 2, gap - taller * size * 12700);
+      const pPr = ensureParagraphProps(paragraph);
+      const own = kid(pPr, NS.a, 'spcBef');
+      if (own) remove(own);
+      const spcBef = make(slide.doc, NS.a, 'a:spcBef');
+      spcBef.appendChild(make(slide.doc, NS.a, 'a:spcPts', { val: String(Math.round((less / 12700) * 100)) }));
+      insertOrdered(pPr, spcBef, PPR_ORDER);
+      ctx.pkg.touch(slide.path);
+    });
+  }
+}
+
 /**
  * Returns the original slide numbers that were given a comment. When `plans`
  * is given, a list that would run below the slide is split instead: the
@@ -784,14 +876,17 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
     // them has no room for 1.5, none of them keeps it (23 December 2026).
     const matched = new Set<TextSnapshot>();
     for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
+      widenColumns(ctx, slide, row);
       const tooTall = row.some(({ snap, box }) => {
         const { room, fits } = roomFor(snap, box);
         const needs = measure(ctx, slide, snap.shape, snap.body, box.cx);
         return spacingChanged(snap) && !fits(needs, Math.max(box.cy, Math.min(needs.height, room)));
       });
-      if (!tooTall) continue;
-      for (const { snap } of row) if (spacingChanged(snap)) { restoreSpacing(snap); matched.add(snap); }
-      ctx.pkg.touch(slide.path);
+      if (tooTall) {
+        for (const { snap } of row) if (spacingChanged(snap)) { restoreSpacing(snap); matched.add(snap); }
+        ctx.pkg.touch(slide.path);
+      }
+      keepSteps(ctx, slide, row);
     }
     for (const snap of snapshots.get(slide) ?? []) {
       const box = shapeBox(snap.shape, slide);
