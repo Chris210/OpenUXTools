@@ -186,6 +186,8 @@ private struct SquashSwitch: View {
             }
         }
         .opacity(isEnabled ? 1 : 0.45)
+        // Drawn 22 pt tall, as macOS does, but 24 pt to click (SC 2.5.8).
+        .frame(minHeight: 24)
         .animation(reduceMotion ? nil : OUXMotion.glide, value: isOn)
         .animation(reduceMotion ? nil : OUXMotion.press, value: isPressed)
     }
@@ -291,7 +293,7 @@ struct HoldToConfirmButton: View {
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
-        HStack(spacing: OUX.space3) {
+        WrapRow {
             TimelineView(.animation(minimumInterval: 1.0 / 60, paused: pressStart == nil)) { context in
                 face(progress: progress(at: context.date))
             }
@@ -314,8 +316,7 @@ struct HoldToConfirmButton: View {
             .help(Text("Press and hold to remove."))
 
             Text("Press and hold to remove.")
-                .font(.callout)
-                .foregroundStyle(OUX.textMuted)
+                .noteStyle()
                 .accessibilityHidden(true)
         }
         .confirmationDialog(confirmTitle, isPresented: $confirming, titleVisibility: .visible) {
@@ -372,6 +373,8 @@ struct HoldToConfirmButton: View {
 /// A segmented control whose selected pill glides to the choice clicked.
 /// Arrow keys move the choice when it has keyboard focus; VoiceOver reads
 /// each choice as a button, with the chosen one marked as selected.
+/// Where the choices do not fit side by side (longer languages, larger text,
+/// a narrow window) they stack, and long names wrap.
 struct PillPicker<Value: Hashable>: View {
     struct Option: Identifiable {
         let value: Value
@@ -397,17 +400,38 @@ struct PillPicker<Value: Hashable>: View {
     @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        HStack(spacing: 2) {
-            ForEach(options) { option in segment(option) }
+        Group {
+            if inToolbar {
+                row
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    row
+                    column
+                }
+            }
         }
-        .padding(3)
-        .modifier(PillTrack(inToolbar: inToolbar))
-        .fixedSize()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
 
-    private func segment(_ option: Option) -> some View {
+    private var row: some View {
+        HStack(spacing: 2) {
+            ForEach(options) { option in segment(option) }
+        }
+        .padding(3)
+        .modifier(PillTrack(shape: AnyInsettableShape(Capsule()), inToolbar: inToolbar))
+        .fixedSize()
+    }
+
+    private var column: some View {
+        VStack(spacing: 2) {
+            ForEach(options) { option in segment(option, stacked: true) }
+        }
+        .padding(3)
+        .modifier(PillTrack(shape: AnyInsettableShape(RoundedRectangle(cornerRadius: 18)), inToolbar: false))
+    }
+
+    private func segment(_ option: Option, stacked: Bool = false) -> some View {
         let isSelected = option.value == selection
         return Button {
             choose(option.value)
@@ -422,9 +446,11 @@ struct PillPicker<Value: Hashable>: View {
                         .ouxFont(.body, weight: isSelected ? .semibold : .regular)
                         .foregroundStyle(isSelected ? Color.white : OUX.text)
                 }
-                .lineLimit(1)
+                .lineLimit(stacked ? nil : 1)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, OUX.space4)
-                .frame(minHeight: 30)
+                .padding(.vertical, stacked ? OUX.space1 : 0)
+                .frame(maxWidth: stacked ? .infinity : nil, minHeight: 30)
                 .background {
                     if isSelected {
                         Capsule()
@@ -450,6 +476,8 @@ struct PillPicker<Value: Hashable>: View {
         .focusEffectDisabled()
         .onKeyPress(.leftArrow) { move(layoutDirection == .rightToLeft ? 1 : -1); return .handled }
         .onKeyPress(.rightArrow) { move(layoutDirection == .rightToLeft ? -1 : 1); return .handled }
+        .onKeyPress(.upArrow) { guard stacked else { return .ignored }; move(-1); return .handled }
+        .onKeyPress(.downArrow) { guard stacked else { return .ignored }; move(1); return .handled }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -476,14 +504,31 @@ struct PillPicker<Value: Hashable>: View {
 /// in the toolbar (the toolbar's own glass holds it). Earlier systems and
 /// Reduce Transparency: the solid sunken track.
 private struct PillTrack: ViewModifier {
+    let shape: AnyInsettableShape
     let inToolbar: Bool
 
     func body(content: Content) -> some View {
         if inToolbar && OUXGlassAvailability.isAvailable {
             content
         } else {
-            content.ouxGlass(Capsule(), interactive: true, solidFill: OUX.surfaceSunken)
+            content.ouxGlass(shape, interactive: true, solidFill: OUX.surfaceSunken)
         }
+    }
+}
+
+/// A capsule for a row of pills, a rounded rectangle for a stack of them.
+private struct AnyInsettableShape: InsettableShape {
+    private let draw: @Sendable (CGRect) -> Path
+    private var amount: CGFloat = 0
+
+    init<S: InsettableShape>(_ shape: S) { draw = { shape.path(in: $0) } }
+
+    func path(in rect: CGRect) -> Path { draw(rect.insetBy(dx: amount, dy: amount)) }
+
+    func inset(by amount: CGFloat) -> AnyInsettableShape {
+        var copy = self
+        copy.amount += amount
+        return copy
     }
 }
 
@@ -685,6 +730,9 @@ struct ExpandingSearchField: View {
                         fieldFocused = true
                     } label: {
                         Image(systemName: "xmark.circle.fill").foregroundStyle(OUX.textMuted)
+                            // At least 24 by 24 pt to click (WCAG 2.2 SC 2.5.8).
+                            .frame(width: 24, height: 24)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("Clear search"))

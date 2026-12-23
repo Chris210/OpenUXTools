@@ -7,7 +7,6 @@ import SwiftUI
 struct RootView: View {
     private static let top = "top-of-screen"
     @Environment(AppModel.self) private var model
-    @AppStorage("textScale") private var textScale = 1.0
     // Each mode remembers whether its sidebar is open, for this session
     // only. On every launch Automatic starts with it hidden and Review Each
     // Change starts with it shown. Switching modes restores that mode's state.
@@ -117,7 +116,7 @@ struct RootView: View {
             }
         }
         .navigationTitle(model.windowTitle)
-        .environment(\.ouxTextScale, textScale)
+        .followsAppTextSize()
         // Reduce Motion: no animation anywhere in the window.
         .respectsReduceMotion()
         .frame(minWidth: 640, minHeight: 512)
@@ -177,6 +176,18 @@ struct Sidebar: View {
     @Namespace private var highlight
 
     var body: some View {
+        // Large text in a short window needs more height than there is, so
+        // the sidebar scrolls then. Otherwise it fills the height, with the
+        // privacy note at the bottom.
+        GeometryReader { geometry in
+            ScrollView {
+                content.frame(minHeight: geometry.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             if model.mode == .pro {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)

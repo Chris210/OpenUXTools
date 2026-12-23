@@ -328,8 +328,9 @@ struct StepActionButtons: View {
 
     var body: some View {
         OUXGlassGroup(spacing: OUX.space3) {
-            HStack(spacing: OUX.space3) {
-                Spacer()
+            // Longer languages and larger text put the buttons one above the
+            // other rather than cutting their titles off.
+            WrapRow(packing: .trailing) {
                 if let backTitle = spec.backTitle, let back = spec.back {
                     // No Esc shortcut: on the Mac, Esc cancels or closes; it
                     // does not go back a page (HIG, Keyboards). Tab reaches it.
@@ -457,7 +458,7 @@ struct DropZone: View {
             .font(.system(size: compact ? 20 : 26, weight: .medium))
             .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
             // The arrow hops when a file is held over the box (once, not a loop).
-            .symbolEffect(.bounce, value: isTargeted)
+            .symbolEffect(.bounce, value: reduceMotion ? false : isTargeted)
             .frame(width: compact ? 48 : 72, height: compact ? 48 : 72)
             // A glass lens on macOS 26 and later that swells a little while a
             // file is held over the box; a solid circle before that and with
@@ -474,7 +475,7 @@ struct DropZone: View {
                 Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
                 Text("This file can’t be opened").ouxFont(.body, weight: .bold)
             }
-            Text(LibreOfficeLink.text(error ?? "")).ouxFont(.body)
+            Text(LibreOfficeLink.text(error ?? "")).ouxFont(.body).readableLinks()
         }
         .foregroundStyle(OUX.danger)
         .padding(OUX.space3)
@@ -484,7 +485,7 @@ struct DropZone: View {
     }
 
     private var chooseButton: some View {
-        HStack(spacing: OUX.space3) {
+        WrapRow(packing: .center) {
             Button("Choose File…", action: onChoose)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -498,6 +499,7 @@ struct DropZone: View {
         Text(LibreOfficeLink.text(String(localized: "PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")))
             .ouxFont(.small)
             .foregroundStyle(OUX.textMuted)
+            .readableLinks()
     }
 
     var body: some View {
@@ -584,7 +586,8 @@ func slideList(_ slides: [Int]) -> String {
     var previous = sorted[0]
     for n in sorted.dropFirst() + [Int.max] {
         if n == previous + 1 { previous = n; continue }
-        ranges.append(start == previous ? "\(start)" : "\(start)–\(previous)")
+        // Formatted, so the digits match the rest of the text (٣ in Arabic).
+        ranges.append(start == previous ? start.formatted() : "\(start.formatted())–\(previous.formatted())")
         start = n
         previous = n
     }

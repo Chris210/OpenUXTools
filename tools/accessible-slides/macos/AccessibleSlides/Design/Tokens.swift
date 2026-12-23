@@ -260,7 +260,53 @@ private struct OUXFontModifier: ViewModifier {
     }
 }
 
+/// Text the system draws in its own font (button titles, text fields, menus,
+/// Settings rows) at the app's text size. At 100% nothing is changed, so
+/// controls keep the exact size macOS gives them.
+private struct ControlTextSize: ViewModifier {
+    @Environment(\.ouxTextScale) private var scale
+
+    func body(content: Content) -> some View {
+        content.font(scale > 1 ? .system(size: NSFont.systemFontSize * scale) : nil)
+    }
+}
+
+/// Gives a window the text size from Settings › General.
+private struct FollowsAppTextSize: ViewModifier {
+    @AppStorage("textScale") private var textScale = 1.0
+
+    func body(content: Content) -> some View {
+        content
+            .modifier(ControlTextSize())
+            .environment(\.ouxTextScale, textScale)
+    }
+}
+
+/// A note under a setting: the system's callout size, at the app's text
+/// size, in the muted colour that keeps 4.5:1. (The system's secondary label
+/// colour is about 4:1 on a light window, below WCAG 2.2 SC 1.4.3.)
+private struct NoteStyle: ViewModifier {
+    @Environment(\.ouxTextScale) private var scale
+
+    func body(content: Content) -> some View {
+        content
+            .font(scale > 1 ? .system(size: NSFont.preferredFont(forTextStyle: .callout).pointSize * scale) : .callout)
+            .foregroundStyle(OUX.textMuted)
+    }
+}
+
 extension View {
+    /// Every window uses this, so the text size in Settings changes all of them.
+    func followsAppTextSize() -> some View { modifier(FollowsAppTextSize()) }
+
+    /// A note under a setting or a control drawn in the system font.
+    func noteStyle() -> some View { modifier(NoteStyle()) }
+
+    /// Links take the window's tint, which is darkened to sit behind white
+    /// text. As text on a dark window that is below 4.5:1, so links use the
+    /// accent colour made for text instead (WCAG 2.2 SC 1.4.3).
+    func readableLinks() -> some View { tint(OUX.accentText) }
+
     func ouxFont(_ style: TextStyle, weight: Font.Weight? = nil) -> some View {
         modifier(OUXFontModifier(style: style, weight: weight))
     }

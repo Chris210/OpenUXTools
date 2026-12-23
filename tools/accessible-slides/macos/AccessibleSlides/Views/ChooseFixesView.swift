@@ -24,7 +24,7 @@ struct ChooseFixesView: View {
                 ConvertedFromPDFNote()
                 IssueSummaryView()
                 ProfileBox()
-                HStack(spacing: OUX.space3) {
+                WrapRow(packing: .spread) {
                     PillPicker(
                         label: String(localized: "Standard"),
                         selection: $tab,
@@ -33,7 +33,6 @@ struct ChooseFixesView: View {
                             .init(value: .neurodivergent, title: String(localized: "Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))")),
                         ]
                     )
-                    Spacer(minLength: OUX.space3)
                     // Search expand: finds a fix by name, description or reference.
                     ExpandingSearchField(text: $query, prompt: String(localized: "Find a fix"))
                 }
@@ -62,7 +61,7 @@ struct ChooseFixesView: View {
                 let rows = catalogue.checks.filter { $0.group == group.name && $0.matches(query) }
                 if !rows.isEmpty {
                     VStack(alignment: .leading, spacing: OUX.space3) {
-                        GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
+                        GroupHeading(title: group.name.fromCatalogue, note: group.standard == .neurodivergent ? group.note.fromCatalogue : "")
                         Card {
                             ForEach(rows) { check in
                                 SettingRow(check: check)
@@ -81,7 +80,7 @@ struct ChooseFixesView: View {
     private func noMatches(catalogue: Catalogue) -> some View {
         let other: Standard = tab == .wcag ? .neurodivergent : .wcag
         let elsewhere = catalogue.checks.contains { $0.standard == other && $0.matches(query) }
-        HStack(spacing: OUX.space3) {
+        WrapRow {
             Text("No fixes on this tab match “\(query)”.").ouxFont(.body).foregroundStyle(OUX.textMuted)
             if elsewhere {
                 Button(other == .wcag
@@ -101,7 +100,7 @@ extension CheckDefinition {
     func matches(_ query: String) -> Bool {
         let words = query.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return true }
-        let text = [displayTitle, displayDescription, reference, group.regionalSpelling].joined(separator: " ")
+        let text = [displayTitle, displayDescription, reference, group.fromCatalogue].joined(separator: " ")
         return words.allSatisfy { text.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 }
@@ -121,12 +120,12 @@ private struct SettingRow: View {
                 Toggle(check.displayTitle, isOn: model.binding(for: check.id))
                     .toggleStyle(.squashSwitch(labelHidden: true))
                     .accessibilityLabel(check.displayTitle)
-                    .accessibilityHint(check.displayDescription)
+                    .accessibilityHint(description)
             }
             // The reference on the left, the flag on the right edge of the box.
-            HStack(alignment: .center, spacing: OUX.space3) {
+            // The flag goes underneath when both do not fit.
+            WrapRow(packing: .spread) {
                 Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
-                Spacer(minLength: OUX.space3)
                 Badge(kind: BadgeKind(check.behaviour)).fixedSize()
             }
             .padding(.top, OUX.space1)
@@ -141,7 +140,7 @@ private struct SettingRow: View {
 
     private var description: String {
         switch check.id {
-        case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report.")
+        case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Text that would no longer fit keeps its size and gets a comment on the slide.")
         case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words or more than \(model.settings.busySlideObjects) objects (text boxes, pictures, charts, tables) so you can decide where to split them.")
         case "long-sentences": String(localized: "Lists sentences of more than \(model.settings.longSentenceWords) words so you can split them. Wording is never changed automatically.")
         default: check.displayDescription
@@ -197,7 +196,7 @@ private struct HelpsTags: View {
     let helps: [Helps]
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+        WrapRow(spacing: OUX.space2, lineSpacing: OUX.space1) {
             Text("Helps:").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
             ForEach(helps, id: \.self) { tag in
                 Text(tag.label)
@@ -246,6 +245,7 @@ private struct Aside: View {
                             ForEach(sources) { source in
                                 Text(source.reference)
                                     .ouxFont(.small)
+                                    .readableLinks()
                                     .multilineTextAlignment(.leading)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
@@ -300,16 +300,9 @@ private struct ProfileBox: View {
     var body: some View {
         Card {
             VStack(alignment: .leading, spacing: OUX.space3) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: OUX.space3) {
-                        picker
-                        Spacer(minLength: OUX.space4)
-                        buttons
-                    }
-                    VStack(alignment: .leading, spacing: OUX.space3) {
-                        picker
-                        buttons
-                    }
+                WrapRow(packing: .spread, spacing: OUX.space4, lineSpacing: OUX.space3) {
+                    picker
+                    buttons
                 }
                 Text(wcagOn == wcagTotal
                      ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
@@ -335,13 +328,12 @@ private struct ProfileBox: View {
 
     // Files, so colleagues can share a profile.
     private var buttons: some View {
-        HStack(spacing: OUX.space2) {
+        WrapRow(spacing: OUX.space2) {
             SaveProfileButton()
             Button("Load from File…", action: loadProfile)
             Button("Save to File…", action: saveProfile)
         }
         .controlSize(.large)
-        .fixedSize()
     }
 
     private func saveProfile() {

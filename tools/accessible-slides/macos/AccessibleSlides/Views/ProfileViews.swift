@@ -78,8 +78,7 @@ struct SavedProfilesSection: View {
         Section("Saved fix profiles") {
             if model.savedProfiles.isEmpty {
                 Text("No saved profiles yet. To save one, set the switches on the Choose fixes step, then choose Save as Profile…")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
             ForEach($model.savedProfiles) { $profile in
                 DisclosureGroup {

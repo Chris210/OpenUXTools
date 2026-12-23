@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The interface follows the Mac's English variant. Interface strings come from
 // the String Catalog (en-GB source, with en-US and en-CA where spelling
-// differs). Text written by the engine (check names, descriptions and
-// details) is UK English, so it is respelled here for display only when the
-// app runs in US or Canadian English. Nothing written into a presentation
+// differs). The names and descriptions of the checks come from the engine
+// (engine/src/catalogue.ts) in UK English. Their translations are in
+// Checks.xcstrings, with the engine's own words as the key, so a wording the
+// table does not have yet shows in English rather than not at all. What is
+// left in English is respelled here for display only when the app runs in US
+// or Canadian English. Nothing written into a presentation
 // is changed.
 
 import Foundation
@@ -47,11 +50,16 @@ enum RegionalSpelling {
 }
 
 extension CheckDefinition {
-    var displayTitle: String { RegionalSpelling.apply(title) }
-    var displayDescription: String { RegionalSpelling.apply(description) }
+    var displayTitle: String { title.fromCatalogue }
+    var displayDescription: String { description.fromCatalogue }
 }
 
 extension String {
+    /// A check's name or description, or a group's, in the app's language.
+    var fromCatalogue: String {
+        isEmpty ? "" : Bundle.main.localizedString(forKey: self, value: self, table: "Checks").regionalSpelling
+    }
+
     /// Engine text respelled for the Mac's English variant.
     var regionalSpelling: String { RegionalSpelling.apply(self) }
 }
