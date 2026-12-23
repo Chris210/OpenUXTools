@@ -315,6 +315,9 @@ function levelStyle(container: Element | null | undefined, level: number): Eleme
   return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
 }
 
+/** A shape's own list style. Its text body is in the p: namespace, the list style inside it in a:. */
+const listStyle = (el: Element): Element | null => path(path(el, NS.p, 'txBody'), NS.a, 'lstStyle');
+
 type Origin = 'run' | 'paragraph' | 'shape' | 'layout' | 'master' | 'txStyles' | 'presentation';
 
 /**
@@ -323,11 +326,11 @@ type Origin = 'run' | 'paragraph' | 'shape' | 'layout' | 'master' | 'txStyles' |
  */
 export function levelChain(shape: ShapeInfo, slide: Slide, presentation: Document | null, level: number): { el: Element; origin: Origin }[] {
   const chain: { el: Element | null; origin: Origin }[] = [];
-  chain.push({ el: levelStyle(path(shape.el, NS.p, 'txBody', 'lstStyle'), level), origin: 'shape' });
+  chain.push({ el: levelStyle(listStyle(shape.el), level), origin: 'shape' });
   if (shape.placeholder) {
     for (const [doc, origin] of [[slide.layout, 'layout'], [slide.master, 'master']] as const) {
       const ph = findPlaceholder(doc, shape.placeholder);
-      chain.push({ el: levelStyle(ph ? path(ph.el, NS.p, 'txBody', 'lstStyle') : null, level), origin });
+      chain.push({ el: levelStyle(ph ? listStyle(ph.el) : null, level), origin });
     }
     const styles = path(slide.master?.documentElement, NS.p, 'txStyles');
     const which = shape.role === 'title' ? 'titleStyle' : shape.role === 'footer' ? 'otherStyle' : 'bodyStyle';

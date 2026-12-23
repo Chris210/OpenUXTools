@@ -119,7 +119,8 @@ enum AutomaticPipeline {
         let outputName = AppModel.defaultOutputName(for: url, format: format)
         let pptxName = AppModel.baseName(outputName) + ".pptx"
         let result = try await Engine.shared.apply(data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
-        guard let fixed = result.fileData else {
+        let fixed = result.fileData
+        guard !fixed.isEmpty else {
             let detail = String(localized: "The fixed file was empty.")
             throw Failure(message: String(localized: "The accessible copy could not be saved: \(detail)"))
         }

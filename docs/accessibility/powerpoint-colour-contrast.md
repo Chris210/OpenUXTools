@@ -23,6 +23,10 @@ Do not treat a visual simulation or hex pair as proof that every pixel on a comp
 
 EverySlide can adjust supported text and graphical colours when the app can confidently determine them. When the background or style is uncertain it may leave the element unchanged. Recheck the actual slide, and maintain labels and non-colour cues.
 
+![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
+
+*The text contrast fix in EverySlide says what it changes and what it leaves for you to check.*
+
 ## Sources and further reading
 
 - [W3C: Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)

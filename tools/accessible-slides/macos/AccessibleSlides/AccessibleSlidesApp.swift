@@ -53,8 +53,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 /// Keep one Sparkle controller for the app, even when the main window closes.
 @MainActor
 private final class AppUpdater: ObservableObject {
+    // Not started under the UI tests, so an update prompt cannot cover the window.
     private let controller = SPUStandardUpdaterController(
-        startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil
+        startingUpdater: !UITestSupport.isActive, updaterDelegate: nil, userDriverDelegate: nil
     )
     @Published private(set) var canCheckForUpdates = false
 
@@ -93,6 +94,8 @@ struct AccessibleSlidesApp: App {
                 .onAppear {
                     appDelegate.openFile = { url in model.open(url) }
                     appDelegate.chooseFile = { model.chooseFile() }
+                    // Debug builds only: the deck a UI test asked for.
+                    if let url = UITestSupport.fileToOpen { model.open(url) }
                 }
         }
         .defaultSize(width: 1200, height: 860)

@@ -246,7 +246,8 @@ struct ApplyCounts: Codable, Hashable {
 }
 
 struct ApplyResult: Codable {
-    let fileBase64: String
+    /// The accessible copy, with the original pictures, video and sound in it.
+    var fileData: Data
     let items: [Item]
     let reportHtml: String
     let counts: ApplyCounts
@@ -260,7 +261,11 @@ struct ApplyResult: Codable {
     /// text that would have run below the slide was moved onto new slides.
     let slideParts: [Int]?
 
-    var fileData: Data? { Data(base64Encoded: fileBase64) }
+    private enum CodingKeys: String, CodingKey {
+        // The engine sends the file as base64 text, which JSONDecoder reads into Data.
+        case fileData = "fileBase64"
+        case items, reportHtml, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
+    }
 }
 
 struct EngineError: Error, LocalizedError, Codable {
@@ -272,6 +277,10 @@ struct EngineError: Error, LocalizedError, Codable {
 // MARK: - The bridge
 
 /// One JavaScriptCore context, used from one task at a time.
+///
+/// Callers pass whole decks and get whole decks back. Inside, the engine only
+/// ever sees a deck whose pictures, video and sound are empty (DeckPackage):
+/// JavaScriptCore runs out of memory on large decks otherwise.
 actor Engine {
     /// Slide number, number of slides, the pass running, and how much of the
     /// whole run is done (0 to 1), for the progress bar.
@@ -348,10 +357,25 @@ actor Engine {
         try call("catalogue", [], as: Catalogue.self)
     }
 
+    /// The deck as sent to the engine: without the parts it never reads.
+    private func engineText(_ file: Data) -> String {
+        (DeckPackage(file)?.engineCopy() ?? file).base64EncodedString()
+    }
+
+    /// `output`, made by the engine, with the pictures, video and sound of
+    /// `file` back in it. A deck that was sent whole comes back whole.
+    private func restoringMedia(of file: Data, in output: Data) throws -> Data {
+        guard let deck = DeckPackage(file), deck.engineCopy() != nil else { return output }
+        guard let whole = deck.restoring(output) else {
+            throw EngineError(code: "internal", message: String(localized: "The accessible copy could not be made."))
+        }
+        return whole
+    }
+
     func analyse(_ file: Data, options: RunOptions, progress: ProgressHandler? = nil) throws -> AnalysisResult {
         try installProgress(progress)
         defer { context?.globalObject.deleteProperty("reportSlide") }
-        return try call("analyse", [file.base64EncodedString(), try json(options)], as: AnalysisResult.self)
+        return try call("analyse", [engineText(file), try json(options)], as: AnalysisResult.self)
     }
 
     /// `convertedFrom` is "pdf" when the deck was made from a PDF, so the
@@ -361,7 +385,9 @@ actor Engine {
         defer { context?.globalObject.deleteProperty("reportSlide") }
         var names = ["fileName": fileName, "outputName": outputName, "date": date]
         if let convertedFrom { names["convertedFrom"] = convertedFrom }
-        return try call("apply", [file.base64EncodedString(), try json(options), try json(names)], as: ApplyResult.self)
+        var result = try call("apply", [engineText(file), try json(options), try json(names)], as: ApplyResult.self)
+        result.fileData = try restoringMedia(of: file, in: result.fileData)
+        return result
     }
 
     /// Which version of each preview deck the engine holds in memory.
@@ -372,19 +398,33 @@ actor Engine {
     /// 'after'), so moving between slides only costs the one-slide copy.
     func slide(_ file: Data, number: Int, slot: String, version: String) throws -> Data {
         if rememberedVersions[slot] != version {
-            _ = try call("remember", [slot, version, file.base64EncodedString()], as: Bool.self)
+            _ = try call("remember", [slot, version, engineText(file)], as: Bool.self)
             rememberedVersions[slot] = version
         }
         let encoded = try call("rememberedSlide", [slot, version, number], as: String.self)
         guard let data = Data(base64Encoded: encoded) else {
             throw EngineError(code: "internal", message: "The slide preview could not be read.")
         }
-        return data
+        return try restoringMedia(of: file, in: data)
     }
 
     /// Image bytes by package path, for alt text suggestions and thumbnails.
     func media(_ file: Data, paths: [String]) throws -> [String: Data] {
-        let encoded = try call("media", [file.base64EncodedString(), try json(paths)], as: [String: String].self)
-        return encoded.compactMapValues { Data(base64Encoded: $0) }
+        var found: [String: Data] = [:]
+        var rest = Set(paths)
+        let deck = DeckPackage(file)
+        // PowerPoint stores pictures without compressing them again, so
+        // nearly all are read straight from the file.
+        for path in rest {
+            if let data = deck?.storedPart(path) {
+                found[path] = data
+                rest.remove(path)
+            }
+        }
+        guard !rest.isEmpty else { return found }
+        let copy = deck?.engineCopy(keeping: rest) ?? file
+        let encoded = try call("media", [copy.base64EncodedString(), try json(Array(rest))], as: [String: String].self)
+        for (path, text) in encoded { found[path] = Data(base64Encoded: text) }
+        return found
     }
 }
