@@ -19,6 +19,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Menu icons follow Settings › Menus; see MenuIcons.swift.
         MenuIcons.keepInStep()
+        // The Help menu's search field also finds Help topics.
+        HelpSearch.register()
         #if DEBUG
         if Diagnostics.isRequested {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Diagnostics.run() }
@@ -88,6 +90,7 @@ struct AccessibleSlidesApp: App {
                 .writingToolsSetting()
                 .tint(OUX.accentFill)
                 .environment(model)
+                .opensHelpWhenRequested()
                 .onAppear {
                     appDelegate.openFile = { url in model.open(url) }
                     appDelegate.chooseFile = { model.chooseFile() }
@@ -116,6 +119,19 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Check for Updates…", systemImage: "arrow.clockwise.circle")
                 }
                     .disabled(!updates.canCheckForUpdates)
+                // Support and Share are about the app, not help with it, so
+                // they sit in the app menu after About (HIG, The menu bar:
+                // the Help menu holds help). They were in the Help menu.
+                Divider()
+                // Opens the Gumroad page, where people can pay what they like.
+                Button { AppInfo.openSupportPage() } label: {
+                    MenuItemLabel("Support EverySlide", systemImage: "heart")
+                }
+                // Opens a new email with no recipient for the person to send
+                // to others. The app itself sends nothing.
+                Button { AppInfo.shareByEmail() } label: {
+                    MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
+                }
             }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {
@@ -195,6 +211,22 @@ struct AccessibleSlidesApp: App {
     }
 }
 
+private extension View {
+    /// Opens Help when a topic is chosen from the Help menu's search field.
+    func opensHelpWhenRequested() -> some View { modifier(OpensHelpWhenRequested()) }
+}
+
+private struct OpensHelpWhenRequested: ViewModifier {
+    @Environment(\.openWindow) private var openWindow
+    private let navigator = HelpNavigator.shared
+
+    func body(content: Content) -> some View {
+        content.onChange(of: navigator.requestedTopic) {
+            if navigator.requestedTopic != nil { openWindow(id: "help") }
+        }
+    }
+}
+
 private struct HelpCommand: View {
     @Environment(\.openWindow) private var openWindow
 
@@ -215,15 +247,6 @@ private struct HelpCommand: View {
         // browser. The app itself sends nothing.
         Button { AppInfo.provideFeedback() } label: {
             MenuItemLabel("Provide Feedback…", systemImage: "text.bubble")
-        }
-        // Opens the Gumroad page, where people can pay what they like.
-        Button { AppInfo.openSupportPage() } label: {
-            MenuItemLabel("Support EverySlide", systemImage: "heart")
-        }
-        // Opens a new email with no recipient for the person to send to
-        // others. The app itself sends nothing.
-        Button { AppInfo.shareByEmail() } label: {
-            MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
         }
     }
 }

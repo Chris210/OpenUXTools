@@ -69,10 +69,11 @@ enum AutomaticPipeline {
             throw Failure(message: String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
         }
 
-        // 2. Every Automatic mode fix on, with the person's own settings.
+        // 2. The Automatic mode fixes, with the person's own settings.
         let catalogue = try await Engine.shared.catalogue()
         var enabled: [String: Bool] = [:]
-        for check in catalogue.checks { enabled[check.id] = check.automatic }
+        // The same changes as Automatic in the window (Settings › Automatic).
+        for check in catalogue.checks { enabled[check.id] = AutomaticChoices.isOn(check) }
         var settings = EngineSettings.defaults
         if let stored = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
@@ -80,6 +81,9 @@ enum AutomaticPipeline {
         }
         var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: commentDate())
+        // No one reviews this copy before it is saved, so suggested alt text and
+        // titles go into slide comments, never into the file as if checked.
+        options.suggestAsComments = true
 
         // 3. Check, then suggest titles and alt text (all unreviewed). Where
         // Natural Language finds slides clearly in one language, check again

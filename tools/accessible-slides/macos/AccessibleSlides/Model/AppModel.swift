@@ -39,6 +39,8 @@ enum ExportFormat: String, CaseIterable, Identifiable, Codable {
     case pptx, key, pdf, odp
     var id: String { rawValue }
     var fileExtension: String { rawValue }
+    /// The file type, for the Save dialog.
+    var contentType: UTType { UTType(filenameExtension: rawValue) ?? .data }
     var label: String {
         switch self {
         case .pptx: String(localized: "PowerPoint (.pptx)")
@@ -665,8 +667,9 @@ final class AppModel {
 
     var options: RunOptions {
         var effective = enabled
-        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = check.automatic } }
-        return RunOptions(
+        // Settings › Automatic decides which changes Automatic makes.
+        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = AutomaticChoices.isOn(check) } }
+        var options = RunOptions(
             enabled: effective,
             settings: settings,
             excluded: Array(excluded),
@@ -676,6 +679,10 @@ final class AppModel {
             commentDate: Self.commentDate(),
             languageHints: languageHints.isEmpty ? nil : languageHints
         )
+        // Settings › Automatic can leave unchecked alt text and titles as
+        // slide comments instead of writing them into the file (the default).
+        if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
+        return options
     }
 
     /// Checks the deck. When Natural Language finds slides clearly in one
@@ -1013,44 +1020,39 @@ final class AppModel {
 
     // MARK: Export
 
-    /// True from the moment a folder is chosen until the copy is saved, so
+    /// True from the moment a file is chosen until the copy is saved, so
     /// the Export button can show its progress (button to progress).
     var isExporting = false
 
-    func export() async {
+    /// Saves the accessible copy through the Mac's own Save dialog. With
+    /// `chooseFormat` (Automatic, which has no Export step), the dialog's
+    /// accessory view also offers the format and the report.
+    func export(chooseFormat: Bool = false) async {
         guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
-        let name = safeBaseName + "." + exportFormat.fileExtension
-        let folder: URL
-        if let testFolder = UITestSupport.exportFolder {
-            // Debug builds only: the UI tests cannot use the folder picker.
-            folder = testFolder
-        } else {
-            // A folder grant also covers the optional report and profile.
-            let panel = NSOpenPanel()
-            panel.canChooseDirectories = true
-            panel.canChooseFiles = false
-            panel.canCreateDirectories = true
-            panel.allowsMultipleSelection = false
-            panel.prompt = String(localized: "Save Here")
-            panel.message = String(localized: "Choose a folder for \(name)")
-            guard panel.runModal() == .OK, let chosen = panel.url else { return }
-            folder = chosen
-        }
+        guard let chosen = chooseDestination(for: fileURL, chooseFormat: chooseFormat) else { return }
         isExporting = true
         defer { isExporting = false }
-        var destination = folder.appendingPathComponent(name)
+        let destination = chosen
         let generation = fileGeneration
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
               let preview else { return }
         let data = preview.fileData
         do {
-            if destination.standardizedFileURL == fileURL.standardizedFileURL {
+            if Self.isSameFile(destination, fileURL) {
                 fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
                 return
             }
-            destination = Self.unusedURL(destination)
+            // The Save dialog has already asked before replacing a file, so
+            // an existing one goes to the Bin (recoverable), not overwritten.
+            // Only just before the new file is written, so a failed
+            // conversion never leaves the person with nothing.
+            func binExistingFile() throws {
+                if FileManager.default.fileExists(atPath: destination.path) {
+                    try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+                }
+            }
             if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
                 // LibreOffice or Keynote converts the fixed PowerPoint file in a private
                 // temporary folder; only the finished file is moved to the selected folder.
@@ -1069,8 +1071,10 @@ final class AppModel {
                     announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
                     converted = try await OfficeConverter.convert(pptx, to: exportFormat)
                 }
+                try binExistingFile()
                 try FileManager.default.moveItem(at: converted, to: destination)
             } else {
+                try binExistingFile()
                 try await Self.write(data, to: destination)
             }
             var reportURL: URL?
@@ -1098,6 +1102,19 @@ final class AppModel {
         }
     }
 
+    /// True when both URLs name the same file. APFS is usually not case
+    /// sensitive, so "Talk.pptx" and "talk.pptx" can be one file: compare
+    /// the file system's own identity, or the paths ignoring case when the
+    /// destination does not exist yet.
+    static func isSameFile(_ a: URL, _ b: URL) -> Bool {
+        let key: Set<URLResourceKey> = [.fileResourceIdentifierKey]
+        if let idA = try? a.resourceValues(forKeys: key).fileResourceIdentifier,
+           let idB = try? b.resourceValues(forKeys: key).fileResourceIdentifier {
+            return idA.isEqual(idB)
+        }
+        return a.standardizedFileURL.path.lowercased() == b.standardizedFileURL.path.lowercased()
+    }
+
     /// Writes a deck away from the main thread, so the window keeps
     /// responding while a large one is saved. Never replaces a file.
     private nonisolated static func write(_ data: Data, to url: URL) async throws {
@@ -1116,6 +1133,45 @@ final class AppModel {
             n += 1
         }
         return candidate
+    }
+
+    /// The standard Save dialog, opened in the original's folder with the
+    /// suggested name. Returns the chosen file, with the format's extension,
+    /// and keeps the name for the report. Not sandboxed, so the report and
+    /// profile can be written beside it.
+    private func chooseDestination(for original: URL, chooseFormat: Bool) -> URL? {
+        // Debug builds only: the UI tests cannot use the Save dialog.
+        if let folder = UITestSupport.exportFolder {
+            return folder.appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension)
+        }
+        let panel = NSSavePanel()
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.directoryURL = original.deletingLastPathComponent()
+        panel.nameFieldStringValue = safeBaseName + "." + exportFormat.fileExtension
+        panel.allowedContentTypes = [exportFormat.contentType]
+        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, includeReport: includeReport)
+        if chooseFormat {
+            let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { [weak panel] format in
+                // The dialog changes the extension in the name field to match.
+                // Weak: the panel holds this view, so a strong reference
+                // would keep every panel alive.
+                panel?.allowedContentTypes = [format.contentType]
+            })
+            accessory.frame.size = accessory.fittingSize
+            panel.accessoryView = accessory
+            panel.allowedContentTypes = [options.format.contentType]
+        }
+        guard panel.runModal() == .OK, var url = panel.url else { return nil }
+        if chooseFormat {
+            exportFormat = options.format
+            includeReport = options.includeReport
+        }
+        if url.pathExtension.lowercased() != exportFormat.fileExtension {
+            url = url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension)
+        }
+        outputName = url.lastPathComponent
+        return url
     }
 
     // MARK: Automatic flow

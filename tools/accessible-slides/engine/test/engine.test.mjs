@@ -59,6 +59,29 @@ test('automatic titles and alt text stay marked as needing review', () => {
   assert.equal(status2['slide-titles:2'], 'fixed');
 });
 
+test('with no one to check them (Shortcuts), unchecked alt text and titles become comments, not file content', () => {
+  const options = {
+    suggestAsComments: true,
+    commentDate: '2026-12-23T10:00:00.000',
+    altText: { 's2:2': { text: 'Yellow circle on a blue background', decorative: false, reviewed: false } },
+    titles: { 2: { text: 'Key points', reviewed: false } },
+  };
+  const result = call('apply', deck, JSON.stringify(options), names);
+  const status = Object.fromEntries(result.items.map((i) => [i.id, i.status]));
+  assert.equal(status['alt-text:2'], 'flag');
+  assert.equal(status['slide-titles:2'], 'flag');
+  const after = call('analyse', result.fileBase64, '{}');
+  assert.equal(after.images.find((i) => i.key === 's2:2').altText, '', 'no unchecked alt text in the file');
+  assert.ok(after.items.some((i) => i.id === 'slide-titles:2'), 'slide 2 still has no title');
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const comments = Object.keys(files).filter((k) => /^ppt\/comments\/comment\d+\.xml$/.test(k)).map((k) => strFromU8(files[k])).join('\n');
+  assert.match(comments, /Suggested alt text for the image .*not yet checked: “Yellow circle on a blue background”/);
+  assert.match(comments, /Suggested title, not yet checked: “Key points”/);
+  // Checked answers are still written.
+  const checked = call('apply', deck, JSON.stringify({ ...options, altText: { 's2:2': { ...options.altText['s2:2'], reviewed: true } } }), names);
+  assert.equal(call('analyse', checked.fileBase64, '{}').images.find((i) => i.key === 's2:2').altText, 'Yellow circle on a blue background');
+});
+
 test('alt text and decorative flags are written to the file', () => {
   const options = { altText: { 's2:2': { text: 'Yellow circle', decorative: false, reviewed: true }, 's4:5': { text: '', decorative: true, reviewed: true } } };
   const result = call('apply', deck, JSON.stringify(options), names);

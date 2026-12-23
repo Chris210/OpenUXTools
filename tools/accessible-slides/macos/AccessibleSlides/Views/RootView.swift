@@ -56,7 +56,11 @@ struct RootView: View {
                     .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
                     .padding(.horizontal, OUX.space6)
                     .padding(.vertical, OUX.space5)
-                    .frame(maxWidth: 1200, alignment: .leading)
+                    // Preview uses the whole width of the window, so the two
+                    // slides side by side get as much room as there is. Its
+                    // text keeps the reading measure (readableWidth). Other
+                    // steps stop at 1200 pt.
+                    .frame(maxWidth: model.mode == .pro && model.step == .preview ? .infinity : 1200, alignment: .leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 // Every new step or screen starts at the top, wherever the
