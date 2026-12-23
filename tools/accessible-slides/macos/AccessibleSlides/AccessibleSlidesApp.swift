@@ -183,9 +183,15 @@ struct AccessibleSlidesApp: App {
             // Install LibreOffice opens its download page in the browser; it
             // is needed to open .ppt, .odp, WPS and PDF files and to save as
             // PDF or ODP. No ellipsis: it opens a web page, not a dialogue.
+            // Install Accessible Fonts (Chris, 23 December 2026) makes every
+            // font on Choose fixes available to other apps. No ellipsis: it
+            // acts at once, then says what it did.
             CommandMenu("Tools") {
                 Button { NSWorkspace.shared.open(OfficeConverter.downloadPage) } label: {
                     MenuItemLabel("Install LibreOffice", systemImage: "arrow.down.circle")
+                }
+                Button { FontInstaller.run(offered: model.catalogue?.fonts ?? [EngineSettings.defaults.font]) } label: {
+                    MenuItemLabel("Install Accessible Fonts", systemImage: "textformat")
                 }
             }
             CommandGroup(replacing: .help) {

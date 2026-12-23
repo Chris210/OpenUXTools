@@ -23533,6 +23533,220 @@
         }
       }
     },
+    "Accessible fonts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الخطوط سهلة القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tipografies accessibles"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přístupná písma"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ffontiau hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilgængelige skrifter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreie Schriften"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προσβάσιμες γραμματοσειρές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tipos de letra accesibles"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helppolukuiset fontit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Polices accessibles"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "גופנים נגישים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुलभ फ़ॉन्ट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pristupačni fontovi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentes betűtípusok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font aksesibel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font accessibili"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすいフォント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fon mudah baca"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lettleste skrifter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toegankelijke lettertypen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dostępne czcionki"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fontes acessíveis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tipos de letra acessíveis"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fonturi accesibile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Удобочитаемые шрифты"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prístupné písma"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dostopne pisave"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tillgängliga typsnitt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แบบอักษรที่อ่านง่าย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir yazı tipleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зручні для читання шрифти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phông chữ dễ đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "易读字体"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "易讀字體"
+          }
+        }
+      }
+    },
     "Accessible only" : {
       "localizations" : {
         "ar" : {
@@ -25674,6 +25888,434 @@
         }
       }
     },
+    "All accessible fonts are already installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جميع الخطوط سهلة القراءة مثبتة بالفعل"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Totes les tipografies accessibles ja estan instal·lades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všechna přístupná písma jsou již nainstalována"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae pob ffont hygyrch eisoes wedi’i osod"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle tilgængelige skrifter er allerede installeret"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle barrierefreien Schriften sind bereits installiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όλες οι προσβάσιμες γραμματοσειρές είναι ήδη εγκατεστημένες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todos los tipos de letra accesibles ya están instalados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaikki helppolukuiset fontit on jo asennettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toutes les polices accessibles sont déjà installées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כל הגופנים הנגישים כבר מותקנים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी सुलभ फ़ॉन्ट पहले से इंस्टॉल हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svi pristupačni fontovi već su instalirani"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Már minden akadálymentes betűtípus telepítve van"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua font aksesibel sudah diinstal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tutti i font accessibili sono già installati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすいフォントはすべてインストール済みです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체가 모두 이미 설치되어 있음"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua fon mudah baca sudah dipasang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle lettleste skrifter er allerede installert"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle toegankelijke lettertypen zijn al geïnstalleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wszystkie dostępne czcionki są już zainstalowane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas as fontes acessíveis já estão instaladas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todos os tipos de letra acessíveis já estão instalados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toate fonturile accesibile sunt deja instalate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Все удобочитаемые шрифты уже установлены"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všetky prístupné písma sú už nainštalované"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vse dostopne pisave so že nameščene"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alla tillgängliga typsnitt är redan installerade"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แบบอักษรที่อ่านง่ายทั้งหมดติดตั้งไว้แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tüm erişilebilir yazı tipleri zaten yüklü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Усі зручні для читання шрифти вже встановлено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tất cả phông chữ dễ đọc đã được cài đặt từ trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有易读字体均已安装，无需再安装"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有易讀字體均已安裝，無需再安裝"
+          }
+        }
+      }
+    },
+    "All accessible fonts are now installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم الآن تثبيت جميع الخطوط سهلة القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ara totes les tipografies accessibles estan instal·lades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všechna přístupná písma jsou nyní nainstalována"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae pob ffont hygyrch bellach wedi’i osod"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle tilgængelige skrifter er nu installeret"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle barrierefreien Schriften sind jetzt installiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όλες οι προσβάσιμες γραμματοσειρές είναι τώρα εγκατεστημένες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todos los tipos de letra accesibles están ahora instalados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaikki helppolukuiset fontit on nyt asennettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toutes les polices accessibles sont maintenant installées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כל הגופנים הנגישים מותקנים עכשיו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी सुलभ फ़ॉन्ट अब इंस्टॉल हो गए हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svi pristupačni fontovi sada su instalirani"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Most már minden akadálymentes betűtípus telepítve van"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua font aksesibel kini telah diinstal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tutti i font accessibili ora sono installati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすいフォントがすべてインストールされました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체가 모두 설치됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua fon mudah baca kini telah dipasang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle lettleste skrifter er nå installert"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle toegankelijke lettertypen zijn nu geïnstalleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wszystkie dostępne czcionki są teraz zainstalowane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas as fontes acessíveis agora estão instaladas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todos os tipos de letra acessíveis estão agora instalados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toate fonturile accesibile sunt acum instalate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Все удобочитаемые шрифты теперь установлены"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všetky prístupné písma sú teraz nainštalované"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vse dostopne pisave so zdaj nameščene"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alla tillgängliga typsnitt är nu installerade"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ติดตั้งแบบอักษรที่อ่านง่ายทั้งหมดแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tüm erişilebilir yazı tipleri artık yüklü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Усі зручні для читання шрифти тепер установлено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tất cả phông chữ dễ đọc hiện đã được cài đặt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有易读字体现已安装"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有易讀字體現已安裝"
+          }
+        }
+      }
+    },
     "Allow Apple’s Writing Tools in text boxes" : {
       "localizations" : {
         "ar" : {
@@ -26098,6 +26740,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "出現提示時，請允許 Every Slide 控制 Keynote。轉換後請檢查版面配置和閱讀順序。"
+          }
+        }
+      }
+    },
+    "Already on this Mac: %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موجود بالفعل على هذا الـ Mac: %@."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ja és en aquest Mac: %@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Již na tomto Macu: %@."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eisoes ar y Mac hwn: %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allerede på denne Mac: %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bereits auf diesem Mac: %@."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υπάρχει ήδη σε αυτό το Mac: %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya está en este Mac: %@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jo tällä Macilla: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjà sur ce Mac : %@."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כבר נמצא ב-Mac הזה: %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर पहले से मौजूद: %@."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Već na ovom Macu: %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Már megtalálható ezen a Macen: %@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sudah ada di Mac ini: %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Già su questo Mac: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacにすでにあります：%@。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에 이미 있음: %@."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sudah ada pada Mac ini: %@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allerede på denne Macen: %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al op deze Mac: %@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Już na tym Macu: %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já está neste Mac: %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já está neste Mac: %@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deja pe acest Mac: %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уже на этом Mac: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Už na tomto Macu: %@."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Že v tem Macu: %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Finns redan på den här datorn: %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "มีอยู่แล้วบน Mac เครื่องนี้: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaten bu Mac’te: %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уже на цьому Mac: %@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã có trên máy Mac này: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此 Mac 上已有：%@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這台 Mac 上已有：%@。"
           }
         }
       }
@@ -106009,6 +106865,220 @@
         }
       }
     },
+    "Could not be copied to your Fonts folder: %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذر النسخ إلى مجلد الخطوط لديك: %@."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No s’ha pogut copiar a la carpeta de tipografies: %@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepodařilo se zkopírovat do vaší složky písem: %@."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doedd dim modd copïo i’ch ffolder Ffontiau: %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunne ikke kopieres til din skriftmappe: %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konnte nicht in Ihren Schriftenordner kopiert werden: %@."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν ήταν δυνατή η αντιγραφή στον φάκελο γραμματοσειρών σας: %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido copiar en tu carpeta de tipos de letra: %@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ei voitu kopioida fonttikansioosi: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copie impossible dans votre dossier Polices : %@."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא ניתן היה להעתיק לתיקיית הגופנים: %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके फ़ॉन्ट फ़ोल्डर में कॉपी नहीं हो सका: %@."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nije se moglo kopirati u vašu mapu fontova: %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nem sikerült a betűtípusmappába másolni: %@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak dapat disalin ke folder Font Anda: %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile copiare nella tua cartella Font: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "フォントフォルダにコピーできませんでした：%@。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "서체 폴더에 복사할 수 없음: %@."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak dapat disalin ke folder Fon anda: %@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunne ikke kopieres til skriftmappen din: %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kon niet naar je lettertypemap worden gekopieerd: %@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się skopiować do folderu czcionek: %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível copiar para a sua pasta de fontes: %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível copiar para a sua pasta de tipos de letra: %@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu s-a putut copia în dosarul dvs. de fonturi: %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удалось скопировать в Вашу папку шрифтов: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepodarilo sa skopírovať do vášho priečinka písem: %@."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni bilo mogoče kopirati v vašo mapo s pisavami: %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunde inte kopieras till din typsnittsmapp: %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คัดลอกไปยังโฟลเดอร์แบบอักษรของคุณไม่ได้: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yazı tipleri klasörünüze kopyalanamadı: %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося скопіювати до вашої папки шрифтів: %@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể sao chép vào thư mục Phông chữ của bạn: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法拷贝到你的字体文件夹：%@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無法拷貝到你的字體檔案夾：%@。"
+          }
+        }
+      }
+    },
     "Find a fix" : {
       "localizations" : {
         "ar" : {
@@ -106433,6 +107503,648 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "尋找問題"
+          }
+        }
+      }
+    },
+    "In your Fonts folder but not in use: %@. Check in Font Book for fonts that are turned off." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "في مجلد الخطوط لديك ولكن غير مستخدم: %@. تحقق في Font Book من الخطوط المعطلة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "És a la carpeta de tipografies, però no s’utilitza: %@. Comprova al Font Book si hi ha tipografies desactivades."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ve vaší složce písem, ale nepoužívá se: %@. V aplikaci Font Book zkontrolujte, zda nejsou některá písma vypnutá."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn eich ffolder Ffontiau ond heb fod mewn defnydd: %@. Gwiriwch yn Font Book am ffontiau sydd wedi’u diffodd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I din skriftmappe, men ikke i brug: %@. Se i Skriftbog, om der er skrifter, som er slået fra."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In Ihrem Schriftenordner, aber nicht in Verwendung: %@. Prüfen Sie in der Schriftsammlung, ob Schriften deaktiviert sind."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Στον φάκελο γραμματοσειρών σας, αλλά δεν χρησιμοποιείται: %@. Ελέγξτε στο Font Book αν υπάρχουν απενεργοποιημένες γραμματοσειρές."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En tu carpeta de tipos de letra, pero sin usar: %@. Comprueba en Catálogo Tipográfico si hay tipos de letra desactivados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fonttikansiossasi, mutta ei käytössä: %@. Tarkista Kirjasinkirjasta, onko fontteja poistettu käytöstä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans votre dossier Polices, mais non utilisé : %@. Vérifiez dans Livre des polices si des polices sont désactivées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נמצא בתיקיית הגופנים אך אינו בשימוש: %@. יש לבדוק ב-Font Book אם יש גופנים כבויים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके फ़ॉन्ट फ़ोल्डर में है, लेकिन इस्तेमाल में नहीं: %@. Font Book में देखें कि कोई फ़ॉन्ट बंद तो नहीं है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U vašoj mapi fontova, ali se ne koristi: %@. U aplikaciji Font Book provjerite jesu li neki fontovi isključeni."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A betűtípusmappában van, de nincs használatban: %@. Ellenőrizze a Font Bookban, hogy vannak-e kikapcsolt betűtípusok."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ada di folder Font Anda tetapi tidak digunakan: %@. Periksa di Font Book apakah ada font yang dinonaktifkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nella tua cartella Font, ma non in uso: %@. Controlla in Libro Font se ci sono font disattivati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "フォントフォルダにありますが、使用されていません：%@。Font Bookで、オフになっているフォントがないか確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "서체 폴더에 있지만 사용 중이 아님: %@. 서체 관리자에서 꺼져 있는 서체가 있는지 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ada dalam folder Fon anda tetapi tidak digunakan: %@. Semak dalam Font Book sama ada terdapat fon yang dimatikan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I skriftmappen din, men ikke i bruk: %@. Se i Fontbok om noen skrifter er slått av."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In je lettertypemap, maar niet in gebruik: %@. Controleer in Lettertypecatalogus of er lettertypen zijn uitgeschakeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W folderze czcionek, ale nieużywane: %@. Sprawdź w aplikacji Album z czcionkami, czy jakieś czcionki są wyłączone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na sua pasta de fontes, mas não em uso: %@. Verifique no Catálogo de Fontes se há fontes desativadas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na sua pasta de tipos de letra, mas não em utilização: %@. Verifique no Font Book se há tipos de letra desativados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În dosarul dvs. de fonturi, dar neutilizat: %@. Verificați în Font Book dacă există fonturi dezactivate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В Вашей папке шрифтов, но не используется: %@. Проверьте в приложении «Шрифты», нет ли выключенных шрифтов."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vo vašom priečinku písem, ale nepoužíva sa: %@. V aplikácii Font Book skontrolujte, či nie sú niektoré písma vypnuté."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V vaši mapi s pisavami, vendar ni v uporabi: %@. V aplikaciji Font Book preverite, ali so katere pisave izklopljene."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Finns i din typsnittsmapp men används inte: %@. Kontrollera i Typsnittsbok om några typsnitt är avstängda."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อยู่ในโฟลเดอร์แบบอักษรของคุณแต่ไม่ได้ใช้งาน: %@ ตรวจสอบใน Font Book ว่ามีแบบอักษรที่ปิดอยู่หรือไม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yazı tipleri klasörünüzde ama kullanılmıyor: %@. Kapalı yazı tipi olup olmadığını Font Book’ta kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У вашій папці шрифтів, але не використовується: %@. Перевірте у Font Book, чи немає вимкнених шрифтів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Có trong thư mục Phông chữ của bạn nhưng không được sử dụng: %@. Kiểm tra trong Font Book xem có phông chữ nào bị tắt không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "位于你的字体文件夹中，但未在使用：%@。请在“字体册”中检查是否有已停用的字体。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "位於你的字體檔案夾中，但未在使用：%@。請在「字體簿」中檢查是否有已停用的字體。"
+          }
+        }
+      }
+    },
+    "Install Accessible Fonts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تثبيت الخطوط سهلة القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instal·lar les tipografies accessibles"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalovat přístupná písma"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gosod Ffontiau Hygyrch"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installer tilgængelige skrifter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreie Schriften installieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εγκατάσταση προσβάσιμων γραμματοσειρών"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalar tipos de letra accesibles"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Asenna helppolukuiset fontit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installer les polices accessibles"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "התקנת גופנים נגישים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुलभ फ़ॉन्ट इंस्टॉल करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instaliraj pristupačne fontove"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentes betűtípusok telepítése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instal Font Aksesibel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installa i font accessibili"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすいフォントをインストール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체 설치"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pasang Fon Mudah Baca"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installer lettleste skrifter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installeer toegankelijke lettertypen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zainstaluj dostępne czcionki"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalar Fontes Acessíveis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalar tipos de letra acessíveis"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalează fonturile accesibile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Установить удобочитаемые шрифты"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inštalovať prístupné písma"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Namesti dostopne pisave"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installera tillgängliga typsnitt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ติดตั้งแบบอักษรที่อ่านง่าย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir Yazı Tiplerini Yükle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Установити зручні для читання шрифти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cài đặt phông chữ dễ đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "安装易读字体"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "安裝易讀字體"
+          }
+        }
+      }
+    },
+    "Installed now: %@. Quit and reopen PowerPoint, Keynote and any other open apps to see new fonts." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم التثبيت الآن: %@. أغلق PowerPoint وKeynote وأي تطبيقات أخرى مفتوحة ثم أعد فتحها لرؤية الخطوط الجديدة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ha instal·lat ara: %@. Tanca i torna a obrir el PowerPoint, el Keynote i les altres apps obertes per veure les tipografies noves."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyní nainstalováno: %@. Chcete-li vidět nová písma, ukončete a znovu otevřete PowerPoint, Keynote a další otevřené aplikace."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wedi’i osod nawr: %@. Caewch ac ailagorwch PowerPoint, Keynote ac unrhyw apiau agored eraill i weld ffontiau newydd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installeret nu: %@. Slut og genåbn PowerPoint, Keynote og andre åbne apps for at se nye skrifter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt installiert: %@. Beenden Sie PowerPoint, Keynote und andere geöffnete Apps und öffnen Sie sie erneut, um neue Schriften zu sehen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εγκαταστάθηκε τώρα: %@. Τερματίστε και ανοίξτε ξανά το PowerPoint, το Keynote και τις άλλες ανοιχτές εφαρμογές για να δείτε τις νέες γραμματοσειρές."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalado ahora: %@. Cierra y vuelve a abrir PowerPoint, Keynote y las demás apps abiertas para ver los tipos de letra nuevos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Asennettu nyt: %@. Lopeta ja avaa uudelleen PowerPoint, Keynote ja muut avoimet apit, niin näet uudet fontit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installé à l’instant : %@. Quittez puis rouvrez PowerPoint, Keynote et les autres apps ouvertes pour voir les nouvelles polices."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הותקן עכשיו: %@. יש לסגור ולפתוח מחדש את PowerPoint, את Keynote ויישומים פתוחים אחרים כדי לראות גופנים חדשים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी इंस्टॉल किया गया: %@. नए फ़ॉन्ट देखने के लिए PowerPoint, Keynote और दूसरे खुले ऐप बंद करके फिर से खोलें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Upravo instalirano: %@. Zatvorite i ponovno otvorite PowerPoint, Keynote i ostale otvorene aplikacije kako biste vidjeli nove fontove."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Most telepítve: %@. Az új betűtípusok megjelenítéséhez lépjen ki a PowerPointból, a Keynote-ból és a többi megnyitott appból, majd nyissa meg őket újra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baru saja diinstal: %@. Tutup dan buka lagi PowerPoint, Keynote, dan app lain yang terbuka untuk melihat font baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installato ora: %@. Esci e riapri PowerPoint, Keynote e le altre app aperte per vedere i nuovi font."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "インストールしました：%@。新しいフォントを表示するには、PowerPoint、Keynote、その他の開いているアプリを終了して開き直してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "지금 설치됨: %@. 새로운 서체를 보려면 PowerPoint, Keynote 및 열려 있는 다른 앱을 종료한 다음 다시 여십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baru dipasang: %@. Tutup dan buka semula PowerPoint, Keynote dan app lain yang terbuka untuk melihat fon baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installert nå: %@. Avslutt og åpne PowerPoint, Keynote og andre åpne apper på nytt for å se nye skrifter."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu geïnstalleerd: %@. Stop PowerPoint, Keynote en andere open apps en open ze opnieuw om nieuwe lettertypen te zien."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zainstalowano teraz: %@. Aby zobaczyć nowe czcionki, zakończ i ponownie otwórz PowerPoint, Keynote i inne otwarte aplikacje."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalado agora: %@. Encerre e reabra o PowerPoint, o Keynote e os outros apps abertos para ver as novas fontes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalado agora: %@. Encerre e reabra o PowerPoint, o Keynote e as outras apps abertas para ver os novos tipos de letra."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instalat acum: %@. Închideți și redeschideți PowerPoint, Keynote și celelalte aplicații deschise pentru a vedea fonturile noi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Установлено сейчас: %@. Чтобы увидеть новые шрифты, завершите и снова откройте PowerPoint, Keynote и другие открытые приложения."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teraz nainštalované: %@. Ak chcete vidieť nové písma, ukončite a znova otvorte PowerPoint, Keynote a ďalšie otvorené aplikácie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pravkar nameščeno: %@. Če želite videti nove pisave, zaprite in znova odprite PowerPoint, Keynote in druge odprte aplikacije."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installerat nu: %@. Avsluta och öppna PowerPoint, Keynote och andra öppna appar igen för att se nya typsnitt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ติดตั้งแล้วตอนนี้: %@ ออกจาก PowerPoint, Keynote และแอปอื่นที่เปิดอยู่ แล้วเปิดใหม่เพื่อดูแบบอักษรใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi yüklendi: %@. Yeni yazı tiplerini görmek için PowerPoint, Keynote ve diğer açık uygulamalardan çıkıp onları yeniden açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Установлено щойно: %@. Щоб побачити нові шрифти, закрийте й знову відкрийте PowerPoint, Keynote та інші відкриті програми."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vừa cài đặt: %@. Thoát và mở lại PowerPoint, Keynote cùng các ứng dụng đang mở khác để thấy phông chữ mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "刚刚安装：%@。请退出并重新打开 PowerPoint、Keynote 和其他已打开的 App，以查看新字体。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "剛剛安裝：%@。請結束並重新打開 PowerPoint、Keynote 和其他已打開的 App，以查看新字體。"
           }
         }
       }
@@ -106865,6 +108577,458 @@
         }
       }
     },
+    "Not on this Mac: %@. The licence does not let EverySlide include these fonts. They normally come with macOS, so check in Font Book for fonts that are turned off." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير موجود على هذا الـ Mac: %@. لا يسمح الترخيص بتضمين هذه الخطوط في EverySlide. تأتي عادةً مع macOS، لذا تحقق في Font Book من الخطوط المعطلة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No és en aquest Mac: %@. La llicència no permet que l’EverySlide inclogui aquestes tipografies. Normalment venen amb el macOS; comprova al Font Book si hi ha tipografies desactivades."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Není na tomto Macu: %@. Licence nedovoluje, aby EverySlide tato písma obsahoval. Obvykle jsou součástí macOS, proto v aplikaci Font Book zkontrolujte, zda nejsou vypnutá."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ddim ar y Mac hwn: %@. Dydy’r drwydded ddim yn gadael i EverySlide gynnwys y ffontiau hyn. Maen nhw fel arfer yn dod gyda macOS, felly gwiriwch yn Font Book am ffontiau sydd wedi’u diffodd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ikke på denne Mac: %@. Licensen tillader ikke, at EverySlide medtager disse skrifter. De følger normalt med macOS, så se i Skriftbog, om der er skrifter, som er slået fra."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht auf diesem Mac: %@. Die Lizenz erlaubt es nicht, dass EverySlide diese Schriften enthält. Normalerweise gehören sie zu macOS. Prüfen Sie daher in der Schriftsammlung, ob Schriften deaktiviert sind."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν υπάρχει σε αυτό το Mac: %@. Η άδεια δεν επιτρέπει στο EverySlide να περιλαμβάνει αυτές τις γραμματοσειρές. Συνήθως συνοδεύουν το macOS, οπότε ελέγξτε στο Font Book αν υπάρχουν απενεργοποιημένες γραμματοσειρές."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this Mac: %@. The licence does not let EverySlide include these fonts. They normally come with macOS, so check in Font Book for fonts that are turned off."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this Mac: %@. The licence does not let EverySlide include these fonts. They normally come with macOS, so check in Font Book for fonts that are turned off."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this Mac: %@. The licence does not let EverySlide include these fonts. They normally come with macOS, so check in Font Book for fonts that are turned off."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this Mac: %@. The license does not let EverySlide include these fonts. They normally come with macOS, so check in Font Book for fonts that are turned off."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No está en este Mac: %@. La licencia no permite que EverySlide incluya estos tipos de letra. Normalmente vienen con macOS, así que comprueba en Catálogo Tipográfico si hay tipos de letra desactivados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ei tällä Macilla: %@. Lisenssi ei salli, että EverySlide sisältää nämä fontit. Ne tulevat yleensä macOS:n mukana, joten tarkista Kirjasinkirjasta, onko fontteja poistettu käytöstä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Absent de ce Mac : %@. La licence ne permet pas à EverySlide d’inclure ces polices. Elles sont normalement fournies avec macOS : vérifiez dans Livre des polices si des polices sont désactivées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא נמצא ב-Mac הזה: %@. הרישיון אינו מאפשר ל-EverySlide לכלול את הגופנים האלה. בדרך כלל הם מגיעים עם macOS, לכן יש לבדוק ב-Font Book אם יש גופנים כבויים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर नहीं है: %@. लाइसेंस EverySlide को ये फ़ॉन्ट शामिल करने की अनुमति नहीं देता। ये आम तौर पर macOS के साथ आते हैं, इसलिए Font Book में देखें कि कोई फ़ॉन्ट बंद तो नहीं है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nije na ovom Macu: %@. Licenca ne dopušta da EverySlide sadrži te fontove. Obično dolaze s macOS-om, pa u aplikaciji Font Book provjerite jesu li isključeni."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nem található ezen a Macen: %@. A licenc nem engedi, hogy az EverySlide tartalmazza ezeket a betűtípusokat. Általában a macOS részei, ezért ellenőrizze a Font Bookban, hogy vannak-e kikapcsolt betűtípusok."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada di Mac ini: %@. Lisensinya tidak mengizinkan EverySlide menyertakan font ini. Font ini biasanya disertakan dengan macOS, jadi periksa di Font Book apakah ada font yang dinonaktifkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non presente su questo Mac: %@. La licenza non consente a EverySlide di includere questi font. Di solito sono forniti con macOS, quindi controlla in Libro Font se ci sono font disattivati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacにありません：%@。ライセンスにより、これらのフォントをEverySlideに含めることはできません。通常はmacOSに付属しているため、Font Bookで、オフになっているフォントがないか確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에 없음: %@. 라이선스 때문에 EverySlide에 이 서체를 포함할 수 없습니다. 보통 macOS에 포함되어 있으므로 서체 관리자에서 꺼져 있는 서체가 있는지 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada pada Mac ini: %@. Lesennya tidak membenarkan EverySlide menyertakan fon ini. Fon ini biasanya disertakan dengan macOS, jadi semak dalam Font Book sama ada terdapat fon yang dimatikan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ikke på denne Macen: %@. Lisensen tillater ikke at EverySlide inkluderer disse skriftene. De følger vanligvis med macOS, så se i Fontbok om noen skrifter er slått av."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niet op deze Mac: %@. De licentie staat niet toe dat EverySlide deze lettertypen bevat. Ze worden normaal bij macOS geleverd, dus controleer in Lettertypecatalogus of er lettertypen zijn uitgeschakeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brak na tym Macu: %@. Licencja nie pozwala dołączyć tych czcionek do EverySlide. Zwykle są częścią macOS, więc sprawdź w aplikacji Album z czcionkami, czy nie są wyłączone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não está neste Mac: %@. A licença não permite que o EverySlide inclua essas fontes. Elas normalmente vêm com o macOS, então verifique no Catálogo de Fontes se há fontes desativadas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não está neste Mac: %@. A licença não permite que o EverySlide inclua estes tipos de letra. Normalmente vêm com o macOS, por isso verifique no Font Book se há tipos de letra desativados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu este pe acest Mac: %@. Licența nu permite ca EverySlide să includă aceste fonturi. De obicei vin cu macOS, așa că verificați în Font Book dacă există fonturi dezactivate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нет на этом Mac: %@. Лицензия не позволяет включать эти шрифты в EverySlide. Обычно они входят в macOS, поэтому проверьте в приложении «Шрифты», нет ли выключенных шрифтов."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie je na tomto Macu: %@. Licencia nedovoľuje, aby EverySlide obsahoval tieto písma. Zvyčajne sú súčasťou macOS, preto v aplikácii Font Book skontrolujte, či nie sú vypnuté."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni v tem Macu: %@. Licenca ne dovoljuje, da bi EverySlide vseboval te pisave. Običajno so del sistema macOS, zato v aplikaciji Font Book preverite, ali so izklopljene."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Finns inte på den här datorn: %@. Licensen tillåter inte att EverySlide innehåller dessa typsnitt. De följer normalt med macOS, så kontrollera i Typsnittsbok om några typsnitt är avstängda."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่มีบน Mac เครื่องนี้: %@ สัญญาอนุญาตไม่ให้ EverySlide รวมแบบอักษรเหล่านี้ไว้ โดยปกติแบบอักษรเหล่านี้มาพร้อมกับ macOS โปรดตรวจสอบใน Font Book ว่ามีแบบอักษรที่ปิดอยู่หรือไม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac’te yok: %@. Lisans, EverySlide’ın bu yazı tiplerini içermesine izin vermiyor. Normalde macOS ile gelirler; kapalı yazı tipi olup olmadığını Font Book’ta kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Немає на цьому Mac: %@. Ліцензія не дозволяє включати ці шрифти до EverySlide. Зазвичай вони входять до macOS, тому перевірте у Font Book, чи немає вимкнених шрифтів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không có trên máy Mac này: %@. Giấy phép không cho phép EverySlide kèm theo các phông chữ này. Chúng thường đi kèm macOS, vì vậy hãy kiểm tra trong Font Book xem có phông chữ nào bị tắt không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此 Mac 上没有：%@。许可证不允许 EverySlide 包含这些字体。它们通常随 macOS 提供，请在“字体册”中检查是否有已停用的字体。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這台 Mac 上沒有：%@。授權條款不允許 EverySlide 包含這些字體。它們通常隨 macOS 提供，請在「字體簿」中檢查是否有已停用的字體。"
+          }
+        }
+      }
+    },
+    "Open Font Book" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح Font Book"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrir el Font Book"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřít Font Book"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agor Font Book"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åbn Skriftbog"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schriftsammlung öffnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Άνοιγμα του Font Book"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir Catálogo Tipográfico"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avaa Kirjasinkirja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir Livre des polices"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פתיחת Font Book"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font Book खोलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvori Font Book"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font Book megnyitása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka Font Book"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri Libro Font"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font Bookを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "서체 관리자 열기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka Font Book"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åpne Fontbok"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Lettertypecatalogus"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz Album z czcionkami"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir o Catálogo de Fontes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir o Font Book"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide Font Book"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Открыть «Шрифты»"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvoriť Font Book"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpri Font Book"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öppna Typsnittsbok"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปิด Font Book"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Font Book’u Aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрити Font Book"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở Font Book"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开“字体册”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打開「字體簿」"
+          }
+        }
+      }
+    },
     "Show Matches on the Accessibility Tab" : {
       "localizations" : {
         "ar" : {
@@ -107289,6 +109453,434 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "在「神經多樣性友善」標籤頁中顯示相符項目"
+          }
+        }
+      }
+    },
+    "Some accessible fonts are not installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بعض الخطوط سهلة القراءة غير مثبتة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunes tipografies accessibles no estan instal·lades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Některá přístupná písma nejsou nainstalována"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dydy rhai ffontiau hygyrch ddim wedi’u gosod"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nogle tilgængelige skrifter er ikke installeret"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einige barrierefreie Schriften sind nicht installiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ορισμένες προσβάσιμες γραμματοσειρές δεν είναι εγκατεστημένες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunos tipos de letra accesibles no están instalados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Joitakin helppolukuisia fontteja ei ole asennettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Certaines polices accessibles ne sont pas installées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "חלק מהגופנים הנגישים אינם מותקנים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ सुलभ फ़ॉन्ट इंस्टॉल नहीं हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neki pristupačni fontovi nisu instalirani"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Néhány akadálymentes betűtípus nincs telepítve"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beberapa font aksesibel belum diinstal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alcuni font accessibili non sono installati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "インストールされていない読みやすいフォントがあります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체 중 일부가 설치되어 있지 않음"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesetengah fon mudah baca tidak dipasang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noen lettleste skrifter er ikke installert"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sommige toegankelijke lettertypen zijn niet geïnstalleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektóre dostępne czcionki nie są zainstalowane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algumas fontes acessíveis não estão instaladas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alguns tipos de letra acessíveis não estão instalados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unele fonturi accesibile nu sunt instalate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Некоторые удобочитаемые шрифты не установлены"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektoré prístupné písma nie sú nainštalované"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nekatere dostopne pisave niso nameščene"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vissa tillgängliga typsnitt är inte installerade"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แบบอักษรที่อ่านง่ายบางแบบยังไม่ได้ติดตั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bazı erişilebilir yazı tipleri yüklü değil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Деякі зручні для читання шрифти не встановлено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Một số phông chữ dễ đọc chưa được cài đặt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "部分易读字体尚未安装"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "部分易讀字體尚未安裝"
+          }
+        }
+      }
+    },
+    "Tools › Install Accessible Fonts makes the fonts offered on Choose fixes available to PowerPoint, Keynote and other apps on this Mac. Atkinson Hyperlegible Next comes with EverySlide and is copied to your own Fonts folder, so nothing is downloaded. Arial and Verdana come with macOS. Fonts are not saved inside your presentation: anyone who opens it without the font sees a substitute." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتيح الأدوات › تثبيت الخطوط سهلة القراءة الخطوط المعروضة في اختيار الإصلاحات لاستخدامها في PowerPoint وKeynote والتطبيقات الأخرى على هذا الـ Mac. يأتي خط Atkinson Hyperlegible Next مع EverySlide ويُنسخ إلى مجلد الخطوط الخاص بك، لذلك لا يتم تنزيل أي شيء. يأتي Arial وVerdana مع macOS. لا تُحفظ الخطوط داخل العرض التقديمي: من يفتحه دون وجود الخط لديه يرى خطًا بديلًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eines › Instal·lar les tipografies accessibles fa que les tipografies que s’ofereixen a Triar correccions estiguin disponibles per al PowerPoint, el Keynote i altres apps d’aquest Mac. Atkinson Hyperlegible Next ve amb l’EverySlide i es copia a la teva carpeta de tipografies, de manera que no es descarrega res. Arial i Verdana venen amb el macOS. Les tipografies no es desen dins de la presentació: qui l’obri sense la tipografia en veurà una de substitució."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje › Instalovat přístupná písma zpřístupní písma nabízená v části Vybrat opravy pro PowerPoint, Keynote a další aplikace na tomto Macu. Atkinson Hyperlegible Next je součástí EverySlide a zkopíruje se do vaší vlastní složky písem, takže se nic nestahuje. Arial a Verdana jsou součástí macOS. Písma se neukládají do prezentace: kdo ji otevře bez daného písma, uvidí náhradní."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Offer › Gosod Ffontiau Hygyrch yn sicrhau bod y ffontiau sy’n cael eu cynnig yn Dewis trwsiadau ar gael i PowerPoint, Keynote ac apiau eraill ar y Mac hwn. Daw Atkinson Hyperlegible Next gydag EverySlide ac mae’n cael ei gopïo i’ch ffolder Ffontiau eich hun, felly does dim yn cael ei lawrlwytho. Daw Arial a Verdana gyda macOS. Dydy ffontiau ddim yn cael eu cadw y tu mewn i’ch cyflwyniad: bydd unrhyw un sy’n ei agor heb y ffont yn gweld un arall yn ei le."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Værktøjer › Installer tilgængelige skrifter gør skrifterne under Vælg rettelser tilgængelige for PowerPoint, Keynote og andre apps på denne Mac. Atkinson Hyperlegible Next følger med EverySlide og kopieres til din egen skriftmappe, så intet hentes. Arial og Verdana følger med macOS. Skrifter gemmes ikke i præsentationen: Den, der åbner den uden skriften, ser en erstatning."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "„Werkzeuge“ › „Barrierefreie Schriften installieren“ macht die Schriften, die unter „Korrekturen auswählen“ angeboten werden, für PowerPoint, Keynote und andere Apps auf diesem Mac verfügbar. Atkinson Hyperlegible Next gehört zu EverySlide und wird in Ihren eigenen Schriftenordner kopiert, es wird also nichts geladen. Arial und Verdana gehören zu macOS. Schriften werden nicht in der Präsentation gespeichert: Wer sie ohne die Schrift öffnet, sieht eine Ersatzschrift."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εντολή Εργαλεία › Εγκατάσταση προσβάσιμων γραμματοσειρών κάνει τις γραμματοσειρές που προσφέρονται στην ενότητα «Επιλογή διορθώσεων» διαθέσιμες στο PowerPoint, το Keynote και άλλες εφαρμογές σε αυτό το Mac. Η Atkinson Hyperlegible Next περιλαμβάνεται στο EverySlide και αντιγράφεται στον δικό σας φάκελο γραμματοσειρών, οπότε δεν γίνεται λήψη. Οι Arial και Verdana συνοδεύουν το macOS. Οι γραμματοσειρές δεν αποθηκεύονται μέσα στην παρουσίαση: όποιος την ανοίξει χωρίς τη γραμματοσειρά βλέπει κάποια άλλη στη θέση της."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Herramientas › Instalar tipos de letra accesibles hace que los tipos de letra que se ofrecen en Elegir correcciones estén disponibles para PowerPoint, Keynote y otras apps de este Mac. Atkinson Hyperlegible Next viene con EverySlide y se copia en tu propia carpeta de tipos de letra, así que no se descarga nada. Arial y Verdana vienen con macOS. Los tipos de letra no se guardan dentro de la presentación: quien la abra sin el tipo de letra verá otro en su lugar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Työkalut › Asenna helppolukuiset fontit tuo Valitse korjaukset -kohdassa tarjotut fontit PowerPointin, Keynoten ja muiden tämän Macin appien käyttöön. Atkinson Hyperlegible Next tulee EverySliden mukana ja kopioidaan omaan fonttikansioosi, joten mitään ei ladata. Arial ja Verdana tulevat macOS:n mukana. Fontteja ei tallenneta esitykseen: jos avaajalla ei ole fonttia, hän näkee sen tilalla toisen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outils › Installer les polices accessibles met les polices proposées dans « Choisir les corrections » à la disposition de PowerPoint, de Keynote et des autres apps de ce Mac. Atkinson Hyperlegible Next est fournie avec EverySlide et copiée dans votre propre dossier Polices : rien n’est téléchargé. Arial et Verdana sont fournies avec macOS. Les polices ne sont pas enregistrées dans la présentation : une personne qui l’ouvre sans la police voit une police de remplacement."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כלים › התקנת גופנים נגישים הופך את הגופנים המוצעים בשלב בחירת תיקונים לזמינים ל-PowerPoint, ל-Keynote וליישומים אחרים ב-Mac הזה. Atkinson Hyperlegible Next מגיע עם EverySlide ומועתק לתיקיית הגופנים האישית, כך ששום דבר אינו יורד מהרשת. Arial ו-Verdana מגיעים עם macOS. הגופנים אינם נשמרים בתוך המצגת: מי שיפתח אותה בלי הגופן יראה גופן חלופי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टूल › सुलभ फ़ॉन्ट इंस्टॉल करें से “फ़िक्स चुनें” में दिए गए फ़ॉन्ट इस Mac पर PowerPoint, Keynote और दूसरे ऐप में उपलब्ध हो जाते हैं। Atkinson Hyperlegible Next EverySlide के साथ आता है और आपके अपने फ़ॉन्ट फ़ोल्डर में कॉपी किया जाता है, इसलिए कुछ भी डाउनलोड नहीं होता। Arial और Verdana macOS के साथ आते हैं। फ़ॉन्ट प्रेज़ेंटेशन के अंदर सेव नहीं होते: जिसके पास फ़ॉन्ट नहीं है, उसे उसकी जगह दूसरा फ़ॉन्ट दिखेगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alati › Instaliraj pristupačne fontove čini fontove ponuđene u koraku „Odaberite ispravke” dostupnima PowerPointu, Keynoteu i drugim aplikacijama na ovom Macu. Atkinson Hyperlegible Next dolazi s EverySlideom i kopira se u vašu mapu fontova, pa se ništa ne preuzima. Arial i Verdana dolaze s macOS-om. Fontovi se ne spremaju u prezentaciju: tko je otvori bez tog fonta, vidjet će zamjenski."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Eszközök › Akadálymentes betűtípusok telepítése paranccsal a „Javítások kiválasztása” részen kínált betűtípusok elérhetővé válnak a PowerPoint, a Keynote és a Mac más appjai számára. Az Atkinson Hyperlegible Next az EverySlide része, és a saját betűtípusmappájába másolódik, így semmit sem kell letölteni. Az Arial és a Verdana a macOS része. A betűtípusok nem kerülnek bele a prezentációba: aki a betűtípus nélkül nyitja meg, helyettesítő betűtípust lát."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat › Instal Font Aksesibel membuat font yang ditawarkan di Pilih perbaikan tersedia untuk PowerPoint, Keynote, dan app lain di Mac ini. Atkinson Hyperlegible Next disertakan dengan EverySlide dan disalin ke folder Font Anda sendiri, jadi tidak ada yang diunduh. Arial dan Verdana disertakan dengan macOS. Font tidak disimpan di dalam presentasi: siapa pun yang membukanya tanpa font tersebut akan melihat font pengganti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strumenti › Installa i font accessibili rende i font proposti in Scegli le correzioni disponibili per PowerPoint, Keynote e le altre app su questo Mac. Atkinson Hyperlegible Next è incluso in EverySlide e viene copiato nella tua cartella Font, quindi non viene scaricato nulla. Arial e Verdana sono forniti con macOS. I font non vengono salvati nella presentazione: chi la apre senza il font ne vede uno sostitutivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「ツール」›「読みやすいフォントをインストール」を選ぶと、「修正を選ぶ」で選べるフォントを、このMacのPowerPoint、Keynote、その他のアプリで使えるようになります。Atkinson Hyperlegible NextはEverySlideに含まれており、ご自身のフォントフォルダにコピーされるため、ダウンロードは行われません。ArialとVerdanaはmacOSに付属しています。フォントはプレゼンテーションの中には保存されません。フォントがない環境で開くと、代わりのフォントで表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "도구 › 읽기 쉬운 서체 설치를 선택하면 ‘수정 선택’에서 제공하는 서체를 이 Mac의 PowerPoint, Keynote 및 다른 앱에서 사용할 수 있습니다. Atkinson Hyperlegible Next 서체는 EverySlide에 포함되어 있고 사용자의 서체 폴더로 복사되므로 아무것도 다운로드하지 않습니다. Arial과 Verdana는 macOS에 포함되어 있습니다. 서체는 프레젠테이션 안에 저장되지 않습니다. 서체가 없는 사람이 열면 대체 서체로 표시됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat › Pasang Fon Mudah Baca menjadikan fon yang ditawarkan dalam Pilih pembetulan tersedia untuk PowerPoint, Keynote dan app lain pada Mac ini. Atkinson Hyperlegible Next disertakan dengan EverySlide dan disalin ke folder Fon anda sendiri, jadi tiada apa-apa yang dimuat turun. Arial dan Verdana disertakan dengan macOS. Fon tidak disimpan dalam persembahan: sesiapa yang membukanya tanpa fon itu akan melihat fon gantian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verktøy › Installer lettleste skrifter gjør skriftene under Velg rettinger tilgjengelige for PowerPoint, Keynote og andre apper på denne Macen. Atkinson Hyperlegible Next følger med EverySlide og kopieres til din egen skriftmappe, så ingenting lastes ned. Arial og Verdana følger med macOS. Skrifter lagres ikke i presentasjonen: Den som åpner den uten skriften, ser en erstatning."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hulpmiddelen › Installeer toegankelijke lettertypen maakt de lettertypen bij Kies correcties beschikbaar voor PowerPoint, Keynote en andere apps op deze Mac. Atkinson Hyperlegible Next wordt bij EverySlide geleverd en naar je eigen lettertypemap gekopieerd, dus er wordt niets gedownload. Arial en Verdana worden bij macOS geleverd. Lettertypen worden niet in de presentatie bewaard: wie die opent zonder het lettertype, ziet een vervangend lettertype."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Narzędzia › Zainstaluj dostępne czcionki udostępnia czcionki z sekcji „Wybierz poprawki” w PowerPoincie, Keynote i innych aplikacjach na tym Macu. Atkinson Hyperlegible Next jest częścią EverySlide i jest kopiowana do Twojego folderu czcionek, więc nic nie jest pobierane. Arial i Verdana są częścią macOS. Czcionki nie są zapisywane w prezentacji: osoba, która otworzy ją bez danej czcionki, zobaczy zamiennik."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas › Instalar Fontes Acessíveis disponibiliza as fontes oferecidas em Escolher correções para o PowerPoint, o Keynote e outros apps neste Mac. A Atkinson Hyperlegible Next vem com o EverySlide e é copiada para a sua própria pasta de fontes, portanto nada é baixado. Arial e Verdana vêm com o macOS. As fontes não são salvas dentro da apresentação: quem a abrir sem a fonte verá uma substituta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas › Instalar tipos de letra acessíveis disponibiliza os tipos de letra oferecidos em Escolher correções para o PowerPoint, o Keynote e outras apps neste Mac. O Atkinson Hyperlegible Next vem com o EverySlide e é copiado para a sua própria pasta de tipos de letra, pelo que nada é descarregado. O Arial e o Verdana vêm com o macOS. Os tipos de letra não são guardados dentro da apresentação: quem a abrir sem o tipo de letra verá um substituto."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instrumente › Instalează fonturile accesibile face ca fonturile oferite în „Alegeți corecturile” să fie disponibile pentru PowerPoint, Keynote și alte aplicații de pe acest Mac. Atkinson Hyperlegible Next vine cu EverySlide și este copiat în propriul dosar de fonturi, deci nu se descarcă nimic. Arial și Verdana vin cu macOS. Fonturile nu sunt salvate în prezentare: cine o deschide fără font vede un înlocuitor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Команда «Инструменты» › «Установить удобочитаемые шрифты» делает шрифты из раздела «Выбор исправлений» доступными для PowerPoint, Keynote и других приложений на этом Mac. Шрифт Atkinson Hyperlegible Next входит в EverySlide и копируется в Вашу папку шрифтов, поэтому ничего не загружается. Arial и Verdana входят в macOS. Шрифты не сохраняются в презентации: если у открывшего её нет шрифта, он увидит замену."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje › Inštalovať prístupné písma sprístupní písma ponúkané v časti Vybrať opravy pre PowerPoint, Keynote a ďalšie aplikácie na tomto Macu. Atkinson Hyperlegible Next je súčasťou EverySlide a skopíruje sa do vášho vlastného priečinka písem, takže sa nič nesťahuje. Arial a Verdana sú súčasťou macOS. Písma sa neukladajú do prezentácie: kto ju otvorí bez daného písma, uvidí náhradné."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orodja › Namesti dostopne pisave omogoči, da so pisave, ponujene v razdelku »Izberite popravke«, na voljo PowerPointu, Keynotu in drugim aplikacijam v tem Macu. Atkinson Hyperlegible Next je del EverySlida in se kopira v vašo mapo s pisavami, zato se nič ne prenaša. Arial in Verdana sta del sistema macOS. Pisave se ne shranijo v predstavitev: kdor jo odpre brez pisave, vidi nadomestno."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verktyg › Installera tillgängliga typsnitt gör typsnitten under Välj åtgärder tillgängliga för PowerPoint, Keynote och andra appar på den här datorn. Atkinson Hyperlegible Next följer med EverySlide och kopieras till din egen typsnittsmapp, så inget hämtas. Arial och Verdana följer med macOS. Typsnitt sparas inte i presentationen: den som öppnar den utan typsnittet ser ett ersättningstypsnitt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เครื่องมือ › ติดตั้งแบบอักษรที่อ่านง่าย ทำให้แบบอักษรที่มีใน “เลือกการแก้ไข” ใช้ได้ใน PowerPoint, Keynote และแอปอื่นบน Mac เครื่องนี้ Atkinson Hyperlegible Next มาพร้อมกับ EverySlide และจะถูกคัดลอกไปยังโฟลเดอร์แบบอักษรของคุณเอง จึงไม่มีการดาวน์โหลดใดๆ ส่วน Arial และ Verdana มาพร้อมกับ macOS แบบอักษรจะไม่ถูกบันทึกไว้ในงานนำเสนอ ผู้ที่เปิดโดยไม่มีแบบอักษรนั้นจะเห็นแบบอักษรอื่นแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Araçlar › Erişilebilir Yazı Tiplerini Yükle, “Düzeltmeleri seç” bölümünde sunulan yazı tiplerini bu Mac’teki PowerPoint, Keynote ve diğer uygulamalarda kullanılabilir yapar. Atkinson Hyperlegible Next, EverySlide ile gelir ve kendi yazı tipleri klasörünüze kopyalanır; hiçbir şey indirilmez. Arial ve Verdana macOS ile gelir. Yazı tipleri sununun içine kaydedilmez: sunuyu yazı tipi olmadan açan kişi yerine başka bir yazı tipi görür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Команда «Інструменти» › «Установити зручні для читання шрифти» робить шрифти з розділу «Вибір виправлень» доступними для PowerPoint, Keynote та інших програм на цьому Mac. Шрифт Atkinson Hyperlegible Next входить до EverySlide і копіюється до вашої папки шрифтів, тому нічого не завантажується. Arial і Verdana входять до macOS. Шрифти не зберігаються в презентації: хто відкриє її без шрифту, побачить заміну."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Công cụ › Cài đặt phông chữ dễ đọc giúp PowerPoint, Keynote và các ứng dụng khác trên máy Mac này dùng được các phông chữ có trong “Chọn bản sửa”. Atkinson Hyperlegible Next đi kèm EverySlide và được sao chép vào thư mục Phông chữ của riêng bạn, nên không cần tải xuống gì. Arial và Verdana đi kèm macOS. Phông chữ không được lưu trong bài thuyết trình: người mở mà không có phông chữ đó sẽ thấy phông chữ thay thế."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“工具”›“安装易读字体”可让此 Mac 上的 PowerPoint、Keynote 和其他 App 使用“选择修复”中提供的字体。Atkinson Hyperlegible Next 随 EverySlide 提供，会拷贝到你自己的字体文件夹，因此不会下载任何内容。Arial 和 Verdana 随 macOS 提供。字体不会存储在演示文稿中：没有该字体的人打开时会看到替代字体。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「工具」›「安裝易讀字體」可讓這台 Mac 上的 PowerPoint、Keynote 和其他 App 使用「選擇修正」中提供的字體。Atkinson Hyperlegible Next 隨 EverySlide 提供，會拷貝到你自己的字體檔案夾，因此不會下載任何內容。Arial 和 Verdana 隨 macOS 提供。字體不會儲存在簡報中：沒有該字體的人打開時會看到替代字體。"
           }
         }
       }
