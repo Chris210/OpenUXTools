@@ -6,9 +6,9 @@ import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, r
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, resolveColour, runFont, runStyle, textBackground } from './style.ts';
-import type { RGB } from './style.ts';
-import { ensureParagraphProps, ensureRunProps, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
+import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, runFont, runStyle, textBackground } from './style.ts';
+import type { Fill, RGB } from './style.ts';
+import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
 import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
@@ -230,7 +230,11 @@ export function checkAlignment(ctx: Context): void {
     });
     if (!justified.length) continue;
     if (ctx.report('left-aligned', slide.number, { count: justified.length, severity: 'suggestion', detail: `${plural(justified.length, 'justified paragraph')}.` })) {
-      for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute('algn', 'l');
+      for (const { paragraph, shape } of justified) {
+        // Right-to-left text starts at the right.
+        const rtl = on(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute('rtl') || null));
+        ensureParagraphProps(paragraph).setAttribute('algn', rtl ? 'r' : 'l');
+      }
       ctx.pkg.touch(slide.path);
     }
   }
@@ -253,8 +257,9 @@ export function checkEmphasis(ctx: Context): void {
     if (ctx.report('bold-emphasis', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} in italics or underlined.` })) {
       for (const { run } of targets) {
         const rPr = kid(run, NS.a, 'rPr')!;
-        rPr.removeAttribute('i');
-        if (!kid(rPr, NS.a, 'hlinkClick')) rPr.removeAttribute('u');
+        // Switched off, not just taken away: the template may set them too.
+        if (on(rPr.getAttribute('i'))) rPr.setAttribute('i', '0');
+        if (rPr.getAttribute('u') && !kid(rPr, NS.a, 'hlinkClick')) rPr.setAttribute('u', 'none');
         rPr.setAttribute('b', '1');
       }
       ctx.pkg.touch(slide.path);
@@ -391,7 +396,7 @@ export function checkTypedBullets(ctx: Context): void {
   for (const slide of ctx.slides()) {
     const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
       const pPr = kid(paragraph, NS.a, 'pPr');
-      if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum'))) return false;
+      if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip'))) return false;
       return TYPED_BULLET.test(paragraphText(paragraph));
     });
     // A line that starts with a dash or asterisk only counts as a list item
@@ -418,17 +423,11 @@ export function checkTypedBullets(ctx: Context): void {
         }
         const inherited = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
           if (kid(pPr, NS.a, 'buNone')) return 'none';
-          if (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum')) return 'bullet';
+          if (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip')) return 'bullet';
           return null;
         });
         if (inherited === 'bullet') continue; // the placeholder already shows bullets
-        const pPr = ensureParagraphProps(paragraph);
-        const none = kid(pPr, NS.a, 'buNone');
-        if (none) remove(none);
-        if (!pPr.getAttribute('marL')) pPr.setAttribute('marL', '342900');
-        if (!pPr.getAttribute('indent')) pPr.setAttribute('indent', '-342900');
-        if (!kid(pPr, NS.a, 'buFont')) insertOrdered(pPr, make(slide.doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
-        insertOrdered(pPr, make(slide.doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
+        setBullet(ensureParagraphProps(paragraph));
       }
       ctx.pkg.touch(slide.path);
     }
@@ -544,11 +543,20 @@ export function checkLanguage(ctx: Context): void {
 
 function hyperlinkColour(run: Element, slide: Slide): RGB | null {
   const rPr = kid(run, NS.a, 'rPr');
-  if (!rPr || !kid(rPr, NS.a, 'hlinkClick')) return null;
-  if (kids(rPr, NS.a).some((k) => k.localName === 'solidFill')) return null; // explicit colour wins
+  const link = kid(rPr, NS.a, 'hlinkClick');
+  if (!rPr || !link || linkUsesTextColour(link)) return null;
   const ref = rPr.ownerDocument!.createElementNS(NS.a, 'a:schemeClr');
   ref.setAttribute('val', 'hlink');
   return resolveColour(ref, slide);
+}
+
+/** The highlighter colour behind a run, which hides whatever is behind the text box. */
+function highlightOf(run: Element, slide: Slide): Fill | null {
+  const highlight = kid(kid(run, NS.a, 'rPr'), NS.a, 'highlight');
+  if (!highlight) return null;
+  const choice = kids(highlight, NS.a)[0];
+  const rgb = resolveColour(choice, slide);
+  return rgb && opacity(choice) >= 1 ? { kind: 'solid', rgb } : { kind: 'complex', type: 'highlight' };
 }
 
 /** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
@@ -556,7 +564,7 @@ export function contrastFailures(ctx: Context, slide: Slide): { run: Element; ba
   const failures: { run: Element; background: RGB; ratio: number }[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
     if (!runText(run).trim()) continue;
-    const background = textBackground(body, shape, slide);
+    const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
     if (background.kind !== 'solid') continue;
     const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
     const own = hyperlinkColour(run, slide) ?? style.colour;

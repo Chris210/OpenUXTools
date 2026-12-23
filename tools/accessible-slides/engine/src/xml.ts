@@ -16,6 +16,7 @@ export const NS = {
   c: 'http://schemas.openxmlformats.org/drawingml/2006/chart',
   mc: 'http://schemas.openxmlformats.org/markup-compatibility/2006',
   p14: 'http://schemas.microsoft.com/office/powerpoint/2010/main',
+  ahyp: 'http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor',
   adec: 'http://schemas.microsoft.com/office/drawing/2017/decorative',
 } as const;
 
@@ -49,17 +50,45 @@ function decodeUtf8(bytes: Uint8Array): string {
   }
 }
 
+/**
+ * The text of an XML part. Parts are UTF-8, sometimes with a byte order mark
+ * at the start (which is not part of the text), or UTF-16, which always has
+ * one. JavaScriptCore on the Mac has no TextDecoder to deal with either.
+ */
+export function xmlText(bytes: Uint8Array): string {
+  const big = bytes[0] === 0xfe && bytes[1] === 0xff;
+  if (big || (bytes[0] === 0xff && bytes[1] === 0xfe)) {
+    const out: string[] = [];
+    for (let i = 2; i + 1 < bytes.length; i += 2) out.push(String.fromCharCode(big ? (bytes[i]! << 8) | bytes[i + 1]! : bytes[i]! | (bytes[i + 1]! << 8)));
+    return out.join('');
+  }
+  const marked = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+  return decodeUtf8(marked ? bytes.subarray(3) : bytes);
+}
+
 /** Parses a part's bytes, as they are in the package. */
-export const parseXmlBytes = (bytes: Uint8Array): Document => parseXml(decodeUtf8(bytes));
+export const parseXmlBytes = (bytes: Uint8Array): Document => parseXml(xmlText(bytes));
 
 /** A document as the bytes of a part. */
 export const xmlBytes = (doc: Document): Uint8Array => strToU8(serializeXml(doc));
+
+/**
+ * Text from outside the deck (typed, pasted or suggested), without the
+ * characters XML cannot hold. One of them, such as the vertical tab Word uses
+ * for a line break, would make the whole file unreadable.
+ */
+export function plainText(text: string): string {
+  return text
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+    .replace(/[ ]*[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]+[ ]*/g, ' ');
+}
 
 const DECLARATION = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';
 
 export function serializeXml(doc: Document): string {
   const text = new XMLSerializer().serializeToString(doc);
-  return text.startsWith('<?xml') ? text : DECLARATION + text;
+  // Parts are always saved as UTF-8, whatever the original said.
+  return text.startsWith('<?xml') ? text.replace(/^(<\?xml[^>]*?encoding=)(["'])[^"']*\2/, '$1$2UTF-8$2') : DECLARATION + text;
 }
 
 export function isElement(node: Node | null | undefined): node is Element {

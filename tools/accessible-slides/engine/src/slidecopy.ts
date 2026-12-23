@@ -195,7 +195,7 @@ export class SlideCopier {
       changes.set(relsPath, xmlBytes(relsXml));
       const doc = parseXmlBytes(current(part)!);
       for (const el of desc(doc, NS.a, 'hlinkClick').concat(desc(doc, NS.a, 'hlinkMouseOver'))) {
-        if (links.includes(el.getAttributeNS(NS.r, 'id') ?? '')) el.removeAttributeNS(NS.r, 'id');
+        if (links.includes(el.getAttributeNS(NS.r, 'id') ?? '')) el.setAttributeNS(NS.r, 'r:id', ''); // empty is allowed, missing is not
       }
       changes.set(part, xmlBytes(doc));
     }

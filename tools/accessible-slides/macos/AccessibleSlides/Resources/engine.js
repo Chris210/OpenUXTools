@@ -568,133 +568,6 @@ var AccessibleSlidesEngine = (function(exports) {
 			})
 		}
 	];
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
-	function _typeof(o) {
-		"@babel/helpers - typeof";
-		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
-			return typeof o;
-		} : function(o) {
-			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-		}, _typeof(o);
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
-	function toPrimitive(t, e) {
-		if ("object" != _typeof(t) || !t) return t;
-		var r;
-		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-			var i = r.call(t, e || "default");
-			if ("object" != _typeof(i)) return i;
-			throw new TypeError("@@toPrimitive must return a primitive value.");
-		}
-		return ("string" === e ? String : Number)(t);
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
-	function toPropertyKey(t) {
-		var i = toPrimitive(t, "string");
-		return "symbol" == _typeof(i) ? i : i + "";
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
-	function _defineProperty(e, r, t) {
-		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-			value: t,
-			enumerable: !0,
-			configurable: !0,
-			writable: !0
-		}) : e[r] = t, e;
-	}
-	// engine/src/context.ts
-	var Context = class {
-		*slides() {
-			const total = this.pkg.slides.length;
-			for (const slide of this.pkg.slides) {
-				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
-				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
-				yield slide;
-			}
-		}
-		constructor(pkg, mode, options) {
-			_defineProperty(this, "pkg", void 0);
-			_defineProperty(this, "mode", void 0);
-			_defineProperty(this, "options", void 0);
-			_defineProperty(this, "pass", "Preparing slides");
-			_defineProperty(
-				this,
-				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
-				"step",
-				0
-			);
-			_defineProperty(this, "steps", 1);
-			_defineProperty(this, "items", []);
-			_defineProperty(
-				this,
-				/** Entries for the overview slide, set when one will be added at the end of the run. */
-				"overview",
-				null
-			);
-			_defineProperty(this, "settings", void 0);
-			_defineProperty(this, "presentation", void 0);
-			_defineProperty(
-				this,
-				/**
-				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
-				* the slides as they were opened. Later checks reorder shapes (reading
-				* order), so keys worked out again afterwards could swap between images
-				* that share a shape id, and alt text would land on the wrong image.
-				*/
-				"imageKeys",
-				/* @__PURE__ */ new Map()
-			);
-			this.pkg = pkg;
-			this.mode = mode;
-			this.options = options;
-			this.settings = {
-				...DEFAULT_SETTINGS,
-				...options.settings ?? {}
-			};
-			this.presentation = pkg.xml("ppt/presentation.xml");
-		}
-		enabled(checkId) {
-			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
-		}
-		/**
-		* Records a finding and says whether the caller should change the file.
-		* `reviewed` overrides the default review state for checks whose changes
-		* need a person to confirm them.
-		*/
-		report(checkId, slide, finding) {
-			const id = `${checkId}:${slide}`;
-			const behaviour = CHECK_BY_ID[checkId].behaviour;
-			const canFix = finding.canFix ?? behaviour !== "flag";
-			let status;
-			let fix = false;
-			if (this.mode === "analyse") status = "found";
-			else if (!this.enabled(checkId)) status = "off";
-			else if (this.options.excluded?.includes(id)) status = "excluded";
-			else if (!canFix) status = "flag";
-			else {
-				fix = true;
-				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
-			}
-			const existing = this.items.find((i) => i.id === id);
-			if (existing) {
-				existing.count += finding.count;
-				existing.detail = finding.detail;
-			} else this.items.push({
-				id,
-				checkId,
-				slide,
-				count: finding.count,
-				severity: finding.severity,
-				detail: finding.detail,
-				status,
-				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
-			});
-			return fix;
-		}
-	};
-	function plural(n, one, many = `${one}s`) {
-		return `${n} ${n === 1 ? one : many}`;
-	}
 	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
 	var require_conventions = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/**
@@ -8778,6 +8651,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
 		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
 		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
+		ahyp: "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor",
 		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
 	};
 	var ELEMENT_NODE = 1;
@@ -8803,14 +8677,36 @@ var AccessibleSlidesEngine = (function(exports) {
 			return strFromU8(bytes);
 		}
 	}
+	/**
+	* The text of an XML part. Parts are UTF-8, sometimes with a byte order mark
+	* at the start (which is not part of the text), or UTF-16, which always has
+	* one. JavaScriptCore on the Mac has no TextDecoder to deal with either.
+	*/
+	function xmlText(bytes) {
+		const big = bytes[0] === 254 && bytes[1] === 255;
+		if (big || bytes[0] === 255 && bytes[1] === 254) {
+			const out = [];
+			for (let i = 2; i + 1 < bytes.length; i += 2) out.push(String.fromCharCode(big ? bytes[i] << 8 | bytes[i + 1] : bytes[i] | bytes[i + 1] << 8));
+			return out.join("");
+		}
+		return decodeUtf8(bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191 ? bytes.subarray(3) : bytes);
+	}
 	/** Parses a part's bytes, as they are in the package. */
-	var parseXmlBytes = (bytes) => parseXml(decodeUtf8(bytes));
+	var parseXmlBytes = (bytes) => parseXml(xmlText(bytes));
 	/** A document as the bytes of a part. */
 	var xmlBytes = (doc) => strToU8(serializeXml(doc));
+	/**
+	* Text from outside the deck (typed, pasted or suggested), without the
+	* characters XML cannot hold. One of them, such as the vertical tab Word uses
+	* for a line break, would make the whole file unreadable.
+	*/
+	function plainText(text) {
+		return text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "").replace(/[ ]*[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]+[ ]*/g, " ");
+	}
 	var DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n";
 	function serializeXml(doc) {
 		const text = new import_lib.XMLSerializer().serializeToString(doc);
-		return text.startsWith("<?xml") ? text : DECLARATION + text;
+		return text.startsWith("<?xml") ? text.replace(/^(<\?xml[^>]*?encoding=)(["'])[^"']*\2/, "$1$2UTF-8$2") : DECLARATION + text;
 	}
 	function isElement(node) {
 		return !!node && node.nodeType === ELEMENT_NODE;
@@ -8953,6 +8849,143 @@ var AccessibleSlidesEngine = (function(exports) {
 		"sp3d",
 		"extLst"
 	];
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
+	function _typeof(o) {
+		"@babel/helpers - typeof";
+		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
+			return typeof o;
+		} : function(o) {
+			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+		}, _typeof(o);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
+	function toPrimitive(t, e) {
+		if ("object" != _typeof(t) || !t) return t;
+		var r;
+		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+			var i = r.call(t, e || "default");
+			if ("object" != _typeof(i)) return i;
+			throw new TypeError("@@toPrimitive must return a primitive value.");
+		}
+		return ("string" === e ? String : Number)(t);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
+	function toPropertyKey(t) {
+		var i = toPrimitive(t, "string");
+		return "symbol" == _typeof(i) ? i : i + "";
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
+	function _defineProperty(e, r, t) {
+		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+			value: t,
+			enumerable: !0,
+			configurable: !0,
+			writable: !0
+		}) : e[r] = t, e;
+	}
+	// engine/src/context.ts
+	var Context = class {
+		*slides() {
+			const total = this.pkg.slides.length;
+			for (const slide of this.pkg.slides) {
+				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
+				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
+				yield slide;
+			}
+		}
+		constructor(pkg, mode, options) {
+			_defineProperty(this, "pkg", void 0);
+			_defineProperty(this, "mode", void 0);
+			_defineProperty(this, "pass", "Preparing slides");
+			_defineProperty(
+				this,
+				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
+				"step",
+				0
+			);
+			_defineProperty(this, "steps", 1);
+			_defineProperty(this, "items", []);
+			_defineProperty(
+				this,
+				/** Entries for the overview slide, set when one will be added at the end of the run. */
+				"overview",
+				null
+			);
+			_defineProperty(this, "options", void 0);
+			_defineProperty(this, "settings", void 0);
+			_defineProperty(this, "presentation", void 0);
+			_defineProperty(
+				this,
+				/**
+				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
+				* the slides as they were opened. Later checks reorder shapes (reading
+				* order), so keys worked out again afterwards could swap between images
+				* that share a shape id, and alt text would land on the wrong image.
+				*/
+				"imageKeys",
+				/* @__PURE__ */ new Map()
+			);
+			this.pkg = pkg;
+			this.mode = mode;
+			this.options = {
+				...options,
+				...options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "")
+				}])) } : {},
+				...options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "").replace(/\s+/g, " ")
+				}])) } : {}
+			};
+			this.settings = {
+				...DEFAULT_SETTINGS,
+				...options.settings ?? {}
+			};
+			this.presentation = pkg.xml("ppt/presentation.xml");
+		}
+		enabled(checkId) {
+			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+		}
+		/**
+		* Records a finding and says whether the caller should change the file.
+		* `reviewed` overrides the default review state for checks whose changes
+		* need a person to confirm them.
+		*/
+		report(checkId, slide, finding) {
+			const id = `${checkId}:${slide}`;
+			const behaviour = CHECK_BY_ID[checkId].behaviour;
+			const canFix = finding.canFix ?? behaviour !== "flag";
+			let status;
+			let fix = false;
+			if (this.mode === "analyse") status = "found";
+			else if (!this.enabled(checkId)) status = "off";
+			else if (this.options.excluded?.includes(id)) status = "excluded";
+			else if (!canFix) status = "flag";
+			else {
+				fix = true;
+				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
+			}
+			const existing = this.items.find((i) => i.id === id);
+			if (existing) {
+				existing.count += finding.count;
+				existing.detail = finding.detail;
+			} else this.items.push({
+				id,
+				checkId,
+				slide,
+				count: finding.count,
+				severity: finding.severity,
+				detail: finding.detail,
+				status,
+				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
+			});
+			return fix;
+		}
+	};
+	function plural(n, one, many = `${one}s`) {
+		return `${n} ${n === 1 ? one : many}`;
+	}
 	// engine/src/zip.ts
 	var UTF8_NAME = 2048;
 	var crcTable;
@@ -9412,6 +9445,23 @@ var AccessibleSlidesEngine = (function(exports) {
 		const all = placeholdersOf(doc);
 		return all.find((s) => s.placeholder.idx === ph.idx && ph.idx !== "0") ?? all.find((s) => s.placeholder.type === ph.type) ?? (ph.type === "ctrTitle" ? all.find((s) => s.placeholder.type === "title") : void 0) ?? (ph.type === "title" ? all.find((s) => s.placeholder.type === "ctrTitle") : void 0) ?? null;
 	}
+	/**
+	* The master placeholder that a slide or layout placeholder takes its look
+	* from. A master has one of each kind (title, body, date, footer, number) and
+	* its idx values mean nothing outside it: idx 2 is its date, but the second
+	* column on a Two Content slide. So the kind decides, never the idx.
+	*/
+	function findMasterPlaceholder(master, ph) {
+		if (!master) return null;
+		const type = ph.type === "ctrTitle" ? "title" : [
+			"title",
+			"dt",
+			"ftr",
+			"sldNum",
+			"hdr"
+		].includes(ph.type) ? ph.type : "body";
+		return placeholdersOf(master).find((s) => s.placeholder.type === type) ?? null;
+	}
 	function paragraphs(txBody) {
 		return kids(txBody, NS.a, "p");
 	}
@@ -9457,6 +9507,13 @@ var AccessibleSlidesEngine = (function(exports) {
 		let max = 0;
 		for (const el of desc(doc, NS.p, "cNvPr")) max = Math.max(max, Number(el.getAttribute("id") ?? 0));
 		return max;
+	}
+	/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+	function nextSlideId(list) {
+		const used = new Set(kids(list, NS.p, "sldId").map((el) => Number(el.getAttribute("id") ?? 0)));
+		let id = Math.max(255, ...used) + 1;
+		if (id >= 0x80000000) for (id = 256; used.has(id);) id++;
+		return id;
 	}
 	// engine/src/report.ts
 	var escape$2 = (text) => text.replace(/[&<>"]/g, (c) => ({
@@ -9615,15 +9672,68 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (vert && vert !== "horz") return false;
 		return Number(bodyPr?.getAttribute("rot") ?? 0) % 216e5 === 0;
 	}
+	/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
+	function placedBy(shape, slide) {
+		const own = xfrmOf(shape.el);
+		if (boxOf(own) || !shape.placeholder) return own;
+		const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
+		if (boxOf(fromLayout)) return fromLayout;
+		return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
+	}
 	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 	function shapeBox(shape, slide) {
-		if (inGroup(shape.el)) return null;
-		const own = boxOf(xfrmOf(shape.el));
-		if (own) return own;
-		if (!shape.placeholder) return null;
-		const fromLayout = boxOf(xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el));
-		if (fromLayout) return fromLayout;
-		return boxOf(xfrmOf(findPlaceholder(slide.master, shape.placeholder)?.el));
+		return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
+	}
+	/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
+	function turned(box, rot) {
+		const angle = rot / 6e4 % 180 * (Math.PI / 180);
+		if (!angle) return {
+			...box,
+			exact: true
+		};
+		const cos = Math.abs(Math.cos(angle));
+		const sin = Math.abs(Math.sin(angle));
+		const cx = box.cx * cos + box.cy * sin;
+		const cy = box.cx * sin + box.cy * cos;
+		return {
+			x: box.x + (box.cx - cx) / 2,
+			y: box.y + (box.cy - cy) / 2,
+			cx,
+			cy,
+			exact: rot % 54e5 === 0
+		};
+	}
+	/**
+	* Where the shape is drawn on the slide, with its rotation and the scaling of
+	* any groups it is in worked out. Null if unknown, including inside a group
+	* that is itself turned. For seeing what lies behind what; text is only ever
+	* resized using shapeBox().
+	*/
+	function drawnBox(shape, slide) {
+		const xfrm = placedBy(shape, slide);
+		const box = boxOf(xfrm);
+		if (!box) return null;
+		let out = turned(box, Number(xfrm?.getAttribute("rot") ?? 0));
+		for (let node = shape.el.parentNode; node && node.localName !== "spTree"; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const group = xfrmOf(node);
+			if (!group) continue;
+			const at = boxOf(group);
+			const chOff = kid(group, NS.a, "chOff");
+			const chExt = kid(group, NS.a, "chExt");
+			if (!at || !chOff || !chExt || Number(group.getAttribute("rot") ?? 0) || ["1", "true"].includes(group.getAttribute("flipH") ?? "") || ["1", "true"].includes(group.getAttribute("flipV") ?? "")) return null;
+			const scale = (size, inside) => inside > 0 ? size / inside : 1;
+			const sx = scale(at.cx, Number(chExt.getAttribute("cx")));
+			const sy = scale(at.cy, Number(chExt.getAttribute("cy")));
+			out = {
+				x: at.x + (out.x - Number(chOff.getAttribute("x"))) * sx,
+				y: at.y + (out.y - Number(chOff.getAttribute("y"))) * sy,
+				cx: out.cx * sx,
+				cy: out.cy * sy,
+				exact: out.exact
+			};
+		}
+		return out;
 	}
 	function overlapShare(inner, outer) {
 		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
@@ -9631,25 +9741,35 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
 		return w * h / (inner.cx * inner.cy);
 	}
+	var DRAWN = [
+		"sp",
+		"pic",
+		"graphicFrame",
+		"cxnSp"
+	];
+	/**
+	* Every shape in the order it is drawn, with the shapes in groups and in
+	* mc:AlternateContent (whose first choice PowerPoint draws) in their place.
+	*/
+	function drawingOrder(parent, out = []) {
+		for (const el of kids(parent)) if (el.namespaceURI === NS.mc && el.localName === "AlternateContent") {
+			const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+			if (choice) drawingOrder(choice, out);
+		} else if (el.localName === "grpSp") drawingOrder(el, out);
+		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
+		return out;
+	}
 	/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
 	function shapesBehind(shape, slide) {
 		const out = [];
 		const tree = spTree(slide.doc);
 		if (tree) {
-			const top = kids(tree, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			const index = top.indexOf(shape.el);
-			const below = index >= 0 ? top.slice(0, index) : [];
-			for (const el of below.reverse()) {
+			const all = drawingOrder(tree);
+			for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
 				const info = shapeInfo(el);
 				out.push({
 					info,
-					box: shapeBox(info, slide)
+					box: drawnBox(info, slide)
 				});
 			}
 		}
@@ -9657,19 +9777,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const artwork = (doc) => {
 			const t = doc ? spTree(doc) : null;
 			if (!t) return;
-			const els = kids(t, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			for (const el of els.reverse()) {
+			for (const el of drawingOrder(t).reverse()) {
 				const info = shapeInfo(el);
 				if (info.placeholder) continue;
 				out.push({
 					info,
-					box: boxOf(xfrmOf(el))
+					box: drawnBox(info, slide)
 				});
 			}
 		};
@@ -9687,23 +9800,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Share of a text box a shape must cover to count as the whole background. */
 	var FULLY_BEHIND = .9;
 	function whatIsBehind(shape, slide, fillKind) {
-		const box = shapeBox(shape, slide);
-		if (!box) return { kind: "complex" };
+		const drawn = drawnBox(shape, slide);
+		if (!drawn) return { kind: "complex" };
+		const box = {
+			...drawn,
+			cx: Math.max(1, drawn.cx),
+			cy: Math.max(1, drawn.cy)
+		};
 		for (const { info, box: other } of shapesBehind(shape, slide)) {
 			if (!other) {
 				if (info.kind === "cxnSp") continue;
-				if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 				if (fillKind(info.el) === "none") continue;
 				return { kind: "complex" };
 			}
 			const share = overlapShare(box, other);
 			if (share < .25) continue;
-			if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+			if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 			if (info.kind === "cxnSp") continue;
 			const kind = fillKind(info.el);
 			if (kind === "none") continue;
 			if (kind === "complex") return { kind: "complex" };
-			if (share < FULLY_BEHIND) return { kind: "complex" };
+			if (share < FULLY_BEHIND || !other.exact) return { kind: "complex" };
 			return {
 				kind: "solid",
 				el: info.el
@@ -9888,6 +10006,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const s = v / 255;
 		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
 	}
+	/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
+	function fromLinear(v) {
+		return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
+	}
 	function luminance([r, g, b]) {
 		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
 	}
@@ -9981,10 +10103,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					]);
 					break;
 				}
-				case "shade":
-					out = out.map((c) => c * val);
+				case "satMod": {
+					const [h, s, l] = rgbToHsl$1(out);
+					out = hslToRgb$1([
+						h,
+						Math.min(1, s * val),
+						l
+					]);
 					break;
-				case "tint": out = out.map((c) => c + (255 - c) * (1 - val));
+				}
+				case "shade":
+					out = out.map((c) => fromLinear(channel(c) * val));
+					break;
+				case "tint": out = out.map((c) => fromLinear(channel(c) * val + (1 - val)));
 			}
 		}
 		return out.map((c) => Math.round(c));
@@ -10186,10 +10317,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			source: "default"
 		};
 	}
+	/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
+	function groupFill(el, slide) {
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const props = kid(node, NS.p, "grpSpPr");
+			if (!kid(props, NS.a, "grpFill")) return fillOf(props, slide);
+		}
+	}
 	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
 	function ownFill(el, slide) {
 		const own = fillOf(kid(el, NS.p, "spPr"), slide);
 		if (own) return own;
+		if (kid(kid(el, NS.p, "spPr"), NS.a, "grpFill")) return groupFill(el, slide);
 		const fillRef = path(el, NS.p, "style", "fillRef");
 		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
 			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
@@ -10214,11 +10354,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const onLayout = findPlaceholder(slide.layout, shape.placeholder);
 			own = onLayout ? ownFill(onLayout.el, slide) : void 0;
 			if (!own) {
-				const onMaster = findPlaceholder(slide.master, shape.placeholder);
+				const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
 				own = onMaster ? ownFill(onMaster.el, slide) : void 0;
 			}
 		}
 		if (own && own.kind !== "none") return own;
+		return fillBehind(shape, slide);
+	}
+	/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
+	function fillBehind(shape, slide) {
 		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
 		if (behind?.kind === "complex") return {
 			kind: "complex",
@@ -10229,7 +10373,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	/** The shape itself and the layout and master placeholders it takes its look from. */
 	function lookFrom(shape, slide) {
-		const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder)?.el) : [];
+		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
 		return [shape.el, ...inherited].filter((el) => !!el);
 	}
 	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
@@ -10289,13 +10433,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			origin: "shape"
 		});
 		if (shape.placeholder) {
-			for (const [doc, origin] of [[slide.layout, "layout"], [slide.master, "master"]]) {
-				const ph = findPlaceholder(doc, shape.placeholder);
-				chain.push({
-					el: levelStyle(ph ? listStyle(ph.el) : null, level),
-					origin
-				});
-			}
+			for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), "layout"], [findMasterPlaceholder(slide.master, shape.placeholder), "master"]]) chain.push({
+				el: levelStyle(ph ? listStyle(ph.el) : null, level),
+				origin
+			});
 			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
 			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
 			chain.push({
@@ -10430,8 +10571,33 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
 		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
 	}
+	var LINK_COLOUR_URI = "{A12FA001-AC4F-418D-AE19-62706E023703}";
+	/**
+	* True when a link is drawn in its text's own colour. PowerPoint draws links
+	* in the theme's link colour, whatever colour the text has, unless the link
+	* has this setting (PowerPoint 2019 and later).
+	*/
+	function linkUsesTextColour(link) {
+		return kids(kid(link, NS.a, "extLst") ?? link, NS.a, "ext").some((ext) => kids(ext, NS.ahyp, "hlinkClr").some((c) => c.getAttribute("val") === "tx"));
+	}
+	function useTextColour(link) {
+		if (linkUsesTextColour(link)) return;
+		const doc = link.ownerDocument;
+		let extLst = kid(link, NS.a, "extLst");
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			link.appendChild(extLst);
+		}
+		for (const old of kids(extLst, NS.a, "ext")) if (old.getAttribute("uri") === LINK_COLOUR_URI) remove(old);
+		const ext = make(doc, NS.a, "a:ext", { uri: LINK_COLOUR_URI });
+		ext.appendChild(make(doc, NS.ahyp, "ahyp:hlinkClr", { val: "tx" }));
+		extLst.appendChild(ext);
+	}
 	function setRunColour(run, rgb) {
-		setFill(ensureRunProps(run), rgb, RPR_ORDER);
+		const rPr = ensureRunProps(run);
+		setFill(rPr, rgb, RPR_ORDER);
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (link) useTextColour(link);
 	}
 	function setLatinFont(rPr, typeface) {
 		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
@@ -10447,6 +10613,30 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const lnSpc = make(doc, NS.a, "a:lnSpc");
 		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
 		insertOrdered(pPr, lnSpc, PPR_ORDER);
+	}
+	/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+	var BULLET_INDENT = 342900;
+	/**
+	* Gives a paragraph a real bullet of its own, in place of any other bullet
+	* settings (a second choice of either kind would make the file invalid).
+	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+	* the bullet against the first letter, so an indent with no room is replaced.
+	*/
+	function setBullet(pPr) {
+		const doc = pPr.ownerDocument;
+		for (const old of kids(pPr, NS.a)) if ([
+			"buNone",
+			"buAutoNum",
+			"buChar",
+			"buBlip",
+			"buFontTx"
+		].includes(old.localName ?? "")) remove(old);
+		const margin = Number(pPr.getAttribute("marL") ?? 0);
+		const left = margin > 0 ? margin : BULLET_INDENT;
+		if (left !== margin) pPr.setAttribute("marL", String(left));
+		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
 	}
 	/** Replaces the slide, layout or master background with a solid colour. */
 	function setBackground(doc, rgb) {
@@ -10673,7 +10863,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				for (const el of kids(relsXml.documentElement)) if (links.includes(el.getAttribute("Id") ?? "")) relsXml.documentElement.removeChild(el);
 				changes.set(relsPath, xmlBytes(relsXml));
 				const doc = parseXmlBytes(current(part));
-				for (const el of desc(doc, NS.a, "hlinkClick").concat(desc(doc, NS.a, "hlinkMouseOver"))) if (links.includes(el.getAttributeNS(NS.r, "id") ?? "")) el.removeAttributeNS(NS.r, "id");
+				for (const el of desc(doc, NS.a, "hlinkClick").concat(desc(doc, NS.a, "hlinkMouseOver"))) if (links.includes(el.getAttributeNS(NS.r, "id") ?? "")) el.setAttributeNS(NS.r, "r:id", "");
 				changes.set(part, xmlBytes(doc));
 			}
 			const typesDoc = parseXmlBytes(deck.get("[Content_Types].xml"));
@@ -10737,8 +10927,100 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		pkg.touch(authorsPath);
 		return id;
 	}
+	var MODERN = "http://schemas.microsoft.com/office/2018/10/relationships";
+	var MODERN_COMMENTS = `${MODERN}/comments`;
+	var MODERN_AUTHORS = `${MODERN}/authors`;
+	var MODERN_CT = "application/vnd.ms-powerpoint";
+	var P188 = "http://schemas.microsoft.com/office/powerpoint/2018/8/main";
+	var PC = "http://schemas.microsoft.com/office/powerpoint/2013/main/command";
+	var COMMENT_LINK_URI = "{6950BFC3-D8DA-4A85-94F7-54DA5524770B}";
+	var MODERN_AUTHOR_ID = "{E5E27511-DE00-4C0A-9A51-0E7E5C0A11E5}";
+	/** An id for a comment, worked out from its slide and words so the same deck always gives the same file. */
+	function commentId(seed) {
+		let out = "";
+		for (let block = 0; block < 4; block++) {
+			let hash = 0x811c9dc5 ^ block * 0x9e3779b1;
+			for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+			out += (hash >>> 0).toString(16).padStart(8, "0");
+		}
+		const h = out.toUpperCase();
+		return `{${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}}`;
+	}
+	function modernAuthorId(pkg) {
+		let authorsPath = pkg.rels("ppt/presentation.xml").find((r) => r.type === MODERN_AUTHORS)?.target;
+		let doc = authorsPath ? pkg.xml(authorsPath) : null;
+		if (!authorsPath || !doc) {
+			authorsPath = nextFreePath(pkg, (n) => `ppt/authors${n === 1 ? "" : n}.xml`);
+			doc = parseXml(`<p188:authorLst xmlns:p188="${P188}"/>`);
+			pkg.putXml(authorsPath, doc);
+			pkg.addRelationship("ppt/presentation.xml", MODERN_AUTHORS, relative("ppt", authorsPath));
+			pkg.addContentType(authorsPath, `${MODERN_CT}.authors+xml`);
+		}
+		const root = doc.documentElement;
+		const ours = kids(root, P188, "author").find((a) => a.getAttribute("name") === AUTHOR || a.getAttribute("name") === OLD_AUTHOR);
+		if (ours) return ours.getAttribute("id") ?? MODERN_AUTHOR_ID;
+		root.appendChild(make(doc, P188, "p188:author", {
+			id: MODERN_AUTHOR_ID,
+			name: AUTHOR,
+			initials: "ES",
+			userId: AUTHOR,
+			providerId: "None"
+		}));
+		pkg.touch(authorsPath);
+		return MODERN_AUTHOR_ID;
+	}
+	function addModernComment(pkg, slide, text, date, existing) {
+		const author = modernAuthorId(pkg);
+		let commentsPath = existing;
+		let doc = commentsPath ? pkg.xml(commentsPath) : null;
+		const words = (cm) => desc(cm, NS.a, "t").map((t) => t.textContent ?? "").join("");
+		if (doc && kids(doc.documentElement, P188, "cm").some((cm) => cm.getAttribute("authorId") === author && words(cm) === text)) return;
+		if (!commentsPath || !doc) {
+			commentsPath = nextFreePath(pkg, (n) => `ppt/comments/modernComment_${n}.xml`);
+			doc = parseXml(`<p188:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p188="${P188}"/>`);
+			pkg.putXml(commentsPath, doc);
+			const id = pkg.addRelationship(slide.path, MODERN_COMMENTS, relative("ppt/slides", commentsPath));
+			pkg.addContentType(commentsPath, `${MODERN_CT}.comments+xml`);
+			removeCommentLink(slide.doc);
+			const root = slide.doc.documentElement;
+			const extLst = kid(root, NS.p, "extLst") ?? insertOrdered(root, make(slide.doc, NS.p, "p:extLst"), [
+				"cSld",
+				"clrMapOvr",
+				"transition",
+				"timing",
+				"extLst"
+			]);
+			const ext = make(slide.doc, NS.p, "p:ext", { uri: COMMENT_LINK_URI });
+			const link = make(slide.doc, P188, "p188:commentRel");
+			link.setAttributeNS(NS.r, "r:id", id);
+			ext.appendChild(link);
+			extLst.appendChild(ext);
+			pkg.touch(slide.path);
+		}
+		const list = path(pkg.xml("ppt/presentation.xml")?.documentElement, NS.p, "sldIdLst");
+		const rel = pkg.rels("ppt/presentation.xml").find((r) => r.target === slide.path)?.id;
+		const sldId = (list ? kids(list, NS.p, "sldId") : []).find((el) => el.getAttributeNS(NS.r, "id") === rel)?.getAttribute("id") ?? "0";
+		const cSld = path(slide.doc.documentElement, NS.p, "cSld");
+		const cId = (cSld ? desc(cSld, NS.p14, "creationId") : [])[0]?.getAttribute("val") ?? "0";
+		const count = kids(doc.documentElement, P188, "cm").length;
+		const cm = parseXml(`<p188:cm xmlns:p188="${P188}" xmlns:a="${NS.a}" id="${commentId(`${slide.path} ${count} ${text}`)}" authorId="${author}" created="${escape$1(date)}"><pc:sldMkLst xmlns:pc="${PC}"><pc:docMk/><pc:sldMk cId="${escape$1(cId)}" sldId="${escape$1(sldId)}"/></pc:sldMkLst><p188:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}"/><a:t>${escape$1(text)}</a:t></a:r></a:p></p188:txBody></p188:cm>`).documentElement;
+		doc.documentElement.appendChild(doc.importNode(cm, true));
+		pkg.touch(commentsPath);
+	}
+	/** Takes out a slide's link to its comments part, for a copy that has none. */
+	function removeCommentLink(doc) {
+		const extLst = kid(doc.documentElement, NS.p, "extLst");
+		if (!extLst) return;
+		for (const ext of kids(extLst, NS.p, "ext")) if (ext.getAttribute("uri") === COMMENT_LINK_URI) remove(ext);
+		if (!kids(extLst).length) remove(extLst);
+	}
 	/** Adds a comment to a slide, visible in PowerPoint's and Keynote's comment panes. */
 	function addSlideComment(pkg, slide, text, date) {
+		const existing = pkg.rels(slide.path).find((r) => r.type.endsWith("/comments"));
+		if (existing ? existing.type === MODERN_COMMENTS : pkg.rels("ppt/presentation.xml").some((r) => r.type === MODERN_AUTHORS)) {
+			addModernComment(pkg, slide, text, date, existing?.target);
+			return;
+		}
 		const existingPath = pkg.rels(slide.path).find((r) => r.type.endsWith("/comments"))?.target;
 		const existingDoc = existingPath ? pkg.xml(existingPath) : null;
 		if (existingDoc?.documentElement) {
@@ -10850,7 +11132,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		pkg.addRelationship(slidePath, `${REL$1}/slideLayout`, relative("ppt/slides", layoutPath));
 		pkg.addContentType(slidePath, `${CT$1}.slide+xml`);
 		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$1}/slide`, relative("ppt", slidePath));
-		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
+		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
 		sldId.setAttributeNS(NS.r, "r:id", rid);
@@ -10880,9 +11162,79 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const size = Math.max(24, settings.minimumPointSize) * 100;
 		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape$1(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
 		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+	}
+	// engine/src/animations.ts
+	/**
+	* Removes a time node, then any list it leaves empty, working up the tree.
+	* If the whole animation timing ends up empty, it is removed.
+	*/
+	function removeTimeNode(node) {
+		let current = node;
+		for (;;) {
+			const list = current.parentNode;
+			remove(current);
+			if (!list || kids(list).length > 0) return;
+			if (list.localName === "tnLst") {
+				const timing = list.parentNode;
+				if (timing?.localName === "timing") remove(timing);
+				return;
+			}
+			const cTn = list.parentNode;
+			const owner = cTn?.parentNode;
+			if (!cTn || !owner || owner.localName === "timing") {
+				remove(list);
+				return;
+			}
+			current = owner;
+		}
+	}
+	/** True when the timing animates single paragraphs of the shape. */
+	function animatesParagraphs(timing, shapeId) {
+		return !!timing && targets(timing, shapeId).some((t) => path(t, NS.p, "txEl", "pRg"));
+	}
+	var targets = (timing, shapeId) => desc(timing, NS.p, "spTgt").filter((t) => t.getAttribute("spid") === String(shapeId));
+	/** The whole effect (one entry in PowerPoint's Animation pane) a target belongs to, else its one behaviour. */
+	function effectOf(target) {
+		let behaviour = null;
+		for (let node = target.parentNode; node && node.localName !== "timing"; node = node.parentNode) {
+			if (!behaviour && node.parentNode?.localName === "childTnLst") behaviour = node;
+			if (node.localName === "par" && /^(click|with|after)Effect$/.test(kid(node, NS.p, "cTn")?.getAttribute("nodeType") ?? "")) return node;
+		}
+		return behaviour;
+	}
+	/**
+	* Updates the animations of a shape's paragraphs. `now` gives, for each old
+	* position, the positions its text is at now: none when it has gone from this
+	* slide, several when it became several paragraphs. Effects left with no
+	* paragraph are removed, so no click does nothing. Returns false when no
+	* animation is left at all.
+	*/
+	function moveParagraphAnimations(timing, shapeId, now) {
+		for (const target of targets(timing, shapeId)) {
+			const range = path(target, NS.p, "txEl", "pRg");
+			if (!range) continue;
+			const start = Number(range.getAttribute("st") ?? 0);
+			const end = Number(range.getAttribute("end") ?? start);
+			const places = now.slice(start, end + 1).flat();
+			if (places.length) {
+				range.setAttribute("st", String(Math.min(...places)));
+				range.setAttribute("end", String(Math.max(...places)));
+				continue;
+			}
+			const effect = effectOf(target);
+			if (effect?.parentNode) removeTimeNode(effect);
+		}
+		if (!targets(timing, shapeId).length) {
+			const builds = kid(timing, NS.p, "bldLst");
+			if (builds) {
+				for (const build of kids(builds)) if (build.getAttribute("spid") === String(shapeId)) remove(build);
+				if (!kids(builds).length) remove(builds);
+			}
+		}
+		return kids(kid(timing, NS.p, "tnLst") ?? timing).length > 0;
 	}
 	// engine/src/split.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -10972,11 +11324,85 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function applyFirstPage(plan) {
 		const body = path(plan.shape.el, NS.p, "txBody");
 		if (!body) return;
+		const timing = kid(plan.slide.doc.documentElement, NS.p, "timing");
+		if (animatesParagraphs(timing, plan.shape.id)) {
+			const before = kids(body, NS.a, "p");
+			plan.timings = plan.pages.map((page) => {
+				const copy = timing.cloneNode(true);
+				const now = before.map((p) => page.includes(p) ? [page.indexOf(p)] : []);
+				return moveParagraphAnimations(copy, plan.shape.id, now) ? copy : null;
+			});
+			setTiming(plan.slide.doc, plan.timings[0]);
+		}
 		const keep = new Set(plan.pages[0]);
 		for (const paragraph of kids(body, NS.a, "p")) if (!keep.has(paragraph)) remove(paragraph);
 		if (plan.heights[0] > plan.box.cy) setShapeBox(plan.shape, {
 			...plan.box,
 			cy: plan.heights[0]
+		});
+	}
+	/** Replaces a slide's animations. */
+	function setTiming(doc, timing) {
+		const root = doc.documentElement;
+		const old = kid(root, NS.p, "timing");
+		if (old) remove(old);
+		if (timing) root.insertBefore(doc.importNode(timing, true), kid(root, NS.p, "extLst"));
+	}
+	/** How a paragraph is numbered (its own setting or an inherited one), or null when it is not. */
+	function autoNumber(shape, slide, presentation, paragraph) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		for (const el of [pPr, ...levelChain(shape, slide, presentation, level(paragraph)).map((s) => s.el)]) {
+			const kind = el && kids(el, NS.a).find((k) => [
+				"buNone",
+				"buAutoNum",
+				"buChar",
+				"buBlip"
+			].includes(k.localName ?? ""));
+			if (kind) return kind.localName === "buAutoNum" ? kind : null;
+		}
+		return null;
+	}
+	/**
+	* PowerPoint numbers each text box from the start, so a numbered list that
+	* continues on a new slide is told which number to carry on from. Every point
+	* of the list gets the same start, as PowerPoint itself writes it. `pages`
+	* holds the paragraphs as they were; `copies` the same paragraphs of `page`
+	* on the new slide.
+	*/
+	function continueNumbers(plan, page, copies, presentation) {
+		const lists = /* @__PURE__ */ new Map();
+		const first = plan.pages.slice(0, page).reduce((n, p) => n + p.length, 0);
+		plan.pages.slice(0, page + 1).flat().forEach((paragraph, index) => {
+			var _list;
+			if (!hasText(paragraph)) return;
+			const lvl = level(paragraph);
+			for (const deeper of [...lists.keys()]) if (deeper > lvl) lists.delete(deeper);
+			const auto = autoNumber(plan.shape, plan.slide, presentation, paragraph);
+			if (!auto) {
+				lists.delete(lvl);
+				return;
+			}
+			const startAt = Number(auto.getAttribute("startAt") ?? 1);
+			const kind = `${auto.getAttribute("type")} ${startAt}`;
+			let list = lists.get(lvl);
+			if (list?.kind !== kind) {
+				list = {
+					kind,
+					count: 0,
+					startAt,
+					from: null
+				};
+				lists.set(lvl, list);
+			}
+			const number = list.startAt + list.count++;
+			const copy = copies[index - first];
+			if (index < first || !copy) return;
+			(_list = list).from ?? (_list.from = number);
+			if (list.from === startAt) return;
+			const pPr = ensureParagraphProps(copy);
+			let own = kid(pPr, NS.a, "buAutoNum");
+			if (!own) own = insertOrdered(pPr, copy.ownerDocument.importNode(auto, true), PPR_ORDER);
+			own.setAttribute("startAt", String(list.from));
 		});
 	}
 	/** Index of a shape among all shapes of its slide, to find it again in a copy. */
@@ -11010,7 +11436,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const body = shape ? path(shape.el, NS.p, "txBody") : null;
 				if (!shape || !body) break;
 				for (const paragraph of kids(body, NS.a, "p")) remove(paragraph);
-				for (const paragraph of plan.pages[page]) body.appendChild(doc.importNode(paragraph, true));
+				const moved = plan.pages[page].map((paragraph) => body.appendChild(doc.importNode(paragraph, true)));
+				continueNumbers(plan, page, moved, presDoc);
+				removeCommentLink(doc);
+				if (plan.timings) setTiming(doc, plan.timings[page]);
 				setShapeBox(shape, {
 					...plan.box,
 					cy: Math.max(plan.box.cy, plan.heights[page])
@@ -11066,7 +11495,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			pkg.putXml(`ppt/slides/_rels/${slidePath.slice(11)}.rels`, rels);
 		}
 		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL}/slide`, relative("ppt", slidePath));
-		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
+		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
 		sldId.setAttributeNS(NS.r, "r:id", rid);
@@ -11416,30 +11845,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { fill, rgb } of bright) fill.parentNode.replaceChild(solidFill(slide.doc, softened(rgb)), fill);
 			if (brightBackground && bg.kind === "solid") setBackground(slide.doc, softened(bg.rgb));
 			ctx.pkg.touch(slide.path);
-		}
-	}
-	/**
-	* Removes a time node, then any list it leaves empty, working up the tree.
-	* If the whole animation timing ends up empty, it is removed.
-	*/
-	function removeTimeNode(node) {
-		let current = node;
-		for (;;) {
-			const list = current.parentNode;
-			remove(current);
-			if (!list || kids(list).length > 0) return;
-			if (list.localName === "tnLst") {
-				const timing = list.parentNode;
-				if (timing?.localName === "timing") remove(timing);
-				return;
-			}
-			const cTn = list.parentNode;
-			const owner = cTn?.parentNode;
-			if (!cTn || !owner || owner.localName === "timing") {
-				remove(list);
-				return;
-			}
-			current = owner;
 		}
 	}
 	/** Number of videos or sounds that start playing without a click. */
@@ -11988,7 +12393,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					el,
 					index,
 					info,
-					box: el.localName === "AlternateContent" ? null : shapeBox(info, slide),
+					box: el.localName === "AlternateContent" ? null : drawnBox(info, slide),
 					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
 					rank: 0
 				};
@@ -12350,8 +12755,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	function checkNonTextContrast(ctx) {
 		for (const slide of ctx.slides()) {
-			const bg = slideBackground(slide).fill;
-			if (bg.kind !== "solid") continue;
 			const weak = [];
 			let lowest = 21;
 			for (const shape of shapes(slide.doc)) {
@@ -12367,6 +12770,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
 				}
 				if (!lineColour) continue;
+				const bg = fillBehind(shape, slide);
+				if (bg.kind !== "solid") continue;
 				const ownFill = fillOf(spPr, slide);
 				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
 				if (ownFill?.kind === "complex") continue;
@@ -12376,7 +12781,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				lowest = Math.min(lowest, ratio);
 				weak.push({
 					spPr,
-					ln
+					ln,
+					colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT
 				});
 			}
 			if (!weak.length) continue;
@@ -12385,8 +12791,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "fail",
 				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
 			})) {
-				const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
-				for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
+				for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12607,7 +13012,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "suggestion",
 				detail: `${plural(justified.length, "justified paragraph")}.`
 			})) {
-				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
+				for (const { paragraph, shape } of justified) {
+					const rtl = on(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("rtl") || null));
+					ensureParagraphProps(paragraph).setAttribute("algn", rtl ? "r" : "l");
+				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12630,8 +13038,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) {
 				for (const { run } of targets) {
 					const rPr = kid(run, NS.a, "rPr");
-					rPr.removeAttribute("i");
-					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
+					if (on(rPr.getAttribute("i"))) rPr.setAttribute("i", "0");
+					if (rPr.getAttribute("u") && !kid(rPr, NS.a, "hlinkClick")) rPr.setAttribute("u", "none");
 					rPr.setAttribute("b", "1");
 				}
 				ctx.pkg.touch(slide.path);
@@ -12752,7 +13160,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.slides()) {
 			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
 				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
+				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"))) return false;
 				return TYPED_BULLET.test(paragraphText(paragraph));
 			});
 			const dashes = /* @__PURE__ */ new Map();
@@ -12777,16 +13185,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					}
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
-						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
+						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip")) return "bullet";
 						return null;
 					}) === "bullet") continue;
-					const pPr = ensureParagraphProps(paragraph);
-					const none = kid(pPr, NS.a, "buNone");
-					if (none) remove(none);
-					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
-					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
-					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+					setBullet(ensureParagraphProps(paragraph));
 				}
 				ctx.pkg.touch(slide.path);
 			}
@@ -12903,18 +13305,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function hyperlinkColour(run, slide) {
 		const rPr = kid(run, NS.a, "rPr");
-		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
-		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (!rPr || !link || linkUsesTextColour(link)) return null;
 		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
 		ref.setAttribute("val", "hlink");
 		return resolveColour(ref, slide);
+	}
+	/** The highlighter colour behind a run, which hides whatever is behind the text box. */
+	function highlightOf(run, slide) {
+		const highlight = kid(kid(run, NS.a, "rPr"), NS.a, "highlight");
+		if (!highlight) return null;
+		const choice = kids(highlight, NS.a)[0];
+		const rgb = resolveColour(choice, slide);
+		return rgb && opacity(choice) >= 1 ? {
+			kind: "solid",
+			rgb
+		} : {
+			kind: "complex",
+			type: "highlight"
+		};
 	}
 	/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
 	function contrastFailures(ctx, slide) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 			if (!runText(run).trim()) continue;
-			const background = textBackground(body, shape, slide);
+			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
 			if (background.kind !== "solid") continue;
 			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 			const own = hyperlinkColour(run, slide) ?? style.colour;
@@ -13442,7 +13858,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			let stop = i + 1 < starts.length ? starts[i + 1] : text.length;
 			while (stop > start && /\s/u.test(text[stop - 1])) stop--;
 			return [start, stop];
-		}).filter(([a, b]) => b > a && /\p{L}/u.test(text.slice(a, b)));
+		}).reduce((out, [a, b]) => {
+			if (b <= a) return out;
+			const previous = out[out.length - 1];
+			const words = (from, to) => /\p{L}/u.test(text.slice(from, to));
+			if (previous && (!words(a, b) || !words(...previous))) previous[1] = b;
+			else out.push([a, b]);
+			return out;
+		}, []);
 	}
 	/** Paragraphs with only plain runs, no bullet or number of their own and three or more sentences. */
 	function candidateParagraphs(ctx, slide, shape, body) {
@@ -13469,7 +13892,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	var BULLET_INDENT = 342900;
 	/** New paragraphs, one per sentence, with the original formatting and a bullet each. */
 	function splitParagraph(ctx, slide, shape, paragraph, ranges) {
 		const doc = paragraph.ownerDocument;
@@ -13495,15 +13917,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return ranges.map(([start, end]) => {
 			const p = make(doc, NS.a, "a:p");
 			if (pPr) p.appendChild(pPr.cloneNode(true));
-			if (!inheritsBullet) {
-				const props = ensureParagraphProps(p);
-				const none = kid(props, NS.a, "buNone");
-				if (none) remove(none);
-				if (!props.getAttribute("marL")) props.setAttribute("marL", String(BULLET_INDENT));
-				if (!props.getAttribute("indent")) props.setAttribute("indent", String(-342900));
-				if (!kid(props, NS.a, "buFont")) insertOrdered(props, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-				insertOrdered(props, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
-			}
+			if (!inheritsBullet) setBullet(ensureParagraphProps(p));
 			for (const { run, start: rs, end: re } of offsets) {
 				const a = Math.max(start, rs);
 				const b = Math.min(end, re);
@@ -13516,6 +13930,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (endPr) p.appendChild(endPr.cloneNode(true));
 			return p;
 		});
+	}
+	/** For each paragraph as it was, where its text is now that some became several bullet points. */
+	function positionsNow(body, changes) {
+		const out = [];
+		kids(body, NS.a, "p").forEach((p, index) => {
+			const parts = changes.find((c) => c.parts.includes(p))?.parts;
+			if (parts && parts[0] !== p) out[out.length - 1].push(index);
+			else out.push([index]);
+		});
+		return out;
 	}
 	var overlaps = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 	/**
@@ -13627,7 +14051,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				}
 				if (!ctx.enabled("paragraph-bullets")) continue;
 			} else {
-				for (const { shape, box, grown } of applied) if (grown.cy > box.cy) setShapeBox(shape, grown);
+				for (const { shape, body, changes, box, grown } of applied) {
+					if (grown.cy > box.cy) setShapeBox(shape, grown);
+					const timing = kid(slide.doc.documentElement, NS.p, "timing");
+					if (animatesParagraphs(timing, shape.id)) moveParagraphAnimations(timing, shape.id, positionsNow(body, changes));
+				}
 				if (applied.length) ctx.pkg.touch(slide.path);
 			}
 			if (left.length && ctx.enabled("paragraph-bullets")) {

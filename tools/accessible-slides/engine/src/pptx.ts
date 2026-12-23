@@ -367,6 +367,18 @@ export function findPlaceholder(doc: Document | null, ph: { type: string; idx: s
   );
 }
 
+/**
+ * The master placeholder that a slide or layout placeholder takes its look
+ * from. A master has one of each kind (title, body, date, footer, number) and
+ * its idx values mean nothing outside it: idx 2 is its date, but the second
+ * column on a Two Content slide. So the kind decides, never the idx.
+ */
+export function findMasterPlaceholder(master: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
+  if (!master) return null;
+  const type = ph.type === 'ctrTitle' ? 'title' : ['title', 'dt', 'ftr', 'sldNum', 'hdr'].includes(ph.type) ? ph.type : 'body';
+  return placeholdersOf(master).find((s) => s.placeholder!.type === type) ?? null;
+}
+
 export function paragraphs(txBody: Element): Element[] {
   return kids(txBody, NS.a, 'p');
 }
@@ -418,4 +430,12 @@ export function maxShapeId(doc: Document): number {
   let max = 0;
   for (const el of desc(doc, NS.p, 'cNvPr')) max = Math.max(max, Number(el.getAttribute('id') ?? 0));
   return max;
+}
+
+/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+export function nextSlideId(list: Element): number {
+  const used = new Set(kids(list, NS.p, 'sldId').map((el) => Number(el.getAttribute('id') ?? 0)));
+  let id = Math.max(255, ...used) + 1;
+  if (id >= 2147483648) for (id = 256; used.has(id); ) id++;
+  return id;
 }

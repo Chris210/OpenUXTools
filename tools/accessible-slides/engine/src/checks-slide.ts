@@ -7,12 +7,12 @@ import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, r
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
+import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import type { AltTextDecision } from './context.ts';
-import { shapeBox } from './geometry.ts';
+import { drawnBox } from './geometry.ts';
 import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import { addSlideComment, isAddedSlide, isReviewSlide } from './review-notes.ts';
 
@@ -324,7 +324,7 @@ export function checkReadingOrder(ctx: Context): void {
     if (content.length < 2) continue;
     const entries = content.map((el, index) => {
       const info = shapeInfo(el);
-      const box = el.localName === 'AlternateContent' ? null : shapeBox(info, slide);
+      const box = el.localName === 'AlternateContent' ? null : drawnBox(info, slide);
       const band = info.role === 'title' ? 0 : info.role === 'footer' ? 2 : 1;
       return { el, index, info, box, band, rank: 0 };
     });
@@ -735,9 +735,7 @@ const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&
 
 export function checkNonTextContrast(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const bg = slideBackground(slide).fill;
-    if (bg.kind !== 'solid') continue;
-    const weak: { spPr: Element; ln: Element | null }[] = [];
+    const weak: { spPr: Element; ln: Element | null; colour: RGB }[] = [];
     let lowest = 21;
     for (const shape of shapes(slide.doc)) {
       if (shape.kind !== 'sp' && shape.kind !== 'cxnSp') continue;
@@ -752,6 +750,9 @@ export function checkNonTextContrast(ctx: Context): void {
         if (lnRef && Number(lnRef.getAttribute('idx') ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
       }
       if (!lineColour) continue;
+      // A line on a band or panel is seen against that, not the slide.
+      const bg = fillBehind(shape, slide);
+      if (bg.kind !== 'solid') continue;
       const ownFill = fillOf(spPr, slide);
       if (ownFill?.kind === 'solid' && contrast(ownFill.rgb, bg.rgb) >= 3) continue; // the fill marks the shape
       if (ownFill?.kind === 'complex') continue;
@@ -759,12 +760,11 @@ export function checkNonTextContrast(ctx: Context): void {
       const ratio = contrast(lineColour, bg.rgb);
       if (ratio >= 3) continue;
       lowest = Math.min(lowest, ratio);
-      weak.push({ spPr, ln });
+      weak.push({ spPr, ln, colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT });
     }
     if (!weak.length) continue;
     if (ctx.report('non-text-contrast', slide.number, { count: weak.length, severity: 'fail', detail: `${plural(weak.length, 'line or outline', 'lines or outlines')} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.` })) {
-      const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
-      for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
+      for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
       ctx.pkg.touch(slide.path);
     }
   }

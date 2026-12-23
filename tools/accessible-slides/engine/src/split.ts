@@ -15,15 +15,16 @@
 // engine therefore writes the sizes and line spacing PowerPoint would use
 // into the text itself, so the preview and the exported file look the same.
 
-import { NS, desc, kid, kids, parseXml, path, remove, serializeXml } from './xml.ts';
+import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, parseXml, path, remove, serializeXml } from './xml.ts';
 import type { Document, Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, paragraphText, shapes, textBodies } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
 import type { Package, ShapeInfo, Slide } from './pptx.ts';
 import { levelChain, runStyle } from './style.ts';
-import { ensureRunProps, setLineSpacing } from './edit.ts';
+import { ensureParagraphProps, ensureRunProps, setLineSpacing } from './edit.ts';
+import { animatesParagraphs, moveParagraphAnimations } from './animations.ts';
 import { setShapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
-import { nextFreePath, relative } from './review-notes.ts';
+import { nextFreePath, relative, removeCommentLink } from './review-notes.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -75,6 +76,8 @@ export interface SplitPlan {
   pages: Element[][];
   /** Height each page's text needs, in EMU. */
   heights: number[];
+  /** Each page's animations, when single paragraphs are animated (null for a page with none). */
+  timings?: (Element | null)[];
 }
 
 /**
@@ -129,9 +132,74 @@ export function canCopySlide(slide: Slide): boolean {
 export function applyFirstPage(plan: SplitPlan): void {
   const body = path(plan.shape.el, NS.p, 'txBody');
   if (!body) return;
+  const root = plan.slide.doc.documentElement!;
+  const timing = kid(root, NS.p, 'timing');
+  if (animatesParagraphs(timing, plan.shape.id)) {
+    const before = kids(body, NS.a, 'p');
+    plan.timings = plan.pages.map((page) => {
+      const copy = timing.cloneNode(true) as Element;
+      const now = before.map((p) => (page.includes(p) ? [page.indexOf(p)] : []));
+      return moveParagraphAnimations(copy, plan.shape.id, now) ? copy : null;
+    });
+    setTiming(plan.slide.doc, plan.timings[0]!);
+  }
   const keep = new Set(plan.pages[0]);
   for (const paragraph of kids(body, NS.a, 'p')) if (!keep.has(paragraph)) remove(paragraph);
   if (plan.heights[0]! > plan.box.cy) setShapeBox(plan.shape, { ...plan.box, cy: plan.heights[0]! });
+}
+
+/** Replaces a slide's animations. */
+function setTiming(doc: Document, timing: Element | null): void {
+  const root = doc.documentElement!;
+  const old = kid(root, NS.p, 'timing');
+  if (old) remove(old);
+  if (timing) root.insertBefore(doc.importNode(timing, true), kid(root, NS.p, 'extLst'));
+}
+
+/** How a paragraph is numbered (its own setting or an inherited one), or null when it is not. */
+function autoNumber(shape: ShapeInfo, slide: Slide, presentation: Document | null, paragraph: Element): Element | null {
+  const pPr = kid(paragraph, NS.a, 'pPr');
+  for (const el of [pPr, ...levelChain(shape, slide, presentation, level(paragraph)).map((s) => s.el)]) {
+    const kind = el && kids(el, NS.a).find((k) => ['buNone', 'buAutoNum', 'buChar', 'buBlip'].includes(k.localName ?? ''));
+    if (kind) return kind.localName === 'buAutoNum' ? kind : null;
+  }
+  return null;
+}
+
+/**
+ * PowerPoint numbers each text box from the start, so a numbered list that
+ * continues on a new slide is told which number to carry on from. Every point
+ * of the list gets the same start, as PowerPoint itself writes it. `pages`
+ * holds the paragraphs as they were; `copies` the same paragraphs of `page`
+ * on the new slide.
+ */
+function continueNumbers(plan: SplitPlan, page: number, copies: Element[], presentation: Document | null): void {
+  interface List { kind: string; count: number; startAt: number; from: number | null }
+  const lists = new Map<number, List>();
+  const first = plan.pages.slice(0, page).reduce((n, p) => n + p.length, 0);
+  plan.pages.slice(0, page + 1).flat().forEach((paragraph, index) => {
+    if (!hasText(paragraph)) return; // an empty paragraph shows no number and does not end a list
+    const lvl = level(paragraph);
+    for (const deeper of [...lists.keys()]) if (deeper > lvl) lists.delete(deeper);
+    const auto = autoNumber(plan.shape, plan.slide, presentation, paragraph);
+    if (!auto) { lists.delete(lvl); return; }
+    const startAt = Number(auto.getAttribute('startAt') ?? 1);
+    const kind = `${auto.getAttribute('type')} ${startAt}`;
+    let list = lists.get(lvl);
+    if (list?.kind !== kind) {
+      list = { kind, count: 0, startAt, from: null };
+      lists.set(lvl, list);
+    }
+    const number = list.startAt + list.count++;
+    const copy = copies[index - first];
+    if (index < first || !copy) return;
+    list.from ??= number;
+    if (list.from === startAt) return;
+    const pPr = ensureParagraphProps(copy);
+    let own = kid(pPr, NS.a, 'buAutoNum');
+    if (!own) own = insertOrdered(pPr, copy.ownerDocument!.importNode(auto, true) as Element, PPR_ORDER);
+    own.setAttribute('startAt', String(list.from));
+  });
 }
 
 /** Index of a shape among all shapes of its slide, to find it again in a copy. */
@@ -163,7 +231,10 @@ export function insertContinuations(pkg: Package, plans: SplitPlan[], titleLangu
       const body = shape ? path(shape.el, NS.p, 'txBody') : null;
       if (!shape || !body) break;
       for (const paragraph of kids(body, NS.a, 'p')) remove(paragraph);
-      for (const paragraph of plan.pages[page]!) body.appendChild(doc.importNode(paragraph, true));
+      const moved = plan.pages[page]!.map((paragraph) => body.appendChild(doc.importNode(paragraph, true)) as Element);
+      continueNumbers(plan, page, moved, presDoc);
+      removeCommentLink(doc); // comments stay with the slide itself
+      if (plan.timings) setTiming(doc, plan.timings[page]!);
       setShapeBox(shape, { ...plan.box, cy: Math.max(plan.box.cy, plan.heights[page]!) });
       markContinued(doc, page + 1, total, titleLanguage);
       const { sldId: next, path: copyPath } = addSlideAfter(pkg, presDoc, list, after, doc, slide);
@@ -214,8 +285,7 @@ function addSlideAfter(pkg: Package, presDoc: Document, list: Element, after: El
     pkg.putXml(`ppt/slides/_rels/${slidePath.slice('ppt/slides/'.length)}.rels`, rels);
   }
   const rid = pkg.addRelationship('ppt/presentation.xml', `${REL}/slide`, relative('ppt', slidePath));
-  const ids = kids(list, NS.p, 'sldId');
-  const id = ids.reduce((max, el) => Math.max(max, Number(el.getAttribute('id') ?? 255)), 255) + 1;
+  const id = nextSlideId(list);
   const sldId = presDoc.createElementNS(NS.p, 'p:sldId');
   sldId.setAttribute('id', String(id));
   sldId.setAttributeNS(NS.r, 'r:id', rid);
