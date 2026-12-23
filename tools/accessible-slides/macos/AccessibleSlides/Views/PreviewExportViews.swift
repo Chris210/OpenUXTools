@@ -72,6 +72,10 @@ struct PreviewView: View {
                     intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
                 )
                 ConvertedFromPDFNote()
+                // Said here too: an empty After box alone does not say why.
+                if let error = model.errorMessage {
+                    Text(LibreOfficeLink.text(error)).foregroundStyle(OUX.danger).textSelection(.enabled)
+                }
                 // Before and After always sit side by side (Chris, 2026-12-17:
                 // no Before / After / Side by Side switch in step 3).
                 SlideNavigator()
@@ -188,7 +192,7 @@ struct PreviewView: View {
             // the page like sheets of paper: a soft, short shadow.
             .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
             .accessibilityLabel(url == nil
-                ? String(localized: "Preparing the preview…")
+                ? (model.errorMessage ?? String(localized: "Preparing the preview…"))
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
         }
     }

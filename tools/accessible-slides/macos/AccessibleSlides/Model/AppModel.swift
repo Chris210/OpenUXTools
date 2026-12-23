@@ -127,7 +127,6 @@ final class AppModel {
     var fileData: Data?
     var analysis: AnalysisResult?
     var preview: ApplyResult?
-    var previewFile: URL?
     /// The slide shown in the Before and After previews (1-based). Both panes
     /// always show the same slide.
     var previewSlide = 1
@@ -591,7 +590,6 @@ final class AppModel {
         removePreviewFiles()
         analysis = nil
         preview = nil
-        previewFile = nil
         previewSlide = 1
         previewPart = 1
         beforeSlideURL = nil
@@ -865,22 +863,13 @@ final class AppModel {
             // Only the newest request for the file still open may change the
             // preview; an older, slower one would show out-of-date choices.
             guard request == previewRequest, generation == fileGeneration else { return false }
-            guard let data = result.fileData else {
-                fail(String(localized: "The accessible copy could not be made."))
-                return false
-            }
-            let url = FileManager.default.temporaryDirectory
-                .appendingPathComponent("AccessibleSlidesPreview-\(UUID().uuidString)")
-                .appendingPathComponent(pptxName)
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try data.write(to: url)
+            // An error from an earlier try no longer applies.
+            errorMessage = nil
             preview = result
             builtFingerprint = fingerprint
-            afterData = data
+            afterData = result.fileData
             let oldVersion = afterVersion
             afterVersion = UUID().uuidString
-            if let old = previewFile { try? FileManager.default.removeItem(at: old.deletingLastPathComponent()) }
-            previewFile = url
             await showSlide(previewSlide, part: previewPart, announcing: false)
             if let oldVersion { discardSlideCopies(version: oldVersion) }
             return true
@@ -906,7 +895,6 @@ final class AppModel {
         for task in slideCopies.values {
             Task { if let url = try? await task.value { try? FileManager.default.removeItem(at: url) } }
         }
-        if let previewFile { try? FileManager.default.removeItem(at: previewFile.deletingLastPathComponent()) }
     }
 
     /// Preview, slide, import and export files left in the temporary folder
@@ -1055,7 +1043,8 @@ final class AppModel {
         let generation = fileGeneration
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
-              let preview, let data = preview.fileData else { return }
+              let preview else { return }
+        let data = preview.fileData
         do {
             if destination.standardizedFileURL == fileURL.standardizedFileURL {
                 fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
@@ -1069,9 +1058,9 @@ final class AppModel {
                 try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
                 defer { try? FileManager.default.removeItem(at: work) }
                 let pptx = work.appendingPathComponent(pptxName)
-                try data.write(to: pptx, options: .atomic)
                 beginBusy()
                 defer { endBusy() }
+                try await Self.write(data, to: pptx)
                 let converted: URL
                 if exportFormat.needsKeynote {
                     announce(String(localized: "Saving a Keynote copy with Keynote."))
@@ -1082,7 +1071,7 @@ final class AppModel {
                 }
                 try FileManager.default.moveItem(at: converted, to: destination)
             } else {
-                try data.write(to: destination, options: .withoutOverwriting)
+                try await Self.write(data, to: destination)
             }
             var reportURL: URL?
             do {
@@ -1107,6 +1096,14 @@ final class AppModel {
         } catch {
             fail(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"))
         }
+    }
+
+    /// Writes a deck away from the main thread, so the window keeps
+    /// responding while a large one is saved. Never replaces a file.
+    private nonisolated static func write(_ data: Data, to url: URL) async throws {
+        try await Task.detached(priority: .userInitiated) {
+            try data.write(to: url, options: .withoutOverwriting)
+        }.value
     }
 
     static func unusedURL(_ url: URL) -> URL {

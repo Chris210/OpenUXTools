@@ -10438,6 +10438,31 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			};
 		});
 	}
+	/**
+	* Leaves video and sound out of the preview copy. The preview is a still
+	* slide, and one lecture video can be larger than all its slides together.
+	* A video keeps its poster picture, so the slide looks the same.
+	*/
+	function dropPlayableMedia(files, part, slide) {
+		const ids = new Set(slide.rels.filter((r) => /\/(video|audio|media)$/.test(r.type)).map((r) => r.id));
+		if (!ids.size) return;
+		const root = slide.doc.documentElement;
+		for (const name of [
+			"videoFile",
+			"audioFile",
+			"quickTimeFile",
+			"wavAudioFile"
+		]) desc(slide.doc, NS.a, name).forEach(remove);
+		for (const ext of desc(slide.doc, NS.p, "ext")) if (kids(ext).some((el) => el.localName === "media")) remove(ext);
+		for (const el of kids(root)) {
+			const inside = el.localName === "AlternateContent" ? desc(el, NS.p, "transition").concat(desc(el, NS.p, "timing")) : [];
+			if (el.localName === "timing" || el.localName === "transition" || inside.length) remove(el);
+		}
+		const relsPath = relsPathOf(part);
+		const relsDoc = parseXml(strFromU8(files[relsPath]));
+		for (const el of kids(relsDoc.documentElement)) if (ids.has(el.getAttribute("Id") ?? "")) remove(el);
+		files[relsPath] = strToU8(serializeXml(relsDoc));
+	}
 	function quickSingleSlide(bytes, number) {
 		const files = unzipSync(bytes);
 		const presPath = "ppt/presentation.xml";
@@ -10484,6 +10509,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (resolved && !resolved.startsWith("+")) setLatinFont(ensureRunProps(run), resolved);
 				}
 			}
+			dropPlayableMedia(files, selected.target, slide);
 			files[selected.target] = strToU8(serializeXml(slide.doc));
 		}
 		const dropped = /* @__PURE__ */ new Set();
