@@ -9,6 +9,24 @@ Good presentation design reduces effort spent locating, interpreting and navigat
 ## Redesign a busy slide
 Imagine a slide with an entire research-method paragraph, five photographs, a chart and a long citation. First identify the slide's purpose: compare methods. Keep a meaningful comparison table with clear labels and a concise main takeaway. Move explanation, extra images and references to subsequent slides or accessible notes where the learner can revisit them.
 
+## Real example: split a full slide
+
+This lecture slide covered two topics. When the line spacing was widened, EverySlide moved the second topic to its own slide. No words were removed.
+
+**Before**
+
+![Original slide titled Plugins. Two topics, Adobe Flash and HTML 5, fill the slide in a thin font, with a quotation in italics.](https://everyslide.co.uk/screenshots/case-study/slide-42-before.webp)
+
+**After, part 1**
+
+![New slide titled Plugins, with only the Adobe Flash topic. The quotation is now bold, not italic.](https://everyslide.co.uk/screenshots/case-study/slide-42-after-part-1.webp)
+
+**After, part 2**
+
+![New slide titled Plugins (continued), with only the HTML 5 topic.](https://everyslide.co.uk/screenshots/case-study/slide-42-after-part-2.webp)
+
+*One lecture slide in the EverySlide preview, before and after.*
+
 ## Use a review framework
 | Question | Action |
 | --- | --- |
