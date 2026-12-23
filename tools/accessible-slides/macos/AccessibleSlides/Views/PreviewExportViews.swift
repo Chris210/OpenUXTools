@@ -101,15 +101,18 @@ struct PreviewView: View {
                         catch { return }
                     }
                 }
+                // A quiet hint under the slides, not a coloured banner: it is
+                // a shortcut, and the Previous and Next buttons do the same.
                 if hasTrackpad {
                     Label("Tip: swipe left or right with two fingers on the slides to change slide.", systemImage: "hand.draw")
-                        .ouxFont(.body, weight: .semibold)
-                        .foregroundStyle(OUX.accentText)
-                        .padding(OUX.space3)
+                        .ouxFont(.small)
+                        .foregroundStyle(OUX.textMuted)
                         .frame(maxWidth: .infinity)
-                        .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 }
 
+                // The lists under the slides keep the usual page width, so
+                // their lines do not run the width of a wide window.
+                VStack(alignment: .leading, spacing: OUX.space5) {
                 ReviewPanel(goTo: { slide in
                     Task { await model.showSlide(slide) }
                     withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
@@ -119,6 +122,8 @@ struct PreviewView: View {
                     withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
                 })
                 ChangesList()
+                }
+                .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
 
                 StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
             }
@@ -179,9 +184,10 @@ struct PreviewView: View {
                         SlideSkeleton()
                     }
                 }
-                // One slide on its own stays a comfortable size: at most
-                // 560 pt tall, narrowing to keep the slide's shape.
-                .frame(maxWidth: 560 * slideAspect)
+                // On a very wide window each slide stops at 720 pt tall,
+                // narrowing to keep the slide's shape. (It was 560 pt, inside
+                // a 1200 pt page, so slides were about 390 pt wide.)
+                .frame(maxWidth: 720 * slideAspect)
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
             // The slides are what the app is about, so they sit just above
@@ -395,7 +401,8 @@ private struct AltTextEditor: View {
                 Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
                     .toggleStyle(.squashCheckbox)
                 HStack {
-                    Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                    // The Checked control says the state, so there is no second
+                    // "Needs review" or "Done" badge beside it (say it once).
                     Spacer()
                     CheckedToggle(
                         isChecked: decision.wrappedValue.reviewed,
@@ -434,7 +441,8 @@ private struct TitleEditor: View {
             Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
             HStack {
-                Badge(kind: decision.wrappedValue.reviewed ? .done : .needsReview)
+                // The Checked control says the state, so there is no second
+                // "Needs review" or "Done" badge beside it (say it once).
                 Spacer()
                 CheckedToggle(
                     isChecked: decision.wrappedValue.reviewed,
@@ -572,22 +580,60 @@ private struct ChangeRow: View {
 
 // MARK: - Step 4: Export
 
-struct CopyNameField: View {
+/// The format and report choices in the Save dialog's accessory view, for
+/// Automatic, which has no Export step of its own.
+@Observable
+final class SaveOptions {
+    var format: ExportFormat
+    var includeReport: Bool
+    init(format: ExportFormat, includeReport: Bool) {
+        self.format = format
+        self.includeReport = includeReport
+    }
+}
+
+struct SaveAccessoryView: View {
+    @Bindable var options: SaveOptions
+    /// Why the suggested format differs from the original's, if it does.
+    var note: String?
+    let onFormat: (ExportFormat) -> Void
+
+    var body: some View {
+        Form {
+            Picker("Format:", selection: $options.format) {
+                ForEach(ExportFormat.allCases.filter(\.isAvailable)) { format in
+                    Text(format.label).tag(format)
+                }
+            }
+            .fixedSize()
+            if let note {
+                // Beside the choice it explains (proximity).
+                Text(note).font(.callout).foregroundStyle(.secondary)
+                    .frame(maxWidth: 420, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Toggle("Include the accessibility report (HTML)", isOn: $options.includeReport)
+                .toggleStyle(.checkbox)
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 20)
+        .onChange(of: options.format) { onFormat(options.format) }
+    }
+}
+
+/// Why the copy could not be saved, under the actions that tried.
+struct ExportError: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        @Bindable var model = model
-        VStack(alignment: .leading, spacing: OUX.space2) {
-            GroupHeading(title: String(localized: "File name"))
-            TextField("File name", text: $model.outputName)
-                .textFieldStyle(.roundedBorder)
-                .frame(maxWidth: 420)
-                .disabled(model.isBusy)
-            Text("Choose the destination folder in the next window.")
-                .ouxFont(.small).foregroundStyle(OUX.textMuted)
-            if let error = model.errorMessage {
-                Text(LibreOfficeLink.text(error)).foregroundStyle(OUX.danger).textSelection(.enabled)
+        if let error = model.errorMessage {
+            Label {
+                Text(LibreOfficeLink.text(error)).textSelection(.enabled)
+            } icon: {
+                Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
             }
+            .ouxFont(.body)
+            .foregroundStyle(OUX.danger)
         }
     }
 }
@@ -611,10 +657,10 @@ struct ExportView: View {
             }
 
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic checks cannot prove that a presentation is fully accessible. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
             StepActions(
-                nextTitle: String(localized: "Export Accessible Copy"),
+                nextTitle: String(localized: "Export Accessible Copy…"),
                 nextDisabled: (model.isBusy && !model.isExporting) || model.preview == nil,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Exporting…"),
@@ -651,7 +697,7 @@ struct ExportView: View {
                     .toggleStyle(.squashCheckbox)
             }
             .ouxFont(.body)
-            CopyNameField()
+            ExportError()
         }
     }
 
@@ -787,20 +833,14 @@ struct SavedSheet: View {
     @Environment(\.dismiss) private var dismiss
     let saved: SavedCopy
 
-    /// Whole sentences, so each language can word them its own way.
+    /// Whole sentences, so each language can word them its own way. The
+    /// count of items to check was given before saving, so it is not
+    /// repeated here (say each thing once).
     private var savedMessage: String {
         let name = saved.file.lastPathComponent
-        let count = saved.reviewCount
-        switch (saved.report != nil, count == 1) {
-        case (true, true):
-            return String(localized: "\(name) and its accessibility report were saved. 1 item is listed in the report for you to check.")
-        case (true, false):
-            return String(localized: "\(name) and its accessibility report were saved. \(count) items are listed in the report for you to check.")
-        case (false, true):
-            return String(localized: "\(name) was saved. 1 item still needs your review.")
-        case (false, false):
-            return String(localized: "\(name) was saved. \(count) items still need your review.")
-        }
+        return saved.report != nil
+            ? String(localized: "\(name) and its accessibility report were saved.")
+            : String(localized: "\(name) was saved.")
     }
 
     var body: some View {

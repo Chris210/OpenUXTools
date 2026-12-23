@@ -193,9 +193,17 @@ struct Callout: View {
     var title: String?
     let text: String
 
+    /// A warning (a triangle symbol) gets an orange symbol and edge, so it
+    /// stands apart from ordinary notes. The shape and title carry the
+    /// meaning too, not the colour alone (WCAG 1.4.1); both colours reach
+    /// 4.5:1 against the background, above the 3:1 WCAG 1.4.11 asks.
+    private var isWarning: Bool { symbol.hasPrefix("exclamationmark") }
+
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-            Image(systemName: symbol).accessibilityHidden(true)
+            Image(systemName: symbol)
+                .foregroundStyle(isWarning ? OUX.warning : OUX.text)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space1) {
                 if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
                 Text(text).ouxFont(.body)
@@ -210,6 +218,11 @@ struct Callout: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(OUX.surfaceSunken)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .overlay {
+            if isWarning {
+                RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.warning, lineWidth: 1.5)
+            }
+        }
         .accessibilityElement(children: .combine)
     }
 }
@@ -435,7 +448,9 @@ struct DropZone: View {
     }
 
     private var icon: some View {
-        Image(systemName: error == nil ? "square.and.arrow.up" : "exclamationmark.triangle")
+        // A document coming in (HIG: square.and.arrow.up means Share or
+        // Export, so it is kept for Share EverySlide… in the app menu).
+        Image(systemName: error == nil ? "arrow.down.doc" : "exclamationmark.triangle")
             .font(.system(size: compact ? 20 : 26, weight: .medium))
             .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
             // The arrow hops when a file is held over the box (once, not a loop).

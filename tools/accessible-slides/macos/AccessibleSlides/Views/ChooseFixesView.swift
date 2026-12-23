@@ -131,7 +131,9 @@ private struct SettingRow: View {
             }
             .padding(.top, OUX.space1)
             if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
-            if model.isOn(check.id) { extraControl }
+            // The background colour is its own choice, so it stays visible
+            // when Soft background is off.
+            if model.isOn(check.id) || check.id == "soft-background" { extraControl }
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)
@@ -141,6 +143,11 @@ private struct SettingRow: View {
         switch check.id {
         case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Slides that may now overflow are listed in the report.")
         case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words or more than \(model.settings.busySlideObjects) objects (text boxes, pictures, charts, tables) so you can decide where to split them.")
+        case "soft-background":
+            // The slide background colour is chosen here, beside the change
+            // that softens white backgrounds (one place for backgrounds).
+            BackgroundColourControl()
+                .padding(.top, OUX.space2)
         case "long-sentences": String(localized: "Lists sentences of more than \(model.settings.longSentenceWords) words so you can split them. Wording is never changed automatically.")
         default: check.displayDescription
         }
@@ -156,9 +163,16 @@ private struct SettingRow: View {
             .fixedSize()
             .padding(.top, OUX.space2)
         case "larger-text":
-            Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
-                .ouxFont(.body)
-                .padding(.top, OUX.space2)
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
+                    .ouxFont(.body)
+                // Said where the numbers are set (moved from Settings).
+                Text("The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are defaults chosen for this tool, not published thresholds.")
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
+                    .readableWidth()
+            }
+            .padding(.top, OUX.space2)
         case "busy-slides":
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Stepper("Flag slides over \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)

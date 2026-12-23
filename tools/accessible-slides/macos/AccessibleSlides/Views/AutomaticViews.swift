@@ -47,7 +47,7 @@ private struct AutomaticUploadView: View {
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
-            Callout(text: String(localized: "Automatic marks generated alt text and slide titles for review in the saved copy. Some issues can only be listed for you to fix. To check each change yourself, choose Review Each Change at the top right."))
+            Callout(text: String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
     }
 }
@@ -78,14 +78,9 @@ private struct AutomaticWorkingView: View {
                 title: String(localized: "Making your presentation accessible"),
                 intro: automaticIntro
             )
-            // A determinate bar with text, never motion alone.
-            ProgressView(value: Double(step - 1), total: Double(stages.count)) {
-                Text("Stage \(step) of \(stages.count): \(detail)").ouxFont(.body, weight: .semibold)
-                    .contentTransition(.numericText(value: Double(step)))
-            }
-            .frame(maxWidth: .infinity)
-            // The bar fills smoothly to each new stage.
-            .animation(OUXMotion.glide, value: step)
+            // Progress is shown once, as the list of stages: each says in
+            // words whether it is done, in progress or waiting (the bar that
+            // repeated it has gone).
             Card {
                 ForEach(stages.indices, id: \.self) { index in
                     let number = index + 1
@@ -105,6 +100,8 @@ private struct AutomaticWorkingView: View {
                 }
             }
             .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text("Stage \(step) of \(stages.count): \(detail)"))
         }
     }
 }
@@ -128,83 +125,88 @@ private struct AutomaticReadyView: View {
         }.count
     }
 
-    var body: some View {
-        @Bindable var model = model
+    /// Alt text and titles the app wrote that no one has checked.
+    private var suggestionCount: Int { autoAltCount + autoTitleCount }
+    /// What is still to do before the copy can be trusted: missing alt text
+    /// and unchecked suggestions.
+    private var uncheckedCount: Int { missingAltCount + suggestionCount }
+
+    /// Items the app listed for the person to check, other than alt text and
+    /// titles (those are counted above).
+    private var otherReviewCount: Int {
+        (model.preview?.items ?? []).filter {
+            ($0.status == .needsReview || $0.status == .flag) && $0.checkId != "alt-text" && $0.checkId != "slide-titles"
+        }.count
+    }
+
+    /// The result, in one sentence.
+    private var result: String {
         let counts = model.preview?.counts
+        return String(localized: "\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides. Your original file has not changed.")
+    }
+
+    /// The one warning: what is still to do, each count said once, and what
+    /// saving now does. Whole sentences, so each language words its own.
+    private var warning: String {
+        var sentences: [String] = []
+        if missingAltCount > 0 { sentences.append(String(localized: "Images with no alt text: \(missingAltCount).")) }
+        if suggestionCount > 0 { sentences.append(String(localized: "Suggested alt text and titles not yet checked: \(suggestionCount).")) }
+        if otherReviewCount > 0 { sentences.append(String(localized: "Other items to check: \(otherReviewCount).")) }
+        if suggestionCount > 0 {
+            sentences.append(String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
+        } else {
+            sentences.append(String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
+        }
+        return sentences.joined(separator: " ")
+    }
+
+    var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
+            // One result.
             PageHeading(
                 title: String(localized: "Your accessible copy is ready"),
-                intro: String(localized: "Your original file has not changed.")
+                intro: result
             )
             ConvertedFromPDFNote()
-            Picker("Save as", selection: $model.exportFormat) {
-                ForEach(ExportFormat.allCases.filter { $0.isAvailable }) { format in
-                    Text(format.label).tag(format)
-                }
-            }
-            .disabled(model.isBusy)
-            CopyNameField()
-            // The summary, the warning and the buttons share one column,
-            // so their edges line up.
-            VStack(alignment: .leading, spacing: OUX.space5) {
             Card {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    Text("\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides").ouxFont(.heading)
-                    // Numbers sit in their own left-aligned column, so they
-                    // line up and stay close to their labels.
-                    Grid(alignment: .leading, horizontalSpacing: OUX.space6, verticalSpacing: OUX.space3) {
-                        row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
-                        row(String(localized: "Alt text not yet checked"), String(localized: "\(autoAltCount) images"))
-                        row(String(localized: "Slide titles not yet checked"), String(localized: "\(autoTitleCount) slides"))
-                        row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
-                        row(String(localized: "Still need your review"), String(localized: "\(counts?.needsReview ?? 0) items"))
-                    }
+                // Numbers sit in their own left-aligned column, so they line
+                // up and stay close to their labels.
+                Grid(alignment: .leading, horizontalSpacing: OUX.space6, verticalSpacing: OUX.space3) {
+                    row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
+                    row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
                 }
                 .padding(OUX.space5)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if model.exportFormat == .key {
-                Callout(text: String(localized: "Allow Every Slide to control Keynote when prompted. Check the layout and reading order after conversion."))
-            } else if model.exportFormat == .pptx, let note = model.automaticFormatNote {
-                Callout(text: note)
+            // One warning, drawn as a warning.
+            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"), text: warning)
+            if uncheckedCount > 0 {
+                // Saving without checking stays possible, but it is not the
+                // highlighted way on.
+                Button("Save Without Checking…") { Task { await model.export(chooseFormat: true) } }
+                    .controlSize(.large)
+                    .disabled(model.isBusy || model.isExporting)
             }
-            if missingAltCount + autoAltCount + autoTitleCount > 0 {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    if missingAltCount > 0 {
-                        Label(missingAltCount == 1 ? String(localized: "1 image needs alt text.") : String(localized: "\(missingAltCount) images need alt text."), systemImage: "photo")
-                            .ouxFont(.body, weight: .semibold)
-                    }
-                    Button(missingAltCount > 0 ? "Add Alt Text" : "Check Alt Text and Titles") { fixing = true }
-                        .controlSize(.large)
-                        .disabled(model.isBusy)
-                }
-                .padding(OUX.space4)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
-                .sheet(isPresented: $fixing) {
-                    AutomaticFixSheet(alt: model.altText, titles: model.titles)
-                }
-            }
-            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: autoAltCount + autoTitleCount > 0
-                        ? String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Alt text and titles you have not checked are marked for review in the file. Check them here or in the saved copy before sharing.")
-                        : String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
-            // Start Again and Save sit in the same pinned bar as Back and
-            // Continue in Review Each Change: floating Liquid Glass buttons
-            // on macOS 26 and later, the end of the page before that.
-            // Button to progress: Save shows "Saving…" while the copy is made.
+            ExportError()
+            // One next step: check the suggestions while any are unchecked,
+            // then save. Start Again and the next step sit in the same pinned
+            // bar as Back and Continue in Review Each Change.
             StepActions(
                 backTitle: String(localized: "Start Again"),
-                nextTitle: String(localized: "Save Accessible Copy"),
+                nextTitle: uncheckedCount > 0
+                    ? (missingAltCount > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…"))
+                    : String(localized: "Save Accessible Copy…"),
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Saving…"),
                 back: { model.closeFile() }
             ) {
-                Task { await model.export() }
+                if uncheckedCount > 0 { fixing = true } else { Task { await model.export(chooseFormat: true) } }
             }
-            }
-            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .sheet(isPresented: $fixing) {
+            AutomaticFixSheet(alt: model.altText, titles: model.titles)
         }
     }
 

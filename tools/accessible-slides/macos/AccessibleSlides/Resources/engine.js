@@ -389,7 +389,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Colour and backgrounds",
 			title: "Background colour",
-			description: "Gives every slide the background colour chosen in Settings (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when Settings uses the deck’s own backgrounds.",
+			description: "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the deck’s own backgrounds are kept.",
 			reference: `${OTERMANS}; Rello and Bigham (2017)`,
 			behaviour: "auto",
 			defaultOn: true

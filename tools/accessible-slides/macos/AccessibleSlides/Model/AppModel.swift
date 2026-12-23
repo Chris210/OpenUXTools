@@ -39,6 +39,8 @@ enum ExportFormat: String, CaseIterable, Identifiable, Codable {
     case pptx, key, pdf, odp
     var id: String { rawValue }
     var fileExtension: String { rawValue }
+    /// The file type, for the Save dialog.
+    var contentType: UTType { UTType(filenameExtension: rawValue) ?? .data }
     var label: String {
         switch self {
         case .pptx: String(localized: "PowerPoint (.pptx)")
@@ -1002,26 +1004,20 @@ final class AppModel {
 
     // MARK: Export
 
-    /// True from the moment a folder is chosen until the copy is saved, so
+    /// True from the moment a file is chosen until the copy is saved, so
     /// the Export button can show its progress (button to progress).
     var isExporting = false
 
-    func export() async {
+    /// Saves the accessible copy through the Mac's own Save dialog. With
+    /// `chooseFormat` (Automatic, which has no Export step), the dialog's
+    /// accessory view also offers the format and the report.
+    func export(chooseFormat: Bool = false) async {
         guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
-        // A folder grant also covers the optional report and profile.
-        let panel = NSOpenPanel()
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.canCreateDirectories = true
-        panel.allowsMultipleSelection = false
-        panel.prompt = String(localized: "Save Here")
-        let name = safeBaseName + "." + exportFormat.fileExtension
-        panel.message = String(localized: "Choose a folder for \(name)")
-        guard panel.runModal() == .OK, let folder = panel.url else { return }
+        guard let chosen = chooseDestination(for: fileURL, chooseFormat: chooseFormat) else { return }
         isExporting = true
         defer { isExporting = false }
-        var destination = folder.appendingPathComponent(name)
+        let destination = chosen
         let generation = fileGeneration
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
@@ -1031,7 +1027,11 @@ final class AppModel {
                 fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
                 return
             }
-            destination = Self.unusedURL(destination)
+            // The Save dialog has already asked before replacing a file, so
+            // an existing one goes to the Bin (recoverable), not overwritten.
+            if FileManager.default.fileExists(atPath: destination.path) {
+                try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+            }
             if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
                 // LibreOffice or Keynote converts the fixed PowerPoint file in a private
                 // temporary folder; only the finished file is moved to the selected folder.
@@ -1089,6 +1089,39 @@ final class AppModel {
             n += 1
         }
         return candidate
+    }
+
+    /// The standard Save dialog, opened in the original's folder with the
+    /// suggested name. Returns the chosen file, with the format's extension,
+    /// and keeps the name for the report. Not sandboxed, so the report and
+    /// profile can be written beside it.
+    private func chooseDestination(for original: URL, chooseFormat: Bool) -> URL? {
+        let panel = NSSavePanel()
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.directoryURL = original.deletingLastPathComponent()
+        panel.nameFieldStringValue = safeBaseName + "." + exportFormat.fileExtension
+        panel.allowedContentTypes = [exportFormat.contentType]
+        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, includeReport: includeReport)
+        if chooseFormat {
+            let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { format in
+                // The dialog changes the extension in the name field to match.
+                panel.allowedContentTypes = [format.contentType]
+            })
+            accessory.frame.size = accessory.fittingSize
+            panel.accessoryView = accessory
+            panel.allowedContentTypes = [options.format.contentType]
+        }
+        guard panel.runModal() == .OK, var url = panel.url else { return nil }
+        if chooseFormat {
+            exportFormat = options.format
+            includeReport = options.includeReport
+        }
+        if url.pathExtension.lowercased() != exportFormat.fileExtension {
+            url = url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension)
+        }
+        outputName = url.lastPathComponent
+        return url
     }
 
     // MARK: Automatic flow

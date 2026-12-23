@@ -4,6 +4,2360 @@
     "" : {
 
     },
+    "%@ and its accessibility report were saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم حفظ %@ وتقرير إمكانية الوصول الخاص به."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’han desat %@ i el seu informe d’accessibilitat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a zpráva o přístupnosti byly uloženy."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadwyd %@ a’i adroddiad hygyrchedd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ og rapporten om tilgængelighed blev gemt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ und der Barrierefreiheitsbericht wurden gesichert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το %@ και η αναφορά προσβασιμότητας αποθηκεύτηκαν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se han guardado %@ y su informe de accesibilidad."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ja sen saavutettavuusraportti tallennettiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ et son rapport d’accessibilité ont été enregistrés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ודוח הנגישות שלו נשמרו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ और उसकी ऐक्सेसिबिलिटी रिपोर्ट सेव हो गई।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ i izvješće o pristupačnosti spremljeni su."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A(z) %@ és az akadálymentességi jelentés mentve."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ dan laporan aksesibilitasnya telah disimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ e il relativo rapporto sull’accessibilità sono stati salvati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ とアクセシビリティレポートを保存しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 및 접근성 보고서가 저장되었습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ dan laporan kebolehcapaiannya telah disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ og tilgjengelighetsrapporten ble lagret."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en het toegankelijkheidsrapport zijn bewaard."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisano %@ i raport dostępności."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ e o relatório de acessibilidade foram salvos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ e o respetivo relatório de acessibilidade foram guardados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ și raportul de accesibilitate au fost salvate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ и отчёт о доступности сохранены."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a správa o prístupnosti boli uložené."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ in poročilo o dostopnosti sta shranjena."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ och tillgänglighetsrapporten har sparats."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึก %@ และรายงานการเข้าถึงแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ve erişilebilirlik raporu kaydedildi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ і звіт про доступність збережено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã lưu %@ và báo cáo trợ năng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 及其无障碍报告已保存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 及其無障礙報告已儲存。"
+          }
+        }
+      }
+    },
+    "%@ was saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم حفظ %@."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ha desat %@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ byl uložen."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadwyd %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ blev gemt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wurde gesichert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το %@ αποθηκεύτηκε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se ha guardado %@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tallennettiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a été enregistré."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ נשמר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ सेव हो गई।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ je spremljeno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A(z) %@ mentve."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ telah disimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ è stato salvato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ を保存しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@이(가) 저장되었습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ telah disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ble lagret."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ is bewaard."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisano %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ foi salvo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ foi guardado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a fost salvat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ сохранён."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ bol uložený."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ je shranjena."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ har sparats."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึก %@ แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kaydedildi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ збережено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã lưu %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 已保存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 已儲存。"
+          }
+        }
+      }
+    },
+    "%lld changes on %lld slides. Your original file has not changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عدد التغييرات: %lld في %lld شريحة. لم يتغيّر ملفك الأصلي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld canvis en %lld diapositives. El fitxer original no ha canviat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Změny: %lld, snímky: %lld. Původní soubor se nezměnil."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld newid ar %lld sleid. Nid yw’ch ffeil wreiddiol wedi newid."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ændringer på %lld dias. Din originale fil er ikke ændret."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld Änderungen auf %lld Folien. Ihre Originaldatei wurde nicht geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αλλαγές: %lld σε %lld διαφάνειες. Το αρχικό σας αρχείο δεν άλλαξε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld cambios en %lld diapositivas. Su archivo original no ha cambiado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld muutosta %lld dialla. Alkuperäistä tiedostoa ei ole muutettu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld modifications sur %lld diapositives. Votre fichier d’origine n’a pas été modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld שינויים ב־%lld שקופיות. הקובץ המקורי לא השתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld स्लाइड पर %1$lld बदलाव। आपकी मूल फ़ाइल नहीं बदली है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Promjene: %lld, slajdovi: %lld. Izvorna datoteka nije promijenjena."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld módosítás %lld dián. Az eredeti fájl nem változott."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld perubahan pada %lld slide. File asli Anda tidak berubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld modifiche su %lld slide. Il file originale non è stato modificato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld枚のスライドで%1$lld件の変更。元のファイルは変更されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 %2$lld개에서 %1$lld개 변경. 원본 파일은 변경되지 않았습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld perubahan pada %lld slaid. Fail asal anda tidak berubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld endringer på %lld lysbilder. Originalfilen din er ikke endret."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld wijzigingen op %lld dia’s. Je oorspronkelijke bestand is niet gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmiany: %lld, slajdy: %lld. Oryginalny plik nie został zmieniony."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld alterações em %lld slides. Seu arquivo original não foi alterado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld alterações em %lld diapositivos. O ficheiro original não foi alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modificări: %lld, diapozitive: %lld. Fișierul original nu s-a schimbat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изменений: %lld, слайдов: %lld. Исходный файл не изменён."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmeny: %lld, snímky: %lld. Pôvodný súbor sa nezmenil."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremembe: %lld, diapozitivi: %lld. Izvirna datoteka se ni spremenila."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ändringar på %lld bilder. Originalfilen har inte ändrats."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปลี่ยนแปลง %lld รายการใน %lld สไลด์ ไฟล์ต้นฉบับของคุณไม่ได้เปลี่ยนแปลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld slaytta %1$lld değişiklik. Özgün dosyanız değişmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Змін: %lld, слайдів: %lld. Вихідний файл не змінено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld thay đổi trên %lld trang chiếu. Tệp gốc của bạn không thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld 张幻灯片上有 %1$lld 项修改。你的原始文件没有改变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld 張投影片上有 %1$lld 項修改。你的原始檔案沒有改變。"
+          }
+        }
+      }
+    },
+    "Add Alt Text…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة نص بديل…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afegir text alternatiu…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidat alternativní text…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ychwanegu Testun Amgen…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilføj alternativ tekst…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alt-Text hinzufügen…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προσθήκη εναλλακτικού κειμένου…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadir texto alternativo…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lisää vaihtoehtoinen teksti…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter un texte alternatif…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הוספת טקסט חלופי…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑल्ट टेक्स्ट जोड़ें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj zamjenski tekst…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatív szöveg hozzáadása…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambahkan Teks Alt…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiungi testo alternativo…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "代替テキストを追加…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대체 텍스트 추가…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambah Teks Alt…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legg til alternativ tekst…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voeg alt-tekst toe…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj tekst alternatywny…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar Texto Alternativo…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar Texto Alternativo…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă text alternativ…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Добавить альтернативный текст…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridať alternatívny text…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj nadomestno besedilo …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lägg till alternativtext…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เพิ่มข้อความแทนภาพ…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif Metin Ekle…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додати альтернативний текст…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thêm văn bản thay thế…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加替代文本…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "加入替代文字…"
+          }
+        }
+      }
+    },
+    "Also restores the font, sizes and background colour set on Choose fixes." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يستعيد أيضًا الخط والأحجام ولون الخلفية المضبوطة في اختيار الإصلاحات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "També restableix el tipus de lletra, les mides i el color de fons triats a Triar correccions."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obnoví také písmo, velikosti a barvu pozadí nastavené ve Vybrat opravy."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae hefyd yn adfer y ffont, y meintiau a’r lliw cefndir a osodwyd ar Dewis trwsiadau."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gendanner også skrifttype, størrelser og baggrundsfarve, der er valgt under Vælg rettelser."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setzt auch Schrift, Größen und Hintergrundfarbe zurück, die unter „Korrekturen auswählen“ eingestellt sind."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επαναφέρει επίσης τη γραμματοσειρά, τα μεγέθη και το χρώμα φόντου που ορίστηκαν στην Επιλογή διορθώσεων."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "También restaura la fuente, los tamaños y el color de fondo elegidos en Elegir correcciones."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Palauttaa myös Valitse korjaukset -kohdassa asetetun fontin, koot ja taustavärin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rétablit aussi la police, les tailles et la couleur de fond réglées dans Choisir les corrections."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "משחזר גם את הגופן, הגדלים וצבע הרקע שנקבעו בבחירת תיקונים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़िक्स चुनें में सेट किया गया फ़ॉन्ट, साइज़ और बैकग्राउंड रंग भी वापस लाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vraća i font, veličine i boju pozadine postavljene u Odaberite ispravke."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Javítások kiválasztása részen beállított betűtípust, méreteket és háttérszínt is visszaállítja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Juga memulihkan font, ukuran, dan warna latar yang diatur di Pilih perbaikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ripristina anche il font, le dimensioni e il colore di sfondo impostati in Scegli le correzioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「修正を選ぶ」で設定したフォント、サイズ、背景色も元に戻します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "수정 선택에서 설정한 서체, 크기 및 배경색도 복원합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Turut memulihkan fon, saiz dan warna latar yang ditetapkan di Pilih pembetulan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjenoppretter også skrift, størrelser og bakgrunnsfarge valgt under Velg rettinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Herstelt ook het lettertype, de groottes en de achtergrondkleur die bij Kies correcties zijn ingesteld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Przywraca też czcionkę, rozmiary i kolor tła ustawione w Wybierz poprawki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Também restaura a fonte, os tamanhos e a cor de fundo definidos em Escolher correções."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Também repõe o tipo de letra, os tamanhos e a cor de fundo definidos em Escolher correções."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restabilește și fontul, dimensiunile și culoarea de fundal setate în Alegeți corecturile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Также восстанавливает шрифт, размеры и цвет фона, заданные в разделе «Выбор исправлений»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obnoví aj písmo, veľkosti a farbu pozadia nastavené vo Vybrať opravy."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponastavi tudi pisavo, velikosti in barvo ozadja, nastavljene v Izberite popravke."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Återställer även typsnitt, storlekar och bakgrundsfärg som valts under Välj åtgärder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คืนค่าแบบอักษร ขนาด และสีพื้นหลังที่ตั้งไว้ในเลือกการแก้ไขด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Düzeltmeleri seç bölümünde ayarlanan yazı tipini, boyutları ve arka plan rengini de geri yükler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Також відновлює шрифт, розміри й колір тла, задані в розділі «Вибір виправлень»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đồng thời khôi phục phông chữ, cỡ chữ và màu nền đã đặt ở Chọn bản sửa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "同时恢复在“选择修复”中设置的字体、字号和背景颜色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "同時回復在「選擇修正」中設定的字體、字級和背景顏色。"
+          }
+        }
+      }
+    },
+    "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن للفحوص التلقائية إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. افحص العناصر المُعلَّمة بنفسك، ويُفضَّل باستخدام قارئ شاشة، وتأكد من أن المخططات مفهومة دون الاعتماد على اللون."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les comprovacions automàtiques no poden demostrar que una presentació compleix les WCAG 2.2 AA. Reviseu vosaltres mateixos els elements marcats, idealment amb un lector de pantalla, i confirmeu que els gràfics s’entenen sense color."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické kontroly nemohou prokázat, že prezentace splňuje WCAG 2.2 AA. Označené položky zkontrolujte sami, ideálně se čtečkou obrazovky, a ověřte, že grafy dávají smysl i bez barvy."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all gwiriadau awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Gwiriwch yr eitemau a nodwyd eich hun, gyda darllenydd sgrin yn ddelfrydol, a chadarnhewch fod siartiau’n gwneud synnwyr heb liw."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske kontroller kan ikke bevise, at en præsentation opfylder WCAG 2.2 AA. Kontrollér selv de markerede punkter, helst med en skærmlæser, og bekræft, at diagrammer giver mening uden farve."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische Prüfungen können nicht beweisen, dass eine Präsentation WCAG 2.2 AA erfüllt. Prüfen Sie markierte Punkte selbst, am besten mit einem Screenreader, und stellen Sie sicher, dass Diagramme auch ohne Farbe verständlich sind."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι αυτόματοι έλεγχοι δεν μπορούν να αποδείξουν ότι μια παρουσίαση πληροί τις WCAG 2.2 AA. Ελέγξτε μόνοι σας τα στοιχεία που επισημάνθηκαν, ιδανικά με αναγνώστη οθόνης, και βεβαιωθείτε ότι τα γραφήματα κατανοούνται χωρίς χρώμα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las comprobaciones automáticas no pueden demostrar que una presentación cumple las WCAG 2.2 AA. Revise usted mismo los elementos señalados, idealmente con un lector de pantalla, y confirme que los gráficos se entienden sin color."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automaattiset tarkistukset eivät voi todistaa, että esitys täyttää WCAG 2.2 AA -vaatimukset. Tarkista merkityt kohdat itse, mieluiten ruudunlukijalla, ja varmista, että kaaviot ovat ymmärrettäviä ilman värejä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les vérifications automatiques ne peuvent pas prouver qu’une présentation est conforme aux WCAG 2.2 AA. Vérifiez vous-même les éléments signalés, idéalement avec un lecteur d’écran, et assurez-vous que les graphiques restent compréhensibles sans la couleur."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בדיקות אוטומטיות אינן יכולות להוכיח שמצגת עומדת ב־WCAG 2.2 AA. בדקו בעצמכם את הפריטים שסומנו, רצוי עם קורא מסך, וודאו שהתרשימים מובנים גם בלי צבע."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक जाँचें यह साबित नहीं कर सकतीं कि प्रेज़ेंटेशन WCAG 2.2 AA को पूरा करता है। चिह्नित आइटम ख़ुद जाँचें, हो सके तो स्क्रीन रीडर से, और पक्का करें कि चार्ट बिना रंग के भी समझ में आते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatske provjere ne mogu dokazati da prezentacija ispunjava WCAG 2.2 AA. Označene stavke provjerite sami, najbolje čitačem zaslona, i potvrdite da grafikoni imaju smisla i bez boje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az automatikus ellenőrzések nem bizonyíthatják, hogy egy bemutató megfelel a WCAG 2.2 AA-nak. A megjelölt elemeket ellenőrizze saját maga, lehetőleg képernyőolvasóval, és győződjön meg róla, hogy a diagramok szín nélkül is érthetők."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pemeriksaan otomatis tidak dapat membuktikan bahwa presentasi memenuhi WCAG 2.2 AA. Periksa sendiri item yang ditandai, sebaiknya dengan pembaca layar, dan pastikan diagram tetap dapat dipahami tanpa warna."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I controlli automatici non possono dimostrare che una presentazione soddisfi le WCAG 2.2 AA. Controlla tu gli elementi segnalati, possibilmente con uno screen reader, e verifica che i grafici si capiscano anche senza colore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動チェックでは、プレゼンテーションが WCAG 2.2 AA を満たすことは証明できません。指摘された項目はご自身で、できればスクリーンリーダーを使って確認し、グラフが色なしでも理解できることを確かめてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동 검사로는 프레젠테이션이 WCAG 2.2 AA를 충족함을 증명할 수 없습니다. 표시된 항목을 직접, 가능하면 화면 읽기 프로그램으로 확인하고 차트가 색 없이도 이해되는지 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semakan automatik tidak dapat membuktikan bahawa pembentangan memenuhi WCAG 2.2 AA. Semak sendiri item yang ditanda, sebaik-baiknya dengan pembaca skrin, dan pastikan carta boleh difahami tanpa warna."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiske kontroller kan ikke bevise at en presentasjon oppfyller WCAG 2.2 AA. Kontroller merkede punkter selv, helst med en skjermleser, og bekreft at diagrammer gir mening uten farge."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische controles kunnen niet bewijzen dat een presentatie aan WCAG 2.2 AA voldoet. Controleer gemarkeerde onderdelen zelf, liefst met een schermlezer, en ga na of grafieken zonder kleur te begrijpen zijn."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatyczne testy nie mogą dowieść, że prezentacja spełnia WCAG 2.2 AA. Sprawdź oznaczone elementy samodzielnie, najlepiej z czytnikiem ekranu, i upewnij się, że wykresy są zrozumiałe bez koloru."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificações automáticas não conseguem provar que uma apresentação atende às WCAG 2.2 AA. Confira você mesmo os itens sinalizados, de preferência com um leitor de tela, e confirme que os gráficos fazem sentido sem cor."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As verificações automáticas não conseguem provar que uma apresentação cumpre as WCAG 2.2 AA. Verifique pessoalmente os itens assinalados, de preferência com um leitor de ecrã, e confirme que os gráficos se percebem sem cor."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificările automate nu pot dovedi că o prezentare îndeplinește WCAG 2.2 AA. Verificați singur elementele semnalate, ideal cu un cititor de ecran, și confirmați că diagramele au sens fără culoare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматические проверки не могут доказать, что презентация соответствует WCAG 2.2 AA. Проверьте отмеченные элементы сами, лучше с программой чтения с экрана, и убедитесь, что диаграммы понятны без цвета."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické kontroly nemôžu dokázať, že prezentácia spĺňa WCAG 2.2 AA. Označené položky skontrolujte sami, ideálne s čítačkou obrazovky, a overte, že grafy dávajú zmysel aj bez farby."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samodejna preverjanja ne morejo dokazati, da predstavitev izpolnjuje WCAG 2.2 AA. Označene elemente preverite sami, po možnosti z bralnikom zaslona, in se prepričajte, da so grafikoni razumljivi brez barve."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiska kontroller kan inte bevisa att en presentation uppfyller WCAG 2.2 AA. Kontrollera flaggade punkter själv, helst med en skärmläsare, och bekräfta att diagram går att förstå utan färg."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การตรวจสอบอัตโนมัติไม่สามารถพิสูจน์ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA โปรดตรวจรายการที่ถูกทำเครื่องหมายด้วยตนเอง โดยเฉพาะด้วยโปรแกรมอ่านหน้าจอ และยืนยันว่าแผนภูมิเข้าใจได้แม้ไม่มีสี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatik denetimler bir sunumun WCAG 2.2 AA’yı karşıladığını kanıtlayamaz. İşaretlenen öğeleri kendiniz, tercihen bir ekran okuyucuyla denetleyin ve grafiklerin renk olmadan da anlaşıldığını doğrulayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичні перевірки не можуть довести, що презентація відповідає WCAG 2.2 AA. Перевірте позначені елементи самостійно, найкраще з програмою зчитування екрана, і переконайтеся, що діаграми зрозумілі без кольору."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các kiểm tra tự động không thể chứng minh bài trình chiếu đáp ứng WCAG 2.2 AA. Hãy tự kiểm tra các mục được đánh dấu, tốt nhất bằng trình đọc màn hình, và xác nhận biểu đồ vẫn dễ hiểu khi không có màu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动检查无法证明演示文稿符合 WCAG 2.2 AA。请亲自检查标记的项目，最好使用屏幕阅读器，并确认图表在没有颜色时也能看懂。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動檢查無法證明簡報符合 WCAG 2.2 AA。請親自檢查標示的項目，最好使用螢幕閱讀器，並確認圖表在沒有顏色時也看得懂。"
+          }
+        }
+      }
+    },
+    "Automatic makes every change it can and takes you straight to saving. Suggested alt text and titles are written into the copy, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُجري الوضع التلقائي كل تغيير يستطيعه وينقلك مباشرة إلى الحفظ. يُكتب النص البديل والعناوين المقترحة في النسخة، لذا افحصها قبل الحفظ. يتيح لك وضع مراجعة كل تغيير فحص المشكلات واختيار التغييرات ومعاينتها وتأكيد النص البديل والعناوين قبل التصدير. يتذكر التطبيق اختيارك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automàtic fa tots els canvis possibles i us porta directament a desar. El text alternatiu i els títols suggerits s’escriuen a la còpia, així que reviseu-los abans de desar. Revisar cada canvi us permet revisar els problemes, triar canvis, previsualitzar-los i confirmar el text alternatiu i els títols abans d’exportar. L’app recorda la vostra tria."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatický režim provede všechny změny, které umí, a přenese vás rovnou k uložení. Navržené alternativní texty a nadpisy se zapíšou do kopie, proto je před uložením zkontrolujte. Kontrolovat každou změnu vám umožní projít problémy, vybrat změny, zobrazit jejich náhled a potvrdit alternativní texty a nadpisy před exportem. Aplikace si vaši volbu pamatuje."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Awtomatig yn gwneud pob newid y gall ac yn mynd â chi’n syth i gadw. Mae testun amgen a theitlau a awgrymir yn cael eu hysgrifennu i’r copi, felly gwiriwch nhw cyn cadw. Mae Adolygu Pob Newid yn gadael i chi wirio problemau, dewis newidiadau, eu rhagweld a chadarnhau testun amgen a theitlau cyn allforio. Mae’r ap yn cofio’ch dewis."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisk foretager alle de ændringer, den kan, og fører dig direkte til at gemme. Foreslået alternativ tekst og titler skrives i kopien, så kontrollér dem, før du gemmer. Gennemgå hver ændring lader dig kontrollere problemer, vælge ændringer, se dem og bekræfte alternativ tekst og titler, før du eksporterer. Appen husker dit valg."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "„Automatisch“ nimmt jede mögliche Änderung vor und führt Sie direkt zum Sichern. Vorgeschlagene Alt-Texte und Titel werden in die Kopie geschrieben, prüfen Sie sie also vor dem Sichern. „Jede Änderung prüfen“ lässt Sie Probleme prüfen, Änderungen auswählen, sie in der Vorschau ansehen und Alt-Texte und Titel bestätigen, bevor Sie exportieren. Die App merkt sich Ihre Wahl."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η Αυτόματη λειτουργία κάνει κάθε αλλαγή που μπορεί και σας πηγαίνει κατευθείαν στην αποθήκευση. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι γράφονται στο αντίγραφο, οπότε ελέγξτε τα πριν αποθηκεύσετε. Ο Έλεγχος κάθε αλλαγής σάς επιτρέπει να ελέγξετε προβλήματα, να επιλέξετε αλλαγές, να τις προεπισκοπήσετε και να επιβεβαιώσετε εναλλακτικό κείμενο και τίτλους πριν από την εξαγωγή. Η εφαρμογή θυμάται την επιλογή σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático aplica todos los cambios posibles y le lleva directamente a guardar. El texto alternativo y los títulos sugeridos se escriben en la copia, así que revíselos antes de guardar. Revisar cada cambio le permite revisar los problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. La app recuerda su elección."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automaattinen tekee kaikki mahdolliset muutokset ja vie sinut suoraan tallentamaan. Ehdotetut vaihtoehtoiset tekstit ja otsikot kirjoitetaan kopioon, joten tarkista ne ennen tallentamista. Tarkista jokainen muutos -tilassa voit tarkistaa ongelmat, valita muutokset, esikatsella niitä ja vahvistaa vaihtoehtoiset tekstit ja otsikot ennen vientiä. Sovellus muistaa valintasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique applique toutes les modifications possibles et vous mène directement à l’enregistrement. Les textes alternatifs et titres suggérés sont écrits dans la copie : vérifiez-les avant d’enregistrer. Vérifier chaque modification vous permet d’examiner les problèmes, de choisir les modifications, de les prévisualiser et de confirmer les textes alternatifs et les titres avant l’exportation. L’app mémorise votre choix."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המצב האוטומטי מבצע כל שינוי שהוא יכול ומעביר אתכם ישר לשמירה. טקסט חלופי וכותרות מוצעים נכתבים לתוך העותק, לכן בדקו אותם לפני השמירה. בדיקת כל שינוי מאפשרת לבדוק בעיות, לבחור שינויים, לצפות בהם מראש ולאשר טקסט חלופי וכותרות לפני הייצוא. היישום זוכר את הבחירה שלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक हर संभव बदलाव करता है और आपको सीधे सेव करने पर ले जाता है। सुझाया गया ऑल्ट टेक्स्ट और शीर्षक कॉपी में लिख दिए जाते हैं, इसलिए सेव करने से पहले उन्हें जाँचें। हर बदलाव जाँचें से आप समस्याएँ देख सकते हैं, बदलाव चुन सकते हैं, उनका प्रीव्यू देख सकते हैं और एक्सपोर्ट से पहले ऑल्ट टेक्स्ट और शीर्षक पक्के कर सकते हैं। ऐप आपकी पसंद याद रखता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatski način unosi sve promjene koje može i vodi vas ravno na spremanje. Predloženi zamjenski tekst i naslovi upisuju se u kopiju, pa ih provjerite prije spremanja. Provjeri svaku promjenu omogućuje vam da pregledate probleme, odaberete promjene, pogledate ih i potvrdite zamjenski tekst i naslove prije eksporta. Aplikacija pamti vaš izbor."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Automatikus mód minden lehetséges módosítást elvégez, és egyenesen a mentéshez visz. A javasolt alternatív szövegek és címek bekerülnek a másolatba, ezért mentés előtt ellenőrizze őket. A Minden módosítás ellenőrzése módban áttekintheti a problémákat, kiválaszthatja a módosításokat, megtekintheti őket, és exportálás előtt jóváhagyhatja az alternatív szövegeket és címeket. Az app megjegyzi a választását."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatis membuat setiap perubahan yang bisa dilakukannya dan langsung membawa Anda ke penyimpanan. Teks alt dan judul yang disarankan ditulis ke dalam salinan, jadi periksa sebelum menyimpan. Tinjau Setiap Perubahan memungkinkan Anda memeriksa masalah, memilih perubahan, mempratinjaunya, dan mengonfirmasi teks alt serta judul sebelum mengekspor. Aplikasi mengingat pilihan Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatica applica ogni modifica possibile e ti porta subito al salvataggio. Il testo alternativo e i titoli suggeriti vengono scritti nella copia, quindi controllali prima di salvare. Controlla ogni modifica ti permette di esaminare i problemi, scegliere le modifiche, vederne l’anteprima e confermare testo alternativo e titoli prima di esportare. L’app ricorda la tua scelta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」は可能な変更をすべて行い、すぐに保存に進みます。提案された代替テキストとタイトルはコピーに書き込まれるので、保存する前に確認してください。「変更を一つずつ確認」では、問題の確認、変更の選択、プレビュー、代替テキストとタイトルの確定を書き出し前に行えます。選んだモードは記憶されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동은 가능한 모든 변경을 적용하고 바로 저장 단계로 이동합니다. 제안된 대체 텍스트와 제목이 사본에 기록되므로 저장하기 전에 확인하십시오. 각 변경 검토에서는 내보내기 전에 문제를 확인하고, 변경을 선택하고, 미리 보고, 대체 텍스트와 제목을 확정할 수 있습니다. 앱이 선택을 기억합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatik membuat setiap perubahan yang boleh dan membawa anda terus ke simpanan. Teks alt dan tajuk yang dicadangkan ditulis ke dalam salinan, jadi semaknya sebelum anda menyimpan. Semak Setiap Perubahan membolehkan anda menyemak isu, memilih perubahan, mempratonton dan mengesahkan teks alt serta tajuk sebelum mengeksport. Apl mengingati pilihan anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisk gjør alle endringene den kan, og tar deg rett til lagring. Foreslått alternativ tekst og titler skrives inn i kopien, så kontroller dem før du lagrer. Gjennomgå hver endring lar deg kontrollere problemer, velge endringer, forhåndsvise dem og bekrefte alternativ tekst og titler før du eksporterer. Appen husker valget ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisch voert elke mogelijke wijziging uit en brengt je meteen naar bewaren. Voorgestelde alt-tekst en titels worden in de kopie geschreven, dus controleer ze voordat je bewaart. Met Elke wijziging controleren kun je problemen bekijken, wijzigingen kiezen, ze vooraf bekijken en alt-tekst en titels bevestigen voordat je exporteert. De app onthoudt je keuze."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tryb automatyczny wprowadza wszystkie możliwe zmiany i od razu przechodzi do zapisywania. Sugerowany tekst alternatywny i tytuły są zapisywane w kopii, więc sprawdź je przed zapisaniem. Sprawdzaj każdą zmianę pozwala przejrzeć problemy, wybrać zmiany, zobaczyć ich podgląd i zatwierdzić tekst alternatywny i tytuły przed eksportem. Aplikacja zapamiętuje Twój wybór."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático faz todas as alterações possíveis e leva você direto para salvar. O texto alternativo e os títulos sugeridos são gravados na cópia, então confira-os antes de salvar. Revisar cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O app lembra sua escolha."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático faz todas as alterações possíveis e leva-o diretamente a guardar. O texto alternativo e os títulos sugeridos são escritos na cópia, por isso verifique-os antes de guardar. Rever cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. A app lembra a sua escolha."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modul Automat face toate modificările posibile și vă duce direct la salvare. Textul alternativ și titlurile sugerate sunt scrise în copie, așa că verificați-le înainte de salvare. Verifică fiecare modificare vă permite să analizați problemele, să alegeți modificările, să le previzualizați și să confirmați textul alternativ și titlurile înainte de export. Aplicația vă reține alegerea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим вносит все возможные изменения и сразу переходит к сохранению. Предложенный альтернативный текст и заголовки записываются в копию, поэтому проверьте их перед сохранением. Режим «Проверять каждое изменение» позволяет просмотреть проблемы, выбрать изменения, посмотреть их и подтвердить альтернативный текст и заголовки перед экспортом. Приложение запоминает ваш выбор."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatický režim urobí všetky zmeny, ktoré dokáže, a prenesie vás priamo k uloženiu. Navrhované alternatívne texty a nadpisy sa zapíšu do kópie, preto ich pred uložením skontrolujte. Kontrolovať každú zmenu vám umožní prejsť problémy, vybrať zmeny, zobraziť ich ukážku a potvrdiť alternatívne texty a nadpisy pred exportom. Aplikácia si vašu voľbu pamätá."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samodejni način naredi vse spremembe, ki jih zmore, in vas takoj pripelje do shranjevanja. Predlagano nadomestno besedilo in naslovi se zapišejo v kopijo, zato jih pred shranjevanjem preverite. Preveri vsako spremembo vam omogoča, da pregledate težave, izberete spremembe, si jih ogledate in potrdite nadomestno besedilo in naslove pred izvozom. Aplikacija si zapomni vašo izbiro."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiskt gör alla ändringar det kan och tar dig direkt till att spara. Föreslagen alternativtext och föreslagna rubriker skrivs in i kopian, så kontrollera dem innan du sparar. Granska varje ändring låter dig kontrollera problem, välja ändringar, förhandsgranska dem och bekräfta alternativtext och rubriker innan du exporterar. Appen kommer ihåg ditt val."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อัตโนมัติจะทำการเปลี่ยนแปลงทุกอย่างที่ทำได้และพาคุณไปบันทึกทันที ข้อความแทนภาพและชื่อเรื่องที่แนะนำจะถูกเขียนลงในสำเนา จึงควรตรวจก่อนบันทึก ตรวจทุกการเปลี่ยนแปลงช่วยให้คุณตรวจปัญหา เลือกการเปลี่ยนแปลง ดูตัวอย่าง และยืนยันข้อความแทนภาพและชื่อเรื่องก่อนส่งออก แอปจะจำตัวเลือกของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatik, yapabildiği her değişikliği yapar ve sizi doğrudan kaydetmeye götürür. Önerilen alternatif metin ve başlıklar kopyaya yazılır, bu yüzden kaydetmeden önce bunları denetleyin. Her Değişikliği Gözden Geçir, dışa aktarmadan önce sorunları incelemenizi, değişiklikleri seçmenizi, önizlemenizi ve alternatif metin ile başlıkları onaylamanızı sağlar. Uygulama seçiminizi hatırlar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичний режим вносить усі можливі зміни й одразу переходить до збереження. Запропонований альтернативний текст і заголовки записуються в копію, тож перевірте їх перед збереженням. Режим «Перевіряти кожну зміну» дає змогу переглянути проблеми, вибрати зміни, переглянути їх і підтвердити альтернативний текст і заголовки перед експортом. Застосунок запам’ятовує ваш вибір."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tự động thực hiện mọi thay đổi có thể và đưa bạn thẳng đến bước lưu. Văn bản thay thế và tiêu đề được đề xuất sẽ được ghi vào bản sao, vì vậy hãy kiểm tra chúng trước khi lưu. Xem lại từng thay đổi cho phép bạn kiểm tra vấn đề, chọn thay đổi, xem trước và xác nhận văn bản thay thế cùng tiêu đề trước khi xuất. Ứng dụng ghi nhớ lựa chọn của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“自动”会进行所有能做的修改，并直接带你进入保存。建议的替代文本和标题会写入副本，因此请在保存前检查。“逐项检查修改”让你在导出前检查问题、选择修改、预览，并确认替代文本和标题。应用会记住你的选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」會進行所有能做的修改，並直接帶你進入儲存。建議的替代文字和標題會寫入副本，因此請在儲存前檢查。「逐項檢查修改」讓你在輸出前檢查問題、選擇修改、預覽，並確認替代文字和標題。App 會記住你的選擇。"
+          }
+        }
+      }
+    },
+    "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يكتب الوضع التلقائي النص البديل وعناوين الشرائح المقترحة في النسخة. قبل الحفظ، يعرض عدد ما لم يُفحص بعد، لتتمكن من فحصه أولًا. لفحص كل تغيير بنفسك، اختر مراجعة كل تغيير في أعلى الشاشة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automàtic escriu a la còpia el text alternatiu i els títols de diapositiva suggerits. Abans de desar, mostra quants encara no s’han revisat, perquè els pugueu revisar primer. Per revisar cada canvi vosaltres mateixos, trieu Revisar cada canvi a dalt a la dreta."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatický režim zapisuje navržené alternativní texty a nadpisy snímků do kopie. Před uložením ukáže, kolik jich ještě není zkontrolováno, abyste je mohli nejdřív zkontrolovat. Chcete-li každou změnu zkontrolovat sami, vyberte vpravo nahoře Kontrolovat každou změnu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Awtomatig yn ysgrifennu testun amgen a theitlau sleidiau a awgrymir i’r copi. Cyn i chi gadw, mae’n dangos faint sydd heb eu gwirio eto, fel y gallwch eu gwirio’n gyntaf. I wirio pob newid eich hun, dewiswch Adolygu Pob Newid ar y dde uchaf."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisk skriver foreslået alternativ tekst og diastitler i kopien. Før du gemmer, viser den, hvor mange der endnu ikke er kontrolleret, så du kan kontrollere dem først. Vælg Gennemgå hver ændring øverst til højre for selv at kontrollere hver ændring."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "„Automatisch“ schreibt vorgeschlagene Alt-Texte und Folientitel in die Kopie. Vor dem Sichern zeigt die App, wie viele noch nicht geprüft sind, damit Sie sie zuerst prüfen können. Um jede Änderung selbst zu prüfen, wählen Sie oben rechts „Jede Änderung prüfen“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η Αυτόματη λειτουργία γράφει στο αντίγραφο το προτεινόμενο εναλλακτικό κείμενο και τους τίτλους διαφανειών. Πριν αποθηκεύσετε, δείχνει πόσα δεν έχουν ελεγχθεί ακόμη, ώστε να τα ελέγξετε πρώτα. Για να ελέγξετε μόνοι σας κάθε αλλαγή, επιλέξτε Έλεγχος κάθε αλλαγής πάνω δεξιά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático escribe en la copia el texto alternativo y los títulos de diapositiva sugeridos. Antes de guardar, muestra cuántos no se han revisado aún, para que pueda revisarlos primero. Para revisar cada cambio usted mismo, elija Revisar cada cambio arriba a la derecha."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automaattinen kirjoittaa ehdotetut vaihtoehtoiset tekstit ja dian otsikot kopioon. Ennen tallentamista se näyttää, montako on vielä tarkistamatta, jotta voit tarkistaa ne ensin. Jos haluat tarkistaa jokaisen muutoksen itse, valitse oikeasta yläkulmasta Tarkista jokainen muutos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatique écrit les textes alternatifs et titres de diapositive suggérés dans la copie. Avant l’enregistrement, l’app indique combien ne sont pas encore vérifiés, pour que vous puissiez les vérifier d’abord. Pour vérifier chaque modification vous-même, choisissez Vérifier chaque modification en haut à droite."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המצב האוטומטי כותב לתוך העותק טקסט חלופי וכותרות שקופיות מוצעים. לפני השמירה הוא מראה כמה עדיין לא נבדקו, כדי שתוכלו לבדוק אותם קודם. כדי לבדוק כל שינוי בעצמכם, בחרו בדיקת כל שינוי בחלק העליון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटोमैटिक सुझाया गया ऑल्ट टेक्स्ट और स्लाइड शीर्षक कॉपी में लिख देता है। सेव करने से पहले यह दिखाता है कि कितने अभी जाँचे नहीं गए हैं, ताकि आप पहले उन्हें जाँच सकें। हर बदलाव ख़ुद जाँचने के लिए, ऊपर दाईं ओर हर बदलाव जाँचें चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatski način upisuje predloženi zamjenski tekst i naslove slajdova u kopiju. Prije spremanja pokazuje koliko ih još nije provjereno kako biste ih mogli prvo provjeriti. Ako želite sami provjeriti svaku promjenu, gore desno odaberite Provjeri svaku promjenu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Automatikus mód beírja a másolatba a javasolt alternatív szövegeket és diacímeket. Mentés előtt megmutatja, hány nincs még ellenőrizve, hogy először ellenőrizhesse őket. Ha minden módosítást saját maga szeretne ellenőrizni, válassza a jobb felső sarokban a Minden módosítás ellenőrzése lehetőséget."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatis menulis teks alt dan judul slide yang disarankan ke dalam salinan. Sebelum Anda menyimpan, aplikasi menunjukkan berapa banyak yang belum diperiksa, agar Anda dapat memeriksanya lebih dulu. Untuk memeriksa sendiri setiap perubahan, pilih Tinjau Setiap Perubahan di kanan atas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatica scrive nella copia il testo alternativo e i titoli delle slide suggeriti. Prima del salvataggio mostra quanti non sono ancora stati controllati, così puoi controllarli prima. Per controllare tu ogni modifica, scegli Controlla ogni modifica in alto a destra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」は、提案された代替テキストとスライドのタイトルをコピーに書き込みます。保存する前に、まだ確認していない数が表示されるので、先に確認できます。変更を一つずつご自身で確認するには、右上の「変更を一つずつ確認」を選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자동은 제안된 대체 텍스트와 슬라이드 제목을 사본에 기록합니다. 저장하기 전에 아직 확인하지 않은 개수를 보여 주므로 먼저 확인할 수 있습니다. 각 변경을 직접 확인하려면 오른쪽 상단에서 각 변경 검토를 선택하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatik menulis teks alt dan tajuk slaid yang dicadangkan ke dalam salinan. Sebelum anda menyimpan, ia menunjukkan bilangan yang belum disemak, supaya anda boleh menyemaknya dahulu. Untuk menyemak setiap perubahan sendiri, pilih Semak Setiap Perubahan di kanan atas."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisk skriver foreslått alternativ tekst og lysbildetitler inn i kopien. Før du lagrer, viser den hvor mange som ikke er kontrollert ennå, så du kan kontrollere dem først. For å kontrollere hver endring selv, velg Gjennomgå hver endring øverst til høyre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatisch schrijft voorgestelde alt-tekst en diatitels in de kopie. Voordat je bewaart, toont de app hoeveel er nog niet zijn gecontroleerd, zodat je ze eerst kunt controleren. Wil je elke wijziging zelf controleren, kies dan rechtsboven Elke wijziging controleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tryb automatyczny zapisuje w kopii sugerowany tekst alternatywny i tytuły slajdów. Przed zapisaniem pokazuje, ile z nich nie zostało jeszcze sprawdzonych, aby można je było najpierw sprawdzić. Aby samodzielnie sprawdzić każdą zmianę, wybierz Sprawdzaj każdą zmianę w prawym górnym rogu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático grava na cópia o texto alternativo e os títulos de slide sugeridos. Antes de salvar, mostra quantos ainda não foram conferidos, para que você possa conferi-los primeiro. Para conferir cada alteração você mesmo, escolha Revisar cada alteração no canto superior direito."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automático escreve na cópia o texto alternativo e os títulos de diapositivo sugeridos. Antes de guardar, mostra quantos ainda não foram verificados, para que os possa verificar primeiro. Para verificar cada alteração pessoalmente, escolha Rever cada alteração no canto superior direito."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modul Automat scrie în copie textul alternativ și titlurile de diapozitiv sugerate. Înainte de salvare, arată câte nu au fost încă verificate, ca să le puteți verifica mai întâi. Pentru a verifica singur fiecare modificare, alegeți Verifică fiecare modificare din dreapta sus."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматический режим записывает в копию предложенный альтернативный текст и заголовки слайдов. Перед сохранением он показывает, сколько из них ещё не проверено, чтобы вы могли сначала их проверить. Чтобы проверить каждое изменение самостоятельно, выберите «Проверять каждое изменение» вверху справа."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatický režim zapisuje navrhované alternatívne texty a nadpisy snímok do kópie. Pred uložením ukáže, koľko ešte nie je skontrolovaných, aby ste ich mohli najprv skontrolovať. Ak chcete každú zmenu skontrolovať sami, vyberte vpravo hore Kontrolovať každú zmenu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samodejni način zapiše predlagano nadomestno besedilo in naslove diapozitivov v kopijo. Pred shranjevanjem pokaže, koliko jih še ni preverjenih, da jih lahko najprej preverite. Če želite vsako spremembo preveriti sami, zgoraj desno izberite Preveri vsako spremembo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatiskt skriver in föreslagen alternativtext och föreslagna bildrubriker i kopian. Innan du sparar visas hur många som inte har kontrollerats ännu, så att du kan kontrollera dem först. Om du vill kontrollera varje ändring själv väljer du Granska varje ändring uppe till höger."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อัตโนมัติจะเขียนข้อความแทนภาพและชื่อสไลด์ที่แนะนำลงในสำเนา ก่อนบันทึกจะแสดงจำนวนที่ยังไม่ได้ตรวจ เพื่อให้คุณตรวจก่อนได้ หากต้องการตรวจทุกการเปลี่ยนแปลงด้วยตนเอง ให้เลือกตรวจทุกการเปลี่ยนแปลงที่มุมขวาบน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otomatik, önerilen alternatif metni ve slayt başlıklarını kopyaya yazar. Kaydetmeden önce kaçının henüz denetlenmediğini gösterir, böylece önce onları denetleyebilirsiniz. Her değişikliği kendiniz denetlemek için sağ üstte Her Değişikliği Gözden Geçir’i seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичний режим записує в копію запропонований альтернативний текст і заголовки слайдів. Перед збереженням він показує, скільки з них ще не перевірено, щоб ви могли спершу їх перевірити. Щоб перевірити кожну зміну самостійно, виберіть «Перевіряти кожну зміну» вгорі праворуч."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tự động ghi văn bản thay thế và tiêu đề trang chiếu được đề xuất vào bản sao. Trước khi lưu, ứng dụng cho biết còn bao nhiêu mục chưa được kiểm tra để bạn kiểm tra trước. Để tự kiểm tra từng thay đổi, hãy chọn Xem lại từng thay đổi ở góc trên bên phải."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“自动”会把建议的替代文本和幻灯片标题写入副本。保存前，它会显示还有多少尚未检查，方便你先检查。若要亲自检查每项修改，请选择右上角的“逐项检查修改”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「自動」會把建議的替代文字和投影片標題寫入副本。儲存前，它會顯示還有多少尚未檢查，方便你先檢查。若要親自檢查每項修改，請選擇右上角的「逐項檢查修改」。"
+          }
+        }
+      }
+    },
+    "Background colour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لون الخلفية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Color de fons"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva pozadí"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lliw cefndir"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baggrundsfarve"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hintergrundfarbe"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χρώμα φόντου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Color de fondo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taustaväri"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couleur de fond"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "צבע רקע"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकग्राउंड रंग"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Boja pozadine"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Háttérszín"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colore di sfondo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景色"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "배경색"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Warna latar"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrunnsfarge"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achtergrondkleur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kolor tła"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cor de fundo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cor de fundo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Culoare de fundal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цвет фона"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Farba pozadia"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barva ozadja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakgrundsfärg"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สีพื้นหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arka plan rengi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Колір тла"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Màu nền"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景颜色"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "背景顏色"
+          }
+        }
+      }
+    },
+    "Check Suggestions…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فحص الاقتراحات…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisar els suggeriments…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkontrolovat návrhy…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwirio Awgrymiadau…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrollér forslag…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschläge prüfen…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Έλεγχος προτάσεων…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisar sugerencias…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tarkista ehdotukset…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifier les suggestions…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בדיקת הצעות…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाव जाँचें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Provjeri prijedloge…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Javaslatok ellenőrzése…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Periksa Saran…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controlla i suggerimenti…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "提案を確認…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "제안 확인…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semak Cadangan…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontroller forslag…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controleer suggesties…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprawdź sugestie…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conferir Sugestões…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificar Sugestões…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifică sugestiile…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Проверить предложения…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skontrolovať návrhy…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preveri predloge …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrollera förslag…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ตรวจคำแนะนำ…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Önerileri Denetle…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перевірити пропозиції…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kiểm tra đề xuất…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "检查建议…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "檢查建議…"
+          }
+        }
+      }
+    },
+    "Choose fixes can give every slide one background colour, under Soft background, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن في اختيار الإصلاحات إعطاء كل شريحة لون خلفية واحدًا، ضمن الخلفية الهادئة، يُطبَّق قبل فحص التباين. ويُعرض هناك كل لون والأدلة عليه. تأتي الألوان من استطلاع واحد للتفضيلات (Otermans et al., 2026)، لذا تحقّق مع جمهورك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triar correccions pot donar a cada diapositiva un color de fons, a Fons suau, aplicat abans de comprovar el contrast. Hi veureu cada color i l’evidència que el sustenta. Els colors provenen d’una sola enquesta de preferències (Otermans et al., 2026), així que consulteu-ho amb el vostre públic."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ve Vybrat opravy lze každému snímku dát v části Jemné pozadí jednu barvu pozadí, použitou před kontrolou kontrastu. Zobrazuje se tam každá barva a důkazy pro ni. Barvy pocházejí z jediného průzkumu preferencí (Otermans et al., 2026), proto se poraďte se svým publikem."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gall Dewis trwsiadau roi un lliw cefndir i bob sleid, o dan Cefndir meddal, a roddir cyn gwirio cyferbyniad. Mae’n dangos pob lliw a’r dystiolaeth drosto. Daw’r lliwiau o un arolwg o ddewisiadau (Otermans et al., 2026), felly holwch eich cynulleidfa."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vælg rettelser kan give hvert dias én baggrundsfarve under Blød baggrund, som anvendes, før kontrasten kontrolleres. Der vises hver farve og belæg for den. Farverne stammer fra én undersøgelse af præferencer (Otermans et al., 2026), så spørg dit publikum."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unter „Korrekturen auswählen“ kann jede Folie bei „Sanfter Hintergrund“ eine Hintergrundfarbe erhalten, die vor der Kontrastprüfung angewendet wird. Dort sehen Sie jede Farbe und die Belege dafür. Die Farben stammen aus einer einzigen Umfrage zu Vorlieben (Otermans et al., 2026), fragen Sie also Ihr Publikum."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η Επιλογή διορθώσεων μπορεί να δώσει σε κάθε διαφάνεια ένα χρώμα φόντου, στο Απαλό φόντο, που εφαρμόζεται πριν από τον έλεγχο αντίθεσης. Εκεί εμφανίζεται κάθε χρώμα και τα στοιχεία υπέρ του. Τα χρώματα προέρχονται από μία μόνο έρευνα προτιμήσεων (Otermans et al., 2026), οπότε ρωτήστε το κοινό σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir correcciones puede dar a cada diapositiva un color de fondo, en Fondo suave, aplicado antes de comprobar el contraste. Allí se muestra cada color y la evidencia que lo respalda. Los colores proceden de una sola encuesta de preferencias (Otermans et al., 2026), así que consúltelo con su público."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valitse korjaukset -kohdassa jokaiselle dialle voi antaa Pehmeä tausta -kohdasta yhden taustavärin, joka otetaan käyttöön ennen kontrastin tarkistusta. Siinä näkyvät kaikki värit ja niiden perusteet. Värit perustuvat yhteen mieltymyskyselyyn (Otermans et al., 2026), joten varmista asia yleisöltäsi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir les corrections peut donner à chaque diapositive une couleur de fond, sous Fond doux, appliquée avant la vérification du contraste. Chaque couleur y est présentée avec ses justifications. Les couleurs proviennent d’une seule enquête sur les préférences (Otermans et al., 2026) : vérifiez auprès de votre public."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בבחירת תיקונים אפשר לתת לכל שקופית צבע רקע אחד, תחת רקע רך, שמוחל לפני בדיקת הניגודיות. שם מוצגים כל צבע והראיות בעדו. הצבעים לקוחים מסקר העדפות אחד (Otermans et al., 2026), לכן כדאי לבדוק עם הקהל שלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़िक्स चुनें में, सॉफ़्ट बैकग्राउंड के अंतर्गत, हर स्लाइड को एक बैकग्राउंड रंग दिया जा सकता है, जो कंट्रास्ट जाँचने से पहले लगाया जाता है। वहाँ हर रंग और उसके पक्ष में प्रमाण दिखते हैं। ये रंग पसंद के एक ही सर्वे से लिए गए हैं (Otermans et al., 2026), इसलिए अपने दर्शकों से पूछ लें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U Odaberite ispravke svaki slajd može dobiti jednu boju pozadine, pod Blaga pozadina, primijenjenu prije provjere kontrasta. Ondje se prikazuje svaka boja i dokazi za nju. Boje potječu iz jedne ankete o sklonostima (Otermans et al., 2026), pa provjerite sa svojom publikom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Javítások kiválasztása részen minden dia kaphat egy háttérszínt a Lágy háttér alatt, amelyet a kontraszt ellenőrzése előtt alkalmaz az app. Ott látható minden szín és a mellette szóló bizonyíték. A színek egyetlen preferenciafelmérésből származnak (Otermans et al., 2026), ezért egyeztessen a közönségével."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih perbaikan dapat memberi setiap slide satu warna latar, di bawah Latar lembut, yang diterapkan sebelum kontras diperiksa. Di sana ditampilkan setiap warna dan buktinya. Warna-warna ini berasal dari satu survei preferensi (Otermans et al., 2026), jadi tanyakan kepada audiens Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli le correzioni può dare a ogni slide un colore di sfondo, in Sfondo morbido, applicato prima del controllo del contrasto. Lì vedi ogni colore e le prove a suo sostegno. I colori provengono da un unico sondaggio sulle preferenze (Otermans et al., 2026), quindi verifica con il tuo pubblico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「修正を選ぶ」の「やわらかい背景」で、すべてのスライドに一つの背景色を設定できます。背景色はコントラストのチェックより前に適用されます。各色とその根拠もそこに表示されます。色は好みに関する一つの調査（Otermans et al., 2026）に基づくため、聞き手にも確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "수정 선택의 부드러운 배경에서 모든 슬라이드에 하나의 배경색을 지정할 수 있으며, 대비를 검사하기 전에 적용됩니다. 그곳에 각 색과 그 근거가 표시됩니다. 색은 선호도에 관한 한 번의 설문 조사(Otermans et al., 2026)에서 나온 것이므로 청중에게 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih pembetulan boleh memberi setiap slaid satu warna latar, di bawah Latar lembut, yang digunakan sebelum kontras disemak. Ia menunjukkan setiap warna dan buktinya. Warna-warna ini datang daripada satu tinjauan keutamaan (Otermans et al., 2026), jadi semak dengan penonton anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velg rettinger kan gi hvert lysbilde én bakgrunnsfarge under Myk bakgrunn, brukt før kontrasten kontrolleres. Der vises hver farge og belegget for den. Fargene kommer fra én undersøkelse av preferanser (Otermans et al., 2026), så sjekk med publikummet ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bij Kies correcties kan elke dia onder Zachte achtergrond één achtergrondkleur krijgen, toegepast voordat het contrast wordt gecontroleerd. Daar zie je elke kleur en het bewijs ervoor. De kleuren komen uit één enquête naar voorkeuren (Otermans et al., 2026), dus overleg met je publiek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W Wybierz poprawki można nadać każdemu slajdowi jeden kolor tła, w opcji Łagodne tło, stosowany przed sprawdzeniem kontrastu. Widać tam każdy kolor i dowody na jego korzyść. Kolory pochodzą z jednego badania preferencji (Otermans et al., 2026), więc skonsultuj je z odbiorcami."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher correções pode dar a cada slide uma cor de fundo, em Fundo suave, aplicada antes da verificação de contraste. Ali aparecem cada cor e as evidências para ela. As cores vêm de uma única pesquisa de preferências (Otermans et al., 2026), então confirme com seu público."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher correções pode dar a cada diapositivo uma cor de fundo, em Fundo suave, aplicada antes de o contraste ser verificado. Aí vê cada cor e as provas que a sustentam. As cores vêm de um único inquérito de preferências (Otermans et al., 2026), por isso confirme com o seu público."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alegeți corecturile poate da fiecărui diapozitiv o culoare de fundal, la Fundal blând, aplicată înainte de verificarea contrastului. Acolo apare fiecare culoare și dovezile pentru ea. Culorile provin dintr-un singur sondaj de preferințe (Otermans et al., 2026), așa că verificați cu publicul dvs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В разделе «Выбор исправлений» каждому слайду можно задать один цвет фона в параметре «Мягкий фон»; он применяется до проверки контраста. Там показан каждый цвет и данные в его пользу. Цвета взяты из одного опроса о предпочтениях (Otermans et al., 2026), поэтому уточните у своей аудитории."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vo Vybrať opravy možno každej snímke dať v časti Jemné pozadie jednu farbu pozadia, použitú pred kontrolou kontrastu. Zobrazuje sa tam každá farba a dôkazy pre ňu. Farby pochádzajú z jediného prieskumu preferencií (Otermans et al., 2026), preto sa poraďte so svojím publikom."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V Izberite popravke lahko vsakemu diapozitivu pod Mehko ozadje dodelite eno barvo ozadja, ki se uporabi pred preverjanjem kontrasta. Tam so prikazane vse barve in dokazi zanje. Barve izhajajo iz ene same raziskave o preferencah (Otermans et al., 2026), zato se posvetujte s svojim občinstvom."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Välj åtgärder kan ge varje bild en bakgrundsfärg, under Mjuk bakgrund, som används innan kontrasten kontrolleras. Där visas varje färg och belägget för den. Färgerna kommer från en enda enkät om preferenser (Otermans et al., 2026), så stäm av med din publik."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เลือกการแก้ไขสามารถกำหนดสีพื้นหลังหนึ่งสีให้ทุกสไลด์ได้ ภายใต้พื้นหลังแบบนุ่มนวล โดยใช้ก่อนตรวจความต่างของสี ที่นั่นจะแสดงแต่ละสีพร้อมหลักฐาน สีเหล่านี้มาจากการสำรวจความชอบเพียงครั้งเดียว (Otermans et al., 2026) จึงควรสอบถามผู้ชมของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Düzeltmeleri seç bölümünde, Yumuşak arka plan altında her slayda kontrast denetlenmeden önce uygulanan tek bir arka plan rengi verilebilir. Orada her renk ve onu destekleyen kanıt gösterilir. Renkler tek bir tercih anketinden gelir (Otermans et al., 2026), bu yüzden izleyicilerinize danışın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розділі «Вибір виправлень» кожному слайду можна задати один колір тла в параметрі «М’яке тло»; він застосовується до перевірки контрасту. Там показано кожен колір і дані на його користь. Кольори взято з одного опитування про вподобання (Otermans et al., 2026), тож уточніть у своєї аудиторії."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chọn bản sửa có thể cho mỗi trang chiếu một màu nền, trong mục Nền dịu, được áp dụng trước khi kiểm tra độ tương phản. Tại đó hiển thị từng màu và bằng chứng cho màu đó. Các màu lấy từ một khảo sát duy nhất về sở thích (Otermans et al., 2026), vì vậy hãy hỏi ý kiến khán giả của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“选择修复”可以在“柔和背景”下为每张幻灯片设置一种背景颜色，并在检查对比度之前应用。那里会显示每种颜色及其依据。这些颜色来自一项偏好调查（Otermans et al., 2026），因此请向你的受众确认。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「選擇修正」可以在「柔和背景」下為每張投影片設定一種背景顏色，並在檢查對比之前套用。那裡會顯示每種顏色及其依據。這些顏色來自一項偏好調查（Otermans et al., 2026），因此請向你的觀眾確認。"
+          }
+        }
+      }
+    },
     "Converting the deck" : {
       "localizations" : {
         "ar" : {
@@ -646,6 +3000,1076 @@
         }
       }
     },
+    "Export Accessible Copy…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تصدير النسخة الميسّرة…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar la còpia accessible…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportovat přístupnou kopii…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allforio Copi Hygyrch…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eksporter tilgængelig kopi…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreie Kopie exportieren…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εξαγωγή προσβάσιμου αντιγράφου…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar copia accesible…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vie saavutettava kopio…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exporter la copie accessible…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ייצוא העותק הנגיש…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐक्सेसिबल कॉपी एक्सपोर्ट करें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eksportiraj pristupačnu kopiju…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentes másolat exportálása…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ekspor Salinan Aksesibel…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esporta copia accessibile…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシブルなコピーを書き出す…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근 가능한 사본 내보내기…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eksport Salinan Boleh Capai…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eksporter tilgjengelig kopi…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exporteer toegankelijke kopie…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eksportuj dostępną kopię…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar Cópia Acessível…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar Cópia Acessível…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportă copia accesibilă…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Экспортировать доступную копию…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportovať prístupnú kópiu…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izvozi dostopno kopijo …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportera tillgänglig kopia…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ส่งออกสำเนาที่เข้าถึงได้…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir Kopyayı Dışa Aktar…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Експортувати доступну копію…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xuất bản sao dễ tiếp cận…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "导出无障碍副本…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "輸出無障礙副本…"
+          }
+        }
+      }
+    },
+    "Format:" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التنسيق:"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formát:"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fformat:"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μορφή:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato:"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muoto:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format :"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תבנית:"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्मैट:"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formátum:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "フォーマット:"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "포맷:"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formaat:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formato:"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Формат:"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formát:"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oblika:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Format:"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "รูปแบบ:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Biçim:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Формат:"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Định dạng:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "格式："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "格式："
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عام"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "General"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obecné"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cyffredinol"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Generelt"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allgemein"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Γενικά"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "General"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yleiset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Général"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כללי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सामान्य"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Općenito"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Általános"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umum"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Generali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一般"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "일반"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umum"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Generelt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algemeen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ogólne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geral"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geral"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "General"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Основные"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všeobecné"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Splošno"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allmänt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทั่วไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Genel"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Загальні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chung"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一般"
+          }
+        }
+      }
+    },
+    "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إذا حفظت الآن، فستُحفظ الاقتراحات غير المفحوصة في الملف كما هي، دون أي شيء يميّزها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si deseu ara, els suggeriments no revisats es desen al fitxer tal com són, sense res que els marqui."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokud uložíte teď, nezkontrolované návrhy se uloží do souboru tak, jak jsou, a nic je neoznačí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os byddwch yn cadw nawr, caiff awgrymiadau heb eu gwirio eu cadw yn y ffeil fel y maen nhw, heb ddim i’w nodi."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du gemmer nu, gemmes ukontrollerede forslag i filen, som de er, uden noget, der markerer dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn Sie jetzt sichern, werden ungeprüfte Vorschläge unverändert in die Datei geschrieben, ohne Kennzeichnung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αν αποθηκεύσετε τώρα, οι προτάσεις που δεν έχουν ελεγχθεί αποθηκεύονται στο αρχείο όπως είναι, χωρίς τίποτα να τις επισημαίνει."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si guarda ahora, las sugerencias sin revisar se guardan en el archivo tal cual, sin nada que las marque."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jos tallennat nyt, tarkistamattomat ehdotukset tallennetaan tiedostoon sellaisinaan, eikä mikään merkitse niitä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si vous enregistrez maintenant, les suggestions non vérifiées sont enregistrées telles quelles dans le fichier, sans rien pour les signaler."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אם תשמרו עכשיו, הצעות שלא נבדקו יישמרו בקובץ כפי שהן, בלי שום סימון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर आप अभी सेव करते हैं, तो बिना जाँचे सुझाव फ़ाइल में वैसे ही सेव हो जाएँगे, उन्हें चिह्नित करने के लिए कुछ नहीं होगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ako sada spremite, neprovjereni prijedlozi spremaju se u datoteku takvi kakvi jesu, bez ičega što bi ih označilo."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ha most ment, az ellenőrizetlen javaslatok változatlanul kerülnek a fájlba, semmi sem jelöli őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika Anda menyimpan sekarang, saran yang belum diperiksa disimpan di file apa adanya, tanpa tanda apa pun."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se salvi ora, i suggerimenti non controllati vengono salvati nel file così come sono, senza nulla che li segnali."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今保存すると、未確認の提案はそのままファイルに保存され、それを示す印は何も付きません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "지금 저장하면 확인하지 않은 제안이 아무 표시 없이 그대로 파일에 저장됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika anda menyimpan sekarang, cadangan yang belum disemak disimpan dalam fail seadanya, tanpa apa-apa tanda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du lagrer nå, lagres ukontrollerte forslag i filen som de er, uten noe som merker dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als je nu bewaart, worden niet-gecontroleerde suggesties ongewijzigd in het bestand bewaard, zonder markering."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeśli zapiszesz teraz, niesprawdzone sugestie zostaną zapisane w pliku bez zmian i bez żadnego oznaczenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se você salvar agora, as sugestões não conferidas são gravadas no arquivo como estão, sem nada que as marque."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se guardar agora, as sugestões não verificadas são guardadas no ficheiro tal como estão, sem nada que as assinale."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dacă salvați acum, sugestiile neverificate sunt salvate în fișier așa cum sunt, fără nimic care să le marcheze."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Если сохранить сейчас, непроверенные предложения будут записаны в файл как есть, без какой-либо пометки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak uložíte teraz, neskontrolované návrhy sa uložia do súboru tak, ako sú, a nič ich neoznačí."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Če shranite zdaj, se nepreverjeni predlogi shranijo v datoteko takšni, kot so, brez oznake."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Om du sparar nu sparas okontrollerade förslag i filen som de är, utan något som markerar dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "หากบันทึกตอนนี้ คำแนะนำที่ยังไม่ได้ตรวจจะถูกบันทึกลงในไฟล์ตามเดิม โดยไม่มีสิ่งใดทำเครื่องหมายไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi kaydederseniz denetlenmemiş öneriler dosyaya olduğu gibi, onları işaretleyen hiçbir şey olmadan kaydedilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Якщо зберегти зараз, неперевірені пропозиції буде записано у файл як є, без жодної позначки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nếu bạn lưu bây giờ, các đề xuất chưa kiểm tra sẽ được lưu vào tệp nguyên trạng, không có gì đánh dấu chúng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果现在保存，未检查的建议会原样保存在文件中，没有任何标记。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果現在儲存，未檢查的建議會原樣儲存在檔案中，沒有任何標示。"
+          }
+        }
+      }
+    },
+    "Images with no alt text: %lld." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صور بلا نص بديل: %lld."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imatges sense text alternatiu: %lld."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrázky bez alternativního textu: %lld."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delweddau heb destun amgen: %lld."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Billeder uden alternativ tekst: %lld."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder ohne Alt-Text: %lld."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εικόνες χωρίς εναλλακτικό κείμενο: %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imágenes sin texto alternativo: %lld."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kuvat ilman vaihtoehtoista tekstiä: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Images sans texte alternatif : %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תמונות ללא טקסט חלופי: %lld."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बिना ऑल्ट टेक्स्ट वाली इमेज: %lld."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slike bez zamjenskog teksta: %lld."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatív szöveg nélküli képek: %lld."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gambar tanpa teks alt: %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Immagini senza testo alternativo: %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "代替テキストのない画像: %lld。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대체 텍스트가 없는 이미지: %lld개."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imej tanpa teks alt: %lld."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder uten alternativ tekst: %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afbeeldingen zonder alt-tekst: %lld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrazy bez tekstu alternatywnego: %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagens sem texto alternativo: %lld."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagens sem texto alternativo: %lld."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagini fără text alternativ: %lld."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изображения без альтернативного текста: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrázky bez alternatívneho textu: %lld."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slike brez nadomestnega besedila: %lld."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder utan alternativtext: %lld."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ภาพที่ไม่มีข้อความแทนภาพ: %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif metni olmayan görüntüler: %lld."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зображення без альтернативного тексту: %lld."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hình ảnh không có văn bản thay thế: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "没有替代文本的图像：%lld。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "沒有替代文字的影像：%lld。"
+          }
+        }
+      }
+    },
     "Menus" : {
       "localizations" : {
         "ar" : {
@@ -856,6 +4280,648 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "選單"
+          }
+        }
+      }
+    },
+    "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles suggested by the app may be wrong, and nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد أداة تلقائية يمكنها إثبات أن العرض التقديمي يستوفي WCAG 2.2 AA. قد يكون النص البديل والعناوين التي يقترحها التطبيق خاطئة، ولا شيء في الملف المحفوظ بالوضع التلقائي يميّزها على أنها غير مفحوصة. تُدرج المخططات والفيديو والروابط لتفحصها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cap eina automàtica no pot demostrar que una presentació compleix les WCAG 2.2 AA. El text alternatiu i els títols suggerits per l’app poden ser incorrectes, i res en un fitxer desat amb Automàtic no els marca com a no revisats. Els gràfics, vídeos i enllaços es llisten perquè els reviseu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žádný automatický nástroj nemůže prokázat, že prezentace splňuje WCAG 2.2 AA. Alternativní texty a nadpisy navržené aplikací mohou být chybné a v souboru uloženém automatickým režimem je nic neoznačuje jako nezkontrolované. Grafy, videa a odkazy jsou uvedeny, abyste je zkontrolovali."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni all unrhyw offeryn awtomatig brofi bod cyflwyniad yn bodloni WCAG 2.2 AA. Gall testun amgen a theitlau a awgrymir gan yr ap fod yn anghywir, a does dim mewn ffeil a gadwyd gan Awtomatig yn eu nodi fel rhai heb eu gwirio. Rhestrir siartiau, fideo a dolenni i chi eu gwirio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intet automatisk værktøj kan bevise, at en præsentation opfylder WCAG 2.2 AA. Alternativ tekst og titler foreslået af appen kan være forkerte, og intet i en fil gemt med Automatisk markerer dem som ukontrollerede. Diagrammer, video og links vises på en liste, så du kan kontrollere dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein automatisches Werkzeug kann beweisen, dass eine Präsentation WCAG 2.2 AA erfüllt. Von der App vorgeschlagene Alt-Texte und Titel können falsch sein, und in einer mit „Automatisch“ gesicherten Datei kennzeichnet nichts sie als ungeprüft. Diagramme, Videos und Links werden zur Prüfung aufgelistet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κανένα αυτόματο εργαλείο δεν μπορεί να αποδείξει ότι μια παρουσίαση πληροί τις WCAG 2.2 AA. Το εναλλακτικό κείμενο και οι τίτλοι που προτείνει η εφαρμογή μπορεί να είναι λάθος, και τίποτα σε αρχείο που αποθηκεύτηκε με την Αυτόματη λειτουργία δεν τα επισημαίνει ως μη ελεγμένα. Τα γραφήματα, τα βίντεο και οι σύνδεσμοι παρατίθενται για να τα ελέγξετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna herramienta automática puede demostrar que una presentación cumple las WCAG 2.2 AA. El texto alternativo y los títulos sugeridos por la app pueden ser erróneos, y nada en un archivo guardado con Automático los marca como no revisados. Los gráficos, vídeos y enlaces se enumeran para que los revise."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mikään automaattinen työkalu ei voi todistaa, että esitys täyttää WCAG 2.2 AA -vaatimukset. Sovelluksen ehdottamat vaihtoehtoiset tekstit ja otsikot voivat olla vääriä, eikä mikään Automaattinen-tilassa tallennetussa tiedostossa merkitse niitä tarkistamattomiksi. Kaaviot, videot ja linkit luetellaan tarkistettaviksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun outil automatique ne peut prouver qu’une présentation est conforme aux WCAG 2.2 AA. Les textes alternatifs et titres suggérés par l’app peuvent être erronés, et rien dans un fichier enregistré par Automatique ne les signale comme non vérifiés. Les graphiques, vidéos et liens sont listés pour que vous les vérifiiez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אף כלי אוטומטי אינו יכול להוכיח שמצגת עומדת ב־WCAG 2.2 AA. טקסט חלופי וכותרות שהיישום מציע עלולים להיות שגויים, ושום דבר בקובץ שנשמר במצב האוטומטי אינו מסמן אותם כלא בדוקים. תרשימים, סרטונים וקישורים מופיעים ברשימה כדי שתבדקו אותם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई भी ऑटोमैटिक टूल यह साबित नहीं कर सकता कि प्रेज़ेंटेशन WCAG 2.2 AA को पूरा करता है। ऐप के सुझाए ऑल्ट टेक्स्ट और शीर्षक ग़लत हो सकते हैं, और ऑटोमैटिक से सेव की गई फ़ाइल में कुछ भी उन्हें बिना जाँचा नहीं बताता। चार्ट, वीडियो और लिंक आपके जाँचने के लिए सूची में दिए जाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nijedan automatski alat ne može dokazati da prezentacija ispunjava WCAG 2.2 AA. Zamjenski tekst i naslovi koje predlaže aplikacija mogu biti pogrešni, a u datoteci spremljenoj automatskim načinom ništa ih ne označava kao neprovjerene. Grafikoni, videozapisi i poveznice navedeni su kako biste ih provjerili."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetlen automatikus eszköz sem bizonyíthatja, hogy egy bemutató megfelel a WCAG 2.2 AA-nak. Az app által javasolt alternatív szövegek és címek hibásak lehetnek, és az Automatikus móddal mentett fájlban semmi sem jelöli őket ellenőrizetlenként. A diagramok, videók és hivatkozások listában jelennek meg, hogy ellenőrizhesse őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada alat otomatis yang dapat membuktikan bahwa presentasi memenuhi WCAG 2.2 AA. Teks alt dan judul yang disarankan aplikasi bisa salah, dan tidak ada apa pun dalam file yang disimpan oleh Otomatis yang menandainya sebagai belum diperiksa. Diagram, video, dan tautan dicantumkan agar Anda periksa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuno strumento automatico può dimostrare che una presentazione soddisfi le WCAG 2.2 AA. Il testo alternativo e i titoli suggeriti dall’app possono essere sbagliati, e nulla in un file salvato con Automatica li segnala come non controllati. Grafici, video e link sono elencati perché tu li controlli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自動ツールでは、プレゼンテーションが WCAG 2.2 AA を満たすことは証明できません。アプリが提案した代替テキストとタイトルは誤っている場合があり、「自動」で保存したファイルには未確認であることを示すものが何もありません。グラフ、ビデオ、リンクは確認用に一覧表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "어떤 자동 도구도 프레젠테이션이 WCAG 2.2 AA를 충족함을 증명할 수 없습니다. 앱이 제안한 대체 텍스트와 제목은 틀릴 수 있으며, 자동으로 저장한 파일에는 이를 확인하지 않았다고 표시하는 것이 없습니다. 차트, 비디오 및 링크는 확인할 수 있도록 목록으로 표시됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada alat automatik yang dapat membuktikan bahawa pembentangan memenuhi WCAG 2.2 AA. Teks alt dan tajuk yang dicadangkan oleh apl mungkin salah, dan tiada apa-apa dalam fail yang disimpan oleh Automatik menandakannya sebagai belum disemak. Carta, video dan pautan disenaraikan untuk anda semak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen automatiske verktøy kan bevise at en presentasjon oppfyller WCAG 2.2 AA. Alternativ tekst og titler foreslått av appen kan være feil, og ingenting i en fil lagret med Automatisk merker dem som ukontrollerte. Diagrammer, video og lenker listes opp slik at du kan kontrollere dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geen enkel automatisch hulpmiddel kan bewijzen dat een presentatie aan WCAG 2.2 AA voldoet. Door de app voorgestelde alt-tekst en titels kunnen onjuist zijn, en niets in een met Automatisch bewaard bestand markeert ze als niet gecontroleerd. Grafieken, video’s en links worden vermeld zodat je ze kunt controleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Żadne narzędzie automatyczne nie może dowieść, że prezentacja spełnia WCAG 2.2 AA. Tekst alternatywny i tytuły zasugerowane przez aplikację mogą być błędne, a w pliku zapisanym w trybie automatycznym nic nie oznacza ich jako niesprawdzonych. Wykresy, filmy i linki są wymienione, abyś mógł je sprawdzić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhuma ferramenta automática consegue provar que uma apresentação atende às WCAG 2.2 AA. O texto alternativo e os títulos sugeridos pelo app podem estar errados, e nada em um arquivo salvo pelo Automático os marca como não conferidos. Gráficos, vídeos e links são listados para você conferir."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhuma ferramenta automática consegue provar que uma apresentação cumpre as WCAG 2.2 AA. O texto alternativo e os títulos sugeridos pela app podem estar errados, e nada num ficheiro guardado pelo Automático os assinala como não verificados. Gráficos, vídeos e ligações são listados para que os verifique."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niciun instrument automat nu poate dovedi că o prezentare îndeplinește WCAG 2.2 AA. Textul alternativ și titlurile sugerate de aplicație pot fi greșite și nimic dintr-un fișier salvat de modul Automat nu le marchează ca neverificate. Diagramele, videoclipurile și linkurile sunt listate ca să le verificați."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Никакой автоматический инструмент не может доказать, что презентация соответствует WCAG 2.2 AA. Предложенные приложением альтернативный текст и заголовки могут быть неверными, и в файле, сохранённом в автоматическом режиме, ничто не помечает их как непроверенные. Диаграммы, видео и ссылки перечислены, чтобы вы их проверили."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žiadny automatický nástroj nemôže dokázať, že prezentácia spĺňa WCAG 2.2 AA. Alternatívne texty a nadpisy navrhnuté aplikáciou môžu byť chybné a v súbore uloženom automatickým režimom ich nič neoznačuje ako neskontrolované. Grafy, videá a odkazy sú uvedené, aby ste ich skontrolovali."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nobeno samodejno orodje ne more dokazati, da predstavitev izpolnjuje WCAG 2.2 AA. Nadomestno besedilo in naslovi, ki jih predlaga aplikacija, so lahko napačni, in v datoteki, shranjeni v samodejnem načinu, jih nič ne označuje kot nepreverjene. Grafikoni, videoposnetki in povezave so navedeni, da jih preverite."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inget automatiskt verktyg kan bevisa att en presentation uppfyller WCAG 2.2 AA. Alternativtext och rubriker som appen föreslår kan vara fel, och inget i en fil sparad med Automatiskt markerar dem som okontrollerade. Diagram, video och länkar listas så att du kan kontrollera dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่มีเครื่องมืออัตโนมัติใดพิสูจน์ได้ว่างานนำเสนอเป็นไปตาม WCAG 2.2 AA ข้อความแทนภาพและชื่อเรื่องที่แอปแนะนำอาจผิด และไม่มีสิ่งใดในไฟล์ที่บันทึกด้วยอัตโนมัติทำเครื่องหมายว่ายังไม่ได้ตรวจ แผนภูมิ วิดีโอ และลิงก์จะแสดงเป็นรายการให้คุณตรวจ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hiçbir otomatik araç bir sunumun WCAG 2.2 AA’yı karşıladığını kanıtlayamaz. Uygulamanın önerdiği alternatif metin ve başlıklar yanlış olabilir ve Otomatik ile kaydedilen bir dosyada hiçbir şey onları denetlenmemiş olarak işaretlemez. Grafikler, videolar ve bağlantılar denetlemeniz için listelenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жоден автоматичний інструмент не може довести, що презентація відповідає WCAG 2.2 AA. Запропоновані застосунком альтернативний текст і заголовки можуть бути хибними, і у файлі, збереженому в автоматичному режимі, ніщо не позначає їх як неперевірені. Діаграми, відео й посилання наведено в списку, щоб ви їх перевірили."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không công cụ tự động nào có thể chứng minh bài trình chiếu đáp ứng WCAG 2.2 AA. Văn bản thay thế và tiêu đề do ứng dụng đề xuất có thể sai, và không có gì trong tệp được lưu bằng Tự động đánh dấu chúng là chưa kiểm tra. Biểu đồ, video và liên kết được liệt kê để bạn kiểm tra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "任何自动工具都无法证明演示文稿符合 WCAG 2.2 AA。应用建议的替代文本和标题可能有误，而用“自动”保存的文件中没有任何内容将其标记为未检查。图表、视频和链接会列出供你检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "任何自動工具都無法證明簡報符合 WCAG 2.2 AA。App 建議的替代文字和標題可能有誤，而用「自動」儲存的檔案中沒有任何內容將其標示為未檢查。圖表、影片和連結會列出供你檢查。"
+          }
+        }
+      }
+    },
+    "No help topics match “%@”." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد مواضيع تعليمات تطابق «%@»."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cap tema d’ajuda no coincideix amb «%@»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Výrazu „%@“ neodpovídá žádné téma nápovědy."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Does dim pynciau cymorth yn cyfateb i “%@”."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen hjælpeemner matcher “%@”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Hilfethemen passen zu „%@“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κανένα θέμα βοήθειας δεν αντιστοιχεί στο «%@»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ningún tema de ayuda coincide con «%@»."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mikään ohjeaihe ei vastaa hakua ”%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune rubrique d’aide ne correspond à « %@ »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אין נושאי עזרה שתואמים ל־„%@”."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“%@” से मेल खाता कोई सहायता विषय नहीं है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nijedna tema pomoći ne odgovara pojmu „%@”."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetlen súgótéma sem felel meg ennek: „%@”."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada topik bantuan yang cocok dengan “%@”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessun argomento dell’aiuto corrisponde a “%@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「%@」に一致するヘルプ項目はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "‘%@’와(과) 일치하는 도움말 주제가 없습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada topik bantuan sepadan dengan “%@”."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen hjelpeemner samsvarer med «%@»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geen helponderwerpen gevonden voor ‘%@’."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Żaden temat pomocy nie pasuje do „%@”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhum tópico de ajuda corresponde a “%@”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhum tópico de ajuda corresponde a “%@”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niciun subiect de ajutor nu corespunde cu „%@”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нет разделов справки по запросу «%@»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Výrazu „%@“ nezodpovedá žiadna téma pomocníka."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nobena tema pomoči se ne ujema z »%@«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inga hjälpavsnitt matchar ”%@”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่มีหัวข้อวิธีใช้ที่ตรงกับ “%@”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“%@” ile eşleşen yardım konusu yok."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Немає розділів довідки за запитом «%@»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không có chủ đề trợ giúp nào khớp với “%@”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "没有与“%@”匹配的帮助主题。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "沒有符合「%@」的輔助說明主題。"
+          }
+        }
+      }
+    },
+    "Other items to check: %lld." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عناصر أخرى للفحص: %lld."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altres elements per revisar: %lld."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Další položky ke kontrole: %lld."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eitemau eraill i’w gwirio: %lld."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andre punkter at kontrollere: %lld."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weitere zu prüfende Punkte: %lld."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Άλλα στοιχεία για έλεγχο: %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otros elementos que revisar: %lld."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muut tarkistettavat kohdat: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autres éléments à vérifier : %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פריטים נוספים לבדיקה: %lld."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जाँचने के लिए अन्य आइटम: %lld."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ostale stavke za provjeru: %lld."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyéb ellenőrizendő elemek: %lld."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Item lain untuk diperiksa: %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altri elementi da controllare: %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "その他の確認項目: %lld。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "확인할 기타 항목: %lld개."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Item lain untuk disemak: %lld."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andre punkter å kontrollere: %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andere te controleren onderdelen: %lld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inne elementy do sprawdzenia: %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outros itens para conferir: %lld."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outros itens a verificar: %lld."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alte elemente de verificat: %lld."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Другие элементы для проверки: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ďalšie položky na kontrolu: %lld."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drugi elementi za preverjanje: %lld."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andra punkter att kontrollera: %lld."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "รายการอื่นที่ต้องตรวจ: %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denetlenecek diğer öğeler: %lld."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Інші елементи для перевірки: %lld."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các mục khác cần kiểm tra: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "其他需检查的项目：%lld。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "其他需檢查的項目：%lld。"
           }
         }
       }
@@ -1284,6 +5350,862 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "第 %lld 部分"
+          }
+        }
+      }
+    },
+    "Profiles" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملفات التعريف"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perfils"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profily"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proffiliau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profile"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προφίλ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perfiles"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiilit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profils"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פרופילים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रोफ़ाइल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profili"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profili"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プロファイル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프로필"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profil"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profielen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perfis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perfis"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiluri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Профили"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profily"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profili"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiler"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โปรไฟล์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiller"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Профілі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hồ sơ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "配置文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "描述檔"
+          }
+        }
+      }
+    },
+    "Save Accessible Copy…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ النسخة الميسّرة…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desar la còpia accessible…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložit přístupnou kopii…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw Copi Hygyrch…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gem tilgængelig kopi…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barrierefreie Kopie sichern…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αποθήκευση προσβάσιμου αντιγράφου…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar copia accesible…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tallenna saavutettava kopio…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer la copie accessible…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שמירת העותק הנגיש…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐक्सेसिबल कॉपी सेव करें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremi pristupačnu kopiju…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akadálymentes másolat mentése…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan Salinan Aksesibel…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva copia accessibile…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシブルなコピーを保存…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근 가능한 사본 저장…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan Salinan Boleh Capai…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lagre tilgjengelig kopi…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bewaar toegankelijke kopie…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisz dostępną kopię…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar Cópia Acessível…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar Cópia Acessível…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvează copia accesibilă…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сохранить доступную копию…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložiť prístupnú kópiu…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shrani dostopno kopijo …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spara tillgänglig kopia…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึกสำเนาที่เข้าถึงได้…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir Kopyayı Kaydet…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зберегти доступну копію…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lưu bản sao dễ tiếp cận…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保存无障碍副本…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "儲存無障礙副本…"
+          }
+        }
+      }
+    },
+    "Save Without Checking…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحفظ دون فحص…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desar sense revisar…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložit bez kontroly…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadw Heb Wirio…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gem uden at kontrollere…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ohne Prüfung sichern…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αποθήκευση χωρίς έλεγχο…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar sin revisar…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tallenna tarkistamatta…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer sans vérifier…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שמירה בלי בדיקה…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बिना जाँचे सेव करें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremi bez provjere…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mentés ellenőrzés nélkül…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan Tanpa Memeriksa…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva senza controllare…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "確認せずに保存…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "확인하지 않고 저장…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan Tanpa Menyemak…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lagre uten å kontrollere…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bewaar zonder controle…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisz bez sprawdzania…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar Sem Conferir…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar Sem Verificar…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvează fără verificare…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сохранить без проверки…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložiť bez kontroly…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shrani brez preverjanja …"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spara utan att kontrollera…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึกโดยไม่ตรวจ…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denetlemeden Kaydet…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зберегти без перевірки…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lưu mà không kiểm tra…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不检查直接保存…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不檢查直接儲存…"
+          }
+        }
+      }
+    },
+    "Search Help" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البحث في التعليمات"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cercar a l’ajuda"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hledat v nápovědě"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chwilio’r Cymorth"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Søg i Hjælp"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hilfe durchsuchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αναζήτηση στη Βοήθεια"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar en la ayuda"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hae ohjeista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rechercher dans l’aide"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "חיפוש בעזרה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सहायता में खोजें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretraži pomoć"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keresés a súgóban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cari di Bantuan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerca nell’aiuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ヘルプを検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "도움말 검색"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cari Bantuan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Søk i Hjelp"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zoek in Help"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szukaj w pomocy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar na Ajuda"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pesquisar na Ajuda"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caută în Ajutor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поиск в справке"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hľadať v pomocníkovi"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iskanje po pomoči"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sök i Hjälp"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ค้นหาในวิธีใช้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yardımda Ara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пошук у довідці"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tìm trong Trợ giúp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "搜索帮助"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "搜尋輔助說明"
           }
         }
       }
@@ -19365,6 +24287,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "替代文字尚未檢查"
+          }
+        }
+      }
+    },
+    "Suggested alt text and titles not yet checked: %lld." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نص بديل وعناوين مقترحة لم تُفحص بعد: %lld."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text alternatiu i títols suggerits encara no revisats: %lld."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nezkontrolované navržené alternativní texty a nadpisy: %lld."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun amgen a theitlau a awgrymir heb eu gwirio eto: %lld."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslået alternativ tekst og titler, der ikke er kontrolleret: %lld."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noch nicht geprüfte vorgeschlagene Alt-Texte und Titel: %lld."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτεινόμενο εναλλακτικό κείμενο και τίτλοι που δεν έχουν ελεγχθεί: %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto alternativo y títulos sugeridos sin revisar: %lld."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tarkistamattomat ehdotetut vaihtoehtoiset tekstit ja otsikot: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Textes alternatifs et titres suggérés non vérifiés : %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "טקסט חלופי וכותרות מוצעים שעדיין לא נבדקו: %lld."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाया गया ऑल्ट टेक्स्ट और शीर्षक जो अभी जाँचे नहीं गए: %lld."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neprovjereni predloženi zamjenski tekst i naslovi: %lld."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Még nem ellenőrzött javasolt alternatív szövegek és címek: %lld."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks alt dan judul yang disarankan dan belum diperiksa: %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testo alternativo e titoli suggeriti non ancora controllati: %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未確認の提案された代替テキストとタイトル: %lld。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "아직 확인하지 않은 제안된 대체 텍스트와 제목: %lld개."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks alt dan tajuk dicadangkan yang belum disemak: %lld."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslått alternativ tekst og titler som ikke er kontrollert: %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niet-gecontroleerde voorgestelde alt-tekst en titels: %lld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niesprawdzony sugerowany tekst alternatywny i tytuły: %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto alternativo e títulos sugeridos ainda não conferidos: %lld."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto alternativo e títulos sugeridos ainda não verificados: %lld."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text alternativ și titluri sugerate încă neverificate: %lld."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Непроверенный предложенный альтернативный текст и заголовки: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neskontrolované navrhované alternatívne texty a nadpisy: %lld."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepreverjeno predlagano nadomestno besedilo in naslovi: %lld."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Föreslagen alternativtext och rubriker som inte har kontrollerats: %lld."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ข้อความแทนภาพและชื่อเรื่องที่แนะนำซึ่งยังไม่ได้ตรวจ: %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Henüz denetlenmemiş önerilen alternatif metin ve başlıklar: %lld."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Неперевірений запропонований альтернативний текст і заголовки: %lld."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Văn bản thay thế và tiêu đề được đề xuất chưa kiểm tra: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "尚未检查的建议替代文本和标题：%lld。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "尚未檢查的建議替代文字和標題：%lld。"
           }
         }
       }
