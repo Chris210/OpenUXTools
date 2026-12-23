@@ -4,7 +4,7 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
+import { isAddedSlideNumber, isContinuedLabel, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, runFont, runStyle, textBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -13,7 +13,7 @@ import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
 import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
-import { addSlideComment } from './review-notes.ts';
+import { addSlideComment, isAddedSlide } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit, sizeHolder, sizedParts, writeOutSizes, writeOutSpacing } from './split.ts';
 import type { SplitPlan } from './split.ts';
 
@@ -446,6 +446,15 @@ export function checkTypedBullets(ctx: Context): void {
 // --- Language ----------------------------------------------------------------------------
 
 /**
+ * Text the engine wrote is English whatever the deck, so it never decides the
+ * deck's language: slide numbers, the slides it added at the start, and the
+ * "(continued)" at the end of a title.
+ */
+const ownRuns = (paragraph: Element): Element[] => runs(paragraph).filter((run) => !isContinuedLabel(run));
+const deckRuns = (slide: Slide): TextRun[] =>
+  isAddedSlide(slide) ? [] : slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)).filter(({ run }) => !isContinuedLabel(run));
+
+/**
  * Keeps every language the deck already uses. Text with no language takes
  * the language of the text around it (its paragraph, then its text box, then
  * its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
@@ -465,7 +474,7 @@ export function slideLanguages(ctx: Context): Record<number, string> {
     return distinct.size === 1 ? [...distinct][0]! : distinct.size === 0 ? '' : null;
   };
   const langOf = (run: Element) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '';
-  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+  const runsBySlide = ctx.pkg.slides.map(deckRuns);
   const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
   const pres = ctx.presentation;
   const defaults = pres ? path(pres.documentElement, NS.p, 'defaultTextStyle') : null;
@@ -487,8 +496,7 @@ export function checkLanguage(ctx: Context): void {
     const distinct = new Set(tags);
     return distinct.size === 0 ? '' : distinct.size === 1 ? [...distinct][0]! : null;
   };
-  // Slide numbers the app added are English whatever the deck, so they never decide a language.
-  const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+  const runsBySlide = ctx.pkg.slides.map(deckRuns);
   const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, 'rPr')?.getAttribute('lang') || '').filter(Boolean);
   const deckLanguage = only(deckTags);
   // What PowerPoint itself falls back to: the deck's default text style.
@@ -508,8 +516,8 @@ export function checkLanguage(ctx: Context): void {
     for (const { run, paragraph, body } of all) {
       if (rPr(run)?.getAttribute('lang') || !runText(run).trim()) continue;
       const levels = [
-        () => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, 'endParaRPr')])),
-        () => only(tagsOf(kids(body, NS.a, 'p').flatMap((p) => runs(p).map(rPr)))),
+        () => only(tagsOf([...ownRuns(paragraph).map(rPr), kid(paragraph, NS.a, 'endParaRPr')])),
+        () => only(tagsOf(kids(body, NS.a, 'p').flatMap((p) => ownRuns(p).map(rPr)))),
         () => slideLanguage,
         () => deckLanguage,
         () => defaultLanguage,

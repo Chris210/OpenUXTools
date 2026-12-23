@@ -6,15 +6,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { box, engine, onSlide, para, run, shapeXml } from './deck.mjs';
 
-const { apply } = engine();
+const { call, apply } = engine();
 const shrunk = (attrs) => `<a:bodyPr><a:normAutofit ${attrs}/></a:bodyPr>`;
 const spacing = (pct) => `<a:pPr><a:lnSpc><a:spcPct val="${pct}"/></a:lnSpc></a:pPr>`;
 const item = (result, id) => result.items.find((i) => i.id === id);
 /** Settings that switch every check off but these. */
-const only = (...on) => {
-  const all = ['larger-text', 'line-spacing', 'dyslexia-font', 'paragraph-bullets', 'text-contrast', 'headings-lists', 'language', 'slide-titles', 'alt-text', 'reading-order', 'bold-emphasis', 'left-aligned', 'no-capitals', 'soft-background', 'plain-backgrounds', 'reduce-motion', 'timing', 'table-headers', 'non-text-contrast', 'sound-effects', 'pattern-fills', 'calm-colours', 'consistent-layout', 'background-colour', 'overview-slide', 'slide-numbers'];
-  return Object.fromEntries(all.map((id) => [id, on.includes(id)]));
-};
+const only = (...on) => Object.fromEntries(call('catalogue').checks.map((c) => [c.id, on.includes(c.id)]));
 
 test('text that is large enough keeps the size PowerPoint drew it at', () => {
   // Bug: enlarging one small run removed the scale from the whole box, so a

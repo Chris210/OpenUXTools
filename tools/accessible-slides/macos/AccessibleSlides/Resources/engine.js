@@ -9339,6 +9339,10 @@ var AccessibleSlidesEngine = (function(exports) {
 	var OLD_SLIDE_NUMBER = "Slide number (Accessible Slides)";
 	/** True for a slide number this app added, under its current or old name. */
 	var isAddedSlideNumber = (name) => name === "Slide number (EverySlide)" || name === OLD_SLIDE_NUMBER;
+	/** What is added to the title of a slide that carries on from the one before. */
+	var continuedLabel = (page, total) => total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+	/** True for a run holding only that label, which is English whatever the deck. */
+	var isContinuedLabel = (run) => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, "t")?.textContent ?? "");
 	var SHAPE_KINDS = [
 		"sp",
 		"pic",
@@ -11406,7 +11410,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ensureRunProps(run).setAttribute("lang", language);
 		const t = kid(run, NS.a, "t");
 		if (!t) return;
-		t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+		t.textContent = continuedLabel(page, total);
 		last.insertBefore(run, lastRun.nextSibling);
 	}
 	/** Saves `doc` as a new slide after the slide `after` in the slide list, with the same relationships as `source` (less its notes and comments). */
@@ -12186,11 +12190,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function mainLanguage(ctx, slide) {
 		const commonest = (docs) => {
 			const counts = /* @__PURE__ */ new Map();
-			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
+			for (const s of docs.filter((d) => !isAddedSlide(d))) for (const shape of shapes(s.doc, { intoGroups: true })) {
 				if (isAddedSlideNumber(shape.name)) continue;
 				for (const rPr of desc(shape.el, NS.a, "rPr")) {
 					const lang = rPr.getAttribute("lang");
-					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+					if (lang && !isContinuedLabel(rPr.parentNode)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
 				}
 			}
 			return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
@@ -13114,6 +13118,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 	}
 	/**
+	* Text the engine wrote is English whatever the deck, so it never decides the
+	* deck's language: slide numbers, the slides it added at the start, and the
+	* "(continued)" at the end of a title.
+	*/
+	var ownRuns = (paragraph) => runs(paragraph).filter((run) => !isContinuedLabel(run));
+	var deckRuns = (slide) => isAddedSlide(slide) ? [] : slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)).filter(({ run }) => !isContinuedLabel(run));
+	/**
 	* Keeps every language the deck already uses. Text with no language takes
 	* the language of the text around it (its paragraph, then its text box, then
 	* its slide, the whole deck, then the deck's default text style), but only where that surrounding text uses
@@ -13133,7 +13144,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
 		};
 		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
 		const pres = ctx.presentation;
 		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
@@ -13153,7 +13164,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const distinct = new Set(tags);
 			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
 		};
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
 		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
@@ -13170,8 +13181,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { run, paragraph, body } of all) {
 				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
 				const levels = [
-					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
-					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => only(tagsOf([...ownRuns(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => ownRuns(p).map(rPr)))),
 					() => slideLanguage,
 					() => deckLanguage,
 					() => defaultLanguage

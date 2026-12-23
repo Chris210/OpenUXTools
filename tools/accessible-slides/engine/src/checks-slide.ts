@@ -5,7 +5,7 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -186,11 +186,12 @@ const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 export function mainLanguage(ctx: Context, slide: Slide): string {
   const commonest = (docs: Slide[]) => {
     const counts = new Map<string, number>();
-    for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-      if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
+    // Text the engine added is English whatever the deck, so it is not counted.
+    for (const s of docs.filter((d) => !isAddedSlide(d))) for (const shape of shapes(s.doc, { intoGroups: true })) {
+      if (isAddedSlideNumber(shape.name)) continue;
       for (const rPr of desc(shape.el, NS.a, 'rPr')) {
         const lang = rPr.getAttribute('lang');
-        if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+        if (lang && !isContinuedLabel(rPr.parentNode as Element)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
       }
     }
     return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';

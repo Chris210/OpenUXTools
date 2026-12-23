@@ -17,7 +17,7 @@
 
 import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, parseXml, path, remove, serializeXml } from './xml.ts';
 import type { Document, Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, continuedLabel, nextSlideId, paragraphText, shapes, textBodies } from './pptx.ts';
 import type { Package, ShapeInfo, Slide } from './pptx.ts';
 import { levelChain, runStyle } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, setLineSpacing } from './edit.ts';
@@ -268,7 +268,7 @@ function markContinued(doc: Document, page: number, total: number, language: str
   rPr.setAttribute('lang', language);
   const t = kid(run, NS.a, 't');
   if (!t) return;
-  t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : ' (continued)';
+  t.textContent = continuedLabel(page, total);
   last.insertBefore(run, lastRun.nextSibling);
 }
 

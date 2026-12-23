@@ -3,7 +3,7 @@
 // hunt of 23 December 2026). Each test names the bug it guards against.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { b64, box, deckFiles, engine, onSlide, para, run, shapeXml, slideXml } from './deck.mjs';
+import { b64, box, deckFiles, edit, engine, names, onSlide, para, run, shapeXml, slideXml } from './deck.mjs';
 
 const { call, apply } = engine();
 const only = (...ids) => ({ enabled: Object.fromEntries(call('catalogue').checks.map((c) => [c.id, ids.includes(c.id)])) });
@@ -103,4 +103,22 @@ test('animations still match when one paragraph becomes several bullet points', 
   files['ppt/slides/slide5.xml'] = slideXml(box({ id: 60, name: 'Prose', y: 1500000, cy: 4000000, paras: para(run('One is here. Two is here. Three is here.', { sz: 1800 })) + para(run('Last', { sz: 1800 })) }), timing);
   const { slide } = apply(files, only('paragraph-bullets'), 5);
   assert.deepEqual([...slide.matchAll(/<p:pRg st="(\d+)" end="(\d+)"\/>/g)].map((m) => m.slice(1).join('-')), ['0-2', '3-3']);
+});
+
+test('English text the app added never becomes the language of the deck', () => {
+  // Bug: a second conversion took the language of the "Slides to review"
+  // slide, in English, for the deck's, and tagged every untagged slide with it.
+  const files = deckFiles();
+  for (const name of Object.keys(files)) if (/^ppt\/(slides\/slide\d+|presentation)\.xml$/.test(name)) edit(files, name, (x) => x.replace(/ lang="[^"]*"/g, ''));
+  const bullets = Array.from({ length: 14 }, (_, i) => `<a:p><a:r><a:t>要点${i + 1}</a:t></a:r></a:p>`).join('');
+  files['ppt/slides/slide5.xml'] = slideXml(
+    box({ id: 2, name: 'Title', cy: 900000, y: 300000, ph: '<p:ph type="title"/>', paras: '<a:p><a:r><a:t>很长的列表</a:t></a:r></a:p>' })
+    + box({ id: 3, name: 'List', cy: 4500000, ph: '<p:ph idx="1"/>', paras: bullets })
+    + box({ id: 4, name: 'Full', x: 8000000, y: 5000000, cx: 3000000, cy: 1500000, paras: `<a:p><a:r><a:rPr sz="1000"/><a:t>${'很多文字需要更多的空间。'.repeat(30)}</a:t></a:r></a:p>` }));
+  const first = apply(files, {}, 5);
+  assert.ok(first.slides.some((s) => s.includes('Slides to review')));
+  assert.ok(first.slides.some((s) => s.includes(' (continued')));
+  const again = call('apply', first.base64, '{}', names);
+  assert.deepEqual(again.items.filter((i) => i.checkId === 'language' && i.changed), []);
+  assert.deepEqual([...new Set(call('analyse', first.base64, '{}').slides.map((s) => s.lang))], ['']);
 });
