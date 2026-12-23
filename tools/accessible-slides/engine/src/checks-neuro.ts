@@ -66,7 +66,11 @@ export function checkBackgroundColour(ctx: Context): void {
     }
     if (kept.length) {
       const item = ctx.items.find((i) => i.id === `background-colour:${slideId}`);
-      if (item) item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(', ')}`} kept ${kept.length === 1 ? 'its' : 'their'} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+      if (item) {
+        item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(', ')}`} kept ${kept.length === 1 ? 'its' : 'their'} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+        item.changed -= kept.length;
+        if (!item.changed) item.status = 'flag';
+      }
     }
   }
 }
@@ -294,6 +298,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
       count: converted + left.length,
       severity: 'suggestion',
       canFix: converted > 0,
+      changes: converted,
       detail: parts.join(' '),
     });
     if (ctx.mode !== 'apply') continue;

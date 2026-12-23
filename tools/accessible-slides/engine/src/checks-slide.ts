@@ -71,7 +71,7 @@ export function checkMotion(ctx: Context): void {
     const keepAnimations = animations > 0 && playsMedia;
     const parts = [transitions.length ? 'a slide transition' : '', animations ? plural(animations, 'animation effect') : ''].filter(Boolean);
     const detail = `Has ${parts.join(' and ')}.` + (keepAnimations ? ' The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays.' : '');
-    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), detail })) {
+    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), changes: transitions.length + (keepAnimations ? 0 : animations), detail })) {
       for (const t of transitions) remove(t);
       if (animations && timing && !keepAnimations) remove(timing);
       ctx.pkg.touch(slide.path);
@@ -527,6 +527,7 @@ export function checkAltText(ctx: Context): void {
       // Nothing changes until someone (or the Mac's suggester) gives alt
       // text: until then the images are listed, not counted as changed.
       canFix: answered.length > 0,
+      changes: answered.length,
       reviewed: allReviewed && answered.length === missing.length,
     });
     if (commentOnly && ctx.mode === 'apply' && ctx.enabled('alt-text') && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {

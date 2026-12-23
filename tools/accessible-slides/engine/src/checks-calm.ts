@@ -216,6 +216,7 @@ export function checkSoundEffects(ctx: Context): void {
       count: sounds + autoplay,
       severity: 'suggestion',
       canFix: sounds > 0,
+      changes: sounds,
       detail,
     });
     if (!fix) continue;

@@ -63,7 +63,10 @@ export interface Item {
   id: string; // checkId:slide (slide 0 = whole deck)
   checkId: CheckId;
   slide: number;
+  /** How many things were found. */
   count: number;
+  /** How many of them were changed in the copy; the rest are listed for the person. */
+  changed: number;
   severity: Severity;
   detail: string;
   status: ItemStatus;
@@ -125,12 +128,13 @@ export class Context {
   /**
    * Records a finding and says whether the caller should change the file.
    * `reviewed` overrides the default review state for checks whose changes
-   * need a person to confirm them.
+   * need a person to confirm them. `changes` is how many of the things found
+   * the caller will change, when that is not all of them.
    */
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; suggestion?: string; reviewed?: boolean },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean },
   ): boolean {
     const id = `${checkId}:${slide}`;
     const behaviour = CHECK_BY_ID[checkId].behaviour;
@@ -150,16 +154,22 @@ export class Context {
       const reviewed = finding.reviewed ?? (behaviour !== 'review' || !!this.options.reviewed?.includes(id));
       status = reviewed ? 'fixed' : 'needs-review';
     }
+    const changed = fix ? finding.changes ?? finding.count : 0;
     const existing = this.items.find((i) => i.id === id);
     if (existing) {
+      // A second finding for the same place, such as another slide master:
+      // the entry says both, and counts as changed if either was.
       existing.count += finding.count;
-      existing.detail = finding.detail;
+      existing.changed += changed;
+      if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
+      if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
     } else {
       this.items.push({
         id,
         checkId,
         slide,
         count: finding.count,
+        changed,
         severity: finding.severity,
         detail: finding.detail,
         status,
