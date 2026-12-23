@@ -712,6 +712,27 @@ function spacingChanged(snap: TextSnapshot): boolean {
 const BOTTOM_MARGIN = 228600;
 
 /**
+ * Lists that a reader sees as one row of columns: upright body text boxes
+ * with two or more paragraphs, level at the top (within 2% of the slide's
+ * height) and not overlapping from left to right.
+ */
+function sideBySide(snaps: TextSnapshot[], slide: Slide, slideHeight: number): { snap: TextSnapshot; box: Box }[][] {
+  const lists = snaps.flatMap((snap) => {
+    const box = shapeBox(snap.shape, slide);
+    const written = kids(snap.body, NS.a, 'p').filter((p) => paragraphText(p).trim()).length;
+    return box && snap.shape.role === 'body' && written > 1 ? [{ snap, box }] : [];
+  });
+  const rows: { snap: TextSnapshot; box: Box }[][] = [];
+  for (const list of lists) {
+    const row = rows.find((r) => r.every(({ box }) =>
+      Math.abs(box.y - list.box.y) <= slideHeight * 0.02 && (box.x + box.cx <= list.box.x || list.box.x + list.box.cx <= box.x)));
+    if (row) row.push(list);
+    else rows.push([list]);
+  }
+  return rows.filter((r) => r.length > 1);
+}
+
+/**
  * Returns the original slide numbers that were given a comment. When `plans`
  * is given, a list that would run below the slide is split instead: the
  * first level 1 bullet that does not fit, and everything after it, is kept
@@ -725,14 +746,14 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
     let splitHere = false;
     // What each text that could not fit still keeps: its 1.5 line spacing
     // (only the larger size was given back), its size (it was never
-    // enlarged; only the line spacing was given back), or neither.
-    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' | 'font' }[] = [];
+    // enlarged; only the line spacing was given back), or neither. Matched
+    // text gave back its spacing because of a list beside it.
+    const kept: { snap: TextSnapshot; kept: 'spacing' | 'size' | 'nothing' | 'font' | 'matched' }[] = [];
     const obstacles = [slide.doc, slide.layout, slide.master].flatMap(doc => doc ?
       shapes(doc, { intoGroups: false }).filter(s => (doc === slide.doc || !s.placeholder) && (s.kind !== 'sp' || s.role === 'footer' || desc(s.el, NS.a, 't').length || desc(s.el, NS.a, 'blip').length))
         .map(s => ({ el: s.el, box: shapeBox(s, slide) })) : []);
-    for (const snap of snapshots.get(slide) ?? []) {
-      const box = shapeBox(snap.shape, slide);
-      if (!box) continue;
+    // The room a text box has, and whether text of a given size fits in it.
+    const roomFor = (snap: TextSnapshot, box: Box) => {
       const noWrap = path(snap.body, NS.a, 'bodyPr')?.getAttribute('wrap') === 'none';
       // Limit growth even inside oversized text boxes crossing a logo or footer.
       let room = slideHeight - box.y;
@@ -757,6 +778,25 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       const before = measured ? snap.atLeast : { height: snap.needed, widest: snap.widest };
       const fits = (n: { height: number; widest: number }, cy: number) =>
         n.height <= Math.max(Math.min(cy, room), before.height) && (!noWrap || n.widest <= Math.max(before.widest, width));
+      return { room, fits };
+    };
+    // Lists side by side always share the same line spacing: where one of
+    // them has no room for 1.5, none of them keeps it (23 December 2026).
+    const matched = new Set<TextSnapshot>();
+    for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
+      const tooTall = row.some(({ snap, box }) => {
+        const { room, fits } = roomFor(snap, box);
+        const needs = measure(ctx, slide, snap.shape, snap.body, box.cx);
+        return spacingChanged(snap) && !fits(needs, Math.max(box.cy, Math.min(needs.height, room)));
+      });
+      if (!tooTall) continue;
+      for (const { snap } of row) if (spacingChanged(snap)) { restoreSpacing(snap); matched.add(snap); }
+      ctx.pkg.touch(slide.path);
+    }
+    for (const snap of snapshots.get(slide) ?? []) {
+      const box = shapeBox(snap.shape, slide);
+      if (!box) continue;
+      const { room, fits } = roomFor(snap, box);
       const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
       if (fits(now, box.cy)) continue;
       // Grow downwards, never past the bottom of the slide.
@@ -799,12 +839,12 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         restoreSizes(snap);
         const smaller = measure(ctx, slide, snap.shape, snap.body, box.cx);
         if (fits(smaller, box.cy)) {
-          kept.push({ snap, kept: 'spacing' });
+          kept.push({ snap, kept: matched.has(snap) ? 'nothing' : 'spacing' });
           continue;
         }
         if (room > box.cy && fits(smaller, Math.min(smaller.height, room))) {
           setShapeBox(snap.shape, { ...box, cy: Math.min(smaller.height, room) });
-          kept.push({ snap, kept: 'spacing' });
+          kept.push({ snap, kept: matched.has(snap) ? 'nothing' : 'spacing' });
           continue;
         }
         restoreSpacing(snap);
@@ -814,6 +854,7 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
         kept.push({ snap, kept: 'size' });
       }
     }
+    for (const snap of matched) if (!kept.some((k) => k.snap === snap)) kept.push({ snap, kept: 'matched' });
     if (!kept.length) continue;
     flagged.push(slide.number);
     const min = ctx.settings.minimumPointSize;
@@ -822,6 +863,8 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       const where = snap.shape.name ? `"${snap.shape.name}"` : 'this text box';
       const text = what === 'font'
         ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.`
+        : what === 'matched'
+        ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.`
         : what === 'size'
         ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.`
         : what === 'spacing'

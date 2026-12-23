@@ -59,3 +59,35 @@ test('text sizes set in a list style are read, so text is measured at its real s
   const { items } = call('analyse', Buffer.from(zipSync(files)).toString('base64'), '{}');
   assert.match(items.find((i) => i.checkId === 'larger-text' && i.slide === 5).detail, /Smallest body text is 13 pt/);
 });
+
+/** Slide 5 with the list as a placeholder and, beside it, `other` items in a plain text box. */
+function deckWithColumns(other, { top = 1562100 } = {}) {
+  const files = unzipSync(Buffer.from(deckIn('Arial'), 'base64'));
+  const slide = 'ppt/slides/slide5.xml';
+  const xml = strFromU8(files[slide]);
+  const paragraph = xml.match(/<a:p><a:pPr marL[\s\S]*?<\/a:p>/)[0];
+  const box = `<p:sp><p:nvSpPr><p:cNvPr id="4" name="Beside"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="4408228" y="${top}"/><a:ext cx="3375545" cy="4686300"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${other.map((t) => paragraph.replace('Headers', t)).join('')}</p:txBody></p:sp>`;
+  files[slide] = strToU8(xml.replace('</p:spTree>', `${box}</p:spTree>`));
+  return Buffer.from(zipSync(files)).toString('base64');
+}
+/** The line spacing of each written paragraph on original slide 5, by box. */
+function spacingOf(result) {
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  const xml = strFromU8(files['ppt/slides/slide5.xml']);
+  return Object.fromEntries(['Headers', 'Beside'].map((name) => {
+    const shape = xml.split('<p:sp>').find((part) => part.includes(`name="${name}"`));
+    return [name, [...new Set([...shape.matchAll(/<a:lnSpc><a:spcPct val="(\d+)"/g)].map(([, v]) => v))]];
+  }));
+}
+
+test('lists side by side all give back 1.5 line spacing when one has no room for it', () => {
+  const result = call('apply', deckWithColumns(['Menus', 'Tabs', 'Trees']), '{}', names);
+  assert.deepEqual(spacingOf(result), { Headers: ['100000'], Beside: ['100000'] });
+  assert.equal(result.slideParts[4], 1, 'the lists stay on one slide');
+  assert.ok(result.commentedSlides.includes(5), 'a comment on the slide says why');
+});
+
+test('a list that is not level with the one that runs over keeps its own 1.5 line spacing', () => {
+  const result = call('apply', deckWithColumns(['Menus', 'Tabs'], { top: 3000000 }), '{}', names);
+  assert.deepEqual(spacingOf(result).Beside, ['150000']);
+});

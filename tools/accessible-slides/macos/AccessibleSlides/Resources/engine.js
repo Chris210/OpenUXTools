@@ -12846,6 +12846,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Space kept clear at the bottom of the slide when text grows or is split, in EMU (0.25 inch). */
 	var BOTTOM_MARGIN = 228600;
 	/**
+	* Lists that a reader sees as one row of columns: upright body text boxes
+	* with two or more paragraphs, level at the top (within 2% of the slide's
+	* height) and not overlapping from left to right.
+	*/
+	function sideBySide(snaps, slide, slideHeight) {
+		const lists = snaps.flatMap((snap) => {
+			const box = shapeBox(snap.shape, slide);
+			const written = kids(snap.body, NS.a, "p").filter((p) => paragraphText(p).trim()).length;
+			return box && snap.shape.role === "body" && written > 1 ? [{
+				snap,
+				box
+			}] : [];
+		});
+		const rows = [];
+		for (const list of lists) {
+			const row = rows.find((r) => r.every(({ box }) => Math.abs(box.y - list.box.y) <= slideHeight * .02 && (box.x + box.cx <= list.box.x || list.box.x + list.box.cx <= box.x)));
+			if (row) row.push(list);
+			else rows.push([list]);
+		}
+		return rows.filter((r) => r.length > 1);
+	}
+	/**
 	* Returns the original slide numbers that were given a comment. When `plans`
 	* is given, a list that would run below the slide is split instead: the
 	* first level 1 bullet that does not fit, and everything after it, is kept
@@ -12866,9 +12888,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				el: s.el,
 				box: shapeBox(s, slide)
 			})) : []);
-			for (const snap of snapshots.get(slide) ?? []) {
-				const box = shapeBox(snap.shape, slide);
-				if (!box) continue;
+			const roomFor = (snap, box) => {
 				const noWrap = path(snap.body, NS.a, "bodyPr")?.getAttribute("wrap") === "none";
 				let room = slideHeight - box.y;
 				let width = slideWidth - box.x;
@@ -12883,6 +12903,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					widest: snap.widest
 				};
 				const fits = (n, cy) => n.height <= Math.max(Math.min(cy, room), before.height) && (!noWrap || n.widest <= Math.max(before.widest, width));
+				return {
+					room,
+					fits
+				};
+			};
+			const matched = /* @__PURE__ */ new Set();
+			for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
+				if (!row.some(({ snap, box }) => {
+					const { room, fits } = roomFor(snap, box);
+					const needs = measure(ctx, slide, snap.shape, snap.body, box.cx);
+					return spacingChanged(snap) && !fits(needs, Math.max(box.cy, Math.min(needs.height, room)));
+				})) continue;
+				for (const { snap } of row) if (spacingChanged(snap)) {
+					restoreSpacing(snap);
+					matched.add(snap);
+				}
+				ctx.pkg.touch(slide.path);
+			}
+			for (const snap of snapshots.get(slide) ?? []) {
+				const box = shapeBox(snap.shape, slide);
+				if (!box) continue;
+				const { room, fits } = roomFor(snap, box);
 				const now = measure(ctx, slide, snap.shape, snap.body, box.cx);
 				if (fits(now, box.cy)) continue;
 				if (room > box.cy && fits(now, Math.min(now.height, room))) {
@@ -12929,7 +12971,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (fits(smaller, box.cy)) {
 						kept.push({
 							snap,
-							kept: "spacing"
+							kept: matched.has(snap) ? "nothing" : "spacing"
 						});
 						continue;
 					}
@@ -12940,7 +12982,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						});
 						kept.push({
 							snap,
-							kept: "spacing"
+							kept: matched.has(snap) ? "nothing" : "spacing"
 						});
 						continue;
 					}
@@ -12957,13 +12999,17 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					});
 				}
 			}
+			for (const snap of matched) if (!kept.some((k) => k.snap === snap)) kept.push({
+				snap,
+				kept: "matched"
+			});
 			if (!kept.length) continue;
 			flagged.push(slide.number);
 			const min = ctx.settings.minimumPointSize;
 			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "matched" ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
 				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
 			const snaps = snapshots.get(slide) ?? [];
