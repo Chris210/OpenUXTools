@@ -414,7 +414,11 @@ final class AppModel {
         var values = enabled
         for (id, on) in file.enabled where catalogue?.check(id) != nil { values[id] = on }
         enabled = values
-        settings = file.settings.withinLimits
+        var loaded = file.settings.withinLimits
+        // A font or background this version does not offer would leave its menu empty.
+        if let fonts = catalogue?.fonts, !fonts.contains(loaded.font) { loaded.font = settings.font }
+        if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
+        settings = loaded
     }
 
     /// One saved profile for Settings, found by its id each time, so removing
