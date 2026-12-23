@@ -1023,14 +1023,18 @@ final class AppModel {
         guard await ensurePreview(), generation == fileGeneration,
               let preview, let data = preview.fileData else { return }
         do {
-            if destination.standardizedFileURL == fileURL.standardizedFileURL {
+            if Self.isSameFile(destination, fileURL) {
                 fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
                 return
             }
             // The Save dialog has already asked before replacing a file, so
             // an existing one goes to the Bin (recoverable), not overwritten.
-            if FileManager.default.fileExists(atPath: destination.path) {
-                try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+            // Only just before the new file is written, so a failed
+            // conversion never leaves the person with nothing.
+            func binExistingFile() throws {
+                if FileManager.default.fileExists(atPath: destination.path) {
+                    try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+                }
             }
             if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
                 // LibreOffice or Keynote converts the fixed PowerPoint file in a private
@@ -1050,8 +1054,10 @@ final class AppModel {
                     announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
                     converted = try await OfficeConverter.convert(pptx, to: exportFormat)
                 }
+                try binExistingFile()
                 try FileManager.default.moveItem(at: converted, to: destination)
             } else {
+                try binExistingFile()
                 try data.write(to: destination, options: .withoutOverwriting)
             }
             var reportURL: URL?
@@ -1079,6 +1085,19 @@ final class AppModel {
         }
     }
 
+    /// True when both URLs name the same file. APFS is usually not case
+    /// sensitive, so "Talk.pptx" and "talk.pptx" can be one file: compare
+    /// the file system's own identity, or the paths ignoring case when the
+    /// destination does not exist yet.
+    static func isSameFile(_ a: URL, _ b: URL) -> Bool {
+        let key: Set<URLResourceKey> = [.fileResourceIdentifierKey]
+        if let idA = try? a.resourceValues(forKeys: key).fileResourceIdentifier,
+           let idB = try? b.resourceValues(forKeys: key).fileResourceIdentifier {
+            return idA.isEqual(idB)
+        }
+        return a.standardizedFileURL.path.lowercased() == b.standardizedFileURL.path.lowercased()
+    }
+
     static func unusedURL(_ url: URL) -> URL {
         var candidate = url
         var n = 2
@@ -1104,9 +1123,11 @@ final class AppModel {
         panel.allowedContentTypes = [exportFormat.contentType]
         let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, includeReport: includeReport)
         if chooseFormat {
-            let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { format in
+            let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { [weak panel] format in
                 // The dialog changes the extension in the name field to match.
-                panel.allowedContentTypes = [format.contentType]
+                // Weak: the panel holds this view, so a strong reference
+                // would keep every panel alive.
+                panel?.allowedContentTypes = [format.contentType]
             })
             accessory.frame.size = accessory.fittingSize
             panel.accessoryView = accessory
