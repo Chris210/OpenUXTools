@@ -64,7 +64,7 @@ The export saves, next to the original:
 | Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
-| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple Intelligence's on-device model on macOS 27, otherwise Apple's Vision framework) for you to check; marks decorative images |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images |
 | Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
@@ -130,7 +130,7 @@ The **Make Slides Accessible** action applies every Automatic Mode fix to a pres
 
 Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
 
-Alt text suggestions: on macOS 27 with Apple Intelligence turned on, the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
+Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
 ## Known limits of this beta
 
@@ -225,7 +225,7 @@ When the app opens, the sidebar is hidden in Automatic and shown in Review Each 
 
 ## On-device suggestions
 
-- **Apple Intelligence** (macOS 26 or later, on Macs that support it): suggests slide titles from each slide's text and, if you turn it on in Settings (off by default), plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. On other Macs these features stay off. Settings › Apple Intelligence turns them off.
+- **Apple Intelligence** (macOS 26 or later, on Macs that support it): off by default. If you turn it on in Settings, it suggests slide titles from each slide's text and, with a second switch, plain-English versions of paragraphs of 25 words or more. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview to copy and are never added to the file. While it is off, and on other Macs, suggestions come from the app's own rules and Apple's Vision framework.
 - **Language of suggestions**: titles, alt text and plain-English versions are written in the slide's own language: the language Natural Language detects in the slide's text, else the language tags in the file, else the deck's default language. Where none of these is clear, or the on-device model cannot write that language, Apple Intelligence makes no suggestion and the app's own one is used, for your review.
 - **Slide context for alt text** (off by default): Settings › Apple Intelligence › "Let Apple Intelligence read each slide's title and text when it writes alt text" shows the on-device model the slide's title and text with the image, so it can say what the image is for. It still runs on the Mac only.
 - **Vision**: reads text in pictures. For a picture that looks like a chart, it drafts alt text from the title, the labels along the bottom and the range of values on the left. Every suggestion is marked for review.
