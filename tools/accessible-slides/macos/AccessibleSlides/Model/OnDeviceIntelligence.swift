@@ -224,6 +224,15 @@ enum SlideLanguage {
         return out
     }
 
+    /// Whether checking the deck again with `hints` could find anything
+    /// different. The engine uses a hint only where nothing in the deck says
+    /// which language text is in, and marks those slides for review (a fix
+    /// taken from the text around it is a "fail"), so most decks need only
+    /// one check.
+    static func canChange(_ result: AnalysisResult, hints: [String: String]) -> Bool {
+        result.items.contains { $0.checkId == "language" && $0.severity == .review && hints[String($0.slide)] != nil }
+    }
+
     /// The language of a piece of text, only when it is clear.
     static func detect(_ text: String) -> String? {
         let letters = text.unicodeScalars.filter { CharacterSet.letters.contains($0) }.count

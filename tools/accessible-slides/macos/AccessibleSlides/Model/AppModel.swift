@@ -550,9 +550,9 @@ final class AppModel {
             var data: Data?
             var coordinationError: NSError?
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
-                data = try? Data(contentsOf: readable)
+                data = try? DeckFile.read(readable)
             }
-            return data ?? (try? Data(contentsOf: url))
+            return data ?? (try? DeckFile.read(url))
         }.value
         endBusy()
         // A newer open or close came while this file was being read.
@@ -713,6 +713,7 @@ final class AppModel {
         let hints = SlideLanguage.hints(for: first.slides ?? [])
         guard !hints.isEmpty else { return first }
         languageHints = hints
+        guard SlideLanguage.canChange(first, hints: hints) else { return first }
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
@@ -879,7 +880,9 @@ final class AppModel {
         guard let fileData, let analysis else { return }
         let generation = fileGeneration
         let paths = analysis.images.compactMap(\.mediaPath)
-        let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
+        let pictures = await Engine.shared.pictures(fileData, paths: paths)
+        // A logo on every slide is one picture, so it needs one thumbnail.
+        var made: [String: NSImage] = [:]
         let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
         let toSuggest = suggest ? analysis.images.filter { $0.needsAltText && altText[$0.key] == nil }.count : 0
         var suggested = 0
@@ -889,11 +892,14 @@ final class AppModel {
             if case .working(step: 3, detail: _) = automaticStage {
                 reportSlide(image.slide, analysis.slideCount)
             }
-            if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
-                thumbnails[image.key] = picture
+            let data = pictures.data(image.mediaPath)
+            if let path = image.mediaPath, let data {
+                if made[path] == nil { made[path] = await Thumbnail.make(from: data) }
+                guard generation == fileGeneration else { return }
+                if let thumbnail = made[path] { thumbnails[image.key] = thumbnail }
             }
             guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
-            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
+            let text = await AltTextSuggester.suggestion(for: image, data: data, context: slides[image.slide])
             guard generation == fileGeneration else { return }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
             suggested += 1
@@ -994,7 +1000,8 @@ final class AppModel {
             leftovers += ((try? manager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? [])
         }
         let names = (try? manager.contentsOfDirectory(atPath: temporary.path)) ?? []
-        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-") {
+        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-")
+            || name.hasPrefix(DeckFile.temporaryPrefix) {
             leftovers.append(temporary.appendingPathComponent(name))
         }
         guard !leftovers.isEmpty else { return }

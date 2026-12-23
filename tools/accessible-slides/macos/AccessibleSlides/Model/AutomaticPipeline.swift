@@ -54,9 +54,9 @@ enum AutomaticPipeline {
             var data: Data?
             var coordinationError: NSError?
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: pptxURL, options: [], error: &coordinationError) { readable in
-                data = try? Data(contentsOf: readable)
+                data = try? DeckFile.read(readable)
             }
-            return data ?? (try? Data(contentsOf: pptxURL))
+            return data ?? (try? DeckFile.read(pptxURL))
         }.value
         guard let data = read else {
             throw Failure(message: String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
@@ -92,6 +92,8 @@ enum AutomaticPipeline {
         let hints = SlideLanguage.hints(for: analysis.slides ?? [])
         if !hints.isEmpty {
             options.languageHints = hints
+        }
+        if SlideLanguage.canChange(analysis, hints: hints) {
             analysis = try await Engine.shared.analyse(data, options: options)
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
@@ -104,9 +106,9 @@ enum AutomaticPipeline {
             options.titles[String(title.slide)] = TitleDecision(text: text, reviewed: false)
         }
         let images = analysis.images.filter(\.needsAltText)
-        let media = (try? await Engine.shared.media(data, paths: images.compactMap(\.mediaPath))) ?? [:]
+        let pictures = await Engine.shared.pictures(data, paths: images.compactMap(\.mediaPath))
         for image in images {
-            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
+            let text = await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
             // With no one to check them here, label-only guesses ("may show
             // indoor, furniture") are left out; the image is listed for review.
             if let text, !AltTextSuggester.isLabelGuess(text) {

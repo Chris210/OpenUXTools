@@ -73,3 +73,16 @@ test('ruling idioms out by a word loses none of them', () => {
     assert.ok(findIdioms(`We said ${idiom.phrase.toUpperCase()}, twice.`).includes(idiom), idiom.phrase);
   }
 });
+
+test('a language hint changes only slides whose language is marked for review', () => {
+  // The Mac app skips its second check of a deck on the strength of this.
+  const { call } = loadEngine();
+  for (const name of ['problem-deck.pptx', 'from-pdf.pptx']) {
+    const deck = fixture(name).toString('base64');
+    const plain = call('analyse', deck, '{}');
+    const reported = new Set(plain.items.filter((i) => i.checkId === 'language' && i.severity === 'review').map((i) => i.slide));
+    const others = plain.slides.map((s) => s.slide).filter((n) => !reported.has(n));
+    const languageHints = Object.fromEntries(others.map((n) => [n, 'fr-FR']));
+    assert.deepEqual(call('analyse', deck, JSON.stringify({ languageHints })), plain);
+  }
+});
