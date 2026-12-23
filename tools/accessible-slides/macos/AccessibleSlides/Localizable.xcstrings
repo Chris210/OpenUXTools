@@ -56541,216 +56541,216 @@
         }
       }
     },
-    "Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. You can turn Apple Intelligence suggestions off in Settings." : {
+    "Nothing is used to train AI. Alt text, slide title and plain-English suggestions come from Apple Intelligence’s on-device model where your Mac has it, and otherwise from the app’s own rules and Apple’s Vision and Natural Language frameworks. All of these run on this Mac. The app never uses Apple’s Private Cloud Compute. Apple Intelligence suggestions are off unless you turn them on in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل وعناوين الشرائح واللغة البسيطة من نموذج Apple Intelligence على الجهاز إذا كان متاحًا على جهاز الـ Mac، وإلا فمن قواعد التطبيق وإطاري Vision وNatural Language من Apple. كل ذلك يعمل على هذا الـ Mac. لا يستخدم التطبيق أبدًا Private Cloud Compute من Apple. يمكنك إيقاف اقتراحات Apple Intelligence من الإعدادات."
+            "value" : "لا يُستخدم أي شيء لتدريب الذكاء الاصطناعي. تأتي اقتراحات النص البديل وعناوين الشرائح واللغة البسيطة من نموذج Apple Intelligence على الجهاز إذا كان متاحًا على جهاز الـ Mac، وإلا فمن قواعد التطبيق وإطاري Vision وNatural Language من Apple. كل ذلك يعمل على هذا الـ Mac. لا يستخدم التطبيق أبدًا Private Cloud Compute من Apple. تكون اقتراحات Apple Intelligence متوقفة ما لم تشغّلها من الإعدادات."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu, títols de diapositiva i llenguatge planer vénen del model al dispositiu d’Apple Intelligence si el teu Mac en té i, si no, de les regles de l’app i dels frameworks Vision i Natural Language d’Apple. Tot funciona en aquest Mac. L’app no fa servir mai Private Cloud Compute d’Apple. Pots desactivar els suggeriments d’Apple Intelligence a la configuració."
+            "value" : "No s’utilitza res per entrenar IA. Els suggeriments de text alternatiu, títols de diapositiva i llenguatge planer vénen del model al dispositiu d’Apple Intelligence si el teu Mac en té i, si no, de les regles de l’app i dels frameworks Vision i Natural Language d’Apple. Tot funciona en aquest Mac. L’app no fa servir mai Private Cloud Compute d’Apple. Els suggeriments d’Apple Intelligence estan desactivats si no els actives a la configuració."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "K trénování AI se nic nepoužívá. Návrhy alternativního textu, nadpisů snímků a jednodušších formulací pocházejí z modelu Apple Intelligence v zařízení, pokud ho váš Mac má, jinak z pravidel aplikace a z frameworků Vision a Natural Language od Applu. Vše běží na tomto Macu. Aplikace nikdy nepoužívá Private Cloud Compute od Applu. Návrhy Apple Intelligence můžete vypnout v nastavení."
+            "value" : "K trénování AI se nic nepoužívá. Návrhy alternativního textu, nadpisů snímků a jednodušších formulací pocházejí z modelu Apple Intelligence v zařízení, pokud ho váš Mac má, jinak z pravidel aplikace a z frameworků Vision a Natural Language od Applu. Vše běží na tomto Macu. Aplikace nikdy nepoužívá Private Cloud Compute od Applu. Návrhy Apple Intelligence jsou vypnuté, dokud je nezapnete v nastavení."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Does dim yn cael ei ddefnyddio i hyfforddi AI. Mae awgrymiadau testun amgen, teitlau sleidiau ac iaith glir yn dod o fodel ar-ddyfais Apple Intelligence os oes gan eich Mac un, ac fel arall o reolau’r ap a fframweithiau Vision a Natural Language Apple. Mae’r rhain i gyd yn rhedeg ar y Mac hwn. Dydy’r ap byth yn defnyddio Private Cloud Compute Apple. Gallwch chi droi awgrymiadau Apple Intelligence i ffwrdd yn y Gosodiadau."
+            "value" : "Does dim yn cael ei ddefnyddio i hyfforddi AI. Mae awgrymiadau testun amgen, teitlau sleidiau ac iaith glir yn dod o fodel ar-ddyfais Apple Intelligence os oes gan eich Mac un, ac fel arall o reolau’r ap a fframweithiau Vision a Natural Language Apple. Mae’r rhain i gyd yn rhedeg ar y Mac hwn. Dydy’r ap byth yn defnyddio Private Cloud Compute Apple. Mae awgrymiadau Apple Intelligence wedi’u diffodd oni bai eich bod chi’n eu troi ymlaen yn y Gosodiadau."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst, diastitler og klart sprog kommer fra Apple Intelligences model på enheden, hvis din Mac har den, og ellers fra appens regler og Apples Vision- og Natural Language-frameworks. Alt kører på denne Mac. Appen bruger aldrig Apples Private Cloud Compute. Du kan slå forslag fra Apple Intelligence fra i Indstillinger."
+            "value" : "Intet bruges til at træne AI. Forslag til alternativ tekst, diastitler og klart sprog kommer fra Apple Intelligences model på enheden, hvis din Mac har den, og ellers fra appens regler og Apples Vision- og Natural Language-frameworks. Alt kører på denne Mac. Appen bruger aldrig Apples Private Cloud Compute. Forslag fra Apple Intelligence er slået fra, medmindre du slår dem til i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte, Folientitel und einfache Sprache kommen vom On-Device-Modell von Apple Intelligence, wenn Ihr Mac es hat, und sonst von den Regeln der App und den Frameworks Vision und Natural Language von Apple. All das läuft auf diesem Mac. Die App nutzt nie Private Cloud Compute von Apple. Sie können Vorschläge von Apple Intelligence in den Einstellungen ausschalten."
+            "value" : "Nichts wird zum Trainieren von KI verwendet. Vorschläge für Alternativtexte, Folientitel und einfache Sprache kommen vom On-Device-Modell von Apple Intelligence, wenn Ihr Mac es hat, und sonst von den Regeln der App und den Frameworks Vision und Natural Language von Apple. All das läuft auf diesem Mac. Die App nutzt nie Private Cloud Compute von Apple. Vorschläge von Apple Intelligence sind ausgeschaltet, solange Sie sie nicht in den Einstellungen einschalten."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Τίποτα δεν χρησιμοποιείται για εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου, τίτλων διαφανειών και απλής γλώσσας προέρχονται από το μοντέλο του Apple Intelligence στη συσκευή, αν το έχει το Mac σας, αλλιώς από τους κανόνες της εφαρμογής και τα πλαίσια Vision και Natural Language της Apple. Όλα λειτουργούν σε αυτό το Mac. Η εφαρμογή δεν χρησιμοποιεί ποτέ το Private Cloud Compute της Apple. Μπορείτε να απενεργοποιήσετε τις προτάσεις του Apple Intelligence στις Ρυθμίσεις."
+            "value" : "Τίποτα δεν χρησιμοποιείται για εκπαίδευση ΤΝ. Οι προτάσεις εναλλακτικού κειμένου, τίτλων διαφανειών και απλής γλώσσας προέρχονται από το μοντέλο του Apple Intelligence στη συσκευή, αν το έχει το Mac σας, αλλιώς από τους κανόνες της εφαρμογής και τα πλαίσια Vision και Natural Language της Apple. Όλα λειτουργούν σε αυτό το Mac. Η εφαρμογή δεν χρησιμοποιεί ποτέ το Private Cloud Compute της Apple. Οι προτάσεις του Apple Intelligence είναι απενεργοποιημένες, εκτός αν τις ενεργοποιήσετε στις Ρυθμίσεις."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada se usa para entrenar IA. Las sugerencias de texto alternativo, títulos de diapositiva y lenguaje claro vienen del modelo en el dispositivo de Apple Intelligence si tu Mac lo tiene y, si no, de las reglas de la app y de los frameworks Vision y Natural Language de Apple. Todo esto funciona en este Mac. La app nunca usa Private Cloud Compute de Apple. Puedes desactivar las sugerencias de Apple Intelligence en Ajustes."
+            "value" : "Nada se usa para entrenar IA. Las sugerencias de texto alternativo, títulos de diapositiva y lenguaje claro vienen del modelo en el dispositivo de Apple Intelligence si tu Mac lo tiene y, si no, de las reglas de la app y de los frameworks Vision y Natural Language de Apple. Todo esto funciona en este Mac. La app nunca usa Private Cloud Compute de Apple. Las sugerencias de Apple Intelligence están desactivadas a menos que las actives en Ajustes."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisen tekstin, diojen otsikoiden ja selkokielen ehdotukset tulevat Apple Intelligencen laitteella toimivasta mallista, jos Macissasi on se, ja muuten apin omista säännöistä sekä Applen Vision- ja Natural Language ‑kehyksistä. Kaikki toimii tässä Macissa. Appi ei koskaan käytä Applen Private Cloud Computea. Voit laittaa Apple Intelligencen ehdotukset pois päältä asetuksissa."
+            "value" : "Mitään ei käytetä tekoälyn kouluttamiseen. Vaihtoehtoisen tekstin, diojen otsikoiden ja selkokielen ehdotukset tulevat Apple Intelligencen laitteella toimivasta mallista, jos Macissasi on se, ja muuten apin omista säännöistä sekä Applen Vision- ja Natural Language ‑kehyksistä. Kaikki toimii tässä Macissa. Appi ei koskaan käytä Applen Private Cloud Computea. Apple Intelligencen ehdotukset ovat pois päältä, ellet laita niitä päälle asetuksissa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif, de titres de diapositives et de langage clair viennent du modèle sur l’appareil d’Apple Intelligence si votre Mac en dispose, et sinon des règles de l’app et des frameworks Vision et Natural Language d’Apple. Tout cela s’exécute sur ce Mac. L’app n’utilise jamais Private Cloud Compute d’Apple. Vous pouvez désactiver les suggestions d’Apple Intelligence dans les réglages."
+            "value" : "Rien n’est utilisé pour entraîner une IA. Les suggestions de texte alternatif, de titres de diapositives et de langage clair viennent du modèle sur l’appareil d’Apple Intelligence si votre Mac en dispose, et sinon des règles de l’app et des frameworks Vision et Natural Language d’Apple. Tout cela s’exécute sur ce Mac. L’app n’utilise jamais Private Cloud Compute d’Apple. Les suggestions d’Apple Intelligence sont désactivées, sauf si vous les activez dans les réglages."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי, לכותרות שקופיות ולשפה פשוטה מגיעות מהמודל של Apple Intelligence במכשיר אם הוא קיים ב‑Mac, ואחרת מהכללים של היישום ומהמסגרות Vision ו‑Natural Language של Apple. כל אלה פועלים ב‑Mac הזה. היישום אף פעם לא משתמש ב‑Private Cloud Compute של Apple. אפשר לכבות את ההצעות של Apple Intelligence בהגדרות."
+            "value" : "שום דבר לא משמש לאימון בינה מלאכותית. הצעות לטקסט חלופי, לכותרות שקופיות ולשפה פשוטה מגיעות מהמודל של Apple Intelligence במכשיר אם הוא קיים ב‑Mac, ואחרת מהכללים של היישום ומהמסגרות Vision ו‑Natural Language של Apple. כל אלה פועלים ב‑Mac הזה. היישום אף פעם לא משתמש ב‑Private Cloud Compute של Apple. ההצעות של Apple Intelligence כבויות, אלא אם מפעילים אותן בהגדרות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI को प्रशिक्षित करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट, स्लाइड शीर्षक और सरल भाषा के सुझाव, अगर आपके Mac में है तो Apple Intelligence के ऑन-डिवाइस मॉडल से आते हैं, नहीं तो ऐप के अपने नियमों और Apple के Vision और Natural Language फ़्रेमवर्क से। ये सभी इसी Mac पर चलते हैं। ऐप कभी भी Apple के Private Cloud Compute का उपयोग नहीं करता। आप सेटिंग्ज़ में Apple Intelligence सुझाव बंद कर सकते हैं।"
+            "value" : "AI को प्रशिक्षित करने के लिए कुछ भी उपयोग नहीं किया जाता। वैकल्पिक टेक्स्ट, स्लाइड शीर्षक और सरल भाषा के सुझाव, अगर आपके Mac में है तो Apple Intelligence के ऑन-डिवाइस मॉडल से आते हैं, नहीं तो ऐप के अपने नियमों और Apple के Vision और Natural Language फ़्रेमवर्क से। ये सभी इसी Mac पर चलते हैं। ऐप कभी भी Apple के Private Cloud Compute का उपयोग नहीं करता। Apple Intelligence सुझाव तब तक बंद रहते हैं, जब तक आप उन्हें सेटिंग्ज़ में चालू नहीं करते।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ništa se ne koristi za treniranje umjetne inteligencije. Prijedlozi alternativnog teksta, naslova slajdova i jednostavnijeg jezika dolaze iz modela Apple Intelligencea na uređaju ako ga vaš Mac ima, a inače iz pravila aplikacije i Appleovih okvira Vision i Natural Language. Sve to radi na ovom Macu. Aplikacija nikad ne koristi Appleov Private Cloud Compute. Prijedloge Apple Intelligencea možete isključiti u postavkama."
+            "value" : "Ništa se ne koristi za treniranje umjetne inteligencije. Prijedlozi alternativnog teksta, naslova slajdova i jednostavnijeg jezika dolaze iz modela Apple Intelligencea na uređaju ako ga vaš Mac ima, a inače iz pravila aplikacije i Appleovih okvira Vision i Natural Language. Sve to radi na ovom Macu. Aplikacija nikad ne koristi Appleov Private Cloud Compute. Prijedlozi Apple Intelligencea isključeni su dok ih ne uključite u postavkama."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semmit sem használunk MI tanítására. A helyettesítő szöveg, a diacímek és az egyszerűbb megfogalmazás javaslatai az Apple Intelligence eszközön futó modelljéből származnak, ha a Macen elérhető, egyébként az app szabályaiból és az Apple Vision és Natural Language keretrendszeréből. Mindez ezen a Macen fut. Az app soha nem használja az Apple Private Cloud Compute szolgáltatását. Az Apple Intelligence javaslatai a beállításokban kikapcsolhatók."
+            "value" : "Semmit sem használunk MI tanítására. A helyettesítő szöveg, a diacímek és az egyszerűbb megfogalmazás javaslatai az Apple Intelligence eszközön futó modelljéből származnak, ha a Macen elérhető, egyébként az app szabályaiból és az Apple Vision és Natural Language keretrendszeréből. Mindez ezen a Macen fut. Az app soha nem használja az Apple Private Cloud Compute szolgáltatását. Az Apple Intelligence javaslatai ki vannak kapcsolva, amíg be nem kapcsolja őket a beállításokban."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif, judul slide, dan bahasa sederhana berasal dari model di perangkat Apple Intelligence jika Mac Anda memilikinya, dan jika tidak, dari aturan app serta framework Vision dan Natural Language dari Apple. Semuanya berjalan di Mac ini. App tidak pernah menggunakan Private Cloud Compute dari Apple. Anda bisa mematikan saran Apple Intelligence di Pengaturan."
+            "value" : "Tidak ada yang digunakan untuk melatih AI. Saran teks alternatif, judul slide, dan bahasa sederhana berasal dari model di perangkat Apple Intelligence jika Mac Anda memilikinya, dan jika tidak, dari aturan app serta framework Vision dan Natural Language dari Apple. Semuanya berjalan di Mac ini. App tidak pernah menggunakan Private Cloud Compute dari Apple. Saran Apple Intelligence nonaktif kecuali Anda mengaktifkannya di Pengaturan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo, titoli delle slide e linguaggio semplice vengono dal modello sul dispositivo di Apple Intelligence se il tuo Mac lo ha, altrimenti dalle regole dell’app e dai framework Vision e Natural Language di Apple. Tutto funziona su questo Mac. L’app non usa mai Private Cloud Compute di Apple. Puoi disattivare i suggerimenti di Apple Intelligence nelle impostazioni."
+            "value" : "Niente viene usato per addestrare l’IA. I suggerimenti di testo alternativo, titoli delle slide e linguaggio semplice vengono dal modello sul dispositivo di Apple Intelligence se il tuo Mac lo ha, altrimenti dalle regole dell’app e dai framework Vision e Natural Language di Apple. Tutto funziona su questo Mac. L’app non usa mai Private Cloud Compute di Apple. I suggerimenti di Apple Intelligence sono disattivati, a meno che tu non li attivi nelle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AIの学習には何も使われません。代替テキスト、スライドタイトル、わかりやすい表現の提案は、MacにApple Intelligenceのデバイス上のモデルがあればそこから、なければアプリのルールとAppleのVisionおよびNatural Languageフレームワークから作られます。すべてこのMac上で動作します。アプリがAppleのPrivate Cloud Computeを使うことはありません。Apple Intelligenceの提案は設定でオフにできます。"
+            "value" : "AIの学習には何も使われません。代替テキスト、スライドタイトル、わかりやすい表現の提案は、MacにApple Intelligenceのデバイス上のモデルがあればそこから、なければアプリのルールとAppleのVisionおよびNatural Languageフレームワークから作られます。すべてこのMac上で動作します。アプリがAppleのPrivate Cloud Computeを使うことはありません。Apple Intelligenceの提案は、設定でオンにしない限りオフです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "어떤 것도 AI 학습에 사용되지 않습니다. 대체 텍스트, 슬라이드 제목, 쉬운 말 제안은 Mac에 Apple Intelligence의 기기 내 모델이 있으면 그 모델에서, 없으면 앱의 규칙과 Apple의 Vision 및 Natural Language 프레임워크에서 만들어집니다. 모두 이 Mac에서 실행됩니다. 앱은 Apple의 Private Cloud Compute를 절대 사용하지 않습니다. 설정에서 Apple Intelligence 제안을 끌 수 있습니다."
+            "value" : "어떤 것도 AI 학습에 사용되지 않습니다. 대체 텍스트, 슬라이드 제목, 쉬운 말 제안은 Mac에 Apple Intelligence의 기기 내 모델이 있으면 그 모델에서, 없으면 앱의 규칙과 Apple의 Vision 및 Natural Language 프레임워크에서 만들어집니다. 모두 이 Mac에서 실행됩니다. 앱은 Apple의 Private Cloud Compute를 절대 사용하지 않습니다. Apple Intelligence 제안은 설정에서 켜지 않는 한 꺼져 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif, tajuk slaid dan bahasa mudah datang daripada model pada peranti Apple Intelligence jika Mac anda mempunyainya, dan jika tidak, daripada peraturan app serta rangka kerja Vision dan Natural Language Apple. Semua ini berjalan pada Mac ini. App tidak pernah menggunakan Private Cloud Compute Apple. Anda boleh mematikan cadangan Apple Intelligence dalam Seting."
+            "value" : "Tiada apa-apa digunakan untuk melatih AI. Cadangan teks alternatif, tajuk slaid dan bahasa mudah datang daripada model pada peranti Apple Intelligence jika Mac anda mempunyainya, dan jika tidak, daripada peraturan app serta rangka kerja Vision dan Natural Language Apple. Semua ini berjalan pada Mac ini. App tidak pernah menggunakan Private Cloud Compute Apple. Cadangan Apple Intelligence dimatikan melainkan anda menghidupkannya dalam Seting."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst, lysbildetitler og klarspråk kommer fra Apple Intelligences modell på enheten hvis Macen din har den, og ellers fra appens regler og Apples Vision- og Natural Language-rammeverk. Alt kjører på denne Macen. Appen bruker aldri Apples Private Cloud Compute. Du kan slå av forslag fra Apple Intelligence i innstillingene."
+            "value" : "Ingenting brukes til å trene KI. Forslag til alternativ tekst, lysbildetitler og klarspråk kommer fra Apple Intelligences modell på enheten hvis Macen din har den, og ellers fra appens regler og Apples Vision- og Natural Language-rammeverk. Alt kjører på denne Macen. Appen bruker aldri Apples Private Cloud Compute. Forslag fra Apple Intelligence er slått av med mindre du slår dem på i innstillingene."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niets wordt gebruikt om AI te trainen. Voorstellen voor alternatieve tekst, diatitels en eenvoudige taal komen van het model op het apparaat van Apple Intelligence als je Mac dat heeft, en anders van de regels van de app en de Vision- en Natural Language-frameworks van Apple. Dit werkt allemaal op deze Mac. De app gebruikt nooit Private Cloud Compute van Apple. Je kunt voorstellen van Apple Intelligence uitschakelen in Instellingen."
+            "value" : "Niets wordt gebruikt om AI te trainen. Voorstellen voor alternatieve tekst, diatitels en eenvoudige taal komen van het model op het apparaat van Apple Intelligence als je Mac dat heeft, en anders van de regels van de app en de Vision- en Natural Language-frameworks van Apple. Dit werkt allemaal op deze Mac. De app gebruikt nooit Private Cloud Compute van Apple. Voorstellen van Apple Intelligence staan uit, tenzij je ze inschakelt in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic nie jest używane do trenowania AI. Propozycje tekstu alternatywnego, tytułów slajdów i prostszego języka pochodzą z modelu Apple Intelligence na urządzeniu, jeśli Twój Mac go ma, a w przeciwnym razie z reguł aplikacji oraz frameworków Vision i Natural Language firmy Apple. Wszystko działa na tym Macu. Aplikacja nigdy nie używa Private Cloud Compute firmy Apple. Propozycje Apple Intelligence możesz wyłączyć w ustawieniach."
+            "value" : "Nic nie jest używane do trenowania AI. Propozycje tekstu alternatywnego, tytułów slajdów i prostszego języka pochodzą z modelu Apple Intelligence na urządzeniu, jeśli Twój Mac go ma, a w przeciwnym razie z reguł aplikacji oraz frameworków Vision i Natural Language firmy Apple. Wszystko działa na tym Macu. Aplikacja nigdy nie używa Private Cloud Compute firmy Apple. Propozycje Apple Intelligence są wyłączone, dopóki nie włączysz ich w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de slides e linguagem simples vêm do modelo no dispositivo da Apple Intelligence quando o seu Mac tem esse recurso e, se não, das regras do app e dos frameworks Vision e Natural Language da Apple. Tudo isso funciona neste Mac. O app nunca usa o Private Cloud Compute da Apple. Você pode desativar as sugestões da Apple Intelligence nos Ajustes."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de slides e linguagem simples vêm do modelo no dispositivo da Apple Intelligence quando o seu Mac tem esse recurso e, se não, das regras do app e dos frameworks Vision e Natural Language da Apple. Tudo isso funciona neste Mac. O app nunca usa o Private Cloud Compute da Apple. As sugestões da Apple Intelligence ficam desativadas, a menos que você as ative nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de diapositivos e linguagem simples vêm do modelo no dispositivo do Apple Intelligence quando o seu Mac o tem e, caso contrário, das regras da app e das frameworks Vision e Natural Language da Apple. Tudo isto funciona neste Mac. A app nunca usa o Private Cloud Compute da Apple. Pode desativar as sugestões do Apple Intelligence nas definições."
+            "value" : "Nada é usado para treinar IA. As sugestões de texto alternativo, títulos de diapositivos e linguagem simples vêm do modelo no dispositivo do Apple Intelligence quando o seu Mac o tem e, caso contrário, das regras da app e das frameworks Vision e Natural Language da Apple. Tudo isto funciona neste Mac. A app nunca usa o Private Cloud Compute da Apple. As sugestões do Apple Intelligence estão desativadas, a menos que as ative nas definições."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nimic nu este folosit pentru antrenarea AI. Sugestiile de text alternativ, titluri de diapozitive și limbaj simplu vin de la modelul Apple Intelligence de pe dispozitiv dacă Mac-ul tău îl are, altfel din regulile aplicației și din frameworkurile Vision și Natural Language de la Apple. Totul rulează pe acest Mac. Aplicația nu folosește niciodată Private Cloud Compute de la Apple. Poți dezactiva sugestiile Apple Intelligence în configurări."
+            "value" : "Nimic nu este folosit pentru antrenarea AI. Sugestiile de text alternativ, titluri de diapozitive și limbaj simplu vin de la modelul Apple Intelligence de pe dispozitiv dacă Mac-ul tău îl are, altfel din regulile aplicației și din frameworkurile Vision și Natural Language de la Apple. Totul rulează pe acest Mac. Aplicația nu folosește niciodată Private Cloud Compute de la Apple. Sugestiile Apple Intelligence sunt dezactivate dacă nu le activezi în configurări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ничто не используется для обучения ИИ. Предложения альтернативного текста, заголовков слайдов и простых формулировок создаются моделью Apple Intelligence на устройстве, если она есть на вашем Mac, а иначе — по правилам приложения и с помощью фреймворков Vision и Natural Language от Apple. Всё это работает на этом Mac. Приложение никогда не использует Private Cloud Compute от Apple. Предложения Apple Intelligence можно выключить в настройках."
+            "value" : "Ничто не используется для обучения ИИ. Предложения альтернативного текста, заголовков слайдов и простых формулировок создаются моделью Apple Intelligence на устройстве, если она есть на вашем Mac, а иначе — по правилам приложения и с помощью фреймворков Vision и Natural Language от Apple. Всё это работает на этом Mac. Приложение никогда не использует Private Cloud Compute от Apple. Предложения Apple Intelligence выключены, пока вы не включите их в настройках."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na trénovanie AI sa nič nepoužíva. Návrhy alternatívneho textu, nadpisov snímok a jednoduchších formulácií pochádzajú z modelu Apple Intelligence v zariadení, ak ho váš Mac má, inak z pravidiel aplikácie a z frameworkov Vision a Natural Language od Applu. Všetko beží na tomto Macu. Aplikácia nikdy nepoužíva Private Cloud Compute od Applu. Návrhy Apple Intelligence môžete vypnúť v nastaveniach."
+            "value" : "Na trénovanie AI sa nič nepoužíva. Návrhy alternatívneho textu, nadpisov snímok a jednoduchších formulácií pochádzajú z modelu Apple Intelligence v zariadení, ak ho váš Mac má, inak z pravidiel aplikácie a z frameworkov Vision a Natural Language od Applu. Všetko beží na tomto Macu. Aplikácia nikdy nepoužíva Private Cloud Compute od Applu. Návrhy Apple Intelligence sú vypnuté, kým ich nezapnete v nastaveniach."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič se ne uporablja za učenje umetne inteligence. Predlogi nadomestnega besedila, naslovov diapozitivov in preprostejšega jezika prihajajo iz modela Apple Intelligence v napravi, če ga vaš Mac ima, sicer pa iz pravil aplikacije ter Applovih ogrodij Vision in Natural Language. Vse to deluje na tem Macu. Aplikacija nikoli ne uporablja Applovega Private Cloud Compute. Predloge Apple Intelligence lahko izklopite v nastavitvah."
+            "value" : "Nič se ne uporablja za učenje umetne inteligence. Predlogi nadomestnega besedila, naslovov diapozitivov in preprostejšega jezika prihajajo iz modela Apple Intelligence v napravi, če ga vaš Mac ima, sicer pa iz pravil aplikacije ter Applovih ogrodij Vision in Natural Language. Vse to deluje na tem Macu. Aplikacija nikoli ne uporablja Applovega Private Cloud Compute. Predlogi Apple Intelligence so izklopljeni, dokler jih ne vklopite v nastavitvah."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inget används för att träna AI. Förslag på alternativ text, bildrubriker och klarspråk kommer från Apple Intelligences modell på enheten om din dator har den, annars från appens regler och Apples ramverk Vision och Natural Language. Allt körs på den här datorn. Appen använder aldrig Apples Private Cloud Compute. Du kan stänga av förslag från Apple Intelligence i inställningarna."
+            "value" : "Inget används för att träna AI. Förslag på alternativ text, bildrubriker och klarspråk kommer från Apple Intelligences modell på enheten om din dator har den, annars från appens regler och Apples ramverk Vision och Natural Language. Allt körs på den här datorn. Appen använder aldrig Apples Private Cloud Compute. Förslag från Apple Intelligence är avstängda om du inte slår på dem i inställningarna."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทน ชื่อสไลด์ และภาษาที่เข้าใจง่าย มาจากโมเดลบนอุปกรณ์ของ Apple Intelligence หาก Mac ของคุณมี มิฉะนั้นมาจากกฎของแอปและเฟรมเวิร์ก Vision และ Natural Language ของ Apple ทั้งหมดนี้ทำงานบน Mac เครื่องนี้ แอปไม่เคยใช้ Private Cloud Compute ของ Apple คุณปิดคำแนะนำของ Apple Intelligence ได้ในการตั้งค่า"
+            "value" : "ไม่มีสิ่งใดถูกใช้ฝึก AI คำแนะนำข้อความแสดงแทน ชื่อสไลด์ และภาษาที่เข้าใจง่าย มาจากโมเดลบนอุปกรณ์ของ Apple Intelligence หาก Mac ของคุณมี มิฉะนั้นมาจากกฎของแอปและเฟรมเวิร์ก Vision และ Natural Language ของ Apple ทั้งหมดนี้ทำงานบน Mac เครื่องนี้ แอปไม่เคยใช้ Private Cloud Compute ของ Apple คำแนะนำของ Apple Intelligence จะปิดอยู่ เว้นแต่คุณจะเปิดในการตั้งค่า"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yapay zekâ eğitmek için hiçbir şey kullanılmaz. Alternatif metin, slayt başlığı ve sade dil önerileri Mac’inizde varsa Apple Intelligence’ın aygıt üzerindeki modelinden, yoksa uygulamanın kurallarından ve Apple’ın Vision ve Natural Language çerçevelerinden gelir. Bunların hepsi bu Mac’te çalışır. Uygulama Apple’ın Private Cloud Compute’unu asla kullanmaz. Apple Intelligence önerilerini Ayarlar’da kapatabilirsiniz."
+            "value" : "Yapay zekâ eğitmek için hiçbir şey kullanılmaz. Alternatif metin, slayt başlığı ve sade dil önerileri Mac’inizde varsa Apple Intelligence’ın aygıt üzerindeki modelinden, yoksa uygulamanın kurallarından ve Apple’ın Vision ve Natural Language çerçevelerinden gelir. Bunların hepsi bu Mac’te çalışır. Uygulama Apple’ın Private Cloud Compute’unu asla kullanmaz. Apple Intelligence önerileri, Ayarlar’da açmadığınız sürece kapalıdır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ніщо не використовується для навчання ШІ. Пропозиції альтернативного тексту, заголовків слайдів і простих формулювань створює модель Apple Intelligence на пристрої, якщо вона є на вашому Mac, а інакше — правила програми та фреймворки Vision і Natural Language від Apple. Усе це працює на цьому Mac. Програма ніколи не використовує Private Cloud Compute від Apple. Пропозиції Apple Intelligence можна вимкнути в налаштуваннях."
+            "value" : "Ніщо не використовується для навчання ШІ. Пропозиції альтернативного тексту, заголовків слайдів і простих формулювань створює модель Apple Intelligence на пристрої, якщо вона є на вашому Mac, а інакше — правила програми та фреймворки Vision і Natural Language від Apple. Усе це працює на цьому Mac. Програма ніколи не використовує Private Cloud Compute від Apple. Пропозиції Apple Intelligence вимкнено, доки ви не ввімкнете їх у налаштуваннях."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Không có gì được dùng để huấn luyện AI. Gợi ý văn bản thay thế, tiêu đề trang chiếu và ngôn ngữ đơn giản đến từ mô hình trên thiết bị của Apple Intelligence nếu máy Mac có, nếu không thì từ quy tắc của ứng dụng cùng framework Vision và Natural Language của Apple. Tất cả đều chạy trên máy Mac này. Ứng dụng không bao giờ dùng Private Cloud Compute của Apple. Bạn có thể tắt gợi ý của Apple Intelligence trong Cài đặt."
+            "value" : "Không có gì được dùng để huấn luyện AI. Gợi ý văn bản thay thế, tiêu đề trang chiếu và ngôn ngữ đơn giản đến từ mô hình trên thiết bị của Apple Intelligence nếu máy Mac có, nếu không thì từ quy tắc của ứng dụng cùng framework Vision và Natural Language của Apple. Tất cả đều chạy trên máy Mac này. Ứng dụng không bao giờ dùng Private Cloud Compute của Apple. Gợi ý của Apple Intelligence sẽ tắt trừ khi bạn bật trong Cài đặt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不会使用任何内容训练 AI。替代文本、幻灯片标题和浅显语言的建议来自 Apple 智能的设备端模型（如果你的 Mac 支持），否则来自 App 自身的规则以及 Apple 的 Vision 和 Natural Language 框架。这些都在这台 Mac 上运行。App 从不使用 Apple 的私有云计算。你可以在设置中关闭 Apple 智能建议。"
+            "value" : "不会使用任何内容训练 AI。替代文本、幻灯片标题和浅显语言的建议来自 Apple 智能的设备端模型（如果你的 Mac 支持），否则来自 App 自身的规则以及 Apple 的 Vision 和 Natural Language 框架。这些都在这台 Mac 上运行。App 从不使用 Apple 的私有云计算。Apple 智能建议默认关闭，除非你在设置中打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不會使用任何內容訓練 AI。替代文字、投影片標題和淺白語言的建議來自 Apple Intelligence 的裝置端模型（如果你的 Mac 支援），否則來自 App 本身的規則以及 Apple 的 Vision 和 Natural Language 框架。這些全都在這台 Mac 上執行。App 從不使用 Apple 的私密雲端運算。你可以在設定中關閉 Apple Intelligence 建議。"
+            "value" : "不會使用任何內容訓練 AI。替代文字、投影片標題和淺白語言的建議來自 Apple Intelligence 的裝置端模型（如果你的 Mac 支援），否則來自 App 本身的規則以及 Apple 的 Vision 和 Natural Language 框架。這些全都在這台 Mac 上執行。App 從不使用 Apple 的私密雲端運算。Apple Intelligence 建議預設為關閉，除非你在設定中開啟。"
           }
         }
       }

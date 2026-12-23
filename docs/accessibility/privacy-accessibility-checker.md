@@ -9,7 +9,7 @@ For presentations with confidential research, student information or internal bu
 ## Check your data-handling boundaries
 - Work on the file in an approved location and make a separate working copy; a synced folder may itself send files to a cloud storage provider.
 - Check whether your employer or university permits the application, local conversion and any network connections.
-- In EverySlide, alt text and title suggestions from Apple Intelligence are on by default on Macs that support it. They use only the on-device model. Turn them off in Settings if your organisation requires that.
+- In EverySlide, leave optional Apple Intelligence features disabled if your organisation requires that. Its optional language model is on-device where supported.
 - Apple Writing Tools are separate and off by default in EverySlide. If enabled, selected text may be processed by Apple's cloud or ChatGPT depending on system configuration. Do not use them for sensitive material unless approved.
 - Avoid placing confidential screenshots, sample slides or reports in public GitHub issues or support forms.
 
