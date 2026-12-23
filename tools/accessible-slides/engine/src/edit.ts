@@ -87,6 +87,26 @@ export function setLineSpacing(pPr: Element, percent: number): void {
   insertOrdered(pPr, lnSpc, PPR_ORDER);
 }
 
+/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+export const BULLET_INDENT = 342900;
+
+/**
+ * Gives a paragraph a real bullet of its own, in place of any other bullet
+ * settings (a second choice of either kind would make the file invalid).
+ * Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+ * the bullet against the first letter, so an indent with no room is replaced.
+ */
+export function setBullet(pPr: Element): void {
+  const doc = pPr.ownerDocument!;
+  for (const old of kids(pPr, NS.a)) if (['buNone', 'buAutoNum', 'buChar', 'buBlip', 'buFontTx'].includes(old.localName ?? '')) remove(old);
+  const margin = Number(pPr.getAttribute('marL') ?? 0);
+  const left = margin > 0 ? margin : BULLET_INDENT;
+  if (left !== margin) pPr.setAttribute('marL', String(left));
+  if (!(Number(pPr.getAttribute('indent') ?? 0) < 0)) pPr.setAttribute('indent', String(-Math.min(left, BULLET_INDENT)));
+  if (!kid(pPr, NS.a, 'buFont')) insertOrdered(pPr, make(doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
+  insertOrdered(pPr, make(doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
+}
+
 /** Replaces the slide, layout or master background with a solid colour. */
 export function setBackground(doc: Document, rgb: RGB): void {
   const cSld = kid(doc.documentElement!, NS.p, 'cSld');

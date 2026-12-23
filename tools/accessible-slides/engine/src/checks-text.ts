@@ -8,7 +8,7 @@ import { isAddedSlideNumber, paragraphText, runs, shapes, textBodies, wordCount 
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, runFont, runStyle, textBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
-import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
+import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
 import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
@@ -230,7 +230,11 @@ export function checkAlignment(ctx: Context): void {
     });
     if (!justified.length) continue;
     if (ctx.report('left-aligned', slide.number, { count: justified.length, severity: 'suggestion', detail: `${plural(justified.length, 'justified paragraph')}.` })) {
-      for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute('algn', 'l');
+      for (const { paragraph, shape } of justified) {
+        // Right-to-left text starts at the right.
+        const rtl = on(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute('rtl') || null));
+        ensureParagraphProps(paragraph).setAttribute('algn', rtl ? 'r' : 'l');
+      }
       ctx.pkg.touch(slide.path);
     }
   }
@@ -253,8 +257,9 @@ export function checkEmphasis(ctx: Context): void {
     if (ctx.report('bold-emphasis', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} in italics or underlined.` })) {
       for (const { run } of targets) {
         const rPr = kid(run, NS.a, 'rPr')!;
-        rPr.removeAttribute('i');
-        if (!kid(rPr, NS.a, 'hlinkClick')) rPr.removeAttribute('u');
+        // Switched off, not just taken away: the template may set them too.
+        if (on(rPr.getAttribute('i'))) rPr.setAttribute('i', '0');
+        if (rPr.getAttribute('u') && !kid(rPr, NS.a, 'hlinkClick')) rPr.setAttribute('u', 'none');
         rPr.setAttribute('b', '1');
       }
       ctx.pkg.touch(slide.path);
@@ -391,7 +396,7 @@ export function checkTypedBullets(ctx: Context): void {
   for (const slide of ctx.slides()) {
     const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
       const pPr = kid(paragraph, NS.a, 'pPr');
-      if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum'))) return false;
+      if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip'))) return false;
       return TYPED_BULLET.test(paragraphText(paragraph));
     });
     // A line that starts with a dash or asterisk only counts as a list item
@@ -418,17 +423,11 @@ export function checkTypedBullets(ctx: Context): void {
         }
         const inherited = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
           if (kid(pPr, NS.a, 'buNone')) return 'none';
-          if (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum')) return 'bullet';
+          if (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip')) return 'bullet';
           return null;
         });
         if (inherited === 'bullet') continue; // the placeholder already shows bullets
-        const pPr = ensureParagraphProps(paragraph);
-        const none = kid(pPr, NS.a, 'buNone');
-        if (none) remove(none);
-        if (!pPr.getAttribute('marL')) pPr.setAttribute('marL', '342900');
-        if (!pPr.getAttribute('indent')) pPr.setAttribute('indent', '-342900');
-        if (!kid(pPr, NS.a, 'buFont')) insertOrdered(pPr, make(slide.doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
-        insertOrdered(pPr, make(slide.doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
+        setBullet(ensureParagraphProps(paragraph));
       }
       ctx.pkg.touch(slide.path);
     }

@@ -10532,6 +10532,30 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
 		insertOrdered(pPr, lnSpc, PPR_ORDER);
 	}
+	/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+	var BULLET_INDENT = 342900;
+	/**
+	* Gives a paragraph a real bullet of its own, in place of any other bullet
+	* settings (a second choice of either kind would make the file invalid).
+	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+	* the bullet against the first letter, so an indent with no room is replaced.
+	*/
+	function setBullet(pPr) {
+		const doc = pPr.ownerDocument;
+		for (const old of kids(pPr, NS.a)) if ([
+			"buNone",
+			"buAutoNum",
+			"buChar",
+			"buBlip",
+			"buFontTx"
+		].includes(old.localName ?? "")) remove(old);
+		const margin = Number(pPr.getAttribute("marL") ?? 0);
+		const left = margin > 0 ? margin : BULLET_INDENT;
+		if (left !== margin) pPr.setAttribute("marL", String(left));
+		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+	}
 	/** Replaces the slide, layout or master background with a solid colour. */
 	function setBackground(doc, rgb) {
 		const cSld = kid(doc.documentElement, NS.p, "cSld");
@@ -10933,6 +10957,76 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
 		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
 	}
+	// engine/src/animations.ts
+	/**
+	* Removes a time node, then any list it leaves empty, working up the tree.
+	* If the whole animation timing ends up empty, it is removed.
+	*/
+	function removeTimeNode(node) {
+		let current = node;
+		for (;;) {
+			const list = current.parentNode;
+			remove(current);
+			if (!list || kids(list).length > 0) return;
+			if (list.localName === "tnLst") {
+				const timing = list.parentNode;
+				if (timing?.localName === "timing") remove(timing);
+				return;
+			}
+			const cTn = list.parentNode;
+			const owner = cTn?.parentNode;
+			if (!cTn || !owner || owner.localName === "timing") {
+				remove(list);
+				return;
+			}
+			current = owner;
+		}
+	}
+	/** True when the timing animates single paragraphs of the shape. */
+	function animatesParagraphs(timing, shapeId) {
+		return !!timing && targets(timing, shapeId).some((t) => path(t, NS.p, "txEl", "pRg"));
+	}
+	var targets = (timing, shapeId) => desc(timing, NS.p, "spTgt").filter((t) => t.getAttribute("spid") === String(shapeId));
+	/** The whole effect (one entry in PowerPoint's Animation pane) a target belongs to, else its one behaviour. */
+	function effectOf(target) {
+		let behaviour = null;
+		for (let node = target.parentNode; node && node.localName !== "timing"; node = node.parentNode) {
+			if (!behaviour && node.parentNode?.localName === "childTnLst") behaviour = node;
+			if (node.localName === "par" && /^(click|with|after)Effect$/.test(kid(node, NS.p, "cTn")?.getAttribute("nodeType") ?? "")) return node;
+		}
+		return behaviour;
+	}
+	/**
+	* Updates the animations of a shape's paragraphs. `now` gives, for each old
+	* position, the positions its text is at now: none when it has gone from this
+	* slide, several when it became several paragraphs. Effects left with no
+	* paragraph are removed, so no click does nothing. Returns false when no
+	* animation is left at all.
+	*/
+	function moveParagraphAnimations(timing, shapeId, now) {
+		for (const target of targets(timing, shapeId)) {
+			const range = path(target, NS.p, "txEl", "pRg");
+			if (!range) continue;
+			const start = Number(range.getAttribute("st") ?? 0);
+			const end = Number(range.getAttribute("end") ?? start);
+			const places = now.slice(start, end + 1).flat();
+			if (places.length) {
+				range.setAttribute("st", String(Math.min(...places)));
+				range.setAttribute("end", String(Math.max(...places)));
+				continue;
+			}
+			const effect = effectOf(target);
+			if (effect?.parentNode) removeTimeNode(effect);
+		}
+		if (!targets(timing, shapeId).length) {
+			const builds = kid(timing, NS.p, "bldLst");
+			if (builds) {
+				for (const build of kids(builds)) if (build.getAttribute("spid") === String(shapeId)) remove(build);
+				if (!kids(builds).length) remove(builds);
+			}
+		}
+		return kids(kid(timing, NS.p, "tnLst") ?? timing).length > 0;
+	}
 	// engine/src/split.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
@@ -11021,11 +11115,85 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function applyFirstPage(plan) {
 		const body = path(plan.shape.el, NS.p, "txBody");
 		if (!body) return;
+		const timing = kid(plan.slide.doc.documentElement, NS.p, "timing");
+		if (animatesParagraphs(timing, plan.shape.id)) {
+			const before = kids(body, NS.a, "p");
+			plan.timings = plan.pages.map((page) => {
+				const copy = timing.cloneNode(true);
+				const now = before.map((p) => page.includes(p) ? [page.indexOf(p)] : []);
+				return moveParagraphAnimations(copy, plan.shape.id, now) ? copy : null;
+			});
+			setTiming(plan.slide.doc, plan.timings[0]);
+		}
 		const keep = new Set(plan.pages[0]);
 		for (const paragraph of kids(body, NS.a, "p")) if (!keep.has(paragraph)) remove(paragraph);
 		if (plan.heights[0] > plan.box.cy) setShapeBox(plan.shape, {
 			...plan.box,
 			cy: plan.heights[0]
+		});
+	}
+	/** Replaces a slide's animations. */
+	function setTiming(doc, timing) {
+		const root = doc.documentElement;
+		const old = kid(root, NS.p, "timing");
+		if (old) remove(old);
+		if (timing) root.insertBefore(doc.importNode(timing, true), kid(root, NS.p, "extLst"));
+	}
+	/** How a paragraph is numbered (its own setting or an inherited one), or null when it is not. */
+	function autoNumber(shape, slide, presentation, paragraph) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		for (const el of [pPr, ...levelChain(shape, slide, presentation, level(paragraph)).map((s) => s.el)]) {
+			const kind = el && kids(el, NS.a).find((k) => [
+				"buNone",
+				"buAutoNum",
+				"buChar",
+				"buBlip"
+			].includes(k.localName ?? ""));
+			if (kind) return kind.localName === "buAutoNum" ? kind : null;
+		}
+		return null;
+	}
+	/**
+	* PowerPoint numbers each text box from the start, so a numbered list that
+	* continues on a new slide is told which number to carry on from. Every point
+	* of the list gets the same start, as PowerPoint itself writes it. `pages`
+	* holds the paragraphs as they were; `copies` the same paragraphs of `page`
+	* on the new slide.
+	*/
+	function continueNumbers(plan, page, copies, presentation) {
+		const lists = /* @__PURE__ */ new Map();
+		const first = plan.pages.slice(0, page).reduce((n, p) => n + p.length, 0);
+		plan.pages.slice(0, page + 1).flat().forEach((paragraph, index) => {
+			var _list;
+			if (!hasText(paragraph)) return;
+			const lvl = level(paragraph);
+			for (const deeper of [...lists.keys()]) if (deeper > lvl) lists.delete(deeper);
+			const auto = autoNumber(plan.shape, plan.slide, presentation, paragraph);
+			if (!auto) {
+				lists.delete(lvl);
+				return;
+			}
+			const startAt = Number(auto.getAttribute("startAt") ?? 1);
+			const kind = `${auto.getAttribute("type")} ${startAt}`;
+			let list = lists.get(lvl);
+			if (list?.kind !== kind) {
+				list = {
+					kind,
+					count: 0,
+					startAt,
+					from: null
+				};
+				lists.set(lvl, list);
+			}
+			const number = list.startAt + list.count++;
+			const copy = copies[index - first];
+			if (index < first || !copy) return;
+			(_list = list).from ?? (_list.from = number);
+			if (list.from === startAt) return;
+			const pPr = ensureParagraphProps(copy);
+			let own = kid(pPr, NS.a, "buAutoNum");
+			if (!own) own = insertOrdered(pPr, copy.ownerDocument.importNode(auto, true), PPR_ORDER);
+			own.setAttribute("startAt", String(list.from));
 		});
 	}
 	/** Index of a shape among all shapes of its slide, to find it again in a copy. */
@@ -11059,7 +11227,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const body = shape ? path(shape.el, NS.p, "txBody") : null;
 				if (!shape || !body) break;
 				for (const paragraph of kids(body, NS.a, "p")) remove(paragraph);
-				for (const paragraph of plan.pages[page]) body.appendChild(doc.importNode(paragraph, true));
+				const moved = plan.pages[page].map((paragraph) => body.appendChild(doc.importNode(paragraph, true)));
+				continueNumbers(plan, page, moved, presDoc);
+				if (plan.timings) setTiming(doc, plan.timings[page]);
 				setShapeBox(shape, {
 					...plan.box,
 					cy: Math.max(plan.box.cy, plan.heights[page])
@@ -11463,30 +11633,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { fill, rgb } of bright) fill.parentNode.replaceChild(solidFill(slide.doc, softened(rgb)), fill);
 			if (brightBackground && bg.kind === "solid") setBackground(slide.doc, softened(bg.rgb));
 			ctx.pkg.touch(slide.path);
-		}
-	}
-	/**
-	* Removes a time node, then any list it leaves empty, working up the tree.
-	* If the whole animation timing ends up empty, it is removed.
-	*/
-	function removeTimeNode(node) {
-		let current = node;
-		for (;;) {
-			const list = current.parentNode;
-			remove(current);
-			if (!list || kids(list).length > 0) return;
-			if (list.localName === "tnLst") {
-				const timing = list.parentNode;
-				if (timing?.localName === "timing") remove(timing);
-				return;
-			}
-			const cTn = list.parentNode;
-			const owner = cTn?.parentNode;
-			if (!cTn || !owner || owner.localName === "timing") {
-				remove(list);
-				return;
-			}
-			current = owner;
 		}
 	}
 	/** Number of videos or sounds that start playing without a click. */
@@ -12627,7 +12773,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "suggestion",
 				detail: `${plural(justified.length, "justified paragraph")}.`
 			})) {
-				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
+				for (const { paragraph, shape } of justified) {
+					const rtl = on(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("rtl") || null));
+					ensureParagraphProps(paragraph).setAttribute("algn", rtl ? "r" : "l");
+				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12650,8 +12799,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) {
 				for (const { run } of targets) {
 					const rPr = kid(run, NS.a, "rPr");
-					rPr.removeAttribute("i");
-					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
+					if (on(rPr.getAttribute("i"))) rPr.setAttribute("i", "0");
+					if (rPr.getAttribute("u") && !kid(rPr, NS.a, "hlinkClick")) rPr.setAttribute("u", "none");
 					rPr.setAttribute("b", "1");
 				}
 				ctx.pkg.touch(slide.path);
@@ -12772,7 +12921,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.slides()) {
 			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
 				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
+				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"))) return false;
 				return TYPED_BULLET.test(paragraphText(paragraph));
 			});
 			const dashes = /* @__PURE__ */ new Map();
@@ -12797,16 +12946,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					}
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
-						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
+						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip")) return "bullet";
 						return null;
 					}) === "bullet") continue;
-					const pPr = ensureParagraphProps(paragraph);
-					const none = kid(pPr, NS.a, "buNone");
-					if (none) remove(none);
-					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
-					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
-					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+					setBullet(ensureParagraphProps(paragraph));
 				}
 				ctx.pkg.touch(slide.path);
 			}
@@ -13476,7 +13619,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			let stop = i + 1 < starts.length ? starts[i + 1] : text.length;
 			while (stop > start && /\s/u.test(text[stop - 1])) stop--;
 			return [start, stop];
-		}).filter(([a, b]) => b > a && /\p{L}/u.test(text.slice(a, b)));
+		}).reduce((out, [a, b]) => {
+			if (b <= a) return out;
+			const previous = out[out.length - 1];
+			const words = (from, to) => /\p{L}/u.test(text.slice(from, to));
+			if (previous && (!words(a, b) || !words(...previous))) previous[1] = b;
+			else out.push([a, b]);
+			return out;
+		}, []);
 	}
 	/** Paragraphs with only plain runs, no bullet or number of their own and three or more sentences. */
 	function candidateParagraphs(ctx, slide, shape, body) {
@@ -13503,7 +13653,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	var BULLET_INDENT = 342900;
 	/** New paragraphs, one per sentence, with the original formatting and a bullet each. */
 	function splitParagraph(ctx, slide, shape, paragraph, ranges) {
 		const doc = paragraph.ownerDocument;
@@ -13529,15 +13678,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return ranges.map(([start, end]) => {
 			const p = make(doc, NS.a, "a:p");
 			if (pPr) p.appendChild(pPr.cloneNode(true));
-			if (!inheritsBullet) {
-				const props = ensureParagraphProps(p);
-				const none = kid(props, NS.a, "buNone");
-				if (none) remove(none);
-				if (!props.getAttribute("marL")) props.setAttribute("marL", String(BULLET_INDENT));
-				if (!props.getAttribute("indent")) props.setAttribute("indent", String(-342900));
-				if (!kid(props, NS.a, "buFont")) insertOrdered(props, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-				insertOrdered(props, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
-			}
+			if (!inheritsBullet) setBullet(ensureParagraphProps(p));
 			for (const { run, start: rs, end: re } of offsets) {
 				const a = Math.max(start, rs);
 				const b = Math.min(end, re);
@@ -13550,6 +13691,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (endPr) p.appendChild(endPr.cloneNode(true));
 			return p;
 		});
+	}
+	/** For each paragraph as it was, where its text is now that some became several bullet points. */
+	function positionsNow(body, changes) {
+		const out = [];
+		kids(body, NS.a, "p").forEach((p, index) => {
+			const parts = changes.find((c) => c.parts.includes(p))?.parts;
+			if (parts && parts[0] !== p) out[out.length - 1].push(index);
+			else out.push([index]);
+		});
+		return out;
 	}
 	var overlaps = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 	/**
@@ -13661,7 +13812,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				}
 				if (!ctx.enabled("paragraph-bullets")) continue;
 			} else {
-				for (const { shape, box, grown } of applied) if (grown.cy > box.cy) setShapeBox(shape, grown);
+				for (const { shape, body, changes, box, grown } of applied) {
+					if (grown.cy > box.cy) setShapeBox(shape, grown);
+					const timing = kid(slide.doc.documentElement, NS.p, "timing");
+					if (animatesParagraphs(timing, shape.id)) moveParagraphAnimations(timing, shape.id, positionsNow(body, changes));
+				}
 				if (applied.length) ctx.pkg.touch(slide.path);
 			}
 			if (left.length && ctx.enabled("paragraph-bullets")) {
