@@ -98,7 +98,7 @@ struct ImportToExportUITests {
         // Export: the folder comes from the test, not the folder picker.
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
 
-        let heading = app.staticTexts["saved-heading"].firstMatch
+        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
         #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
         let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
@@ -133,7 +133,7 @@ struct ImportToExportUITests {
         #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
         save.click()
 
-        let heading = app.staticTexts["saved-heading"].firstMatch
+        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
         #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
         // No report unless the person asks for one.
