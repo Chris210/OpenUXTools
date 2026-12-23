@@ -282,6 +282,9 @@ export function lineHeight(font: string | null | undefined): number {
   return (font && LINE_HEIGHT[font.trim().toLowerCase()]) || 1.2;
 }
 
+/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
+const FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
+
 /** Room each paragraph takes besides its lines: its indent and the space before and after it. */
 export interface ParagraphRoom {
   indent: number; // EMU taken from the left of every line (marL)
@@ -320,8 +323,9 @@ export function estimateText(
     const usable = Math.max(1, width - lIns - rIns - room.indent);
     const runs = kids(paragraph, NS.a).filter((k) => k.localName === 'r' || k.localName === 'fld');
     const sizes = runs.map((r) => sizeOf(r, paragraph));
-    const endSize = Number(kid(paragraph, NS.a, 'endParaRPr')?.getAttribute('sz') ?? 0) / 100;
-    const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
+    // The mark at the end only sets the height of a paragraph with no text;
+    // without one, that takes the size the text box gives its text.
+    const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, 'endParaRPr') ?? paragraph, paragraph);
     // A line break (a:br, Shift+Return) starts a new line within the
     // paragraph, so each stretch between breaks wraps on its own. Each
     // stretch is a list of words with their widths; spaces end words.
@@ -333,14 +337,15 @@ export function estimateText(
         const t = textOf(kid(child, NS.a, 't'));
         const rPr = kid(child, NS.a, 'rPr');
         const bold = rPr?.getAttribute('b') === '1' || rPr?.getAttribute('b') === 'true';
-        const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i]! * EMU_PER_POINT;
+        const em = sizes[i]! * EMU_PER_POINT;
+        const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
         const stretch = stretches[stretches.length - 1]!;
         for (const ch of t) {
           if (ch === ' ' || ch === '\t') {
             stretch.spaces[stretch.spaces.length - 1]! += glyph;
             if (stretch.words[stretch.words.length - 1]! > 0) { stretch.words.push(0); stretch.spaces.push(0); }
           } else {
-            stretch.words[stretch.words.length - 1]! += glyph;
+            stretch.words[stretch.words.length - 1]! += FULL_WIDTH.test(ch) ? em : glyph;
           }
         }
         i++;
