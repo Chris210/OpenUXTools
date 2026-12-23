@@ -53,7 +53,7 @@ Evidence-informed resources for educators, designers and presentation authors, f
 - [EverySlide WCAG 2.2 coverage matrix: checks, fixes and manual review](wcag-coverage-matrix.md) — A transparent mapping of EverySlide's 13 selected WCAG checks to supported actions and remaining author responsibilities.
 - [A reproducible presentation accessibility checker benchmark](accessibility-checker-benchmark.md) — Use a common test deck and transparent scoring method to evaluate PowerPoint accessibility tools without invented results.
 - [Presentation accessibility research and evidence library](presentation-accessibility-research.md) — A reading list that separates accessibility standards, design guidance, empirical studies and EverySlide's configurable heuristics.
-- [Before-and-after PowerPoint accessibility examples](before-after-slide-accessibility.md) — Original illustrative slide transformations for contrast, chart labels, alt text, reading order and instructions.
+- [Before-and-after PowerPoint accessibility examples](before-after-slide-accessibility.md) — Two real lecture slides before and after EverySlide, plus illustrative examples for contrast, chart labels, alt text, reading order and instructions.
 - [How to build a reusable accessible PowerPoint template](accessible-powerpoint-template.md) — A slide-master specification for readable titles, content, comparison and chart layouts, with a repeatable template acceptance test.
 - [WCAG 2.2 presentation accessibility checklist](wcag-presentation-checklist.md) — A practical printable checklist for reviewing presentation accessibility.
 

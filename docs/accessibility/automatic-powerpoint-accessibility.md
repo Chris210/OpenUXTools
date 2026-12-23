@@ -13,6 +13,10 @@ Some accessibility problems in PowerPoint can be corrected automatically, partic
 4. Export a new presentation and, if helpful, enable the optional HTML report to keep track of remaining work.
 5. Open the new file in your intended viewer. Check clipping, diagrams, fonts, actual reading sequence and media.
 
+![EverySlide on a Mac at step 3 of 4, Preview changes. Slide 1 of 63 is shown before and after, above a list of suggestions headed Needs your review.](https://everyslide.co.uk/screenshots/case-study/app-preview.webp)
+
+*Review Each Change shows every slide before and after, with suggestions to check underneath.*
+
 ## What an automatic fix looks like
 | Example problem | Possible supported correction | Human review |
 | --- | --- | --- |

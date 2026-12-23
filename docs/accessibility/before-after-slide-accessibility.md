@@ -1,10 +1,42 @@
 # Before-and-after PowerPoint accessibility examples
 
-Original illustrative slide transformations for contrast, chart labels, alt text, reading order and instructions.
+Two real lecture slides before and after EverySlide, plus illustrative examples for contrast, chart labels, alt text, reading order and instructions.
 
 Open UX Tools · Published 21 December 2026
 
-The best way to understand accessibility improvements is to compare the same information before and after a specific change. These examples are illustrative design scenarios, not screenshots of EverySlide or verified automatic application output.
+The best way to understand accessibility improvements is to compare the same information before and after a specific change. The first two examples are real slides from a 63-slide lecture, captured in the EverySlide preview. The examples after them are illustrative design scenarios, not EverySlide output.
+
+## Real example: easier text
+
+EverySlide changed the font, widened the line spacing and softened the background. It did not change the words.
+
+**Before**
+
+![Original slide titled 4. Design Trends, with four bullet points in a thin grey font on a white background.](https://everyslide.co.uk/screenshots/case-study/slide-55-before.webp)
+
+**After**
+
+![The same slide after EverySlide. The words are unchanged. The letters are heavier, the lines are further apart and the background is soft off-white.](https://everyslide.co.uk/screenshots/case-study/slide-55-after.webp)
+
+*One lecture slide in the EverySlide preview, before and after.*
+
+## Real example: one crowded slide becomes two
+
+With wider line spacing, the text no longer fitted. EverySlide moved the second topic to a new slide with its own title. The italic quotation became bold.
+
+**Before**
+
+![Original slide titled Plugins. Two topics, Adobe Flash and HTML 5, fill the slide in a thin font, with a quotation in italics.](https://everyslide.co.uk/screenshots/case-study/slide-42-before.webp)
+
+**After, part 1**
+
+![New slide titled Plugins, with only the Adobe Flash topic. The quotation is now bold, not italic.](https://everyslide.co.uk/screenshots/case-study/slide-42-after-part-1.webp)
+
+**After, part 2**
+
+![New slide titled Plugins (continued), with only the HTML 5 topic.](https://everyslide.co.uk/screenshots/case-study/slide-42-after-part-2.webp)
+
+*One lecture slide in the EverySlide preview. Check that a split still suits how you teach the topic.*
 
 ## Contrast
 | Before | After |

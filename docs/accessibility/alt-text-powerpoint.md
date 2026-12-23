@@ -23,6 +23,16 @@ In PowerPoint, select an object and use its alt-text editing action (the availab
 
 EverySlide flags supported images lacking descriptions and may suggest alt text using on-device facilities. Suggested descriptions can be incomplete or wrong. Correct them against the original image and mark review complete only after checking. If an image communicates something essential, never treat the mere presence of text as a pass.
 
+## Example: a suggestion that needs editing
+
+This is a real suggestion from EverySlide for a photograph on a lecture’s title slide. It names things in the picture, but it reads badly and does not say why the picture is there.
+
+![Needs your review list. The suggestion for slide 1 reads: Image that may show aircraft, balloon hotair and machine. It can be edited, marked as decorative or marked as checked.](https://everyslide.co.uk/screenshots/case-study/review-suggestions.webp)
+
+*A suggested description, marked “Needs your review”.*
+
+If the photograph matters to the talk, a better description is: “Hot air balloons flying above rock formations at sunset.” If it only decorates the slide, mark it as decorative instead.
+
 ## Sources and further reading
 
 - [W3C WAI: Images tutorial](https://www.w3.org/WAI/tutorials/images/)
