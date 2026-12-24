@@ -61,6 +61,21 @@ enum OfficeConverter {
         }
     }
 
+    /// Saves the HTML accessibility report as a tagged PDF in `folder`.
+    /// LibreOffice has to open the page as a Writer document: opened as a web
+    /// page, which is its default, it loses the main heading and the PDF does
+    /// not pass PDF/UA (checked with veraPDF, December 2026).
+    static func reportPDF(from html: String, named name: String, in folder: URL) async throws -> URL {
+        let page = folder.appendingPathComponent(name).appendingPathExtension("html")
+        do {
+            try Data(html.utf8).write(to: page)
+            let options = #"{"UseTaggedPDF":{"type":"boolean","value":"true"},"PDFUACompliance":{"type":"boolean","value":"true"},"ExportBookmarks":{"type":"boolean","value":"true"}}"#
+            return try await run(page, filter: "pdf:writer_pdf_Export:\(options)", inputFilter: "HTML (StarWriter)", fileExtension: "pdf", into: folder)
+        } catch {
+            throw ConversionError(message: String(localized: "LibreOffice could not make the PDF report. Choose the HTML or CSV report instead."))
+        }
+    }
+
     /// Turns an old PowerPoint file (.ppt), an OpenDocument presentation
     /// (.odp) or a WPS Presentation file (.dps, .dpt; LibreOffice reads these
     /// with its PowerPoint 97 filter, ignoring WPS-only extras) into a .pptx copy in a private temporary folder. The original

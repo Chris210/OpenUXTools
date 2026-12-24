@@ -8925,6 +8925,12 @@ var AccessibleSlidesEngine = (function(exports) {
 				"imageKeys",
 				/* @__PURE__ */ new Map()
 			);
+			_defineProperty(
+				this,
+				/** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
+				"readingKeys",
+				/* @__PURE__ */ new Map()
+			);
 			this.pkg = pkg;
 			this.mode = mode;
 			this.options = {
@@ -8951,7 +8957,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		* Records a finding and says whether the caller should change the file.
 		* `reviewed` overrides the default review state for checks whose changes
 		* need a person to confirm them. `changes` is how many of the things found
-		* the caller will change, when that is not all of them.
+		* the caller will change, when that is not all of them. `chosen` marks what
+		* a person asked for themselves, which is done even if the check is off.
 		*/
 		report(checkId, slide, finding) {
 			const id = `${checkId}:${slide}`;
@@ -8960,7 +8967,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			let status;
 			let fix = false;
 			if (this.mode === "analyse") status = "found";
-			else if (!this.enabled(checkId)) status = "off";
+			else if (!finding.chosen && !this.enabled(checkId)) status = "off";
 			else if (this.options.excluded?.includes(id)) status = "excluded";
 			else if (!canFix) status = "flag";
 			else {
@@ -9559,10 +9566,69 @@ var AccessibleSlidesEngine = (function(exports) {
 	var PDF_NOTE = `<div class="note" role="note">
 <p><strong>Converted from a PDF.</strong> This copy was made from a PDF, which LibreOffice turned into slides. A PDF has lost the slide titles, reading order and structure of the original presentation, so text may be split into separate boxes, the reading order may be wrong and the layout may have changed. Check every slide carefully. If you can get the original PowerPoint, Keynote or OpenDocument file, make the accessible copy from that instead.</p>
 </div>`;
+	var inCopy = (input) => input.outputSlide ?? ((slide) => slide + (input.slidesAddedAtStart ?? 0));
+	var RESULTS = {
+		found: "Not fixed",
+		fixed: "Fixed",
+		"needs-review": "Needs review",
+		flag: "Not fixed",
+		excluded: "Undone",
+		off: "Check turned off"
+	};
+	/**
+	* One cell. Slide text can start with a character that makes a spreadsheet
+	* run it as a formula, so those cells start with a tab, as OWASP advises:
+	* https://owasp.org/www-community/attacks/CSV_Injection
+	*/
+	function cell(value) {
+		const text = String(value);
+		return `"${(/^[=+\-@\t\r]/.test(text) ? `\t${text}` : text).replaceAll("\"", "\"\"")}"`;
+	}
+	/** The report's findings as a spreadsheet, one row each. The mark at the start makes Excel read it as UTF-8. */
+	function buildCsv(input) {
+		const at = inCopy(input);
+		const row = (id, slide, result, found, changed, detail) => {
+			const { title, reference } = CHECK_BY_ID[id];
+			const [, guideline, level] = /^(.*?)(?: · (A{1,3}))?$/.exec(reference);
+			return [
+				input.fileName,
+				input.outputName,
+				input.date,
+				slide || "Whole deck",
+				slide ? at(slide) : "Whole deck",
+				title,
+				guideline,
+				level ?? "",
+				result,
+				found,
+				changed,
+				detail
+			];
+		};
+		const off = CHECKS.filter((c) => !input.enabled(c.id) && !input.items.some((i) => i.checkId === c.id));
+		return `\uFEFF${[
+			[
+				"File",
+				"Copy",
+				"Date",
+				"Slide in original",
+				"Slide in copy",
+				"Check",
+				"Guideline",
+				"Level",
+				"Result",
+				"Found",
+				"Changed",
+				"Details"
+			],
+			...[...input.items].sort((a, b) => a.slide - b.slide).map((i) => row(i.checkId, i.slide, RESULTS[i.status], i.count, i.changed, i.detail)),
+			...off.map((c) => row(c.id, 0, RESULTS.off, 0, 0, ""))
+		].map((cells) => cells.map(cell).join(",")).join("\r\n")}\r\n`;
+	}
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
-		const at = input.outputSlide ?? ((slide) => slide + offset);
+		const at = inCopy(input);
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
 		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
@@ -9578,7 +9644,8 @@ var AccessibleSlidesEngine = (function(exports) {
 <style>
   :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif; letter-spacing: 0.012em; }
+  body, h1, h2 { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 1.125rem; line-height: 1.6; letter-spacing: 0.012em; }
   main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
   h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 0.5rem; }
   h2 { font-size: 1.375rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
@@ -9589,7 +9656,7 @@ var AccessibleSlidesEngine = (function(exports) {
   a { color: inherit; text-underline-offset: 0.2em; }
 </style>
 </head>
-<body>
+<body lang="en-GB">
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape$2(input.outputName)}, made from ${escape$2(input.fileName)} on ${escape$2(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
@@ -10708,6 +10775,158 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		r.appendChild(t);
 		p.appendChild(r);
 		txBody.appendChild(p);
+	}
+	// engine/src/reading.ts
+	/** The objects directly on a slide, in file order, which is the reading order. */
+	function topLevel(doc) {
+		const tree = spTree(doc);
+		return tree ? kids(tree).filter((k) => ![
+			"nvGrpSpPr",
+			"grpSpPr",
+			"extLst"
+		].includes(k.localName ?? "")) : [];
+	}
+	/** The shape itself: PowerPoint wraps newer kinds in mc:AlternateContent. */
+	function unwrapped(el) {
+		if (el.localName !== "AlternateContent") return el;
+		const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+		return (choice && kids(choice)[0]) ?? el;
+	}
+	/**
+	* Each object's key is its shape id, or `id.2` and so on where an id is
+	* repeated. Keys are given out once and kept with the object, so they stay
+	* the same after the objects are moved.
+	*/
+	function readingKeys(ctx, slide) {
+		const keys = ctx.readingKeys;
+		const objects = topLevel(slide.doc);
+		const used = new Set(objects.map((el) => keys.get(el)));
+		for (const el of objects) {
+			if (keys.has(el)) continue;
+			const id = String(shapeInfo(unwrapped(el)).id);
+			let key = id;
+			for (let n = 2; used.has(key); n++) key = `${id}.${n}`;
+			used.add(key);
+			keys.set(el, key);
+		}
+		return keys;
+	}
+	function kindOf(shape) {
+		const { el } = shape;
+		if (shape.role === "title") return "title";
+		if (shape.role === "footer") return "footer";
+		if (el.localName === "grpSp") return "group";
+		if (el.localName === "pic") {
+			if (desc(el, NS.a, "videoFile").length) return "video";
+			return desc(el, NS.a, "audioFile").length || desc(el, NS.a, "wavAudioFile").length ? "audio" : "picture";
+		}
+		if (el.localName === "graphicFrame") {
+			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
+			if (uri.endsWith("/table")) return "table";
+			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
+			return uri.endsWith("/diagram") ? "diagram" : "object";
+		}
+		if (el.localName === "sp") return kid(el, NS.p, "txBody") ? "text" : "shape";
+		return el.localName === "cxnSp" ? "shape" : "object";
+	}
+	var lines = (body) => body ? kids(body, NS.a, "p").map((p) => paragraphText(p).trim()).filter(Boolean).join("\n") : "";
+	/** What one object says. Null when there is nothing to read, such as a plain line or an empty box. */
+	function read(wrapper) {
+		const el = unwrapped(wrapper);
+		const shape = shapeInfo(el);
+		if (["1", "true"].includes(shape.cNvPr?.getAttribute("hidden") ?? "")) return null;
+		let kind = kindOf(shape);
+		const about = (shape.cNvPr?.getAttribute("descr") ?? "").trim();
+		if (shape.cNvPr && isDecorative(shape.cNvPr)) return {
+			kind,
+			name: shape.name,
+			text: "",
+			missing: false,
+			skipped: true
+		};
+		let text = about;
+		let missing = false;
+		if (kind === "group") {
+			const inside = kids(el).map((child) => /^(nvGrpSpPr|grpSpPr|extLst)$/.test(child.localName) ? null : read(child)).filter((item) => item && !item.skipped);
+			text = [about, ...inside.map((item) => item.text)].filter(Boolean).join("\n");
+			missing = !about && inside.some((item) => item.missing);
+		} else if (kind === "table") text = [about, ...desc(el, NS.a, "tr").map((row) => kids(row, NS.a, "tc").map((cell) => lines(kid(cell, NS.a, "txBody")).replaceAll("\n", " ")).filter(Boolean).join(", "))].filter(Boolean).join("\n");
+		else if (el.localName === "sp") {
+			const words = lines(path(el, NS.p, "txBody"));
+			if (words) text = words;
+			else if (about) kind = "shape";
+		} else missing = !about && kind !== "shape";
+		return text || missing ? {
+			kind,
+			name: shape.name,
+			text,
+			missing,
+			skipped: false
+		} : null;
+	}
+	function readingList(ctx, slide) {
+		const keys = readingKeys(ctx, slide);
+		return topLevel(slide.doc).flatMap((el) => {
+			const item = read(el);
+			return item ? [{
+				key: keys.get(el),
+				...item
+			}] : [];
+		});
+	}
+	/**
+	* Puts each slide's objects in the order a person chose in Preview. The file
+	* keeps one order for reading and for stacking, so an object with nothing to
+	* read (a panel, a background picture) stays behind everything it was behind.
+	* Objects that are read go exactly where the person put them; when two that
+	* overlap swap places, the change is listed for them to check.
+	*/
+	function applyChosenOrder(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const chosen = ctx.options.readingOrder?.[String(slide.number)];
+			if (!chosen) continue;
+			const keys = readingKeys(ctx, slide);
+			const all = topLevel(slide.doc).map((el, index) => {
+				const item = read(el);
+				const shape = shapeInfo(unwrapped(el));
+				const at = chosen.indexOf(keys.get(el));
+				return {
+					el,
+					index,
+					name: shape.name,
+					box: drawnBox(shape, slide),
+					read: !!item && !item.skipped,
+					rank: at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
+				};
+			});
+			const overlap = (a, b) => !a.box || !b.box || a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+			const waiting = all.filter((e) => e.read).sort((a, b) => a.rank - b.rank);
+			const unread = all.filter((e) => !e.read);
+			const inFront = new Map(unread.map((u) => [u, all.filter((e) => e.index > u.index && overlap(u, e)).length]));
+			const order = [];
+			while (order.length < all.length) {
+				const free = unread.filter((u) => inFront.get(u) === 0).pop();
+				const next = free ?? waiting.pop();
+				if (free) unread.splice(unread.indexOf(free), 1);
+				for (const u of unread) if (next.index > u.index && overlap(u, next)) inFront.set(u, inFront.get(u) - 1);
+				order.unshift(next);
+			}
+			if (order.every((e, i) => e.index === i)) continue;
+			const swapped = order.some((a, i) => order.slice(i + 1).some((b) => a.index > b.index && a.box && b.box && overlap(a, b)));
+			const detail = `Screen readers will read this slide in the order you chose.${swapped ? " Some objects that overlap have swapped places, so check that nothing is hidden." : ""}`;
+			if (ctx.report("reading-order", slide.number, {
+				count: 1,
+				severity: "fail",
+				chosen: true,
+				detail,
+				reviewed: !swapped || !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`)
+			})) {
+				const tree = spTree(slide.doc);
+				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
+				for (const e of order) tree.insertBefore(e.el, anchor);
+				ctx.pkg.touch(slide.path);
+			}
+		}
 	}
 	// engine/src/slidecopy.ts
 	var relsPathOf = (part) => {
@@ -12417,6 +12636,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const rowTolerance = ctx.pkg.slideHeight * .05;
 		let deck;
 		for (const slide of ctx.slides()) {
+			if (ctx.mode === "apply" && ctx.options.readingOrder?.[String(slide.number)]) continue;
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
 			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
@@ -12505,7 +12725,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				!keep ? "the content from top to bottom" : sorted.some((e, i) => e !== read[i]) ? "each column from top to bottom" : null,
 				footerMoved ? "the date, footer and slide number last" : null
 			].filter(Boolean);
-			const detail = [moved && `Screen readers will read ${parts.join(", then ")}.`, ask && "The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Set it in PowerPoint’s Reading Order pane."].filter(Boolean).join(" ");
+			const detail = [moved && `Screen readers will read ${parts.join(", then ")}.`, ask && "The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Check it under Reading order in Preview, or in PowerPoint’s Reading Order pane."].filter(Boolean).join(" ");
 			if (ctx.report("reading-order", slide.number, {
 				count: 1,
 				severity: moved ? "fail" : "review",
@@ -14315,6 +14535,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const ctx = new Context(pkg, "apply", options);
 		ctx.steps = PIPELINE.length + 3;
 		rememberImageKeys(ctx);
+		for (const slide of pkg.slides) readingKeys(ctx, slide);
 		const before = snapshotText(ctx);
 		PIPELINE.forEach((step, index) => {
 			ctx.step = index + 1;
@@ -14327,6 +14548,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const commented = keepTextOnSlide(ctx, before, plans);
 		ctx.step = PIPELINE.length + 2;
 		convertParagraphsToBullets(ctx);
+		applyChosenOrder(ctx);
 		pkg.saveAsPresentation();
 		const { added, copies } = insertContinuations(pkg, plans, ENGINE_TEXT_LANGUAGE);
 		const addedBefore = (slide) => [...added].reduce((n, [s, count]) => n + (s < slide ? count : 0), 0);
@@ -14344,7 +14566,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const addedSlides = [...reviewAdded ? ["review"] : [], ...overviewAdded ? ["overview"] : []];
 		const output = pkg.save();
 		const items = ctx.items;
-		const reportHtml = buildReport({
+		const report = {
 			fileName: names.fileName,
 			outputName: names.outputName,
 			slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
@@ -14356,13 +14578,18 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			settings: ctx.settings,
 			date: names.date,
 			convertedFrom: names.convertedFrom
-		});
+		};
 		const altDecisions = Object.values(options.altText ?? {});
 		const titleDecisions = Object.values(options.titles ?? {});
 		return {
 			bytes: output,
 			items,
-			reportHtml,
+			reportHtml: buildReport(report),
+			reportCsv: buildCsv(report),
+			reading: pkg.slides.map((slide) => [slide, ...copies.filter((c) => c.source === slide).map((c) => ({
+				...slide,
+				doc: c.doc
+			}))].map((s) => readingList(ctx, s))),
 			slidesAddedAtStart,
 			commentedSlides: commented,
 			slideMap,
@@ -14429,6 +14656,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					fileBase64: encodeBase64(result.bytes),
 					items: result.items,
 					reportHtml: result.reportHtml,
+					reportCsv: result.reportCsv,
+					reading: result.reading,
 					counts: result.counts,
 					slidesAddedAtStart: result.slidesAddedAtStart,
 					commentedSlides: result.commentedSlides,

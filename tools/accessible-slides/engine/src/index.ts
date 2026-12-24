@@ -18,8 +18,10 @@ import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
-import { buildReport } from './report.ts';
-import type { AddedSlide } from './report.ts';
+import { buildCsv, buildReport } from './report.ts';
+import type { AddedSlide, ReportInput } from './report.ts';
+import { applyChosenOrder, readingKeys, readingList } from './reading.ts';
+import type { ReadingItem } from './reading.ts';
 import { SlideCopier } from './slidecopy.ts';
 import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
 import { finalSlideOrder, insertContinuations, renumberAddedSlideNumbers, writeOutAutofit } from './split.ts';
@@ -197,6 +199,9 @@ export interface ApplyResult {
   bytes: Uint8Array;
   items: Item[];
   reportHtml: string;
+  reportCsv: string;
+  /** What is read on each original slide, in order: one list for each slide it became. */
+  reading: ReadingItem[][][];
   counts: {
     changesApplied: number;
     altTextConfirmed: number;
@@ -230,6 +235,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   // text on the slides, and bullet points.
   ctx.steps = PIPELINE.length + 3;
   rememberImageKeys(ctx);
+  for (const slide of pkg.slides) readingKeys(ctx, slide);
   const before = snapshotText(ctx);
   PIPELINE.forEach((step, index) => {
     ctx.step = index + 1;
@@ -244,6 +250,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   // measured with the final font, size and spacing.
   ctx.step = PIPELINE.length + 2;
   convertParagraphsToBullets(ctx);
+  // Last, so it can move anything the other changes added, such as a slide number.
+  applyChosenOrder(ctx);
   pkg.saveAsPresentation();
   // Slides continued onto a new slide get their copies now, after every
   // other change, so each copy matches its slide.
@@ -274,7 +282,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   const addedSlides: AddedSlide[] = [...(reviewAdded ? ['review' as const] : []), ...(overviewAdded ? ['overview' as const] : [])];
   const output = pkg.save();
   const items = ctx.items;
-  const reportHtml = buildReport({
+  const report: ReportInput = {
     fileName: names.fileName,
     outputName: names.outputName,
     slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
@@ -286,13 +294,15 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     settings: ctx.settings,
     date: names.date,
     convertedFrom: names.convertedFrom,
-  });
+  };
   const altDecisions = Object.values(options.altText ?? {});
   const titleDecisions = Object.values(options.titles ?? {});
   return {
     bytes: output,
     items,
-    reportHtml,
+    reportHtml: buildReport(report),
+    reportCsv: buildCsv(report),
+    reading: pkg.slides.map((slide) => [slide, ...copies.filter((c) => c.source === slide).map((c) => ({ ...slide, doc: c.doc }))].map((s) => readingList(ctx, s))),
     slidesAddedAtStart,
     commentedSlides: commented,
     slideMap,
@@ -347,7 +357,7 @@ export const bridge = {
   apply(base64: string, optionsJson: string, namesJson: string): string {
     return wrap(() => {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
-      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, reportCsv: result.reportCsv, reading: result.reading, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
     });
   },
   slide(base64: string, number: number): string {

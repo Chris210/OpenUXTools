@@ -119,6 +119,7 @@ struct PreviewView: View {
                 // The lists under the slides keep the usual page width, so
                 // their lines do not run the width of a wide window.
                 VStack(alignment: .leading, spacing: OUX.space5) {
+                ReadingOrderPanel()
                 ReviewPanel(goTo: { slide in
                     Task { await model.showSlide(slide) }
                     withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
@@ -650,10 +651,10 @@ private struct ChangeRow: View {
 @Observable
 final class SaveOptions {
     var format: ExportFormat
-    var includeReport: Bool
-    init(format: ExportFormat, includeReport: Bool) {
+    var reports: Set<ReportFormat>
+    init(format: ExportFormat, reports: Set<ReportFormat>) {
         self.format = format
-        self.includeReport = includeReport
+        self.reports = reports
     }
 }
 
@@ -677,8 +678,10 @@ struct SaveAccessoryView: View {
                     .frame(maxWidth: 420, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Toggle("Include the accessibility report (HTML)", isOn: $options.includeReport)
-                .toggleStyle(.checkbox)
+            LabeledContent("Accessibility report") {
+                VStack(alignment: .leading) { ReportFormatToggles(selection: $options.reports) }
+                    .toggleStyle(.checkbox)
+            }
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 20)
@@ -757,8 +760,13 @@ struct ExportView: View {
             }
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Include"))
-                Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
+                Text("Accessibility report: what changed, what was skipped and what still needs checking")
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: OUX.space3) { ReportFormatToggles(selection: $model.reportFormats) }
                     .toggleStyle(.squashCheckbox)
+                    .padding(.leading, OUX.space4)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Accessibility report")
                 Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
                     .toggleStyle(.squashCheckbox)
             }

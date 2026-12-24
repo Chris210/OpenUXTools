@@ -245,6 +245,20 @@ struct RunOptions: Codable {
     /// checks the copy before it is saved. The engine then leaves unchecked alt
     /// text and slide titles as comments on their slides instead of writing them.
     var suggestAsComments: Bool? = nil
+    /// The reading order chosen in Preview, by slide number: `ReadingItem` keys.
+    var readingOrder: [String: [String]]? = nil
+}
+
+/// One object that a screen reader finds on a slide (see engine/src/reading.ts).
+struct ReadingItem: Codable, Hashable {
+    let key: String
+    let kind: String
+    let name: String
+    let text: String
+    /// No description, so only its presence can be announced.
+    let missing: Bool
+    /// Marked as decorative.
+    let skipped: Bool
 }
 
 struct ApplyCounts: Codable, Hashable {
@@ -261,6 +275,9 @@ struct ApplyResult: Codable {
     var fileData: Data
     let items: [Item]
     let reportHtml: String
+    let reportCsv: String
+    /// What is read on each original slide, in order: one list for each slide it became.
+    let reading: [[[ReadingItem]]]?
     let counts: ApplyCounts
     /// 1 when a "Slides to review" slide was added at the start of the deck.
     let slidesAddedAtStart: Int?
@@ -275,7 +292,7 @@ struct ApplyResult: Codable {
     private enum CodingKeys: String, CodingKey {
         // The engine sends the file as base64 text, which JSONDecoder reads into Data.
         case fileData = "fileBase64"
-        case items, reportHtml, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
+        case items, reportHtml, reportCsv, reading, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
     }
 }
 

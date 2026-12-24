@@ -193,6 +193,9 @@ final class AppModel {
     var reviewed: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
+    /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
+    private var readingOrder: [String: [String]] = [:]
+    private var readingOrderTask: Task<Void, Never>?
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
@@ -219,7 +222,7 @@ final class AppModel {
 
     // MARK: Export choices
 
-    /// Settings: the format Export starts with, and whether the HTML report is included.
+    /// Settings: the format Export starts with, and the reports saved with it.
     var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
         didSet {
             UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
@@ -227,16 +230,16 @@ final class AppModel {
             if mode == .pro { exportFormat = defaultExportFormat.orPowerPointIfUnavailable }
         }
     }
-    var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
+    var defaultReportFormats: Set<ReportFormat> = ReportFormat.saved {
         didSet {
-            UserDefaults.standard.set(includeReportByDefault, forKey: "includeReportByDefault")
-            includeReport = includeReportByDefault
+            UserDefaults.standard.set(defaultReportFormats.map(\.rawValue).sorted(), forKey: "reportFormats")
+            reportFormats = defaultReportFormats
         }
     }
     var exportFormat: ExportFormat = (ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx).orPowerPointIfUnavailable {
         didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
     }
-    var includeReport = UserDefaults.standard.bool(forKey: "includeReportByDefault")
+    var reportFormats: Set<ReportFormat> = ReportFormat.saved
     var includeProfile = false
     var outputName = ""
 
@@ -658,7 +661,7 @@ final class AppModel {
         fileURL = original ?? url
         fileData = data
         exportFormat = defaultExportFormat.orPowerPointIfUnavailable
-        includeReport = includeReportByDefault
+        reportFormats = defaultReportFormats
         outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
         switch mode {
         case .pro: Task { await analyse() }
@@ -718,6 +721,8 @@ final class AppModel {
         reviewed = []
         altText = [:]
         titles = [:]
+        readingOrder = [:]
+        readingOrderTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()
@@ -799,6 +804,7 @@ final class AppModel {
             commentDate: Self.commentDate(),
             languageHints: languageHints.isEmpty ? nil : languageHints
         )
+        if !automaticActive, !readingOrder.isEmpty { options.readingOrder = readingOrder }
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
         if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
@@ -1226,6 +1232,57 @@ final class AppModel {
         Task { await buildPreview() }
     }
 
+    // MARK: Reading order
+
+    private var readingOrderItem: String { "reading-order:\(previewSlide)" }
+
+    /// True when the slide shown has an order the person chose and has not undone.
+    var hasChosenReadingOrder: Bool { readingOrder["\(previewSlide)"] != nil && !excluded.contains(readingOrderItem) }
+
+    /// What is read on the After slide, in order. A new order shows at once,
+    /// before the copy has been made again.
+    var readingItems: [ReadingItem] {
+        guard let slides = preview?.reading, slides.indices.contains(previewSlide - 1),
+              slides[previewSlide - 1].indices.contains(previewPart - 1) else { return [] }
+        let items = slides[previewSlide - 1][previewPart - 1]
+        guard previewPart == 1, hasChosenReadingOrder, let chosen = readingOrder["\(previewSlide)"] else { return items }
+        let place = Dictionary(uniqueKeysWithValues: chosen.enumerated().map { ($1, $0) })
+        guard items.allSatisfy({ $0.skipped || place[$0.key] != nil }) else { return items }
+        return items.sorted { (place[$0.key] ?? .max) < (place[$1.key] ?? .max) }
+    }
+
+    /// The slide's language, for the voice that reads it.
+    var slideLanguage: String? {
+        let own = analysis?.slides?.first { $0.slide == previewSlide }?.lang ?? ""
+        return own.isEmpty ? languageHints["\(previewSlide)"] : own
+    }
+
+    func moveInReadingOrder(_ key: String, by step: Int) {
+        var keys = readingItems.filter { !$0.skipped }.map(\.key)
+        guard let from = keys.firstIndex(of: key), keys.indices.contains(from + step) else { return }
+        keys.swapAt(from, from + step)
+        readingOrder["\(previewSlide)"] = keys
+        rebuildForReadingOrder()
+    }
+
+    func useAutomaticReadingOrder() {
+        readingOrder["\(previewSlide)"] = nil
+        rebuildForReadingOrder()
+        announce(String(localized: "The automatic reading order is back."))
+    }
+
+    /// Several quick moves make one new copy, not one each.
+    private func rebuildForReadingOrder() {
+        // A new order has not been undone or checked yet.
+        excluded.remove(readingOrderItem)
+        reviewed.remove(readingOrderItem)
+        readingOrderTask?.cancel()
+        readingOrderTask = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            if !Task.isCancelled { await ensurePreview() }
+        }
+    }
+
     // MARK: Export
 
     /// True from the moment a file is chosen until the copy is saved, so
@@ -1249,7 +1306,7 @@ final class AppModel {
         // Taken now: saving can last minutes, and the person can click another
         // format or open another file meanwhile.
         let format = exportFormat
-        let includeReport = self.includeReport
+        let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
@@ -1281,14 +1338,28 @@ final class AppModel {
             }
             var reportURL: URL?
             do {
-                if includeReport {
-                    let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("report.html"))
-                    try Data(preview.reportHtml.utf8).write(to: url, options: .withoutOverwriting)
-                    reportURL = url
+                func unused(_ ending: String) -> URL {
+                    Self.unusedURL(destination.deletingPathExtension().appendingPathExtension(ending))
+                }
+                for (format, text) in [(ReportFormat.html, preview.reportHtml), (.csv, preview.reportCsv)] where reports.contains(format) {
+                    let url = unused("report.\(format.rawValue)")
+                    try Data(text.utf8).write(to: url, options: .withoutOverwriting)
+                    reportURL = reportURL ?? url
                 }
                 if let profile {
-                    let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("profile.json"))
-                    try profile.write(to: url, options: .withoutOverwriting)
+                    try profile.write(to: unused("profile.json"), options: .withoutOverwriting)
+                }
+                // Last, as LibreOffice can fail and the others must not be lost.
+                if reports.contains(.pdf) {
+                    let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
+                    try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+                    defer { try? FileManager.default.removeItem(at: work) }
+                    beginBusy()
+                    defer { endBusy() }
+                    let made = try await OfficeConverter.reportPDF(from: preview.reportHtml, named: "report", in: work)
+                    let url = unused("report.pdf")
+                    try FileManager.default.moveItem(at: made, to: url)
+                    reportURL = reportURL ?? url
                 }
             } catch {
                 let alert = NSAlert(error: error)
@@ -1376,7 +1447,7 @@ final class AppModel {
         panel.directoryURL = original.deletingLastPathComponent()
         panel.nameFieldStringValue = safeBaseName + "." + exportFormat.fileExtension
         panel.allowedContentTypes = [exportFormat.contentType]
-        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, includeReport: includeReport)
+        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, reports: reportFormats)
         if chooseFormat {
             let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { [weak panel] format in
                 // The dialog changes the extension in the name field to match.
@@ -1391,7 +1462,7 @@ final class AppModel {
         guard panel.runModal() == .OK, var url = panel.url else { return nil }
         if chooseFormat {
             exportFormat = options.format
-            includeReport = options.includeReport
+            reportFormats = options.reports
         }
         if url.pathExtension.lowercased() != exportFormat.fileExtension {
             // The dialog has not asked about replacing a file with this name.

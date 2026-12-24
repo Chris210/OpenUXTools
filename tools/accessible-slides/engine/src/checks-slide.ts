@@ -337,6 +337,8 @@ export function checkReadingOrder(ctx: Context): void {
   // Moving shapes changes no language, so the deck's is worked out once.
   let deck: string | undefined;
   for (const slide of ctx.slides()) {
+    // A person's own order is applied at the end (see reading.ts).
+    if (ctx.mode === 'apply' && ctx.options.readingOrder?.[String(slide.number)]) continue;
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
@@ -437,7 +439,7 @@ export function checkReadingOrder(ctx: Context): void {
     const parts = [titleMoved ? 'the title first' : null, !keep ? 'the content from top to bottom' : sorted.some((e, i) => e !== read[i]) ? 'each column from top to bottom' : null, footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
     const detail = [
       moved && `Screen readers will read ${parts.join(', then ')}.`,
-      ask && 'The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Set it in PowerPoint’s Reading Order pane.',
+      ask && 'The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Check it under Reading order in Preview, or in PowerPoint’s Reading Order pane.',
     ].filter(Boolean).join(' ');
     if (ctx.report('reading-order', slide.number, { count: 1, severity: moved ? 'fail' : 'review', canFix: moved, detail, ...(ask ? { reviewed: !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`) } : {}) })) {
       const anchor = kids(tree).find((k) => k.localName === 'extLst') ?? null;

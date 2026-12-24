@@ -47,6 +47,8 @@ export interface RunOptions {
    * the file, so a screen reader never reads an unchecked guess as fact.
    */
   suggestAsComments?: boolean;
+  /** The reading order a person chose, by slide number: object keys from the reading list. Slides not named keep the automatic order. */
+  readingOrder?: Record<string, string[]>;
 }
 
 export type Severity = 'fail' | 'review' | 'suggestion';
@@ -105,6 +107,8 @@ export class Context {
    * that share a shape id, and alt text would land on the wrong image.
    */
   readonly imageKeys = new Map<Element, string>();
+  /** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
+  readonly readingKeys = new Map<Element, string>();
 
   constructor(
     readonly pkg: Package,
@@ -129,12 +133,13 @@ export class Context {
    * Records a finding and says whether the caller should change the file.
    * `reviewed` overrides the default review state for checks whose changes
    * need a person to confirm them. `changes` is how many of the things found
-   * the caller will change, when that is not all of them.
+   * the caller will change, when that is not all of them. `chosen` marks what
+   * a person asked for themselves, which is done even if the check is off.
    */
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean },
   ): boolean {
     const id = `${checkId}:${slide}`;
     const behaviour = CHECK_BY_ID[checkId].behaviour;
@@ -143,7 +148,7 @@ export class Context {
     let fix = false;
     if (this.mode === 'analyse') {
       status = 'found';
-    } else if (!this.enabled(checkId)) {
+    } else if (!finding.chosen && !this.enabled(checkId)) {
       status = 'off';
     } else if (this.options.excluded?.includes(id)) {
       status = 'excluded';
