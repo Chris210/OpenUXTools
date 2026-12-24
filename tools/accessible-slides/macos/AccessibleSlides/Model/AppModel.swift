@@ -864,7 +864,7 @@ final class AppModel {
         let first = try await Engine.shared.analyse(data, options: options, progress: progressHandler())
         let hints = SlideLanguage.hints(for: first.slides ?? [])
         // Read once for each file, whatever the level, as the level can change later.
-        let words = pictureText.isEmpty ? await AltTextSuggester.textInPictures(data, images: first.images) : [:]
+        let words = await pictureText.isEmpty ? AltTextSuggester.textInPictures(data, images: first.images) : [:]
         guard generation == fileGeneration else { return first }
         languageHints = hints
         if !words.isEmpty { pictureText = words }
