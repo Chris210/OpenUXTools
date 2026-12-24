@@ -130,31 +130,36 @@ extension View {
 private struct PinnedPreviewSlides: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.ouxTextScale) private var textScale
-    @State private var height: CGFloat = 0
 
-    /// Left for the slides and the lists once the heading, the slides' names
-    /// and the bar of buttons, which grow with the text, have their share.
-    private var room: CGFloat { height - 215 * textScale }
     /// Large text in a short window leaves too little for both, so there the
     /// slides scroll with the page.
-    private var isPinned: Bool { model.mode == .pro && model.step == .preview && room >= 280 }
+    private func pins(in room: CGFloat) -> Bool { model.mode == .pro && model.step == .preview && room >= 280 }
 
     func body(content: Content) -> some View {
-        VStack(spacing: 0) {
-            if isPinned {
-                PreviewSlides(maxSlideHeight: min(720, room * 0.55))
-                    .padding(.horizontal, OUX.space6)
-                    .padding(.vertical, OUX.space3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .transition(.opacity)
-                Divider()
+        // Takes the size the window gives and passes none back. The slides
+        // have a fixed height, which otherwise can make the page taller than
+        // the window and push the sidebar and slides out of sight.
+        GeometryReader { geometry in
+            // Left for the slides and the lists once the heading, the slides'
+            // names and the bar of buttons, which grow with the text, have
+            // their share.
+            let room = geometry.size.height - 215 * textScale
+            let isPinned = pins(in: room)
+            VStack(spacing: 0) {
+                if isPinned {
+                    PreviewSlides(maxSlideHeight: min(720, room * 0.55))
+                        .padding(.horizontal, OUX.space6)
+                        .padding(.vertical, OUX.space3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .transition(.opacity)
+                    Divider()
+                }
+                content
             }
-            content
+            .environment(\.previewSlidesPinned, isPinned)
+            .animation(OUXMotion.page, value: isPinned)
         }
-        .environment(\.previewSlidesPinned, isPinned)
-        .animation(OUXMotion.page, value: isPinned)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
     }
 }
 
@@ -352,6 +357,7 @@ private struct SlideNavigator: View {
             .keyboardShortcut("]", modifiers: .command)
             .disabled(model.previewSlide >= model.slideCount)
             .help("Next slide (⌘])")
+            .accessibilityIdentifier("preview-next-slide")
         }
         // macOS 26 and later: one floating Liquid Glass capsule holding both
         // buttons and the slide number, like the playback controls in
