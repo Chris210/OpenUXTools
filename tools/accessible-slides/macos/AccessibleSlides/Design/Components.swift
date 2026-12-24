@@ -180,7 +180,7 @@ struct DisclosureHeader: View {
         .buttonStyle(.plain)
         .padding(.horizontal, -OUX.space3)
         .onHover { hovering = $0 }
-        .accessibilityLabel(title)
+        .accessibilityLabel(Text(verbatim: count.map { "\(title), \($0)" } ?? title))
         .accessibilityValue(isExpanded ? String(localized: "Expanded") : String(localized: "Collapsed"))
         .accessibilityHint(isExpanded ? String(localized: "Hides the list.") : String(localized: "Shows the list."))
         .accessibilityAddTraits(.isHeader)
@@ -230,7 +230,7 @@ struct Callout: View {
 struct PageHeading: View {
     var stepLabel: String?
     let title: String
-    let intro: String
+    var intro: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -240,9 +240,11 @@ struct PageHeading: View {
                 Text(stepLabel).ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
             }
             Text(title).ouxFont(.title).accessibilityAddTraits(.isHeader)
-            Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .multilineTextAlignment(.leading)
+            if let intro {
+                Text(intro).ouxFont(.bodyLarge).foregroundStyle(OUX.textMuted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.leading)
+            }
         }
     }
 }

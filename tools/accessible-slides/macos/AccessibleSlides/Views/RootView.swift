@@ -77,6 +77,7 @@ struct RootView: View {
                 .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                 .pinnedStepActions()
+                .pinnedPreviewSlides()
             }
             // The toolbar belongs to the detail column, so a flexible space
             // after the sidebar puts the mode switch at the top right. (On

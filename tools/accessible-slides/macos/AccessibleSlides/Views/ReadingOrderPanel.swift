@@ -68,7 +68,7 @@ extension ReadingItem {
 
 struct ReadingOrderPanel: View {
     @Environment(AppModel.self) private var model
-    @AppStorage("showReadingOrder") private var isExpanded = false
+    @State private var isExpanded = false
     @State private var speaker = SlideSpeaker()
     @FocusState private var focus: Move?
 

@@ -30076,216 +30076,216 @@
         }
       }
     },
-    "Changes (%lld)" : {
+    "Changes" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التغييرات (%lld)"
+            "value" : "التغييرات"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Canvis (%lld)"
+            "value" : "Canvis"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Změny (%lld)"
+            "value" : "Změny"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Newidiadau (%lld)"
+            "value" : "Newidiadau"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ændringer (%lld)"
+            "value" : "Ændringer"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Änderungen (%lld)"
+            "value" : "Änderungen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αλλαγές (%lld)"
+            "value" : "Αλλαγές"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambios (%lld)"
+            "value" : "Cambios"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muutokset (%lld)"
+            "value" : "Muutokset"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifications (%lld)"
+            "value" : "Modifications"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "שינויים (%lld)"
+            "value" : "שינויים"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव (%lld)"
+            "value" : "बदलाव"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Promjene (%lld)"
+            "value" : "Promjene"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Módosítások (%lld)"
+            "value" : "Módosítások"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perubahan (%lld)"
+            "value" : "Perubahan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifiche (%lld)"
+            "value" : "Modifiche"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "変更 (%lld)"
+            "value" : "変更"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "변경(%lld)"
+            "value" : "변경"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perubahan (%lld)"
+            "value" : "Perubahan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Endringer (%lld)"
+            "value" : "Endringer"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aanpassingen (%lld)"
+            "value" : "Aanpassingen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmiany (%lld)"
+            "value" : "Zmiany"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alterações (%lld)"
+            "value" : "Alterações"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alterações (%lld)"
+            "value" : "Alterações"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modificări (%lld)"
+            "value" : "Modificări"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Изменения (%lld)"
+            "value" : "Изменения"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmeny (%lld)"
+            "value" : "Zmeny"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spremembe (%lld)"
+            "value" : "Spremembe"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändringar (%lld)"
+            "value" : "Ändringar"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การเปลี่ยนแปลง (%lld)"
+            "value" : "การเปลี่ยนแปลง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişiklikler (%lld)"
+            "value" : "Değişiklikler"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Зміни (%lld)"
+            "value" : "Зміни"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thay đổi (%lld)"
+            "value" : "Thay đổi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "更改 (%lld)"
+            "value" : "更改"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "變更 (%lld)"
+            "value" : "變更"
           }
         }
       }
@@ -33959,220 +33959,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已收合"
-          }
-        }
-      }
-    },
-    "Compare the deck before and after. Check the items that need your review, and undo any change you do not want." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "قارن العرض قبل التغييرات وبعدها. افحص العناصر التي تحتاج إلى مراجعتك، وتراجع عن أي تغيير لا تريده."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compara la presentació abans i després. Comprova els elements pendents de la teva revisió i desfés els canvis que no vulguis."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Porovnejte prezentaci před a po. Zkontrolujte položky, které čekají na vaši kontrolu, a odvolejte změny, které nechcete."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cymharwch y dec cyn ac ar ôl. Gwiriwch yr eitemau sydd angen i chi eu hadolygu, a dadwneud unrhyw newid nad ydych chi ei eisiau."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sammenlign præsentationen før og efter. Tjek de punkter, der skal gennemgås af dig, og fortryd de ændringer, du ikke ønsker."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vergleichen Sie die Präsentation vorher und nachher. Prüfen Sie die Punkte, die Ihre Prüfung brauchen, und widerrufen Sie Änderungen, die Sie nicht möchten."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Συγκρίνετε την παρουσίαση πριν και μετά. Ελέγξτε τα στοιχεία που χρειάζονται τον έλεγχό σας και αναιρέστε όποια αλλαγή δεν θέλετε."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compara la presentación antes y después. Revisa los elementos que necesitan tu revisión y deshaz cualquier cambio que no quieras."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vertaa esitystä ennen ja jälkeen. Tarkista kohdat, jotka odottavat tarkistustasi, ja peru muutokset, joita et halua."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Comparez la présentation avant et après. Vérifiez les éléments qui demandent votre attention et annulez toute modification que vous ne voulez pas."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "השוואה בין המצגת לפני ואחרי. יש לבדוק את הפריטים שממתינים לבדיקה שלך ולבטל כל שינוי שאינו רצוי."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "डेक को पहले और बाद में तुलना करें। जिन आइटम को आपकी समीक्षा चाहिए उन्हें जाँचें, और जो बदलाव नहीं चाहिए उसे पहले जैसा करें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usporedite prezentaciju prije i poslije. Provjerite stavke koje čekaju vaš pregled i poništite promjene koje ne želite."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hasonlítsa össze a bemutatót előtte és utána. Ellenőrizze az ellenőrzésére váró tételeket, és vonja vissza a nem kívánt módosításokat."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bandingkan presentasi sebelum dan sesudah. Periksa item yang perlu Anda tinjau, dan urungkan perubahan yang tidak Anda inginkan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Confronta la presentazione prima e dopo. Controlla gli elementi che richiedono la tua revisione e annulla le modifiche che non vuoi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "変更前と変更後のプレゼンテーションを比べてください。確認が必要な項目をチェックし、不要な変更は取り消してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "변경 전후의 프레젠테이션을 비교하십시오. 검토가 필요한 항목을 확인하고 원하지 않는 변경은 실행 취소하십시오."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bandingkan persembahan sebelum dan selepas. Semak item yang perlu anda semak, dan buat asal mana-mana perubahan yang anda tidak mahu."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sammenlign presentasjonen før og etter. Sjekk punktene som må gjennomgås av deg, og angre endringer du ikke vil ha."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vergelijk de presentatie voor en na. Controleer de onderdelen die je moet nakijken en maak aanpassingen ongedaan die je niet wilt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Porównaj prezentację przed i po. Sprawdź pozycje wymagające Twojej weryfikacji i cofnij zmiany, których nie chcesz."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compare a apresentação antes e depois. Verifique os itens que precisam da sua revisão e desfaça qualquer alteração que você não queira."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compare a apresentação antes e depois. Verifique os itens que precisam da sua revisão e desfaça qualquer alteração que não queira."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Comparați prezentarea înainte și după. Verificați elementele care așteaptă verificarea dvs. și anulați modificările pe care nu le doriți."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Сравните презентацию до и после. Проверьте пункты, требующие вашего решения, и отмените ненужные изменения."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Porovnajte prezentáciu pred a po. Skontrolujte položky, ktoré čakajú na vašu kontrolu, a odvolajte zmeny, ktoré nechcete."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Primerjajte predstavitev pred in po. Preverite elemente, ki čakajo na vaš pregled, in razveljavite spremembe, ki jih ne želite."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jämför presentationen före och efter. Kontrollera objekten som behöver din granskning och ångra ändringar som du inte vill ha."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "เปรียบเทียบงานนำเสนอก่อนและหลัง ตรวจสอบรายการที่รอให้คุณตรวจทาน และเลิกทำการเปลี่ยนแปลงที่คุณไม่ต้องการ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sununun önceki ve sonraki hâlini karşılaştırın. İncelemenizi bekleyen ögeleri denetleyin ve istemediğiniz değişiklikleri geri alın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Порівняйте презентацію до і після. Перевірте пункти, що чекають на вашу перевірку, і відмініть зміни, які вам не потрібні."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "So sánh bản trình bày trước và sau. Kiểm tra các mục cần bạn xem lại và hoàn tác mọi thay đổi bạn không muốn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "比较演示文稿更改前后的效果。检查需要你审阅的项目，并撤销任何不想要的更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "比較簡報變更前後的效果。檢查需要你審閱的項目，並還原任何不想要的變更。"
           }
         }
       }
