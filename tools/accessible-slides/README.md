@@ -65,7 +65,7 @@ The export saves, next to the original:
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
 | Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images |
-| Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
+| Reading order | 1.3.2 | Title first, then content, then date, footer and slide number last. Content that already reads sensibly, down each column or across each row, is left alone. Otherwise it goes top to bottom and across each row or, where side-by-side text could be read either way, only top to bottom within each column; if that is not enough, the slide is listed for you to check. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
 | Captions for video | 1.2.2 | Lists videos for you to check |

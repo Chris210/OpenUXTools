@@ -306,6 +306,23 @@ function insertFirstShape(tree: Element, shape: Element): void {
 
 const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
 
+type Box = { x: number; y: number; cx: number; cy: number };
+
+/** True when one box is above the other: they share over a tenth of the narrower one's width. */
+const inOneColumn = (a: Box, b: Box) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > Math.min(a.cx, b.cx) / 10;
+
+/**
+ * Which of two boxes must be read first. 'either' when one is lower but
+ * nearer the start of the line, so columns and rows give different answers.
+ */
+function readFirst(a: Box, b: Box, tolerance: number, rtl: boolean): 'a' | 'b' | 'either' | null {
+  const lower = a.y - b.y;
+  if (inOneColumn(a, b)) return Math.abs(lower) <= tolerance ? null : lower < 0 ? 'a' : 'b';
+  const aStarts = rtl ? a.x + a.cx > b.x + b.cx : a.x < b.x;
+  if (aStarts) return lower <= tolerance ? 'a' : 'either';
+  return -lower <= tolerance ? 'b' : 'either';
+}
+
 /**
  * Full reading order: the title first, then the content from top to bottom
  * and in reading direction across each row, then date, footer and slide
@@ -313,6 +330,7 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  * so two shapes that overlap (or whose position is unknown) always keep their
  * original order: text never ends up hidden behind a shape. That includes the
  * title: it goes first unless that would put it behind a shape it overlaps.
+ * Content already in a sensible order, by column or by row, is left alone.
  */
 export function checkReadingOrder(ctx: Context): void {
   const rowTolerance = ctx.pkg.slideHeight * 0.05;
@@ -327,8 +345,13 @@ export function checkReadingOrder(ctx: Context): void {
       const info = shapeInfo(el);
       const box = el.localName === 'AlternateContent' ? null : drawnBox(info, slide);
       const band = info.role === 'title' ? 0 : info.role === 'footer' ? 2 : 1;
-      return { el, index, info, box, band, rank: 0 };
+      return { el, index, info, box, band, rank: 0, text: desc(el, NS.a, 't').some((t) => t.textContent?.trim()) };
     });
+
+    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
+      if (!a.box || !b.box) return true;
+      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+    };
 
     // Desired order, ignoring stacking: band, then rows top to bottom, then
     // across each row. Shapes with no known position keep their place.
@@ -341,11 +364,37 @@ export function checkReadingOrder(ctx: Context): void {
     }
     let rank = 0;
     // Reading direction only matters where shapes sit side by side.
-    const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
+    const rtl = placed.some((a, i) => placed.slice(i + 1).some((b) => !inOneColumn(a.box!, b.box!)))
+      && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
     for (const row of rows) {
       row.sort((a, b) => (rtl ? b.box!.x + b.box!.cx - (a.box!.x + a.box!.cx) : a.box!.x - b.box!.x));
       for (const e of row) e.rank = ++rank;
     }
+
+    // Side-by-side text can be read down each column or across each row, and
+    // only the author knows which. An order that works either way is kept. A
+    // wrong one is sorted into rows when that is the one possible order;
+    // otherwise only shapes above and below each other are put right.
+    const read = placed.filter((e) => e.text || !['sp', 'cxnSp'].includes(e.el.localName!)).sort((a, b) => a.index - b.index);
+    const first = (a: (typeof entries)[number], b: (typeof entries)[number]) => (overlaps(a, b) ? null : readFirst(a.box!, b.box!, rowTolerance, rtl));
+    const isWrong = (list: typeof entries) => list.some((a, i) => list.slice(i + 1).some((b) => first(a, b) === 'b'));
+    const inRows = read.every((e, i) => i === 0 || read[i - 1]!.rank < e.rank);
+    const wrong = !inRows && isWrong(read);
+    const keep = !inRows && (!wrong || read.some((a, i) => read.slice(i + 1).some((b) => (a.text || b.text) && first(a, b) === 'either')));
+    let sorted = read;
+    if (keep && wrong) {
+      sorted = [];
+      for (const e of read) {
+        const at = sorted.findIndex((other) => inOneColumn(e.box!, other.box!) && first(e, other) === 'a');
+        sorted.splice(at < 0 ? sorted.length : at, 0, e);
+      }
+    }
+    const ask = keep && isWrong(sorted);
+    if (keep) {
+      for (const e of placed) e.rank = e.index;
+      sorted.forEach((e, i) => { e.rank = read[i]!.index; });
+    }
+
     for (const e of entries) {
       if (e.band === 0) e.rank = -1e6 + e.index;
       else if (e.band === 2) e.rank = 1e6 + e.index;
@@ -356,10 +405,6 @@ export function checkReadingOrder(ctx: Context): void {
     // it overlaps, or past one whose position is unknown. This holds for the
     // title too: moving it earlier would draw it under a banner or picture
     // that sits behind it, and hide it.
-    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
-      if (!a.box || !b.box) return true;
-      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
-    };
     // Each shape waits for the earlier shapes it overlaps. Counting them once
     // keeps this quadratic, so slides with thousands of shapes stay quick.
     const waitingFor = entries.map(() => 0);
@@ -384,13 +429,17 @@ export function checkReadingOrder(ctx: Context): void {
       order.push(entries[next]!);
       for (const j of holds[next]!) waitingFor[j]!--;
     }
-    if (order.every((e, i) => e.index === i)) continue;
+    const moved = order.some((e, i) => e.index !== i);
+    if (!moved && !ask) continue;
 
     const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
     const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
-    const parts = [titleMoved ? 'the title first' : null, 'the content from top to bottom', footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
-    const detail = `Screen readers will read ${parts.join(', then ')}.`;
-    if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', detail })) {
+    const parts = [titleMoved ? 'the title first' : null, !keep ? 'the content from top to bottom' : sorted.some((e, i) => e !== read[i]) ? 'each column from top to bottom' : null, footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
+    const detail = [
+      moved && `Screen readers will read ${parts.join(', then ')}.`,
+      ask && 'The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Set it in PowerPoint’s Reading Order pane.',
+    ].filter(Boolean).join(' ');
+    if (ctx.report('reading-order', slide.number, { count: 1, severity: moved ? 'fail' : 'review', canFix: moved, detail, ...(ask ? { reviewed: !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`) } : {}) })) {
       const anchor = kids(tree).find((k) => k.localName === 'extLst') ?? null;
       for (const e of order) tree.insertBefore(e.el, anchor);
       ctx.pkg.touch(slide.path);
