@@ -57,40 +57,46 @@ struct QuickLookView: NSViewRepresentable {
 
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.previewSlidesPinned) private var slidesPinned
     @State private var hasTrackpad = false
 
+    /// How much of the deck is left to review and on which slides, as the
+    /// lists show one slide at a time. Only what can be ticked or kept here
+    /// is counted, so it can reach nothing left.
+    private var stillToReview: String? {
+        let toKeep = (model.preview?.items ?? []).filter { $0.status == .needsReview && !["alt-text", "slide-titles"].contains($0.checkId) }
+        let slides = model.uncheckedSlides + toKeep.map { max($0.slide, 1) }
+        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slides.count.formatted()) · \(slideList(slides))"
+    }
+
     var body: some View {
-        ScrollViewReader { proxy in
-            VStack(alignment: .leading, spacing: OUX.space5) {
-                // Usually pinned above the page (see PinnedPreviewSlides).
-                if !slidesPinned { PreviewSlides().id("slides") }
-                // A quiet hint under the slides, not a coloured banner: it is
-                // a shortcut, and the Previous and Next buttons do the same.
-                if hasTrackpad {
-                    Label("Tip: swipe left or right with two fingers on the slides to change slide.", systemImage: "hand.draw")
-                        .ouxFont(.small)
-                        .foregroundStyle(OUX.textMuted)
-                }
-                ConvertedFromPDFNote()
-                // Said here too: an empty After box alone does not say why.
-                if let error = model.errorMessage {
-                    Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
-                }
-
-                // The lists under the slides keep the usual page width, so
-                // their lines do not run the width of a wide window.
-                VStack(alignment: .leading, spacing: OUX.space5) {
-                    ReadingOrderPanel()
-                    ReviewPanel(goTo: { show($0, proxy) })
-                    PlainEnglishPanel(goTo: { show($0, proxy) })
-                    ChangesList()
-                }
-                .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
-
-                StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            // Usually pinned above the page (see PinnedPreviewSlides).
+            if !slidesPinned { PreviewSlides() }
+            // A quiet hint under the slides, not a coloured banner: it is
+            // a shortcut, and the Previous and Next buttons do the same.
+            if hasTrackpad {
+                Label("Tip: swipe left or right with two fingers on the slides to change slide.", systemImage: "hand.draw")
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
             }
+            ConvertedFromPDFNote()
+            // Said here too: an empty After box alone does not say why.
+            if let error = model.errorMessage {
+                Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
+            }
+
+            // The lists under the slides keep the usual page width, so
+            // their lines do not run the width of a wide window.
+            VStack(alignment: .leading, spacing: OUX.space5) {
+                ReadingOrderPanel()
+                ReviewPanel()
+                PlainEnglishPanel()
+                ChangesList()
+            }
+            .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
+
+            StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
         .task {
@@ -105,12 +111,6 @@ struct PreviewView: View {
                 catch { return }
             }
         }
-    }
-
-    /// Shows one slide in both previews, scrolling up to them if they are not pinned.
-    private func show(_ slide: Int, _ proxy: ScrollViewProxy) {
-        Task { await model.showSlide(slide) }
-        withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
     }
 }
 
@@ -407,21 +407,6 @@ private struct NavigatorLabelStyle: LabelStyle {
     }
 }
 
-/// A button that shows one slide in both previews.
-private struct GoToSlideButton: View {
-    let slide: Int
-    let goTo: (Int) -> Void
-
-    var body: some View {
-        Button {
-            goTo(slide)
-        } label: {
-            Label("Go to Slide \(slide)", systemImage: "arrow.up.forward.square").controlLabel()
-        }
-        .help("Show slide \(slide) in the previews above")
-    }
-}
-
 /// The "Checked" control. It is a toggle, so a second click takes the tick
 /// away again, and VoiceOver reads it as on or off.
 private struct CheckedToggle: View {
@@ -445,12 +430,14 @@ private struct CheckedToggle: View {
     }
 }
 
-/// One group of changes under the slides, closed until the person opens it
-/// (Chris, 24 December 2026).
+/// One group under the slides: what it holds for the slide in the previews,
+/// so each slide is reviewed in turn. Closed until the person opens it, then
+/// open from slide to slide (Chris, 24 December 2026).
 private struct PreviewGroup<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let title: String
     let count: Int
+    var isEmpty = false
     @ViewBuilder let content: Content
     @State private var isExpanded = false
 
@@ -459,41 +446,51 @@ private struct PreviewGroup<Content: View>: View {
             DisclosureHeader(title: title, count: count, isExpanded: isExpanded) {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { isExpanded.toggle() }
             }
-            if isExpanded { content.transition(.opacity) }
+            // The group keeps its place on a slide with nothing in it, so the
+            // headings do not move about from slide to slide.
+            if isExpanded, isEmpty {
+                Text("Nothing for this slide.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+            } else if isExpanded {
+                content.transition(.opacity)
+            }
         }
+    }
+}
+
+private extension AppModel {
+    /// Everything in the deck that a person ticks as checked, ticked or not.
+    var imagesToReview: [ImageInfo] { isOn("alt-text") ? analysis?.images.filter(\.needsAltText) ?? [] : [] }
+    var titlesToReview: [String] { isOn("slide-titles") ? Array(titles.keys) : [] }
+    /// The slide of each one not ticked yet, once for each.
+    var uncheckedSlides: [Int] {
+        imagesToReview.filter { altText[$0.key]?.reviewed != true }.map(\.slide)
+            + titlesToReview.filter { titles[$0]?.reviewed != true }.compactMap { Int($0) }
     }
 }
 
 /// Alt text, titles and other changes that a person must check.
 private struct ReviewPanel: View {
     @Environment(AppModel.self) private var model
-    let goTo: (Int) -> Void
 
-    private var images: [ImageInfo] { model.analysis?.images.filter(\.needsAltText) ?? [] }
-    private var titleSlides: [String] { model.titles.keys.sorted { Int($0) ?? 0 < Int($1) ?? 0 } }
+    private var images: [ImageInfo] { model.imagesToReview.filter { $0.slide == model.previewSlide } }
+    private var titleSlides: [String] { model.titlesToReview.filter { $0 == "\(model.previewSlide)" } }
     /// Counts down as things are ticked, so the closed heading says what is left.
-    private var unchecked: Int {
-        (model.isOn("alt-text") ? images.filter { model.altText[$0.key]?.reviewed != true }.count : 0)
-            + (model.isOn("slide-titles") ? model.titles.values.filter { !$0.reviewed }.count : 0)
-    }
+    private var unchecked: Int { model.uncheckedSlides.filter { $0 == model.previewSlide }.count }
 
     var body: some View {
-        if model.isOn("alt-text") && !images.isEmpty || model.isOn("slide-titles") && !titleSlides.isEmpty {
-            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked) {
+        if !model.imagesToReview.isEmpty || !model.titlesToReview.isEmpty {
+            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked, isEmpty: images.isEmpty && titleSlides.isEmpty) {
                 Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 Card {
                     // Dividers only between rows, never under the last one,
                     // so the card's own edge closes the list.
-                    let showImages = model.isOn("alt-text") ? images : []
-                    let showTitles = model.isOn("slide-titles") ? titleSlides : []
-                    ForEach(showImages) { image in
-                        AltTextEditor(image: image, goTo: goTo)
-                        if image.id != showImages.last?.id || !showTitles.isEmpty { CardDivider() }
+                    ForEach(images) { image in
+                        AltTextEditor(image: image)
+                        if image.id != images.last?.id || !titleSlides.isEmpty { CardDivider() }
                     }
-                    ForEach(showTitles, id: \.self) { slide in
-                        TitleEditor(slide: slide, goTo: goTo)
-                        if slide != showTitles.last { CardDivider() }
-                    }
+                    // At most one, but ForEach gives each slide its own
+                    // editor, so changing slide does not clear a tick.
+                    ForEach(titleSlides, id: \.self) { TitleEditor(slide: $0) }
                 }
             }
         }
@@ -503,7 +500,6 @@ private struct ReviewPanel: View {
 private struct AltTextEditor: View {
     @Environment(AppModel.self) private var model
     let image: ImageInfo
-    let goTo: (Int) -> Void
 
     private var decision: Binding<AltTextDecision> {
         Binding(
@@ -514,19 +510,15 @@ private struct AltTextEditor: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: OUX.space4) {
-            VStack(spacing: OUX.space3) {
-                Group {
-                    if let thumbnail = model.thumbnails[image.key] {
-                        Image(nsImage: thumbnail).resizable().scaledToFit()
-                    } else {
-                        Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
-                    }
+            Group {
+                if let thumbnail = model.thumbnails[image.key] {
+                    Image(nsImage: thumbnail).resizable().scaledToFit()
+                } else {
+                    Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
                 }
-                .frame(width: 120, height: 80)
-                .accessibilityHidden(true)
-                GoToSlideButton(slide: image.slide, goTo: goTo)
             }
-            .frame(minWidth: 140)
+            .frame(width: 120, height: 80)
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Text(image.kind == "chart" ? String(localized: "Slide \(image.slide): chart “\(image.name)”") : String(localized: "Slide \(image.slide): image “\(image.name)”")).ouxFont(.body, weight: .semibold)
                 TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
@@ -561,7 +553,6 @@ private struct AltTextEditor: View {
 private struct TitleEditor: View {
     @Environment(AppModel.self) private var model
     let slide: String
-    let goTo: (Int) -> Void
 
     private var decision: Binding<TitleDecision> {
         Binding(get: { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }, set: { model.titles[slide] = $0 })
@@ -569,10 +560,7 @@ private struct TitleEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            WrapRow(packing: .spread) {
-                Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
-                if let number = Int(slide) { GoToSlideButton(slide: number, goTo: goTo) }
-            }
+            Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
             TextField("Title for slide \(slide)", text: decision.text)
                 .textFieldStyle(.roundedBorder)
                 .onChange(of: decision.wrappedValue.text) { _, _ in model.titles[slide]?.reviewed = false }
@@ -600,22 +588,19 @@ private struct TitleEditor: View {
 /// They are never put into the file: the person copies one if they want it.
 private struct PlainEnglishPanel: View {
     @Environment(AppModel.self) private var model
-    let goTo: (Int) -> Void
+
+    private var items: [PlainEnglishSuggestion] { model.plainEnglish.filter { $0.slide == model.previewSlide } }
 
     var body: some View {
         if !model.plainEnglish.isEmpty {
-            PreviewGroup(title: String(localized: "Plain-English suggestions"), count: model.plainEnglish.count) {
+            PreviewGroup(title: String(localized: "Plain-English suggestions"), count: items.count, isEmpty: items.isEmpty) {
                 Text("Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                 Card {
-                    ForEach(model.plainEnglish) { item in
+                    ForEach(items) { item in
                         VStack(alignment: .leading, spacing: OUX.space2) {
                             WrapRow(packing: .spread) {
-                                Button(String(localized: "Slide \(item.slide)")) { goTo(item.slide) }
-                                    .buttonStyle(.link)
-                                    .ouxFont(.body, weight: .semibold)
-                                    .foregroundStyle(OUX.accentText)
-                                    .help("Show slide \(item.slide) in the previews above")
+                                Text(String(localized: "Slide \(item.slide)")).ouxFont(.body, weight: .semibold)
                                 Badge(kind: .needsReview)
                             }
                             Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
@@ -630,7 +615,7 @@ private struct PlainEnglishPanel: View {
                         }
                         .padding(.horizontal, OUX.space5)
                         .padding(.vertical, OUX.space4)
-                        if item.id != model.plainEnglish.last?.id { CardDivider() }
+                        if item.id != items.last?.id { CardDivider() }
                     }
                 }
             }
@@ -641,15 +626,19 @@ private struct PlainEnglishPanel: View {
 private struct ChangesList: View {
     @Environment(AppModel.self) private var model
 
+    /// Changes to the whole deck (slide 0) are listed with slide 1, so they
+    /// are reviewed once.
     private var items: [Item] {
-        (model.preview?.items ?? []).filter { $0.status != .off }.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
+        (model.preview?.items ?? [])
+            .filter { $0.status != .off && max($0.slide, 1) == model.previewSlide }
+            .sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
     }
 
     var body: some View {
         PreviewGroup(title: String(localized: "Changes"), count: items.count) {
             // Skeleton handoff: placeholder rows while the preview is made,
             // then the real list fades in.
-            SkeletonHandoff(isLoading: items.isEmpty && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
+            SkeletonHandoff(isLoading: model.preview == nil && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
                 if items.isEmpty {
                     Text("No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 } else {
