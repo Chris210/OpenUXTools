@@ -3,7 +3,7 @@
 // order, so every insertion goes through insertOrdered().
 
 import { DOMParser, XMLSerializer } from '@xmldom/xmldom';
-import { strFromU8 } from 'fflate';
+import { strFromU8, strToU8 } from 'fflate';
 import type { Document, Element, Node } from '@xmldom/xmldom';
 
 export type { Document, Element };
@@ -21,14 +21,33 @@ export const NS = {
 } as const;
 
 const ELEMENT_NODE = 1;
+const TEXT_NODE = 3;
 
 export function parseXml(text: string): Document {
   const parser = new DOMParser({
+    // Line and column numbers for every node are never used, and slow to keep.
+    locator: false,
     onError: (level, message) => {
       if (level === 'fatalError') throw new Error(`Invalid XML: ${message}`);
     },
   });
   return parser.parseFromString(text, 'text/xml');
+}
+
+declare const escape: (text: string) => string;
+
+/**
+ * Reads UTF-8 bytes as text. JavaScriptCore has no TextDecoder, and decoding
+ * a character at a time is slow, so the work goes to built-in functions.
+ */
+function decodeUtf8(bytes: Uint8Array): string {
+  const latin1 = strFromU8(bytes, true);
+  if (!/[\x80-\xff]/.test(latin1)) return latin1;
+  try {
+    return decodeURIComponent(escape(latin1));
+  } catch {
+    return strFromU8(bytes); // not valid UTF-8: read what can be read
+  }
 }
 
 /**
@@ -44,8 +63,14 @@ export function xmlText(bytes: Uint8Array): string {
     return out.join('');
   }
   const marked = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
-  return strFromU8(marked ? bytes.subarray(3) : bytes);
+  return decodeUtf8(marked ? bytes.subarray(3) : bytes);
 }
+
+/** Parses a part's bytes, as they are in the package. */
+export const parseXmlBytes = (bytes: Uint8Array): Document => parseXml(xmlText(bytes));
+
+/** A document as the bytes of a part. */
+export const xmlBytes = (doc: Document): Uint8Array => strToU8(serializeXml(doc));
 
 /**
  * Text from outside the deck (typed, pasted or suggested), without the
@@ -100,16 +125,36 @@ export function path(el: Element | null | undefined, ns: string, ...locals: stri
   return cur ?? null;
 }
 
-/** All descendants with this namespace and local name, in document order. */
-export function desc(el: Element | Document, ns: string, local: string): Element[] {
-  const list = el.getElementsByTagNameNS(ns, local);
+/**
+ * Walks the tree itself: getElementsByTagNameNS keeps a live list and visits
+ * every node through callbacks, which took a third of the time of a check.
+ */
+function find(el: Element | Document, ns: string, local: string, most: number): Element[] {
   const out: Element[] = [];
-  for (let i = 0; i < list.length; i++) {
-    const item = list.item(i);
-    if (item) out.push(item);
+  let node: Node | null = el.firstChild;
+  while (node) {
+    if (node.nodeType === ELEMENT_NODE && (node as Element).localName === local && node.namespaceURI === ns) {
+      if (out.push(node as Element) === most) return out;
+    }
+    if (node.firstChild) {
+      node = node.firstChild;
+      continue;
+    }
+    while (node && !node.nextSibling) {
+      node = node.parentNode;
+      if (node === el) return out;
+    }
+    node = node && node.nextSibling;
   }
   return out;
 }
+
+/** All descendants with this namespace and local name, in document order. */
+export const desc = (el: Element | Document, ns: string, local: string): Element[] => find(el, ns, local, Infinity);
+
+/** The first descendant with this namespace and local name. */
+export const firstDesc = (el: Element | Document | null | undefined, ns: string, local: string): Element | null =>
+  (el ? find(el, ns, local, 1)[0] : null) ?? null;
 
 export function make(doc: Document, ns: string, qualifiedName: string, attrs: Record<string, string> = {}): Element {
   const el = doc.createElementNS(ns, qualifiedName);
@@ -146,7 +191,12 @@ export function ensureKid(parent: Element, ns: string, qualifiedName: string, or
   return kid(parent, ns, local) ?? insertOrdered(parent, make(parent.ownerDocument!, ns, qualifiedName), order);
 }
 
-export function textOf(el: Element): string {
+/** An element's text, '' for none. Nearly every a:t holds a single text node, which is read directly. */
+export function textOf(el: Element | null | undefined): string {
+  if (!el) return '';
+  const only = el.firstChild;
+  if (!only) return '';
+  if (only.nodeType === TEXT_NODE && !only.nextSibling) return only.nodeValue ?? '';
   return el.textContent ?? '';
 }
 

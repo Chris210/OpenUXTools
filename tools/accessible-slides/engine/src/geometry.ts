@@ -4,7 +4,7 @@
 // against what is really behind the text (a dark band, a photo), not just the
 // slide background.
 
-import { NS, kid, kids, make, insertOrdered, SPPR_ORDER } from './xml.ts';
+import { NS, kid, kids, make, insertOrdered, textOf, SPPR_ORDER } from './xml.ts';
 import type { Element } from './xml.ts';
 import { findMasterPlaceholder, findPlaceholder, paragraphs, spTree, shapeInfo } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
@@ -334,7 +334,7 @@ export function estimateText(
     for (const child of kids(paragraph, NS.a)) {
       if (child.localName === 'br') stretches.push({ words: [0], spaces: [0] });
       else if (child.localName === 'r' || child.localName === 'fld') {
-        const t = kid(child, NS.a, 't')?.textContent ?? '';
+        const t = textOf(kid(child, NS.a, 't'));
         const rPr = kid(child, NS.a, 'rPr');
         const bold = rPr?.getAttribute('b') === '1' || rPr?.getAttribute('b') === 'true';
         const em = sizes[i]! * EMU_PER_POINT;

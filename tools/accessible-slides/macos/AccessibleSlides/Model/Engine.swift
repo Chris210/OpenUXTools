@@ -386,7 +386,7 @@ actor Engine {
         var names = ["fileName": fileName, "outputName": outputName, "date": date]
         if let convertedFrom { names["convertedFrom"] = convertedFrom }
         var result = try call("apply", [engineText(file), try json(options), try json(names)], as: ApplyResult.self)
-        result.fileData = try restoringMedia(of: file, in: result.fileData)
+        result.fileData = DeckFile.movedToDisk(try restoringMedia(of: file, in: result.fileData))
         return result
     }
 
@@ -408,23 +408,28 @@ actor Engine {
         return try restoringMedia(of: file, in: data)
     }
 
-    /// Image bytes by package path, for alt text suggestions and thumbnails.
-    func media(_ file: Data, paths: [String]) throws -> [String: Data] {
-        var found: [String: Data] = [:]
-        var rest = Set(paths)
+    /// The deck's pictures by package path, for alt text suggestions and thumbnails.
+    func pictures(_ file: Data, paths: [String]) -> DeckPictures {
         let deck = DeckPackage(file)
         // PowerPoint stores pictures without compressing them again, so
-        // nearly all are read straight from the file.
-        for path in rest {
-            if let data = deck?.storedPart(path) {
-                found[path] = data
-                rest.remove(path)
-            }
-        }
-        guard !rest.isEmpty else { return found }
-        let copy = deck?.engineCopy(keeping: rest) ?? file
-        let encoded = try call("media", [copy.base64EncodedString(), try json(Array(rest))], as: [String: String].self)
-        for (path, text) in encoded { found[path] = Data(base64Encoded: text) }
-        return found
+        // nearly all are read straight from the file, one at a time, when
+        // they are asked for. The engine unpacks the rest now.
+        let packed = Set(paths).filter { deck?.isStored($0) != true }
+        guard !packed.isEmpty else { return DeckPictures(deck: deck, unpacked: [:]) }
+        let copy = deck?.engineCopy(keeping: packed) ?? file
+        let encoded = (try? call("media", [copy.base64EncodedString(), try json(Array(packed))], as: [String: String].self)) ?? [:]
+        return DeckPictures(deck: deck, unpacked: encoded.compactMapValues { Data(base64Encoded: $0) })
+    }
+}
+
+/// The pictures of one deck. A photo-heavy lecture can hold hundreds of
+/// megabytes of them, so each is read only when it is needed.
+struct DeckPictures: Sendable {
+    fileprivate let deck: DeckPackage?
+    fileprivate let unpacked: [String: Data]
+
+    func data(_ path: String?) -> Data? {
+        guard let path else { return nil }
+        return unpacked[path] ?? deck?.storedPart(path)
     }
 }

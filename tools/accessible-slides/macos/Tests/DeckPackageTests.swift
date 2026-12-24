@@ -81,6 +81,8 @@ check(package?.restoring(Data("not a zip".utf8)) == nil, "an unreadable result i
 check(DeckPackage(Data()) == nil, "an empty file is refused")
 check(DeckPackage(Data(deck.dropLast(30))) == nil, "a cut-off file is refused")
 check(DeckPackage(zip([("a.xml", slide)], flags: 1)) == nil, "an encrypted file is refused")
+check(package?.isStored("ppt/media/media1.mp4") == true, "a stored part can be read here")
+check(package?.isStored("ppt/media/missing.png") == false, "a missing one cannot")
 check(DeckPackage(zip([("a.xml", slide)], comment: "a comment"))?.storedPart("a.xml") == slide, "a file with a comment opens")
 check(DeckPackage((Data([1, 2, 3]) + deck).dropFirst(3))?.storedPart("ppt/media/image1.PNG") == picture, "part of a longer Data opens")
 

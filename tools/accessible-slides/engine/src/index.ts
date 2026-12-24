@@ -20,7 +20,7 @@ import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } fro
 import { NS, kids } from './xml.ts';
 import { buildReport } from './report.ts';
 import type { AddedSlide } from './report.ts';
-import { quickSingleSlide } from './slidecopy.ts';
+import { SlideCopier } from './slidecopy.ts';
 import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
 import { finalSlideOrder, insertContinuations, renumberAddedSlideNumbers, writeOutAutofit } from './split.ts';
 import type { SplitPlan } from './split.ts';
@@ -331,10 +331,10 @@ function wrap<T>(fn: () => T): string {
  * parts stay in the package but are no longer listed, so viewers skip them.
  */
 export function singleSlide(bytes: Uint8Array, number: number): Uint8Array {
-  return quickSingleSlide(bytes, number);
+  return new SlideCopier(bytes).copy(number);
 }
 
-const remembered = new Map<string, { version: string; bytes: Uint8Array }>();
+const remembered = new Map<string, { version: string; deck: SlideCopier }>();
 
 export const bridge = {
   version: VERSION,
@@ -359,16 +359,16 @@ export const bridge = {
    */
   remember(slot: string, version: string, base64: string): string {
     return wrap(() => {
-      remembered.set(slot, { version, bytes: decodeBase64(base64) });
+      remembered.set(slot, { version, deck: new SlideCopier(decodeBase64(base64)) });
       return true;
     });
   },
   /** A one-slide copy of a remembered deck. */
   rememberedSlide(slot: string, version: string, number: number): string {
     return wrap(() => {
-      const deck = remembered.get(slot);
-      if (!deck || deck.version !== version) throw new Error('The preview deck is out of date.');
-      return encodeBase64(singleSlide(deck.bytes, number));
+      const kept = remembered.get(slot);
+      if (!kept || kept.version !== version) throw new Error('The preview deck is out of date.');
+      return encodeBase64(kept.deck.copy(number));
     });
   },
   /** Returns several parts at once as { path: base64 }, opening the ZIP only once. */

@@ -70,6 +70,11 @@ struct DeckPackage {
         })
     }
 
+    /// Whether `storedPart` can read a part, without reading it.
+    func isStored(_ name: String) -> Bool {
+        entries.last { $0.name == name }?.method == 0
+    }
+
     /// The bytes of a part that is stored without compression, as PowerPoint
     /// stores pictures. Nil when there is no such part or it is compressed.
     func storedPart(_ name: String) -> Data? {
