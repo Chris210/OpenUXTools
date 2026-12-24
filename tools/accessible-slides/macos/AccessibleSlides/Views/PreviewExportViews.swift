@@ -810,7 +810,7 @@ struct ExportView: View {
             }
 
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 \(model.settings.wcagLevel.rawValue). Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
             StepActions(
                 nextTitle: String(localized: "Export Accessible Copy…"),

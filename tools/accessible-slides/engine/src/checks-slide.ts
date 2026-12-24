@@ -7,6 +7,7 @@ import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, r
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
+import { contrastFailures } from './checks-text.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
@@ -129,7 +130,20 @@ export function checkPlainBackgrounds(ctx: Context): void {
       detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`,
     })) {
       for (const slide of group.slides) {
+        // Pale text was readable on the old background. When its colour will
+        // not be corrected afterwards, the slide keeps that background.
+        const old = path(slide.doc.documentElement, NS.p, 'cSld', 'bg')?.cloneNode(true) as Element | undefined;
+        const failing = contrastFailures(ctx, slide).length;
         setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
+        if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failing) {
+          const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld')!;
+          remove(kid(cSld, NS.p, 'bg')!);
+          if (old) cSld.insertBefore(old, cSld.firstChild);
+          const item = ctx.items.find((i) => i.id === `plain-backgrounds:${slideId}`)!;
+          item.detail += ` Slide ${slide.number} keeps its background, because its text would be hard to read on a plain one and text contrast is not checked.`;
+          if (!--item.changed) item.status = 'flag';
+          continue;
+        }
         ctx.pkg.touch(slide.path);
       }
     }
@@ -618,13 +632,28 @@ export function checkAltText(ctx: Context): void {
 const VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
 
 export function checkLinkText(ctx: Context): void {
+  const destinations = new Map<string, Set<string>>();
   for (const slide of ctx.slides()) {
     const vague: string[] = [];
+    const shared: string[] = [];
     for (const link of desc(slide.doc, NS.a, 'hlinkClick')) {
       const rPr = link.parentNode as Element;
       if (rPr.localName !== 'rPr') continue;
       const text = (kid(rPr.parentNode as Element, NS.a, 't')?.textContent ?? '').trim();
       if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+      else if (ctx.settings.wcagLevel === 'AAA' && text) {
+        const rid = link.getAttributeNS(NS.r, 'id');
+        const target = slide.rels.find((r) => r.id === rid)?.target ?? link.getAttribute('action') ?? '';
+        const places = destinations.get(normalise(text)) ?? new Set<string>();
+        destinations.set(normalise(text), places.add(target));
+        if (places.size > 1 && [...places][0] !== target) shared.push(text);
+      }
+    }
+    if (shared.length) {
+      ctx.report('link-text', slide.number, {
+        count: shared.length, severity: 'fail', canFix: false,
+        detail: `Links with the same words as an earlier link that goes somewhere else: ${[...new Set(shared)].slice(0, 3).map((t) => `“${t.slice(0, 40)}”`).join(', ')}.`,
+      });
     }
     if (!vague.length) continue;
     ctx.report('link-text', slide.number, {
@@ -671,7 +700,7 @@ export function checkMedia(ctx: Context): void {
     const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
     if (gifs.length || videos.length) {
       const parts = [gifs.length ? plural(gifs.length, 'animated GIF') : '', videos.length ? plural(videos.length, 'video') : ''].filter(Boolean);
-      ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second.` });
+      ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second${ctx.settings.wcagLevel === 'AAA' ? ', however small or faint the flash' : ''}.` });
     }
   }
 }
@@ -757,7 +786,7 @@ export function checkSlideNumbers(ctx: Context): void {
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const bg = slideBackground(slide).fill;
-    const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb) : DARK_TEXT;
+    const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
     const inch = 914400;
     const cx = Math.round(2.6 * inch);
     const cy = Math.round(0.5 * inch);

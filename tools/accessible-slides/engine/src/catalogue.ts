@@ -50,10 +50,20 @@ export type CheckId =
   | 'overview-slide'
   | 'paragraph-bullets'
   | 'background-colour'
-  | 'reward-symbols';
+  | 'reward-symbols'
+  | 'media-alternatives'
+  | 'text-pictures'
+  | 'target-size'
+  | 'panel-colour'
+  | 'line-length'
+  | 'abbreviations'
+  | 'reading-level';
 
 export type Behaviour = 'auto' | 'review' | 'flag';
 export type Standard = 'wcag' | 'neurodivergent';
+/** The WCAG 2.2 conformance level chosen in Settings. Each includes the ones before it. */
+export const LEVELS = ['A', 'AA', 'AAA'] as const;
+export type Level = (typeof LEVELS)[number];
 /**
  * Who a change mainly helps, shown in the app as "Helps: …". Each tag rests
  * on a published source (see the README); a change gets no tag without one.
@@ -63,6 +73,8 @@ export type Helps = 'autistic' | 'dyslexic' | 'adhd';
 export interface CheckDefinition {
   id: CheckId;
   standard: Standard;
+  /** The lowest WCAG level that asks for the check. Not set for changes that go beyond WCAG. */
+  level?: Level;
   group: string;
   groupNote?: string;
   title: string;
@@ -113,69 +125,104 @@ const RELLO = 'Rello and Bigham (2017)';
 
 const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   {
-    id: 'text-contrast', standard: 'wcag', group: 'Perceivable', title: 'Text contrast',
+    id: 'text-contrast', standard: 'wcag', level: 'AA', group: 'Perceivable', title: 'Text contrast',
     description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
     reference: 'SC 1.4.3 Contrast (Minimum) · AA', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'non-text-contrast', standard: 'wcag', group: 'Perceivable', title: 'Non-text contrast',
+    id: 'non-text-contrast', standard: 'wcag', level: 'AA', group: 'Perceivable', title: 'Non-text contrast',
     description: 'Strengthens lines and shape borders to at least 3:1 against the background.',
     reference: 'SC 1.4.11 Non-text Contrast · AA', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'colour-only', standard: 'wcag', group: 'Perceivable', title: 'Colour is not the only cue',
+    id: 'colour-only', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Colour is not the only cue',
     description: 'Finds charts without data labels, where colour alone may carry meaning, so you can add labels or patterns.',
     reference: 'SC 1.4.1 Use of Color · A', behaviour: 'review', defaultOn: true,
   },
   {
-    id: 'alt-text', standard: 'wcag', group: 'Perceivable', title: 'Alternative text',
+    id: 'alt-text', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Alternative text',
     description: 'Suggests alt text for each image for you to check, and marks decorative images so screen readers skip them.',
     reference: 'SC 1.1.1 Non-text Content · A', behaviour: 'review', defaultOn: true,
   },
   {
-    id: 'reading-order', standard: 'wcag', group: 'Perceivable', title: 'Reading order',
+    id: 'reading-order', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Reading order',
     description: 'Sets the screen-reader order: the slide title first, then the content from top to bottom, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden.',
     reference: 'SC 1.3.2 Meaningful Sequence · A', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'headings-lists', standard: 'wcag', group: 'Perceivable', title: 'Headings and lists',
+    id: 'headings-lists', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Headings and lists',
     description: 'Turns bullets typed as characters (•, - or *) into real list formatting.',
     reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'table-headers', standard: 'wcag', group: 'Perceivable', title: 'Table header rows',
+    id: 'table-headers', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Table header rows',
     description: 'Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.',
     reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'captions', standard: 'wcag', group: 'Perceivable', title: 'Captions for video',
+    id: 'captions', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Captions for video',
     description: 'Flags embedded video so you can check it has captions.',
     reference: 'SC 1.2.2 Captions (Prerecorded) · A', behaviour: 'flag', defaultOn: true,
   },
   {
-    id: 'slide-titles', standard: 'wcag', group: 'Operable', title: 'Slide titles',
+    id: 'slide-titles', standard: 'wcag', level: 'A', group: 'Operable', title: 'Slide titles',
     description: 'Gives every slide a unique title. Added titles sit just above the slide, so screen readers find them but the layout does not change.',
     reference: 'SC 2.4.2 Page Titled · A', behaviour: 'review', defaultOn: true,
   },
   {
-    id: 'link-text', standard: 'wcag', group: 'Operable', title: 'Link text',
+    id: 'link-text', standard: 'wcag', level: 'A', group: 'Operable', title: 'Link text',
     description: 'Flags links such as “click here” or bare web addresses, so you can say where the link goes.',
     reference: 'SC 2.4.4 Link Purpose (In Context) · A', behaviour: 'review', defaultOn: true,
   },
   {
-    id: 'timing', standard: 'wcag', group: 'Operable', title: 'Timing',
+    id: 'timing', standard: 'wcag', level: 'A', group: 'Operable', title: 'Timing',
     description: 'Removes automatic slide advance, looping slide shows and endlessly repeating animation.',
     reference: 'SC 2.2.2 Pause, Stop, Hide · A', behaviour: 'auto', defaultOn: true,
   },
   {
-    id: 'flashing', standard: 'wcag', group: 'Operable', title: 'Flashing content',
+    id: 'flashing', standard: 'wcag', level: 'A', group: 'Operable', title: 'Flashing content',
     description: 'Flags animated GIFs and video, which may flash more than three times a second.',
     reference: 'SC 2.3.1 Three Flashes or Below Threshold · A', behaviour: 'flag', defaultOn: true,
   },
   {
-    id: 'language', standard: 'wcag', group: 'Understandable', title: 'Language',
+    id: 'language', standard: 'wcag', level: 'A', group: 'Understandable', title: 'Language',
     description: 'Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.',
     reference: 'SC 3.1.1 and 3.1.2 Language · A, AA', behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'media-alternatives', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Video and audio alternatives',
+    description: 'Lists each video and sound, so you can check it has a transcript or an audio description.',
+    reference: 'SC 1.2.1, 1.2.3 and 1.2.5 Media Alternatives · A, AA', behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'text-pictures', standard: 'wcag', level: 'AA', group: 'Perceivable', title: 'Pictures of text',
+    description: 'Lists pictures that hold several words, so you can use real text instead. Logos are exempt.',
+    reference: 'SC 1.4.5 Images of Text · AA', behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'target-size', standard: 'wcag', level: 'AA', group: 'Operable', title: 'Size of buttons and links',
+    description: 'Enlarges buttons and linked shapes smaller than 24 pixels where there is room, and lists the rest.',
+    reference: 'SC 2.5.8 Target Size (Minimum) · AA', behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'panel-colour', standard: 'wcag', level: 'AAA', group: 'Perceivable', title: 'Panels behind text',
+    description: 'Lightens or darkens panels where no text colour can reach the contrast needed. This may change brand colours.',
+    reference: 'SC 1.4.6 Contrast (Enhanced) · AAA', behaviour: 'review', defaultOn: true,
+  },
+  {
+    id: 'line-length', standard: 'wcag', level: 'AAA', group: 'Perceivable', title: 'Line length and paragraph gaps',
+    description: 'Lists lines of more than 80 characters, and paragraphs that sit too close together.',
+    reference: 'SC 1.4.8 Visual Presentation · AAA', behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'abbreviations', standard: 'wcag', level: 'AAA', group: 'Understandable', title: 'Abbreviations',
+    description: 'Lists abbreviations that are not explained, so you can give the full form the first time.',
+    reference: 'SC 3.1.4 Abbreviations · AAA', behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'reading-level', standard: 'wcag', level: 'AAA', group: 'Understandable', title: 'Reading level',
+    description: 'Lists slides in English that need more than nine years of schooling to read.',
+    reference: 'SC 3.1.5 Reading Level · AAA', behaviour: 'flag', defaultOn: true,
   },
   {
     id: 'dyslexia-font', standard: 'neurodivergent', group: 'Text and type', title: 'Dyslexia-friendly font',
@@ -310,9 +357,52 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
 };
 
 /** Changes Automatic mode leaves off. */
-const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide'];
+const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour'];
 
 export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [], automatic: !NOT_AUTOMATIC.includes(c.id) }));
+
+/**
+ * How a check differs at a level other than AA. At AAA some changes made for
+ * neurodivergent people also answer a WCAG criterion, so they count there.
+ */
+const AT_LEVEL: Partial<Record<Level, Partial<Record<CheckId, Partial<CheckDefinition>>>>> = {
+  A: {
+    language: { reference: 'SC 3.1.1 Language of Page · A' },
+    'media-alternatives': { reference: 'SC 1.2.1 and 1.2.3 Media Alternatives · A' },
+  },
+  AAA: {
+    'text-contrast': {
+      description: 'Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
+      reference: 'SC 1.4.6 Contrast (Enhanced) · AAA',
+    },
+    'link-text': {
+      description: 'Flags links such as “click here” or bare web addresses, so you can say where the link goes. Also flags links with the same words that go to different places.',
+      reference: 'SC 2.4.9 Link Purpose (Link Only) · AAA',
+    },
+    'target-size': {
+      description: 'Enlarges buttons and linked shapes smaller than 44 pixels where there is room, and lists the rest.',
+      reference: 'SC 2.5.5 Target Size (Enhanced) · AAA',
+    },
+    'media-alternatives': {
+      description: 'Lists each video and sound, so you can check it has a full text version, an audio description, sign language and quiet background sound.',
+      reference: 'SC 1.2.6, 1.2.7, 1.2.8 and 1.4.7 Media Alternatives · AAA',
+    },
+    'text-pictures': { reference: 'SC 1.4.9 Images of Text (No Exception) · AAA' },
+    flashing: { reference: 'SC 2.3.2 Three Flashes · AAA' },
+    timing: { reference: 'SC 2.2.2, 2.2.3 and 3.2.5 Timing · A, AAA' },
+    'slide-titles': { reference: 'SC 2.4.2 Page Titled and 2.4.10 Section Headings · A, AAA' },
+    'line-spacing': { standard: 'wcag', group: 'Perceivable', reference: 'SC 1.4.8 Visual Presentation · AAA' },
+    'left-aligned': { standard: 'wcag', group: 'Perceivable', reference: 'SC 1.4.8 Visual Presentation · AAA' },
+    'reduce-motion': { standard: 'wcag', group: 'Operable', reference: 'SC 2.3.3 Animation from Interactions · AAA' },
+    'sound-effects': { standard: 'wcag', group: 'Operable', reference: 'SC 2.2.4 Interruptions · AAA' },
+    'slide-numbers': { standard: 'wcag', group: 'Operable', reference: 'SC 2.4.8 Location · AAA', defaultOn: true },
+    'figurative-language': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.3 Unusual Words · AAA' },
+  },
+};
+
+/** The checks EverySlide makes at a level, worded for it. Checks above the level are left out. */
+export const checksAt = (level: Level): CheckDefinition[] =>
+  CHECKS.filter((c) => LEVELS.indexOf(c.level ?? 'A') <= LEVELS.indexOf(level)).map((c) => ({ ...c, ...AT_LEVEL[level]?.[c.id] }));
 
 export const CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c])) as Record<CheckId, CheckDefinition>;
 
@@ -324,6 +414,8 @@ export interface Settings {
   longSentenceWords: number;
   /** The colour every slide's background gets, applied before contrast is checked. 'default' keeps the deck's own backgrounds. */
   backgroundColour: BackgroundChoice;
+  /** The WCAG 2.2 level the deck is checked against. */
+  wcagLevel: Level;
 }
 
 /** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
@@ -336,6 +428,7 @@ export const DEFAULT_SETTINGS: Settings = {
   busySlideObjects: 6,
   longSentenceWords: 20,
   backgroundColour: 'default',
+  wcagLevel: 'AA',
 };
 
 /**
@@ -389,6 +482,10 @@ export const SOURCES = [
   {
     id: 'home-office',
     ...harvard({ lead: 'Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’,', title: 'Accessibility in government', rest: ', 2 September', url: 'https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/' }),
+  },
+  {
+    id: 'kincaid1975',
+    ...harvard({ lead: 'Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975)', title: 'Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel', rest: '. Research Branch Report 8-75', url: 'https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary', accessed: '24 December 2026' }),
   },
   {
     id: 'dsm5',

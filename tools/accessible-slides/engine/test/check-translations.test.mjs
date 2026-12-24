@@ -11,7 +11,8 @@ import { loadEngine } from './harness.mjs';
 const app = new URL('../../macos/AccessibleSlides/', import.meta.url);
 const table = (name) => JSON.parse(readFileSync(new URL(`${name}.xcstrings`, app), 'utf8')).strings;
 const checks = table('Checks');
-const { checks: definitions, groups } = loadEngine().call('catalogue');
+const { levels, groups } = loadEngine().call('catalogue');
+const definitions = Object.values(levels).flat();
 
 const shown = new Set([
   ...definitions.flatMap((c) => [c.title, c.description]),

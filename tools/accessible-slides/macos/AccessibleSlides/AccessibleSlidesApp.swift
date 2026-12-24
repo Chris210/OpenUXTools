@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// EverySlide: checks PowerPoint decks against WCAG 2.2 AA and applies
+// EverySlide: checks PowerPoint decks against WCAG 2.2 and applies
 // neurodivergent-friendly changes. Part of Open UX Tools.
 
 import AppKit

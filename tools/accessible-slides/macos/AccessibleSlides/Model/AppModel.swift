@@ -188,7 +188,12 @@ final class AppModel {
 
     var catalogue: Catalogue?
     var enabled: [String: Bool] = [:] { didSet { saveProfile() } }
-    var settings: EngineSettings = .defaults { didSet { saveSettings() } }
+    var settings: EngineSettings = .defaults {
+        didSet {
+            saveSettings()
+            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() }
+        }
+    }
     var excluded: Set<String> = []
     var reviewed: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
@@ -198,6 +203,8 @@ final class AppModel {
     private var readingOrderTask: Task<Void, Never>?
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
+    /// The words Vision reads in each picture, sent to the engine.
+    private var pictureText: [String: String] = [:]
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
@@ -298,15 +305,47 @@ final class AppModel {
 
     func loadCatalogue() async {
         do {
-            let catalogue = try await Engine.shared.catalogue()
+            var catalogue = try await Engine.shared.catalogue()
+            catalogue.level = settings.wcagLevel
             self.catalogue = catalogue
             let stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
-            var values: [String: Bool] = [:]
-            for check in catalogue.checks { values[check.id] = stored[check.id] ?? check.defaultOn }
+            // Checks added since the switches were saved follow the built-in
+            // profile in use, so an update does not turn it into Custom.
+            let profile = BuiltInProfile.allCases.first { profile in
+                catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
+            }
+            // AAA has every check, so the switches of the other levels are kept too.
+            var values = stored
+            for check in catalogue.checks + catalogue.checks(at: .aaa) where values[check.id] == nil {
+                values[check.id] = stored.isEmpty ? check.defaultOn : profile?.isOn(check) ?? check.defaultOn
+            }
             enabled = values
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// Moves to the WCAG level chosen in Settings, and checks the open deck again.
+    private func changeLevel() {
+        guard let old = catalogue else { return }
+        let profile = profileChoice
+        var new = old
+        new.level = settings.wcagLevel
+        catalogue = new
+        var values = enabled
+        for check in new.checks {
+            if case .builtIn(let builtIn) = profile {
+                values[check.id] = builtIn.isOn(check)
+            } else if let before = old.check(check.id), before.defaultOn != check.defaultOn, isOn(check.id) == before.defaultOn {
+                // Nobody chose this switch, so it follows the new level's default.
+                values[check.id] = check.defaultOn
+            }
+        }
+        enabled = values
+        // Automatic makes its copy again when it is saved, as for any setting.
+        guard mode == .pro, fileData != nil else { return }
+        stopWorkOnFile()
+        Task { await analyse() }
     }
 
     // MARK: Profiles
@@ -328,7 +367,7 @@ final class AppModel {
             switch self {
             case .both: check.standard == .wcag || check.defaultOn
             case .accessibleOnly: check.standard == .wcag
-            case .neurodivergentOnly: check.standard == .neurodivergent && check.defaultOn
+            case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
             }
         }
     }
@@ -425,6 +464,8 @@ final class AppModel {
         // A font or background this version does not offer would leave its menu empty.
         if let fonts = catalogue?.fonts, !fonts.contains(loaded.font) { loaded.font = settings.font }
         if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
+        // A profile is about which changes to make. The level is this person's own setting.
+        loaded.wcagLevel = settings.wcagLevel
         settings = loaded
     }
 
@@ -728,6 +769,7 @@ final class AppModel {
         stopTitleSuggestions()
         stopAltTextSuggestions()
         languageHints = [:]
+        pictureText = [:]
         plainEnglish = []
         saved = nil
     }
@@ -802,7 +844,8 @@ final class AppModel {
             altText: altText,
             titles: titles,
             commentDate: Self.commentDate(),
-            languageHints: languageHints.isEmpty ? nil : languageHints
+            languageHints: languageHints.isEmpty ? nil : languageHints,
+            pictureText: pictureText.isEmpty ? nil : pictureText
         )
         if !automaticActive, !readingOrder.isEmpty { options.readingOrder = readingOrder }
         // Settings › Automatic can leave unchecked alt text and titles as
@@ -812,15 +855,20 @@ final class AppModel {
     }
 
     /// Checks the deck. When Natural Language finds slides clearly in one
-    /// language, checks once more with those, so untagged text can be tagged.
+    /// language, or Vision finds words in pictures, checks once more with
+    /// those, so untagged text can be tagged and pictures of text listed.
     private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
         await catalogueTask?.value
+        let generation = fileGeneration
         languageHints = [:]
         let first = try await Engine.shared.analyse(data, options: options, progress: progressHandler())
         let hints = SlideLanguage.hints(for: first.slides ?? [])
-        guard !hints.isEmpty else { return first }
+        // Read once for each file, whatever the level, as the level can change later.
+        let words = pictureText.isEmpty ? await AltTextSuggester.textInPictures(data, images: first.images) : [:]
+        guard generation == fileGeneration else { return first }
         languageHints = hints
-        guard SlideLanguage.canChange(first, hints: hints) else { return first }
+        if !words.isEmpty { pictureText = words }
+        guard !words.isEmpty || SlideLanguage.canChange(first, hints: hints) else { return first }
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
@@ -1560,15 +1608,7 @@ final class AppModel {
         pendingMode = nil
         mode = newMode
         guard fileURL != nil else { return }
-        // A check, title or alt text pass still running for the other mode
-        // must stop, or it would finish later and change this mode's screens
-        // (Automatic's run setting its stage to ready inside Review Each
-        // Change, or an older preview replacing a newer one).
-        fileGeneration += 1
-        suggestionTask?.cancel()
-        suggestionTask = nil
-        stopTitleSuggestions()
-        stopAltTextSuggestions()
+        stopWorkOnFile()
         if newMode == .pro {
             automaticActive = false
             automaticStage = .upload
@@ -1580,6 +1620,18 @@ final class AppModel {
         } else {
             Task { await runAutomatic() }
         }
+    }
+
+    /// A check, title or alt text pass still running for the other mode or
+    /// WCAG level must stop, or it would finish later and change this one's
+    /// screens (Automatic's run setting its stage to ready inside Review Each
+    /// Change, or an older preview replacing a newer one).
+    private func stopWorkOnFile() {
+        fileGeneration += 1
+        suggestionTask?.cancel()
+        suggestionTask = nil
+        stopTitleSuggestions()
+        stopAltTextSuggestions()
     }
 
     // MARK: Helpers

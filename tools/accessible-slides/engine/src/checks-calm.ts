@@ -28,7 +28,7 @@ import { removeTimeNode } from './animations.ts';
 import { isAddedSlide, isOverviewSlide } from './review-notes.ts';
 
 /** Slides of the original deck, leaving out the review and overview slides this tool writes. */
-function* ownSlides(ctx: Context) {
+export function* ownSlides(ctx: Context) {
   for (const slide of ctx.slides()) if (!isAddedSlide(slide)) yield slide;
 }
 
@@ -245,7 +245,7 @@ export function sentences(text: string): string[] {
 }
 
 /** The slide's paragraphs, leaving out footers and the slide number this tool adds. */
-function slideParagraphs(slide: Slide): string[] {
+export function slideParagraphs(slide: Slide): string[] {
   return textBodies(slide.doc)
     .filter(({ shape }) => shape.role !== 'footer' && !isAddedSlideNumber(shape.name))
     .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))

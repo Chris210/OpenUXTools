@@ -5,10 +5,11 @@
 // functions return null, and the checks leave that text alone rather than
 // guess.
 
-import { NS, FILL, firstDesc, kid, kids, parseXml, path } from './xml.ts';
+import { NS, FILL, SPPR_ORDER, firstDesc, kid, kids, parseXml, path } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import { findMasterPlaceholder, findPlaceholder } from './pptx.ts';
 import { whatIsBehind } from './geometry.ts';
+import { setBackground, setFill } from './edit.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 
 export type RGB = [number, number, number];
@@ -54,10 +55,28 @@ export function contrast(a: RGB, b: RGB): number {
 /** Dark text from the shared design tokens, and white. */
 export const DARK_TEXT: RGB = [0x1d, 0x1f, 0x23];
 export const LIGHT_TEXT: RGB = [0xff, 0xff, 0xff];
+const BLACK: RGB = [0, 0, 0];
 export const SOFT_BACKGROUND: RGB = [0xfa, 0xf8, 0xf3];
 
-export function bestTextColour(background: RGB): RGB {
-  return contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+/**
+ * Dark text or white, whichever stands out more. On a mid-tone neither may
+ * reach `needed`; pure black is used there if it stands out more still. (One
+ * of black and white always reaches 4.5:1, but not 7:1.)
+ */
+export function bestTextColour(background: RGB, needed = 4.5): RGB {
+  const best = contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+  return contrast(best, background) < needed && contrast(BLACK, background) > contrast(best, background) ? BLACK : best;
+}
+
+/** `background` lightened or darkened just far enough for black or white text to reach `needed`. */
+export function panelColour(background: RGB, needed: number): RGB {
+  for (let step = 0; step <= 100; step++) {
+    for (const towards of [LIGHT_TEXT, BLACK]) {
+      const colour = blend(towards, step / 100, background);
+      if (contrast(bestTextColour(colour, needed), colour) >= needed) return colour;
+    }
+  }
+  return LIGHT_TEXT;
 }
 
 function rgbToHsl([r, g, b]: RGB): [number, number, number] {
@@ -320,6 +339,25 @@ function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
   return [shape.el, ...inherited].filter((el): el is Element => !!el);
 }
 
+/**
+ * Changes the colour text sits on: a table cell, the text's own shape, a
+ * shape behind it, or the slide's background. The same places as
+ * textBackground(), in the same order. Returns null, for the caller to leave
+ * alone, when the colour comes from the layout or master, which other slides share.
+ */
+export function backgroundPainter(body: Element, shape: ShapeInfo, slide: Slide): ((rgb: RGB) => void) | null {
+  const cell = shape.kind === 'graphicFrame' ? kid(body.parentNode as Element, NS.a, 'tcPr') : null;
+  if (cell && fillOf(cell, slide)?.kind === 'solid') return (rgb) => setFill(cell, rgb, TCPR_ORDER);
+  const paint = (el: Element) => {
+    const spPr = kid(el, NS.p, 'spPr');
+    return spPr && el.ownerDocument === slide.doc ? (rgb: RGB) => setFill(spPr, rgb, SPPR_ORDER) : null;
+  };
+  if (shape.kind === 'sp' && lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f)?.kind === 'solid') return paint(shape.el);
+  const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? 'none');
+  if (behind) return behind.kind === 'solid' ? paint(behind.el) : null;
+  return (rgb) => setBackground(slide.doc, rgb);
+}
+
 /** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
 export function hasInvisibleEdges(shape: ShapeInfo, slide: Slide): boolean {
   const looks = lookFrom(shape, slide);
@@ -332,6 +370,8 @@ export function hasInvisibleEdges(shape: ShapeInfo, slide: Slide): boolean {
   const shown = (read: (el: Element) => Fill | undefined) => (looks.map(read).find((f) => f !== undefined)?.kind ?? 'none') !== 'none';
   return !shown((el) => ownFill(el, slide)) && !shown(outline);
 }
+
+const TCPR_ORDER: (string | string[])[] = ['lnL', 'lnR', 'lnT', 'lnB', 'lnTlToBr', 'lnBlToTr', 'cell3D', FILL, 'headers', 'extLst'];
 
 /** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
 const NO_TABLE_STYLE = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}';

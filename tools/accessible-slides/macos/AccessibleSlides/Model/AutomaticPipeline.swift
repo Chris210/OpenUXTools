@@ -70,15 +70,16 @@ enum AutomaticPipeline {
         }
 
         // 2. The Automatic mode fixes, with the person's own settings.
-        let catalogue = try await Engine.shared.catalogue()
-        var enabled: [String: Bool] = [:]
-        // The same changes as Automatic in the window (Settings › Automatic).
-        for check in catalogue.checks { enabled[check.id] = AutomaticChoices.isOn(check) }
         var settings = EngineSettings.defaults
         if let stored = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
             settings = value
         }
+        var catalogue = try await Engine.shared.catalogue()
+        catalogue.level = settings.wcagLevel
+        var enabled: [String: Bool] = [:]
+        // The same changes as Automatic in the window (Settings › Automatic).
+        for check in catalogue.checks { enabled[check.id] = AutomaticChoices.isOn(check) }
         var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: commentDate())
         // No one reviews this copy before it is saved, so suggested alt text and
@@ -93,7 +94,9 @@ enum AutomaticPipeline {
         if !hints.isEmpty {
             options.languageHints = hints
         }
-        if SlideLanguage.canChange(analysis, hints: hints) {
+        let words = await AltTextSuggester.textInPictures(data, images: analysis.images)
+        if !words.isEmpty { options.pictureText = words }
+        if !words.isEmpty || SlideLanguage.canChange(analysis, hints: hints) {
             analysis = try await Engine.shared.analyse(data, options: options)
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })

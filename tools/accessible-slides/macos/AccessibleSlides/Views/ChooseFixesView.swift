@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Pro mode, step 2: Choose fixes. Two tabs (WCAG 2.2 AA and
+// Pro mode, step 2: Choose fixes. Two tabs (WCAG 2.2 and
 // Neurodivergent-friendly), a switch per change, the fix profile at the
 // top and a summary.
 
@@ -12,6 +12,8 @@ struct ChooseFixesView: View {
     @Environment(\.ouxTextScale) private var scale
     @State private var tab: Standard = .wcag
     @State private var query = ""
+    @AppStorage(SettingsView.tabKey) private var settingsTab = "automatic"
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         if let catalogue = model.catalogue {
@@ -36,6 +38,15 @@ struct ChooseFixesView: View {
                     )
                     // Search expand: finds a fix by name, description or reference.
                     ExpandingSearchField(text: $query, prompt: String(localized: "Find a fix"))
+                }
+                if tab == .wcag {
+                    WrapRow {
+                        Text("Checking against WCAG 2.2 \(catalogue.level.rawValue)").ouxFont(.body)
+                        Button {
+                            settingsTab = "general"
+                            openSettings()
+                        } label: { Text("Change Level…").controlText() }
+                    }
                 }
                 if !query.isEmpty, !checks.contains(where: { $0.matches(query) }) {
                     noMatches(catalogue: catalogue)
@@ -274,7 +285,7 @@ private struct Aside: View {
     }
 
     private var sources: [Source] {
-        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] : ["bda", "home-office", "coga", "dsm5", "otermans2026", "rello2017"]
+        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] + (model.settings.wcagLevel == .aaa ? ["kincaid1975"] : []) : ["bda", "home-office", "coga", "dsm5", "otermans2026", "rello2017"]
         return (model.catalogue?.sources ?? []).filter { ids.contains($0.id) }
     }
 

@@ -6,7 +6,7 @@ import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, r
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, isContinuedLabel, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { bestTextColour, blend, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, runFont, runStyle, textBackground } from './style.ts';
+import { backgroundPainter, bestTextColour, blend, panelColour, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, rgbToHex, runFont, runStyle, textBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
@@ -576,9 +576,21 @@ function highlightOf(run: Element, slide: Slide): Fill | null {
   return rgb && opacity(choice) >= 1 ? { kind: 'solid', rgb } : { kind: 'complex', type: 'highlight' };
 }
 
-/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
-export function contrastFailures(ctx: Context, slide: Slide): { run: Element; background: RGB; ratio: number }[] {
-  const failures: { run: Element; background: RGB; ratio: number }[] = [];
+interface ContrastFailure {
+  run: Element;
+  shape: ShapeInfo;
+  body: Element;
+  background: RGB;
+  ratio: number;
+  needed: number;
+  /** The best colour for the text, and whether it reaches the contrast needed. */
+  best: RGB;
+  reachable: boolean;
+}
+
+/** Text on the slide below the contrast the chosen WCAG level needs, against what is really behind it (solid colours only). */
+export function contrastFailures(ctx: Context, slide: Slide): ContrastFailure[] {
+  const failures: ContrastFailure[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
     if (!runText(run).trim()) continue;
     const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
@@ -589,25 +601,77 @@ export function contrastFailures(ctx: Context, slide: Slide): { run: Element; ba
     // See-through text looks like its colour blended with what is behind.
     const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
     const ratio = contrast(colour, background.rgb);
-    const needed = isLargeText(style) ? 3 : 4.5;
-    if (ratio < needed) failures.push({ run, background: background.rgb, ratio });
+    const needed = ctx.contrastNeeded(isLargeText(style));
+    if (ratio >= needed) continue;
+    const best = bestTextColour(background.rgb, needed);
+    failures.push({ run, shape, body, background: background.rgb, ratio, needed, best, reachable: contrast(best, background.rgb) >= needed });
   }
   return failures;
 }
 
-export function checkTextContrast(ctx: Context): void {
+/**
+ * At AAA no text colour reaches 7:1 on a mid-tone, so the panel itself has to
+ * change. That can alter brand colours: Automatic leaves this off, and in
+ * Review Each Change it waits to be checked. Runs before checkTextContrast,
+ * which then gives the text its colour.
+ */
+export function checkPanelColour(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const failures = contrastFailures(ctx, slide);
-    if (!failures.length) continue;
-    const lowest = Math.min(...failures.map((f) => f.ratio));
-    if (ctx.report('text-contrast', slide.number, {
-      count: failures.length,
+    const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && !highlightOf(f.run, slide));
+    const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
+    if (!stuck.length) continue;
+    const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(', ');
+    if (!ctx.report('panel-colour', slide.number, {
+      count: stuck.length,
       severity: 'fail',
-      detail: `${plural(failures.length, 'text run')} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.`,
-    })) {
-      for (const { run, background } of failures) setRunColour(run, bestTextColour(background));
-      ctx.pkg.touch(slide.path);
+      canFix: panels.length > 0,
+      changes: panels.length,
+      detail: `${plural(stuck.length, 'text run')} on a colour (${colours}) where no text colour reaches ${stuck[0]!.needed}:1.` +
+        (panels.length < stuck.length ? ' A colour that comes from the template is not changed here; change it in the slide master.' : ''),
+    })) continue;
+    for (const f of panels) {
+      // An earlier run on the same panel may have changed it already.
+      const now = textBackground(f.body, f.shape, slide);
+      if (now.kind === 'solid') backgroundPainter(f.body, f.shape, slide)?.(panelColour(now.rgb, f.needed));
     }
+    ctx.pkg.touch(slide.path);
+  }
+}
+
+export function checkTextContrast(ctx: Context): void {
+  for (const slide of ctx.slides()) fixContrast(ctx, slide, contrastFailures(ctx, slide));
+}
+
+/**
+ * Text that no longer fits goes back to its first size, which may be too
+ * small to count as large text, so it can need more contrast than it did.
+ */
+export function recheckContrast(ctx: Context): void {
+  if (!ctx.enabled('text-contrast')) return;
+  for (const slide of ctx.pkg.slides) {
+    if (ctx.options.excluded?.includes(`text-contrast:${slide.number}`)) continue;
+    fixContrast(ctx, slide, contrastFailures(ctx, slide).filter((f) => f.reachable));
+  }
+}
+
+function fixContrast(ctx: Context, slide: Slide, failures: ContrastFailure[]): void {
+  if (!failures.length) return;
+  const lowest = Math.min(...failures.map((f) => f.ratio));
+  const reachable = failures.filter((f) => f.reachable);
+  const stuck = failures.length - reachable.length;
+  // Even where 7:1 is out of reach, text below the AA minimum is brought up to it.
+  const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
+  if (ctx.report('text-contrast', slide.number, {
+    count: failures.length,
+    severity: 'fail',
+    canFix: toChange.length > 0,
+    changes: reachable.length,
+    ...(stuck ? { reviewed: !!ctx.options.reviewed?.includes(`text-contrast:${slide.number}`) } : {}),
+    detail: `${plural(failures.length, 'text run')} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` +
+      (stuck ? ` ${stuck === 1 ? '1 is' : `${stuck} are`} on a colour where no text colour reaches ${failures.find((f) => !f.reachable)!.needed}:1. Make the panel or background lighter or darker.` : ''),
+  })) {
+    for (const { run, best } of toChange) setRunColour(run, best);
+    ctx.pkg.touch(slide.path);
   }
 }
 
@@ -635,7 +699,7 @@ interface TextSnapshot {
 }
 
 /** The space before or after a paragraph, in EMU, from its own or inherited settings. */
-function paragraphGap(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, which: 'spcBef' | 'spcAft'): number {
+export function paragraphGap(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, which: 'spcBef' | 'spcAft'): number {
   const points = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
     const el = kid(pPr, NS.a, which);
     if (!el) return null;

@@ -12,7 +12,7 @@
 // Nothing here reads or writes files or the network. The caller passes the
 // presentation in and decides where the result goes.
 
-import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, SOURCES } from './catalogue.ts';
+import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, LEVELS, SOURCES, checksAt } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
@@ -46,13 +46,16 @@ import {
   checkLanguage,
   slideLanguages,
   checkLineSpacing,
+  checkPanelColour,
   checkTextContrast,
   checkTextSize,
   checkTypedBullets,
   checkTableHeaders,
   keepTextOnSlide,
+  recheckContrast,
   snapshotText,
 } from './checks-text.ts';
+import { checkAbbreviations, checkLineLength, checkMediaAlternatives, checkReadingLevel, checkTargetSize, checkTextPictures } from './checks-level.ts';
 import {
   checkAltText,
   checkBusySlides,
@@ -109,15 +112,22 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkLinkText,
   checkCharts,
   checkMedia,
+  checkMediaAlternatives,
+  checkTextPictures,
+  checkTargetSize,
   checkBusySlides,
   checkLongSentences,
+  checkAbbreviations,
+  checkReadingLevel,
   checkFigurativeLanguage,
   checkRewardSymbols,
   checkOverviewSlide,
   checkSlideNumbers,
   checkLanguage,
+  checkPanelColour,
   checkTextContrast,
   checkNonTextContrast,
+  checkLineLength,
 ];
 
 export interface Summary {
@@ -143,13 +153,14 @@ export interface SlideText {
   paragraphs: string[];
 }
 
-function summarise(items: Item[]): Summary {
-  const wcag = items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.standard === 'wcag');
+function summarise(ctx: Context): Summary {
+  const { items, checks } = ctx;
+  const wcag = items.filter((i) => checks.get(i.checkId)?.standard === 'wcag');
   return {
     wcagFail: new Set(wcag.filter((i) => i.severity === 'fail').map((i) => i.checkId)).size,
     wcagReview: new Set(wcag.filter((i) => i.severity === 'review').map((i) => i.checkId)).size,
     neurodivergent: new Set(items.filter((i) => !wcag.includes(i)).map((i) => i.checkId)).size,
-    autoFixable: new Set(items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.behaviour === 'auto').map((i) => i.checkId)).size,
+    autoFixable: new Set(items.filter((i) => checks.get(i.checkId)?.behaviour === 'auto').map((i) => i.checkId)).size,
     slidesWithIssues: new Set(items.filter((i) => i.slide > 0).map((i) => i.slide)).size,
   };
 }
@@ -192,7 +203,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
       .map((t) => t.trim())
       .filter(Boolean),
   }));
-  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx.items) };
+  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx) };
 }
 
 export interface ApplyResult {
@@ -246,6 +257,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   ctx.step = PIPELINE.length + 1;
   const plans: SplitPlan[] = [];
   const commented = keepTextOnSlide(ctx, before, plans);
+  recheckContrast(ctx);
   // After the other text changes, so the room bullet points need is
   // measured with the final font, size and spacing.
   ctx.step = PIPELINE.length + 2;
@@ -312,7 +324,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
       titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
       needsReview: items.filter((i) => i.status === 'needs-review' || i.status === 'flag').length,
-      turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
+      turnedOff: [...ctx.checks.values()].filter((c) => !ctx.enabled(c.id)).length,
       slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size,
     },
   };
@@ -349,7 +361,7 @@ const remembered = new Map<string, { version: string; deck: SlideCopier }>();
 export const bridge = {
   version: VERSION,
   catalogue(): string {
-    return wrap(() => ({ checks: CHECKS, groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
+    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
   },
   analyse(base64: string, optionsJson: string): string {
     return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));
