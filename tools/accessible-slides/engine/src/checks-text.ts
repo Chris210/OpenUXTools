@@ -401,13 +401,51 @@ const TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
 /** Dashes and asterisks start other things too, such as a quote's attribution. */
 const DASH_BULLET = /^\s*[–\-*]/u;
 
+/** “1.” or “1)”, as typed at the start of a line. */
+const TYPED_NUMBER = /^\s*(\d{1,2})([.)])\s+/;
+
+/** Lines next to each other in one text box that count up from any number: at least two. */
+function typedNumbers(body: Element): Map<Element, { type: string; startAt: string }> {
+  const found = new Map<Element, { type: string; startAt: string }>();
+  let list: { paragraph: Element; number: number; mark: string }[] = [];
+  const finish = () => {
+    if (list.length > 1) for (const { paragraph, mark } of list) found.set(paragraph, { type: mark === ')' ? 'arabicParenR' : 'arabicPeriod', startAt: String(list[0]!.number) });
+    list = [];
+  };
+  for (const paragraph of kids(body, NS.a, 'p')) {
+    const match = hasOwnBullet(paragraph) ? null : paragraphText(paragraph).match(TYPED_NUMBER);
+    const last = list.at(-1);
+    if (last && (!match || Number(match[1]) !== last.number + 1 || match[2] !== last.mark)) finish();
+    // A list may start at any number from 1, but not at 0.
+    if (match && Number(match[1]) > 0) list.push({ paragraph, number: Number(match[1]), mark: match[2]! });
+  }
+  finish();
+  return found;
+}
+
+function hasOwnBullet(paragraph: Element): boolean {
+  const pPr = kid(paragraph, NS.a, 'pPr');
+  return !!pPr && !!(kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip'));
+}
+
+/** Removes the typed bullet or number and the space after it, even when split over several runs. */
+function removeStart(paragraph: Element, length: number): void {
+  for (const run of runs(paragraph)) {
+    if (length <= 0) break;
+    const t = kid(run, NS.a, 't');
+    if (!t) continue;
+    const text = t.textContent ?? '';
+    const cut = Math.min(length, text.length);
+    t.textContent = text.slice(cut);
+    length -= cut;
+  }
+}
+
 export function checkTypedBullets(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
-      const pPr = kid(paragraph, NS.a, 'pPr');
-      if (pPr && (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip'))) return false;
-      return TYPED_BULLET.test(paragraphText(paragraph));
-    });
+    const paragraphs = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s));
+    const numbers = new Map([...new Set(paragraphs.map((p) => p.body))].flatMap((body) => [...typedNumbers(body)]));
+    const candidates = paragraphs.filter(({ paragraph }) => !hasOwnBullet(paragraph) && TYPED_BULLET.test(paragraphText(paragraph)));
     // A line that starts with a dash or asterisk only counts as a list item
     // when the same text box has at least two of them.
     const dashes = new Map<Element, number>();
@@ -415,21 +453,16 @@ export function checkTypedBullets(ctx: Context): void {
       if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
     }
     const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
-    if (!targets.length) continue;
-    if (ctx.report('headings-lists', slide.number, { count: targets.length, severity: 'fail', detail: `${plural(targets.length, 'list item')} with bullets typed as characters, which screen readers do not announce as a list.` })) {
+    const count = targets.length + numbers.size;
+    if (!count) continue;
+    const typed = [targets.length && 'bullets', numbers.size && 'numbers'].filter(Boolean).join(' or ');
+    if (ctx.report('headings-lists', slide.number, { count, severity: 'fail', detail: `${plural(count, 'list item')} with ${typed} typed as characters, which screen readers do not announce as a list.` })) {
+      for (const [paragraph, number] of numbers) {
+        removeStart(paragraph, paragraphText(paragraph).match(TYPED_NUMBER)?.[0].length ?? 0);
+        setBullet(ensureParagraphProps(paragraph), number);
+      }
       for (const { paragraph, shape } of targets) {
-        // Remove the typed bullet and the space after it, even when they are
-        // split over several runs.
-        let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
-        for (const run of runs(paragraph)) {
-          if (remaining <= 0) break;
-          const t = kid(run, NS.a, 't');
-          if (!t) continue;
-          const text = t.textContent ?? '';
-          const cut = Math.min(remaining, text.length);
-          t.textContent = text.slice(cut);
-          remaining -= cut;
-        }
+        removeStart(paragraph, paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0);
         const inherited = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
           if (kid(pPr, NS.a, 'buNone')) return 'none';
           if (kid(pPr, NS.a, 'buChar') || kid(pPr, NS.a, 'buAutoNum') || kid(pPr, NS.a, 'buBlip')) return 'bullet';

@@ -219,6 +219,9 @@ function commonestLanguage(slides: Slide[]): string {
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
 }
 
+/** Prompts and filler that templates leave behind. */
+const LEFTOVER_TITLE = /^(click|tap) to (add|edit) (the )?(title|text|master title style)$|^(your )?title (goes )?here$|^lorem ipsum\b/i;
+
 export function checkTitles(ctx: Context): void {
   const seen = new Map<string, number>();
   // Every title already in the deck, so a written title never copies a later slide's.
@@ -229,7 +232,10 @@ export function checkTitles(ctx: Context): void {
     const decision = ctx.options.titles?.[String(slide.number)];
     let problem: string | null = null;
     let suggestion = '';
-    if (!current) {
+    if (current && LEFTOVER_TITLE.test(current)) {
+      problem = `The title is still the template’s “${current}”.`;
+      suggestion = suggestTitle(slide);
+    } else if (!current) {
       problem = shape ? 'The title placeholder is empty.' : 'This slide has no title.';
       suggestion = suggestTitle(slide);
     } else {
@@ -478,7 +484,7 @@ export interface ImageInfo {
   chartTitle?: string;
 }
 
-const POOR_ALT = [/description automatically generated/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
+const POOR_ALT = [/description automatically generated/i, /AI[- ]generated content may be incorrect/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
 
 function graphicKind(el: Element): ImageInfo['kind'] | null {
   if (el.localName === 'pic') return desc(el, NS.a, 'videoFile').length > 0 ? 'video' : 'picture';
@@ -571,7 +577,27 @@ export function altTextNotes(slide: Slide, images: ImageInfo[]): string[] {
     return alt.split(' ').length >= 3 && slideText.includes(alt);
   });
   if (repeats.length) notes.push(`${plural(repeats.length, 'image')} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+  const undescribed = shapes(slide.doc).filter(mayCarryMeaning).length;
+  if (undescribed) notes.push(`${plural(undescribed, 'shape')} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? 'it if it means' : 'any that mean'} something, or mark ${undescribed === 1 ? 'it' : 'the rest'} as decorative.`);
   return notes;
+}
+
+/** Shapes used as panels, lines and frames, which seldom mean anything themselves. */
+const PLAIN_SHAPE = /^(rect|line|ellipse|round\w*Rect|snip\w*Rect|\w*Connector\d*|\w*(Bracket|Brace)|frame|actionButton\w*)$/;
+
+/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
+function mayCarryMeaning(shape: ShapeInfo): boolean {
+  if (shape.kind !== 'sp' || shape.placeholder || !shape.cNvPr || shape.cNvPr.getAttribute('descr')?.trim() || isDecorative(shape.cNvPr)) return false;
+  if (shapeText(shape.el).trim()) return false;
+  const spPr = kid(shape.el, NS.p, 'spPr');
+  const preset = spPr ? kid(spPr, NS.a, 'prstGeom') : null;
+  if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute('prst') ?? '') : !kid(spPr, NS.a, 'custGeom'))) return false;
+  // A described or decorative group speaks for the shapes inside it.
+  for (let up = shape.el.parentNode as Element | null; up?.localName === 'grpSp'; up = up.parentNode as Element | null) {
+    const group = shapeInfo(up).cNvPr;
+    if (group && (group.getAttribute('descr')?.trim() || isDecorative(group))) return false;
+  }
+  return true;
 }
 
 export function checkAltText(ctx: Context): void {

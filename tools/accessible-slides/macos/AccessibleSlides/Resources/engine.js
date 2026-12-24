@@ -10965,7 +10965,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
 	* the bullet against the first letter, so an indent with no room is replaced.
 	*/
-	function setBullet(pPr) {
+	function setBullet(pPr, number) {
 		const doc = pPr.ownerDocument;
 		for (const old of kids(pPr, NS.a)) if ([
 			"buNone",
@@ -10978,6 +10978,10 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		const left = margin > 0 ? margin : BULLET_INDENT;
 		if (left !== margin) pPr.setAttribute("marL", String(left));
 		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (number) {
+			insertOrdered(pPr, make(doc, NS.a, "a:buAutoNum", number), PPR_ORDER);
+			return;
+		}
 		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
 		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
 	}
@@ -12958,33 +12962,70 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
 	/** Dashes and asterisks start other things too, such as a quote's attribution. */
 	var DASH_BULLET = /^\s*[–\-*]/u;
+	/** “1.” or “1)”, as typed at the start of a line. */
+	var TYPED_NUMBER = /^\s*(\d{1,2})([.)])\s+/;
+	/** Lines next to each other in one text box that count up from any number: at least two. */
+	function typedNumbers(body) {
+		const found = /* @__PURE__ */ new Map();
+		let list = [];
+		const finish = () => {
+			if (list.length > 1) for (const { paragraph, mark } of list) found.set(paragraph, {
+				type: mark === ")" ? "arabicParenR" : "arabicPeriod",
+				startAt: String(list[0].number)
+			});
+			list = [];
+		};
+		for (const paragraph of kids(body, NS.a, "p")) {
+			const match = hasOwnBullet(paragraph) ? null : paragraphText(paragraph).match(TYPED_NUMBER);
+			const last = list.at(-1);
+			if (last && (!match || Number(match[1]) !== last.number + 1 || match[2] !== last.mark)) finish();
+			if (match && Number(match[1]) > 0) list.push({
+				paragraph,
+				number: Number(match[1]),
+				mark: match[2]
+			});
+		}
+		finish();
+		return found;
+	}
+	function hasOwnBullet(paragraph) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		return !!pPr && !!(kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"));
+	}
+	/** Removes the typed bullet or number and the space after it, even when split over several runs. */
+	function removeStart(paragraph, length) {
+		for (const run of runs(paragraph)) {
+			if (length <= 0) break;
+			const t = kid(run, NS.a, "t");
+			if (!t) continue;
+			const text = t.textContent ?? "";
+			const cut = Math.min(length, text.length);
+			t.textContent = text.slice(cut);
+			length -= cut;
+		}
+	}
 	function checkTypedBullets(ctx) {
 		for (const slide of ctx.slides()) {
-			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
-				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"))) return false;
-				return TYPED_BULLET.test(paragraphText(paragraph));
-			});
+			const paragraphs = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s));
+			const numbers = new Map([...new Set(paragraphs.map((p) => p.body))].flatMap((body) => [...typedNumbers(body)]));
+			const candidates = paragraphs.filter(({ paragraph }) => !hasOwnBullet(paragraph) && TYPED_BULLET.test(paragraphText(paragraph)));
 			const dashes = /* @__PURE__ */ new Map();
 			for (const { paragraph, body } of candidates) if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
 			const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
-			if (!targets.length) continue;
+			const count = targets.length + numbers.size;
+			if (!count) continue;
+			const typed = [targets.length && "bullets", numbers.size && "numbers"].filter(Boolean).join(" or ");
 			if (ctx.report("headings-lists", slide.number, {
-				count: targets.length,
+				count,
 				severity: "fail",
-				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
+				detail: `${plural(count, "list item")} with ${typed} typed as characters, which screen readers do not announce as a list.`
 			})) {
+				for (const [paragraph, number] of numbers) {
+					removeStart(paragraph, paragraphText(paragraph).match(TYPED_NUMBER)?.[0].length ?? 0);
+					setBullet(ensureParagraphProps(paragraph), number);
+				}
 				for (const { paragraph, shape } of targets) {
-					let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
-					for (const run of runs(paragraph)) {
-						if (remaining <= 0) break;
-						const t = kid(run, NS.a, "t");
-						if (!t) continue;
-						const text = t.textContent ?? "";
-						const cut = Math.min(remaining, text.length);
-						t.textContent = text.slice(cut);
-						remaining -= cut;
-					}
+					removeStart(paragraph, paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0);
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
 						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip")) return "bullet";
@@ -13803,6 +13844,8 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		}
 		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 	}
+	/** Prompts and filler that templates leave behind. */
+	var LEFTOVER_TITLE = /^(click|tap) to (add|edit) (the )?(title|text|master title style)$|^(your )?title (goes )?here$|^lorem ipsum\b/i;
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
 		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
@@ -13812,7 +13855,10 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			const decision = ctx.options.titles?.[String(slide.number)];
 			let problem = null;
 			let suggestion = "";
-			if (!current) {
+			if (current && LEFTOVER_TITLE.test(current)) {
+				problem = `The title is still the template’s “${current}”.`;
+				suggestion = suggestTitle(slide);
+			} else if (!current) {
 				problem = shape ? "The title placeholder is empty." : "This slide has no title.";
 				suggestion = suggestTitle(slide);
 			} else {
@@ -14014,6 +14060,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	}
 	var POOR_ALT = [
 		/description automatically generated/i,
+		/AI[- ]generated content may be incorrect/i,
 		/^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i,
 		/\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i
 	];
@@ -14098,7 +14145,24 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			return alt.split(" ").length >= 3 && slideText.includes(alt);
 		});
 		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+		const undescribed = shapes(slide.doc).filter(mayCarryMeaning).length;
+		if (undescribed) notes.push(`${plural(undescribed, "shape")} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? "it if it means" : "any that mean"} something, or mark ${undescribed === 1 ? "it" : "the rest"} as decorative.`);
 		return notes;
+	}
+	/** Shapes used as panels, lines and frames, which seldom mean anything themselves. */
+	var PLAIN_SHAPE = /^(rect|line|ellipse|round\w*Rect|snip\w*Rect|\w*Connector\d*|\w*(Bracket|Brace)|frame|actionButton\w*)$/;
+	/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
+	function mayCarryMeaning(shape) {
+		if (shape.kind !== "sp" || shape.placeholder || !shape.cNvPr || shape.cNvPr.getAttribute("descr")?.trim() || isDecorative(shape.cNvPr)) return false;
+		if (shapeText(shape.el).trim()) return false;
+		const spPr = kid(shape.el, NS.p, "spPr");
+		const preset = spPr ? kid(spPr, NS.a, "prstGeom") : null;
+		if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute("prst") ?? "") : !kid(spPr, NS.a, "custGeom"))) return false;
+		for (let up = shape.el.parentNode; up?.localName === "grpSp"; up = up.parentNode) {
+			const group = shapeInfo(up).cNvPr;
+			if (group && (group.getAttribute("descr")?.trim() || isDecorative(group))) return false;
+		}
+		return true;
 	}
 	function checkAltText(ctx) {
 		for (const slide of ctx.slides()) {
