@@ -7,6 +7,7 @@ import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, r
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
+import { contrastFailures } from './checks-text.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
@@ -129,7 +130,20 @@ export function checkPlainBackgrounds(ctx: Context): void {
       detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`,
     })) {
       for (const slide of group.slides) {
+        // Pale text was readable on the old background. When its colour will
+        // not be corrected afterwards, the slide keeps that background.
+        const old = path(slide.doc.documentElement, NS.p, 'cSld', 'bg')?.cloneNode(true) as Element | undefined;
+        const failing = contrastFailures(ctx, slide).length;
         setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
+        if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failing) {
+          const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld')!;
+          remove(kid(cSld, NS.p, 'bg')!);
+          if (old) cSld.insertBefore(old, cSld.firstChild);
+          const item = ctx.items.find((i) => i.id === `plain-backgrounds:${slideId}`)!;
+          item.detail += ` Slide ${slide.number} keeps its background, because its text would be hard to read on a plain one and text contrast is not checked.`;
+          if (!--item.changed) item.status = 'flag';
+          continue;
+        }
         ctx.pkg.touch(slide.path);
       }
     }
@@ -205,6 +219,9 @@ function commonestLanguage(slides: Slide[]): string {
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
 }
 
+/** Prompts and filler that templates leave behind. */
+const LEFTOVER_TITLE = /^(click|tap) to (add|edit) (the )?(title|text|master title style)$|^(your )?title (goes )?here$|^lorem ipsum\b/i;
+
 export function checkTitles(ctx: Context): void {
   const seen = new Map<string, number>();
   // Every title already in the deck, so a written title never copies a later slide's.
@@ -215,7 +232,10 @@ export function checkTitles(ctx: Context): void {
     const decision = ctx.options.titles?.[String(slide.number)];
     let problem: string | null = null;
     let suggestion = '';
-    if (!current) {
+    if (current && LEFTOVER_TITLE.test(current)) {
+      problem = `The title is still the template’s “${current}”.`;
+      suggestion = suggestTitle(slide);
+    } else if (!current) {
       problem = shape ? 'The title placeholder is empty.' : 'This slide has no title.';
       suggestion = suggestTitle(slide);
     } else {
@@ -306,6 +326,23 @@ function insertFirstShape(tree: Element, shape: Element): void {
 
 const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
 
+type Box = { x: number; y: number; cx: number; cy: number };
+
+/** True when one box is above the other: they share over a tenth of the narrower one's width. */
+const inOneColumn = (a: Box, b: Box) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > Math.min(a.cx, b.cx) / 10;
+
+/**
+ * Which of two boxes must be read first. 'either' when one is lower but
+ * nearer the start of the line, so columns and rows give different answers.
+ */
+function readFirst(a: Box, b: Box, tolerance: number, rtl: boolean): 'a' | 'b' | 'either' | null {
+  const lower = a.y - b.y;
+  if (inOneColumn(a, b)) return Math.abs(lower) <= tolerance ? null : lower < 0 ? 'a' : 'b';
+  const aStarts = rtl ? a.x + a.cx > b.x + b.cx : a.x < b.x;
+  if (aStarts) return lower <= tolerance ? 'a' : 'either';
+  return -lower <= tolerance ? 'b' : 'either';
+}
+
 /**
  * Full reading order: the title first, then the content from top to bottom
  * and in reading direction across each row, then date, footer and slide
@@ -313,12 +350,15 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  * so two shapes that overlap (or whose position is unknown) always keep their
  * original order: text never ends up hidden behind a shape. That includes the
  * title: it goes first unless that would put it behind a shape it overlaps.
+ * Content already in a sensible order, by column or by row, is left alone.
  */
 export function checkReadingOrder(ctx: Context): void {
   const rowTolerance = ctx.pkg.slideHeight * 0.05;
   // Moving shapes changes no language, so the deck's is worked out once.
   let deck: string | undefined;
   for (const slide of ctx.slides()) {
+    // A person's own order is applied at the end (see reading.ts).
+    if (ctx.mode === 'apply' && ctx.options.readingOrder?.[String(slide.number)]) continue;
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
@@ -327,8 +367,13 @@ export function checkReadingOrder(ctx: Context): void {
       const info = shapeInfo(el);
       const box = el.localName === 'AlternateContent' ? null : drawnBox(info, slide);
       const band = info.role === 'title' ? 0 : info.role === 'footer' ? 2 : 1;
-      return { el, index, info, box, band, rank: 0 };
+      return { el, index, info, box, band, rank: 0, text: desc(el, NS.a, 't').some((t) => t.textContent?.trim()) };
     });
+
+    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
+      if (!a.box || !b.box) return true;
+      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+    };
 
     // Desired order, ignoring stacking: band, then rows top to bottom, then
     // across each row. Shapes with no known position keep their place.
@@ -341,11 +386,37 @@ export function checkReadingOrder(ctx: Context): void {
     }
     let rank = 0;
     // Reading direction only matters where shapes sit side by side.
-    const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
+    const rtl = placed.some((a, i) => placed.slice(i + 1).some((b) => !inOneColumn(a.box!, b.box!)))
+      && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
     for (const row of rows) {
       row.sort((a, b) => (rtl ? b.box!.x + b.box!.cx - (a.box!.x + a.box!.cx) : a.box!.x - b.box!.x));
       for (const e of row) e.rank = ++rank;
     }
+
+    // Side-by-side text can be read down each column or across each row, and
+    // only the author knows which. An order that works either way is kept. A
+    // wrong one is sorted into rows when that is the one possible order;
+    // otherwise only shapes above and below each other are put right.
+    const read = placed.filter((e) => e.text || !['sp', 'cxnSp'].includes(e.el.localName!)).sort((a, b) => a.index - b.index);
+    const first = (a: (typeof entries)[number], b: (typeof entries)[number]) => (overlaps(a, b) ? null : readFirst(a.box!, b.box!, rowTolerance, rtl));
+    const isWrong = (list: typeof entries) => list.some((a, i) => list.slice(i + 1).some((b) => first(a, b) === 'b'));
+    const inRows = read.every((e, i) => i === 0 || read[i - 1]!.rank < e.rank);
+    const wrong = !inRows && isWrong(read);
+    const keep = !inRows && (!wrong || read.some((a, i) => read.slice(i + 1).some((b) => (a.text || b.text) && first(a, b) === 'either')));
+    let sorted = read;
+    if (keep && wrong) {
+      sorted = [];
+      for (const e of read) {
+        const at = sorted.findIndex((other) => inOneColumn(e.box!, other.box!) && first(e, other) === 'a');
+        sorted.splice(at < 0 ? sorted.length : at, 0, e);
+      }
+    }
+    const ask = keep && isWrong(sorted);
+    if (keep) {
+      for (const e of placed) e.rank = e.index;
+      sorted.forEach((e, i) => { e.rank = read[i]!.index; });
+    }
+
     for (const e of entries) {
       if (e.band === 0) e.rank = -1e6 + e.index;
       else if (e.band === 2) e.rank = 1e6 + e.index;
@@ -356,10 +427,6 @@ export function checkReadingOrder(ctx: Context): void {
     // it overlaps, or past one whose position is unknown. This holds for the
     // title too: moving it earlier would draw it under a banner or picture
     // that sits behind it, and hide it.
-    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
-      if (!a.box || !b.box) return true;
-      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
-    };
     // Each shape waits for the earlier shapes it overlaps. Counting them once
     // keeps this quadratic, so slides with thousands of shapes stay quick.
     const waitingFor = entries.map(() => 0);
@@ -384,13 +451,17 @@ export function checkReadingOrder(ctx: Context): void {
       order.push(entries[next]!);
       for (const j of holds[next]!) waitingFor[j]!--;
     }
-    if (order.every((e, i) => e.index === i)) continue;
+    const moved = order.some((e, i) => e.index !== i);
+    if (!moved && !ask) continue;
 
     const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
     const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
-    const parts = [titleMoved ? 'the title first' : null, 'the content from top to bottom', footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
-    const detail = `Screen readers will read ${parts.join(', then ')}.`;
-    if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', detail })) {
+    const parts = [titleMoved ? 'the title first' : null, !keep ? 'the content from top to bottom' : sorted.some((e, i) => e !== read[i]) ? 'each column from top to bottom' : null, footerMoved ? 'the date, footer and slide number last' : null].filter(Boolean);
+    const detail = [
+      moved && `Screen readers will read ${parts.join(', then ')}.`,
+      ask && 'The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Check it under Reading order in Preview, or in PowerPoint’s Reading Order pane.',
+    ].filter(Boolean).join(' ');
+    if (ctx.report('reading-order', slide.number, { count: 1, severity: moved ? 'fail' : 'review', canFix: moved, detail, ...(ask ? { reviewed: !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`) } : {}) })) {
       const anchor = kids(tree).find((k) => k.localName === 'extLst') ?? null;
       for (const e of order) tree.insertBefore(e.el, anchor);
       ctx.pkg.touch(slide.path);
@@ -413,7 +484,7 @@ export interface ImageInfo {
   chartTitle?: string;
 }
 
-const POOR_ALT = [/description automatically generated/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
+const POOR_ALT = [/description automatically generated/i, /AI[- ]generated content may be incorrect/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
 
 function graphicKind(el: Element): ImageInfo['kind'] | null {
   if (el.localName === 'pic') return desc(el, NS.a, 'videoFile').length > 0 ? 'video' : 'picture';
@@ -506,7 +577,27 @@ export function altTextNotes(slide: Slide, images: ImageInfo[]): string[] {
     return alt.split(' ').length >= 3 && slideText.includes(alt);
   });
   if (repeats.length) notes.push(`${plural(repeats.length, 'image')} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+  const undescribed = shapes(slide.doc).filter(mayCarryMeaning).length;
+  if (undescribed) notes.push(`${plural(undescribed, 'shape')} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? 'it if it means' : 'any that mean'} something, or mark ${undescribed === 1 ? 'it' : 'the rest'} as decorative.`);
   return notes;
+}
+
+/** Shapes used as panels, lines and frames, which seldom mean anything themselves. */
+const PLAIN_SHAPE = /^(rect|line|ellipse|round\w*Rect|snip\w*Rect|\w*Connector\d*|\w*(Bracket|Brace)|frame|actionButton\w*)$/;
+
+/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
+function mayCarryMeaning(shape: ShapeInfo): boolean {
+  if (shape.kind !== 'sp' || shape.placeholder || !shape.cNvPr || shape.cNvPr.getAttribute('descr')?.trim() || isDecorative(shape.cNvPr)) return false;
+  if (shapeText(shape.el).trim()) return false;
+  const spPr = kid(shape.el, NS.p, 'spPr');
+  const preset = spPr ? kid(spPr, NS.a, 'prstGeom') : null;
+  if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute('prst') ?? '') : !kid(spPr, NS.a, 'custGeom'))) return false;
+  // A described or decorative group speaks for the shapes inside it.
+  for (let up = shape.el.parentNode as Element | null; up?.localName === 'grpSp'; up = up.parentNode as Element | null) {
+    const group = shapeInfo(up).cNvPr;
+    if (group && (group.getAttribute('descr')?.trim() || isDecorative(group))) return false;
+  }
+  return true;
 }
 
 export function checkAltText(ctx: Context): void {
@@ -567,13 +658,28 @@ export function checkAltText(ctx: Context): void {
 const VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
 
 export function checkLinkText(ctx: Context): void {
+  const destinations = new Map<string, Set<string>>();
   for (const slide of ctx.slides()) {
     const vague: string[] = [];
+    const shared: string[] = [];
     for (const link of desc(slide.doc, NS.a, 'hlinkClick')) {
       const rPr = link.parentNode as Element;
       if (rPr.localName !== 'rPr') continue;
       const text = (kid(rPr.parentNode as Element, NS.a, 't')?.textContent ?? '').trim();
       if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+      else if (ctx.settings.wcagLevel === 'AAA' && text) {
+        const rid = link.getAttributeNS(NS.r, 'id');
+        const target = slide.rels.find((r) => r.id === rid)?.target ?? link.getAttribute('action') ?? '';
+        const places = destinations.get(normalise(text)) ?? new Set<string>();
+        destinations.set(normalise(text), places.add(target));
+        if (places.size > 1 && [...places][0] !== target) shared.push(text);
+      }
+    }
+    if (shared.length) {
+      ctx.report('link-text', slide.number, {
+        count: shared.length, severity: 'fail', canFix: false,
+        detail: `Links with the same words as an earlier link that goes somewhere else: ${[...new Set(shared)].slice(0, 3).map((t) => `“${t.slice(0, 40)}”`).join(', ')}.`,
+      });
     }
     if (!vague.length) continue;
     ctx.report('link-text', slide.number, {
@@ -620,7 +726,7 @@ export function checkMedia(ctx: Context): void {
     const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
     if (gifs.length || videos.length) {
       const parts = [gifs.length ? plural(gifs.length, 'animated GIF') : '', videos.length ? plural(videos.length, 'video') : ''].filter(Boolean);
-      ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second.` });
+      ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second${ctx.settings.wcagLevel === 'AAA' ? ', however small or faint the flash' : ''}.` });
     }
   }
 }
@@ -706,7 +812,7 @@ export function checkSlideNumbers(ctx: Context): void {
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const bg = slideBackground(slide).fill;
-    const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb) : DARK_TEXT;
+    const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
     const inch = 914400;
     const cx = Math.round(2.6 * inch);
     const cy = Math.round(0.5 * inch);

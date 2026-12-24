@@ -96,13 +96,17 @@ export const BULLET_INDENT = 342900;
  * Turning bullets off in PowerPoint leaves an indent of 0, which would draw
  * the bullet against the first letter, so an indent with no room is replaced.
  */
-export function setBullet(pPr: Element): void {
+export function setBullet(pPr: Element, number?: { type: string; startAt: string }): void {
   const doc = pPr.ownerDocument!;
   for (const old of kids(pPr, NS.a)) if (['buNone', 'buAutoNum', 'buChar', 'buBlip', 'buFontTx'].includes(old.localName ?? '')) remove(old);
   const margin = Number(pPr.getAttribute('marL') ?? 0);
   const left = margin > 0 ? margin : BULLET_INDENT;
   if (left !== margin) pPr.setAttribute('marL', String(left));
   if (!(Number(pPr.getAttribute('indent') ?? 0) < 0)) pPr.setAttribute('indent', String(-Math.min(left, BULLET_INDENT)));
+  if (number) {
+    insertOrdered(pPr, make(doc, NS.a, 'a:buAutoNum', number), PPR_ORDER);
+    return;
+  }
   if (!kid(pPr, NS.a, 'buFont')) insertOrdered(pPr, make(doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
   insertOrdered(pPr, make(doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
 }

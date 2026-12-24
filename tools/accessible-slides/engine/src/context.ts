@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Shared state for one run of the checks, and the result types.
 
-import { CHECK_BY_ID, DEFAULT_SETTINGS } from './catalogue.ts';
-import type { CheckId, Settings } from './catalogue.ts';
+import { DEFAULT_SETTINGS, LEVELS, checksAt } from './catalogue.ts';
+import type { CheckDefinition, CheckId, Settings } from './catalogue.ts';
 import type { Package } from './pptx.ts';
 import { plainText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
@@ -40,6 +40,8 @@ export interface RunOptions {
    * for text with no language where nothing in the deck says which it is.
    */
   languageHints?: Record<string, string>;
+  /** Words read in pictures by Apple's Vision framework on the Mac, by the picture's path in the deck. */
+  pictureText?: Record<string, string>;
   /**
    * True when no one will check the copy before it is saved (the Shortcuts,
    * Siri and Quick Action route). Alt text and slide titles that nobody has
@@ -47,6 +49,8 @@ export interface RunOptions {
    * the file, so a screen reader never reads an unchecked guess as fact.
    */
   suggestAsComments?: boolean;
+  /** The reading order a person chose, by slide number: object keys from the reading list. Slides not named keep the automatic order. */
+  readingOrder?: Record<string, string[]>;
 }
 
 export type Severity = 'fail' | 'review' | 'suggestion';
@@ -97,6 +101,8 @@ export class Context {
   overview: string[] | null = null;
   readonly options: RunOptions;
   readonly settings: Settings;
+  /** The checks at the WCAG level chosen in Settings, by id. A check above the level is not here, and is never made. */
+  readonly checks: Map<CheckId, CheckDefinition>;
   readonly presentation: Document | null;
   /**
    * Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
@@ -105,6 +111,8 @@ export class Context {
    * that share a shape id, and alt text would land on the wrong image.
    */
   readonly imageKeys = new Map<Element, string>();
+  /** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
+  readonly readingKeys = new Map<Element, string>();
 
   constructor(
     readonly pkg: Package,
@@ -118,32 +126,46 @@ export class Context {
       ...(options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '').replace(/\s+/g, ' ') }])) } : {}),
     };
     this.settings = { ...DEFAULT_SETTINGS, ...(options.settings ?? {}) };
+    if (!LEVELS.includes(this.settings.wcagLevel)) this.settings.wcagLevel = DEFAULT_SETTINGS.wcagLevel;
+    this.checks = new Map(checksAt(this.settings.wcagLevel).map((c) => [c.id, c]));
     this.presentation = pkg.xml('ppt/presentation.xml');
   }
 
+  /** The least contrast text may have at the chosen level. */
+  contrastNeeded(large: boolean): number {
+    if (this.settings.wcagLevel === 'AAA') return large ? 4.5 : 7;
+    return large ? 3 : 4.5;
+  }
+
   enabled(checkId: CheckId): boolean {
-    return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+    const check = this.checks.get(checkId);
+    return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
   }
 
   /**
    * Records a finding and says whether the caller should change the file.
    * `reviewed` overrides the default review state for checks whose changes
    * need a person to confirm them. `changes` is how many of the things found
-   * the caller will change, when that is not all of them.
+   * the caller will change, when that is not all of them. `chosen` marks what
+   * a person asked for themselves, which is done even if the check is off.
    */
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean },
   ): boolean {
+    const check = this.checks.get(checkId);
+    if (!check) return false;
     const id = `${checkId}:${slide}`;
-    const behaviour = CHECK_BY_ID[checkId].behaviour;
+    const { behaviour } = check;
+    // A change made for neurodivergent people is a WCAG check at AAA.
+    const severity = finding.severity === 'suggestion' && check.standard === 'wcag' ? (behaviour === 'auto' ? 'fail' : 'review') : finding.severity;
     const canFix = finding.canFix ?? behaviour !== 'flag';
     let status: ItemStatus;
     let fix = false;
     if (this.mode === 'analyse') {
       status = 'found';
-    } else if (!this.enabled(checkId)) {
+    } else if (!finding.chosen && !this.enabled(checkId)) {
       status = 'off';
     } else if (this.options.excluded?.includes(id)) {
       status = 'excluded';
@@ -170,7 +192,7 @@ export class Context {
         slide,
         count: finding.count,
         changed,
-        severity: finding.severity,
+        severity,
         detail: finding.detail,
         status,
         ...(finding.suggestion !== undefined ? { suggestion: finding.suggestion } : {}),

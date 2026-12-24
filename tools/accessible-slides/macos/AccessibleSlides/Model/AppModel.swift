@@ -188,13 +188,23 @@ final class AppModel {
 
     var catalogue: Catalogue?
     var enabled: [String: Bool] = [:] { didSet { saveProfile() } }
-    var settings: EngineSettings = .defaults { didSet { saveSettings() } }
+    var settings: EngineSettings = .defaults {
+        didSet {
+            saveSettings()
+            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() }
+        }
+    }
     var excluded: Set<String> = []
     var reviewed: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
+    /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
+    private var readingOrder: [String: [String]] = [:]
+    private var readingOrderTask: Task<Void, Never>?
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
+    /// The words Vision reads in each picture, sent to the engine.
+    private var pictureText: [String: String] = [:]
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
@@ -219,7 +229,7 @@ final class AppModel {
 
     // MARK: Export choices
 
-    /// Settings: the format Export starts with, and whether the HTML report is included.
+    /// Settings: the format Export starts with, and the reports saved with it.
     var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
         didSet {
             UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
@@ -227,16 +237,16 @@ final class AppModel {
             if mode == .pro { exportFormat = defaultExportFormat.orPowerPointIfUnavailable }
         }
     }
-    var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
+    var defaultReportFormats: Set<ReportFormat> = ReportFormat.saved {
         didSet {
-            UserDefaults.standard.set(includeReportByDefault, forKey: "includeReportByDefault")
-            includeReport = includeReportByDefault
+            UserDefaults.standard.set(defaultReportFormats.map(\.rawValue).sorted(), forKey: "reportFormats")
+            reportFormats = defaultReportFormats
         }
     }
     var exportFormat: ExportFormat = (ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx).orPowerPointIfUnavailable {
         didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
     }
-    var includeReport = UserDefaults.standard.bool(forKey: "includeReportByDefault")
+    var reportFormats: Set<ReportFormat> = ReportFormat.saved
     var includeProfile = false
     var outputName = ""
 
@@ -295,15 +305,47 @@ final class AppModel {
 
     func loadCatalogue() async {
         do {
-            let catalogue = try await Engine.shared.catalogue()
+            var catalogue = try await Engine.shared.catalogue()
+            catalogue.level = settings.wcagLevel
             self.catalogue = catalogue
             let stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
-            var values: [String: Bool] = [:]
-            for check in catalogue.checks { values[check.id] = stored[check.id] ?? check.defaultOn }
+            // Checks added since the switches were saved follow the built-in
+            // profile in use, so an update does not turn it into Custom.
+            let profile = BuiltInProfile.allCases.first { profile in
+                catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
+            }
+            // AAA has every check, so the switches of the other levels are kept too.
+            var values = stored
+            for check in catalogue.checks + catalogue.checks(at: .aaa) where values[check.id] == nil {
+                values[check.id] = stored.isEmpty ? check.defaultOn : profile?.isOn(check) ?? check.defaultOn
+            }
             enabled = values
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// Moves to the WCAG level chosen in Settings, and checks the open deck again.
+    private func changeLevel() {
+        guard let old = catalogue else { return }
+        let profile = profileChoice
+        var new = old
+        new.level = settings.wcagLevel
+        catalogue = new
+        var values = enabled
+        for check in new.checks {
+            if case .builtIn(let builtIn) = profile {
+                values[check.id] = builtIn.isOn(check)
+            } else if let before = old.check(check.id), before.defaultOn != check.defaultOn, isOn(check.id) == before.defaultOn {
+                // Nobody chose this switch, so it follows the new level's default.
+                values[check.id] = check.defaultOn
+            }
+        }
+        enabled = values
+        // Automatic makes its copy again when it is saved, as for any setting.
+        guard mode == .pro, fileData != nil else { return }
+        stopWorkOnFile()
+        Task { await analyse() }
     }
 
     // MARK: Profiles
@@ -325,7 +367,7 @@ final class AppModel {
             switch self {
             case .both: check.standard == .wcag || check.defaultOn
             case .accessibleOnly: check.standard == .wcag
-            case .neurodivergentOnly: check.standard == .neurodivergent && check.defaultOn
+            case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
             }
         }
     }
@@ -422,6 +464,8 @@ final class AppModel {
         // A font or background this version does not offer would leave its menu empty.
         if let fonts = catalogue?.fonts, !fonts.contains(loaded.font) { loaded.font = settings.font }
         if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
+        // A profile is about which changes to make. The level is this person's own setting.
+        loaded.wcagLevel = settings.wcagLevel
         settings = loaded
     }
 
@@ -658,7 +702,7 @@ final class AppModel {
         fileURL = original ?? url
         fileData = data
         exportFormat = defaultExportFormat.orPowerPointIfUnavailable
-        includeReport = includeReportByDefault
+        reportFormats = defaultReportFormats
         outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
         switch mode {
         case .pro: Task { await analyse() }
@@ -718,11 +762,14 @@ final class AppModel {
         reviewed = []
         altText = [:]
         titles = [:]
+        readingOrder = [:]
+        readingOrderTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()
         stopAltTextSuggestions()
         languageHints = [:]
+        pictureText = [:]
         plainEnglish = []
         saved = nil
     }
@@ -797,8 +844,10 @@ final class AppModel {
             altText: altText,
             titles: titles,
             commentDate: Self.commentDate(),
-            languageHints: languageHints.isEmpty ? nil : languageHints
+            languageHints: languageHints.isEmpty ? nil : languageHints,
+            pictureText: pictureText.isEmpty ? nil : pictureText
         )
+        if !automaticActive, !readingOrder.isEmpty { options.readingOrder = readingOrder }
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
         if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
@@ -806,15 +855,20 @@ final class AppModel {
     }
 
     /// Checks the deck. When Natural Language finds slides clearly in one
-    /// language, checks once more with those, so untagged text can be tagged.
+    /// language, or Vision finds words in pictures, checks once more with
+    /// those, so untagged text can be tagged and pictures of text listed.
     private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
         await catalogueTask?.value
+        let generation = fileGeneration
         languageHints = [:]
         let first = try await Engine.shared.analyse(data, options: options, progress: progressHandler())
         let hints = SlideLanguage.hints(for: first.slides ?? [])
-        guard !hints.isEmpty else { return first }
+        // Read once for each file, whatever the level, as the level can change later.
+        let words = await pictureText.isEmpty ? AltTextSuggester.textInPictures(data, images: first.images) : [:]
+        guard generation == fileGeneration else { return first }
         languageHints = hints
-        guard SlideLanguage.canChange(first, hints: hints) else { return first }
+        if !words.isEmpty { pictureText = words }
+        guard !words.isEmpty || SlideLanguage.canChange(first, hints: hints) else { return first }
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
@@ -1226,6 +1280,57 @@ final class AppModel {
         Task { await buildPreview() }
     }
 
+    // MARK: Reading order
+
+    private var readingOrderItem: String { "reading-order:\(previewSlide)" }
+
+    /// True when the slide shown has an order the person chose and has not undone.
+    var hasChosenReadingOrder: Bool { readingOrder["\(previewSlide)"] != nil && !excluded.contains(readingOrderItem) }
+
+    /// What is read on the After slide, in order. A new order shows at once,
+    /// before the copy has been made again.
+    var readingItems: [ReadingItem] {
+        guard let slides = preview?.reading, slides.indices.contains(previewSlide - 1),
+              slides[previewSlide - 1].indices.contains(previewPart - 1) else { return [] }
+        let items = slides[previewSlide - 1][previewPart - 1]
+        guard previewPart == 1, hasChosenReadingOrder, let chosen = readingOrder["\(previewSlide)"] else { return items }
+        let place = Dictionary(uniqueKeysWithValues: chosen.enumerated().map { ($1, $0) })
+        guard items.allSatisfy({ $0.skipped || place[$0.key] != nil }) else { return items }
+        return items.sorted { (place[$0.key] ?? .max) < (place[$1.key] ?? .max) }
+    }
+
+    /// The slide's language, for the voice that reads it.
+    var slideLanguage: String? {
+        let own = analysis?.slides?.first { $0.slide == previewSlide }?.lang ?? ""
+        return own.isEmpty ? languageHints["\(previewSlide)"] : own
+    }
+
+    func moveInReadingOrder(_ key: String, by step: Int) {
+        var keys = readingItems.filter { !$0.skipped }.map(\.key)
+        guard let from = keys.firstIndex(of: key), keys.indices.contains(from + step) else { return }
+        keys.swapAt(from, from + step)
+        readingOrder["\(previewSlide)"] = keys
+        rebuildForReadingOrder()
+    }
+
+    func useAutomaticReadingOrder() {
+        readingOrder["\(previewSlide)"] = nil
+        rebuildForReadingOrder()
+        announce(String(localized: "The automatic reading order is back."))
+    }
+
+    /// Several quick moves make one new copy, not one each.
+    private func rebuildForReadingOrder() {
+        // A new order has not been undone or checked yet.
+        excluded.remove(readingOrderItem)
+        reviewed.remove(readingOrderItem)
+        readingOrderTask?.cancel()
+        readingOrderTask = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            if !Task.isCancelled { await ensurePreview() }
+        }
+    }
+
     // MARK: Export
 
     /// True from the moment a file is chosen until the copy is saved, so
@@ -1249,7 +1354,7 @@ final class AppModel {
         // Taken now: saving can last minutes, and the person can click another
         // format or open another file meanwhile.
         let format = exportFormat
-        let includeReport = self.includeReport
+        let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
@@ -1281,14 +1386,28 @@ final class AppModel {
             }
             var reportURL: URL?
             do {
-                if includeReport {
-                    let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("report.html"))
-                    try Data(preview.reportHtml.utf8).write(to: url, options: .withoutOverwriting)
-                    reportURL = url
+                func unused(_ ending: String) -> URL {
+                    Self.unusedURL(destination.deletingPathExtension().appendingPathExtension(ending))
+                }
+                for (format, text) in [(ReportFormat.html, preview.reportHtml), (.csv, preview.reportCsv)] where reports.contains(format) {
+                    let url = unused("report.\(format.rawValue)")
+                    try Data(text.utf8).write(to: url, options: .withoutOverwriting)
+                    reportURL = reportURL ?? url
                 }
                 if let profile {
-                    let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("profile.json"))
-                    try profile.write(to: url, options: .withoutOverwriting)
+                    try profile.write(to: unused("profile.json"), options: .withoutOverwriting)
+                }
+                // Last, as LibreOffice can fail and the others must not be lost.
+                if reports.contains(.pdf) {
+                    let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
+                    try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+                    defer { try? FileManager.default.removeItem(at: work) }
+                    beginBusy()
+                    defer { endBusy() }
+                    let made = try await OfficeConverter.reportPDF(from: preview.reportHtml, named: "report", in: work)
+                    let url = unused("report.pdf")
+                    try FileManager.default.moveItem(at: made, to: url)
+                    reportURL = reportURL ?? url
                 }
             } catch {
                 let alert = NSAlert(error: error)
@@ -1376,7 +1495,7 @@ final class AppModel {
         panel.directoryURL = original.deletingLastPathComponent()
         panel.nameFieldStringValue = safeBaseName + "." + exportFormat.fileExtension
         panel.allowedContentTypes = [exportFormat.contentType]
-        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, includeReport: includeReport)
+        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, reports: reportFormats)
         if chooseFormat {
             let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { [weak panel] format in
                 // The dialog changes the extension in the name field to match.
@@ -1391,7 +1510,7 @@ final class AppModel {
         guard panel.runModal() == .OK, var url = panel.url else { return nil }
         if chooseFormat {
             exportFormat = options.format
-            includeReport = options.includeReport
+            reportFormats = options.reports
         }
         if url.pathExtension.lowercased() != exportFormat.fileExtension {
             // The dialog has not asked about replacing a file with this name.
@@ -1489,15 +1608,7 @@ final class AppModel {
         pendingMode = nil
         mode = newMode
         guard fileURL != nil else { return }
-        // A check, title or alt text pass still running for the other mode
-        // must stop, or it would finish later and change this mode's screens
-        // (Automatic's run setting its stage to ready inside Review Each
-        // Change, or an older preview replacing a newer one).
-        fileGeneration += 1
-        suggestionTask?.cancel()
-        suggestionTask = nil
-        stopTitleSuggestions()
-        stopAltTextSuggestions()
+        stopWorkOnFile()
         if newMode == .pro {
             automaticActive = false
             automaticStage = .upload
@@ -1509,6 +1620,18 @@ final class AppModel {
         } else {
             Task { await runAutomatic() }
         }
+    }
+
+    /// A check, title or alt text pass still running for the other mode or
+    /// WCAG level must stop, or it would finish later and change this one's
+    /// screens (Automatic's run setting its stage to ready inside Review Each
+    /// Change, or an older preview replacing a newer one).
+    private func stopWorkOnFile() {
+        fileGeneration += 1
+        suggestionTask?.cancel()
+        suggestionTask = nil
+        stopTitleSuggestions()
+        stopAltTextSuggestions()
     }
 
     // MARK: Helpers

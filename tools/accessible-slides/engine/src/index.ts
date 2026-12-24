@@ -12,14 +12,16 @@
 // Nothing here reads or writes files or the network. The caller passes the
 // presentation in and decides where the result goes.
 
-import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, SOURCES } from './catalogue.ts';
+import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, LEVELS, SOURCES, checksAt } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
-import { buildReport } from './report.ts';
-import type { AddedSlide } from './report.ts';
+import { buildCsv, buildReport } from './report.ts';
+import type { AddedSlide, ReportInput } from './report.ts';
+import { applyChosenOrder, readingKeys, readingList } from './reading.ts';
+import type { ReadingItem } from './reading.ts';
 import { SlideCopier } from './slidecopy.ts';
 import { addOverviewSlide, addReviewSlide, isReviewSlide } from './review-notes.ts';
 import { finalSlideOrder, insertContinuations, renumberAddedSlideNumbers, writeOutAutofit } from './split.ts';
@@ -44,13 +46,16 @@ import {
   checkLanguage,
   slideLanguages,
   checkLineSpacing,
+  checkPanelColour,
   checkTextContrast,
   checkTextSize,
   checkTypedBullets,
   checkTableHeaders,
   keepTextOnSlide,
+  recheckContrast,
   snapshotText,
 } from './checks-text.ts';
+import { checkAbbreviations, checkLineLength, checkMediaAlternatives, checkReadingLevel, checkTargetSize, checkTextPictures } from './checks-level.ts';
 import {
   checkAltText,
   checkBusySlides,
@@ -107,15 +112,22 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkLinkText,
   checkCharts,
   checkMedia,
+  checkMediaAlternatives,
+  checkTextPictures,
+  checkTargetSize,
   checkBusySlides,
   checkLongSentences,
+  checkAbbreviations,
+  checkReadingLevel,
   checkFigurativeLanguage,
   checkRewardSymbols,
   checkOverviewSlide,
   checkSlideNumbers,
   checkLanguage,
+  checkPanelColour,
   checkTextContrast,
   checkNonTextContrast,
+  checkLineLength,
 ];
 
 export interface Summary {
@@ -141,13 +153,14 @@ export interface SlideText {
   paragraphs: string[];
 }
 
-function summarise(items: Item[]): Summary {
-  const wcag = items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.standard === 'wcag');
+function summarise(ctx: Context): Summary {
+  const { items, checks } = ctx;
+  const wcag = items.filter((i) => checks.get(i.checkId)?.standard === 'wcag');
   return {
     wcagFail: new Set(wcag.filter((i) => i.severity === 'fail').map((i) => i.checkId)).size,
     wcagReview: new Set(wcag.filter((i) => i.severity === 'review').map((i) => i.checkId)).size,
     neurodivergent: new Set(items.filter((i) => !wcag.includes(i)).map((i) => i.checkId)).size,
-    autoFixable: new Set(items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.behaviour === 'auto').map((i) => i.checkId)).size,
+    autoFixable: new Set(items.filter((i) => checks.get(i.checkId)?.behaviour === 'auto').map((i) => i.checkId)).size,
     slidesWithIssues: new Set(items.filter((i) => i.slide > 0).map((i) => i.slide)).size,
   };
 }
@@ -190,13 +203,16 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
       .map((t) => t.trim())
       .filter(Boolean),
   }));
-  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx.items) };
+  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx) };
 }
 
 export interface ApplyResult {
   bytes: Uint8Array;
   items: Item[];
   reportHtml: string;
+  reportCsv: string;
+  /** What is read on each original slide, in order: one list for each slide it became. */
+  reading: ReadingItem[][][];
   counts: {
     changesApplied: number;
     altTextConfirmed: number;
@@ -230,6 +246,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   // text on the slides, and bullet points.
   ctx.steps = PIPELINE.length + 3;
   rememberImageKeys(ctx);
+  for (const slide of pkg.slides) readingKeys(ctx, slide);
   const before = snapshotText(ctx);
   PIPELINE.forEach((step, index) => {
     ctx.step = index + 1;
@@ -240,10 +257,13 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   ctx.step = PIPELINE.length + 1;
   const plans: SplitPlan[] = [];
   const commented = keepTextOnSlide(ctx, before, plans);
+  recheckContrast(ctx);
   // After the other text changes, so the room bullet points need is
   // measured with the final font, size and spacing.
   ctx.step = PIPELINE.length + 2;
   convertParagraphsToBullets(ctx);
+  // Last, so it can move anything the other changes added, such as a slide number.
+  applyChosenOrder(ctx);
   pkg.saveAsPresentation();
   // Slides continued onto a new slide get their copies now, after every
   // other change, so each copy matches its slide.
@@ -274,7 +294,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   const addedSlides: AddedSlide[] = [...(reviewAdded ? ['review' as const] : []), ...(overviewAdded ? ['overview' as const] : [])];
   const output = pkg.save();
   const items = ctx.items;
-  const reportHtml = buildReport({
+  const report: ReportInput = {
     fileName: names.fileName,
     outputName: names.outputName,
     slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
@@ -286,13 +306,15 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     settings: ctx.settings,
     date: names.date,
     convertedFrom: names.convertedFrom,
-  });
+  };
   const altDecisions = Object.values(options.altText ?? {});
   const titleDecisions = Object.values(options.titles ?? {});
   return {
     bytes: output,
     items,
-    reportHtml,
+    reportHtml: buildReport(report),
+    reportCsv: buildCsv(report),
+    reading: pkg.slides.map((slide) => [slide, ...copies.filter((c) => c.source === slide).map((c) => ({ ...slide, doc: c.doc }))].map((s) => readingList(ctx, s))),
     slidesAddedAtStart,
     commentedSlides: commented,
     slideMap,
@@ -302,7 +324,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
       titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
       needsReview: items.filter((i) => i.status === 'needs-review' || i.status === 'flag').length,
-      turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
+      turnedOff: [...ctx.checks.values()].filter((c) => !ctx.enabled(c.id)).length,
       slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size,
     },
   };
@@ -339,7 +361,7 @@ const remembered = new Map<string, { version: string; deck: SlideCopier }>();
 export const bridge = {
   version: VERSION,
   catalogue(): string {
-    return wrap(() => ({ checks: CHECKS, groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
+    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
   },
   analyse(base64: string, optionsJson: string): string {
     return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));
@@ -347,7 +369,7 @@ export const bridge = {
   apply(base64: string, optionsJson: string, namesJson: string): string {
     return wrap(() => {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
-      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, reportCsv: result.reportCsv, reading: result.reading, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
     });
   },
   slide(base64: string, number: number): string {

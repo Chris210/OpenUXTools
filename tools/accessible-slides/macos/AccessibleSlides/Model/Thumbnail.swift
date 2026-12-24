@@ -13,14 +13,14 @@ enum Thumbnail {
     /// takes about 48 MB of memory at 12 megapixels and under 0.5 MB here.
     static func make(from data: Data) async -> NSImage? {
         let small = await Task.detached(priority: .userInitiated) {
-            autoreleasepool { reduced(data) }
+            autoreleasepool { reduced(data, longestSide: longestSide) }
         }.value
         if let small { return NSImage(cgImage: small, size: .zero) }
         // Drawings (PDF, SVG, EMF) are not photos: NSImage draws them at any size.
         return NSImage(data: data)
     }
 
-    private static func reduced(_ data: Data) -> CGImage? {
+    static func reduced(_ data: Data, longestSide: Int) -> CGImage? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true, // turned the way the camera was held

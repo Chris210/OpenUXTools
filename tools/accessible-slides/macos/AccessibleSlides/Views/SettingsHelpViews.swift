@@ -54,22 +54,30 @@ enum SlideBackground: String, CaseIterable, Identifiable {
 struct SettingsView: View {
     /// Larger text needs a wider window, or labels and menus collide.
     @Environment(\.ouxTextScale) private var scale
+    /// Shared with Choose fixes, whose Change Level button opens General.
+    static let tabKey = "settingsTab"
+    @AppStorage(SettingsView.tabKey) private var tab = "automatic"
 
     var body: some View {
         // Tabs in the order people are most likely to change them (Chris,
         // 23 December 2026): what Automatic does, then how copies are saved,
         // Apple Intelligence, saved profiles, and the app itself.
-        TabView {
+        TabView(selection: $tab) {
             AutomaticSettingsPane()
                 .tabItem { Label("Automatic", systemImage: "wand.and.stars") }
+                .tag("automatic")
             SavingSettingsPane()
                 .tabItem { Label("Saving", systemImage: "square.and.arrow.down") }
+                .tag("saving")
             IntelligenceSettingsPane()
                 .tabItem { Label("Apple Intelligence", systemImage: "sparkles") }
+                .tag("intelligence")
             ProfilesSettingsPane()
                 .tabItem { Label("Profiles", systemImage: "slider.horizontal.3") }
+                .tag("profiles")
             GeneralSettingsPane()
                 .tabItem { Label("General", systemImage: "gearshape") }
+                .tag("general")
         }
         // Every switch in Settings, saved profiles included, squashes when pressed.
         .toggleStyle(.squashSwitch())
@@ -158,12 +166,14 @@ private struct SavingSettingsPane: View {
                     ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag($0) }
                 }
                 .menuTextSize()
-                Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
                 Text(LibreOfficeLink.text(OfficeConverter.isAvailable
                      ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
                      : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
                     .noteStyle()
                     .readableLinks()
+            }
+            Section("Accessibility report") {
+                ReportFormatToggles(selection: $model.defaultReportFormats)
             }
         }
         .formStyle(.grouped)
@@ -182,7 +192,20 @@ private struct GeneralSettingsPane: View {
     @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
 
     var body: some View {
+        @Bindable var model = model
         Form {
+            Section {
+                LabeledContent("WCAG 2.2 level") {
+                    PillPicker(
+                        label: String(localized: "WCAG 2.2 level"),
+                        selection: $model.settings.wcagLevel,
+                        options: WCAGLevel.allCases.map { .init(value: $0, title: $0.rawValue) }
+                    )
+                }
+                // An export must finish at the level it started with.
+                .disabled(model.isExporting)
+                Text(levelNote).noteStyle()
+            }
             Section("Text in this app") {
                 // macOS gives other apps no text size to follow, so the app
                 // keeps its own (100 to 200%).
@@ -206,7 +229,7 @@ private struct GeneralSettingsPane: View {
                 Button {
                     model.settings = .defaults
                     model.defaultExportFormat = .pptx
-                    model.includeReportByDefault = false
+                    model.defaultReportFormats = []
                     AutomaticChoices.restoreDefaults()
                     textScale = 1
                     useAppleIntelligence = false
@@ -223,6 +246,14 @@ private struct GeneralSettingsPane: View {
         }
         .formStyle(.grouped)
         .modifier(PaneHeight())
+    }
+
+    private var levelNote: String {
+        switch model.settings.wcagLevel {
+        case .a: String(localized: "The minimum. It leaves out checks such as colour contrast.")
+        case .aa: String(localized: "The usual target. UK public sector websites and apps must meet this level.")
+        case .aaa: String(localized: "The strictest level. Some checks need a person, and not every presentation can pass them all.")
+        }
     }
 }
 
@@ -332,9 +363,9 @@ struct HelpTopic: Identifiable {
 
     @MainActor static var all: [HelpTopic] {
         [
-            HelpTopic(id: "what", title: String(localized: "What this app does"), text: String(localized: "EverySlide checks a PowerPoint deck against WCAG 2.2 AA and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
+            HelpTopic(id: "what", title: String(localized: "What this app does"), text: String(localized: "EverySlide checks a PowerPoint deck against WCAG 2.2 and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
             HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes the changes chosen in Settings › Automatic and takes you straight to saving. Suggested alt text and titles are written into the copy unless you choose there to leave them as comments, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice.")),
-            HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2 AA. Alt text and titles suggested by the app may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
+            HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2. Alt text and titles suggested by the app may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
             HelpTopic(id: "formats", title: String(localized: "Keynote and OpenDocument"), text: String(localized: "This beta reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it.")),
             HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Soft background, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),
             HelpTopic(id: "bullets", title: String(localized: "Bullet points and reward symbols"), text: String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them.")),
@@ -345,6 +376,7 @@ struct HelpTopic: Identifiable {
             HelpTopic(id: "saving-pdf", title: String(localized: "Saving as PDF or ODP"), text: String(localized: "PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))"), link: OfficeConverter.isAvailable ? nil : (title: String(localized: "Get LibreOffice"), url: OfficeConverter.downloadPage)),
             HelpTopic(id: "fonts", title: String(localized: "Accessible fonts"), text: String(localized: "Tools › Install Accessible Fonts makes the fonts offered on Choose fixes available to PowerPoint, Keynote and other apps on this Mac. Atkinson Hyperlegible Next comes with EverySlide and is copied to your own Fonts folder, so nothing is downloaded. Arial and Verdana come with macOS. Fonts are not saved inside your presentation: anyone who opens it without the font sees a substitute.")),
             HelpTopic(id: "privacy", title: String(localized: "Privacy"), text: String(localized: "EverySlide checks and fixes your presentation on this Mac. LibreOffice and Keynote, when used to convert files, also run on this Mac. Sparkle connects to GitHub to check for and download updates.") + " " + String(localized: "Help › Provide Feedback… opens a feedback form in your web browser. Microsoft hosts the form on Microsoft Forms, and Microsoft’s privacy statement applies to what you enter there.")),
+            HelpTopic(id: "soc2", title: String(localized: "Why EverySlide has no SOC 2 report"), text: String(localized: "SOC 2 is an independent audit of how an organisation runs a service and protects its customers’ data. It is not a certificate for an app. One published estimate for a small company is US$20,000 to US$50,000 for the first year, and the audit is then repeated. EverySlide is a free, open source project and cannot afford this at the moment. Your slides are protected in a different way. EverySlide checks and changes them on this Mac and does not upload them. The code is public, so your IT team can check this for themselves. If your organisation only accepts apps with a SOC 2 report, EverySlide does not meet that rule yet."), link: (title: String(localized: "Source of the cost estimate: SOC 2 Auditors"), url: URL(string: "https://soc2auditors.io/resources/how-much-does-a-soc-2-audit-cost-in-2026")!)),
             HelpTopic(id: "licence", title: String(localized: "Licence"), text: String(localized: "EverySlide is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1.")),
         ]
     }

@@ -1,6 +1,221 @@
 {
   "sourceLanguage" : "en-GB",
   "strings" : {
+    "Abbreviations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاختصارات"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abreviatures"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkratky"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Byrfoddau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forkortelser"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abkürzungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Συντομογραφίες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abreviaturas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lyhenteet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abréviations"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קיצורים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संक्षिप्त रूप"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kratice"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rövidítések"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Singkatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abbreviazioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "略語"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "약어"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Singkatan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forkortelser"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afkortingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skróty"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abreviações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abreviaturas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrevieri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сокращения"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skratky"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Okrajšave"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förkortningar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ตัวย่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kısaltmalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скорочення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Từ viết tắt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "缩写"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "縮寫"
+          }
+        }
+      }
+    },
     "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2151,6 +2366,221 @@
         }
       }
     },
+    "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يغيّر لون النص ليصل إلى 7:1 على الأقل، أو 4.5:1 للنص الكبير، مقابل ما يوجد فعلًا خلفه. النص فوق الصور والتدرجات وأنماط الجداول متروك لك للتحقق منه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Canvia el color del text perquè arribi com a mínim a 7:1, o a 4,5:1 en text gran, respecte al que hi ha realment al darrere. El text sobre fotos, degradats i estils de taula queda perquè el comproveu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Změní barvu textu tak, aby dosáhl alespoň 7:1, u velkého textu 4,5:1, vůči tomu, co je za ním doopravdy. Text na fotografiích, přechodech a stylech tabulek je na vaší kontrole."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn newid lliw testun fel ei fod yn cyrraedd o leiaf 7:1, neu 4.5:1 ar gyfer testun mawr, yn erbyn yr hyn sydd y tu ôl iddo mewn gwirionedd. Mae testun ar luniau, graddiannau ac arddulliau tabl yn cael ei adael i chi ei wirio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ændrer tekstfarven, så teksten når mindst 7:1, eller 4,5:1 for stor tekst, mod det, der faktisk er bag den. Tekst på fotos, farveovergange og tabeltypografier er overladt til dig at tjekke."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ändert die Textfarbe, damit Text gegenüber dem, was wirklich dahinter liegt, mindestens 7:1 erreicht, bei großem Text 4,5:1. Text auf Fotos, Verläufen und Tabellenformatvorlagen bleibt Ihnen zur Prüfung überlassen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αλλάζει το χρώμα του κειμένου ώστε να φτάνει τουλάχιστον 7:1, ή 4,5:1 για μεγάλο κείμενο, ως προς αυτό που βρίσκεται πραγματικά πίσω του. Το κείμενο πάνω σε φωτογραφίες, διαβαθμίσεις και στιλ πινάκων μένει να το ελέγξετε εσείς."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia el color del texto para que alcance al menos 7:1, o 4,5:1 en texto grande, respecto a lo que realmente hay detrás. El texto sobre fotos, degradados y estilos de tabla queda para que lo compruebe."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muuttaa tekstin väriä niin, että kontrasti on vähintään 7:1 tai suurella tekstillä 4,5:1 siihen nähden, mitä tekstin takana todella on. Valokuvien, liukuvärien ja taulukkotyylien päällä oleva teksti jää sinun tarkistettavaksesi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Change la couleur du texte pour qu’il atteigne au moins 7:1, ou 4,5:1 pour le grand texte, par rapport à ce qui se trouve réellement derrière. Le texte sur des photos, des dégradés et des styles de tableau vous est laissé à vérifier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "משנה את צבע הטקסט כך שיגיע ל־7:1 לפחות, או ל־4.5:1 בטקסט גדול, מול מה שבאמת נמצא מאחוריו. טקסט על תמונות, מעברי צבע וסגנונות טבלה נשאר לבדיקתכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेक्स्ट का रंग बदलता है ताकि उसके पीछे जो वास्तव में है उसके मुकाबले कम से कम 7:1, या बड़े टेक्स्ट के लिए 4.5:1, कंट्रास्ट मिले। फ़ोटो, ग्रेडिएंट और टेबल स्टाइल पर मौजूद टेक्स्ट आपके जाँचने के लिए छोड़ा जाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mijenja boju teksta tako da dosegne najmanje 7:1, ili 4,5:1 za veliki tekst, u odnosu na ono što je stvarno iza njega. Tekst na fotografijama, gradijentima i stilovima tablica ostaje vama za provjeru."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úgy módosítja a szöveg színét, hogy legalább 7:1, nagy szövegnél 4,5:1 legyen a kontraszt ahhoz képest, ami valóban mögötte van. A fényképeken, színátmeneteken és táblázatstílusokon lévő szöveget Önnek kell ellenőriznie."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengubah warna teks agar mencapai sedikitnya 7:1, atau 4,5:1 untuk teks besar, terhadap apa yang benar-benar ada di belakangnya. Teks di atas foto, gradien, dan gaya tabel diserahkan kepada Anda untuk diperiksa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia il colore del testo perché raggiunga almeno 7:1, o 4,5:1 per il testo grande, rispetto a ciò che c’è davvero dietro. Il testo su foto, sfumature e stili di tabella resta da controllare a te."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "テキストの色を変え、実際に背後にあるものに対して7:1以上、大きなテキストでは4.5:1以上のコントラストにします。写真、グラデーション、表のスタイルの上にあるテキストは、ご自身で確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "텍스트가 실제로 뒤에 있는 것에 대해 7:1 이상, 큰 텍스트는 4.5:1 이상이 되도록 텍스트 색상을 바꿉니다. 사진, 그라데이션, 표 스타일 위의 텍스트는 직접 확인해야 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menukar warna teks supaya mencapai sekurang-kurangnya 7:1, atau 4.5:1 untuk teks besar, berbanding apa yang sebenarnya berada di belakangnya. Teks pada foto, gradien dan gaya jadual ditinggalkan untuk anda semak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endrer tekstfargen slik at teksten når minst 7:1, eller 4,5:1 for stor tekst, mot det som faktisk er bak. Tekst på bilder, fargeoverganger og tabellstiler er overlatt til deg å sjekke."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verandert de tekstkleur zodat tekst minstens 7:1 haalt, of 4,5:1 bij grote tekst, tegen wat er echt achter staat. Tekst op foto’s, verlopen en tabelstijlen moet je zelf controleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmienia kolor tekstu tak, by osiągał co najmniej 7:1, a duży tekst 4,5:1, względem tego, co naprawdę jest za nim. Tekst na zdjęciach, gradientach i stylach tabel pozostaje do sprawdzenia przez Ciebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muda a cor do texto para que ele atinja pelo menos 7:1, ou 4,5:1 em texto grande, em relação ao que realmente está atrás dele. Texto sobre fotos, gradientes e estilos de tabela fica para você verificar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muda a cor do texto para que atinja, pelo menos, 7:1, ou 4,5:1 em texto grande, em relação ao que está realmente por trás. O texto sobre fotografias, gradientes e estilos de tabela fica para verificar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schimbă culoarea textului astfel încât să atingă cel puțin 7:1, sau 4,5:1 pentru text mare, față de ceea ce se află de fapt în spate. Textul de pe fotografii, gradienți și stiluri de tabel rămâne de verificat de dvs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Меняет цвет текста так, чтобы контраст с тем, что действительно находится за ним, был не меньше 7:1, а для крупного текста — 4,5:1. Текст на фотографиях, градиентах и стилях таблиц остаётся вам на проверку."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmení farbu textu tak, aby dosiahol aspoň 7:1, pri veľkom texte 4,5:1, voči tomu, čo je za ním naozaj. Text na fotografiách, prechodoch a štýloch tabuliek je na vašej kontrole."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremeni barvo besedila, da doseže vsaj 7:1, pri velikem besedilu 4,5:1, glede na to, kar je v resnici za njim. Besedilo na fotografijah, prelivih in slogih tabel morate preveriti sami."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ändrar textfärgen så att texten når minst 7:1, eller 4,5:1 för stor text, mot det som faktiskt finns bakom. Text på foton, toningar och tabellformat lämnas åt dig att kontrollera."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เปลี่ยนสีข้อความให้ได้อย่างน้อย 7:1 หรือ 4.5:1 สำหรับข้อความขนาดใหญ่ เมื่อเทียบกับสิ่งที่อยู่ด้านหลังจริง ข้อความบนรูปถ่าย การไล่สี และสไตล์ตารางจะปล่อยไว้ให้คุณตรวจ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Metin rengini, arkasında gerçekte bulunana karşı en az 7:1, büyük metinde 4,5:1 oranına ulaşacak şekilde değiştirir. Fotoğraf, renk geçişi ve tablo stili üzerindeki metinleri denetlemek size kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Змінює колір тексту так, щоб контраст із тим, що справді є за ним, був не менший ніж 7:1, а для великого тексту — 4,5:1. Текст на фотографіях, градієнтах і стилях таблиць залишається вам на перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đổi màu văn bản để đạt ít nhất 7:1, hoặc 4,5:1 với văn bản lớn, so với những gì thực sự ở phía sau. Văn bản trên ảnh, màu chuyển và kiểu bảng được để lại cho bạn kiểm tra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更改文字颜色，使其与背后的实际内容对比度至少达到 7:1，大号文字至少 4.5:1。照片、渐变和表格样式上的文字留给你检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更改文字顏色，讓文字與後方實際內容的對比至少達到 7:1，大型文字至少 4.5:1。照片、漸層和表格樣式上的文字留給你檢查。"
+          }
+        }
+      }
+    },
     "Colour and backgrounds" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3222,6 +3652,436 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "適合閱讀障礙者的字體"
+          }
+        }
+      }
+    },
+    "Enlarges buttons and linked shapes smaller than 24 pixels where there is room, and lists the rest." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يكبّر الأزرار والأشكال المرتبطة الأصغر من 24 بكسل حيث توجد مساحة، ويُدرج الباقي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amplia els botons i les formes amb enllaç de menys de 24 píxels on hi ha espai, i llista la resta."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zvětší tlačítka a tvary s odkazem menší než 24 pixelů tam, kde je místo, a ostatní vypíše."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn chwyddo botymau a siapiau â dolen sy’n llai na 24 picsel lle mae lle, ac yn rhestru’r gweddill."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forstørrer knapper og figurer med links, der er mindre end 24 pixel, hvor der er plads, og viser resten på en liste."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergrößert Tasten und verlinkte Formen unter 24 Pixel, wo Platz ist, und listet die übrigen auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μεγαλώνει τα κουμπιά και τα σχήματα με σύνδεσμο κάτω από 24 pixel όπου υπάρχει χώρος και παραθέτει τα υπόλοιπα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amplía los botones y las formas con enlace de menos de 24 píxeles donde hay espacio, y enumera el resto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suurentaa alle 24 pikselin painikkeet ja linkitetyt muodot, jos tilaa on, ja luettelee loput."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agrandit les boutons et les formes avec lien de moins de 24 pixels quand il y a de la place, et liste les autres."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מגדיל כפתורים וצורות מקושרות הקטנים מ־24 פיקסלים במקום שיש בו מקום, ומציג את השאר ברשימה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जहाँ जगह हो वहाँ 24 पिक्सल से छोटे बटन और लिंक वाली आकृतियाँ बड़ी करता है और बाकी की सूची बनाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povećava gumbe i povezane oblike manje od 24 piksela gdje ima mjesta, a ostale navodi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megnagyítja a 24 képpontnál kisebb gombokat és hivatkozott alakzatokat, ahol van hely, a többit felsorolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Memperbesar tombol dan bentuk bertautan yang lebih kecil dari 24 piksel jika ada ruang, dan mencantumkan sisanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingrandisce i pulsanti e le forme con link più piccoli di 24 pixel dove c’è spazio, ed elenca gli altri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24ピクセルより小さいボタンとリンク付きの図形を、余白がある場合に大きくし、残りを一覧に載せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "24픽셀보다 작은 버튼과 링크가 있는 도형을 공간이 있으면 키우고 나머지는 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membesarkan butang dan bentuk berpautan yang lebih kecil daripada 24 piksel jika ada ruang, dan menyenaraikan yang lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forstørrer knapper og figurer med lenke som er mindre enn 24 piksler der det er plass, og lister opp resten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergroot knoppen en vormen met een link die kleiner zijn dan 24 pixels als er ruimte is, en toont de rest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Powiększa przyciski i kształty z linkiem mniejsze niż 24 piksele tam, gdzie jest miejsce, a pozostałe wymienia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta botões e formas com link menores que 24 pixels onde há espaço e lista os demais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta os botões e as formas com ligação menores do que 24 píxeis onde há espaço e lista os restantes."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mărește butoanele și formele cu link mai mici de 24 de pixeli unde este loc și le enumeră pe celelalte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увеличивает кнопки и фигуры со ссылками меньше 24 пикселей, если есть место, и перечисляет остальные."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zväčší tlačidlá a tvary s odkazom menšie ako 24 pixelov tam, kde je miesto, a ostatné uvedie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveča gumbe in povezane oblike, manjše od 24 slikovnih pik, kjer je prostor, in navede preostale."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förstorar knappar och länkade former som är mindre än 24 pixlar där det finns plats, och listar resten."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ขยายปุ่มและรูปร่างที่มีลิงก์ซึ่งเล็กกว่า 24 พิกเซลเมื่อมีที่ว่าง และแสดงรายการที่เหลือ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yer olan durumlarda 24 pikselden küçük düğmeleri ve bağlantılı şekilleri büyütür, kalanları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Збільшує кнопки та фігури з посиланнями, менші за 24 пікселі, де є місце, і перелічує решту."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phóng to các nút và hình có liên kết nhỏ hơn 24 pixel khi có chỗ, và liệt kê phần còn lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在有空间时放大小于 24 像素的按钮和带链接的形状，并列出其余的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在有空間時放大小於 24 像素的按鈕和帶連結的形狀，並列出其餘項目。"
+          }
+        }
+      }
+    },
+    "Enlarges buttons and linked shapes smaller than 44 pixels where there is room, and lists the rest." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يكبّر الأزرار والأشكال المرتبطة الأصغر من 44 بكسل حيث توجد مساحة، ويُدرج الباقي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amplia els botons i les formes amb enllaç de menys de 44 píxels on hi ha espai, i llista la resta."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zvětší tlačítka a tvary s odkazem menší než 44 pixelů tam, kde je místo, a ostatní vypíše."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn chwyddo botymau a siapiau â dolen sy’n llai na 44 picsel lle mae lle, ac yn rhestru’r gweddill."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forstørrer knapper og figurer med links, der er mindre end 44 pixel, hvor der er plads, og viser resten på en liste."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergrößert Tasten und verlinkte Formen unter 44 Pixel, wo Platz ist, und listet die übrigen auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μεγαλώνει τα κουμπιά και τα σχήματα με σύνδεσμο κάτω από 44 pixel όπου υπάρχει χώρος και παραθέτει τα υπόλοιπα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amplía los botones y las formas con enlace de menos de 44 píxeles donde hay espacio, y enumera el resto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suurentaa alle 44 pikselin painikkeet ja linkitetyt muodot, jos tilaa on, ja luettelee loput."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agrandit les boutons et les formes avec lien de moins de 44 pixels quand il y a de la place, et liste les autres."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מגדיל כפתורים וצורות מקושרות הקטנים מ־44 פיקסלים במקום שיש בו מקום, ומציג את השאר ברשימה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जहाँ जगह हो वहाँ 44 पिक्सल से छोटे बटन और लिंक वाली आकृतियाँ बड़ी करता है और बाकी की सूची बनाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povećava gumbe i povezane oblike manje od 44 piksela gdje ima mjesta, a ostale navodi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megnagyítja a 44 képpontnál kisebb gombokat és hivatkozott alakzatokat, ahol van hely, a többit felsorolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Memperbesar tombol dan bentuk bertautan yang lebih kecil dari 44 piksel jika ada ruang, dan mencantumkan sisanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingrandisce i pulsanti e le forme con link più piccoli di 44 pixel dove c’è spazio, ed elenca gli altri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "44ピクセルより小さいボタンとリンク付きの図形を、余白がある場合に大きくし、残りを一覧に載せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "44픽셀보다 작은 버튼과 링크가 있는 도형을 공간이 있으면 키우고 나머지는 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membesarkan butang dan bentuk berpautan yang lebih kecil daripada 44 piksel jika ada ruang, dan menyenaraikan yang lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forstørrer knapper og figurer med lenke som er mindre enn 44 piksler der det er plass, og lister opp resten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergroot knoppen en vormen met een link die kleiner zijn dan 44 pixels als er ruimte is, en toont de rest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Powiększa przyciski i kształty z linkiem mniejsze niż 44 piksele tam, gdzie jest miejsce, a pozostałe wymienia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta botões e formas com link menores que 44 pixels onde há espaço e lista os demais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta os botões e as formas com ligação menores do que 44 píxeis onde há espaço e lista os restantes."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mărește butoanele și formele cu link mai mici de 44 de pixeli unde este loc și le enumeră pe celelalte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увеличивает кнопки и фигуры со ссылками меньше 44 пикселей, если есть место, и перечисляет остальные."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zväčší tlačidlá a tvary s odkazom menšie ako 44 pixelov tam, kde je miesto, a ostatné uvedie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveča gumbe in povezane oblike, manjše od 44 slikovnih pik, kjer je prostor, in navede preostale."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förstorar knappar och länkade former som är mindre än 44 pixlar där det finns plats, och listar resten."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ขยายปุ่มและรูปร่างที่มีลิงก์ซึ่งเล็กกว่า 44 พิกเซลเมื่อมีที่ว่าง และแสดงรายการที่เหลือ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yer olan durumlarda 44 pikselden küçük düğmeleri ve bağlantılı şekilleri büyütür, kalanları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Збільшує кнопки та фігури з посиланнями, менші за 44 пікселі, де є місце, і перелічує решту."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phóng to các nút và hình có liên kết nhỏ hơn 44 pixel khi có chỗ, và liệt kê phần còn lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在有空间时放大小于 44 像素的按钮和带链接的形状，并列出其余的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在有空間時放大小於 44 像素的按鈕和帶連結的形狀，並列出其餘項目。"
           }
         }
       }
@@ -4942,6 +5802,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "標示「click here」之類的連結或單獨的網址，方便你說明連結通往哪裡。"
+          }
+        }
+      }
+    },
+    "Flags links such as “click here” or bare web addresses, so you can say where the link goes. Also flags links with the same words that go to different places." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعلّم الروابط مثل “click here” أو عناوين الويب المجرّدة، لتتمكن من ذكر وجهة الرابط. ويعلّم أيضًا الروابط ذات الكلمات نفسها التي تؤدي إلى أماكن مختلفة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca enllaços com “click here” o adreces web sense text, perquè pugueu dir on porta l’enllaç. També marca els enllaços amb les mateixes paraules que porten a llocs diferents."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označí odkazy jako “click here” nebo holé webové adresy, abyste mohli uvést, kam odkaz vede. Označí také odkazy se stejnými slovy, které vedou na různá místa."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn fflagio dolenni fel “click here” neu gyfeiriadau gwe moel, er mwyn i chi allu dweud i ble mae’r ddolen yn mynd. Mae hefyd yn fflagio dolenni â’r un geiriau sy’n mynd i leoedd gwahanol."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markerer links som “click here” eller rene webadresser, så du kan skrive, hvor linket fører hen. Markerer også links med de samme ord, der fører til forskellige steder."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markiert Links wie “click here” oder bloße Webadressen, damit Sie angeben können, wohin der Link führt. Markiert auch Links mit gleichem Wortlaut, die zu verschiedenen Zielen führen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επισημαίνει συνδέσμους όπως “click here” ή σκέτες διευθύνσεις ιστού, ώστε να πείτε πού οδηγεί ο σύνδεσμος. Επισημαίνει επίσης συνδέσμους με τις ίδιες λέξεις που οδηγούν σε διαφορετικά μέρη."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca enlaces como “click here” o direcciones web sin texto, para que pueda indicar adónde lleva el enlace. También marca los enlaces con las mismas palabras que llevan a lugares distintos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merkitsee linkit, kuten “click here”, ja pelkät verkko-osoitteet, jotta voit kertoa, minne linkki vie. Merkitsee myös samansanaiset linkit, jotka vievät eri paikkoihin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signale les liens comme “click here” ou les adresses web brutes, pour que vous puissiez indiquer où mène le lien. Signale aussi les liens de même libellé qui mènent à des endroits différents."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מסמן קישורים כמו “click here” או כתובות אינטרנט חשופות, כדי שתוכלו לציין לאן הקישור מוביל. מסמן גם קישורים עם אותן מילים שמובילים למקומות שונים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“click here” जैसे लिंक या सीधे वेब पतों को चिह्नित करता है, ताकि आप बता सकें कि लिंक कहाँ जाता है। एक जैसे शब्दों वाले उन लिंक को भी चिह्नित करता है जो अलग-अलग जगह जाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označava poveznice poput “click here” ili gole web-adrese, kako biste mogli reći kamo poveznica vodi. Označava i poveznice s istim riječima koje vode na različita mjesta."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megjelöli az olyan hivatkozásokat, mint a “click here”, és a puszta webcímeket, hogy megadhassa, hová vezet a hivatkozás. Megjelöli az azonos szövegű, de különböző helyre vezető hivatkozásokat is."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menandai tautan seperti “click here” atau alamat web polos, agar Anda dapat menyebutkan ke mana tautan itu menuju. Juga menandai tautan dengan kata yang sama tetapi menuju tempat berbeda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnala i link come “click here” o i semplici indirizzi web, così puoi dire dove porta il link. Segnala anche i link con le stesse parole che portano a posti diversi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“click here” のようなリンクや、アドレスだけのリンクに印を付け、リンク先を説明できるようにします。同じ言葉で別の場所につながるリンクにも印を付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“click here” 같은 링크나 주소만 있는 링크를 표시하여, 링크가 어디로 가는지 적을 수 있게 합니다. 같은 문구로 서로 다른 곳에 연결되는 링크도 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menandai pautan seperti “click here” atau alamat web kosong, supaya anda boleh menyatakan ke mana pautan itu pergi. Juga menandai pautan dengan perkataan yang sama tetapi menuju ke tempat berlainan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Flagger lenker som “click here” eller rene nettadresser, så du kan skrive hvor lenken fører. Flagger også lenker med samme ord som fører til ulike steder."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Markeert links zoals “click here” of kale webadressen, zodat je kunt zeggen waar de link heen gaat. Markeert ook links met dezelfde woorden die naar verschillende plekken gaan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oznacza linki takie jak “click here” lub same adresy internetowe, aby można było napisać, dokąd prowadzi link. Oznacza też linki o tych samych słowach prowadzące w różne miejsca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sinaliza links como “click here” ou endereços da web soltos, para você dizer aonde o link leva. Também sinaliza links com as mesmas palavras que levam a lugares diferentes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assinala ligações como “click here” ou endereços web simples, para que possa dizer aonde leva a ligação. Assinala também ligações com as mesmas palavras que levam a sítios diferentes."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semnalează linkuri precum “click here” sau adrese web simple, ca să puteți spune unde duce linkul. Semnalează și linkurile cu aceleași cuvinte care duc în locuri diferite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отмечает ссылки вроде “click here” и голые веб-адреса, чтобы вы могли указать, куда ведёт ссылка. Также отмечает ссылки с одинаковыми словами, ведущие в разные места."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označí odkazy ako “click here” alebo holé webové adresy, aby ste mohli uviesť, kam odkaz vedie. Označí aj odkazy s rovnakými slovami, ktoré vedú na rôzne miesta."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označi povezave, kot je “click here”, ali gole spletne naslove, da lahko poveste, kam vodi povezava. Označi tudi povezave z istimi besedami, ki vodijo na različna mesta."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Flaggar länkar som “click here” eller rena webbadresser, så att du kan skriva vart länken leder. Flaggar även länkar med samma ord som leder till olika platser."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำเครื่องหมายลิงก์อย่าง “click here” หรือที่อยู่เว็บเปล่าๆ เพื่อให้คุณบอกได้ว่าลิงก์ไปที่ใด ทั้งยังทำเครื่องหมายลิงก์ที่ใช้คำเดียวกันแต่ไปยังที่ต่างกัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bağlantının nereye gittiğini yazabilmeniz için “click here” gibi bağlantıları veya çıplak web adreslerini işaretler. Aynı sözcüklerle farklı yerlere giden bağlantıları da işaretler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Позначає посилання на кшталт “click here” і голі вебадреси, щоб ви могли вказати, куди веде посилання. Також позначає посилання з однаковими словами, що ведуть у різні місця."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đánh dấu các liên kết như “click here” hoặc địa chỉ web trần, để bạn nói rõ liên kết dẫn đến đâu. Cũng đánh dấu các liên kết có cùng từ ngữ nhưng dẫn đến những nơi khác nhau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "标记“click here”之类的链接或单独的网址，方便你说明链接指向哪里。还会标记文字相同但指向不同位置的链接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "標示「click here」之類的連結或單獨的網址，方便你說明連結通往哪裡。也會標示文字相同但通往不同位置的連結。"
           }
         }
       }
@@ -7096,6 +8171,436 @@
         }
       }
     },
+    "Lightens or darkens panels where no text colour can reach the contrast needed. This may change brand colours." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتّح أو يغمّق اللوحات حين لا يصل أي لون للنص إلى التباين المطلوب. قد يغيّر هذا ألوان العلامة التجارية."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aclareix o enfosqueix els panells on cap color de text no arriba al contrast necessari. Això pot canviar els colors de la marca."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zesvětlí nebo ztmaví panely tam, kde žádná barva textu nedosáhne potřebného kontrastu. Může to změnit barvy značky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn goleuo neu’n tywyllu paneli lle na all unrhyw liw testun gyrraedd y cyferbyniad sydd ei angen. Gall hyn newid lliwiau brand."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gør paneler lysere eller mørkere, hvor ingen tekstfarve kan nå den nødvendige kontrast. Det kan ændre brandfarver."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hellt Flächen auf oder dunkelt sie ab, wo keine Textfarbe den nötigen Kontrast erreicht. Das kann Markenfarben verändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ανοίγει ή σκουραίνει τα πλαίσια όπου κανένα χρώμα κειμένου δεν φτάνει την απαιτούμενη αντίθεση. Αυτό μπορεί να αλλάξει χρώματα της επωνυμίας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aclara u oscurece los paneles donde ningún color de texto alcanza el contraste necesario. Esto puede cambiar los colores de la marca."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaalentaa tai tummentaa paneeleja, joilla mikään tekstin väri ei saavuta vaadittua kontrastia. Tämä voi muuttaa brändivärejä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Éclaircit ou assombrit les panneaux sur lesquels aucune couleur de texte n’atteint le contraste nécessaire. Cela peut modifier les couleurs de la marque."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מבהיר או מכהה לוחות שבהם שום צבע טקסט אינו מגיע לניגודיות הנדרשת. הדבר עשוי לשנות את צבעי המותג."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जहाँ कोई भी टेक्स्ट रंग ज़रूरी कंट्रास्ट तक नहीं पहुँचता, वहाँ पैनल को हल्का या गहरा करता है। इससे ब्रैंड के रंग बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Posvjetljuje ili potamnjuje ploče na kojima nijedna boja teksta ne doseže potreban kontrast. To može promijeniti boje brenda."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Világosítja vagy sötétíti azokat a paneleket, amelyeken egyetlen szövegszín sem éri el a szükséges kontrasztot. Ez megváltoztathatja a márkaszíneket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencerahkan atau menggelapkan panel jika tidak ada warna teks yang mencapai kontras yang diperlukan. Ini dapat mengubah warna merek."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schiarisce o scurisce i riquadri dove nessun colore del testo raggiunge il contrasto necessario. Questo può cambiare i colori del marchio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "どの文字色でも必要なコントラストに届かないパネルを、明るくまたは暗くします。ブランドカラーが変わることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "어떤 텍스트 색상으로도 필요한 대비에 이르지 못하는 패널을 밝거나 어둡게 합니다. 브랜드 색상이 바뀔 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencerahkan atau menggelapkan panel apabila tiada warna teks yang mencapai kontras yang diperlukan. Ini mungkin mengubah warna jenama."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjør paneler lysere eller mørkere der ingen tekstfarge når kontrasten som trengs. Dette kan endre merkevarefarger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maakt vlakken lichter of donkerder waar geen enkele tekstkleur het nodige contrast haalt. Dit kan merkkleuren veranderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozjaśnia lub przyciemnia panele, na których żaden kolor tekstu nie osiąga potrzebnego kontrastu. Może to zmienić kolory marki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clareia ou escurece painéis em que nenhuma cor de texto atinge o contraste necessário. Isso pode mudar as cores da marca."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aclara ou escurece os painéis onde nenhuma cor de texto atinge o contraste necessário. Isto pode alterar as cores da marca."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide sau închide la culoare panourile pe care nicio culoare de text nu atinge contrastul necesar. Acest lucru poate schimba culorile mărcii."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Осветляет или затемняет панели, на которых ни один цвет текста не даёт нужного контраста. Это может изменить фирменные цвета."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zosvetlí alebo stmaví panely tam, kde žiadna farba textu nedosiahne potrebný kontrast. Môže to zmeniť farby značky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Posvetli ali potemni plošče, na katerih nobena barva besedila ne doseže potrebnega kontrasta. To lahko spremeni barve blagovne znamke."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gör paneler ljusare eller mörkare där ingen textfärg når den kontrast som behövs. Det kan ändra varumärkesfärger."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำให้แผงสว่างขึ้นหรือเข้มขึ้นเมื่อไม่มีสีข้อความใดได้คอนทราสต์ที่ต้องการ ซึ่งอาจเปลี่ยนสีของแบรนด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hiçbir metin renginin gereken kontrasta ulaşamadığı panelleri açar veya koyulaştırır. Bu, marka renklerini değiştirebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Освітлює або затемнює панелі, на яких жоден колір тексту не дає потрібного контрасту. Це може змінити фірмові кольори."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Làm sáng hoặc làm tối các khung mà không màu chữ nào đạt độ tương phản cần thiết. Điều này có thể thay đổi màu thương hiệu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "当任何文字颜色都达不到所需对比度时，调亮或调暗面板。这可能会改变品牌颜色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "當任何文字顏色都達不到所需對比時，調亮或調暗面板。這可能會改變品牌顏色。"
+          }
+        }
+      }
+    },
+    "Line length and paragraph gaps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طول السطر والمسافات بين الفقرات"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llargada de línia i espai entre paràgrafs"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Délka řádku a mezery mezi odstavci"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hyd llinellau a bylchau rhwng paragraffau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linjelængde og afstand mellem afsnit"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeilenlänge und Absatzabstände"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μήκος γραμμής και κενά παραγράφων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Longitud de línea y espacio entre párrafos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rivin pituus ja kappalevälit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Longueur des lignes et espace entre paragraphes"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אורך שורה ורווח בין פסקאות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पंक्ति की लंबाई और पैराग्राफ़ के बीच जगह"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Duljina retka i razmak između odlomaka"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sorhossz és bekezdésközök"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panjang baris dan jarak paragraf"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lunghezza delle righe e spazio tra i paragrafi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "行の長さと段落の間隔"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "줄 길이와 단락 간격"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panjang baris dan jarak perenggan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linjelengde og avstand mellom avsnitt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Regellengte en ruimte tussen alinea’s"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Długość wiersza i odstępy między akapitami"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprimento da linha e espaço entre parágrafos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprimento da linha e espaço entre parágrafos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lungimea rândului și spațiul dintre paragrafe"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Длина строки и промежутки между абзацами"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dĺžka riadka a medzery medzi odsekmi"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dolžina vrstice in razmik med odstavki"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Radlängd och avstånd mellan stycken"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ความยาวบรรทัดและระยะห่างย่อหน้า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Satır uzunluğu ve paragraf aralıkları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Довжина рядка та проміжки між абзацами"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Độ dài dòng và khoảng cách đoạn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "行长和段落间距"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "行長和段落間距"
+          }
+        }
+      }
+    },
     "Line spacing 1.5" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7526,6 +9031,651 @@
         }
       }
     },
+    "Lists abbreviations that are not explained, so you can give the full form the first time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج الاختصارات غير المشروحة، لتكتب الصيغة الكاملة في المرة الأولى."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les abreviatures que no s’expliquen, perquè pugueu escriure la forma completa la primera vegada."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše zkratky, které nejsou vysvětlené, abyste mohli poprvé uvést plný tvar."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru byrfoddau sydd heb eu hesbonio, er mwyn i chi allu rhoi’r ffurf lawn y tro cyntaf."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser forkortelser, der ikke er forklaret, så du kan skrive den fulde form første gang."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet nicht erklärte Abkürzungen auf, damit Sie beim ersten Mal die volle Form angeben können."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει συντομογραφίες που δεν εξηγούνται, ώστε να γράψετε την πλήρη μορφή την πρώτη φορά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las abreviaturas sin explicar, para que pueda escribir la forma completa la primera vez."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee selittämättömät lyhenteet, jotta voit kirjoittaa koko muodon ensimmäisellä kerralla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les abréviations non expliquées, pour que vous puissiez donner la forme complète la première fois."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג ברשימה קיצורים שאינם מוסברים, כדי שתוכלו לכתוב את הצורה המלאה בפעם הראשונה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बिना समझाए संक्षिप्त रूपों की सूची बनाता है, ताकि आप पहली बार पूरा रूप लिख सकें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi kratice koje nisu objašnjene, kako biste prvi put mogli napisati puni oblik."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja a meg nem magyarázott rövidítéseket, hogy első alkalommal megadhassa a teljes alakot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan singkatan yang tidak dijelaskan, agar Anda dapat menulis bentuk lengkapnya saat pertama kali."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le abbreviazioni non spiegate, così puoi scrivere la forma completa la prima volta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "説明のない略語を一覧に載せ、最初に正式な形を書けるようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "설명이 없는 약어를 목록으로 표시하여 처음 나올 때 전체 형태를 적을 수 있게 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan singkatan yang tidak dijelaskan, supaya anda boleh memberikan bentuk penuh pada kali pertama."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp forkortelser som ikke er forklart, så du kan skrive den fulle formen første gang."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont afkortingen die niet worden uitgelegd, zodat je de eerste keer de volledige vorm kunt geven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia niewyjaśnione skróty, aby można było za pierwszym razem podać pełną formę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista abreviações sem explicação, para você escrever a forma completa na primeira vez."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as abreviaturas sem explicação, para que possa escrever a forma completa na primeira vez."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră abrevierile neexplicate, ca să puteți scrie forma completă prima dată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет необъяснённые сокращения, чтобы вы могли дать полную форму при первом упоминании."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie skratky, ktoré nie sú vysvetlené, aby ste prvýkrát mohli uviesť plný tvar."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede okrajšave, ki niso razložene, da lahko prvič zapišete polno obliko."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar förkortningar som inte förklaras, så att du kan skriva den fullständiga formen första gången."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการตัวย่อที่ไม่มีคำอธิบาย เพื่อให้คุณเขียนรูปเต็มในครั้งแรก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Açıklanmamış kısaltmaları listeler; böylece ilk kullanımda tam biçimi yazabilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує непояснені скорочення, щоб ви могли навести повну форму під час першої згадки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các từ viết tắt chưa được giải thích, để bạn ghi dạng đầy đủ ở lần đầu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出未解释的缩写，方便你在首次出现时写出全称。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出未解釋的縮寫，方便你在首次出現時寫出全稱。"
+          }
+        }
+      }
+    },
+    "Lists each video and sound, so you can check it has a full text version, an audio description, sign language and quiet background sound." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج كل فيديو وصوت، لتتحقق من وجود نسخة نصية كاملة ووصف صوتي ولغة إشارة وصوت خلفية هادئ."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista cada vídeo i so, perquè pugueu comprovar que té una versió completa en text, una audiodescripció, llengua de signes i un so de fons baix."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše každé video a zvuk, abyste mohli ověřit, že mají úplnou textovou verzi, zvukový popis, znakový jazyk a tichý zvuk v pozadí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru pob fideo a sain, er mwyn i chi allu gwirio bod ganddynt fersiwn destun lawn, disgrifiad sain, iaith arwyddion a sain gefndir dawel."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser hver video og lyd, så du kan kontrollere, at den har en fuld tekstversion, en synstolkning, tegnsprog og lav baggrundslyd."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet jedes Video und jeden Ton auf, damit Sie prüfen können, ob es eine vollständige Textfassung, eine Audiodeskription, Gebärdensprache und leisen Hintergrundton gibt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει κάθε βίντεο και ήχο, ώστε να ελέγξετε ότι έχει πλήρη έκδοση κειμένου, ακουστική περιγραφή, νοηματική γλώσσα και χαμηλό ήχο φόντου."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera cada vídeo y sonido, para que pueda comprobar que tiene una versión completa en texto, una audiodescripción, lengua de signos y un sonido de fondo bajo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee jokaisen videon ja äänen, jotta voit tarkistaa, että niillä on täysi tekstiversio, kuvailutulkkaus, viittomakieli ja hiljainen taustaääni."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste chaque vidéo et chaque son, pour que vous puissiez vérifier la présence d’une version texte complète, d’une audiodescription, de la langue des signes et d’un fond sonore discret."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג כל סרטון וצליל ברשימה, כדי שתוכלו לבדוק שיש להם גרסת טקסט מלאה, תיאור קולי, שפת סימנים וצליל רקע שקט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर वीडियो और ध्वनि की सूची बनाता है, ताकि आप जाँच सकें कि उसका पूरा टेक्स्ट संस्करण, ऑडियो विवरण, सांकेतिक भाषा और धीमी पृष्ठभूमि ध्वनि है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi svaki video i zvuk, kako biste mogli provjeriti ima li punu tekstnu verziju, zvučni opis, znakovni jezik i tihu pozadinu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorol minden videót és hangot, hogy ellenőrizhesse, van-e teljes szöveges változata, hangos leírása, jelnyelvi tolmácsolása és halk háttérhangja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan setiap video dan suara, agar Anda dapat memeriksa apakah ada versi teks lengkap, deskripsi audio, bahasa isyarat, dan suara latar yang pelan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca ogni video e suono, così puoi controllare che abbia una versione testuale completa, un’audiodescrizione, la lingua dei segni e un sottofondo basso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべての動画と音声を一覧に載せ、完全なテキスト版、音声解説、手話、静かな背景音があるか確認できるようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "모든 비디오와 소리를 목록으로 표시하여 전체 텍스트 버전, 화면 해설, 수어, 조용한 배경음이 있는지 확인할 수 있게 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan setiap video dan bunyi, supaya anda boleh menyemak sama ada terdapat versi teks penuh, huraian audio, bahasa isyarat dan bunyi latar yang perlahan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp hver video og lyd, så du kan sjekke at den har en full tekstversjon, synstolkning, tegnspråk og lav bakgrunnslyd."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont elke video en elk geluid, zodat je kunt controleren of er een volledige tekstversie, audiodescriptie, gebarentaal en zacht achtergrondgeluid is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia każde wideo i każdy dźwięk, aby można było sprawdzić, czy mają pełną wersję tekstową, audiodeskrypcję, język migowy i ciche tło dźwiękowe."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista cada vídeo e som, para você verificar se há uma versão completa em texto, audiodescrição, língua de sinais e som de fundo baixo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista cada vídeo e som, para que possa verificar se tem uma versão completa em texto, audiodescrição, língua gestual e som de fundo baixo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră fiecare videoclip și sunet, ca să puteți verifica dacă are o versiune text completă, o descriere audio, limbajul semnelor și un sunet de fundal redus."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет все видео и звуки, чтобы вы могли проверить, есть ли у них полная текстовая версия, аудиоописание, жестовый язык и тихий фоновый звук."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie každé video a zvuk, aby ste mohli overiť, či majú úplnú textovú verziu, zvukový opis, posunkový jazyk a tichý zvuk v pozadí."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede vsak video in zvok, da lahko preverite, ali ima celotno besedilno različico, zvočni opis, znakovni jezik in tih zvok v ozadju."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar varje video och ljud, så att du kan kontrollera att det finns en fullständig textversion, en syntolkning, teckenspråk och svagt bakgrundsljud."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการวิดีโอและเสียงทั้งหมด เพื่อให้คุณตรวจได้ว่ามีฉบับข้อความเต็ม เสียงบรรยายภาพ ภาษามือ และเสียงพื้นหลังที่เบา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her videoyu ve sesi listeler; böylece tam metin sürümü, sesli betimlemesi, işaret dili ve kısık arka plan sesi olduğunu denetleyebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує всі відео та звуки, щоб ви могли перевірити, чи є в них повна текстова версія, аудіоопис, жестова мова та тихий фоновий звук."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê từng video và âm thanh, để bạn kiểm tra xem có bản văn bản đầy đủ, mô tả âm thanh, ngôn ngữ ký hiệu và âm thanh nền nhỏ không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出每个视频和声音，方便你检查是否有完整文字版、口述影像、手语和较低的背景声音。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出每個影片和聲音，方便你檢查是否有完整文字版、口述影像、手語和較低的背景聲音。"
+          }
+        }
+      }
+    },
+    "Lists each video and sound, so you can check it has a transcript or an audio description." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج كل فيديو وصوت، لتتحقق من وجود نص مكتوب أو وصف صوتي له."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista cada vídeo i so, perquè pugueu comprovar que té una transcripció o una audiodescripció."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše každé video a zvuk, abyste mohli ověřit, že mají přepis nebo zvukový popis."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru pob fideo a sain, er mwyn i chi allu gwirio bod ganddynt drawsgrifiad neu ddisgrifiad sain."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser hver video og lyd, så du kan kontrollere, at den har en udskrift eller en synstolkning."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet jedes Video und jeden Ton auf, damit Sie prüfen können, ob es ein Transkript oder eine Audiodeskription gibt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει κάθε βίντεο και ήχο, ώστε να ελέγξετε ότι έχει απομαγνητοφώνηση ή ακουστική περιγραφή."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera cada vídeo y sonido, para que pueda comprobar que tiene una transcripción o una audiodescripción."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee jokaisen videon ja äänen, jotta voit tarkistaa, että niillä on tekstivastine tai kuvailutulkkaus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste chaque vidéo et chaque son, pour que vous puissiez vérifier la présence d’une transcription ou d’une audiodescription."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג כל סרטון וצליל ברשימה, כדי שתוכלו לבדוק שיש להם תמליל או תיאור קולי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर वीडियो और ध्वनि की सूची बनाता है, ताकि आप जाँच सकें कि उसकी ट्रांसक्रिप्ट या ऑडियो विवरण है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi svaki video i zvuk, kako biste mogli provjeriti ima li prijepis ili zvučni opis."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorol minden videót és hangot, hogy ellenőrizhesse, van-e átirata vagy hangos leírása."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan setiap video dan suara, agar Anda dapat memeriksa apakah ada transkrip atau deskripsi audio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca ogni video e suono, così puoi controllare che abbia una trascrizione o un’audiodescrizione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべての動画と音声を一覧に載せ、文字起こしまたは音声解説があるか確認できるようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "모든 비디오와 소리를 목록으로 표시하여 대본이나 화면 해설이 있는지 확인할 수 있게 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan setiap video dan bunyi, supaya anda boleh menyemak sama ada terdapat transkrip atau huraian audio."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp hver video og lyd, så du kan sjekke at den har en transkripsjon eller synstolkning."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont elke video en elk geluid, zodat je kunt controleren of er een transcript of audiodescriptie is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia każde wideo i każdy dźwięk, aby można było sprawdzić, czy mają transkrypcję lub audiodeskrypcję."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista cada vídeo e som, para você verificar se há uma transcrição ou audiodescrição."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista cada vídeo e som, para que possa verificar se tem uma transcrição ou audiodescrição."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră fiecare videoclip și sunet, ca să puteți verifica dacă are o transcriere sau o descriere audio."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет все видео и звуки, чтобы вы могли проверить, есть ли у них расшифровка или аудиоописание."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie každé video a zvuk, aby ste mohli overiť, či majú prepis alebo zvukový opis."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede vsak video in zvok, da lahko preverite, ali ima prepis ali zvočni opis."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar varje video och ljud, så att du kan kontrollera att det finns en utskrift eller en syntolkning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการวิดีโอและเสียงทั้งหมด เพื่อให้คุณตรวจได้ว่ามีบทถอดเสียงหรือเสียงบรรยายภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her videoyu ve sesi listeler; böylece bir dökümü veya sesli betimlemesi olduğunu denetleyebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує всі відео та звуки, щоб ви могли перевірити, чи є в них розшифровка або аудіоопис."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê từng video và âm thanh, để bạn kiểm tra xem có bản chép lời hoặc mô tả âm thanh không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出每个视频和声音，方便你检查是否有文字稿或口述影像。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出每個影片和聲音，方便你檢查是否有文字稿或口述影像。"
+          }
+        }
+      }
+    },
     "Lists idioms and figures of speech, such as “piece of cake”, that may be read literally, with a plainer alternative. Wording is never changed automatically." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7741,6 +9891,436 @@
         }
       }
     },
+    "Lists lines of more than 80 characters, and paragraphs that sit too close together." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج الأسطر التي تزيد على 80 حرفًا، والفقرات المتقاربة أكثر من اللازم."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les línies de més de 80 caràcters i els paràgrafs massa junts."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše řádky delší než 80 znaků a odstavce, které jsou příliš blízko u sebe."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru llinellau o fwy nag 80 nod, a pharagraffau sy’n rhy agos at ei gilydd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser linjer på mere end 80 tegn og afsnit, der står for tæt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Zeilen mit mehr als 80 Zeichen und zu eng stehende Absätze auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει γραμμές με πάνω από 80 χαρακτήρες και παραγράφους που είναι πολύ κοντά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las líneas de más de 80 caracteres y los párrafos demasiado juntos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee yli 80 merkin rivit ja liian lähellä toisiaan olevat kappaleet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les lignes de plus de 80 caractères et les paragraphes trop rapprochés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג ברשימה שורות של יותר מ־80 תווים ופסקאות צפופות מדי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "80 से ज़्यादा वर्णों वाली पंक्तियों और बहुत पास-पास रखे पैराग्राफ़ की सूची बनाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi retke s više od 80 znakova i odlomke koji su preblizu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja a 80 karakternél hosszabb sorokat és a túl közel álló bekezdéseket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan baris yang lebih dari 80 karakter, dan paragraf yang terlalu rapat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le righe di più di 80 caratteri e i paragrafi troppo vicini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "80文字を超える行と、間隔が狭すぎる段落を一覧に載せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "80자가 넘는 줄과 너무 붙어 있는 단락을 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan baris yang melebihi 80 aksara, dan perenggan yang terlalu rapat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp linjer på mer enn 80 tegn og avsnitt som står for tett."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont regels van meer dan 80 tekens en alinea’s die te dicht op elkaar staan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia wiersze dłuższe niż 80 znaków i akapity położone zbyt blisko siebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista linhas com mais de 80 caracteres e parágrafos muito próximos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as linhas com mais de 80 caracteres e os parágrafos demasiado próximos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră rândurile de peste 80 de caractere și paragrafele prea apropiate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет строки длиннее 80 символов и слишком близко расположенные абзацы."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie riadky dlhšie ako 80 znakov a odseky, ktoré sú príliš blízko seba."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede vrstice z več kot 80 znaki in odstavke, ki so preblizu skupaj."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar rader på mer än 80 tecken och stycken som ligger för tätt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการบรรทัดที่ยาวเกิน 80 อักขระ และย่อหน้าที่อยู่ชิดกันเกินไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "80 karakterden uzun satırları ve birbirine çok yakın paragrafları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує рядки, довші за 80 символів, і надто близько розташовані абзаци."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các dòng dài hơn 80 ký tự và các đoạn quá sát nhau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出超过 80 个字符的行，以及间距过小的段落。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出超過 80 個字元的行，以及間距過小的段落。"
+          }
+        }
+      }
+    },
+    "Lists pictures that hold several words, so you can use real text instead. Logos are exempt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج الصور التي تحتوي على عدة كلمات، لتستخدم نصًا حقيقيًا بدلًا منها. الشعارات مستثناة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les imatges que contenen diverses paraules, perquè pugueu fer servir text real. Els logotips n’estan exempts."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše obrázky, které obsahují více slov, abyste místo nich mohli použít skutečný text. Loga jsou vyňata."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru lluniau sy’n cynnwys sawl gair, er mwyn i chi allu defnyddio testun go iawn yn lle hynny. Mae logos wedi’u heithrio."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser billeder med flere ord, så du kan bruge rigtig tekst i stedet. Logoer er undtaget."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Bilder mit mehreren Wörtern auf, damit Sie stattdessen echten Text verwenden können. Logos sind ausgenommen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει εικόνες με αρκετές λέξεις, ώστε να χρησιμοποιήσετε πραγματικό κείμενο. Τα λογότυπα εξαιρούνται."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las imágenes que contienen varias palabras, para que pueda usar texto real en su lugar. Los logotipos están exentos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee kuvat, joissa on useita sanoja, jotta voit käyttää niiden sijaan oikeaa tekstiä. Logot eivät ole mukana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les images qui contiennent plusieurs mots, pour que vous puissiez utiliser du vrai texte. Les logos sont exemptés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג ברשימה תמונות שיש בהן כמה מילים, כדי שתוכלו להשתמש בטקסט אמיתי במקומן. סמלילים פטורים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कई शब्दों वाली तस्वीरों की सूची बनाता है, ताकि आप उनकी जगह असली टेक्स्ट इस्तेमाल कर सकें। लोगो को छूट है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi slike koje sadrže više riječi, kako biste umjesto njih mogli upotrijebiti pravi tekst. Logotipi su izuzeti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja a több szót tartalmazó képeket, hogy helyettük valódi szöveget használhasson. A logók kivételek."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan gambar yang memuat beberapa kata, agar Anda dapat memakai teks asli sebagai gantinya. Logo dikecualikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le immagini che contengono diverse parole, così puoi usare testo vero al loro posto. I loghi sono esenti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "複数の単語を含む画像を一覧に載せ、代わりに実際のテキストを使えるようにします。ロゴは対象外です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "여러 단어가 들어 있는 그림을 목록으로 표시하여 실제 텍스트로 바꿀 수 있게 합니다. 로고는 제외됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan gambar yang mengandungi beberapa perkataan, supaya anda boleh menggunakan teks sebenar. Logo dikecualikan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp bilder med flere ord, så du kan bruke ekte tekst i stedet. Logoer er unntatt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont afbeeldingen met meerdere woorden, zodat je in plaats daarvan echte tekst kunt gebruiken. Logo’s zijn uitgezonderd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia obrazy zawierające kilka słów, aby można było użyć zamiast nich prawdziwego tekstu. Logo są wyłączone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as imagens que contêm várias palavras, para você usar texto de verdade no lugar. Logotipos são isentos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as imagens que contêm várias palavras, para que possa usar texto verdadeiro. Os logótipos estão isentos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră imaginile care conțin mai multe cuvinte, ca să puteți folosi text real în locul lor. Logourile sunt exceptate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет изображения с несколькими словами, чтобы вы могли заменить их настоящим текстом. Логотипы не учитываются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie obrázky, ktoré obsahujú viac slov, aby ste namiesto nich mohli použiť skutočný text. Logá sú vyňaté."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede slike, ki vsebujejo več besed, da lahko namesto njih uporabite pravo besedilo. Logotipi so izvzeti."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bilder som innehåller flera ord, så att du kan använda riktig text i stället. Logotyper är undantagna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการภาพที่มีหลายคำ เพื่อให้คุณใช้ข้อความจริงแทน ยกเว้นโลโก้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Birkaç sözcük içeren resimleri listeler; böylece yerlerine gerçek metin kullanabilirsiniz. Logolar muaftır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує зображення з кількома словами, щоб ви могли замінити їх справжнім текстом. Логотипи не враховуються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các hình ảnh có nhiều từ, để bạn dùng văn bản thật thay thế. Logo được miễn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出含有多个单词的图片，方便你改用真正的文字。徽标除外。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出含有多個單字的圖片，方便你改用真正的文字。標誌除外。"
+          }
+        }
+      }
+    },
     "Lists sentences of more than 20 words so you can split them. Wording is never changed automatically." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7952,6 +10532,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "列出超過 20 個字詞的句子，方便你拆分。措辭絕不會被自動更改。"
+          }
+        }
+      }
+    },
+    "Lists slides in English that need more than nine years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج الشرائح الإنجليزية التي تتطلب قراءتها أكثر من تسع سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les diapositives en anglès que demanen més de nou anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše snímky v angličtině, k jejichž přečtení je potřeba více než devět let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru sleidiau Saesneg y mae angen mwy na naw mlynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser slides på engelsk, der kræver mere end ni års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet englische Folien auf, die mehr als neun Schuljahre zum Lesen erfordern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει διαφάνειες στα αγγλικά που απαιτούν πάνω από εννέα χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las diapositivas en inglés que requieren más de nueve años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee englanninkieliset diat, joiden lukeminen vaatii yli yhdeksän vuoden koulunkäynnin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les diapositives en anglais dont la lecture demande plus de neuf années de scolarité."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג ברשימה שקפים באנגלית שקריאתם דורשת יותר מתשע שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अंग्रेज़ी की उन स्लाइडों की सूची बनाता है जिन्हें पढ़ने के लिए नौ साल से ज़्यादा स्कूली शिक्षा चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi slajdove na engleskom za čije je čitanje potrebno više od devet godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja azokat az angol nyelvű diákat, amelyek elolvasásához kilenc évnél több iskola szükséges."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan slide berbahasa Inggris yang membutuhkan lebih dari sembilan tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le diapositive in inglese che richiedono più di nove anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読むのに9年を超える学校教育が必要な英語のスライドを一覧に載せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽는 데 9년이 넘는 학교 교육이 필요한 영어 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan slaid bahasa Inggeris yang memerlukan lebih daripada sembilan tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp lysbilder på engelsk som krever mer enn ni års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont dia’s in het Engels waarvoor meer dan negen jaar onderwijs nodig is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia slajdy po angielsku, których przeczytanie wymaga ponad dziewięciu lat nauki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista slides em inglês que exigem mais de nove anos de escolaridade para ler."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os diapositivos em inglês que exigem mais de nove anos de escolaridade para ler."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumeră diapozitivele în engleză care necesită mai mult de nouă ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет слайды на английском, для чтения которых нужно больше девяти лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvedie snímky v angličtine, na ktorých prečítanie treba viac ako deväť rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede diapozitive v angleščini, za katerih branje je potrebnih več kot devet let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bilder på engelska som kräver mer än nio års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการสไลด์ภาษาอังกฤษที่ต้องเรียนในโรงเรียนมากกว่าเก้าปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Okumak için dokuz yıldan fazla okul eğitimi gerektiren İngilizce slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує слайди англійською, для читання яких потрібно понад дев’ять років навчання в школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các trang chiếu tiếng Anh cần hơn chín năm đi học để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出需要九年以上学校教育才能读懂的英文幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出需要九年以上學校教育才能讀懂的英文投影片。"
           }
         }
       }
@@ -9461,6 +12256,221 @@
         }
       }
     },
+    "Panels behind text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اللوحات خلف النص"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panells darrere del text"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panely za textem"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paneli y tu ôl i destun"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paneler bag tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Flächen hinter Text"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Πλαίσια πίσω από κείμενο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paneles detrás del texto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekstin taustapaneelit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panneaux derrière le texte"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לוחות מאחורי טקסט"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेक्स्ट के पीछे के पैनल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ploče iza teksta"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szöveg mögötti panelek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panel di belakang teks"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riquadri dietro il testo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "テキストの背後のパネル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "텍스트 뒤의 패널"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panel di belakang teks"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paneler bak tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vlakken achter tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panele za tekstem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Painéis atrás do texto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Painéis atrás do texto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panouri din spatele textului"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Панели за текстом"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panely za textom"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plošče za besedilom"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paneler bakom text"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แผงด้านหลังข้อความ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Metnin arkasındaki paneller"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Панелі за текстом"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Khung phía sau văn bản"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文字后面的面板"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文字後方的面板"
+          }
+        }
+      }
+    },
     "Paragraphs as bullet points" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9887,6 +12897,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "可感知性"
+          }
+        }
+      }
+    },
+    "Pictures of text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صور النصوص"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imatges de text"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrázky textu"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lluniau o destun"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Billeder af tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder von Text"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εικόνες κειμένου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imágenes de texto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekstiä kuvina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Images de texte"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תמונות של טקסט"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेक्स्ट की तस्वीरें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slike teksta"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szöveget ábrázoló képek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gambar berisi teks"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Immagini di testo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文字の画像"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "텍스트가 담긴 그림"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gambar teks"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder av tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afbeeldingen van tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrazy tekstu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagens de texto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagens de texto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagini cu text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изображения текста"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrázky textu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slike besedila"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilder av text"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ภาพของข้อความ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Metin içeren resimler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зображення тексту"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hình ảnh chứa chữ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文字图片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文字圖片"
           }
         }
       }
@@ -10747,6 +13972,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "把內文放大到至少 24 點。放大後放不下的文字會維持原來的大小，並在投影片上加入註解。"
+          }
+        }
+      }
+    },
+    "Reading level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستوى القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nivell de lectura"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úroveň čtení"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lefel darllen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Læseniveau"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leseniveau"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επίπεδο ανάγνωσης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nivel de lectura"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lukutaso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niveau de lecture"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "רמת קריאה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पढ़ने का स्तर"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Razina čitanja"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olvasási szint"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tingkat bacaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Livello di lettura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすさのレベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 수준"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tahap bacaan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lesenivå"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leesniveau"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poziom czytania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nível de leitura"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nível de leitura"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nivel de citire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уровень чтения"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úroveň čítania"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raven branja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Läsnivå"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ระดับการอ่าน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Okuma düzeyi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рівень читання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trình độ đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "阅读难度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "閱讀難度"
           }
         }
       }
@@ -13761,6 +17201,221 @@
         }
       }
     },
+    "Size of buttons and links" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حجم الأزرار والروابط"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mida dels botons i els enllaços"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velikost tlačítek a odkazů"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maint botymau a dolenni"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Størrelse på knapper og links"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Größe von Tasten und Links"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μέγεθος κουμπιών και συνδέσμων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamaño de botones y enlaces"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Painikkeiden ja linkkien koko"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taille des boutons et des liens"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "גודל הכפתורים והקישורים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बटन और लिंक का आकार"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veličina gumba i poveznica"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gombok és hivatkozások mérete"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukuran tombol dan tautan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dimensione di pulsanti e link"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ボタンとリンクの大きさ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "버튼과 링크의 크기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saiz butang dan pautan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Størrelse på knapper og lenker"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grootte van knoppen en links"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozmiar przycisków i linków"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamanho de botões e links"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamanho dos botões e das ligações"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dimensiunea butoanelor și a linkurilor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Размер кнопок и ссылок"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veľkosť tlačidiel a odkazov"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velikost gumbov in povezav"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Storlek på knappar och länkar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ขนาดของปุ่มและลิงก์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Düğmelerin ve bağlantıların boyutu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розмір кнопок і посилань"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kích thước nút và liên kết"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按钮和链接的大小"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按鈕和連結的大小"
+          }
+        }
+      }
+    },
     "Slide numbers" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16767,6 +20422,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "可理解性"
+          }
+        }
+      }
+    },
+    "Video and audio alternatives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بدائل الفيديو والصوت"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatives per a vídeo i àudio"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativy k videu a zvuku"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewisiadau amgen ar gyfer fideo a sain"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativer til video og lyd"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativen für Video und Ton"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εναλλακτικές για βίντεο και ήχο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativas para vídeo y audio"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videon ja äänen vaihtoehdot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatives à la vidéo et au son"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "חלופות לווידאו ולשמע"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वीडियो और ऑडियो के विकल्प"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternative za video i zvuk"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videó és hang alternatívái"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif video dan audio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternative a video e audio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "動画と音声の代替"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "비디오 및 오디오 대체 수단"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatif video dan audio"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativer til video og lyd"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatieven voor video en geluid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatywy dla wideo i dźwięku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativas para vídeo e áudio"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativas para vídeo e áudio"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternative pentru video și sunet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Альтернативы для видео и звука"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatívy k videu a zvuku"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternative za video in zvok"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativ till video och ljud"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทางเลือกแทนวิดีโอและเสียง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Video ve ses alternatifleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Альтернативи для відео та звуку"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nội dung thay thế cho video và âm thanh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "视频和音频的替代内容"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "影片和音訊的替代內容"
           }
         }
       }

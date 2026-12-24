@@ -1,6 +1,6 @@
 # EverySlide — free presentation accessibility checker for Mac
 
-EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It checks 13 selected WCAG 2.2 AA criteria, applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It makes 16 accessibility checks against WCAG 2.2 AA (or 12 at level A, 26 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
 
@@ -54,26 +54,53 @@ Alt text and slide titles written by the app are always marked **Needs your revi
 The export saves, next to the original:
 
 - `name-accessible.pptx`, the accessible copy;
-- `name-accessible.report.html`, an accessibility report listing what changed, what was skipped and what still needs checking;
+- `name-accessible.report.html`, `.report.csv` or `.report.pdf` (any or all of them), an accessibility report listing what changed, what was skipped and what still needs checking;
 - optionally, `name-accessible.profile.json`, your fix profile.
 
-### WCAG 2.2 AA checks (13)
+### WCAG level
+
+Settings › General sets the WCAG 2.2 level to check against. AA is the default. A leaves out higher checks such as contrast, and AAA adds stricter ones. Checks above the chosen level are not shown or made. The report names the level and lists what only a person can check at it.
+
+W3C does not recommend AAA as a general policy, because some content cannot meet it, and its guidance on non-web documents (WCAG2ICT) does not cover AAA. How AAA applies to slides is therefore this tool's own reading.
+
+### WCAG 2.2 AA checks (16)
+
+Level A has the same checks without text contrast, non-text contrast, pictures of text, and size of buttons and links.
 
 | Check | Success criterion | What the app does |
 |---|---|---|
 | Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
-| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images |
-| Reading order | 1.3.2 | Title first, then content top to bottom and across each row, then date, footer and slide number last. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
-| Headings and lists | 1.3.1 | Turns bullets typed as characters into real list formatting |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images. Also lists arrows and drawings with no description, and alt text that PowerPoint marks as AI-generated |
+| Reading order | 1.3.2 | Title first, then content, then date, footer and slide number last. Content that already reads sensibly, down each column or across each row, is left alone. Otherwise it goes top to bottom and across each row or, where side-by-side text could be read either way, only top to bottom within each column; if that is not enough, the slide is listed for you to check. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
+| Headings and lists | 1.3.1 | Turns bullets and numbers typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
 | Captions for video | 1.2.2 | Lists videos for you to check |
-| Slide titles | 2.4.2 | Adds missing titles and makes duplicates unique, for you to check |
+| Slide titles | 2.4.2 | Adds missing titles, replaces ones left over from the template and makes duplicates unique, for you to check |
 | Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
 | Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
 | Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
 | Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
+| Video and audio alternatives | 1.2.1, 1.2.3, 1.2.5 | Lists each video and sound, so you can check it has a transcript or an audio description |
+| Pictures of text | 1.4.5 | Lists pictures in which Apple's Vision framework reads five words or more (Latin alphabet only; five is this tool's choice) |
+| Size of buttons and links | 2.5.8 | Enlarges buttons and linked shapes smaller than 24 pixels where there is room; lists the rest |
+
+### Extra checks at AAA (10 more, 26 in all)
+
+| Check | Success criterion | What the app does |
+|---|---|---|
+| Panels behind text | 1.4.6 | Lightens or darkens a panel on which no text colour reaches 7:1, for you to check. Off in Automatic, because it may change brand colours |
+| Line length and paragraph gaps | 1.4.8 | Lists lines over 80 characters (40 in Chinese, Japanese and Korean) and paragraphs that sit too close |
+| Abbreviations | 3.1.4 | Lists abbreviations that are not explained, with the full form when the deck has it |
+| Reading level | 3.1.5 | Lists slides in English that need more than nine years of schooling, by the Flesch–Kincaid formula (Kincaid et al., 1975). An estimate, for slides with 30 words or more |
+| Line spacing, Left-aligned text | 1.4.8 | The neurodivergent-friendly changes below, counted as accessibility checks |
+| Reduce motion | 2.3.3 | As above |
+| No sound effects | 2.2.4 | As above |
+| Slide numbers | 2.4.8 | As above, and on by default |
+| Figures of speech | 3.1.3 | As above |
+
+Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
 ### Neurodivergent-friendly changes (20, plus background colour in Settings)
 
@@ -122,7 +149,7 @@ Settings › Slide background colour applies one colour to every slide before an
 
 The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are adjustable defaults chosen for this tool. They are not taken from a published source. COGA advises keeping text succinct but gives no sentence length.
 
-**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
+**Review issues** opens with one plain sentence: whether accessibility issues were found, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
 ## Shortcuts, Siri, Spotlight and Finder
 
@@ -135,7 +162,9 @@ Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app'
 ## Known limits of this beta
 
 - Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. A PDF has lost the slide structure (titles, reading order) the checks need, so the app asks for the original deck first. As a second choice, the Import screen offers to convert the PDF to a .pptx with LibreOffice's PDF import (`--infilter=impress_pdf_import`), only if the person presses Convert PDF Anyway, after a warning that slide titles will be missing, text may become loose boxes and the layout may change. LibreOffice reads a temporary copy, so the PDF is never changed. The review screens and the report say that the copy was converted from a PDF. Automatic saves such a copy as .pptx. The Make Slides Accessible action does not convert PDFs. A **Tools** menu has **Install LibreOffice**, which opens the LibreOffice download page, and every mention of LibreOffice in the interface text links to that page (underlined; the menu item and the Get LibreOffice buttons give the same link from the keyboard). **Tools › Install Accessible Fonts** makes every font offered on Choose fixes available to other apps: Atkinson Hyperlegible Next (Regular, Bold, Italic and Bold Italic, included in the app) is copied to `~/Library/Fonts`, with no download or password. Files already there are never replaced. Arial and Verdana come with macOS and their licences do not allow EverySlide to include them, so if one is missing the app says so and offers to open Font Book.
-- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The HTML accessibility report is off by default; turn it on in Settings or on the Export step.
+- Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The accessibility report is off by default; choose HTML, CSV or PDF in Settings or on the Export step. All three hold the same findings. The CSV has one row for each finding, and cells that a spreadsheet could run as a formula start with a tab, as [OWASP advises](https://owasp.org/www-community/attacks/CSV_Injection). The PDF is made from the HTML report by LibreOffice, opened as a Writer document (`--infilter="HTML (StarWriter)"`): opened as a web page, LibreOffice's default, it loses the main heading and fails PDF/UA-1. The Writer route passed veraPDF's PDF/UA-1 check in December 2026 (LibreOffice 24.2 on Linux), which covers only what a machine can verify.
+- **Before and After** stay at the top of the Preview step while the lists under them scroll. Reading order, Needs your review, Plain-English suggestions and Changes each start closed, with the number of items beside the name. With very large text in a short window the slides scroll with the page instead, so there is room to read the lists
+- **Reading order** on the Preview step lists what screen readers find on the After slide, in the order saved in the file, with a warning for anything that has no description. **Move Up** and **Move Down** change the order for that slide, **Use Automatic Order** goes back, and every exported format is made from the result. A chosen order is kept even if the automatic Reading order check is off. PowerPoint uses one list for reading order and layers, so shapes with nothing to read stay behind what they were behind, and overlapping objects that swap places are marked Needs your review. **Listen** asks VoiceOver to read the slide when VoiceOver is on, and uses the Mac's own voice when it is off. VoiceOver is the only screen reader [built into macOS](https://support.apple.com/guide/mac-help/accessibility-features-for-vision-mchl67c83f41/mac); the rows are ordinary selectable text, so Speak selection, Speak item under the pointer and Accessibility Reader can use them as well. The list shows what the file says, not the exact words PowerPoint or Keynote will use. JAWS, NVDA and Narrator are left until there is a Windows version.
 - The Mac app is not in the App Sandbox (from 1.0.8). LibreOffice cannot convert files when a sandboxed app starts it: it inherits the sandbox and quits, and macOS removes its command-line options when a sandboxed app opens it separately. Hardened runtime and notarisation stay on, and the app still only reads files you choose and writes copies where you save them. Settings from sandboxed versions are copied across once on first launch. The Mac App Store requires the sandbox, so an App Store version would need a separate helper to run LibreOffice.
 - Busy slides, long sentences and figures of speech are flagged, not rewritten or split.
 - Paragraphs become bullet points only in plain, upright text boxes that are not grouped and have a known position; tables, titles, grouped and rotated text are left alone, as are paragraphs that contain line breaks or fields. Sentences are split at ., !, ? or … followed by a space and a capital letter, digit or opening quote; full stops after common abbreviations (Dr., e.g., etc.) and initials do not count, and when in doubt no split is made. Text without spaces between sentences, such as Chinese or Japanese, is not split. Room is estimated, not measured, so check the result.
@@ -148,7 +177,7 @@ Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app'
 - A line starting with a dash or asterisk is only treated as a typed bullet when the same text box has at least two such lines, so a quote's attribution (“– Name”) is left alone.
 - The font choices are one list, `FONT_CHOICES` in `engine/src/catalogue.ts`. The app's font menus read it from the engine, and the dyslexia-friendly font check keeps any text, theme, master or layout font that is already in it (matched without regard to case), whichever font is chosen. Add a font there and both follow. If its licence allows, also add its files to `Resources/Fonts` and to `FontInstaller.included`, so that Tools › Install Accessible Fonts installs it.
 - Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute (on your own Mac, use Tools › Install Accessible Fonts); choose Arial or Verdana if the deck will be shared widely.
-- Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
+- Automatic checks cannot prove WCAG conformance at any level. Check flagged items yourself, ideally with VoiceOver.
 
 ## How it is built
 
@@ -222,6 +251,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
 - Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17). New York: ACM, pp. 72–80. Available at: [https://doi.org/10.1145/3132525.3132546](https://doi.org/10.1145/3132525.3132546) (Accessed: 16 December 2026).
 - Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’, Educational Media International, 63(1), pp. 6–27. Available at: [https://doi.org/10.1080/09523987.2025.2544118](https://doi.org/10.1080/09523987.2025.2544118) (Accessed: 16 December 2026).
+- Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975) Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. Research Branch Report 8-75. Available at: [https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary) (Accessed: 24 December 2026).
 
 ## Sidebar
 
@@ -241,7 +271,7 @@ When the app opens, the sidebar is hidden in Automatic and shown in Review Each 
 
 ## Fix profiles
 
-In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the HTML report file) without saving anything.
+In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
 
 ## Languages
 

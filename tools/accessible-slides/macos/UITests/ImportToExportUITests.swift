@@ -43,13 +43,13 @@ struct ImportToExportUITests {
         return (folder, deck, saved)
     }
 
-    private func launch(mode: String, deck: URL, saveIn saved: URL, includeReport: Bool = false) -> XCUIApplication {
+    private func launch(mode: String, deck: URL, saveIn saved: URL, reports: String = "()") -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += [
             // UserDefaults read these before anything saved on the Mac.
             "-mode", mode,
             "-useAppleIntelligence", "NO",
-            "-includeReportByDefault", includeReport ? "YES" : "NO",
+            "-reportFormats", reports,
             "-ApplePersistenceIgnoreState", "YES",
         ]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
@@ -88,7 +88,7 @@ struct ImportToExportUITests {
         let (folder, deck, saved) = try makeWorkFolder()
         defer { try? FileManager.default.removeItem(at: folder) }
         let originalBytes = try Data(contentsOf: deck)
-        let app = launch(mode: "pro", deck: deck, saveIn: saved, includeReport: true)
+        let app = launch(mode: "pro", deck: deck, saveIn: saved, reports: "(html, csv)")
         defer { app.terminate() }
 
         // Import: the deck is checked, then the app moves on to Choose fixes.
@@ -103,6 +103,8 @@ struct ImportToExportUITests {
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
         let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
         #expect(FileManager.default.fileExists(atPath: report.path), "The accessibility report was not saved next to the copy.")
+        let table = saved.appendingPathComponent("problem-deck-accessible.report.csv")
+        #expect(FileManager.default.fileExists(atPath: table.path), "The CSV report was not saved next to the copy.")
 
         // Done returns to the start, ready for the next deck.
         app.buttons["saved-done"].firstMatch.click()

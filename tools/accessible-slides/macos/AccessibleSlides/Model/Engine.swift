@@ -80,6 +80,9 @@ struct Source: Codable, Hashable, Identifiable {
     }
 }
 
+/// The WCAG 2.2 level a deck is checked against. AA includes A, and AAA includes both.
+enum WCAGLevel: String, Codable, CaseIterable { case a = "A", aa = "AA", aaa = "AAA" }
+
 struct EngineSettings: Codable, Equatable {
     var font: String
     var minimumPointSize: Int
@@ -88,6 +91,7 @@ struct EngineSettings: Codable, Equatable {
     var longSentenceWords: Int
     /// The background colour every slide gets (`SlideBackground` raw value); "default" keeps the deck's own.
     var backgroundColour: String
+    var wcagLevel = WCAGLevel.aa
 
     init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20, backgroundColour: String = SlideBackground.deckDefault.rawValue) {
         self.font = font
@@ -109,6 +113,8 @@ struct EngineSettings: Codable, Equatable {
         busySlideObjects = try c.decodeIfPresent(Int.self, forKey: .busySlideObjects) ?? d.busySlideObjects
         longSentenceWords = try c.decodeIfPresent(Int.self, forKey: .longSentenceWords) ?? d.longSentenceWords
         backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
+        // A level this version does not know must not lose the other settings.
+        wcagLevel = (try? c.decodeIfPresent(WCAGLevel.self, forKey: .wcagLevel)) ?? d.wcagLevel
     }
 
     /// The same settings, with each number inside the range its control
@@ -126,10 +132,14 @@ struct EngineSettings: Codable, Equatable {
 }
 
 struct Catalogue: Decodable {
+    /// The changes at each WCAG level. Wording and defaults can differ between levels.
+    private let levels: [String: [CheckDefinition]]
+    /// The level chosen in Settings.
+    var level = WCAGLevel.aa
     /// Changes shown on Choose fixes and in fix profiles.
-    let checks: [CheckDefinition]
+    var checks: [CheckDefinition] { checks(at: level) }
     /// Every change, including those set only in Settings (the background colour).
-    let allChecks: [CheckDefinition]
+    private var allChecks: [CheckDefinition] { levels[level.rawValue] ?? [] }
     let groups: [CheckGroup]
     let sources: [Source]
     let settings: EngineSettings
@@ -141,16 +151,19 @@ struct Catalogue: Decodable {
     /// Changes controlled only from Settings, not switched on Choose fixes.
     static let settingsOnly: Set<String> = ["background-colour"]
 
-    private enum CodingKeys: String, CodingKey { case checks, groups, sources, settings, fonts }
+    private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        allChecks = try c.decode([CheckDefinition].self, forKey: .checks)
-        checks = allChecks.filter { !Self.settingsOnly.contains($0.id) }
+        levels = try c.decode([String: [CheckDefinition]].self, forKey: .levels)
         groups = try c.decode([CheckGroup].self, forKey: .groups)
         sources = try c.decode([Source].self, forKey: .sources)
         settings = try c.decode(EngineSettings.self, forKey: .settings)
         fonts = try c.decodeIfPresent([String].self, forKey: .fonts)
+    }
+
+    func checks(at level: WCAGLevel) -> [CheckDefinition] {
+        (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
     }
 
     func check(_ id: String) -> CheckDefinition? { allChecks.first { $0.id == id } }
@@ -241,10 +254,26 @@ struct RunOptions: Codable {
     var commentDate: String?
     /// Language detected from each slide's text (Natural Language), by slide number.
     var languageHints: [String: String]? = nil
+    /// The words Vision reads in each picture, by package path, to find pictures of text.
+    var pictureText: [String: String]? = nil
     /// True for the windowless run (Shortcuts, Siri, Quick Actions), where no one
     /// checks the copy before it is saved. The engine then leaves unchecked alt
     /// text and slide titles as comments on their slides instead of writing them.
     var suggestAsComments: Bool? = nil
+    /// The reading order chosen in Preview, by slide number: `ReadingItem` keys.
+    var readingOrder: [String: [String]]? = nil
+}
+
+/// One object that a screen reader finds on a slide (see engine/src/reading.ts).
+struct ReadingItem: Codable, Hashable {
+    let key: String
+    let kind: String
+    let name: String
+    let text: String
+    /// No description, so only its presence can be announced.
+    let missing: Bool
+    /// Marked as decorative.
+    let skipped: Bool
 }
 
 struct ApplyCounts: Codable, Hashable {
@@ -261,6 +290,9 @@ struct ApplyResult: Codable {
     var fileData: Data
     let items: [Item]
     let reportHtml: String
+    let reportCsv: String
+    /// What is read on each original slide, in order: one list for each slide it became.
+    let reading: [[[ReadingItem]]]?
     let counts: ApplyCounts
     /// 1 when a "Slides to review" slide was added at the start of the deck.
     let slidesAddedAtStart: Int?
@@ -275,7 +307,7 @@ struct ApplyResult: Codable {
     private enum CodingKeys: String, CodingKey {
         // The engine sends the file as base64 text, which JSONDecoder reads into Data.
         case fileData = "fileBase64"
-        case items, reportHtml, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
+        case items, reportHtml, reportCsv, reading, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
     }
 }
 

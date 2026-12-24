@@ -58,76 +58,34 @@ struct QuickLookView: NSViewRepresentable {
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.previewSlidesPinned) private var slidesPinned
     @State private var hasTrackpad = false
-    /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
-    /// so each preview box is exactly the height of its slide.
-    @State private var slideAspect: CGFloat = 16.0 / 9.0
 
     var body: some View {
         ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: OUX.space5) {
-                PageHeading(
-                    stepLabel: String(localized: "Step 3 of 4"),
-                    title: String(localized: "Preview changes"),
-                    intro: String(localized: "Compare the deck before and after. Check the items that need your review, and undo any change you do not want.")
-                )
-                ConvertedFromPDFNote()
-                // Said here too: an empty After box alone does not say why.
-                if let error = model.errorMessage {
-                    Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
-                }
-                // Before and After always sit side by side (Chris, 2026-12-17:
-                // no Before / After / Side by Side switch in step 3).
-                SlideNavigator()
-                    .frame(maxWidth: .infinity)
-                    .id("slides")
-
-                HStack(spacing: OUX.space4) {
-                    pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
-                    pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // Two-finger swipe left or right on the trackpad changes slide,
-                // like the Previous and Next buttons.
-                .onHorizontalSwipe(
-                    // Right-to-left languages read, and so swipe, the other way.
-                    previous: { swipe(layoutDirection == .rightToLeft ? 1 : -1) },
-                    next: { swipe(layoutDirection == .rightToLeft ? -1 : 1) }
-                )
-                .task {
-                    // Refresh only while Preview is visible, including Bluetooth changes.
-                    while !Task.isCancelled {
-                        let connected = await Task.detached(priority: .utility) {
-                            TrackpadDetection.connected()
-                        }.value
-                        guard !Task.isCancelled else { return }
-                        hasTrackpad = connected
-                        do { try await Task.sleep(for: .seconds(3)) }
-                        catch { return }
-                    }
-                }
+                // Usually pinned above the page (see PinnedPreviewSlides).
+                if !slidesPinned { PreviewSlides().id("slides") }
                 // A quiet hint under the slides, not a coloured banner: it is
                 // a shortcut, and the Previous and Next buttons do the same.
                 if hasTrackpad {
                     Label("Tip: swipe left or right with two fingers on the slides to change slide.", systemImage: "hand.draw")
                         .ouxFont(.small)
                         .foregroundStyle(OUX.textMuted)
-                        .frame(maxWidth: .infinity)
+                }
+                ConvertedFromPDFNote()
+                // Said here too: an empty After box alone does not say why.
+                if let error = model.errorMessage {
+                    Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
                 }
 
                 // The lists under the slides keep the usual page width, so
                 // their lines do not run the width of a wide window.
                 VStack(alignment: .leading, spacing: OUX.space5) {
-                ReviewPanel(goTo: { slide in
-                    Task { await model.showSlide(slide) }
-                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
-                })
-                PlainEnglishPanel(goTo: { slide in
-                    Task { await model.showSlide(slide) }
-                    withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
-                })
-                ChangesList()
+                    ReadingOrderPanel()
+                    ReviewPanel(goTo: { show($0, proxy) })
+                    PlainEnglishPanel(goTo: { show($0, proxy) })
+                    ChangesList()
                 }
                 .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
 
@@ -135,7 +93,118 @@ struct PreviewView: View {
             }
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
+        .task {
+            // Refresh only while Preview is visible, including Bluetooth changes.
+            while !Task.isCancelled {
+                let connected = await Task.detached(priority: .utility) {
+                    TrackpadDetection.connected()
+                }.value
+                guard !Task.isCancelled else { return }
+                hasTrackpad = connected
+                do { try await Task.sleep(for: .seconds(3)) }
+                catch { return }
+            }
+        }
+    }
+
+    /// Shows one slide in both previews, scrolling up to them if they are not pinned.
+    private func show(_ slide: Int, _ proxy: ScrollViewProxy) {
+        Task { await model.showSlide(slide) }
+        withAnimation(reduceMotion ? nil : .easeInOut) { proxy.scrollTo("slides", anchor: .top) }
+    }
+}
+
+extension EnvironmentValues {
+    /// True while Before and After sit above the page instead of in it.
+    @Entry var previewSlidesPinned = false
+}
+
+extension View {
+    /// Keeps Preview's Before and After slides in view while the lists under
+    /// them scroll (Chris, 24 December 2026).
+    func pinnedPreviewSlides() -> some View { modifier(PinnedPreviewSlides()) }
+}
+
+/// The slides sit above the scroll view, not over it, so a focused row is
+/// never hidden behind them (WCAG 2.2 SC 2.4.11).
+private struct PinnedPreviewSlides: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var textScale
+    @State private var height: CGFloat = 0
+
+    /// Left for the slides and the lists once the heading, the slides' names
+    /// and the bar of buttons, which grow with the text, have their share.
+    private var room: CGFloat { height - 215 * textScale }
+    /// Large text in a short window leaves too little for both, so there the
+    /// slides scroll with the page.
+    private var isPinned: Bool { model.mode == .pro && model.step == .preview && room >= 280 }
+
+    func body(content: Content) -> some View {
+        VStack(spacing: 0) {
+            if isPinned {
+                PreviewSlides(maxSlideHeight: min(720, room * 0.55))
+                    .padding(.horizontal, OUX.space6)
+                    .padding(.vertical, OUX.space3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+                Divider()
+            }
+            content
+        }
+        .environment(\.previewSlidesPinned, isPinned)
+        .animation(OUXMotion.page, value: isPinned)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+    }
+}
+
+/// The step's heading, the slide navigator and the two slides. Before and
+/// After always sit side by side (Chris, 2026-12-17: no Before / After / Side
+/// by Side switch in step 3).
+private struct PreviewSlides: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.layoutDirection) private var layoutDirection
+    /// On a very wide window each slide stops at this height, narrowing to
+    /// keep the slide's shape.
+    var maxSlideHeight: CGFloat = 720
+    /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
+    /// so each preview box is exactly the height of its slide.
+    @State private var slideAspect: CGFloat = 16.0 / 9.0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            // One row where it fits, which leaves more height for the lists.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: OUX.space4) {
+                    heading
+                    Spacer(minLength: 0)
+                    SlideNavigator()
+                }
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    heading
+                    SlideNavigator()
+                }
+            }
+            HStack(spacing: OUX.space4) {
+                pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
+                pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // Two-finger swipe left or right on the trackpad changes slide,
+            // like the Previous and Next buttons.
+            .onHorizontalSwipe(
+                // Right-to-left languages read, and so swipe, the other way.
+                previous: { swipe(layoutDirection == .rightToLeft ? 1 : -1) },
+                next: { swipe(layoutDirection == .rightToLeft ? -1 : 1) }
+            )
+        }
+        // The navigator lines up with the After slide's edge, not the window's.
+        .frame(maxWidth: max(720, 2 * maxSlideHeight * slideAspect + OUX.space4), alignment: .leading)
         .task(id: model.beforeSlideURL) { await measureSlide() }
+    }
+
+    private var heading: some View {
+        PageHeading(stepLabel: String(localized: "Step 3 of 4"), title: String(localized: "Preview changes"))
     }
 
     private func swipe(_ step: Int) {
@@ -196,10 +265,7 @@ struct PreviewView: View {
                         SlideSkeleton()
                     }
                 }
-                // On a very wide window each slide stops at 720 pt tall,
-                // narrowing to keep the slide's shape. (It was 560 pt, inside
-                // a 1200 pt page, so slides were about 390 pt wide.)
-                .frame(maxWidth: 720 * slideAspect)
+                .frame(maxWidth: maxSlideHeight * slideAspect)
                 .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
             // The slides are what the app is about, so they sit just above
@@ -335,7 +401,7 @@ private struct NavigatorLabelStyle: LabelStyle {
     }
 }
 
-/// A button that shows one slide in both previews and scrolls up to them.
+/// A button that shows one slide in both previews.
 private struct GoToSlideButton: View {
     let slide: Int
     let goTo: (Int) -> Void
@@ -373,6 +439,25 @@ private struct CheckedToggle: View {
     }
 }
 
+/// One group of changes under the slides, closed until the person opens it
+/// (Chris, 24 December 2026).
+private struct PreviewGroup<Content: View>: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let title: String
+    let count: Int
+    @ViewBuilder let content: Content
+    @State private var isExpanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            DisclosureHeader(title: title, count: count, isExpanded: isExpanded) {
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { isExpanded.toggle() }
+            }
+            if isExpanded { content.transition(.opacity) }
+        }
+    }
+}
+
 /// Alt text, titles and other changes that a person must check.
 private struct ReviewPanel: View {
     @Environment(AppModel.self) private var model
@@ -380,11 +465,16 @@ private struct ReviewPanel: View {
 
     private var images: [ImageInfo] { model.analysis?.images.filter(\.needsAltText) ?? [] }
     private var titleSlides: [String] { model.titles.keys.sorted { Int($0) ?? 0 < Int($1) ?? 0 } }
+    /// Counts down as things are ticked, so the closed heading says what is left.
+    private var unchecked: Int {
+        (model.isOn("alt-text") ? images.filter { model.altText[$0.key]?.reviewed != true }.count : 0)
+            + (model.isOn("slide-titles") ? model.titles.values.filter { !$0.reviewed }.count : 0)
+    }
 
     var body: some View {
         if model.isOn("alt-text") && !images.isEmpty || model.isOn("slide-titles") && !titleSlides.isEmpty {
-            VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: String(localized: "Needs your review"), note: String(localized: "Suggestions were made on this device"))
+            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked) {
+                Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 Card {
                     // Dividers only between rows, never under the last one,
                     // so the card's own edge closes the list.
@@ -508,8 +598,7 @@ private struct PlainEnglishPanel: View {
 
     var body: some View {
         if !model.plainEnglish.isEmpty {
-            VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: String(localized: "Plain-English suggestions"))
+            PreviewGroup(title: String(localized: "Plain-English suggestions"), count: model.plainEnglish.count) {
                 Text("Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                 Card {
@@ -551,10 +640,7 @@ private struct ChangesList: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space3) {
-            GroupHeading(title: String(localized: "Changes (\(items.count))"))
-                .contentTransition(.numericText(value: Double(items.count)))
-                .animation(OUXMotion.handoff, value: items.count)
+        PreviewGroup(title: String(localized: "Changes"), count: items.count) {
             // Skeleton handoff: placeholder rows while the preview is made,
             // then the real list fades in.
             SkeletonHandoff(isLoading: items.isEmpty && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
@@ -650,10 +736,10 @@ private struct ChangeRow: View {
 @Observable
 final class SaveOptions {
     var format: ExportFormat
-    var includeReport: Bool
-    init(format: ExportFormat, includeReport: Bool) {
+    var reports: Set<ReportFormat>
+    init(format: ExportFormat, reports: Set<ReportFormat>) {
         self.format = format
-        self.includeReport = includeReport
+        self.reports = reports
     }
 }
 
@@ -677,8 +763,10 @@ struct SaveAccessoryView: View {
                     .frame(maxWidth: 420, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Toggle("Include the accessibility report (HTML)", isOn: $options.includeReport)
-                .toggleStyle(.checkbox)
+            LabeledContent("Accessibility report") {
+                VStack(alignment: .leading) { ReportFormatToggles(selection: $options.reports) }
+                    .toggleStyle(.checkbox)
+            }
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 20)
@@ -722,7 +810,7 @@ struct ExportView: View {
             }
 
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 \(model.settings.wcagLevel.rawValue). Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
 
             StepActions(
                 nextTitle: String(localized: "Export Accessible Copy…"),
@@ -757,8 +845,13 @@ struct ExportView: View {
             }
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Include"))
-                Toggle("Accessibility report (HTML): what changed, what was skipped and what still needs checking", isOn: $model.includeReport)
+                Text("Accessibility report: what changed, what was skipped and what still needs checking")
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: OUX.space3) { ReportFormatToggles(selection: $model.reportFormats) }
                     .toggleStyle(.squashCheckbox)
+                    .padding(.leading, OUX.space4)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Accessibility report")
                 Toggle("A copy of my fix profile, so colleagues can reuse it", isOn: $model.includeProfile)
                     .toggleStyle(.squashCheckbox)
             }

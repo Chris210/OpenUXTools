@@ -46,6 +46,42 @@ enum AltTextSuggester {
         }
     }
 
+    /// The words in each of the deck's pictures, by package path, for the
+    /// pictures of text check. Fast recognition is enough to count words.
+    /// shortcut: fast recognition reads the Latin alphabet only; use accurate recognition for other scripts, at several times the wait.
+    static func textInPictures(_ file: Data, images: [ImageInfo]) async -> [String: String] {
+        var paths = Set(images.filter { $0.kind == "picture" && !$0.decorative }.compactMap(\.mediaPath))
+        guard !paths.isEmpty else { return [:] }
+        let pictures = await Engine.shared.pictures(file, paths: Array(paths))
+        return await withTaskGroup(of: (String, String).self) { group in
+            func addNext() {
+                guard !Task.isCancelled, let path = paths.popFirst() else { return }
+                group.addTask(priority: .userInitiated) { (path, autoreleasepool { words(in: pictures.data(path)) }) }
+            }
+            // A few at a time: each holds a decoded picture in memory.
+            for _ in 0..<4 { addNext() }
+            var found: [String: String] = [:]
+            for await (path, words) in group {
+                if !words.isEmpty { found[path] = words }
+                addNext()
+            }
+            return found
+        }
+    }
+
+    private static func words(in data: Data?) -> String {
+        guard let data, let image = Thumbnail.reduced(data, longestSide: 1600), image.width >= 80, image.height >= 20 else { return "" }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .fast
+        request.usesLanguageCorrection = false
+        try? VNImageRequestHandler(cgImage: image).perform([request])
+        return (request.results ?? [])
+            .compactMap { $0.topCandidates(1).first }
+            .filter { $0.confidence >= 0.5 }
+            .map(\.string)
+            .joined(separator: " ")
+    }
+
     /// True for a suggestion that only lists what the picture may contain,
     /// with no words read from it. These can mislead a screen-reader user, so
     /// they are never saved without a person checking them.

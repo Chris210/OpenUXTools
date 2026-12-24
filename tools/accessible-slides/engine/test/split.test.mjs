@@ -36,7 +36,9 @@ const texts = (xml) => [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((m) => m[1]
 
 test('a list that would run below the slide moves its overflowing level 1 bullets onto a new slide after it', () => {
   const list = Array.from({ length: 6 }, (_, n) => bullet(`${n + 1}. ${LONG}`)).join('');
-  const { input, options } = deckWithList(list);
+  const { input } = deckWithList(list);
+  // The typed numbers mark each item here, so they stay as typed.
+  const options = JSON.stringify({ enabled: { 'headings-lists': false } });
   const result = call('apply', input, options, names);
   assert.deepEqual(result.slideParts.slice(0, 4), [1, 1, 1, 1]);
   assert.ok(result.slideParts[4] >= 2);
@@ -60,6 +62,20 @@ test('a list that would run below the slide moves its overflowing level 1 bullet
   assert.deepEqual(result.commentedSlides, []);
   assert.equal(result.slidesAddedAtStart, 0);
   assert.match(result.reportHtml, /moved onto (a new slide|\d+ new slides)/);
+});
+
+test('typed numbers become a list that carries on counting on the new slide', () => {
+  const { input, options } = deckWithList(Array.from({ length: 6 }, (_, n) => bullet(`${n + 1}. ${LONG}`)).join(''));
+  const result = call('apply', input, options, names);
+  const slides = slidesInOrder(unzipSync(Buffer.from(result.fileBase64, 'base64')));
+  const at = result.slideMap[4];
+  let next = 1;
+  for (const slide of slides.slice(at - 1, at - 1 + result.slideParts[4])) {
+    const starts = [...slide.matchAll(/<a:buAutoNum [^>]*startAt="(\d+)"/g)].map((m) => Number(m[1]));
+    assert.ok(starts.length && starts.every((n) => n === next), starts.join());
+    next += starts.length;
+  }
+  assert.equal(next, 7);
 });
 
 test('slide numbers count the new slide', () => {

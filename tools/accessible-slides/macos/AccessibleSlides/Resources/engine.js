@@ -3,6 +3,12 @@ var AccessibleSlidesEngine = (function(exports) {
 	// \0rolldown/runtime.js
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	// engine/src/catalogue.ts
+	/** The WCAG 2.2 conformance level chosen in Settings. Each includes the ones before it. */
+	var LEVELS = [
+		"A",
+		"AA",
+		"AAA"
+	];
 	var GROUPS = [
 		{
 			standard: "wcag",
@@ -67,6 +73,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "text-contrast",
 			standard: "wcag",
+			level: "AA",
 			group: "Perceivable",
 			title: "Text contrast",
 			description: "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.",
@@ -77,6 +84,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "non-text-contrast",
 			standard: "wcag",
+			level: "AA",
 			group: "Perceivable",
 			title: "Non-text contrast",
 			description: "Strengthens lines and shape borders to at least 3:1 against the background.",
@@ -87,6 +95,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "colour-only",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Colour is not the only cue",
 			description: "Finds charts without data labels, where colour alone may carry meaning, so you can add labels or patterns.",
@@ -97,6 +106,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "alt-text",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Alternative text",
 			description: "Suggests alt text for each image for you to check, and marks decorative images so screen readers skip them.",
@@ -107,6 +117,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "reading-order",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Reading order",
 			description: "Sets the screen-reader order: the slide title first, then the content from top to bottom, then date, footer and slide number last. Shapes that overlap keep their order, so nothing is hidden.",
@@ -117,6 +128,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "headings-lists",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Headings and lists",
 			description: "Turns bullets typed as characters (•, - or *) into real list formatting.",
@@ -127,6 +139,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "table-headers",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Table header rows",
 			description: "Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.",
@@ -137,6 +150,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "captions",
 			standard: "wcag",
+			level: "A",
 			group: "Perceivable",
 			title: "Captions for video",
 			description: "Flags embedded video so you can check it has captions.",
@@ -147,6 +161,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "slide-titles",
 			standard: "wcag",
+			level: "A",
 			group: "Operable",
 			title: "Slide titles",
 			description: "Gives every slide a unique title. Added titles sit just above the slide, so screen readers find them but the layout does not change.",
@@ -157,6 +172,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "link-text",
 			standard: "wcag",
+			level: "A",
 			group: "Operable",
 			title: "Link text",
 			description: "Flags links such as “click here” or bare web addresses, so you can say where the link goes.",
@@ -167,6 +183,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "timing",
 			standard: "wcag",
+			level: "A",
 			group: "Operable",
 			title: "Timing",
 			description: "Removes automatic slide advance, looping slide shows and endlessly repeating animation.",
@@ -177,6 +194,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "flashing",
 			standard: "wcag",
+			level: "A",
 			group: "Operable",
 			title: "Flashing content",
 			description: "Flags animated GIFs and video, which may flash more than three times a second.",
@@ -187,11 +205,89 @@ var AccessibleSlidesEngine = (function(exports) {
 		{
 			id: "language",
 			standard: "wcag",
+			level: "A",
 			group: "Understandable",
 			title: "Language",
 			description: "Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.",
 			reference: "SC 3.1.1 and 3.1.2 Language · A, AA",
 			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "media-alternatives",
+			standard: "wcag",
+			level: "A",
+			group: "Perceivable",
+			title: "Video and audio alternatives",
+			description: "Lists each video and sound, so you can check it has a transcript or an audio description.",
+			reference: "SC 1.2.1, 1.2.3 and 1.2.5 Media Alternatives · A, AA",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "text-pictures",
+			standard: "wcag",
+			level: "AA",
+			group: "Perceivable",
+			title: "Pictures of text",
+			description: "Lists pictures that hold several words, so you can use real text instead. Logos are exempt.",
+			reference: "SC 1.4.5 Images of Text · AA",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "target-size",
+			standard: "wcag",
+			level: "AA",
+			group: "Operable",
+			title: "Size of buttons and links",
+			description: "Enlarges buttons and linked shapes smaller than 24 pixels where there is room, and lists the rest.",
+			reference: "SC 2.5.8 Target Size (Minimum) · AA",
+			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "panel-colour",
+			standard: "wcag",
+			level: "AAA",
+			group: "Perceivable",
+			title: "Panels behind text",
+			description: "Lightens or darkens panels where no text colour can reach the contrast needed. This may change brand colours.",
+			reference: "SC 1.4.6 Contrast (Enhanced) · AAA",
+			behaviour: "review",
+			defaultOn: true
+		},
+		{
+			id: "line-length",
+			standard: "wcag",
+			level: "AAA",
+			group: "Perceivable",
+			title: "Line length and paragraph gaps",
+			description: "Lists lines of more than 80 characters, and paragraphs that sit too close together.",
+			reference: "SC 1.4.8 Visual Presentation · AAA",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "abbreviations",
+			standard: "wcag",
+			level: "AAA",
+			group: "Understandable",
+			title: "Abbreviations",
+			description: "Lists abbreviations that are not explained, so you can give the full form the first time.",
+			reference: "SC 3.1.4 Abbreviations · AAA",
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "reading-level",
+			standard: "wcag",
+			level: "AAA",
+			group: "Understandable",
+			title: "Reading level",
+			description: "Lists slides in English that need more than nine years of schooling to read.",
+			reference: "SC 3.1.5 Reading Level · AAA",
+			behaviour: "flag",
 			defaultOn: true
 		},
 		{
@@ -446,13 +542,85 @@ var AccessibleSlidesEngine = (function(exports) {
 		]
 	};
 	/** Changes Automatic mode leaves off. */
-	var NOT_AUTOMATIC = ["calm-colours", "overview-slide"];
+	var NOT_AUTOMATIC = [
+		"calm-colours",
+		"overview-slide",
+		"panel-colour"
+	];
 	var CHECKS = DEFINITIONS.map((c) => ({
 		...c,
 		helps: HELPS[c.id] ?? [],
 		automatic: !NOT_AUTOMATIC.includes(c.id)
 	}));
-	var CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c]));
+	/**
+	* How a check differs at a level other than AA. At AAA some changes made for
+	* neurodivergent people also answer a WCAG criterion, so they count there.
+	*/
+	var AT_LEVEL = {
+		A: {
+			language: { reference: "SC 3.1.1 Language of Page · A" },
+			"media-alternatives": { reference: "SC 1.2.1 and 1.2.3 Media Alternatives · A" }
+		},
+		AAA: {
+			"text-contrast": {
+				description: "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.",
+				reference: "SC 1.4.6 Contrast (Enhanced) · AAA"
+			},
+			"link-text": {
+				description: "Flags links such as “click here” or bare web addresses, so you can say where the link goes. Also flags links with the same words that go to different places.",
+				reference: "SC 2.4.9 Link Purpose (Link Only) · AAA"
+			},
+			"target-size": {
+				description: "Enlarges buttons and linked shapes smaller than 44 pixels where there is room, and lists the rest.",
+				reference: "SC 2.5.5 Target Size (Enhanced) · AAA"
+			},
+			"media-alternatives": {
+				description: "Lists each video and sound, so you can check it has a full text version, an audio description, sign language and quiet background sound.",
+				reference: "SC 1.2.6, 1.2.7, 1.2.8 and 1.4.7 Media Alternatives · AAA"
+			},
+			"text-pictures": { reference: "SC 1.4.9 Images of Text (No Exception) · AAA" },
+			flashing: { reference: "SC 2.3.2 Three Flashes · AAA" },
+			timing: { reference: "SC 2.2.2, 2.2.3 and 3.2.5 Timing · A, AAA" },
+			"slide-titles": { reference: "SC 2.4.2 Page Titled and 2.4.10 Section Headings · A, AAA" },
+			"line-spacing": {
+				standard: "wcag",
+				group: "Perceivable",
+				reference: "SC 1.4.8 Visual Presentation · AAA"
+			},
+			"left-aligned": {
+				standard: "wcag",
+				group: "Perceivable",
+				reference: "SC 1.4.8 Visual Presentation · AAA"
+			},
+			"reduce-motion": {
+				standard: "wcag",
+				group: "Operable",
+				reference: "SC 2.3.3 Animation from Interactions · AAA"
+			},
+			"sound-effects": {
+				standard: "wcag",
+				group: "Operable",
+				reference: "SC 2.2.4 Interruptions · AAA"
+			},
+			"slide-numbers": {
+				standard: "wcag",
+				group: "Operable",
+				reference: "SC 2.4.8 Location · AAA",
+				defaultOn: true
+			},
+			"figurative-language": {
+				standard: "wcag",
+				group: "Understandable",
+				reference: "SC 3.1.3 Unusual Words · AAA"
+			}
+		}
+	};
+	/** The checks EverySlide makes at a level, worded for it. Checks above the level are left out. */
+	var checksAt = (level) => CHECKS.filter((c) => LEVELS.indexOf(c.level ?? "A") <= LEVELS.indexOf(level)).map((c) => ({
+		...c,
+		...AT_LEVEL[level]?.[c.id]
+	}));
+	Object.fromEntries(CHECKS.map((c) => [c.id, c]));
 	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
 	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
@@ -461,7 +629,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		busySlideWords: 40,
 		busySlideObjects: 6,
 		longSentenceWords: 20,
-		backgroundColour: "default"
+		backgroundColour: "default",
+		wcagLevel: "AA"
 	};
 	var BACKGROUND_COLOURS = {
 		dyslexia: {
@@ -526,6 +695,16 @@ var AccessibleSlidesEngine = (function(exports) {
 				title: "Accessibility in government",
 				rest: ", 2 September",
 				url: "https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/"
+			})
+		},
+		{
+			id: "kincaid1975",
+			...harvard({
+				lead: "Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975)",
+				title: "Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel",
+				rest: ". Research Branch Report 8-75",
+				url: "https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary",
+				accessed: "24 December 2026"
 			})
 		},
 		{
@@ -8913,6 +9092,12 @@ var AccessibleSlidesEngine = (function(exports) {
 			);
 			_defineProperty(this, "options", void 0);
 			_defineProperty(this, "settings", void 0);
+			_defineProperty(
+				this,
+				/** The checks at the WCAG level chosen in Settings, by id. A check above the level is not here, and is never made. */
+				"checks",
+				void 0
+			);
 			_defineProperty(this, "presentation", void 0);
 			_defineProperty(
 				this,
@@ -8923,6 +9108,12 @@ var AccessibleSlidesEngine = (function(exports) {
 				* that share a shape id, and alt text would land on the wrong image.
 				*/
 				"imageKeys",
+				/* @__PURE__ */ new Map()
+			);
+			_defineProperty(
+				this,
+				/** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
+				"readingKeys",
 				/* @__PURE__ */ new Map()
 			);
 			this.pkg = pkg;
@@ -8942,25 +9133,37 @@ var AccessibleSlidesEngine = (function(exports) {
 				...DEFAULT_SETTINGS,
 				...options.settings ?? {}
 			};
+			if (!LEVELS.includes(this.settings.wcagLevel)) this.settings.wcagLevel = DEFAULT_SETTINGS.wcagLevel;
+			this.checks = new Map(checksAt(this.settings.wcagLevel).map((c) => [c.id, c]));
 			this.presentation = pkg.xml("ppt/presentation.xml");
 		}
+		/** The least contrast text may have at the chosen level. */
+		contrastNeeded(large) {
+			if (this.settings.wcagLevel === "AAA") return large ? 4.5 : 7;
+			return large ? 3 : 4.5;
+		}
 		enabled(checkId) {
-			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+			const check = this.checks.get(checkId);
+			return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
 		}
 		/**
 		* Records a finding and says whether the caller should change the file.
 		* `reviewed` overrides the default review state for checks whose changes
 		* need a person to confirm them. `changes` is how many of the things found
-		* the caller will change, when that is not all of them.
+		* the caller will change, when that is not all of them. `chosen` marks what
+		* a person asked for themselves, which is done even if the check is off.
 		*/
 		report(checkId, slide, finding) {
+			const check = this.checks.get(checkId);
+			if (!check) return false;
 			const id = `${checkId}:${slide}`;
-			const behaviour = CHECK_BY_ID[checkId].behaviour;
+			const { behaviour } = check;
+			const severity = finding.severity === "suggestion" && check.standard === "wcag" ? behaviour === "auto" ? "fail" : "review" : finding.severity;
 			const canFix = finding.canFix ?? behaviour !== "flag";
 			let status;
 			let fix = false;
 			if (this.mode === "analyse") status = "found";
-			else if (!this.enabled(checkId)) status = "off";
+			else if (!finding.chosen && !this.enabled(checkId)) status = "off";
 			else if (this.options.excluded?.includes(id)) status = "excluded";
 			else if (!canFix) status = "flag";
 			else {
@@ -8980,7 +9183,7 @@ var AccessibleSlidesEngine = (function(exports) {
 				slide,
 				count: finding.count,
 				changed,
-				severity: finding.severity,
+				severity,
 				detail: finding.detail,
 				status,
 				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
@@ -9538,13 +9741,19 @@ var AccessibleSlidesEngine = (function(exports) {
 	function where(item, at) {
 		return item.slide === 0 ? "Whole deck" : `Slide ${at(item.slide)}`;
 	}
-	function list(items, empty, at) {
+	function list(items, empty, at, checks) {
 		if (!items.length) return `<p>${escape$2(empty)}</p>`;
 		return `<ul>${items.map((i) => {
-			const check = CHECK_BY_ID[i.checkId];
+			const check = checks.find((c) => c.id === i.checkId);
 			return `<li><strong>${escape$2(where(i, at))}: ${escape$2(check.title)}</strong> (${escape$2(check.reference)}). ${escape$2(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
+	/** Criteria that apply to slides but that nothing here can detect, from the level that asks for them. */
+	var FOR_A_PERSON = {
+		A: ["Instructions do not rely only on shape, size, position or sound, such as “see the box on the right” (SC 1.3.3 Sensory Characteristics · A).", "Sound that starts by itself can be stopped or turned down (SC 1.4.2 Audio Control · A)."],
+		AA: ["Titles and headings describe what follows them (SC 2.4.6 Headings and Labels · AA)."],
+		AAA: ["Words whose meaning depends on how they are said have a pronunciation guide (SC 3.1.6 Pronunciation · AAA)."]
+	};
 	var ADDED_SLIDE_NAMES = {
 		review: "a “Slides to review” slide",
 		overview: "an “In this presentation” overview slide"
@@ -9559,15 +9768,84 @@ var AccessibleSlidesEngine = (function(exports) {
 	var PDF_NOTE = `<div class="note" role="note">
 <p><strong>Converted from a PDF.</strong> This copy was made from a PDF, which LibreOffice turned into slides. A PDF has lost the slide titles, reading order and structure of the original presentation, so text may be split into separate boxes, the reading order may be wrong and the layout may have changed. Check every slide carefully. If you can get the original PowerPoint, Keynote or OpenDocument file, make the accessible copy from that instead.</p>
 </div>`;
+	var inCopy = (input) => input.outputSlide ?? ((slide) => slide + (input.slidesAddedAtStart ?? 0));
+	var RESULTS = {
+		found: "Not fixed",
+		fixed: "Fixed",
+		"needs-review": "Needs review",
+		flag: "Not fixed",
+		excluded: "Undone",
+		off: "Check turned off"
+	};
+	/**
+	* One cell. Slide text can start with a character that makes a spreadsheet
+	* run it as a formula, so those cells start with a tab, as OWASP advises:
+	* https://owasp.org/www-community/attacks/CSV_Injection
+	*/
+	function cell(value) {
+		const text = String(value);
+		return `"${(/^[=+\-@\t\r]/.test(text) ? `\t${text}` : text).replaceAll("\"", "\"\"")}"`;
+	}
+	/** The report's findings as a spreadsheet, one row each. The mark at the start makes Excel read it as UTF-8. */
+	function buildCsv(input) {
+		const at = inCopy(input);
+		const checks = checksAt(input.settings.wcagLevel);
+		const row = (id, slide, result, found, changed, detail) => {
+			const { title, reference } = checks.find((c) => c.id === id);
+			const [, guideline, level] = /^(.*?)(?: · (A{1,3}(?:, A{1,3})*))?$/.exec(reference);
+			return [
+				input.fileName,
+				input.outputName,
+				input.date,
+				slide || "Whole deck",
+				slide ? at(slide) : "Whole deck",
+				title,
+				guideline,
+				level ?? "",
+				result,
+				found,
+				changed,
+				detail,
+				`WCAG 2.2 ${input.settings.wcagLevel}`
+			];
+		};
+		const off = checks.filter((c) => !input.enabled(c.id) && !input.items.some((i) => i.checkId === c.id));
+		return `\uFEFF${[
+			[
+				"File",
+				"Copy",
+				"Date",
+				"Slide in original",
+				"Slide in copy",
+				"Check",
+				"Guideline",
+				"Level",
+				"Result",
+				"Found",
+				"Changed",
+				"Details",
+				"Checked against"
+			],
+			...[...input.items].sort((a, b) => a.slide - b.slide).map((i) => row(i.checkId, i.slide, RESULTS[i.status], i.count, i.changed, i.detail)),
+			...off.map((c) => row(c.id, 0, RESULTS.off, 0, 0, ""))
+		].map((cells) => cells.map(cell).join(",")).join("\r\n")}\r\n`;
+	}
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
-		const at = input.outputSlide ?? ((slide) => slide + offset);
+		const at = inCopy(input);
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
 		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
 		const excluded = items.filter((i) => i.status === "excluded").sort(bySlide);
-		const off = CHECKS.filter((c) => !input.enabled(c.id));
+		const level = input.settings.wcagLevel;
+		const checks = checksAt(level);
+		const byPerson = level === "A" ? FOR_A_PERSON.A : [
+			...FOR_A_PERSON.A,
+			...FOR_A_PERSON.AA,
+			...level === "AAA" ? FOR_A_PERSON.AAA : []
+		];
+		const off = checks.filter((c) => !input.enabled(c.id));
 		const offWithIssues = items.filter((i) => i.status === "off").sort(bySlide);
 		return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -9578,7 +9856,8 @@ var AccessibleSlidesEngine = (function(exports) {
 <style>
   :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif; letter-spacing: 0.012em; }
+  body, h1, h2 { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 1.125rem; line-height: 1.6; letter-spacing: 0.012em; }
   main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
   h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 0.5rem; }
   h2 { font-size: 1.375rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
@@ -9589,33 +9868,37 @@ var AccessibleSlidesEngine = (function(exports) {
   a { color: inherit; text-underline-offset: 0.2em; }
 </style>
 </head>
-<body>
+<body lang="en-GB">
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape$2(input.outputName)}, made from ${escape$2(input.fileName)} on ${escape$2(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 ${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
 
 ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="note">
-<p><strong>Before you share.</strong> Automatic checks cannot prove that a presentation meets WCAG 2.2 AA. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
-</div>
+<p><strong>Before you share.</strong> This presentation was checked against WCAG 2.2 level ${level}. Automatic checks cannot prove that it meets that level. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
+${level === "AAA" ? "<p>W3C’s guidance on documents does not cover level AAA, so how AAA is applied to slides here is EverySlide’s own reading.</p>\n" : ""}</div>
 
 <h2>Still needs your review (${review.length})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
-${list(review, "Nothing is waiting for review.", at)}
+${list(review, "Nothing is waiting for review.", at, checks)}
+
+<h2>Only a person can check these</h2>
+<ul>${byPerson.map((t) => `<li>${escape$2(t)}</li>`).join("")}</ul>
 
 <h2>Changes applied (${fixed.length})</h2>
-${list(fixed, "No changes were applied.", at)}
+${list(fixed, "No changes were applied.", at, checks)}
 
 <h2>Changes you undid (${excluded.length})</h2>
-${list(excluded, "You kept every change.", at)}
+${list(excluded, "You kept every change.", at, checks)}
 
 <h2>Checks turned off (${off.length})</h2>
 ${off.length ? `<ul>${off.map((c) => `<li>${escape$2(c.title)} (${escape$2(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
-${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", at)}` : ""}
-${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>" : ""}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", at, checks)}` : ""}
+${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>` : ""}
 
 <h2>Settings used</h2>
 <ul>
+<li>Accessibility level: WCAG 2.2 ${level}.</li>
 <li>Font: ${escape$2(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
@@ -9635,7 +9918,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return escape$2(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
 	}
 	// engine/src/geometry.ts
-	var EMU_PER_POINT = 12700;
+	var EMU_PER_POINT$1 = 12700;
 	function xfrmOf(el) {
 		if (!el) return null;
 		const spPr = kid(el, NS.p, "spPr") ?? kid(el, NS.p, "grpSpPr");
@@ -9927,7 +10210,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const t = textOf(kid(child, NS.a, "t"));
 				const rPr = kid(child, NS.a, "rPr");
 				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
-				const em = sizes[i] * EMU_PER_POINT;
+				const em = sizes[i] * EMU_PER_POINT$1;
 				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
 				const stretch = stretches[stretches.length - 1];
 				for (const ch of t) if (ch === " " || ch === "	") {
@@ -9963,7 +10246,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				});
 				lines += count;
 			}
-			height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT + room.after;
+			height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT$1 + room.after;
 		});
 		return {
 			height,
@@ -10040,13 +10323,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		255,
 		255
 	];
+	var BLACK = [
+		0,
+		0,
+		0
+	];
 	var SOFT_BACKGROUND = [
 		250,
 		248,
 		243
 	];
-	function bestTextColour(background) {
-		return contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+	/**
+	* Dark text or white, whichever stands out more. On a mid-tone neither may
+	* reach `needed`; pure black is used there if it stands out more still. (One
+	* of black and white always reaches 4.5:1, but not 7:1.)
+	*/
+	function bestTextColour(background, needed = 4.5) {
+		const best = contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+		return contrast(best, background) < needed && contrast(BLACK, background) > contrast(best, background) ? BLACK : best;
+	}
+	/** `background` lightened or darkened just far enough for black or white text to reach `needed`. */
+	function panelColour(background, needed) {
+		for (let step = 0; step <= 100; step++) for (const towards of [LIGHT_TEXT, BLACK]) {
+			const colour = blend(towards, step / 100, background);
+			if (contrast(bestTextColour(colour, needed), colour) >= needed) return colour;
+		}
+		return LIGHT_TEXT;
 	}
 	function rgbToHsl$1([r, g, b]) {
 		const rr = r / 255, gg = g / 255, bb = b / 255;
@@ -10387,6 +10689,24 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
 		return [shape.el, ...inherited].filter((el) => !!el);
 	}
+	/**
+	* Changes the colour text sits on: a table cell, the text's own shape, a
+	* shape behind it, or the slide's background. The same places as
+	* textBackground(), in the same order. Returns null, for the caller to leave
+	* alone, when the colour comes from the layout or master, which other slides share.
+	*/
+	function backgroundPainter(body, shape, slide) {
+		const cell = shape.kind === "graphicFrame" ? kid(body.parentNode, NS.a, "tcPr") : null;
+		if (cell && fillOf(cell, slide)?.kind === "solid") return (rgb) => setFill(cell, rgb, TCPR_ORDER);
+		const paint = (el) => {
+			const spPr = kid(el, NS.p, "spPr");
+			return spPr && el.ownerDocument === slide.doc ? (rgb) => setFill(spPr, rgb, SPPR_ORDER) : null;
+		};
+		if (shape.kind === "sp" && lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f)?.kind === "solid") return paint(shape.el);
+		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
+		if (behind) return behind.kind === "solid" ? paint(behind.el) : null;
+		return (rgb) => setBackground(slide.doc, rgb);
+	}
 	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
 	function hasInvisibleEdges(shape, slide) {
 		const looks = lookFrom(shape, slide);
@@ -10401,6 +10721,18 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const shown = (read) => (looks.map(read).find((f) => f !== void 0)?.kind ?? "none") !== "none";
 		return !shown((el) => ownFill(el, slide)) && !shown(outline);
 	}
+	var TCPR_ORDER = [
+		"lnL",
+		"lnR",
+		"lnT",
+		"lnB",
+		"lnTlToBr",
+		"lnBlToTr",
+		"cell3D",
+		FILL,
+		"headers",
+		"extLst"
+	];
 	/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
 	var NO_TABLE_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
 	/**
@@ -10633,7 +10965,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
 	* the bullet against the first letter, so an indent with no room is replaced.
 	*/
-	function setBullet(pPr) {
+	function setBullet(pPr, number) {
 		const doc = pPr.ownerDocument;
 		for (const old of kids(pPr, NS.a)) if ([
 			"buNone",
@@ -10646,6 +10978,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const left = margin > 0 ? margin : BULLET_INDENT;
 		if (left !== margin) pPr.setAttribute("marL", String(left));
 		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (number) {
+			insertOrdered(pPr, make(doc, NS.a, "a:buAutoNum", number), PPR_ORDER);
+			return;
+		}
 		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
 		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
 	}
@@ -10708,6 +11044,158 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		r.appendChild(t);
 		p.appendChild(r);
 		txBody.appendChild(p);
+	}
+	// engine/src/reading.ts
+	/** The objects directly on a slide, in file order, which is the reading order. */
+	function topLevel(doc) {
+		const tree = spTree(doc);
+		return tree ? kids(tree).filter((k) => ![
+			"nvGrpSpPr",
+			"grpSpPr",
+			"extLst"
+		].includes(k.localName ?? "")) : [];
+	}
+	/** The shape itself: PowerPoint wraps newer kinds in mc:AlternateContent. */
+	function unwrapped(el) {
+		if (el.localName !== "AlternateContent") return el;
+		const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+		return (choice && kids(choice)[0]) ?? el;
+	}
+	/**
+	* Each object's key is its shape id, or `id.2` and so on where an id is
+	* repeated. Keys are given out once and kept with the object, so they stay
+	* the same after the objects are moved.
+	*/
+	function readingKeys(ctx, slide) {
+		const keys = ctx.readingKeys;
+		const objects = topLevel(slide.doc);
+		const used = new Set(objects.map((el) => keys.get(el)));
+		for (const el of objects) {
+			if (keys.has(el)) continue;
+			const id = String(shapeInfo(unwrapped(el)).id);
+			let key = id;
+			for (let n = 2; used.has(key); n++) key = `${id}.${n}`;
+			used.add(key);
+			keys.set(el, key);
+		}
+		return keys;
+	}
+	function kindOf(shape) {
+		const { el } = shape;
+		if (shape.role === "title") return "title";
+		if (shape.role === "footer") return "footer";
+		if (el.localName === "grpSp") return "group";
+		if (el.localName === "pic") {
+			if (desc(el, NS.a, "videoFile").length) return "video";
+			return desc(el, NS.a, "audioFile").length || desc(el, NS.a, "wavAudioFile").length ? "audio" : "picture";
+		}
+		if (el.localName === "graphicFrame") {
+			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
+			if (uri.endsWith("/table")) return "table";
+			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
+			return uri.endsWith("/diagram") ? "diagram" : "object";
+		}
+		if (el.localName === "sp") return kid(el, NS.p, "txBody") ? "text" : "shape";
+		return el.localName === "cxnSp" ? "shape" : "object";
+	}
+	var lines = (body) => body ? kids(body, NS.a, "p").map((p) => paragraphText(p).trim()).filter(Boolean).join("\n") : "";
+	/** What one object says. Null when there is nothing to read, such as a plain line or an empty box. */
+	function read(wrapper) {
+		const el = unwrapped(wrapper);
+		const shape = shapeInfo(el);
+		if (["1", "true"].includes(shape.cNvPr?.getAttribute("hidden") ?? "")) return null;
+		let kind = kindOf(shape);
+		const about = (shape.cNvPr?.getAttribute("descr") ?? "").trim();
+		if (shape.cNvPr && isDecorative(shape.cNvPr)) return {
+			kind,
+			name: shape.name,
+			text: "",
+			missing: false,
+			skipped: true
+		};
+		let text = about;
+		let missing = false;
+		if (kind === "group") {
+			const inside = kids(el).map((child) => /^(nvGrpSpPr|grpSpPr|extLst)$/.test(child.localName) ? null : read(child)).filter((item) => item && !item.skipped);
+			text = [about, ...inside.map((item) => item.text)].filter(Boolean).join("\n");
+			missing = !about && inside.some((item) => item.missing);
+		} else if (kind === "table") text = [about, ...desc(el, NS.a, "tr").map((row) => kids(row, NS.a, "tc").map((cell) => lines(kid(cell, NS.a, "txBody")).replaceAll("\n", " ")).filter(Boolean).join(", "))].filter(Boolean).join("\n");
+		else if (el.localName === "sp") {
+			const words = lines(path(el, NS.p, "txBody"));
+			if (words) text = words;
+			else if (about) kind = "shape";
+		} else missing = !about && kind !== "shape";
+		return text || missing ? {
+			kind,
+			name: shape.name,
+			text,
+			missing,
+			skipped: false
+		} : null;
+	}
+	function readingList(ctx, slide) {
+		const keys = readingKeys(ctx, slide);
+		return topLevel(slide.doc).flatMap((el) => {
+			const item = read(el);
+			return item ? [{
+				key: keys.get(el),
+				...item
+			}] : [];
+		});
+	}
+	/**
+	* Puts each slide's objects in the order a person chose in Preview. The file
+	* keeps one order for reading and for stacking, so an object with nothing to
+	* read (a panel, a background picture) stays behind everything it was behind.
+	* Objects that are read go exactly where the person put them; when two that
+	* overlap swap places, the change is listed for them to check.
+	*/
+	function applyChosenOrder(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const chosen = ctx.options.readingOrder?.[String(slide.number)];
+			if (!chosen) continue;
+			const keys = readingKeys(ctx, slide);
+			const all = topLevel(slide.doc).map((el, index) => {
+				const item = read(el);
+				const shape = shapeInfo(unwrapped(el));
+				const at = chosen.indexOf(keys.get(el));
+				return {
+					el,
+					index,
+					name: shape.name,
+					box: drawnBox(shape, slide),
+					read: !!item && !item.skipped,
+					rank: at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
+				};
+			});
+			const overlap = (a, b) => !a.box || !b.box || a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+			const waiting = all.filter((e) => e.read).sort((a, b) => a.rank - b.rank);
+			const unread = all.filter((e) => !e.read);
+			const inFront = new Map(unread.map((u) => [u, all.filter((e) => e.index > u.index && overlap(u, e)).length]));
+			const order = [];
+			while (order.length < all.length) {
+				const free = unread.filter((u) => inFront.get(u) === 0).pop();
+				const next = free ?? waiting.pop();
+				if (free) unread.splice(unread.indexOf(free), 1);
+				for (const u of unread) if (next.index > u.index && overlap(u, next)) inFront.set(u, inFront.get(u) - 1);
+				order.unshift(next);
+			}
+			if (order.every((e, i) => e.index === i)) continue;
+			const swapped = order.some((a, i) => order.slice(i + 1).some((b) => a.index > b.index && a.box && b.box && overlap(a, b)));
+			const detail = `Screen readers will read this slide in the order you chose.${swapped ? " Some objects that overlap have swapped places, so check that nothing is hidden." : ""}`;
+			if (ctx.report("reading-order", slide.number, {
+				count: 1,
+				severity: "fail",
+				chosen: true,
+				detail,
+				reviewed: !swapped || !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`)
+			})) {
+				const tree = spTree(slide.doc);
+				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
+				for (const e of order) tree.insertBefore(e.el, anchor);
+				ctx.pkg.touch(slide.path);
+			}
+		}
 	}
 	// engine/src/slidecopy.ts
 	var relsPathOf = (part) => {
@@ -12125,720 +12613,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	// engine/src/checks-slide.ts
-	function checkTiming(ctx) {
-		for (const slide of ctx.slides()) {
-			const timed = desc(slide.doc, NS.p, "transition").filter((t) => t.getAttribute("advTm"));
-			const looping = desc(slide.doc, NS.p, "cTn").filter((c) => c.getAttribute("repeatCount") === "indefinite" || c.getAttribute("repeatDur") === "indefinite");
-			if (!timed.length && !looping.length) continue;
-			const seconds = timed[0] ? Number(timed[0].getAttribute("advTm")) / 1e3 : 0;
-			const parts = [timed.length ? `advances after ${seconds} seconds` : "", looping.length ? `${plural(looping.length, "animation")} repeat without end` : ""].filter(Boolean);
-			if (ctx.report("timing", slide.number, {
-				count: timed.length + looping.length,
-				severity: "fail",
-				detail: `Slide ${parts.join(" and ")}.`
-			})) {
-				for (const t of timed) {
-					t.removeAttribute("advTm");
-					if (t.getAttribute("advClick") === "0") t.removeAttribute("advClick");
-				}
-				for (const c of looping) {
-					c.removeAttribute("repeatCount");
-					c.removeAttribute("repeatDur");
-				}
-				ctx.pkg.touch(slide.path);
-			}
-		}
-		const props = ctx.pkg.xml("ppt/presProps.xml");
-		const show = props ? desc(props, NS.p, "showPr")[0] : void 0;
-		if (show && (show.getAttribute("loop") === "1" || show.getAttribute("loop") === "true")) {
-			if (ctx.report("timing", 0, {
-				count: 1,
-				severity: "fail",
-				detail: "The slide show is set to loop until someone presses Esc."
-			})) {
-				show.removeAttribute("loop");
-				ctx.pkg.touch("ppt/presProps.xml");
-			}
-		}
-	}
-	var ANIMATION = [
-		"anim",
-		"animEffect",
-		"animMotion",
-		"animRot",
-		"animScale",
-		"animClr"
-	];
-	function checkMotion(ctx) {
-		for (const slide of ctx.slides()) {
-			const root = slide.doc.documentElement;
-			const transitions = [...kids(root, NS.p, "transition").filter((t) => kids(t).some((k) => k.localName !== "extLst" && k.localName !== "sndAc")), ...kids(root, NS.mc, "AlternateContent").filter((alt) => desc(alt, NS.p, "transition").length > 0)];
-			const timing = kid(root, NS.p, "timing");
-			const animations = timing ? ANIMATION.reduce((n, name) => n + desc(timing, NS.p, name).length, 0) : 0;
-			if (!transitions.length && !animations) continue;
-			const playsMedia = !!timing && [
-				"video",
-				"audio",
-				"cmd"
-			].some((name) => desc(timing, NS.p, name).length > 0);
-			const keepAnimations = animations > 0 && playsMedia;
-			const detail = `Has ${[transitions.length ? "a slide transition" : "", animations ? plural(animations, "animation effect") : ""].filter(Boolean).join(" and ")}.` + (keepAnimations ? " The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays." : "");
-			if (ctx.report("reduce-motion", slide.number, {
-				count: transitions.length + animations,
-				severity: "suggestion",
-				canFix: transitions.length > 0 || animations > 0 && !keepAnimations,
-				changes: transitions.length + (keepAnimations ? 0 : animations),
-				detail
-			})) {
-				for (const t of transitions) remove(t);
-				if (animations && timing && !keepAnimations) remove(timing);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function isWhite(fill) {
-		return fill.kind === "solid" && fill.rgb.every((c) => c >= 252);
-	}
-	/**
-	* The background colour chosen in Settings, or null when the deck keeps its
-	* own backgrounds (the default) or the Background colour change is off.
-	*/
-	function chosenBackground(ctx) {
-		const choice = ctx.settings.backgroundColour;
-		if (!choice || choice === "default" || !ctx.enabled("background-colour")) return null;
-		const entry = BACKGROUND_COLOURS[choice];
-		return entry ? hexToRgb(entry.hex) : null;
-	}
-	/** Groups slides by where their background is defined, so each part is changed once. */
-	function backgroundSources(ctx) {
-		const groups = /* @__PURE__ */ new Map();
-		for (const slide of ctx.slides()) {
-			if ([
-				slide.doc,
-				slide.layout,
-				slide.master
-			].some((doc) => doc && desc(doc, NS.a, "blip").length)) continue;
-			const { fill, source } = slideBackground(slide);
-			const partPath = source === "slide" ? slide.path : source === "layout" ? slide.layoutPath : slide.masterPath ?? slide.path;
-			const key = partPath;
-			const group = groups.get(key) ?? {
-				path: partPath,
-				slides: [],
-				fill,
-				source
-			};
-			group.slides.push(slide);
-			groups.set(key, group);
-		}
-		return [...groups.values()];
-	}
-	function slideNumbers(slides) {
-		const n = slides.map((s) => s.number);
-		return n.length === 1 ? `slide ${n[0]}` : `${n.length} slides`;
-	}
-	function checkPlainBackgrounds(ctx) {
-		for (const group of backgroundSources(ctx)) {
-			if (group.fill.kind !== "complex" || group.fill.type === "unresolved") continue;
-			const kind = group.fill.type === "blipFill" ? "a picture" : group.fill.type === "pattFill" ? "a pattern" : "a gradient";
-			const slideId = group.source === "slide" ? group.slides[0].number : 0;
-			if (ctx.report("plain-backgrounds", slideId, {
-				count: group.slides.length,
-				severity: "suggestion",
-				detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`
-			})) for (const slide of group.slides) {
-				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
-					255,
-					255,
-					255
-				]));
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function checkSoftBackground(ctx) {
-		if (chosenBackground(ctx)) return;
-		for (const group of backgroundSources(ctx)) {
-			if (!isWhite(group.fill)) continue;
-			const slideId = group.source === "slide" ? group.slides[0].number : 0;
-			if (ctx.report("soft-background", slideId, {
-				count: group.slides.length,
-				severity: "suggestion",
-				detail: `Pure white background on ${slideNumbers(group.slides)}.`
-			})) for (const slide of group.slides) {
-				setBackground(slide.doc, SOFT_BACKGROUND);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	function titleShape(slide) {
-		return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
-	}
-	function suggestTitle(slide) {
-		for (const shape of shapes(slide.doc)) {
-			if (shape.role !== "body" && shape.role !== "subtitle") continue;
-			const body = kid(shape.el, NS.p, "txBody");
-			if (!body) continue;
-			for (const p of kids(body, NS.a, "p")) {
-				const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, "").trim();
-				if (!text) continue;
-				const link = text.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#]\S*)?$/i);
-				if (link) return `Link to ${link[1]}`;
-				const words = text.split(/\s+/);
-				const short = words.slice(0, 8).join(" ").replace(/[.,;:!?]+$/, "");
-				return words.length > 8 ? `${short}…` : short;
-			}
-		}
-		return `Slide ${slide.number}`;
-	}
-	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
-	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-	function mainLanguage(ctx, slide, rest = () => deckLanguage(ctx)) {
-		return commonestLanguage([slide]) || rest();
-	}
-	function deckLanguage(ctx) {
-		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
-		return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "");
-	}
-	function commonestLanguage(slides) {
-		const counts = /* @__PURE__ */ new Map();
-		for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
-			if (isAddedSlideNumber(shape.name)) continue;
-			for (const rPr of desc(shape.el, NS.a, "rPr")) {
-				const lang = rPr.getAttribute("lang");
-				if (lang && !isContinuedLabel(rPr.parentNode)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
-			}
-		}
-		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
-	}
-	function checkTitles(ctx) {
-		const seen = /* @__PURE__ */ new Map();
-		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
-		for (const slide of ctx.slides()) {
-			const shape = titleShape(slide);
-			const current = shape ? shapeText(shape.el).replace(/\n/g, " ").trim() : "";
-			const decision = ctx.options.titles?.[String(slide.number)];
-			let problem = null;
-			let suggestion = "";
-			if (!current) {
-				problem = shape ? "The title placeholder is empty." : "This slide has no title.";
-				suggestion = suggestTitle(slide);
-			} else {
-				const key = normalise(current);
-				const times = (seen.get(key) ?? 0) + 1;
-				seen.set(key, times);
-				if (times > 1) {
-					problem = `The title “${current}” is used on more than one slide.`;
-					suggestion = `${current} (${times})`;
-				}
-			}
-			if (!problem) continue;
-			let text = decision?.text?.trim() || suggestion;
-			if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
-			else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
-			const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
-			const fix = ctx.report("slide-titles", slide.number, {
-				count: 1,
-				severity: "fail",
-				detail: `${problem} Suggested title: “${text}”.`,
-				suggestion: text,
-				reviewed: decision?.reviewed ?? false,
-				...commentOnly ? { canFix: false } : {}
-			});
-			if (commentOnly && ctx.mode === "apply" && ctx.enabled("slide-titles") && !ctx.options.excluded?.includes(`slide-titles:${slide.number}`)) {
-				addSlideComment(ctx.pkg, slide, `${problem} Suggested title, not yet checked: “${text}”. If it fits, add it as the slide’s title. Screen readers use slide titles to move between slides.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
-				ctx.pkg.touch(slide.path);
-			}
-			if (!fix) continue;
-			if (shape) {
-				const body = kid(shape.el, NS.p, "txBody");
-				if (body) setBodyText(body, text, mainLanguage(ctx, slide));
-			} else insertHiddenTitle(ctx, slide, text);
-			ctx.pkg.touch(slide.path);
-		}
-	}
-	/**
-	* The title, or "Title (2)", "Title (3)" and so on if a slide before this one
-	* already uses it (or another slide's current title). Records the result.
-	*/
-	function uniqueTitle(text, seen, taken) {
-		const base = text.replace(/ \(\d+\)$/, "");
-		let candidate = text;
-		for (let n = 2; seen.has(normalise(candidate)) || taken.has(normalise(candidate)); n++) candidate = `${base} (${n})`;
-		seen.set(normalise(candidate), 1);
-		return candidate;
-	}
-	function insertHiddenTitle(ctx, slide, text) {
-		const tree = spTree(slide.doc);
-		if (!tree) return;
-		const id = maxShapeId(slide.doc) + 1;
-		const height = 685800;
-		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
-		const fragment = slide.doc.importNode(parseFragment(xml), true);
-		const body = kid(fragment, NS.p, "txBody");
-		setBodyText(body, text, mainLanguage(ctx, slide));
-		const bodyPr = kid(body, NS.a, "bodyPr");
-		bodyPr.setAttribute("anchor", "b");
-		bodyPr.setAttribute("wrap", "square");
-		for (const el of [...desc(body, NS.a, "rPr"), ...desc(body, NS.a, "endParaRPr")]) el.setAttribute("sz", String(800));
-		for (const run of desc(body, NS.a, "r")) if (!kid(run, NS.a, "rPr")) ensureRunProps(run).setAttribute("sz", String(800));
-		insertFirstShape(tree, fragment);
-	}
-	function parseFragment(xml) {
-		return parseXml(xml).documentElement;
-	}
-	function insertFirstShape(tree, shape) {
-		const after = kids(tree).filter((k) => k.localName === "nvGrpSpPr" || k.localName === "grpSpPr").pop();
-		tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
-	}
-	var RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
-	/**
-	* Full reading order: the title first, then the content from top to bottom
-	* and in reading direction across each row, then date, footer and slide
-	* number last. The order of shapes in the file is also their stacking order,
-	* so two shapes that overlap (or whose position is unknown) always keep their
-	* original order: text never ends up hidden behind a shape. That includes the
-	* title: it goes first unless that would put it behind a shape it overlaps.
-	*/
-	function checkReadingOrder(ctx) {
-		const rowTolerance = ctx.pkg.slideHeight * .05;
-		let deck;
-		for (const slide of ctx.slides()) {
-			const tree = spTree(slide.doc);
-			if (!tree) continue;
-			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
-				"nvGrpSpPr",
-				"grpSpPr",
-				"extLst"
-			].includes(k.localName ?? ""));
-			if (content.length < 2) continue;
-			const entries = content.map((el, index) => {
-				const info = shapeInfo(el);
-				return {
-					el,
-					index,
-					info,
-					box: el.localName === "AlternateContent" ? null : drawnBox(info, slide),
-					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
-					rank: 0
-				};
-			});
-			const placed = entries.filter((e) => e.band === 1 && e.box).sort((a, b) => a.box.y - b.box.y);
-			const rows = [];
-			for (const e of placed) {
-				const row = rows[rows.length - 1];
-				if (row && e.box.y - row[0].box.y <= rowTolerance) row.push(e);
-				else rows.push([e]);
-			}
-			let rank = 0;
-			const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => deck ?? (deck = deckLanguage(ctx))));
-			for (const row of rows) {
-				row.sort((a, b) => rtl ? b.box.x + b.box.cx - (a.box.x + a.box.cx) : a.box.x - b.box.x);
-				for (const e of row) e.rank = ++rank;
-			}
-			for (const e of entries) if (e.band === 0) e.rank = -1e6 + e.index;
-			else if (e.band === 2) e.rank = 1e6 + e.index;
-			else if (!e.box) e.rank = e.index;
-			const overlaps = (a, b) => {
-				if (!a.box || !b.box) return true;
-				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
-			};
-			const waitingFor = entries.map(() => 0);
-			const holds = entries.map(() => []);
-			for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) if (overlaps(entries[i], entries[j])) {
-				waitingFor[j]++;
-				holds[i].push(j);
-			}
-			const placedYet = entries.map(() => false);
-			const order = [];
-			while (order.length < entries.length) {
-				let next = -1;
-				for (let i = 0; i < entries.length; i++) {
-					if (placedYet[i] || waitingFor[i] > 0) continue;
-					if (next < 0 || entries[i].rank < entries[next].rank) next = i;
-				}
-				placedYet[next] = true;
-				order.push(entries[next]);
-				for (const j of holds[next]) waitingFor[j]--;
-			}
-			if (order.every((e, i) => e.index === i)) continue;
-			const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
-			const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
-			const detail = `Screen readers will read ${[
-				titleMoved ? "the title first" : null,
-				"the content from top to bottom",
-				footerMoved ? "the date, footer and slide number last" : null
-			].filter(Boolean).join(", then ")}.`;
-			if (ctx.report("reading-order", slide.number, {
-				count: 1,
-				severity: "fail",
-				detail
-			})) {
-				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
-				for (const e of order) tree.insertBefore(e.el, anchor);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	var POOR_ALT = [
-		/description automatically generated/i,
-		/^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i,
-		/\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i
-	];
-	function graphicKind(el) {
-		if (el.localName === "pic") return desc(el, NS.a, "videoFile").length > 0 ? "video" : "picture";
-		if (el.localName === "graphicFrame") {
-			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
-			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
-			if (uri.endsWith("/diagram")) return "diagram";
-		}
-		return null;
-	}
-	function chartPart(slide, el) {
-		const rid = desc(el, NS.c, "chart")[0]?.getAttributeNS(NS.r, "id");
-		return slide.rels.find((r) => r.id === rid)?.target ?? null;
-	}
-	function listImages(ctx, slide) {
-		return slideImages(ctx, slide).map((i) => i.info);
-	}
-	/**
-	* Images with the shape each belongs to. The key is s{slide}:{shape id}.
-	* Copied slides and some apps repeat shape ids, so a repeated id gets a
-	* suffix (s2:5.2 for the second shape 5) and every image keeps its own key.
-	*/
-	function slideImages(ctx, slide) {
-		const out = [];
-		const seen = /* @__PURE__ */ new Map();
-		for (const shape of shapes(slide.doc)) {
-			const kind = graphicKind(shape.el);
-			if (!kind || !shape.cNvPr) continue;
-			const times = (seen.get(shape.id) ?? 0) + 1;
-			seen.set(shape.id, times);
-			const rid = desc(shape.el, NS.a, "blip")[0]?.getAttributeNS(NS.r, "embed");
-			const mediaPath = slide.rels.find((r) => r.id === rid)?.target ?? null;
-			const altText = (shape.cNvPr.getAttribute("descr") ?? "").trim();
-			const decorative = isDecorative(shape.cNvPr);
-			const info = {
-				key: ctx.imageKeys.get(shape.cNvPr) ?? (times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`),
-				slide: slide.number,
-				shapeId: shape.id,
-				name: shape.name,
-				kind,
-				mediaPath,
-				altText,
-				decorative,
-				needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText)))
-			};
-			if (kind === "chart") {
-				const part = chartPart(slide, shape.el);
-				const doc = part ? ctx.pkg.xml(part) : null;
-				const title = doc ? desc(doc, NS.c, "title")[0] : void 0;
-				if (title) info.chartTitle = desc(title, NS.a, "t").map((t) => t.textContent ?? "").join("").trim();
-			}
-			out.push({
-				info,
-				shape
-			});
-		}
-		return out;
-	}
-	/**
-	* Fixes every image's key before any check changes the slides, so that the
-	* keys apply() uses are the ones analyse() gave out.
-	*/
-	function rememberImageKeys(ctx) {
-		for (const slide of ctx.pkg.slides) for (const { info, shape } of slideImages(ctx, slide)) if (shape.cNvPr) ctx.imageKeys.set(shape.cNvPr, info.key);
-	}
-	var squash = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-	/**
-	* Notes on alt text that is already there but may not help: too long, or a
-	* copy of words already on the slide (so a screen reader reads them twice).
-	* Never changed automatically; listed for the person to check.
-	*/
-	function altTextNotes(slide, images) {
-		const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).join(" "));
-		const notes = [];
-		const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > 250);
-		if (long.length) notes.push(`${plural(long.length, "image")} with alt text over 250 characters. Keep alt text short and put detail on the slide or in the notes.`);
-		const repeats = images.filter((i) => {
-			if (i.needsAltText || i.decorative) return false;
-			const alt = squash(i.altText);
-			return alt.split(" ").length >= 3 && slideText.includes(alt);
-		});
-		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
-		return notes;
-	}
-	function checkAltText(ctx) {
-		for (const slide of ctx.slides()) {
-			const found = slideImages(ctx, slide).filter((i) => i.info.needsAltText);
-			const missing = found.map((i) => i.info);
-			const notes = altTextNotes(slide, listImages(ctx, slide));
-			if (!missing.length) {
-				if (notes.length) ctx.report("alt-text", slide.number, {
-					count: notes.length,
-					severity: "review",
-					canFix: false,
-					detail: notes.join(" ")
-				});
-				continue;
-			}
-			const commentOnly = !!ctx.options.suggestAsComments;
-			const usable = (d) => !!d && (!commentOnly || d.reviewed);
-			const decisions = missing.map((i) => {
-				const d = ctx.options.altText?.[i.key];
-				return usable(d) ? d : void 0;
-			});
-			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
-			const allReviewed = decisions.every((d) => d?.reviewed);
-			const fix = ctx.report("alt-text", slide.number, {
-				count: missing.length,
-				severity: "fail",
-				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
-				canFix: answered.length > 0,
-				changes: answered.length,
-				reviewed: allReviewed && answered.length === missing.length
-			});
-			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
-				const unchecked = missing.filter((i) => {
-					const d = ctx.options.altText?.[i.key];
-					return d && !d.reviewed && !d.decorative && d.text.trim();
-				});
-				for (const image of unchecked) {
-					const text = ctx.options.altText[image.key].text.trim();
-					addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
-				}
-				if (unchecked.length) ctx.pkg.touch(slide.path);
-			}
-			if (!fix) continue;
-			for (const { info: image, shape } of found) {
-				const decision = decisions[missing.indexOf(image)];
-				if (!decision || !shape.cNvPr) continue;
-				if (decision.decorative) {
-					shape.cNvPr.setAttribute("descr", "");
-					setDecorative(shape.cNvPr, true);
-				} else if (decision.text.trim()) {
-					shape.cNvPr.setAttribute("descr", decision.text.trim());
-					setDecorative(shape.cNvPr, false);
-				}
-			}
-			ctx.pkg.touch(slide.path);
-		}
-	}
-	var VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
-	function checkLinkText(ctx) {
-		for (const slide of ctx.slides()) {
-			const vague = [];
-			for (const link of desc(slide.doc, NS.a, "hlinkClick")) {
-				const rPr = link.parentNode;
-				if (rPr.localName !== "rPr") continue;
-				const text = (kid(rPr.parentNode, NS.a, "t")?.textContent ?? "").trim();
-				if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
-			}
-			if (!vague.length) continue;
-			ctx.report("link-text", slide.number, {
-				count: vague.length,
-				severity: "fail",
-				canFix: false,
-				detail: `Links that do not say where they go: ${vague.slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40)}…` : t}”`).join(", ")}.`
-			});
-		}
-	}
-	function checkCharts(ctx) {
-		for (const slide of ctx.slides()) {
-			let unlabelled = 0;
-			for (const shape of shapes(slide.doc)) {
-				if (graphicKind(shape.el) !== "chart") continue;
-				const part = chartPart(slide, shape.el);
-				const doc = part ? ctx.pkg.xml(part) : null;
-				if (!doc) continue;
-				if (![
-					"showVal",
-					"showCatName",
-					"showPercent",
-					"showSerName"
-				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled++;
-			}
-			if (!unlabelled) continue;
-			ctx.report("colour-only", slide.number, {
-				count: unlabelled,
-				severity: "review",
-				canFix: false,
-				detail: `${plural(unlabelled, "chart")} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`
-			});
-		}
-	}
-	function checkMedia(ctx) {
-		for (const slide of ctx.slides()) {
-			const images = listImages(ctx, slide);
-			const videos = images.filter((i) => i.kind === "video");
-			if (videos.length) ctx.report("captions", slide.number, {
-				count: videos.length,
-				severity: "review",
-				canFix: false,
-				detail: `${plural(videos.length, "video")}. Check that each has captions.`
-			});
-			const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
-			if (gifs.length || videos.length) {
-				const parts = [gifs.length ? plural(gifs.length, "animated GIF") : "", videos.length ? plural(videos.length, "video") : ""].filter(Boolean);
-				ctx.report("flashing", slide.number, {
-					count: gifs.length + videos.length,
-					severity: "review",
-					canFix: false,
-					detail: `${parts.join(" and ")}. Check that nothing flashes more than three times a second.`
-				});
-			}
-		}
-	}
-	function isAnimatedGif(bytes) {
-		if (!bytes) return false;
-		let frames = 0;
-		for (let i = bytes.indexOf(33); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(33, i + 1)) if (bytes[i + 1] === 249 && bytes[i + 2] === 4) {
-			frames++;
-			if (frames > 1) return true;
-		}
-		return false;
-	}
-	/**
-	* Objects a reader has to take in: text boxes with text, filled shapes,
-	* pictures, charts, tables and groups (a group counts once). Titles, footers,
-	* slide numbers, lines and hidden shapes are not counted.
-	*/
-	function objectCount(slide) {
-		let count = 0;
-		for (const shape of shapes(slide.doc, { intoGroups: false })) {
-			if (shape.role === "title" || shape.role === "footer" || shape.kind === "cxnSp") continue;
-			if (shape.cNvPr?.getAttribute("hidden") === "1") continue;
-			if (shape.kind === "sp") {
-				const hasText = !!shapeText(shape.el).trim();
-				const fill = kid(kid(shape.el, NS.p, "spPr"), NS.a, "noFill") ? null : fillOf(kid(shape.el, NS.p, "spPr"), slide) ?? (path(shape.el, NS.p, "style", "fillRef") ? "themed" : null);
-				if (!hasText && (!fill || typeof fill === "object" && fill.kind === "none")) continue;
-			}
-			count++;
-		}
-		return count;
-	}
-	function checkBusySlides(ctx) {
-		const limit = ctx.settings.busySlideWords;
-		const objectLimit = ctx.settings.busySlideObjects;
-		for (const slide of ctx.slides()) {
-			if (isAddedSlide(slide)) continue;
-			let words = 0;
-			for (const shape of shapes(slide.doc)) {
-				if (shape.role === "title" || shape.role === "footer") continue;
-				if (shape.kind === "sp") words += wordCount(shapeText(shape.el));
-				if (shape.kind === "graphicFrame") words += wordCount(desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" "));
-			}
-			const objects = objectCount(slide);
-			if (words <= limit && objects <= objectLimit) continue;
-			const parts = [words > limit ? `${words} words, more than ${limit}` : "", objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ""].filter(Boolean);
-			ctx.report("busy-slides", slide.number, {
-				count: 1,
-				severity: "suggestion",
-				canFix: false,
-				detail: `${parts.join("; ")}. Consider splitting this slide.`
-			});
-		}
-	}
-	var NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
-	/**
-	* True when the slide already shows a slide number: a slide-number
-	* placeholder, or a slide-number field typed into any text. (A number on the
-	* layout or master only shows when the slide has its own placeholder.)
-	*/
-	function showsSlideNumber(slide) {
-		if (shapes(slide.doc).some((s) => isAddedSlideNumber(s.name) || s.placeholder?.type === "sldNum")) return true;
-		return desc(slide.doc, NS.a, "fld").some((f) => f.getAttribute("type") === "slidenum");
-	}
-	function checkSlideNumbers(ctx) {
-		const reviewSlides = ctx.pkg.slides.filter(isReviewSlide).length;
-		const shift = ctx.overview ? 1 : 0;
-		const total = ctx.pkg.slides.length - reviewSlides + shift;
-		for (const slide of ctx.slides()) {
-			if (isReviewSlide(slide) || showsSlideNumber(slide)) continue;
-			const shown = slide.number - reviewSlides + shift;
-			if (!ctx.report("slide-numbers", slide.number, {
-				count: 1,
-				severity: "suggestion",
-				detail: `Adds “Slide ${shown} of ${total}”.`
-			})) continue;
-			const tree = spTree(slide.doc);
-			if (!tree) continue;
-			const bg = slideBackground(slide).fill;
-			const colour = bg.kind === "solid" ? bestTextColour(bg.rgb) : DARK_TEXT;
-			const inch = 914400;
-			const cx = Math.round(2.6 * inch);
-			const cy = Math.round(.5 * inch);
-			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
-			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
-			const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${ctx.enabled("dyslexia-font") ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : ""}</a:rPr>`;
-			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr}<a:t>Slide ${shown} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
-			const el = slide.doc.importNode(parseFragment(xml), true);
-			for (const props of desc(el, NS.a, "rPr")) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, "solidFill"));
-			tree.appendChild(el);
-			ctx.pkg.touch(slide.path);
-		}
-	}
-	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-	function checkNonTextContrast(ctx) {
-		for (const slide of ctx.slides()) {
-			const weak = [];
-			let lowest = 21;
-			for (const shape of shapes(slide.doc)) {
-				if (shape.kind !== "sp" && shape.kind !== "cxnSp") continue;
-				const spPr = kid(shape.el, NS.p, "spPr");
-				if (!spPr) continue;
-				const ln = kid(spPr, NS.a, "ln");
-				let lineColour = null;
-				const lineFill = ln ? fillOf(ln, slide) : void 0;
-				if (lineFill?.kind === "solid") lineColour = lineFill.rgb;
-				else if (!lineFill) {
-					const lnRef = path(shape.el, NS.p, "style", "lnRef");
-					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
-				}
-				if (!lineColour) continue;
-				const bg = fillBehind(shape, slide);
-				if (bg.kind !== "solid") continue;
-				const ownFill = fillOf(spPr, slide);
-				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
-				if (ownFill?.kind === "complex") continue;
-				if (!ownFill && shape.kind === "sp" && Number(path(shape.el, NS.p, "style", "fillRef")?.getAttribute("idx") ?? 0) > 0) continue;
-				const ratio = contrast(lineColour, bg.rgb);
-				if (ratio >= 3) continue;
-				lowest = Math.min(lowest, ratio);
-				weak.push({
-					spPr,
-					ln,
-					colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT
-				});
-			}
-			if (!weak.length) continue;
-			if (ctx.report("non-text-contrast", slide.number, {
-				count: weak.length,
-				severity: "fail",
-				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
-			})) {
-				for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
-				ctx.pkg.touch(slide.path);
-			}
-		}
-	}
-	var LN_ORDER = [
-		[
-			"noFill",
-			"solidFill",
-			"gradFill",
-			"pattFill"
-		],
-		["prstDash", "custDash"],
-		[
-			"round",
-			"bevel",
-			"miter"
-		],
-		"headEnd",
-		"tailEnd",
-		"extLst"
-	];
 	// engine/src/checks-text.ts
 	function slideRuns(slide, filter = () => true) {
 		const out = [];
@@ -13188,33 +12962,70 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
 	/** Dashes and asterisks start other things too, such as a quote's attribution. */
 	var DASH_BULLET = /^\s*[–\-*]/u;
+	/** “1.” or “1)”, as typed at the start of a line. */
+	var TYPED_NUMBER = /^\s*(\d{1,2})([.)])\s+/;
+	/** Lines next to each other in one text box that count up from any number: at least two. */
+	function typedNumbers(body) {
+		const found = /* @__PURE__ */ new Map();
+		let list = [];
+		const finish = () => {
+			if (list.length > 1) for (const { paragraph, mark } of list) found.set(paragraph, {
+				type: mark === ")" ? "arabicParenR" : "arabicPeriod",
+				startAt: String(list[0].number)
+			});
+			list = [];
+		};
+		for (const paragraph of kids(body, NS.a, "p")) {
+			const match = hasOwnBullet(paragraph) ? null : paragraphText(paragraph).match(TYPED_NUMBER);
+			const last = list.at(-1);
+			if (last && (!match || Number(match[1]) !== last.number + 1 || match[2] !== last.mark)) finish();
+			if (match && Number(match[1]) > 0) list.push({
+				paragraph,
+				number: Number(match[1]),
+				mark: match[2]
+			});
+		}
+		finish();
+		return found;
+	}
+	function hasOwnBullet(paragraph) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		return !!pPr && !!(kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"));
+	}
+	/** Removes the typed bullet or number and the space after it, even when split over several runs. */
+	function removeStart(paragraph, length) {
+		for (const run of runs(paragraph)) {
+			if (length <= 0) break;
+			const t = kid(run, NS.a, "t");
+			if (!t) continue;
+			const text = t.textContent ?? "";
+			const cut = Math.min(length, text.length);
+			t.textContent = text.slice(cut);
+			length -= cut;
+		}
+	}
 	function checkTypedBullets(ctx) {
 		for (const slide of ctx.slides()) {
-			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
-				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"))) return false;
-				return TYPED_BULLET.test(paragraphText(paragraph));
-			});
+			const paragraphs = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s));
+			const numbers = new Map([...new Set(paragraphs.map((p) => p.body))].flatMap((body) => [...typedNumbers(body)]));
+			const candidates = paragraphs.filter(({ paragraph }) => !hasOwnBullet(paragraph) && TYPED_BULLET.test(paragraphText(paragraph)));
 			const dashes = /* @__PURE__ */ new Map();
 			for (const { paragraph, body } of candidates) if (DASH_BULLET.test(paragraphText(paragraph))) dashes.set(body, (dashes.get(body) ?? 0) + 1);
 			const targets = candidates.filter(({ paragraph, body }) => !DASH_BULLET.test(paragraphText(paragraph)) || (dashes.get(body) ?? 0) >= 2);
-			if (!targets.length) continue;
+			const count = targets.length + numbers.size;
+			if (!count) continue;
+			const typed = [targets.length && "bullets", numbers.size && "numbers"].filter(Boolean).join(" or ");
 			if (ctx.report("headings-lists", slide.number, {
-				count: targets.length,
+				count,
 				severity: "fail",
-				detail: `${plural(targets.length, "list item")} with bullets typed as characters, which screen readers do not announce as a list.`
+				detail: `${plural(count, "list item")} with ${typed} typed as characters, which screen readers do not announce as a list.`
 			})) {
+				for (const [paragraph, number] of numbers) {
+					removeStart(paragraph, paragraphText(paragraph).match(TYPED_NUMBER)?.[0].length ?? 0);
+					setBullet(ensureParagraphProps(paragraph), number);
+				}
 				for (const { paragraph, shape } of targets) {
-					let remaining = paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0;
-					for (const run of runs(paragraph)) {
-						if (remaining <= 0) break;
-						const t = kid(run, NS.a, "t");
-						if (!t) continue;
-						const text = t.textContent ?? "";
-						const cut = Math.min(remaining, text.length);
-						t.textContent = text.slice(cut);
-						remaining -= cut;
-					}
+					removeStart(paragraph, paragraphText(paragraph).match(TYPED_BULLET)?.[0].length ?? 0);
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
 						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip")) return "bullet";
@@ -13365,7 +13176,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			type: "highlight"
 		};
 	}
-	/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
+	/** Text on the slide below the contrast the chosen WCAG level needs, against what is really behind it (solid colours only). */
 	function contrastFailures(ctx, slide) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
@@ -13376,27 +13187,78 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const own = hyperlinkColour(run, slide) ?? style.colour;
 			if (!own) continue;
 			const ratio = contrast(style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own, background.rgb);
-			if (ratio < (isLargeText(style) ? 3 : 4.5)) failures.push({
+			const needed = ctx.contrastNeeded(isLargeText(style));
+			if (ratio >= needed) continue;
+			const best = bestTextColour(background.rgb, needed);
+			failures.push({
 				run,
+				shape,
+				body,
 				background: background.rgb,
-				ratio
+				ratio,
+				needed,
+				best,
+				reachable: contrast(best, background.rgb) >= needed
 			});
 		}
 		return failures;
 	}
-	function checkTextContrast(ctx) {
+	/**
+	* At AAA no text colour reaches 7:1 on a mid-tone, so the panel itself has to
+	* change. That can alter brand colours: Automatic leaves this off, and in
+	* Review Each Change it waits to be checked. Runs before checkTextContrast,
+	* which then gives the text its colour.
+	*/
+	function checkPanelColour(ctx) {
 		for (const slide of ctx.slides()) {
-			const failures = contrastFailures(ctx, slide);
-			if (!failures.length) continue;
-			const lowest = Math.min(...failures.map((f) => f.ratio));
-			if (ctx.report("text-contrast", slide.number, {
-				count: failures.length,
+			const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && !highlightOf(f.run, slide));
+			const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
+			if (!stuck.length) continue;
+			const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(", ");
+			if (!ctx.report("panel-colour", slide.number, {
+				count: stuck.length,
 				severity: "fail",
-				detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.`
-			})) {
-				for (const { run, background } of failures) setRunColour(run, bestTextColour(background));
-				ctx.pkg.touch(slide.path);
+				canFix: panels.length > 0,
+				changes: panels.length,
+				detail: `${plural(stuck.length, "text run")} on a colour (${colours}) where no text colour reaches ${stuck[0].needed}:1.` + (panels.length < stuck.length ? " A colour that comes from the template is not changed here; change it in the slide master." : "")
+			})) continue;
+			for (const f of panels) {
+				const now = textBackground(f.body, f.shape, slide);
+				if (now.kind === "solid") backgroundPainter(f.body, f.shape, slide)?.(panelColour(now.rgb, f.needed));
 			}
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	function checkTextContrast(ctx) {
+		for (const slide of ctx.slides()) fixContrast(ctx, slide, contrastFailures(ctx, slide));
+	}
+	/**
+	* Text that no longer fits goes back to its first size, which may be too
+	* small to count as large text, so it can need more contrast than it did.
+	*/
+	function recheckContrast(ctx) {
+		if (!ctx.enabled("text-contrast")) return;
+		for (const slide of ctx.pkg.slides) {
+			if (ctx.options.excluded?.includes(`text-contrast:${slide.number}`)) continue;
+			fixContrast(ctx, slide, contrastFailures(ctx, slide).filter((f) => f.reachable));
+		}
+	}
+	function fixContrast(ctx, slide, failures) {
+		if (!failures.length) return;
+		const lowest = Math.min(...failures.map((f) => f.ratio));
+		const reachable = failures.filter((f) => f.reachable);
+		const stuck = failures.length - reachable.length;
+		const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
+		if (ctx.report("text-contrast", slide.number, {
+			count: failures.length,
+			severity: "fail",
+			canFix: toChange.length > 0,
+			changes: reachable.length,
+			...stuck ? { reviewed: !!ctx.options.reviewed?.includes(`text-contrast:${slide.number}`) } : {},
+			detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` + (stuck ? ` ${stuck === 1 ? "1 is" : `${stuck} are`} on a colour where no text colour reaches ${failures.find((f) => !f.reachable).needed}:1. Make the panel or background lighter or darker.` : "")
+		})) {
+			for (const { run, best } of toChange) setRunColour(run, best);
+			ctx.pkg.touch(slide.path);
 		}
 	}
 	/** The space before or after a paragraph, in EMU, from its own or inherited settings. */
@@ -13785,6 +13647,809 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return flagged;
 	}
+	// engine/src/checks-slide.ts
+	function checkTiming(ctx) {
+		for (const slide of ctx.slides()) {
+			const timed = desc(slide.doc, NS.p, "transition").filter((t) => t.getAttribute("advTm"));
+			const looping = desc(slide.doc, NS.p, "cTn").filter((c) => c.getAttribute("repeatCount") === "indefinite" || c.getAttribute("repeatDur") === "indefinite");
+			if (!timed.length && !looping.length) continue;
+			const seconds = timed[0] ? Number(timed[0].getAttribute("advTm")) / 1e3 : 0;
+			const parts = [timed.length ? `advances after ${seconds} seconds` : "", looping.length ? `${plural(looping.length, "animation")} repeat without end` : ""].filter(Boolean);
+			if (ctx.report("timing", slide.number, {
+				count: timed.length + looping.length,
+				severity: "fail",
+				detail: `Slide ${parts.join(" and ")}.`
+			})) {
+				for (const t of timed) {
+					t.removeAttribute("advTm");
+					if (t.getAttribute("advClick") === "0") t.removeAttribute("advClick");
+				}
+				for (const c of looping) {
+					c.removeAttribute("repeatCount");
+					c.removeAttribute("repeatDur");
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+		const props = ctx.pkg.xml("ppt/presProps.xml");
+		const show = props ? desc(props, NS.p, "showPr")[0] : void 0;
+		if (show && (show.getAttribute("loop") === "1" || show.getAttribute("loop") === "true")) {
+			if (ctx.report("timing", 0, {
+				count: 1,
+				severity: "fail",
+				detail: "The slide show is set to loop until someone presses Esc."
+			})) {
+				show.removeAttribute("loop");
+				ctx.pkg.touch("ppt/presProps.xml");
+			}
+		}
+	}
+	var ANIMATION = [
+		"anim",
+		"animEffect",
+		"animMotion",
+		"animRot",
+		"animScale",
+		"animClr"
+	];
+	function checkMotion(ctx) {
+		for (const slide of ctx.slides()) {
+			const root = slide.doc.documentElement;
+			const transitions = [...kids(root, NS.p, "transition").filter((t) => kids(t).some((k) => k.localName !== "extLst" && k.localName !== "sndAc")), ...kids(root, NS.mc, "AlternateContent").filter((alt) => desc(alt, NS.p, "transition").length > 0)];
+			const timing = kid(root, NS.p, "timing");
+			const animations = timing ? ANIMATION.reduce((n, name) => n + desc(timing, NS.p, name).length, 0) : 0;
+			if (!transitions.length && !animations) continue;
+			const playsMedia = !!timing && [
+				"video",
+				"audio",
+				"cmd"
+			].some((name) => desc(timing, NS.p, name).length > 0);
+			const keepAnimations = animations > 0 && playsMedia;
+			const detail = `Has ${[transitions.length ? "a slide transition" : "", animations ? plural(animations, "animation effect") : ""].filter(Boolean).join(" and ")}.` + (keepAnimations ? " The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays." : "");
+			if (ctx.report("reduce-motion", slide.number, {
+				count: transitions.length + animations,
+				severity: "suggestion",
+				canFix: transitions.length > 0 || animations > 0 && !keepAnimations,
+				changes: transitions.length + (keepAnimations ? 0 : animations),
+				detail
+			})) {
+				for (const t of transitions) remove(t);
+				if (animations && timing && !keepAnimations) remove(timing);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function isWhite(fill) {
+		return fill.kind === "solid" && fill.rgb.every((c) => c >= 252);
+	}
+	/**
+	* The background colour chosen in Settings, or null when the deck keeps its
+	* own backgrounds (the default) or the Background colour change is off.
+	*/
+	function chosenBackground(ctx) {
+		const choice = ctx.settings.backgroundColour;
+		if (!choice || choice === "default" || !ctx.enabled("background-colour")) return null;
+		const entry = BACKGROUND_COLOURS[choice];
+		return entry ? hexToRgb(entry.hex) : null;
+	}
+	/** Groups slides by where their background is defined, so each part is changed once. */
+	function backgroundSources(ctx) {
+		const groups = /* @__PURE__ */ new Map();
+		for (const slide of ctx.slides()) {
+			if ([
+				slide.doc,
+				slide.layout,
+				slide.master
+			].some((doc) => doc && desc(doc, NS.a, "blip").length)) continue;
+			const { fill, source } = slideBackground(slide);
+			const partPath = source === "slide" ? slide.path : source === "layout" ? slide.layoutPath : slide.masterPath ?? slide.path;
+			const key = partPath;
+			const group = groups.get(key) ?? {
+				path: partPath,
+				slides: [],
+				fill,
+				source
+			};
+			group.slides.push(slide);
+			groups.set(key, group);
+		}
+		return [...groups.values()];
+	}
+	function slideNumbers(slides) {
+		const n = slides.map((s) => s.number);
+		return n.length === 1 ? `slide ${n[0]}` : `${n.length} slides`;
+	}
+	function checkPlainBackgrounds(ctx) {
+		for (const group of backgroundSources(ctx)) {
+			if (group.fill.kind !== "complex" || group.fill.type === "unresolved") continue;
+			const kind = group.fill.type === "blipFill" ? "a picture" : group.fill.type === "pattFill" ? "a pattern" : "a gradient";
+			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			if (ctx.report("plain-backgrounds", slideId, {
+				count: group.slides.length,
+				severity: "suggestion",
+				detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`
+			})) for (const slide of group.slides) {
+				const old = path(slide.doc.documentElement, NS.p, "cSld", "bg")?.cloneNode(true);
+				const failing = contrastFailures(ctx, slide).length;
+				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
+					255,
+					255,
+					255
+				]));
+				if (!ctx.enabled("text-contrast") && contrastFailures(ctx, slide).length > failing) {
+					const cSld = kid(slide.doc.documentElement, NS.p, "cSld");
+					remove(kid(cSld, NS.p, "bg"));
+					if (old) cSld.insertBefore(old, cSld.firstChild);
+					const item = ctx.items.find((i) => i.id === `plain-backgrounds:${slideId}`);
+					item.detail += ` Slide ${slide.number} keeps its background, because its text would be hard to read on a plain one and text contrast is not checked.`;
+					if (!--item.changed) item.status = "flag";
+					continue;
+				}
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function checkSoftBackground(ctx) {
+		if (chosenBackground(ctx)) return;
+		for (const group of backgroundSources(ctx)) {
+			if (!isWhite(group.fill)) continue;
+			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			if (ctx.report("soft-background", slideId, {
+				count: group.slides.length,
+				severity: "suggestion",
+				detail: `Pure white background on ${slideNumbers(group.slides)}.`
+			})) for (const slide of group.slides) {
+				setBackground(slide.doc, SOFT_BACKGROUND);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	function titleShape(slide) {
+		return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
+	}
+	function suggestTitle(slide) {
+		for (const shape of shapes(slide.doc)) {
+			if (shape.role !== "body" && shape.role !== "subtitle") continue;
+			const body = kid(shape.el, NS.p, "txBody");
+			if (!body) continue;
+			for (const p of kids(body, NS.a, "p")) {
+				const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, "").trim();
+				if (!text) continue;
+				const link = text.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#]\S*)?$/i);
+				if (link) return `Link to ${link[1]}`;
+				const words = text.split(/\s+/);
+				const short = words.slice(0, 8).join(" ").replace(/[.,;:!?]+$/, "");
+				return words.length > 8 ? `${short}…` : short;
+			}
+		}
+		return `Slide ${slide.number}`;
+	}
+	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
+	function mainLanguage(ctx, slide, rest = () => deckLanguage(ctx)) {
+		return commonestLanguage([slide]) || rest();
+	}
+	function deckLanguage(ctx) {
+		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
+		return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "");
+	}
+	function commonestLanguage(slides) {
+		const counts = /* @__PURE__ */ new Map();
+		for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+			if (isAddedSlideNumber(shape.name)) continue;
+			for (const rPr of desc(shape.el, NS.a, "rPr")) {
+				const lang = rPr.getAttribute("lang");
+				if (lang && !isContinuedLabel(rPr.parentNode)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+			}
+		}
+		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+	}
+	/** Prompts and filler that templates leave behind. */
+	var LEFTOVER_TITLE = /^(click|tap) to (add|edit) (the )?(title|text|master title style)$|^(your )?title (goes )?here$|^lorem ipsum\b/i;
+	function checkTitles(ctx) {
+		const seen = /* @__PURE__ */ new Map();
+		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
+		for (const slide of ctx.slides()) {
+			const shape = titleShape(slide);
+			const current = shape ? shapeText(shape.el).replace(/\n/g, " ").trim() : "";
+			const decision = ctx.options.titles?.[String(slide.number)];
+			let problem = null;
+			let suggestion = "";
+			if (current && LEFTOVER_TITLE.test(current)) {
+				problem = `The title is still the template’s “${current}”.`;
+				suggestion = suggestTitle(slide);
+			} else if (!current) {
+				problem = shape ? "The title placeholder is empty." : "This slide has no title.";
+				suggestion = suggestTitle(slide);
+			} else {
+				const key = normalise(current);
+				const times = (seen.get(key) ?? 0) + 1;
+				seen.set(key, times);
+				if (times > 1) {
+					problem = `The title “${current}” is used on more than one slide.`;
+					suggestion = `${current} (${times})`;
+				}
+			}
+			if (!problem) continue;
+			let text = decision?.text?.trim() || suggestion;
+			if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
+			else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
+			const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
+			const fix = ctx.report("slide-titles", slide.number, {
+				count: 1,
+				severity: "fail",
+				detail: `${problem} Suggested title: “${text}”.`,
+				suggestion: text,
+				reviewed: decision?.reviewed ?? false,
+				...commentOnly ? { canFix: false } : {}
+			});
+			if (commentOnly && ctx.mode === "apply" && ctx.enabled("slide-titles") && !ctx.options.excluded?.includes(`slide-titles:${slide.number}`)) {
+				addSlideComment(ctx.pkg, slide, `${problem} Suggested title, not yet checked: “${text}”. If it fits, add it as the slide’s title. Screen readers use slide titles to move between slides.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				ctx.pkg.touch(slide.path);
+			}
+			if (!fix) continue;
+			if (shape) {
+				const body = kid(shape.el, NS.p, "txBody");
+				if (body) setBodyText(body, text, mainLanguage(ctx, slide));
+			} else insertHiddenTitle(ctx, slide, text);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	/**
+	* The title, or "Title (2)", "Title (3)" and so on if a slide before this one
+	* already uses it (or another slide's current title). Records the result.
+	*/
+	function uniqueTitle(text, seen, taken) {
+		const base = text.replace(/ \(\d+\)$/, "");
+		let candidate = text;
+		for (let n = 2; seen.has(normalise(candidate)) || taken.has(normalise(candidate)); n++) candidate = `${base} (${n})`;
+		seen.set(normalise(candidate), 1);
+		return candidate;
+	}
+	function insertHiddenTitle(ctx, slide, text) {
+		const tree = spTree(slide.doc);
+		if (!tree) return;
+		const id = maxShapeId(slide.doc) + 1;
+		const height = 685800;
+		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+		const fragment = slide.doc.importNode(parseFragment(xml), true);
+		const body = kid(fragment, NS.p, "txBody");
+		setBodyText(body, text, mainLanguage(ctx, slide));
+		const bodyPr = kid(body, NS.a, "bodyPr");
+		bodyPr.setAttribute("anchor", "b");
+		bodyPr.setAttribute("wrap", "square");
+		for (const el of [...desc(body, NS.a, "rPr"), ...desc(body, NS.a, "endParaRPr")]) el.setAttribute("sz", String(800));
+		for (const run of desc(body, NS.a, "r")) if (!kid(run, NS.a, "rPr")) ensureRunProps(run).setAttribute("sz", String(800));
+		insertFirstShape(tree, fragment);
+	}
+	function parseFragment(xml) {
+		return parseXml(xml).documentElement;
+	}
+	function insertFirstShape(tree, shape) {
+		const after = kids(tree).filter((k) => k.localName === "nvGrpSpPr" || k.localName === "grpSpPr").pop();
+		tree.insertBefore(shape, after ? after.nextSibling : tree.firstChild);
+	}
+	var RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
+	/** True when one box is above the other: they share over a tenth of the narrower one's width. */
+	var inOneColumn = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > Math.min(a.cx, b.cx) / 10;
+	/**
+	* Which of two boxes must be read first. 'either' when one is lower but
+	* nearer the start of the line, so columns and rows give different answers.
+	*/
+	function readFirst(a, b, tolerance, rtl) {
+		const lower = a.y - b.y;
+		if (inOneColumn(a, b)) return Math.abs(lower) <= tolerance ? null : lower < 0 ? "a" : "b";
+		if (rtl ? a.x + a.cx > b.x + b.cx : a.x < b.x) return lower <= tolerance ? "a" : "either";
+		return -lower <= tolerance ? "b" : "either";
+	}
+	/**
+	* Full reading order: the title first, then the content from top to bottom
+	* and in reading direction across each row, then date, footer and slide
+	* number last. The order of shapes in the file is also their stacking order,
+	* so two shapes that overlap (or whose position is unknown) always keep their
+	* original order: text never ends up hidden behind a shape. That includes the
+	* title: it goes first unless that would put it behind a shape it overlaps.
+	* Content already in a sensible order, by column or by row, is left alone.
+	*/
+	function checkReadingOrder(ctx) {
+		const rowTolerance = ctx.pkg.slideHeight * .05;
+		let deck;
+		for (const slide of ctx.slides()) {
+			if (ctx.mode === "apply" && ctx.options.readingOrder?.[String(slide.number)]) continue;
+			const tree = spTree(slide.doc);
+			if (!tree) continue;
+			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
+				"nvGrpSpPr",
+				"grpSpPr",
+				"extLst"
+			].includes(k.localName ?? ""));
+			if (content.length < 2) continue;
+			const entries = content.map((el, index) => {
+				const info = shapeInfo(el);
+				return {
+					el,
+					index,
+					info,
+					box: el.localName === "AlternateContent" ? null : drawnBox(info, slide),
+					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
+					rank: 0,
+					text: desc(el, NS.a, "t").some((t) => t.textContent?.trim())
+				};
+			});
+			const overlaps = (a, b) => {
+				if (!a.box || !b.box) return true;
+				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+			};
+			const placed = entries.filter((e) => e.band === 1 && e.box).sort((a, b) => a.box.y - b.box.y);
+			const rows = [];
+			for (const e of placed) {
+				const row = rows[rows.length - 1];
+				if (row && e.box.y - row[0].box.y <= rowTolerance) row.push(e);
+				else rows.push([e]);
+			}
+			let rank = 0;
+			const rtl = placed.some((a, i) => placed.slice(i + 1).some((b) => !inOneColumn(a.box, b.box))) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => deck ?? (deck = deckLanguage(ctx))));
+			for (const row of rows) {
+				row.sort((a, b) => rtl ? b.box.x + b.box.cx - (a.box.x + a.box.cx) : a.box.x - b.box.x);
+				for (const e of row) e.rank = ++rank;
+			}
+			const read = placed.filter((e) => e.text || !["sp", "cxnSp"].includes(e.el.localName)).sort((a, b) => a.index - b.index);
+			const first = (a, b) => overlaps(a, b) ? null : readFirst(a.box, b.box, rowTolerance, rtl);
+			const isWrong = (list) => list.some((a, i) => list.slice(i + 1).some((b) => first(a, b) === "b"));
+			const inRows = read.every((e, i) => i === 0 || read[i - 1].rank < e.rank);
+			const wrong = !inRows && isWrong(read);
+			const keep = !inRows && (!wrong || read.some((a, i) => read.slice(i + 1).some((b) => (a.text || b.text) && first(a, b) === "either")));
+			let sorted = read;
+			if (keep && wrong) {
+				sorted = [];
+				for (const e of read) {
+					const at = sorted.findIndex((other) => inOneColumn(e.box, other.box) && first(e, other) === "a");
+					sorted.splice(at < 0 ? sorted.length : at, 0, e);
+				}
+			}
+			const ask = keep && isWrong(sorted);
+			if (keep) {
+				for (const e of placed) e.rank = e.index;
+				sorted.forEach((e, i) => {
+					e.rank = read[i].index;
+				});
+			}
+			for (const e of entries) if (e.band === 0) e.rank = -1e6 + e.index;
+			else if (e.band === 2) e.rank = 1e6 + e.index;
+			else if (!e.box) e.rank = e.index;
+			const waitingFor = entries.map(() => 0);
+			const holds = entries.map(() => []);
+			for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) if (overlaps(entries[i], entries[j])) {
+				waitingFor[j]++;
+				holds[i].push(j);
+			}
+			const placedYet = entries.map(() => false);
+			const order = [];
+			while (order.length < entries.length) {
+				let next = -1;
+				for (let i = 0; i < entries.length; i++) {
+					if (placedYet[i] || waitingFor[i] > 0) continue;
+					if (next < 0 || entries[i].rank < entries[next].rank) next = i;
+				}
+				placedYet[next] = true;
+				order.push(entries[next]);
+				for (const j of holds[next]) waitingFor[j]--;
+			}
+			const moved = order.some((e, i) => e.index !== i);
+			if (!moved && !ask) continue;
+			const titleMoved = entries.some((e) => e.band === 0 && order.indexOf(e) < e.index);
+			const footerMoved = entries.some((e) => e.band === 2 && order.indexOf(e) !== e.index);
+			const parts = [
+				titleMoved ? "the title first" : null,
+				!keep ? "the content from top to bottom" : sorted.some((e, i) => e !== read[i]) ? "each column from top to bottom" : null,
+				footerMoved ? "the date, footer and slide number last" : null
+			].filter(Boolean);
+			const detail = [moved && `Screen readers will read ${parts.join(", then ")}.`, ask && "The order of the side-by-side content looks wrong, but it could be read down each column or across each row, so the columns have not been moved. Check it under Reading order in Preview, or in PowerPoint’s Reading Order pane."].filter(Boolean).join(" ");
+			if (ctx.report("reading-order", slide.number, {
+				count: 1,
+				severity: moved ? "fail" : "review",
+				canFix: moved,
+				detail,
+				...ask ? { reviewed: !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`) } : {}
+			})) {
+				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
+				for (const e of order) tree.insertBefore(e.el, anchor);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var POOR_ALT = [
+		/description automatically generated/i,
+		/AI[- ]generated content may be incorrect/i,
+		/^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i,
+		/\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i
+	];
+	function graphicKind(el) {
+		if (el.localName === "pic") return desc(el, NS.a, "videoFile").length > 0 ? "video" : "picture";
+		if (el.localName === "graphicFrame") {
+			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
+			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
+			if (uri.endsWith("/diagram")) return "diagram";
+		}
+		return null;
+	}
+	function chartPart(slide, el) {
+		const rid = desc(el, NS.c, "chart")[0]?.getAttributeNS(NS.r, "id");
+		return slide.rels.find((r) => r.id === rid)?.target ?? null;
+	}
+	function listImages(ctx, slide) {
+		return slideImages(ctx, slide).map((i) => i.info);
+	}
+	/**
+	* Images with the shape each belongs to. The key is s{slide}:{shape id}.
+	* Copied slides and some apps repeat shape ids, so a repeated id gets a
+	* suffix (s2:5.2 for the second shape 5) and every image keeps its own key.
+	*/
+	function slideImages(ctx, slide) {
+		const out = [];
+		const seen = /* @__PURE__ */ new Map();
+		for (const shape of shapes(slide.doc)) {
+			const kind = graphicKind(shape.el);
+			if (!kind || !shape.cNvPr) continue;
+			const times = (seen.get(shape.id) ?? 0) + 1;
+			seen.set(shape.id, times);
+			const rid = desc(shape.el, NS.a, "blip")[0]?.getAttributeNS(NS.r, "embed");
+			const mediaPath = slide.rels.find((r) => r.id === rid)?.target ?? null;
+			const altText = (shape.cNvPr.getAttribute("descr") ?? "").trim();
+			const decorative = isDecorative(shape.cNvPr);
+			const info = {
+				key: ctx.imageKeys.get(shape.cNvPr) ?? (times === 1 ? `s${slide.number}:${shape.id}` : `s${slide.number}:${shape.id}.${times}`),
+				slide: slide.number,
+				shapeId: shape.id,
+				name: shape.name,
+				kind,
+				mediaPath,
+				altText,
+				decorative,
+				needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText)))
+			};
+			if (kind === "chart") {
+				const part = chartPart(slide, shape.el);
+				const doc = part ? ctx.pkg.xml(part) : null;
+				const title = doc ? desc(doc, NS.c, "title")[0] : void 0;
+				if (title) info.chartTitle = desc(title, NS.a, "t").map((t) => t.textContent ?? "").join("").trim();
+			}
+			out.push({
+				info,
+				shape
+			});
+		}
+		return out;
+	}
+	/**
+	* Fixes every image's key before any check changes the slides, so that the
+	* keys apply() uses are the ones analyse() gave out.
+	*/
+	function rememberImageKeys(ctx) {
+		for (const slide of ctx.pkg.slides) for (const { info, shape } of slideImages(ctx, slide)) if (shape.cNvPr) ctx.imageKeys.set(shape.cNvPr, info.key);
+	}
+	var squash = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+	/**
+	* Notes on alt text that is already there but may not help: too long, or a
+	* copy of words already on the slide (so a screen reader reads them twice).
+	* Never changed automatically; listed for the person to check.
+	*/
+	function altTextNotes(slide, images) {
+		const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).join(" "));
+		const notes = [];
+		const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > 250);
+		if (long.length) notes.push(`${plural(long.length, "image")} with alt text over 250 characters. Keep alt text short and put detail on the slide or in the notes.`);
+		const repeats = images.filter((i) => {
+			if (i.needsAltText || i.decorative) return false;
+			const alt = squash(i.altText);
+			return alt.split(" ").length >= 3 && slideText.includes(alt);
+		});
+		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
+		const undescribed = shapes(slide.doc).filter(mayCarryMeaning).length;
+		if (undescribed) notes.push(`${plural(undescribed, "shape")} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? "it if it means" : "any that mean"} something, or mark ${undescribed === 1 ? "it" : "the rest"} as decorative.`);
+		return notes;
+	}
+	/** Shapes used as panels, lines and frames, which seldom mean anything themselves. */
+	var PLAIN_SHAPE = /^(rect|line|ellipse|round\w*Rect|snip\w*Rect|\w*Connector\d*|\w*(Bracket|Brace)|frame|actionButton\w*)$/;
+	/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
+	function mayCarryMeaning(shape) {
+		if (shape.kind !== "sp" || shape.placeholder || !shape.cNvPr || shape.cNvPr.getAttribute("descr")?.trim() || isDecorative(shape.cNvPr)) return false;
+		if (shapeText(shape.el).trim()) return false;
+		const spPr = kid(shape.el, NS.p, "spPr");
+		const preset = spPr ? kid(spPr, NS.a, "prstGeom") : null;
+		if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute("prst") ?? "") : !kid(spPr, NS.a, "custGeom"))) return false;
+		for (let up = shape.el.parentNode; up?.localName === "grpSp"; up = up.parentNode) {
+			const group = shapeInfo(up).cNvPr;
+			if (group && (group.getAttribute("descr")?.trim() || isDecorative(group))) return false;
+		}
+		return true;
+	}
+	function checkAltText(ctx) {
+		for (const slide of ctx.slides()) {
+			const found = slideImages(ctx, slide).filter((i) => i.info.needsAltText);
+			const missing = found.map((i) => i.info);
+			const notes = altTextNotes(slide, listImages(ctx, slide));
+			if (!missing.length) {
+				if (notes.length) ctx.report("alt-text", slide.number, {
+					count: notes.length,
+					severity: "review",
+					canFix: false,
+					detail: notes.join(" ")
+				});
+				continue;
+			}
+			const commentOnly = !!ctx.options.suggestAsComments;
+			const usable = (d) => !!d && (!commentOnly || d.reviewed);
+			const decisions = missing.map((i) => {
+				const d = ctx.options.altText?.[i.key];
+				return usable(d) ? d : void 0;
+			});
+			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
+			const allReviewed = decisions.every((d) => d?.reviewed);
+			const fix = ctx.report("alt-text", slide.number, {
+				count: missing.length,
+				severity: "fail",
+				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
+				canFix: answered.length > 0,
+				changes: answered.length,
+				reviewed: allReviewed && answered.length === missing.length
+			});
+			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
+				const unchecked = missing.filter((i) => {
+					const d = ctx.options.altText?.[i.key];
+					return d && !d.reviewed && !d.decorative && d.text.trim();
+				});
+				for (const image of unchecked) {
+					const text = ctx.options.altText[image.key].text.trim();
+					addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+				}
+				if (unchecked.length) ctx.pkg.touch(slide.path);
+			}
+			if (!fix) continue;
+			for (const { info: image, shape } of found) {
+				const decision = decisions[missing.indexOf(image)];
+				if (!decision || !shape.cNvPr) continue;
+				if (decision.decorative) {
+					shape.cNvPr.setAttribute("descr", "");
+					setDecorative(shape.cNvPr, true);
+				} else if (decision.text.trim()) {
+					shape.cNvPr.setAttribute("descr", decision.text.trim());
+					setDecorative(shape.cNvPr, false);
+				}
+			}
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	var VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn more|this|go|website|web site)$/i;
+	function checkLinkText(ctx) {
+		const destinations = /* @__PURE__ */ new Map();
+		for (const slide of ctx.slides()) {
+			const vague = [];
+			const shared = [];
+			for (const link of desc(slide.doc, NS.a, "hlinkClick")) {
+				const rPr = link.parentNode;
+				if (rPr.localName !== "rPr") continue;
+				const text = (kid(rPr.parentNode, NS.a, "t")?.textContent ?? "").trim();
+				if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+				else if (ctx.settings.wcagLevel === "AAA" && text) {
+					const rid = link.getAttributeNS(NS.r, "id");
+					const target = slide.rels.find((r) => r.id === rid)?.target ?? link.getAttribute("action") ?? "";
+					const places = destinations.get(normalise(text)) ?? /* @__PURE__ */ new Set();
+					destinations.set(normalise(text), places.add(target));
+					if (places.size > 1 && [...places][0] !== target) shared.push(text);
+				}
+			}
+			if (shared.length) ctx.report("link-text", slide.number, {
+				count: shared.length,
+				severity: "fail",
+				canFix: false,
+				detail: `Links with the same words as an earlier link that goes somewhere else: ${[...new Set(shared)].slice(0, 3).map((t) => `“${t.slice(0, 40)}”`).join(", ")}.`
+			});
+			if (!vague.length) continue;
+			ctx.report("link-text", slide.number, {
+				count: vague.length,
+				severity: "fail",
+				canFix: false,
+				detail: `Links that do not say where they go: ${vague.slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40)}…` : t}”`).join(", ")}.`
+			});
+		}
+	}
+	function checkCharts(ctx) {
+		for (const slide of ctx.slides()) {
+			let unlabelled = 0;
+			for (const shape of shapes(slide.doc)) {
+				if (graphicKind(shape.el) !== "chart") continue;
+				const part = chartPart(slide, shape.el);
+				const doc = part ? ctx.pkg.xml(part) : null;
+				if (!doc) continue;
+				if (![
+					"showVal",
+					"showCatName",
+					"showPercent",
+					"showSerName"
+				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled++;
+			}
+			if (!unlabelled) continue;
+			ctx.report("colour-only", slide.number, {
+				count: unlabelled,
+				severity: "review",
+				canFix: false,
+				detail: `${plural(unlabelled, "chart")} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`
+			});
+		}
+	}
+	function checkMedia(ctx) {
+		for (const slide of ctx.slides()) {
+			const images = listImages(ctx, slide);
+			const videos = images.filter((i) => i.kind === "video");
+			if (videos.length) ctx.report("captions", slide.number, {
+				count: videos.length,
+				severity: "review",
+				canFix: false,
+				detail: `${plural(videos.length, "video")}. Check that each has captions.`
+			});
+			const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
+			if (gifs.length || videos.length) {
+				const parts = [gifs.length ? plural(gifs.length, "animated GIF") : "", videos.length ? plural(videos.length, "video") : ""].filter(Boolean);
+				ctx.report("flashing", slide.number, {
+					count: gifs.length + videos.length,
+					severity: "review",
+					canFix: false,
+					detail: `${parts.join(" and ")}. Check that nothing flashes more than three times a second${ctx.settings.wcagLevel === "AAA" ? ", however small or faint the flash" : ""}.`
+				});
+			}
+		}
+	}
+	function isAnimatedGif(bytes) {
+		if (!bytes) return false;
+		let frames = 0;
+		for (let i = bytes.indexOf(33); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(33, i + 1)) if (bytes[i + 1] === 249 && bytes[i + 2] === 4) {
+			frames++;
+			if (frames > 1) return true;
+		}
+		return false;
+	}
+	/**
+	* Objects a reader has to take in: text boxes with text, filled shapes,
+	* pictures, charts, tables and groups (a group counts once). Titles, footers,
+	* slide numbers, lines and hidden shapes are not counted.
+	*/
+	function objectCount(slide) {
+		let count = 0;
+		for (const shape of shapes(slide.doc, { intoGroups: false })) {
+			if (shape.role === "title" || shape.role === "footer" || shape.kind === "cxnSp") continue;
+			if (shape.cNvPr?.getAttribute("hidden") === "1") continue;
+			if (shape.kind === "sp") {
+				const hasText = !!shapeText(shape.el).trim();
+				const fill = kid(kid(shape.el, NS.p, "spPr"), NS.a, "noFill") ? null : fillOf(kid(shape.el, NS.p, "spPr"), slide) ?? (path(shape.el, NS.p, "style", "fillRef") ? "themed" : null);
+				if (!hasText && (!fill || typeof fill === "object" && fill.kind === "none")) continue;
+			}
+			count++;
+		}
+		return count;
+	}
+	function checkBusySlides(ctx) {
+		const limit = ctx.settings.busySlideWords;
+		const objectLimit = ctx.settings.busySlideObjects;
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide)) continue;
+			let words = 0;
+			for (const shape of shapes(slide.doc)) {
+				if (shape.role === "title" || shape.role === "footer") continue;
+				if (shape.kind === "sp") words += wordCount(shapeText(shape.el));
+				if (shape.kind === "graphicFrame") words += wordCount(desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" "));
+			}
+			const objects = objectCount(slide);
+			if (words <= limit && objects <= objectLimit) continue;
+			const parts = [words > limit ? `${words} words, more than ${limit}` : "", objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ""].filter(Boolean);
+			ctx.report("busy-slides", slide.number, {
+				count: 1,
+				severity: "suggestion",
+				canFix: false,
+				detail: `${parts.join("; ")}. Consider splitting this slide.`
+			});
+		}
+	}
+	var NUMBER_SHAPE_NAME = ADDED_SLIDE_NUMBER;
+	/**
+	* True when the slide already shows a slide number: a slide-number
+	* placeholder, or a slide-number field typed into any text. (A number on the
+	* layout or master only shows when the slide has its own placeholder.)
+	*/
+	function showsSlideNumber(slide) {
+		if (shapes(slide.doc).some((s) => isAddedSlideNumber(s.name) || s.placeholder?.type === "sldNum")) return true;
+		return desc(slide.doc, NS.a, "fld").some((f) => f.getAttribute("type") === "slidenum");
+	}
+	function checkSlideNumbers(ctx) {
+		const reviewSlides = ctx.pkg.slides.filter(isReviewSlide).length;
+		const shift = ctx.overview ? 1 : 0;
+		const total = ctx.pkg.slides.length - reviewSlides + shift;
+		for (const slide of ctx.slides()) {
+			if (isReviewSlide(slide) || showsSlideNumber(slide)) continue;
+			const shown = slide.number - reviewSlides + shift;
+			if (!ctx.report("slide-numbers", slide.number, {
+				count: 1,
+				severity: "suggestion",
+				detail: `Adds “Slide ${shown} of ${total}”.`
+			})) continue;
+			const tree = spTree(slide.doc);
+			if (!tree) continue;
+			const bg = slideBackground(slide).fill;
+			const colour = bg.kind === "solid" ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
+			const inch = 914400;
+			const cx = Math.round(2.6 * inch);
+			const cy = Math.round(.5 * inch);
+			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
+			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
+			const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${ctx.enabled("dyslexia-font") ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : ""}</a:rPr>`;
+			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr}<a:t>Slide ${shown} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
+			const el = slide.doc.importNode(parseFragment(xml), true);
+			for (const props of desc(el, NS.a, "rPr")) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, "solidFill"));
+			tree.appendChild(el);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+	function checkNonTextContrast(ctx) {
+		for (const slide of ctx.slides()) {
+			const weak = [];
+			let lowest = 21;
+			for (const shape of shapes(slide.doc)) {
+				if (shape.kind !== "sp" && shape.kind !== "cxnSp") continue;
+				const spPr = kid(shape.el, NS.p, "spPr");
+				if (!spPr) continue;
+				const ln = kid(spPr, NS.a, "ln");
+				let lineColour = null;
+				const lineFill = ln ? fillOf(ln, slide) : void 0;
+				if (lineFill?.kind === "solid") lineColour = lineFill.rgb;
+				else if (!lineFill) {
+					const lnRef = path(shape.el, NS.p, "style", "lnRef");
+					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
+				}
+				if (!lineColour) continue;
+				const bg = fillBehind(shape, slide);
+				if (bg.kind !== "solid") continue;
+				const ownFill = fillOf(spPr, slide);
+				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
+				if (ownFill?.kind === "complex") continue;
+				if (!ownFill && shape.kind === "sp" && Number(path(shape.el, NS.p, "style", "fillRef")?.getAttribute("idx") ?? 0) > 0) continue;
+				const ratio = contrast(lineColour, bg.rgb);
+				if (ratio >= 3) continue;
+				lowest = Math.min(lowest, ratio);
+				weak.push({
+					spPr,
+					ln,
+					colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT
+				});
+			}
+			if (!weak.length) continue;
+			if (ctx.report("non-text-contrast", slide.number, {
+				count: weak.length,
+				severity: "fail",
+				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
+			})) {
+				for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
+				ctx.pkg.touch(slide.path);
+			}
+		}
+	}
+	var LN_ORDER = [
+		[
+			"noFill",
+			"solidFill",
+			"gradFill",
+			"pattFill"
+		],
+		["prstDash", "custDash"],
+		[
+			"round",
+			"bevel",
+			"miter"
+		],
+		"headEnd",
+		"tailEnd",
+		"extLst"
+	];
 	// engine/src/checks-neuro.ts
 	var commentDate = (ctx) => ctx.options.commentDate ?? "2026-01-01T00:00:00.000";
 	function checkBackgroundColour(ctx) {
@@ -14010,7 +14675,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		});
 		return out;
 	}
-	var overlaps = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
+	var overlaps$1 = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 	/**
 	* Everything the text box must not touch: every other object on the slide
 	* (text boxes, pictures, shapes, tables, groups, lines), except empty
@@ -14078,7 +14743,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const onSlide = grown.x >= 0 && grown.y >= 0 && grown.x + grown.cx <= slideWidth && grown.y + grown.cy <= slideHeight;
 				const obstacles = obstaclesFor(shape, slide);
 				const unknown = obstacles.some((o) => o === null);
-				const touches = obstacles.some((o) => o !== null && overlaps(grown, o));
+				const touches = obstacles.some((o) => o !== null && overlaps$1(grown, o));
 				if (!onSlide || unknown || touches) {
 					for (const { paragraph, parts } of changes) {
 						parts[0].parentNode.insertBefore(paragraph, parts[0]);
@@ -14178,6 +14843,250 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		}
 	}
+	// engine/src/checks-level.ts
+	var EMU_PER_POINT = 12700;
+	/** A CSS pixel is 1/96 inch. A slide grows and shrinks with the screen, so on slides this is an approximation. */
+	var EMU_PER_PIXEL = 9525;
+	function checkMediaAlternatives(ctx) {
+		const level = ctx.settings.wcagLevel;
+		for (const slide of ownSlides(ctx)) {
+			const videos = desc(slide.doc, NS.a, "videoFile").length;
+			const sounds = desc(slide.doc, NS.a, "audioFile").length;
+			if (!videos && !sounds) continue;
+			const asks = [sounds ? `${plural(sounds, "sound")}: check for a transcript${level === "AAA" ? ", and that any speech has little or no background sound" : ""}.` : "", videos ? `${plural(videos, "video")}: check for ${{
+				A: "a transcript or an audio description",
+				AA: "an audio description of what is only shown",
+				AAA: "a full text version, an audio description (with pauses long enough for it) and sign language"
+			}[level]}.` : ""].filter(Boolean);
+			ctx.report("media-alternatives", slide.number, {
+				count: videos + sounds,
+				severity: "review",
+				canFix: false,
+				detail: asks.join(" ")
+			});
+		}
+	}
+	/** Fewer words than this are likely to be a logo or a label. */
+	var PICTURE_WORDS = 5;
+	/** Uses the words the Mac read in each picture. Without them (no Vision), nothing is listed. */
+	function checkTextPictures(ctx) {
+		const read = ctx.options.pictureText;
+		if (!read) return;
+		for (const slide of ownSlides(ctx)) {
+			const found = listImages(ctx, slide).filter((i) => i.kind === "picture" && !i.decorative && i.mediaPath).map((i) => (read[i.mediaPath] ?? "").replace(/\s+/g, " ").trim()).filter((text) => wordCount(text) >= PICTURE_WORDS);
+			if (!found.length) continue;
+			const examples = found.slice(0, 2).map((t) => `“${t.length > 60 ? `${t.slice(0, 60).trimEnd()}…` : t}”`).join(", ");
+			ctx.report("text-pictures", slide.number, {
+				count: found.length,
+				severity: "review",
+				canFix: false,
+				detail: `${plural(found.length, "picture")} with words in ${found.length === 1 ? "it" : "them"}: ${examples}. Use real text on the slide unless the picture is needed as it is, such as a logo.`
+			});
+		}
+	}
+	var right = (b) => b.x + b.cx;
+	var bottom = (b) => b.y + b.cy;
+	var centre = (b) => ({
+		x: b.x + b.cx / 2,
+		y: b.y + b.cy / 2
+	});
+	var overlaps = (a, b) => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
+	/** AA allows a small target when a 24 pixel circle around its middle touches no other target, or the circle of another small one. */
+	function wellSpaced(target, others, least) {
+		const c = centre(target);
+		return others.every((o) => {
+			const toBox = Math.hypot(c.x - Math.min(Math.max(c.x, o.x), right(o)), c.y - Math.min(Math.max(c.y, o.y), bottom(o)));
+			const small = o.cx < least || o.cy < least;
+			const d = centre(o);
+			return toBox >= least / 2 && (!small || Math.hypot(c.x - d.x, c.y - d.y) >= least);
+		});
+	}
+	function checkTargetSize(ctx) {
+		const enhanced = ctx.settings.wcagLevel === "AAA";
+		const pixels = enhanced ? 44 : 24;
+		const least = pixels * EMU_PER_PIXEL;
+		const slideBox = {
+			x: 0,
+			y: 0,
+			cx: ctx.pkg.slideWidth,
+			cy: ctx.pkg.slideHeight
+		};
+		for (const slide of ownSlides(ctx)) {
+			const all = shapes(slide.doc).map((shape) => ({
+				shape,
+				box: drawnBox(shape, slide)
+			}));
+			const targets = all.filter((t) => !!t.box && !!kid(t.shape.cNvPr, NS.a, "hlinkClick"));
+			const small = targets.filter(({ shape, box }) => (box.cx < least || box.cy < least) && !/^ppaction:\/\/media/.test(kid(shape.cNvPr, NS.a, "hlinkClick").getAttribute("action") ?? "") && (enhanced || !wellSpaced(box, targets.filter((t) => t.shape !== shape).map((t) => t.box), least)));
+			if (!small.length) continue;
+			const placed = new Map(all.flatMap(({ shape, box }) => box ? [[shape, box]] : []));
+			const bigger = small.flatMap(({ shape }) => {
+				const box = shapeBox(shape, slide);
+				if (!box || !box.cx || !box.cy || shape.kind !== "sp" && shape.kind !== "pic") return [];
+				const scale = shape.kind === "pic" ? Math.max(1, least / box.cx, least / box.cy) : 1;
+				const cx = Math.max(least, box.cx * scale);
+				const cy = Math.max(least, box.cy * scale);
+				const grown = {
+					x: Math.min(Math.max(0, box.x - (cx - box.cx) / 2), slideBox.cx - cx),
+					y: Math.min(Math.max(0, box.y - (cy - box.cy) / 2), slideBox.cy - cy),
+					cx,
+					cy
+				};
+				if ([...placed].some(([other, b]) => other !== shape && overlaps(grown, b) && !overlaps(box, b))) return [];
+				placed.set(shape, grown);
+				return [{
+					shape,
+					grown
+				}];
+			});
+			const left = small.length - bigger.length;
+			if (!ctx.report("target-size", slide.number, {
+				count: small.length,
+				severity: "fail",
+				canFix: bigger.length > 0,
+				changes: bigger.length,
+				...left ? { reviewed: !!ctx.options.reviewed?.includes(`target-size:${slide.number}`) } : {},
+				detail: `${plural(small.length, "button or linked shape", "buttons or linked shapes")} smaller than ${pixels} by ${pixels} pixels at the slide’s own size.` + (left ? ` ${left === 1 ? "1 has" : `${left} have`} no room to grow or ${left === 1 ? "is" : "are"} in a group, so enlarge ${left === 1 ? "it" : "them"} yourself.` : "")
+			})) continue;
+			for (const { shape, grown } of bigger) setShapeBox(shape, grown);
+			ctx.pkg.touch(slide.path);
+		}
+	}
+	var CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
+	function checkLineLength(ctx) {
+		for (const slide of ownSlides(ctx)) {
+			let long = 0;
+			let close = 0;
+			for (const { body, shape } of textBodies(slide.doc)) {
+				const box = shape.kind === "sp" && shape.role !== "footer" ? shapeBox(shape, slide) : null;
+				if (!box) continue;
+				const bodyPr = kid(body, NS.a, "bodyPr");
+				const inset = (side) => Number(bodyPr?.getAttribute(side) ?? 91440);
+				const columns = Math.max(1, Number(bodyPr?.getAttribute("numCol") ?? 1));
+				const room = (box.cx - inset("lIns") - inset("rIns")) / columns;
+				let previous = null;
+				for (const el of kids(body, NS.a, "p")) {
+					const text = paragraphText(el);
+					const first = runs(el)[0];
+					if (!text.trim() || !first) {
+						previous = null;
+						continue;
+					}
+					const eastAsian = (text.match(CJK)?.length ?? 0) > text.length / 2;
+					const limit = eastAsian ? 40 : 80;
+					const size = (runStyle(first, el, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100 * EMU_PER_POINT;
+					const glyph = eastAsian ? 1 : averageGlyphWidth(runFont(first, el, shape, slide, ctx.presentation));
+					const indent = Number(inheritedParagraph(ctx, slide, shape, el, (p) => p.getAttribute("marL")) ?? 0);
+					const fits = bodyPr?.getAttribute("wrap") === "none" ? 1e400 : (room - indent) / (size * glyph);
+					const longest = Math.max(...text.split(/[\n\v]/).map((line) => line.trim().length));
+					if (Math.min(longest, fits) > limit) long++;
+					const block = inheritedParagraph(ctx, slide, shape, el, (p) => kid(p, NS.a, "buNone") ? "no" : [
+						"buChar",
+						"buAutoNum",
+						"buBlip"
+					].some((b) => kid(p, NS.a, b)) ? "yes" : null) !== "yes" && longest > fits;
+					if (block && previous?.block) {
+						const spacing = Number(inheritedParagraph(ctx, slide, shape, el, (p) => path(p, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null) ?? 1e5) / 1e5;
+						if (paragraphGap(ctx, slide, shape, previous.el, "spcAft") + paragraphGap(ctx, slide, shape, el, "spcBef") < .5 * spacing * 1.2 * size * .99) close++;
+					}
+					previous = {
+						el,
+						block
+					};
+				}
+			}
+			if (!long && !close) continue;
+			ctx.report("line-length", slide.number, {
+				count: long + close,
+				severity: "fail",
+				canFix: false,
+				detail: [long ? `${plural(long, "paragraph")} with lines longer than 80 characters (40 in Chinese, Japanese and Korean). Make the text box narrower or the text larger.` : "", close ? `${plural(close, "paragraph")} too close to the one before. Add space between paragraphs, at least half the line spacing.` : ""].filter(Boolean).join(" ")
+			});
+		}
+	}
+	var ROMAN = /^X{0,3}(?:IX|IV|V?I{0,3})$/;
+	var JOINING = /* @__PURE__ */ new Set([
+		"of",
+		"and",
+		"the",
+		"for",
+		"in",
+		"on",
+		"to",
+		"a",
+		"&"
+	]);
+	/** A phrase in the deck whose capitals spell the abbreviation, such as “World Health Organization” for WHO. */
+	function fullForm(abbreviation, text) {
+		const words = text.split(/\s+/);
+		for (let i = 0; i < words.length; i++) {
+			let letters = "";
+			for (let j = i; j < words.length && letters.length < abbreviation.length; j++) {
+				const word = words[j].replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+				if (letters && JOINING.has(word.toLowerCase())) continue;
+				if (!/^\p{Lu}\p{Ll}/u.test(word)) break;
+				letters += word[0];
+				if (letters === abbreviation) return words.slice(i, j + 1).join(" ").replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+				if (!abbreviation.startsWith(letters) || /[.,;:!?]$/.test(words[j])) break;
+			}
+		}
+		return null;
+	}
+	function checkAbbreviations(ctx) {
+		const seen = /* @__PURE__ */ new Set();
+		const slides = [...ownSlides(ctx)].map((slide) => ({
+			slide,
+			text: slideParagraphs$1(slide).filter((p) => /\p{Ll}/u.test(p))
+		}));
+		const deck = slides.flatMap((s) => s.text).join("\n");
+		const ordinary = new Set([...deck.matchAll(/(?<!\p{L})\p{L}?\p{Ll}+(?!\p{L})/gu)].map((m) => m[0].toUpperCase()));
+		for (const { slide, text } of slides) {
+			const found = [];
+			for (const [, word] of text.join("\n").matchAll(/(?<![\p{L}\p{N}./@_-])(\p{Lu}[\p{Lu}&]{0,4}\p{Lu})(?:s|’s|'s)?(?![\p{L}\p{N}_@]|\.\p{L})/gu)) {
+				if (seen.has(word) || word === "OK" || word.length > 2 && ordinary.has(word) || ROMAN.test(word)) continue;
+				seen.add(word);
+				if (new RegExp(`\\(${word}s?\\)|(?<!\\p{L})${word}s?\\s*(?:\\(\\p{L}+[\\s-]\\p{L}|stands for|means|[:=–—]\\s*\\p{Lu}\\p{Ll}+ \\p{L})`, "u").test(deck)) continue;
+				const full = fullForm(word, deck);
+				found.push(full ? `${word} (perhaps “${full}”)` : word);
+			}
+			if (!found.length) continue;
+			ctx.report("abbreviations", slide.number, {
+				count: found.length,
+				severity: "review",
+				canFix: false,
+				detail: `Not explained: ${found.slice(0, 6).join(", ")}${found.length > 6 ? ` and ${found.length - 6} more` : ""}. Write the full form the first time, with the abbreviation in brackets.`
+			});
+		}
+	}
+	/** Too few words give a meaningless score. */
+	var READING_WORDS = 30;
+	/** Lower secondary education ends after nine years of school (WCAG 3.1.5). */
+	var READING_YEARS = 9;
+	function syllables(word) {
+		const w = word.toLowerCase().replace(/[^a-z]/g, "").replace(/(?:[^laeiouy]es|[^aeiouytd]ed|[^laeiouy]e)$/, (end) => end[0]);
+		return Math.max(1, w.match(/[aeiouy]+/g)?.length ?? 1);
+	}
+	/** Flesch–Kincaid grade level (Kincaid et al., 1975), in years of schooling. Null when there is too little text. */
+	function readingYears(paragraphs) {
+		const lines = paragraphs.flatMap(sentences).map((s) => s.split(/\s+/).filter((w, i) => /\p{L}/u.test(w) && !/:\/\/|^www\.|@/.test(w) && (i === 0 || !/^[^\p{L}]*\p{Lu}/u.test(w)))).filter((words) => words.length > 0);
+		const words = lines.flat();
+		if (words.length < READING_WORDS) return null;
+		return .39 * (words.length / lines.length) + 11.8 * (words.reduce((n, w) => n + syllables(w), 0) / words.length) - 15.59;
+	}
+	function checkReadingLevel(ctx) {
+		const languages = slideLanguages(ctx);
+		for (const slide of ownSlides(ctx)) {
+			if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || "")) continue;
+			const years = readingYears(slideParagraphs$1(slide));
+			if (years === null || years <= READING_YEARS) continue;
+			ctx.report("reading-level", slide.number, {
+				count: 1,
+				severity: "review",
+				canFix: false,
+				detail: `Needs about ${Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.`
+			});
+		}
+	}
 	// engine/src/index.ts
 	var VERSION = "0.1.0";
 	/**
@@ -14209,23 +15118,31 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		checkLinkText,
 		checkCharts,
 		checkMedia,
+		checkMediaAlternatives,
+		checkTextPictures,
+		checkTargetSize,
 		checkBusySlides,
 		checkLongSentences,
+		checkAbbreviations,
+		checkReadingLevel,
 		checkFigurativeLanguage,
 		checkRewardSymbols,
 		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,
+		checkPanelColour,
 		checkTextContrast,
-		checkNonTextContrast
+		checkNonTextContrast,
+		checkLineLength
 	];
-	function summarise(items) {
-		const wcag = items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.standard === "wcag");
+	function summarise(ctx) {
+		const { items, checks } = ctx;
+		const wcag = items.filter((i) => checks.get(i.checkId)?.standard === "wcag");
 		return {
 			wcagFail: new Set(wcag.filter((i) => i.severity === "fail").map((i) => i.checkId)).size,
 			wcagReview: new Set(wcag.filter((i) => i.severity === "review").map((i) => i.checkId)).size,
 			neurodivergent: new Set(items.filter((i) => !wcag.includes(i)).map((i) => i.checkId)).size,
-			autoFixable: new Set(items.filter((i) => CHECKS.find((c) => c.id === i.checkId)?.behaviour === "auto").map((i) => i.checkId)).size,
+			autoFixable: new Set(items.filter((i) => checks.get(i.checkId)?.behaviour === "auto").map((i) => i.checkId)).size,
 			slidesWithIssues: new Set(items.filter((i) => i.slide > 0).map((i) => i.slide)).size
 		};
 	}
@@ -14264,7 +15181,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			images,
 			titles,
 			slides,
-			summary: summarise(ctx.items)
+			summary: summarise(ctx)
 		};
 	}
 	function apply(bytes, options = {}, names = {
@@ -14276,6 +15193,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const ctx = new Context(pkg, "apply", options);
 		ctx.steps = PIPELINE.length + 3;
 		rememberImageKeys(ctx);
+		for (const slide of pkg.slides) readingKeys(ctx, slide);
 		const before = snapshotText(ctx);
 		PIPELINE.forEach((step, index) => {
 			ctx.step = index + 1;
@@ -14286,8 +15204,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ctx.step = PIPELINE.length + 1;
 		const plans = [];
 		const commented = keepTextOnSlide(ctx, before, plans);
+		recheckContrast(ctx);
 		ctx.step = PIPELINE.length + 2;
 		convertParagraphsToBullets(ctx);
+		applyChosenOrder(ctx);
 		pkg.saveAsPresentation();
 		const { added, copies } = insertContinuations(pkg, plans, ENGINE_TEXT_LANGUAGE);
 		const addedBefore = (slide) => [...added].reduce((n, [s, count]) => n + (s < slide ? count : 0), 0);
@@ -14305,7 +15225,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const addedSlides = [...reviewAdded ? ["review"] : [], ...overviewAdded ? ["overview"] : []];
 		const output = pkg.save();
 		const items = ctx.items;
-		const reportHtml = buildReport({
+		const report = {
 			fileName: names.fileName,
 			outputName: names.outputName,
 			slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
@@ -14317,13 +15237,18 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			settings: ctx.settings,
 			date: names.date,
 			convertedFrom: names.convertedFrom
-		});
+		};
 		const altDecisions = Object.values(options.altText ?? {});
 		const titleDecisions = Object.values(options.titles ?? {});
 		return {
 			bytes: output,
 			items,
-			reportHtml,
+			reportHtml: buildReport(report),
+			reportCsv: buildCsv(report),
+			reading: pkg.slides.map((slide) => [slide, ...copies.filter((c) => c.source === slide).map((c) => ({
+				...slide,
+				doc: c.doc
+			}))].map((s) => readingList(ctx, s))),
 			slidesAddedAtStart,
 			commentedSlides: commented,
 			slideMap,
@@ -14333,7 +15258,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
 				titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
 				needsReview: items.filter((i) => i.status === "needs-review" || i.status === "flag").length,
-				turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
+				turnedOff: [...ctx.checks.values()].filter((c) => !ctx.enabled(c.id)).length,
 				slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size
 			}
 		};
@@ -14373,7 +15298,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		version: VERSION,
 		catalogue() {
 			return wrap(() => ({
-				checks: CHECKS,
+				checks: checksAt(DEFAULT_SETTINGS.wcagLevel),
+				levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])),
 				groups: GROUPS,
 				sources: SOURCES,
 				settings: DEFAULT_SETTINGS,
@@ -14390,6 +15316,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					fileBase64: encodeBase64(result.bytes),
 					items: result.items,
 					reportHtml: result.reportHtml,
+					reportCsv: result.reportCsv,
+					reading: result.reading,
 					counts: result.counts,
 					slidesAddedAtStart: result.slidesAddedAtStart,
 					commentedSlides: result.commentedSlides,
