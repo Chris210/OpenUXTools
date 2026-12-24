@@ -111,6 +111,17 @@ struct EngineSettings: Codable, Equatable {
         backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
     }
 
+    /// The same settings, with each number inside the range its control
+    /// allows. A profile file can hold anything.
+    var withinLimits: EngineSettings {
+        var value = self
+        value.minimumPointSize = min(max(minimumPointSize, 18), 40)
+        value.busySlideWords = min(max(busySlideWords, 20), 150)
+        value.busySlideObjects = min(max(busySlideObjects, 3), 20)
+        value.longSentenceWords = min(max(longSentenceWords, 12), 40)
+        return value
+    }
+
     static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, busySlideObjects: 6, longSentenceWords: 20)
 }
 
@@ -305,6 +316,11 @@ actor Engine {
     private var context: JSContext?
     private var bridge: JSValue?
 
+    /// What JavaScript last threw outside the engine's own error handling,
+    /// such as running out of memory.
+    private final class Thrown { var message: String? }
+    private let thrown = Thrown()
+
     private func load() throws -> JSValue {
         if let bridge { return bridge }
         guard let url = Bundle.main.url(forResource: "engine", withExtension: "js"),
@@ -315,12 +331,11 @@ actor Engine {
         guard let context = JSContext() else {
             throw EngineError(code: "internal", message: "JavaScriptCore could not start.")
         }
-        var loadError: String?
-        context.exceptionHandler = { _, exception in
-            loadError = exception?.toString()
+        context.exceptionHandler = { [thrown] _, exception in
+            thrown.message = exception?.toString()
         }
         _ = context.evaluateScript(source, withSourceURL: url)
-        if let loadError { throw EngineError(code: "internal", message: "The engine failed to load: \(loadError)") }
+        if let loadError = thrown.message { throw EngineError(code: "internal", message: "The engine failed to load: \(loadError)") }
         guard let bridge = context.objectForKeyedSubscript("AccessibleSlidesEngine")?.objectForKeyedSubscript("bridge"),
               !bridge.isUndefined
         else {
@@ -339,7 +354,12 @@ actor Engine {
 
     private func call<T: Decodable>(_ method: String, _ arguments: [Any], as type: T.Type) throws -> T {
         let bridge = try load()
-        guard let output = bridge.invokeMethod(method, withArguments: arguments)?.toString(),
+        thrown.message = nil
+        let returned = bridge.invokeMethod(method, withArguments: arguments)
+        // Without this the text "undefined" would be read as the answer, and
+        // the person told that the data is not in the correct format.
+        if let message = thrown.message { throw EngineError(code: "internal", message: "The engine failed: \(message)") }
+        guard let output = returned?.toString(),
               let data = output.data(using: .utf8)
         else {
             throw EngineError(code: "internal", message: "The engine returned nothing.")
@@ -386,7 +406,7 @@ actor Engine {
         var names = ["fileName": fileName, "outputName": outputName, "date": date]
         if let convertedFrom { names["convertedFrom"] = convertedFrom }
         var result = try call("apply", [engineText(file), try json(options), try json(names)], as: ApplyResult.self)
-        result.fileData = try restoringMedia(of: file, in: result.fileData)
+        result.fileData = DeckFile.movedToDisk(try restoringMedia(of: file, in: result.fileData))
         return result
     }
 
@@ -408,23 +428,28 @@ actor Engine {
         return try restoringMedia(of: file, in: data)
     }
 
-    /// Image bytes by package path, for alt text suggestions and thumbnails.
-    func media(_ file: Data, paths: [String]) throws -> [String: Data] {
-        var found: [String: Data] = [:]
-        var rest = Set(paths)
+    /// The deck's pictures by package path, for alt text suggestions and thumbnails.
+    func pictures(_ file: Data, paths: [String]) -> DeckPictures {
         let deck = DeckPackage(file)
         // PowerPoint stores pictures without compressing them again, so
-        // nearly all are read straight from the file.
-        for path in rest {
-            if let data = deck?.storedPart(path) {
-                found[path] = data
-                rest.remove(path)
-            }
-        }
-        guard !rest.isEmpty else { return found }
-        let copy = deck?.engineCopy(keeping: rest) ?? file
-        let encoded = try call("media", [copy.base64EncodedString(), try json(Array(rest))], as: [String: String].self)
-        for (path, text) in encoded { found[path] = Data(base64Encoded: text) }
-        return found
+        // nearly all are read straight from the file, one at a time, when
+        // they are asked for. The engine unpacks the rest now.
+        let packed = Set(paths).filter { deck?.isStored($0) != true }
+        guard !packed.isEmpty else { return DeckPictures(deck: deck, unpacked: [:]) }
+        let copy = deck?.engineCopy(keeping: packed) ?? file
+        let encoded = (try? call("media", [copy.base64EncodedString(), try json(Array(packed))], as: [String: String].self)) ?? [:]
+        return DeckPictures(deck: deck, unpacked: encoded.compactMapValues { Data(base64Encoded: $0) })
+    }
+}
+
+/// The pictures of one deck. A photo-heavy lecture can hold hundreds of
+/// megabytes of them, so each is read only when it is needed.
+struct DeckPictures: Sendable {
+    fileprivate let deck: DeckPackage?
+    fileprivate let unpacked: [String: Data]
+
+    func data(_ path: String?) -> Data? {
+        guard let path else { return nil }
+        return unpacked[path] ?? deck?.storedPart(path)
     }
 }

@@ -38,6 +38,8 @@ struct AutomaticScreens: View {
 
 private struct AutomaticUploadView: View {
     @Environment(AppModel.self) private var model
+    /// Read so that the words below change with Settings › Automatic.
+    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
@@ -47,7 +49,7 @@ private struct AutomaticUploadView: View {
             )
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
-            Callout(text: AutomaticChoices.leavesSuggestionsAsComments
+            Callout(text: unchecked == "comments"
                     ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
                     : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
@@ -121,6 +123,8 @@ private struct AutomaticReadyView: View {
     }
 
     @State private var fixing = false
+    /// Read so that the warning changes with Settings › Automatic.
+    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
     private var autoAltCount: Int { model.altText.values.filter { !$0.reviewed && !$0.text.isEmpty }.count }
     private var autoTitleCount: Int { model.titles.values.filter { !$0.reviewed }.count }
     /// Images that still have no alt text, because no suggestion could be made on this Mac.
@@ -161,7 +165,7 @@ private struct AutomaticReadyView: View {
         if otherReviewCount > 0 { sentences.append(String(localized: "Other items to check: \(otherReviewCount).")) }
         if suggestionCount > 0 {
             // Says what Settings › Automatic chose to do with them.
-            sentences.append(AutomaticChoices.leavesSuggestionsAsComments
+            sentences.append(unchecked == "comments"
                 ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
                 : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
         } else {
@@ -278,12 +282,18 @@ private struct AutomaticFixSheet: View {
                         guard var value = alt[image.key] else { continue }
                         value.text = value.text.trimmingCharacters(in: .whitespacesAndNewlines)
                         if value.decorative { value.text = "" }
-                        if value.decorative || !value.text.isEmpty {
-                            model.altText[image.key] = value
-                        }
+                        // Emptied on purpose: the suggestion was wrong, so it
+                        // must not be saved. The image counts as missing alt text.
+                        model.altText[image.key] = value.decorative || !value.text.isEmpty ? value : nil
                     }
-                    for (key, value) in titles where !value.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        model.titles[key] = value
+                    for (key, value) in titles {
+                        if value.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            // Every slide needs a title, so the app's own one returns.
+                            let own = model.analysis?.titles.first { String($0.slide) == key }?.suggestion ?? ""
+                            model.titles[key] = TitleDecision(text: own, reviewed: false)
+                        } else {
+                            model.titles[key] = value
+                        }
                     }
                     dismiss()
                     Task { await model.buildPreview() }

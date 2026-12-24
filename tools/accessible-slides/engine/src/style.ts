@@ -5,9 +5,9 @@
 // functions return null, and the checks leave that text alone rather than
 // guess.
 
-import { NS, FILL, kid, kids, parseXml, path } from './xml.ts';
+import { NS, FILL, firstDesc, kid, kids, parseXml, path } from './xml.ts';
 import type { Document, Element } from './xml.ts';
-import { findPlaceholder } from './pptx.ts';
+import { findMasterPlaceholder, findPlaceholder } from './pptx.ts';
 import { whatIsBehind } from './geometry.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 
@@ -34,6 +34,11 @@ export function rgbToHex([r, g, b]: RGB): string {
 function channel(v: number): number {
   const s = v / 255;
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
+function fromLinear(v: number): number {
+  return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
 }
 
 export function luminance([r, g, b]: RGB): number {
@@ -99,11 +104,19 @@ function applyModifiers(rgb: RGB, colourEl: Element): RGB {
         out = hslToRgb([h, s, Math.min(1, Math.max(0, l + val))]);
         break;
       }
+      case 'satMod': {
+        const [h, s, l] = rgbToHsl(out);
+        out = hslToRgb([h, Math.min(1, s * val), l]);
+        break;
+      }
+      // Mixed with black or white in linear light, as PowerPoint does: 50%
+      // shade of Office blue (#4472C4) is #2F528F, and 75% tint of black is
+      // #898989.
       case 'shade':
-        out = out.map((c) => c * val) as RGB;
+        out = out.map((c) => fromLinear(channel(c) * val)) as RGB;
         break;
       case 'tint':
-        out = out.map((c) => c + (255 - c) * (1 - val)) as RGB;
+        out = out.map((c) => fromLinear(channel(c) * val + (1 - val))) as RGB;
         break;
       default:
         break; // alpha and others do not change the hue we test
@@ -128,13 +141,13 @@ function colourMap(slide: Slide): Record<string, string> {
   };
   apply(masterMap);
   for (const doc of [slide.layout, slide.doc]) {
-    apply(path(doc?.documentElement, NS.p, 'clrMapOvr')?.getElementsByTagNameNS(NS.a, 'overrideClrMapping').item(0) ?? null);
+    apply(firstDesc(path(doc?.documentElement, NS.p, 'clrMapOvr'), NS.a, 'overrideClrMapping'));
   }
   return map;
 }
 
 function themeColour(slide: Slide, name: string): RGB | null {
-  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, 'clrScheme').item(0);
+  const scheme = firstDesc(slide.theme, NS.a, 'clrScheme');
   if (!scheme) return null;
   const mapped = colourMap(slide)[name] ?? name;
   const el = kid(scheme, NS.a, mapped);
@@ -223,7 +236,7 @@ function backgroundOf(doc: Document | null, slide: Slide): Fill | undefined {
   if (bgRef) {
     const idx = Number(bgRef.getAttribute('idx') ?? 0);
     const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
-    const list = slide.theme?.getElementsByTagNameNS(NS.a, 'bgFillStyleLst').item(0);
+    const list = firstDesc(slide.theme, NS.a, 'bgFillStyleLst');
     const style = list && idx > 1000 ? kids(list, NS.a)[idx - 1001] : null;
     if (style?.localName === 'solidFill') {
       const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
@@ -248,10 +261,21 @@ export function slideBackground(slide: Slide): { fill: Fill; source: 'slide' | '
   return { fill: lt1 ? { kind: 'solid', rgb: lt1 } : { kind: 'solid', rgb: [255, 255, 255] }, source: 'default' };
 }
 
+/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
+function groupFill(el: Element, slide: Slide): Fill | undefined {
+  for (let node = el.parentNode as Element | null; node; node = node.parentNode as Element | null) {
+    if (node.localName !== 'grpSp') continue;
+    const props = kid(node, NS.p, 'grpSpPr');
+    if (!kid(props, NS.a, 'grpFill')) return fillOf(props, slide);
+  }
+  return undefined;
+}
+
 /** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
 function ownFill(el: Element, slide: Slide): Fill | undefined {
   const own = fillOf(kid(el, NS.p, 'spPr'), slide);
   if (own) return own;
+  if (kid(kid(el, NS.p, 'spPr'), NS.a, 'grpFill')) return groupFill(el, slide);
   const fillRef = path(el, NS.p, 'style', 'fillRef');
   if (fillRef && Number(fillRef.getAttribute('idx') ?? 0) > 0) {
     const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
@@ -274,11 +298,16 @@ export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
     const onLayout = findPlaceholder(slide.layout, shape.placeholder);
     own = onLayout ? ownFill(onLayout.el, slide) : undefined;
     if (!own) {
-      const onMaster = findPlaceholder(slide.master, shape.placeholder);
+      const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
       own = onMaster ? ownFill(onMaster.el, slide) : undefined;
     }
   }
   if (own && own.kind !== 'none') return own;
+  return fillBehind(shape, slide);
+}
+
+/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
+export function fillBehind(shape: ShapeInfo, slide: Slide): Fill {
   const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? 'none');
   if (behind?.kind === 'complex') return { kind: 'complex', type: 'behind' };
   if (behind?.kind === 'solid') return ownFill(behind.el, slide)!;
@@ -287,7 +316,7 @@ export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
 
 /** The shape itself and the layout and master placeholders it takes its look from. */
 function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
-  const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder!)?.el) : [];
+  const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
   return [shape.el, ...inherited].filter((el): el is Element => !!el);
 }
 
@@ -347,8 +376,7 @@ export function levelChain(shape: ShapeInfo, slide: Slide, presentation: Documen
   const chain: { el: Element | null; origin: Origin }[] = [];
   chain.push({ el: levelStyle(listStyle(shape.el), level), origin: 'shape' });
   if (shape.placeholder) {
-    for (const [doc, origin] of [[slide.layout, 'layout'], [slide.master, 'master']] as const) {
-      const ph = findPlaceholder(doc, shape.placeholder);
+    for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), 'layout'], [findMasterPlaceholder(slide.master, shape.placeholder), 'master']] as const) {
       chain.push({ el: levelStyle(ph ? listStyle(ph.el) : null, level), origin });
     }
     const styles = path(slide.master?.documentElement, NS.p, 'txStyles');
@@ -442,6 +470,6 @@ export function runFont(run: Element, paragraph: Element, shape: ShapeInfo, slid
   }
   if (face && !face.startsWith('+')) return face;
   const heading = face ? face.startsWith('+mj') : shape.role === 'title';
-  const scheme = slide.theme?.getElementsByTagNameNS(NS.a, heading ? 'majorFont' : 'minorFont').item(0);
+  const scheme = firstDesc(slide.theme, NS.a, heading ? 'majorFont' : 'minorFont');
   return kid(scheme, NS.a, 'latin')?.getAttribute('typeface') || null;
 }

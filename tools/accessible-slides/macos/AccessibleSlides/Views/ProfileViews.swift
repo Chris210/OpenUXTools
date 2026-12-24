@@ -74,26 +74,26 @@ struct SavedProfilesSection: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        @Bindable var model = model
         Section("Saved fix profiles") {
             if model.savedProfiles.isEmpty {
                 Text("No saved profiles yet. To save one, set the switches on the Choose fixes step, then choose Save as Profile…")
                     .noteStyle()
             }
-            ForEach($model.savedProfiles) { $profile in
+            ForEach(model.savedProfiles) { saved in
+                let profile = model.savedProfile(saved)
                 DisclosureGroup {
-                    TextField("Name", text: $profile.name)
+                    TextField("Name", text: profile.name)
                     if let catalogue = model.catalogue {
                         ForEach(catalogue.checks, id: \.id) { check in
                             Toggle(check.displayTitle, isOn: Binding(
-                                get: { profile.enabled[check.id] ?? check.defaultOn },
-                                set: { profile.enabled[check.id] = $0 }
+                                get: { profile.wrappedValue.enabled[check.id] ?? check.defaultOn },
+                                set: { profile.wrappedValue.enabled[check.id] = $0 }
                             ))
                         }
                     }
-                    RemoveProfileButton(profile: profile)
+                    RemoveProfileButton(profile: saved)
                 } label: {
-                    Text(profile.name)
+                    Text(saved.name)
                 }
             }
         }

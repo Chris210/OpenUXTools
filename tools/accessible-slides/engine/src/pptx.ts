@@ -3,10 +3,9 @@
 // Only parts that a fix changes are re-serialised; everything else is copied
 // byte for byte, so untouched content cannot be damaged.
 
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import type { Zippable } from 'fflate';
-import { NS, desc, kid, kids, parseXml, path, serializeXml } from './xml.ts';
+import { NS, desc, kid, kids, parseXml, parseXmlBytes, path, textOf, xmlBytes } from './xml.ts';
 import type { Document, Element } from './xml.ts';
+import { Zip } from './zip.ts';
 
 export interface Relationship {
   id: string;
@@ -42,10 +41,11 @@ const MAIN_TYPE = 'application/vnd.openxmlformats-officedocument.presentationml.
 const STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
 
 export class Package {
-  private readonly files: Record<string, Uint8Array>;
-  private readonly order: string[];
+  private readonly files: Zip;
   private readonly docs = new Map<string, Document>();
   private readonly dirty = new Set<string>();
+  /** Relationships read so far, by the path of their own part. */
+  private readonly links = new Map<string, Relationship[]>();
   readonly slides: Slide[] = [];
   readonly slideWidth: number;
   readonly slideHeight: number;
@@ -55,12 +55,11 @@ export class Package {
       throw new OpenError('This file is password-protected or in the old .ppt format.', 'encrypted');
     }
     try {
-      this.files = unzipSync(bytes);
+      this.files = new Zip(bytes);
     } catch {
       throw new OpenError('This file is not a PowerPoint (.pptx) file.', 'not-zip');
     }
-    this.order = Object.keys(this.files);
-    if (!this.files['ppt/presentation.xml']) {
+    if (!this.files.has('ppt/presentation.xml')) {
       throw new OpenError('This file is not a PowerPoint (.pptx) presentation.', 'not-pptx');
     }
     try {
@@ -79,39 +78,37 @@ export class Package {
   }
 
   has(partPath: string): boolean {
-    return partPath in this.files;
+    return this.files.has(partPath);
   }
 
   bytes(partPath: string): Uint8Array | undefined {
-    return this.files[partPath];
+    return this.files.get(partPath);
   }
 
   partPaths(): string[] {
-    return [...this.order];
+    return this.files.names();
   }
 
   xml(partPath: string): Document | null {
     const cached = this.docs.get(partPath);
     if (cached) return cached;
-    const raw = this.files[partPath];
+    const raw = this.files.get(partPath);
     if (!raw) return null;
-    const doc = parseXml(strFromU8(raw));
+    const doc = parseXmlBytes(raw);
     this.docs.set(partPath, doc);
     return doc;
   }
 
   touch(partPath: string): void {
+    this.links.delete(partPath);
     this.dirty.add(partPath);
   }
 
   /** Adds a new XML part, or replaces one, to be written on save. */
   putXml(partPath: string, doc: Document): void {
-    if (!(partPath in this.files)) {
-      this.files[partPath] = new Uint8Array();
-      this.order.push(partPath);
-    }
+    if (!this.files.has(partPath)) this.files.set(partPath, new Uint8Array());
     this.docs.set(partPath, doc);
-    this.dirty.add(partPath);
+    this.touch(partPath);
   }
 
   /** Adds a relationship from one part to another and returns its id. */
@@ -153,9 +150,11 @@ export class Package {
     const slash = partPath.lastIndexOf('/');
     const dir = partPath.slice(0, slash);
     const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+    const known = this.links.get(relsPath);
+    if (known) return known;
     const doc = this.xml(relsPath);
     if (!doc?.documentElement) return [];
-    return kids(doc.documentElement, NS.rel, 'Relationship').map((rel) => {
+    const links = kids(doc.documentElement, NS.rel, 'Relationship').map((rel) => {
       const external = rel.getAttribute('TargetMode') === 'External';
       const target = rel.getAttribute('Target') ?? '';
       return {
@@ -165,6 +164,8 @@ export class Package {
         external,
       };
     });
+    this.links.set(relsPath, links);
+    return links;
   }
 
   private loadSlides(pres: Document): void {
@@ -176,7 +177,7 @@ export class Package {
       const rel = presRels.find((r) => r.id === rid);
       // A listed slide whose part is missing is skipped, as PowerPoint does,
       // so slide numbers count only the slides that are really there.
-      if (!rel || !this.files[rel.target]) return;
+      if (!rel || !this.files.has(rel.target)) return;
       const rels = this.rels(rel.target);
       const layoutPath = rels.find((r) => r.type.endsWith('/slideLayout'))?.target ?? null;
       const masterPath = layoutPath ? (this.rels(layoutPath).find((r) => r.type.endsWith('/slideMaster'))?.target ?? null) : null;
@@ -232,13 +233,11 @@ export class Package {
   }
 
   save(): Uint8Array {
-    const out: Zippable = {};
-    for (const name of this.order) {
-      const doc = this.dirty.has(name) ? this.docs.get(name) : undefined;
-      const data = doc ? strToU8(serializeXml(doc)) : this.files[name]!;
-      out[name] = [data, { level: STORE_EXTENSIONS.test(name) ? 0 : 6 }];
+    for (const name of this.dirty) {
+      const doc = this.docs.get(name);
+      if (doc) this.files.set(name, xmlBytes(doc));
     }
-    return zipSync(out);
+    return this.files.write((name) => STORE_EXTENSIONS.test(name));
   }
 }
 
@@ -270,6 +269,11 @@ export const ADDED_SLIDE_NUMBER = 'Slide number (EverySlide)';
 const OLD_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
 /** True for a slide number this app added, under its current or old name. */
 export const isAddedSlideNumber = (name: string | null | undefined): boolean => name === ADDED_SLIDE_NUMBER || name === OLD_SLIDE_NUMBER;
+
+/** What is added to the title of a slide that carries on from the one before. */
+export const continuedLabel = (page: number, total: number): string => (total > 2 ? ` (continued, ${page} of ${total})` : ' (continued)');
+/** True for a run holding only that label, which is English whatever the deck. */
+export const isContinuedLabel = (run: Element): boolean => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, 't')?.textContent ?? '');
 
 export type ShapeRole = 'title' | 'subtitle' | 'body' | 'footer' | 'other';
 
@@ -343,9 +347,22 @@ export function shapes(doc: Document, options: { intoGroups?: boolean } = {}): S
   return out;
 }
 
+/**
+ * The placeholders of a layout or master, kept once read: every run of text
+ * asks for them, and no check adds, removes or renames one on a template.
+ */
+const templatePlaceholders = new WeakMap<Document, ShapeInfo[]>();
+
+function placeholdersOf(template: Document): ShapeInfo[] {
+  let all = templatePlaceholders.get(template);
+  if (!all) templatePlaceholders.set(template, (all = shapes(template).filter((s) => s.placeholder)));
+  return all;
+}
+
+/** The layout's or master's own version of a slide's placeholder. */
 export function findPlaceholder(doc: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
   if (!doc) return null;
-  const all = shapes(doc).filter((s) => s.placeholder);
+  const all = placeholdersOf(doc);
   return (
     all.find((s) => s.placeholder!.idx === ph.idx && ph.idx !== '0') ??
     all.find((s) => s.placeholder!.type === ph.type) ??
@@ -355,6 +372,18 @@ export function findPlaceholder(doc: Document | null, ph: { type: string; idx: s
   );
 }
 
+/**
+ * The master placeholder that a slide or layout placeholder takes its look
+ * from. A master has one of each kind (title, body, date, footer, number) and
+ * its idx values mean nothing outside it: idx 2 is its date, but the second
+ * column on a Two Content slide. So the kind decides, never the idx.
+ */
+export function findMasterPlaceholder(master: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
+  if (!master) return null;
+  const type = ph.type === 'ctrTitle' ? 'title' : ['title', 'dt', 'ftr', 'sldNum', 'hdr'].includes(ph.type) ? ph.type : 'body';
+  return placeholdersOf(master).find((s) => s.placeholder!.type === type) ?? null;
+}
+
 export function paragraphs(txBody: Element): Element[] {
   return kids(txBody, NS.a, 'p');
 }
@@ -362,7 +391,7 @@ export function paragraphs(txBody: Element): Element[] {
 export function paragraphText(p: Element): string {
   let text = '';
   for (const child of kids(p, NS.a)) {
-    if (child.localName === 'r' || child.localName === 'fld') text += kid(child, NS.a, 't')?.textContent ?? '';
+    if (child.localName === 'r' || child.localName === 'fld') text += textOf(kid(child, NS.a, 't'));
     else if (child.localName === 'br') text += '\n';
   }
   return text;
@@ -406,4 +435,12 @@ export function maxShapeId(doc: Document): number {
   let max = 0;
   for (const el of desc(doc, NS.p, 'cNvPr')) max = Math.max(max, Number(el.getAttribute('id') ?? 0));
   return max;
+}
+
+/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+export function nextSlideId(list: Element): number {
+  const used = new Set(kids(list, NS.p, 'sldId').map((el) => Number(el.getAttribute('id') ?? 0)));
+  let id = Math.max(255, ...used) + 1;
+  if (id >= 2147483648) for (id = 256; used.has(id); ) id++;
+  return id;
 }

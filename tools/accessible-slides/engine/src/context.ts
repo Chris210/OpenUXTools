@@ -4,6 +4,7 @@
 import { CHECK_BY_ID, DEFAULT_SETTINGS } from './catalogue.ts';
 import type { CheckId, Settings } from './catalogue.ts';
 import type { Package } from './pptx.ts';
+import { plainText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
 export interface AltTextDecision {
@@ -62,7 +63,10 @@ export interface Item {
   id: string; // checkId:slide (slide 0 = whole deck)
   checkId: CheckId;
   slide: number;
+  /** How many things were found. */
   count: number;
+  /** How many of them were changed in the copy; the rest are listed for the person. */
+  changed: number;
   severity: Severity;
   detail: string;
   status: ItemStatus;
@@ -91,6 +95,7 @@ export class Context {
   readonly items: Item[] = [];
   /** Entries for the overview slide, set when one will be added at the end of the run. */
   overview: string[] | null = null;
+  readonly options: RunOptions;
   readonly settings: Settings;
   readonly presentation: Document | null;
   /**
@@ -104,8 +109,14 @@ export class Context {
   constructor(
     readonly pkg: Package,
     readonly mode: 'analyse' | 'apply',
-    readonly options: RunOptions,
+    options: RunOptions,
   ) {
+    // Words from outside the deck, made safe to write into it.
+    this.options = {
+      ...options,
+      ...(options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '') }])) } : {}),
+      ...(options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '').replace(/\s+/g, ' ') }])) } : {}),
+    };
     this.settings = { ...DEFAULT_SETTINGS, ...(options.settings ?? {}) };
     this.presentation = pkg.xml('ppt/presentation.xml');
   }
@@ -117,12 +128,13 @@ export class Context {
   /**
    * Records a finding and says whether the caller should change the file.
    * `reviewed` overrides the default review state for checks whose changes
-   * need a person to confirm them.
+   * need a person to confirm them. `changes` is how many of the things found
+   * the caller will change, when that is not all of them.
    */
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; suggestion?: string; reviewed?: boolean },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean },
   ): boolean {
     const id = `${checkId}:${slide}`;
     const behaviour = CHECK_BY_ID[checkId].behaviour;
@@ -142,16 +154,22 @@ export class Context {
       const reviewed = finding.reviewed ?? (behaviour !== 'review' || !!this.options.reviewed?.includes(id));
       status = reviewed ? 'fixed' : 'needs-review';
     }
+    const changed = fix ? finding.changes ?? finding.count : 0;
     const existing = this.items.find((i) => i.id === id);
     if (existing) {
+      // A second finding for the same place, such as another slide master:
+      // the entry says both, and counts as changed if either was.
       existing.count += finding.count;
-      existing.detail = finding.detail;
+      existing.changed += changed;
+      if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
+      if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
     } else {
       this.items.push({
         id,
         checkId,
         slide,
         count: finding.count,
+        changed,
         severity: finding.severity,
         detail: finding.detail,
         status,

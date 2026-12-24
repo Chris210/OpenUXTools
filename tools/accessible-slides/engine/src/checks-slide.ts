@@ -5,14 +5,14 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
+import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import type { AltTextDecision } from './context.ts';
-import { shapeBox } from './geometry.ts';
+import { drawnBox } from './geometry.ts';
 import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import { addSlideComment, isAddedSlide, isReviewSlide } from './review-notes.ts';
 
@@ -71,7 +71,7 @@ export function checkMotion(ctx: Context): void {
     const keepAnimations = animations > 0 && playsMedia;
     const parts = [transitions.length ? 'a slide transition' : '', animations ? plural(animations, 'animation effect') : ''].filter(Boolean);
     const detail = `Has ${parts.join(' and ')}.` + (keepAnimations ? ' The animations also play a video or sound on this slide, so they are not removed automatically; remove them in PowerPoint (Animations > None) and check that the media still plays.' : '');
-    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), detail })) {
+    if (ctx.report('reduce-motion', slide.number, { count: transitions.length + animations, severity: 'suggestion', canFix: transitions.length > 0 || (animations > 0 && !keepAnimations), changes: transitions.length + (keepAnimations ? 0 : animations), detail })) {
       for (const t of transitions) remove(t);
       if (animations && timing && !keepAnimations) remove(timing);
       ctx.pkg.touch(slide.path);
@@ -183,21 +183,26 @@ export function suggestTitle(slide: Slide): string {
 const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 /** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-export function mainLanguage(ctx: Context, slide: Slide): string {
-  const commonest = (docs: Slide[]) => {
-    const counts = new Map<string, number>();
-    for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-      if (isAddedSlideNumber(shape.name)) continue; // English whatever the deck
-      for (const rPr of desc(shape.el, NS.a, 'rPr')) {
-        const lang = rPr.getAttribute('lang');
-        if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
-      }
-    }
-    return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
-  };
+export function mainLanguage(ctx: Context, slide: Slide, rest = () => deckLanguage(ctx)): string {
+  return commonestLanguage([slide]) || rest();
+}
+
+function deckLanguage(ctx: Context): string {
   const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, 'defaultTextStyle') : null;
-  const fallback = defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '';
-  return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+  return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, 'defRPr').map((d) => d.getAttribute('lang')).find(Boolean) ?? '' : '');
+}
+
+function commonestLanguage(slides: Slide[]): string {
+  const counts = new Map<string, number>();
+  // Text the engine added is English whatever the deck, so it is not counted.
+  for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+    if (isAddedSlideNumber(shape.name)) continue;
+    for (const rPr of desc(shape.el, NS.a, 'rPr')) {
+      const lang = rPr.getAttribute('lang');
+      if (lang && !isContinuedLabel(rPr.parentNode as Element)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
 }
 
 export function checkTitles(ctx: Context): void {
@@ -311,15 +316,16 @@ const RTL_LANGUAGES = /^(ar|he|fa|ur|ps|sd|ug|yi|dv|ckb)(-|$)/i;
  */
 export function checkReadingOrder(ctx: Context): void {
   const rowTolerance = ctx.pkg.slideHeight * 0.05;
+  // Moving shapes changes no language, so the deck's is worked out once.
+  let deck: string | undefined;
   for (const slide of ctx.slides()) {
-    const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
     const tree = spTree(slide.doc);
     if (!tree) continue;
     const content = kids(tree).filter((k) => k.nodeType === 1 && !['nvGrpSpPr', 'grpSpPr', 'extLst'].includes(k.localName ?? ''));
     if (content.length < 2) continue;
     const entries = content.map((el, index) => {
       const info = shapeInfo(el);
-      const box = el.localName === 'AlternateContent' ? null : shapeBox(info, slide);
+      const box = el.localName === 'AlternateContent' ? null : drawnBox(info, slide);
       const band = info.role === 'title' ? 0 : info.role === 'footer' ? 2 : 1;
       return { el, index, info, box, band, rank: 0 };
     });
@@ -334,6 +340,8 @@ export function checkReadingOrder(ctx: Context): void {
       else rows.push([e]);
     }
     let rank = 0;
+    // Reading direction only matters where shapes sit side by side.
+    const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => (deck ??= deckLanguage(ctx))));
     for (const row of rows) {
       row.sort((a, b) => (rtl ? b.box!.x + b.box!.cx - (a.box!.x + a.box!.cx) : a.box!.x - b.box!.x));
       for (const e of row) e.rank = ++rank;
@@ -527,6 +535,7 @@ export function checkAltText(ctx: Context): void {
       // Nothing changes until someone (or the Mac's suggester) gives alt
       // text: until then the images are listed, not counted as changed.
       canFix: answered.length > 0,
+      changes: answered.length,
       reviewed: allReviewed && answered.length === missing.length,
     });
     if (commentOnly && ctx.mode === 'apply' && ctx.enabled('alt-text') && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
@@ -619,9 +628,10 @@ export function checkMedia(ctx: Context): void {
 export function isAnimatedGif(bytes: Uint8Array | undefined): boolean {
   if (!bytes) return false;
   let frames = 0;
-  for (let i = 0; i < bytes.length - 3; i++) {
+  // indexOf is built in, so a large picture is searched quickly.
+  for (let i = bytes.indexOf(0x21); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(0x21, i + 1)) {
     // Graphic Control Extension: 0x21 0xF9 0x04
-    if (bytes[i] === 0x21 && bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
+    if (bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
       frames++;
       if (frames > 1) return true;
     }
@@ -727,9 +737,7 @@ const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&
 
 export function checkNonTextContrast(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const bg = slideBackground(slide).fill;
-    if (bg.kind !== 'solid') continue;
-    const weak: { spPr: Element; ln: Element | null }[] = [];
+    const weak: { spPr: Element; ln: Element | null; colour: RGB }[] = [];
     let lowest = 21;
     for (const shape of shapes(slide.doc)) {
       if (shape.kind !== 'sp' && shape.kind !== 'cxnSp') continue;
@@ -744,6 +752,9 @@ export function checkNonTextContrast(ctx: Context): void {
         if (lnRef && Number(lnRef.getAttribute('idx') ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
       }
       if (!lineColour) continue;
+      // A line on a band or panel is seen against that, not the slide.
+      const bg = fillBehind(shape, slide);
+      if (bg.kind !== 'solid') continue;
       const ownFill = fillOf(spPr, slide);
       if (ownFill?.kind === 'solid' && contrast(ownFill.rgb, bg.rgb) >= 3) continue; // the fill marks the shape
       if (ownFill?.kind === 'complex') continue;
@@ -751,12 +762,11 @@ export function checkNonTextContrast(ctx: Context): void {
       const ratio = contrast(lineColour, bg.rgb);
       if (ratio >= 3) continue;
       lowest = Math.min(lowest, ratio);
-      weak.push({ spPr, ln });
+      weak.push({ spPr, ln, colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT });
     }
     if (!weak.length) continue;
     if (ctx.report('non-text-contrast', slide.number, { count: weak.length, severity: 'fail', detail: `${plural(weak.length, 'line or outline', 'lines or outlines')} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.` })) {
-      const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
-      for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
+      for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
       ctx.pkg.touch(slide.path);
     }
   }

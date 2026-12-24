@@ -25,6 +25,21 @@ build DeckPackage
 # unzip checks every part's checksum.
 for file in made light whole; do unzip -tqq "$out/$file.zip"; done
 
+build DeckFile
+mkdir "$out/decks"
+"$out/DeckFile/tests" "$out/decks"
+
 build FontInstaller
 mkdir "$out/fonts"
 "$out/FontInstaller/tests" "$here/../AccessibleSlides/Resources/Fonts" "$out/fonts" "$here/../../engine/src/catalogue.ts"
+
+build FileSaving
+mkdir "$out/saving"
+"$out/FileSaving/tests" "$out/saving"
+
+build CommandRun
+mkdir "$out/command"
+"$out/CommandRun/tests" "$out/command"
+
+build ProfileFile
+"$out/ProfileFile/tests"

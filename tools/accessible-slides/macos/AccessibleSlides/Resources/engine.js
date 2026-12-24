@@ -568,1106 +568,6 @@ var AccessibleSlidesEngine = (function(exports) {
 			})
 		}
 	];
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
-	function _typeof(o) {
-		"@babel/helpers - typeof";
-		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
-			return typeof o;
-		} : function(o) {
-			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-		}, _typeof(o);
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
-	function toPrimitive(t, e) {
-		if ("object" != _typeof(t) || !t) return t;
-		var r;
-		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-			var i = r.call(t, e || "default");
-			if ("object" != _typeof(i)) return i;
-			throw new TypeError("@@toPrimitive must return a primitive value.");
-		}
-		return ("string" === e ? String : Number)(t);
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
-	function toPropertyKey(t) {
-		var i = toPrimitive(t, "string");
-		return "symbol" == _typeof(i) ? i : i + "";
-	}
-	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
-	function _defineProperty(e, r, t) {
-		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-			value: t,
-			enumerable: !0,
-			configurable: !0,
-			writable: !0
-		}) : e[r] = t, e;
-	}
-	// engine/src/context.ts
-	var Context = class {
-		*slides() {
-			const total = this.pkg.slides.length;
-			for (const slide of this.pkg.slides) {
-				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
-				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
-				yield slide;
-			}
-		}
-		constructor(pkg, mode, options) {
-			_defineProperty(this, "pkg", void 0);
-			_defineProperty(this, "mode", void 0);
-			_defineProperty(this, "options", void 0);
-			_defineProperty(this, "pass", "Preparing slides");
-			_defineProperty(
-				this,
-				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
-				"step",
-				0
-			);
-			_defineProperty(this, "steps", 1);
-			_defineProperty(this, "items", []);
-			_defineProperty(
-				this,
-				/** Entries for the overview slide, set when one will be added at the end of the run. */
-				"overview",
-				null
-			);
-			_defineProperty(this, "settings", void 0);
-			_defineProperty(this, "presentation", void 0);
-			_defineProperty(
-				this,
-				/**
-				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
-				* the slides as they were opened. Later checks reorder shapes (reading
-				* order), so keys worked out again afterwards could swap between images
-				* that share a shape id, and alt text would land on the wrong image.
-				*/
-				"imageKeys",
-				/* @__PURE__ */ new Map()
-			);
-			this.pkg = pkg;
-			this.mode = mode;
-			this.options = options;
-			this.settings = {
-				...DEFAULT_SETTINGS,
-				...options.settings ?? {}
-			};
-			this.presentation = pkg.xml("ppt/presentation.xml");
-		}
-		enabled(checkId) {
-			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
-		}
-		/**
-		* Records a finding and says whether the caller should change the file.
-		* `reviewed` overrides the default review state for checks whose changes
-		* need a person to confirm them.
-		*/
-		report(checkId, slide, finding) {
-			const id = `${checkId}:${slide}`;
-			const behaviour = CHECK_BY_ID[checkId].behaviour;
-			const canFix = finding.canFix ?? behaviour !== "flag";
-			let status;
-			let fix = false;
-			if (this.mode === "analyse") status = "found";
-			else if (!this.enabled(checkId)) status = "off";
-			else if (this.options.excluded?.includes(id)) status = "excluded";
-			else if (!canFix) status = "flag";
-			else {
-				fix = true;
-				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
-			}
-			const existing = this.items.find((i) => i.id === id);
-			if (existing) {
-				existing.count += finding.count;
-				existing.detail = finding.detail;
-			} else this.items.push({
-				id,
-				checkId,
-				slide,
-				count: finding.count,
-				severity: finding.severity,
-				detail: finding.detail,
-				status,
-				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
-			});
-			return fix;
-		}
-	};
-	function plural(n, one, many = `${one}s`) {
-		return `${n} ${n === 1 ? one : many}`;
-	}
-	// ../../node_modules/fflate/esm/browser.js
-	var u8 = Uint8Array;
-	var u16 = Uint16Array;
-	var i32 = Int32Array;
-	var fleb = new u8([
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		1,
-		1,
-		1,
-		1,
-		2,
-		2,
-		2,
-		2,
-		3,
-		3,
-		3,
-		3,
-		4,
-		4,
-		4,
-		4,
-		5,
-		5,
-		5,
-		5,
-		0,
-		0,
-		0,
-		0
-	]);
-	var fdeb = new u8([
-		0,
-		0,
-		0,
-		0,
-		1,
-		1,
-		2,
-		2,
-		3,
-		3,
-		4,
-		4,
-		5,
-		5,
-		6,
-		6,
-		7,
-		7,
-		8,
-		8,
-		9,
-		9,
-		10,
-		10,
-		11,
-		11,
-		12,
-		12,
-		13,
-		13,
-		0,
-		0
-	]);
-	var clim = new u8([
-		16,
-		17,
-		18,
-		0,
-		8,
-		7,
-		9,
-		6,
-		10,
-		5,
-		11,
-		4,
-		12,
-		3,
-		13,
-		2,
-		14,
-		1,
-		15
-	]);
-	var freb = function(eb, start) {
-		var b = new u16(31);
-		for (var i = 0; i < 31; ++i) b[i] = start += 1 << eb[i - 1];
-		var r = new i32(b[30]);
-		for (var i = 1; i < 30; ++i) for (var j = b[i]; j < b[i + 1]; ++j) r[j] = j - b[i] << 5 | i;
-		return {
-			b,
-			r
-		};
-	};
-	var _a = freb(fleb, 2);
-	var fl = _a.b;
-	var revfl = _a.r;
-	fl[28] = 258, revfl[258] = 28;
-	var _b = freb(fdeb, 0);
-	var fd = _b.b;
-	var revfd = _b.r;
-	var rev = new u16(32768);
-	for (var i = 0; i < 32768; ++i) {
-		var x = (i & 43690) >> 1 | (i & 21845) << 1;
-		x = (x & 52428) >> 2 | (x & 13107) << 2;
-		x = (x & 61680) >> 4 | (x & 3855) << 4;
-		rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
-	}
-	var hMap = (function(cd, mb, r) {
-		var s = cd.length;
-		var i = 0;
-		var l = new u16(mb);
-		for (; i < s; ++i) if (cd[i]) ++l[cd[i] - 1];
-		var le = new u16(mb);
-		for (i = 1; i < mb; ++i) le[i] = le[i - 1] + l[i - 1] << 1;
-		var co;
-		if (r) {
-			co = new u16(1 << mb);
-			var rvb = 15 - mb;
-			for (i = 0; i < s; ++i) if (cd[i]) {
-				var sv = i << 4 | cd[i];
-				var r_1 = mb - cd[i];
-				var v = le[cd[i] - 1]++ << r_1;
-				for (var m = v | (1 << r_1) - 1; v <= m; ++v) co[rev[v] >> rvb] = sv;
-			}
-		} else {
-			co = new u16(s);
-			for (i = 0; i < s; ++i) if (cd[i]) co[i] = rev[le[cd[i] - 1]++] >> 15 - cd[i];
-		}
-		return co;
-	});
-	var flt = new u8(288);
-	for (var i = 0; i < 144; ++i) flt[i] = 8;
-	for (var i = 144; i < 256; ++i) flt[i] = 9;
-	for (var i = 256; i < 280; ++i) flt[i] = 7;
-	for (var i = 280; i < 288; ++i) flt[i] = 8;
-	var fdt = new u8(32);
-	for (var i = 0; i < 32; ++i) fdt[i] = 5;
-	var flm = /*#__PURE__*/ hMap(flt, 9, 0);
-	var flrm = /*#__PURE__*/ hMap(flt, 9, 1);
-	var fdm = /*#__PURE__*/ hMap(fdt, 5, 0);
-	var fdrm = /*#__PURE__*/ hMap(fdt, 5, 1);
-	var max = function(a) {
-		var m = a[0];
-		for (var i = 1; i < a.length; ++i) if (a[i] > m) m = a[i];
-		return m;
-	};
-	var bits = function(d, p, m) {
-		var o = p / 8 | 0;
-		return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
-	};
-	var bits16 = function(d, p) {
-		var o = p / 8 | 0;
-		return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
-	};
-	var shft = function(p) {
-		return (p + 7) / 8 | 0;
-	};
-	var slc = function(v, s, e) {
-		if (s == null || s < 0) s = 0;
-		if (e == null || e > v.length) e = v.length;
-		return new u8(v.subarray(s, e));
-	};
-	var ec = [
-		"unexpected EOF",
-		"invalid block type",
-		"invalid length/literal",
-		"invalid distance",
-		"stream finished",
-		"no stream handler",
-		,
-		"no callback",
-		"invalid UTF-8 data",
-		"invalid extra field",
-		"date not in range 1980-2099",
-		"filename too long",
-		"stream finishing",
-		"invalid zip data",
-		"comment too long"
-	];
-	var err = function(ind, msg, nt) {
-		var e = new Error(msg || ec[ind]);
-		e.code = ind;
-		if (Error.captureStackTrace) Error.captureStackTrace(e, err);
-		if (!nt) throw e;
-		return e;
-	};
-	var inflt = function(dat, st, buf, dict) {
-		var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8;
-		var noBuf = !buf, fst = st.i;
-		var resize = noBuf || fst != 2;
-		var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
-		if (!sl || final && !lm) return noBuf ? new u8(0) : buf.subarray(0, st.b || 0);
-		if (noBuf) buf = new u8(sl * 3);
-		var cbuf = function(l) {
-			var bl = buf.length;
-			if (l > bl) {
-				var nbuf = new u8(Math.max(bl * 2, l));
-				nbuf.set(buf);
-				buf = nbuf;
-			}
-		};
-		do {
-			if (!lm) {
-				final = bits(dat, pos, 1);
-				var type = bits(dat, pos + 1, 3);
-				pos += 3;
-				if (!type) {
-					var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
-					if (t > sl) {
-						if (fst) err(0);
-						break;
-					}
-					if (resize) cbuf(bt + l);
-					buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt);
-					st.b = bt += l, st.p = pos = t * 8, st.f = final;
-					continue;
-				} else if (type == 1) lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
-				else if (type == 2) {
-					var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4;
-					var tl = hLit + bits(dat, pos + 5, 31) + 1;
-					pos += 14;
-					var ldt = new u8(tl);
-					var clt = new u8(19);
-					for (var i = 0; i < hcLen; ++i) clt[clim[i]] = bits(dat, pos + i * 3, 7);
-					pos += hcLen * 3;
-					var clb = max(clt), clbmsk = (1 << clb) - 1;
-					var clm = hMap(clt, clb, 1);
-					for (var i = 0; i < tl;) {
-						var r = clm[bits(dat, pos, clbmsk)];
-						pos += r & 15;
-						var s = r >> 4;
-						if (s < 16) ldt[i++] = s;
-						else {
-							var c = 0, n = 0;
-							if (s == 16) n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i - 1];
-							else if (s == 17) n = 3 + bits(dat, pos, 7), pos += 3;
-							else if (s == 18) n = 11 + bits(dat, pos, 127), pos += 7;
-							while (n--) ldt[i++] = c;
-						}
-					}
-					var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
-					lbt = max(lt);
-					dbt = max(dt);
-					lm = hMap(lt, lbt, 1);
-					dm = hMap(dt, dbt, 1);
-				} else err(1);
-				if (pos > tbts) {
-					if (fst) err(0);
-					break;
-				}
-			}
-			if (resize) cbuf(bt + 131072);
-			var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
-			var lpos = pos;
-			for (;; lpos = pos) {
-				var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
-				pos += c & 15;
-				if (pos > tbts) {
-					if (fst) err(0);
-					break;
-				}
-				if (!c) err(2);
-				if (sym < 256) buf[bt++] = sym;
-				else if (sym == 256) {
-					lpos = pos, lm = null;
-					break;
-				} else {
-					var add = sym - 254;
-					if (sym > 264) {
-						var i = sym - 257, b = fleb[i];
-						add = bits(dat, pos, (1 << b) - 1) + fl[i];
-						pos += b;
-					}
-					var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
-					if (!d) err(3);
-					pos += d & 15;
-					var dt = fd[dsym];
-					if (dsym > 3) {
-						var b = fdeb[dsym];
-						dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
-					}
-					if (pos > tbts) {
-						if (fst) err(0);
-						break;
-					}
-					if (resize) cbuf(bt + 131072);
-					var end = bt + add;
-					if (bt < dt) {
-						var shift = dl - dt, dend = Math.min(dt, end);
-						if (shift + bt < 0) err(3);
-						for (; bt < dend; ++bt) buf[bt] = dict[shift + bt];
-					}
-					for (; bt < end; ++bt) buf[bt] = buf[bt - dt];
-				}
-			}
-			st.l = lm, st.p = lpos, st.b = bt, st.f = final;
-			if (lm) final = 1, st.m = lbt, st.d = dm, st.n = dbt;
-		} while (!final && (resize || bt < buf.length));
-		return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
-	};
-	var wbits = function(d, p, v) {
-		v <<= p & 7;
-		var o = p / 8 | 0;
-		d[o] |= v;
-		d[o + 1] |= v >> 8;
-	};
-	var wbits16 = function(d, p, v) {
-		v <<= p & 7;
-		var o = p / 8 | 0;
-		d[o] |= v;
-		d[o + 1] |= v >> 8;
-		d[o + 2] |= v >> 16;
-	};
-	var hTree = function(d, mb) {
-		var t = [];
-		for (var i = 0; i < d.length; ++i) if (d[i]) t.push({
-			s: i,
-			f: d[i]
-		});
-		var s = t.length;
-		var t2 = t.slice();
-		if (s <= 1) {
-			var c = s && t[0].s;
-			var v = new u8(c + 1);
-			v[c] = 1;
-			return {
-				t: v,
-				l: 1
-			};
-		}
-		t.sort(function(a, b) {
-			return a.f - b.f;
-		});
-		t.push({
-			s: -1,
-			f: 25001
-		});
-		var l = t[0], r = t[1], i0 = 0, i1 = 1, i2 = 2;
-		t[0] = {
-			s: -1,
-			f: l.f + r.f,
-			l,
-			r
-		};
-		while (i1 != s - 1) {
-			l = t[t[i0].f < t[i2].f ? i0++ : i2++];
-			r = t[i0 != i1 && t[i0].f < t[i2].f ? i0++ : i2++];
-			t[i1++] = {
-				s: -1,
-				f: l.f + r.f,
-				l,
-				r
-			};
-		}
-		var maxSym = t2[0].s;
-		for (var i = 1; i < s; ++i) if (t2[i].s > maxSym) maxSym = t2[i].s;
-		var tr = new u16(maxSym + 1);
-		var mbt = ln(t[i1 - 1], tr, 0);
-		if (mbt > mb) {
-			var i = 0, dt = 0;
-			var lft = mbt - mb, cst = 1 << lft;
-			t2.sort(function(a, b) {
-				return tr[b.s] - tr[a.s] || a.f - b.f;
-			});
-			for (; i < s; ++i) {
-				var i2_1 = t2[i].s;
-				if (tr[i2_1] > mb) {
-					dt += cst - (1 << mbt - tr[i2_1]);
-					tr[i2_1] = mb;
-				} else break;
-			}
-			dt >>= lft;
-			while (dt > 0) {
-				var i2_2 = t2[i].s;
-				if (tr[i2_2] < mb) dt -= 1 << mb - tr[i2_2]++ - 1;
-				else ++i;
-			}
-			for (; i >= 0 && dt; --i) {
-				var i2_3 = t2[i].s;
-				if (tr[i2_3] == mb) {
-					--tr[i2_3];
-					++dt;
-				}
-			}
-			mbt = mb;
-		}
-		return {
-			t: new u8(tr),
-			l: mbt
-		};
-	};
-	var ln = function(n, l, d) {
-		return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
-	};
-	var lc = function(c) {
-		var s = c.length;
-		while (s && !c[--s]);
-		var cl = new u16(++s);
-		var cli = 0, cln = c[0], cls = 1;
-		var w = function(v) {
-			cl[cli++] = v;
-		};
-		for (var i = 1; i <= s; ++i) if (c[i] == cln && i != s) ++cls;
-		else {
-			if (!cln && cls > 2) {
-				for (; cls > 138; cls -= 138) w(32754);
-				if (cls > 2) {
-					w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
-					cls = 0;
-				}
-			} else if (cls > 3) {
-				w(cln), --cls;
-				for (; cls > 6; cls -= 6) w(8304);
-				if (cls > 2) w(cls - 3 << 5 | 8208), cls = 0;
-			}
-			while (cls--) w(cln);
-			cls = 1;
-			cln = c[i];
-		}
-		return {
-			c: cl.subarray(0, cli),
-			n: s
-		};
-	};
-	var clen = function(cf, cl) {
-		var l = 0;
-		for (var i = 0; i < cl.length; ++i) l += cf[i] * cl[i];
-		return l;
-	};
-	var wfblk = function(out, pos, dat) {
-		var s = dat.length;
-		var o = shft(pos + 2);
-		out[o] = s;
-		out[o + 1] = s >> 8;
-		out[o + 2] = out[o] ^ 255;
-		out[o + 3] = out[o + 1] ^ 255;
-		for (var i = 0; i < s; ++i) out[o + i + 4] = dat[i];
-		return (o + 4 + s) * 8;
-	};
-	var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
-		wbits(out, p++, final);
-		++lf[256];
-		var _a = hTree(lf, 15), dlt = _a.t, mlb = _a.l;
-		var _b = hTree(df, 15), ddt = _b.t, mdb = _b.l;
-		var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
-		var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
-		var lcfreq = new u16(19);
-		for (var i = 0; i < lclt.length; ++i) ++lcfreq[lclt[i] & 31];
-		for (var i = 0; i < lcdt.length; ++i) ++lcfreq[lcdt[i] & 31];
-		var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
-		var nlcc = 19;
-		for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc);
-		var flen = bl + 5 << 3;
-		var ftlen = clen(lf, flt) + clen(df, fdt) + eb;
-		var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
-		if (bs >= 0 && flen <= ftlen && flen <= dtlen) return wfblk(out, p, dat.subarray(bs, bs + bl));
-		var lm, ll, dm, dl;
-		wbits(out, p, 1 + (dtlen < ftlen)), p += 2;
-		if (dtlen < ftlen) {
-			lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
-			var llm = hMap(lct, mlcb, 0);
-			wbits(out, p, nlc - 257);
-			wbits(out, p + 5, ndc - 1);
-			wbits(out, p + 10, nlcc - 4);
-			p += 14;
-			for (var i = 0; i < nlcc; ++i) wbits(out, p + 3 * i, lct[clim[i]]);
-			p += 3 * nlcc;
-			var lcts = [lclt, lcdt];
-			for (var it = 0; it < 2; ++it) {
-				var clct = lcts[it];
-				for (var i = 0; i < clct.length; ++i) {
-					var len = clct[i] & 31;
-					wbits(out, p, llm[len]), p += lct[len];
-					if (len > 15) wbits(out, p, clct[i] >> 5 & 127), p += clct[i] >> 12;
-				}
-			}
-		} else lm = flm, ll = flt, dm = fdm, dl = fdt;
-		for (var i = 0; i < li; ++i) {
-			var sym = syms[i];
-			if (sym > 255) {
-				var len = sym >> 18 & 31;
-				wbits16(out, p, lm[len + 257]), p += ll[len + 257];
-				if (len > 7) wbits(out, p, sym >> 23 & 31), p += fleb[len];
-				var dst = sym & 31;
-				wbits16(out, p, dm[dst]), p += dl[dst];
-				if (dst > 3) wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst];
-			} else wbits16(out, p, lm[sym]), p += ll[sym];
-		}
-		wbits16(out, p, lm[256]);
-		return p + ll[256];
-	};
-	var deo = /*#__PURE__*/ new i32([
-		65540,
-		131080,
-		131088,
-		131104,
-		262176,
-		1048704,
-		1048832,
-		2114560,
-		2117632
-	]);
-	var et = /*#__PURE__*/ new u8(0);
-	var dflt = function(dat, lvl, plvl, pre, post, st) {
-		var s = st.z == null ? dat.length : st.z;
-		var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
-		var w = o.subarray(pre, o.length - post);
-		var lst = st.l;
-		var pos = (st.r || 0) & 7, wi = st.w || 0;
-		if (lvl) {
-			if (pos) w[0] = st.r >> 3;
-			var opt = deo[lvl - 1];
-			var n = opt >> 13, c = opt & 8191;
-			var msk_1 = (1 << plvl) - 1;
-			var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
-			var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
-			var hsh = function(i) {
-				return (dat[i] ^ dat[i + 1] << bs1_1 ^ dat[i + 2] << bs2_1) & msk_1;
-			};
-			var syms = new i32(25e3);
-			var lf = new u16(288), df = new u16(32);
-			var lc_1 = 0, eb = 0, i = st.i || 0, li = 0, bs = wi;
-			for (; i + 2 < s; ++i) {
-				var hv = hsh(i);
-				var imod = i & 32767, pimod = head[hv];
-				prev[imod] = pimod;
-				head[hv] = imod;
-				if (wi <= i) {
-					var rem = s - i;
-					if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
-						pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i - bs, pos);
-						li = lc_1 = eb = 0, bs = i;
-						for (var j = 0; j < 286; ++j) lf[j] = 0;
-						for (var j = 0; j < 30; ++j) df[j] = 0;
-					}
-					var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
-					if (rem > 2 && hv == hsh(i - dif)) {
-						var maxn = Math.min(n, rem) - 1;
-						var maxd = Math.min(32767, i);
-						var ml = Math.min(258, rem);
-						while (dif <= maxd && --ch_1 && imod != pimod) {
-							if (dat[i + l] == dat[i + l - dif]) {
-								var nl = 0;
-								for (; nl < ml && dat[i + nl] == dat[i + nl - dif]; ++nl);
-								if (nl > l) {
-									l = nl, d = dif;
-									if (nl > maxn) break;
-									var mmd = Math.min(dif, nl - 2);
-									var md = 0;
-									for (var j = 0; j < mmd; ++j) {
-										var ti = i - dif + j & 32767;
-										var cd = ti - prev[ti] & 32767;
-										if (cd > md) md = cd, pimod = ti;
-									}
-								}
-							}
-							imod = pimod, pimod = prev[imod];
-							dif += imod - pimod & 32767;
-						}
-					}
-					if (d) {
-						syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
-						var lin = revfl[l] & 31, din = revfd[d] & 31;
-						eb += fleb[lin] + fdeb[din];
-						++lf[257 + lin];
-						++df[din];
-						wi = i + l;
-						++lc_1;
-					} else {
-						syms[li++] = dat[i];
-						++lf[dat[i]];
-					}
-				}
-			}
-			for (i = Math.max(i, wi); i < s; ++i) {
-				syms[li++] = dat[i];
-				++lf[dat[i]];
-			}
-			pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i - bs, pos);
-			if (!lst) {
-				st.r = pos & 7 | w[pos / 8 | 0] << 3;
-				pos -= 7;
-				st.h = head, st.p = prev, st.i = i;
-			}
-		} else {
-			var z = Math.max(s, wi + lst);
-			for (var i = wi; i < z; i += 65535) {
-				var e = i + 65535;
-				if (e >= s) {
-					w[pos / 8 | 0] = lst;
-					e = s;
-				}
-				pos = wfblk(w, pos + 1, dat.subarray(i, e));
-			}
-			st.i = s;
-		}
-		return slc(o, 0, pre + shft(pos) + post);
-	};
-	var crct = /*#__PURE__*/ (function() {
-		var t = /* @__PURE__ */ new Int32Array(256);
-		for (var i = 0; i < 256; ++i) {
-			var c = i, k = 9;
-			while (--k) c = (c & 1 && -306674912) ^ c >>> 1;
-			t[i] = c;
-		}
-		return t;
-	})();
-	var crc = function() {
-		var c = -1;
-		return {
-			p: function(d) {
-				var cr = c;
-				for (var i = 0; i < d.length; ++i) cr = crct[cr & 255 ^ d[i]] ^ cr >>> 8;
-				c = cr;
-			},
-			d: function() {
-				return ~c;
-			}
-		};
-	};
-	var dopt = function(dat, opt, pre, post, st) {
-		if (!st) {
-			st = { l: 1 };
-			if (opt.dictionary) {
-				var dict = opt.dictionary.subarray(-32768);
-				var newDat = new u8(dict.length + dat.length);
-				newDat.set(dict);
-				newDat.set(dat, dict.length);
-				dat = newDat;
-				st.w = dict.length;
-			}
-		}
-		return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
-	};
-	var mrg = function(a, b) {
-		var o = {};
-		for (var k in a) o[k] = a[k];
-		for (var k in b) o[k] = b[k];
-		return o;
-	};
-	var b2 = function(d, b) {
-		return d[b] | d[b + 1] << 8;
-	};
-	var b4 = function(d, b) {
-		return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
-	};
-	var b8 = function(d, b) {
-		return b4(d, b) + b4(d, b + 4) * 4294967296;
-	};
-	var wbytes = function(d, b, v) {
-		for (; v; ++b) d[b] = v, v >>>= 8;
-	};
-	var wbytes8 = function(d, b, v) {
-		for (; v; ++b) v -= d[b] = v % 256, v /= 256;
-	};
-	/**
-	* Compresses data with DEFLATE without any wrapper
-	* @param data The data to compress
-	* @param opts The compression options
-	* @returns The deflated version of the data
-	*/
-	function deflateSync(data, opts) {
-		return dopt(data, opts || {}, 0, 0);
-	}
-	function inflateSync(data, opts) {
-		return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
-	}
-	var fltn = function(d, p, t, o) {
-		for (var k in d) {
-			var val = d[k], n = p + k, op = o;
-			if (Array.isArray(val)) op = mrg(o, val[1]), val = val[0];
-			if (ArrayBuffer.isView(val)) t[n] = [val, op];
-			else {
-				t[n += "/"] = [new u8(0), op];
-				fltn(val, n, t, o);
-			}
-		}
-	};
-	var te = typeof TextEncoder != "undefined" && /*#__PURE__*/ new TextEncoder();
-	var td = typeof TextDecoder != "undefined" && /*#__PURE__*/ new TextDecoder();
-	try {
-		td.decode(et, { stream: true });
-	} catch (e) {}
-	var dutf8 = function(d) {
-		for (var r = "", i = 0;;) {
-			var c = d[i++];
-			var eb = (c > 127) + (c > 223) + (c > 239);
-			if (i + eb > d.length) return {
-				s: r,
-				r: slc(d, i - 1)
-			};
-			if (!eb) r += String.fromCharCode(c);
-			else if (eb == 3) c = ((c & 15) << 18 | (d[i++] & 63) << 12 | (d[i++] & 63) << 6 | d[i++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
-			else if (eb & 1) r += String.fromCharCode((c & 31) << 6 | d[i++] & 63);
-			else r += String.fromCharCode((c & 15) << 12 | (d[i++] & 63) << 6 | d[i++] & 63);
-		}
-	};
-	/**
-	* Converts a string into a Uint8Array for use with compression/decompression methods
-	* @param str The string to encode
-	* @param latin1 Whether or not to interpret the data as Latin-1. This should
-	*               not need to be true unless decoding a binary string.
-	* @returns The string encoded in UTF-8/Latin-1 binary
-	*/
-	function strToU8(str, latin1) {
-		if (latin1) {
-			var ar_1 = new u8(str.length);
-			for (var i = 0; i < str.length; ++i) ar_1[i] = str.charCodeAt(i);
-			return ar_1;
-		}
-		if (te) return te.encode(str);
-		var l = str.length;
-		var ar = new u8(str.length + (str.length >> 1));
-		var ai = 0;
-		var w = function(v) {
-			ar[ai++] = v;
-		};
-		for (var i = 0; i < l; ++i) {
-			if (ai + 5 > ar.length) {
-				var n = new u8(ai + 8 + (l - i << 1));
-				n.set(ar);
-				ar = n;
-			}
-			var c = str.charCodeAt(i);
-			if (c < 128 || latin1) w(c);
-			else if (c < 2048) w(192 | c >> 6), w(128 | c & 63);
-			else if (c > 55295 && c < 57344) c = 65536 + ((c & 1023) << 10) | str.charCodeAt(++i) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
-			else w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
-		}
-		return slc(ar, 0, ai);
-	}
-	/**
-	* Converts a Uint8Array to a string
-	* @param dat The data to decode to string
-	* @param latin1 Whether or not to interpret the data as Latin-1. This should
-	*               not need to be true unless encoding to binary string.
-	* @returns The original UTF-8/Latin-1 string
-	*/
-	function strFromU8(dat, latin1) {
-		if (latin1) {
-			var r = "";
-			for (var i = 0; i < dat.length; i += 16384) r += String.fromCharCode.apply(null, dat.subarray(i, i + 16384));
-			return r;
-		} else if (td) return td.decode(dat);
-		else {
-			var _a = dutf8(dat), s = _a.s, r = _a.r;
-			if (r.length) err(8);
-			return s;
-		}
-	}
-	var slzh = function(d, b) {
-		return b + 30 + b2(d, b + 26) + b2(d, b + 28);
-	};
-	var dzs = function(d, u, c) {
-		return u ? strFromU8(d) : c ? c(d) : strFromU8(d, true);
-	};
-	var rzd = function(e) {
-		return new Date((e >> 25) + 1980, (e >> 21 & 15) - 1, e >> 16 & 31, e >> 11 & 31, e >> 5 & 63, (e & 31) << 1);
-	};
-	var zh = function(d, b, c) {
-		var fnl = b2(d, b + 28), efl = b2(d, b + 30), fn = dzs(d.subarray(b + 46, b + 46 + fnl), b2(d, b + 8) & 2048, c), es = b + 46 + fnl;
-		var _a = z64hs(d, es, efl, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a[0], su = _a[1], off = _a[2];
-		return [
-			b2(d, b + 10),
-			rzd(b4(d, b + 12)),
-			sc,
-			su,
-			fn,
-			es + efl + b2(d, b + 32),
-			b4(d, b + 38),
-			off
-		];
-	};
-	var z64hs = function(d, b, l, sc, su, off) {
-		var nsc = sc == 0xffffffff, nsu = su == 0xffffffff, noff = off == 0xffffffff, e = b + l;
-		if (nsc + nsu + noff) {
-			for (; b + 4 < e; b += 4 + b2(d, b + 2)) if (b2(d, b) == 1) return [
-				nsc ? b8(d, b + 4 + 8 * nsu) : sc,
-				nsu ? b8(d, b + 4) : su,
-				noff ? b8(d, b + 4 + 8 * (nsu + nsc)) : off,
-				1
-			];
-		}
-		return [
-			sc,
-			su,
-			off,
-			0
-		];
-	};
-	var exfl = function(ex) {
-		var le = 0;
-		if (ex) for (var k in ex) {
-			var l = ex[k].length;
-			le += l + 4;
-		}
-		if (le > 65535) err(9);
-		return le;
-	};
-	var z64es = function(su, sc, lh) {
-		return Math.max(su, sc, lh) > 0xffffffff ? lh < 0 ? 20 : 28 : 0;
-	};
-	var wzh = function(d, b, f, fn, u, c, ce, co) {
-		var fl = fn.length, col = co && co.length;
-		var ex = f.extra, su = f.size;
-		if (ex && ex[1]) err(9);
-		wbytes(d, b, ce >= 0 ? 33639248 : 67324752), b += 4;
-		if (ce >= 0) d[b++] = 20, d[b++] = f.os;
-		d[b] = 20, b += 2;
-		d[b++] = f.flag << 1 | (c < 0 && 8), d[b++] = u && 8;
-		d[b++] = f.compression, d[b++] = f.compression >> 8;
-		var dt = new Date(f.mtime == null ? Date.now() : f.mtime), y = dt.getFullYear() - 1980;
-		if (y < 0 || y > 119) err(10);
-		wbytes(d, b, y << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b += 4;
-		if (c >= 0) {
-			var z64s = z64es(su, c, ce);
-			if (z64s) {
-				var z64e = new u8(z64s - 4);
-				ex = mrg(ex || {}, { 1: z64e });
-				wbytes8(z64e, 0, su);
-				wbytes8(z64e, 8, c);
-				if (ce >= 0) {
-					wbytes8(z64e, 16, ce);
-					ce = 0xffffffff;
-				}
-				su = c = 0xffffffff;
-			}
-			wbytes(d, b, f.crc);
-			wbytes(d, b + 4, c);
-			wbytes(d, b + 8, su);
-		}
-		wbytes(d, b + 12, fl);
-		wbytes(d, b + 14, exfl(ex)), b += 16;
-		if (ce >= 0) {
-			wbytes(d, b, col);
-			wbytes(d, b + 6, f.attrs);
-			wbytes(d, b + 10, ce), b += 14;
-		}
-		d.set(fn, b);
-		b += fl;
-		for (var k in ex) {
-			var exf = ex[k], l = exf.length;
-			wbytes(d, b, +k);
-			wbytes(d, b + 2, l);
-			d.set(exf, b + 4), b += 4 + l;
-		}
-		if (col) d.set(co, b), b += col;
-		return b;
-	};
-	var zfl = function(c, e) {
-		return c > 65535 || e > 0xffffffff ? 98 : 22;
-	};
-	var wzf = function(o, b, p, c, d, e) {
-		if (c > 65535 || e > 0xffffffff) {
-			wbytes(o, b, 0x6064b50);
-			o[b + 4] = 44;
-			o[b + 12] = o[b + 14] = 45;
-			wbytes8(o, b + 24, c);
-			wbytes8(o, b + 32, c);
-			wbytes8(o, b + 40, d);
-			wbytes8(o, b + 48, e);
-			wbytes(o, b + 56, 0x7064b50);
-			wbytes8(o, b + 64, b + p);
-			o[b + 72] = 1;
-			c = 65535, d = e = 0xffffffff, b += 76;
-		}
-		wbytes(o, b, 0x6054b50);
-		wbytes(o, b + 8, c);
-		wbytes(o, b + 10, c);
-		wbytes(o, b + 12, d);
-		wbytes(o, b + 16, e);
-	};
-	/**
-	* Synchronously creates a ZIP file. Prefer using `zip` for better performance
-	* with more than one file.
-	* @param data The directory structure for the ZIP archive
-	* @param opts The main options, merged with per-file options
-	* @returns The generated ZIP archive
-	*/
-	function zipSync(data, opts) {
-		if (!opts) opts = {};
-		var r = Object.create(null);
-		var files = [];
-		fltn(data, "", r, opts);
-		var o = 0;
-		var tot = 0;
-		for (var fn in r) {
-			var _a = r[fn], file = _a[0], p = _a[1];
-			var compression = p.level == 0 ? 0 : 8;
-			var f = strToU8(fn), s = f.length;
-			var com = p.comment, m = com && strToU8(com), ms = m ? m.length : 0;
-			var exl = exfl(p.extra);
-			if (s > 65535) err(11);
-			if (ms > 65535) err(15);
-			var d = compression ? deflateSync(file, p) : file, l = d.length;
-			var c = crc();
-			c.p(file);
-			files.push(mrg(p, {
-				size: file.length,
-				crc: c.d(),
-				c: d,
-				f,
-				m,
-				u: s != fn.length || m && com.length != ms,
-				o,
-				compression
-			}));
-			var linc = 30 + s + exl + z64es(file.length, l, -1) + l;
-			tot += linc + 46 + s + exl + z64es(file.length, l, o) + ms;
-			o += linc;
-		}
-		var out = new u8(tot + zfl(files.length, o)), oe = o, cdl = tot - o;
-		for (var i = 0; i < files.length; ++i) {
-			var f = files[i];
-			out.set(f.c, wzh(out, f.o, f, f.f, f.u, f.c.length, -1));
-			o = wzh(out, o, f, f.f, f.u, f.c.length, f.o, f.m);
-		}
-		wzf(out, o, 0, files.length, cdl, oe);
-		return out;
-	}
-	/**
-	* Synchronously decompresses a ZIP archive. Prefer using `unzip` for better
-	* performance with more than one file.
-	* @param data The raw compressed ZIP file
-	* @param opts The ZIP extraction options
-	* @returns The decompressed files
-	*/
-	function unzipSync(data, opts) {
-		var files = Object.create(null);
-		var l = data.length;
-		var e = l - 22;
-		for (; b4(data, e) != 0x6054b50; --e) if (e < 0 || l - e > 65558) err(13);
-		var c = b2(data, e + 8);
-		var o = b4(data, e + 16);
-		if (b4(data, e - 20) == 0x7064b50) {
-			var ze = b8(data, e - 12);
-			if (b4(data, ze) == 0x6064b50) {
-				c = b4(data, ze + 32);
-				o = b8(data, ze + 48);
-			}
-		}
-		if (!c) return files;
-		var fltr = opts && opts.filter;
-		var fnd = opts && opts.filenameDecoder;
-		for (var i = 0; i < c; ++i) {
-			var _a = zh(data, o, fnd), c_1 = _a[0], mtm = _a[1], sc = _a[2], su = _a[3], fn = _a[4], no = _a[5], ea = _a[6], b = slzh(data, _a[7]);
-			o = no;
-			if (o > l || b + sc > l || c_1 == 8 && su > sc * 1032) err(13);
-			if (!fltr || fltr({
-				name: fn,
-				compression: c_1,
-				mtime: mtm,
-				attrs: ea,
-				size: sc,
-				originalSize: su
-			})) {
-				if (!c_1) files[fn] = slc(data, b, b + sc);
-				else if (c_1 == 8) files[fn] = inflateSync(data.subarray(b, b + sc), { out: new u8(su) });
-				else err(14, "unknown compression type " + c_1);
-			}
-		}
-		return files;
-	}
 	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
 	var require_conventions = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/**
@@ -8905,7 +7805,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.onErrorStopParsing = onErrorStopParsing;
 		exports.onWarningStopParsing = onWarningStopParsing;
 	}));
-	// engine/src/xml.ts
+	// ../../node_modules/fflate/esm/browser.js
 	var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		var conventions = require_conventions();
 		exports.assign = conventions.assign;
@@ -8945,6 +7845,804 @@ var AccessibleSlidesEngine = (function(exports) {
 		exports.onErrorStopParsing = domParser.onErrorStopParsing;
 		exports.onWarningStopParsing = domParser.onWarningStopParsing;
 	})))();
+	var u8 = Uint8Array;
+	var u16 = Uint16Array;
+	var i32 = Int32Array;
+	var fleb = new u8([
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		1,
+		1,
+		1,
+		1,
+		2,
+		2,
+		2,
+		2,
+		3,
+		3,
+		3,
+		3,
+		4,
+		4,
+		4,
+		4,
+		5,
+		5,
+		5,
+		5,
+		0,
+		0,
+		0,
+		0
+	]);
+	var fdeb = new u8([
+		0,
+		0,
+		0,
+		0,
+		1,
+		1,
+		2,
+		2,
+		3,
+		3,
+		4,
+		4,
+		5,
+		5,
+		6,
+		6,
+		7,
+		7,
+		8,
+		8,
+		9,
+		9,
+		10,
+		10,
+		11,
+		11,
+		12,
+		12,
+		13,
+		13,
+		0,
+		0
+	]);
+	var clim = new u8([
+		16,
+		17,
+		18,
+		0,
+		8,
+		7,
+		9,
+		6,
+		10,
+		5,
+		11,
+		4,
+		12,
+		3,
+		13,
+		2,
+		14,
+		1,
+		15
+	]);
+	var freb = function(eb, start) {
+		var b = new u16(31);
+		for (var i = 0; i < 31; ++i) b[i] = start += 1 << eb[i - 1];
+		var r = new i32(b[30]);
+		for (var i = 1; i < 30; ++i) for (var j = b[i]; j < b[i + 1]; ++j) r[j] = j - b[i] << 5 | i;
+		return {
+			b,
+			r
+		};
+	};
+	var _a = freb(fleb, 2);
+	var fl = _a.b;
+	var revfl = _a.r;
+	fl[28] = 258, revfl[258] = 28;
+	var _b = freb(fdeb, 0);
+	var fd = _b.b;
+	var revfd = _b.r;
+	var rev = new u16(32768);
+	for (var i = 0; i < 32768; ++i) {
+		var x = (i & 43690) >> 1 | (i & 21845) << 1;
+		x = (x & 52428) >> 2 | (x & 13107) << 2;
+		x = (x & 61680) >> 4 | (x & 3855) << 4;
+		rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
+	}
+	var hMap = (function(cd, mb, r) {
+		var s = cd.length;
+		var i = 0;
+		var l = new u16(mb);
+		for (; i < s; ++i) if (cd[i]) ++l[cd[i] - 1];
+		var le = new u16(mb);
+		for (i = 1; i < mb; ++i) le[i] = le[i - 1] + l[i - 1] << 1;
+		var co;
+		if (r) {
+			co = new u16(1 << mb);
+			var rvb = 15 - mb;
+			for (i = 0; i < s; ++i) if (cd[i]) {
+				var sv = i << 4 | cd[i];
+				var r_1 = mb - cd[i];
+				var v = le[cd[i] - 1]++ << r_1;
+				for (var m = v | (1 << r_1) - 1; v <= m; ++v) co[rev[v] >> rvb] = sv;
+			}
+		} else {
+			co = new u16(s);
+			for (i = 0; i < s; ++i) if (cd[i]) co[i] = rev[le[cd[i] - 1]++] >> 15 - cd[i];
+		}
+		return co;
+	});
+	var flt = new u8(288);
+	for (var i = 0; i < 144; ++i) flt[i] = 8;
+	for (var i = 144; i < 256; ++i) flt[i] = 9;
+	for (var i = 256; i < 280; ++i) flt[i] = 7;
+	for (var i = 280; i < 288; ++i) flt[i] = 8;
+	var fdt = new u8(32);
+	for (var i = 0; i < 32; ++i) fdt[i] = 5;
+	var flm = /*#__PURE__*/ hMap(flt, 9, 0);
+	var flrm = /*#__PURE__*/ hMap(flt, 9, 1);
+	var fdm = /*#__PURE__*/ hMap(fdt, 5, 0);
+	var fdrm = /*#__PURE__*/ hMap(fdt, 5, 1);
+	var max = function(a) {
+		var m = a[0];
+		for (var i = 1; i < a.length; ++i) if (a[i] > m) m = a[i];
+		return m;
+	};
+	var bits = function(d, p, m) {
+		var o = p / 8 | 0;
+		return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
+	};
+	var bits16 = function(d, p) {
+		var o = p / 8 | 0;
+		return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
+	};
+	var shft = function(p) {
+		return (p + 7) / 8 | 0;
+	};
+	var slc = function(v, s, e) {
+		if (s == null || s < 0) s = 0;
+		if (e == null || e > v.length) e = v.length;
+		return new u8(v.subarray(s, e));
+	};
+	var ec = [
+		"unexpected EOF",
+		"invalid block type",
+		"invalid length/literal",
+		"invalid distance",
+		"stream finished",
+		"no stream handler",
+		,
+		"no callback",
+		"invalid UTF-8 data",
+		"invalid extra field",
+		"date not in range 1980-2099",
+		"filename too long",
+		"stream finishing",
+		"invalid zip data",
+		"comment too long"
+	];
+	var err = function(ind, msg, nt) {
+		var e = new Error(msg || ec[ind]);
+		e.code = ind;
+		if (Error.captureStackTrace) Error.captureStackTrace(e, err);
+		if (!nt) throw e;
+		return e;
+	};
+	var inflt = function(dat, st, buf, dict) {
+		var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8;
+		var noBuf = !buf, fst = st.i;
+		var resize = noBuf || fst != 2;
+		var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
+		if (!sl || final && !lm) return noBuf ? new u8(0) : buf.subarray(0, st.b || 0);
+		if (noBuf) buf = new u8(sl * 3);
+		var cbuf = function(l) {
+			var bl = buf.length;
+			if (l > bl) {
+				var nbuf = new u8(Math.max(bl * 2, l));
+				nbuf.set(buf);
+				buf = nbuf;
+			}
+		};
+		do {
+			if (!lm) {
+				final = bits(dat, pos, 1);
+				var type = bits(dat, pos + 1, 3);
+				pos += 3;
+				if (!type) {
+					var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
+					if (t > sl) {
+						if (fst) err(0);
+						break;
+					}
+					if (resize) cbuf(bt + l);
+					buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt);
+					st.b = bt += l, st.p = pos = t * 8, st.f = final;
+					continue;
+				} else if (type == 1) lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
+				else if (type == 2) {
+					var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4;
+					var tl = hLit + bits(dat, pos + 5, 31) + 1;
+					pos += 14;
+					var ldt = new u8(tl);
+					var clt = new u8(19);
+					for (var i = 0; i < hcLen; ++i) clt[clim[i]] = bits(dat, pos + i * 3, 7);
+					pos += hcLen * 3;
+					var clb = max(clt), clbmsk = (1 << clb) - 1;
+					var clm = hMap(clt, clb, 1);
+					for (var i = 0; i < tl;) {
+						var r = clm[bits(dat, pos, clbmsk)];
+						pos += r & 15;
+						var s = r >> 4;
+						if (s < 16) ldt[i++] = s;
+						else {
+							var c = 0, n = 0;
+							if (s == 16) n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i - 1];
+							else if (s == 17) n = 3 + bits(dat, pos, 7), pos += 3;
+							else if (s == 18) n = 11 + bits(dat, pos, 127), pos += 7;
+							while (n--) ldt[i++] = c;
+						}
+					}
+					var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
+					lbt = max(lt);
+					dbt = max(dt);
+					lm = hMap(lt, lbt, 1);
+					dm = hMap(dt, dbt, 1);
+				} else err(1);
+				if (pos > tbts) {
+					if (fst) err(0);
+					break;
+				}
+			}
+			if (resize) cbuf(bt + 131072);
+			var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
+			var lpos = pos;
+			for (;; lpos = pos) {
+				var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
+				pos += c & 15;
+				if (pos > tbts) {
+					if (fst) err(0);
+					break;
+				}
+				if (!c) err(2);
+				if (sym < 256) buf[bt++] = sym;
+				else if (sym == 256) {
+					lpos = pos, lm = null;
+					break;
+				} else {
+					var add = sym - 254;
+					if (sym > 264) {
+						var i = sym - 257, b = fleb[i];
+						add = bits(dat, pos, (1 << b) - 1) + fl[i];
+						pos += b;
+					}
+					var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
+					if (!d) err(3);
+					pos += d & 15;
+					var dt = fd[dsym];
+					if (dsym > 3) {
+						var b = fdeb[dsym];
+						dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
+					}
+					if (pos > tbts) {
+						if (fst) err(0);
+						break;
+					}
+					if (resize) cbuf(bt + 131072);
+					var end = bt + add;
+					if (bt < dt) {
+						var shift = dl - dt, dend = Math.min(dt, end);
+						if (shift + bt < 0) err(3);
+						for (; bt < dend; ++bt) buf[bt] = dict[shift + bt];
+					}
+					for (; bt < end; ++bt) buf[bt] = buf[bt - dt];
+				}
+			}
+			st.l = lm, st.p = lpos, st.b = bt, st.f = final;
+			if (lm) final = 1, st.m = lbt, st.d = dm, st.n = dbt;
+		} while (!final && (resize || bt < buf.length));
+		return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
+	};
+	var wbits = function(d, p, v) {
+		v <<= p & 7;
+		var o = p / 8 | 0;
+		d[o] |= v;
+		d[o + 1] |= v >> 8;
+	};
+	var wbits16 = function(d, p, v) {
+		v <<= p & 7;
+		var o = p / 8 | 0;
+		d[o] |= v;
+		d[o + 1] |= v >> 8;
+		d[o + 2] |= v >> 16;
+	};
+	var hTree = function(d, mb) {
+		var t = [];
+		for (var i = 0; i < d.length; ++i) if (d[i]) t.push({
+			s: i,
+			f: d[i]
+		});
+		var s = t.length;
+		var t2 = t.slice();
+		if (s <= 1) {
+			var c = s && t[0].s;
+			var v = new u8(c + 1);
+			v[c] = 1;
+			return {
+				t: v,
+				l: 1
+			};
+		}
+		t.sort(function(a, b) {
+			return a.f - b.f;
+		});
+		t.push({
+			s: -1,
+			f: 25001
+		});
+		var l = t[0], r = t[1], i0 = 0, i1 = 1, i2 = 2;
+		t[0] = {
+			s: -1,
+			f: l.f + r.f,
+			l,
+			r
+		};
+		while (i1 != s - 1) {
+			l = t[t[i0].f < t[i2].f ? i0++ : i2++];
+			r = t[i0 != i1 && t[i0].f < t[i2].f ? i0++ : i2++];
+			t[i1++] = {
+				s: -1,
+				f: l.f + r.f,
+				l,
+				r
+			};
+		}
+		var maxSym = t2[0].s;
+		for (var i = 1; i < s; ++i) if (t2[i].s > maxSym) maxSym = t2[i].s;
+		var tr = new u16(maxSym + 1);
+		var mbt = ln(t[i1 - 1], tr, 0);
+		if (mbt > mb) {
+			var i = 0, dt = 0;
+			var lft = mbt - mb, cst = 1 << lft;
+			t2.sort(function(a, b) {
+				return tr[b.s] - tr[a.s] || a.f - b.f;
+			});
+			for (; i < s; ++i) {
+				var i2_1 = t2[i].s;
+				if (tr[i2_1] > mb) {
+					dt += cst - (1 << mbt - tr[i2_1]);
+					tr[i2_1] = mb;
+				} else break;
+			}
+			dt >>= lft;
+			while (dt > 0) {
+				var i2_2 = t2[i].s;
+				if (tr[i2_2] < mb) dt -= 1 << mb - tr[i2_2]++ - 1;
+				else ++i;
+			}
+			for (; i >= 0 && dt; --i) {
+				var i2_3 = t2[i].s;
+				if (tr[i2_3] == mb) {
+					--tr[i2_3];
+					++dt;
+				}
+			}
+			mbt = mb;
+		}
+		return {
+			t: new u8(tr),
+			l: mbt
+		};
+	};
+	var ln = function(n, l, d) {
+		return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
+	};
+	var lc = function(c) {
+		var s = c.length;
+		while (s && !c[--s]);
+		var cl = new u16(++s);
+		var cli = 0, cln = c[0], cls = 1;
+		var w = function(v) {
+			cl[cli++] = v;
+		};
+		for (var i = 1; i <= s; ++i) if (c[i] == cln && i != s) ++cls;
+		else {
+			if (!cln && cls > 2) {
+				for (; cls > 138; cls -= 138) w(32754);
+				if (cls > 2) {
+					w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
+					cls = 0;
+				}
+			} else if (cls > 3) {
+				w(cln), --cls;
+				for (; cls > 6; cls -= 6) w(8304);
+				if (cls > 2) w(cls - 3 << 5 | 8208), cls = 0;
+			}
+			while (cls--) w(cln);
+			cls = 1;
+			cln = c[i];
+		}
+		return {
+			c: cl.subarray(0, cli),
+			n: s
+		};
+	};
+	var clen = function(cf, cl) {
+		var l = 0;
+		for (var i = 0; i < cl.length; ++i) l += cf[i] * cl[i];
+		return l;
+	};
+	var wfblk = function(out, pos, dat) {
+		var s = dat.length;
+		var o = shft(pos + 2);
+		out[o] = s;
+		out[o + 1] = s >> 8;
+		out[o + 2] = out[o] ^ 255;
+		out[o + 3] = out[o + 1] ^ 255;
+		for (var i = 0; i < s; ++i) out[o + i + 4] = dat[i];
+		return (o + 4 + s) * 8;
+	};
+	var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
+		wbits(out, p++, final);
+		++lf[256];
+		var _a = hTree(lf, 15), dlt = _a.t, mlb = _a.l;
+		var _b = hTree(df, 15), ddt = _b.t, mdb = _b.l;
+		var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
+		var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
+		var lcfreq = new u16(19);
+		for (var i = 0; i < lclt.length; ++i) ++lcfreq[lclt[i] & 31];
+		for (var i = 0; i < lcdt.length; ++i) ++lcfreq[lcdt[i] & 31];
+		var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
+		var nlcc = 19;
+		for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc);
+		var flen = bl + 5 << 3;
+		var ftlen = clen(lf, flt) + clen(df, fdt) + eb;
+		var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
+		if (bs >= 0 && flen <= ftlen && flen <= dtlen) return wfblk(out, p, dat.subarray(bs, bs + bl));
+		var lm, ll, dm, dl;
+		wbits(out, p, 1 + (dtlen < ftlen)), p += 2;
+		if (dtlen < ftlen) {
+			lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
+			var llm = hMap(lct, mlcb, 0);
+			wbits(out, p, nlc - 257);
+			wbits(out, p + 5, ndc - 1);
+			wbits(out, p + 10, nlcc - 4);
+			p += 14;
+			for (var i = 0; i < nlcc; ++i) wbits(out, p + 3 * i, lct[clim[i]]);
+			p += 3 * nlcc;
+			var lcts = [lclt, lcdt];
+			for (var it = 0; it < 2; ++it) {
+				var clct = lcts[it];
+				for (var i = 0; i < clct.length; ++i) {
+					var len = clct[i] & 31;
+					wbits(out, p, llm[len]), p += lct[len];
+					if (len > 15) wbits(out, p, clct[i] >> 5 & 127), p += clct[i] >> 12;
+				}
+			}
+		} else lm = flm, ll = flt, dm = fdm, dl = fdt;
+		for (var i = 0; i < li; ++i) {
+			var sym = syms[i];
+			if (sym > 255) {
+				var len = sym >> 18 & 31;
+				wbits16(out, p, lm[len + 257]), p += ll[len + 257];
+				if (len > 7) wbits(out, p, sym >> 23 & 31), p += fleb[len];
+				var dst = sym & 31;
+				wbits16(out, p, dm[dst]), p += dl[dst];
+				if (dst > 3) wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst];
+			} else wbits16(out, p, lm[sym]), p += ll[sym];
+		}
+		wbits16(out, p, lm[256]);
+		return p + ll[256];
+	};
+	var deo = /*#__PURE__*/ new i32([
+		65540,
+		131080,
+		131088,
+		131104,
+		262176,
+		1048704,
+		1048832,
+		2114560,
+		2117632
+	]);
+	var et = /*#__PURE__*/ new u8(0);
+	var dflt = function(dat, lvl, plvl, pre, post, st) {
+		var s = st.z == null ? dat.length : st.z;
+		var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
+		var w = o.subarray(pre, o.length - post);
+		var lst = st.l;
+		var pos = (st.r || 0) & 7, wi = st.w || 0;
+		if (lvl) {
+			if (pos) w[0] = st.r >> 3;
+			var opt = deo[lvl - 1];
+			var n = opt >> 13, c = opt & 8191;
+			var msk_1 = (1 << plvl) - 1;
+			var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
+			var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
+			var hsh = function(i) {
+				return (dat[i] ^ dat[i + 1] << bs1_1 ^ dat[i + 2] << bs2_1) & msk_1;
+			};
+			var syms = new i32(25e3);
+			var lf = new u16(288), df = new u16(32);
+			var lc_1 = 0, eb = 0, i = st.i || 0, li = 0, bs = wi;
+			for (; i + 2 < s; ++i) {
+				var hv = hsh(i);
+				var imod = i & 32767, pimod = head[hv];
+				prev[imod] = pimod;
+				head[hv] = imod;
+				if (wi <= i) {
+					var rem = s - i;
+					if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
+						pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i - bs, pos);
+						li = lc_1 = eb = 0, bs = i;
+						for (var j = 0; j < 286; ++j) lf[j] = 0;
+						for (var j = 0; j < 30; ++j) df[j] = 0;
+					}
+					var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
+					if (rem > 2 && hv == hsh(i - dif)) {
+						var maxn = Math.min(n, rem) - 1;
+						var maxd = Math.min(32767, i);
+						var ml = Math.min(258, rem);
+						while (dif <= maxd && --ch_1 && imod != pimod) {
+							if (dat[i + l] == dat[i + l - dif]) {
+								var nl = 0;
+								for (; nl < ml && dat[i + nl] == dat[i + nl - dif]; ++nl);
+								if (nl > l) {
+									l = nl, d = dif;
+									if (nl > maxn) break;
+									var mmd = Math.min(dif, nl - 2);
+									var md = 0;
+									for (var j = 0; j < mmd; ++j) {
+										var ti = i - dif + j & 32767;
+										var cd = ti - prev[ti] & 32767;
+										if (cd > md) md = cd, pimod = ti;
+									}
+								}
+							}
+							imod = pimod, pimod = prev[imod];
+							dif += imod - pimod & 32767;
+						}
+					}
+					if (d) {
+						syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
+						var lin = revfl[l] & 31, din = revfd[d] & 31;
+						eb += fleb[lin] + fdeb[din];
+						++lf[257 + lin];
+						++df[din];
+						wi = i + l;
+						++lc_1;
+					} else {
+						syms[li++] = dat[i];
+						++lf[dat[i]];
+					}
+				}
+			}
+			for (i = Math.max(i, wi); i < s; ++i) {
+				syms[li++] = dat[i];
+				++lf[dat[i]];
+			}
+			pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i - bs, pos);
+			if (!lst) {
+				st.r = pos & 7 | w[pos / 8 | 0] << 3;
+				pos -= 7;
+				st.h = head, st.p = prev, st.i = i;
+			}
+		} else {
+			var z = Math.max(s, wi + lst);
+			for (var i = wi; i < z; i += 65535) {
+				var e = i + 65535;
+				if (e >= s) {
+					w[pos / 8 | 0] = lst;
+					e = s;
+				}
+				pos = wfblk(w, pos + 1, dat.subarray(i, e));
+			}
+			st.i = s;
+		}
+		return slc(o, 0, pre + shft(pos) + post);
+	};
+	var dopt = function(dat, opt, pre, post, st) {
+		if (!st) {
+			st = { l: 1 };
+			if (opt.dictionary) {
+				var dict = opt.dictionary.subarray(-32768);
+				var newDat = new u8(dict.length + dat.length);
+				newDat.set(dict);
+				newDat.set(dat, dict.length);
+				dat = newDat;
+				st.w = dict.length;
+			}
+		}
+		return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
+	};
+	var b2 = function(d, b) {
+		return d[b] | d[b + 1] << 8;
+	};
+	var b4 = function(d, b) {
+		return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
+	};
+	var b8 = function(d, b) {
+		return b4(d, b) + b4(d, b + 4) * 4294967296;
+	};
+	/**
+	* Compresses data with DEFLATE without any wrapper
+	* @param data The data to compress
+	* @param opts The compression options
+	* @returns The deflated version of the data
+	*/
+	function deflateSync(data, opts) {
+		return dopt(data, opts || {}, 0, 0);
+	}
+	function inflateSync(data, opts) {
+		return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
+	}
+	var te = typeof TextEncoder != "undefined" && /*#__PURE__*/ new TextEncoder();
+	var td = typeof TextDecoder != "undefined" && /*#__PURE__*/ new TextDecoder();
+	try {
+		td.decode(et, { stream: true });
+	} catch (e) {}
+	var dutf8 = function(d) {
+		for (var r = "", i = 0;;) {
+			var c = d[i++];
+			var eb = (c > 127) + (c > 223) + (c > 239);
+			if (i + eb > d.length) return {
+				s: r,
+				r: slc(d, i - 1)
+			};
+			if (!eb) r += String.fromCharCode(c);
+			else if (eb == 3) c = ((c & 15) << 18 | (d[i++] & 63) << 12 | (d[i++] & 63) << 6 | d[i++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
+			else if (eb & 1) r += String.fromCharCode((c & 31) << 6 | d[i++] & 63);
+			else r += String.fromCharCode((c & 15) << 12 | (d[i++] & 63) << 6 | d[i++] & 63);
+		}
+	};
+	/**
+	* Converts a string into a Uint8Array for use with compression/decompression methods
+	* @param str The string to encode
+	* @param latin1 Whether or not to interpret the data as Latin-1. This should
+	*               not need to be true unless decoding a binary string.
+	* @returns The string encoded in UTF-8/Latin-1 binary
+	*/
+	function strToU8(str, latin1) {
+		if (latin1) {
+			var ar_1 = new u8(str.length);
+			for (var i = 0; i < str.length; ++i) ar_1[i] = str.charCodeAt(i);
+			return ar_1;
+		}
+		if (te) return te.encode(str);
+		var l = str.length;
+		var ar = new u8(str.length + (str.length >> 1));
+		var ai = 0;
+		var w = function(v) {
+			ar[ai++] = v;
+		};
+		for (var i = 0; i < l; ++i) {
+			if (ai + 5 > ar.length) {
+				var n = new u8(ai + 8 + (l - i << 1));
+				n.set(ar);
+				ar = n;
+			}
+			var c = str.charCodeAt(i);
+			if (c < 128 || latin1) w(c);
+			else if (c < 2048) w(192 | c >> 6), w(128 | c & 63);
+			else if (c > 55295 && c < 57344) c = 65536 + ((c & 1023) << 10) | str.charCodeAt(++i) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+			else w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
+		}
+		return slc(ar, 0, ai);
+	}
+	/**
+	* Converts a Uint8Array to a string
+	* @param dat The data to decode to string
+	* @param latin1 Whether or not to interpret the data as Latin-1. This should
+	*               not need to be true unless encoding to binary string.
+	* @returns The original UTF-8/Latin-1 string
+	*/
+	function strFromU8(dat, latin1) {
+		if (latin1) {
+			var r = "";
+			for (var i = 0; i < dat.length; i += 16384) r += String.fromCharCode.apply(null, dat.subarray(i, i + 16384));
+			return r;
+		} else if (td) return td.decode(dat);
+		else {
+			var _a = dutf8(dat), s = _a.s, r = _a.r;
+			if (r.length) err(8);
+			return s;
+		}
+	}
+	var slzh = function(d, b) {
+		return b + 30 + b2(d, b + 26) + b2(d, b + 28);
+	};
+	var dzs = function(d, u, c) {
+		return u ? strFromU8(d) : c ? c(d) : strFromU8(d, true);
+	};
+	var rzd = function(e) {
+		return new Date((e >> 25) + 1980, (e >> 21 & 15) - 1, e >> 16 & 31, e >> 11 & 31, e >> 5 & 63, (e & 31) << 1);
+	};
+	var zh = function(d, b, c) {
+		var fnl = b2(d, b + 28), efl = b2(d, b + 30), fn = dzs(d.subarray(b + 46, b + 46 + fnl), b2(d, b + 8) & 2048, c), es = b + 46 + fnl;
+		var _a = z64hs(d, es, efl, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a[0], su = _a[1], off = _a[2];
+		return [
+			b2(d, b + 10),
+			rzd(b4(d, b + 12)),
+			sc,
+			su,
+			fn,
+			es + efl + b2(d, b + 32),
+			b4(d, b + 38),
+			off
+		];
+	};
+	var z64hs = function(d, b, l, sc, su, off) {
+		var nsc = sc == 0xffffffff, nsu = su == 0xffffffff, noff = off == 0xffffffff, e = b + l;
+		if (nsc + nsu + noff) {
+			for (; b + 4 < e; b += 4 + b2(d, b + 2)) if (b2(d, b) == 1) return [
+				nsc ? b8(d, b + 4 + 8 * nsu) : sc,
+				nsu ? b8(d, b + 4) : su,
+				noff ? b8(d, b + 4 + 8 * (nsu + nsc)) : off,
+				1
+			];
+		}
+		return [
+			sc,
+			su,
+			off,
+			0
+		];
+	};
+	/**
+	* Synchronously decompresses a ZIP archive. Prefer using `unzip` for better
+	* performance with more than one file.
+	* @param data The raw compressed ZIP file
+	* @param opts The ZIP extraction options
+	* @returns The decompressed files
+	*/
+	function unzipSync(data, opts) {
+		var files = Object.create(null);
+		var l = data.length;
+		var e = l - 22;
+		for (; b4(data, e) != 0x6054b50; --e) if (e < 0 || l - e > 65558) err(13);
+		var c = b2(data, e + 8);
+		var o = b4(data, e + 16);
+		if (b4(data, e - 20) == 0x7064b50) {
+			var ze = b8(data, e - 12);
+			if (b4(data, ze) == 0x6064b50) {
+				c = b4(data, ze + 32);
+				o = b8(data, ze + 48);
+			}
+		}
+		if (!c) return files;
+		var fltr = opts && opts.filter;
+		var fnd = opts && opts.filenameDecoder;
+		for (var i = 0; i < c; ++i) {
+			var _a = zh(data, o, fnd), c_1 = _a[0], mtm = _a[1], sc = _a[2], su = _a[3], fn = _a[4], no = _a[5], ea = _a[6], b = slzh(data, _a[7]);
+			o = no;
+			if (o > l || b + sc > l || c_1 == 8 && su > sc * 1032) err(13);
+			if (!fltr || fltr({
+				name: fn,
+				compression: c_1,
+				mtime: mtm,
+				attrs: ea,
+				size: sc,
+				originalSize: su
+			})) {
+				if (!c_1) files[fn] = slc(data, b, b + sc);
+				else if (c_1 == 8) files[fn] = inflateSync(data.subarray(b, b + sc), { out: new u8(su) });
+				else err(14, "unknown compression type " + c_1);
+			}
+		}
+		return files;
+	}
+	// engine/src/xml.ts
 	var NS = {
 		a: "http://schemas.openxmlformats.org/drawingml/2006/main",
 		p: "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -8953,18 +8651,62 @@ var AccessibleSlidesEngine = (function(exports) {
 		c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
 		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
 		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
+		ahyp: "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor",
 		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
 	};
 	var ELEMENT_NODE = 1;
+	var TEXT_NODE = 3;
 	function parseXml(text) {
-		return new import_lib.DOMParser({ onError: (level, message) => {
-			if (level === "fatalError") throw new Error(`Invalid XML: ${message}`);
-		} }).parseFromString(text, "text/xml");
+		return new import_lib.DOMParser({
+			locator: false,
+			onError: (level, message) => {
+				if (level === "fatalError") throw new Error(`Invalid XML: ${message}`);
+			}
+		}).parseFromString(text, "text/xml");
+	}
+	/**
+	* Reads UTF-8 bytes as text. JavaScriptCore has no TextDecoder, and decoding
+	* a character at a time is slow, so the work goes to built-in functions.
+	*/
+	function decodeUtf8(bytes) {
+		const latin1 = strFromU8(bytes, true);
+		if (!/[\x80-\xff]/.test(latin1)) return latin1;
+		try {
+			return decodeURIComponent(escape(latin1));
+		} catch {
+			return strFromU8(bytes);
+		}
+	}
+	/**
+	* The text of an XML part. Parts are UTF-8, sometimes with a byte order mark
+	* at the start (which is not part of the text), or UTF-16, which always has
+	* one. JavaScriptCore on the Mac has no TextDecoder to deal with either.
+	*/
+	function xmlText(bytes) {
+		const big = bytes[0] === 254 && bytes[1] === 255;
+		if (big || bytes[0] === 255 && bytes[1] === 254) {
+			const out = [];
+			for (let i = 2; i + 1 < bytes.length; i += 2) out.push(String.fromCharCode(big ? bytes[i] << 8 | bytes[i + 1] : bytes[i] | bytes[i + 1] << 8));
+			return out.join("");
+		}
+		return decodeUtf8(bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191 ? bytes.subarray(3) : bytes);
+	}
+	/** Parses a part's bytes, as they are in the package. */
+	var parseXmlBytes = (bytes) => parseXml(xmlText(bytes));
+	/** A document as the bytes of a part. */
+	var xmlBytes = (doc) => strToU8(serializeXml(doc));
+	/**
+	* Text from outside the deck (typed, pasted or suggested), without the
+	* characters XML cannot hold. One of them, such as the vertical tab Word uses
+	* for a line break, would make the whole file unreadable.
+	*/
+	function plainText(text) {
+		return text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "").replace(/[ ]*[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]+[ ]*/g, " ");
 	}
 	var DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n";
 	function serializeXml(doc) {
 		const text = new import_lib.XMLSerializer().serializeToString(doc);
-		return text.startsWith("<?xml") ? text : DECLARATION + text;
+		return text.startsWith("<?xml") ? text.replace(/^(<\?xml[^>]*?encoding=)(["'])[^"']*\2/, "$1$2UTF-8$2") : DECLARATION + text;
 	}
 	function isElement(node) {
 		return !!node && node.nodeType === ELEMENT_NODE;
@@ -8994,16 +8736,33 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 		return cur ?? null;
 	}
-	/** All descendants with this namespace and local name, in document order. */
-	function desc(el, ns, local) {
-		const list = el.getElementsByTagNameNS(ns, local);
+	/**
+	* Walks the tree itself: getElementsByTagNameNS keeps a live list and visits
+	* every node through callbacks, which took a third of the time of a check.
+	*/
+	function find(el, ns, local, most) {
 		const out = [];
-		for (let i = 0; i < list.length; i++) {
-			const item = list.item(i);
-			if (item) out.push(item);
+		let node = el.firstChild;
+		while (node) {
+			if (node.nodeType === ELEMENT_NODE && node.localName === local && node.namespaceURI === ns) {
+				if (out.push(node) === most) return out;
+			}
+			if (node.firstChild) {
+				node = node.firstChild;
+				continue;
+			}
+			while (node && !node.nextSibling) {
+				node = node.parentNode;
+				if (node === el) return out;
+			}
+			node = node && node.nextSibling;
 		}
 		return out;
 	}
+	/** All descendants with this namespace and local name, in document order. */
+	var desc = (el, ns, local) => find(el, ns, local, 1e400);
+	/** The first descendant with this namespace and local name. */
+	var firstDesc = (el, ns, local) => (el ? find(el, ns, local, 1)[0] : null) ?? null;
 	function make(doc, ns, qualifiedName, attrs = {}) {
 		const el = doc.createElementNS(ns, qualifiedName);
 		for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -9026,6 +8785,14 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 		parent.appendChild(child);
 		return child;
+	}
+	/** An element's text, '' for none. Nearly every a:t holds a single text node, which is read directly. */
+	function textOf(el) {
+		if (!el) return "";
+		const only = el.firstChild;
+		if (!only) return "";
+		if (only.nodeType === TEXT_NODE && !only.nextSibling) return only.nodeValue ?? "";
+		return el.textContent ?? "";
 	}
 	var FILL = [
 		"noFill",
@@ -9082,6 +8849,304 @@ var AccessibleSlidesEngine = (function(exports) {
 		"sp3d",
 		"extLst"
 	];
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
+	function _typeof(o) {
+		"@babel/helpers - typeof";
+		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
+			return typeof o;
+		} : function(o) {
+			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+		}, _typeof(o);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
+	function toPrimitive(t, e) {
+		if ("object" != _typeof(t) || !t) return t;
+		var r;
+		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+			var i = r.call(t, e || "default");
+			if ("object" != _typeof(i)) return i;
+			throw new TypeError("@@toPrimitive must return a primitive value.");
+		}
+		return ("string" === e ? String : Number)(t);
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
+	function toPropertyKey(t) {
+		var i = toPrimitive(t, "string");
+		return "symbol" == _typeof(i) ? i : i + "";
+	}
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
+	function _defineProperty(e, r, t) {
+		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+			value: t,
+			enumerable: !0,
+			configurable: !0,
+			writable: !0
+		}) : e[r] = t, e;
+	}
+	// engine/src/context.ts
+	var Context = class {
+		*slides() {
+			const total = this.pkg.slides.length;
+			for (const slide of this.pkg.slides) {
+				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
+				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
+				yield slide;
+			}
+		}
+		constructor(pkg, mode, options) {
+			_defineProperty(this, "pkg", void 0);
+			_defineProperty(this, "mode", void 0);
+			_defineProperty(this, "pass", "Preparing slides");
+			_defineProperty(
+				this,
+				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
+				"step",
+				0
+			);
+			_defineProperty(this, "steps", 1);
+			_defineProperty(this, "items", []);
+			_defineProperty(
+				this,
+				/** Entries for the overview slide, set when one will be added at the end of the run. */
+				"overview",
+				null
+			);
+			_defineProperty(this, "options", void 0);
+			_defineProperty(this, "settings", void 0);
+			_defineProperty(this, "presentation", void 0);
+			_defineProperty(
+				this,
+				/**
+				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
+				* the slides as they were opened. Later checks reorder shapes (reading
+				* order), so keys worked out again afterwards could swap between images
+				* that share a shape id, and alt text would land on the wrong image.
+				*/
+				"imageKeys",
+				/* @__PURE__ */ new Map()
+			);
+			this.pkg = pkg;
+			this.mode = mode;
+			this.options = {
+				...options,
+				...options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "")
+				}])) } : {},
+				...options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "").replace(/\s+/g, " ")
+				}])) } : {}
+			};
+			this.settings = {
+				...DEFAULT_SETTINGS,
+				...options.settings ?? {}
+			};
+			this.presentation = pkg.xml("ppt/presentation.xml");
+		}
+		enabled(checkId) {
+			return this.options.enabled?.[checkId] ?? CHECK_BY_ID[checkId].defaultOn;
+		}
+		/**
+		* Records a finding and says whether the caller should change the file.
+		* `reviewed` overrides the default review state for checks whose changes
+		* need a person to confirm them. `changes` is how many of the things found
+		* the caller will change, when that is not all of them.
+		*/
+		report(checkId, slide, finding) {
+			const id = `${checkId}:${slide}`;
+			const behaviour = CHECK_BY_ID[checkId].behaviour;
+			const canFix = finding.canFix ?? behaviour !== "flag";
+			let status;
+			let fix = false;
+			if (this.mode === "analyse") status = "found";
+			else if (!this.enabled(checkId)) status = "off";
+			else if (this.options.excluded?.includes(id)) status = "excluded";
+			else if (!canFix) status = "flag";
+			else {
+				fix = true;
+				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
+			}
+			const changed = fix ? finding.changes ?? finding.count : 0;
+			const existing = this.items.find((i) => i.id === id);
+			if (existing) {
+				existing.count += finding.count;
+				existing.changed += changed;
+				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
+				if (existing.status === "flag" || status === "needs-review") existing.status = status;
+			} else this.items.push({
+				id,
+				checkId,
+				slide,
+				count: finding.count,
+				changed,
+				severity: finding.severity,
+				detail: finding.detail,
+				status,
+				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
+			});
+			return fix;
+		}
+	};
+	function plural(n, one, many = `${one}s`) {
+		return `${n} ${n === 1 ? one : many}`;
+	}
+	// engine/src/zip.ts
+	var UTF8_NAME = 2048;
+	var crcTable;
+	function crc32(bytes) {
+		if (!crcTable) {
+			crcTable = /* @__PURE__ */ new Int32Array(256);
+			for (let i = 0; i < 256; i++) {
+				let c = i;
+				for (let k = 0; k < 8; k++) c = c & 1 ? c >>> 1 ^ 0xedb88320 : c >>> 1;
+				crcTable[i] = c;
+			}
+		}
+		const table = crcTable;
+		let crc = -1;
+		for (let i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 255] ^ crc >>> 8;
+		return ~crc >>> 0;
+	}
+	/** Now, as the ZIP format writes it (local time, to two seconds). */
+	function dosTime() {
+		const d = /* @__PURE__ */ new Date();
+		return (d.getFullYear() - 1980 << 25 | d.getMonth() + 1 << 21 | d.getDate() << 16 | d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1) >>> 0;
+	}
+	/** Reads the ZIP directory, or null where the file needs the fuller reader in fflate (ZIP64, or a damaged file it can explain). */
+	function readDirectory(bytes) {
+		const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+		let end = bytes.length - 22;
+		const earliest = Math.max(0, end - 65535);
+		while (end >= earliest && view.getUint32(end, true) !== 0x6054b50) end--;
+		if (end < earliest) return null;
+		const count = view.getUint16(end + 10, true);
+		let at = view.getUint32(end + 16, true);
+		if (count === 65535 || at === 0xffffffff) return null;
+		const entries = /* @__PURE__ */ new Map();
+		for (let i = 0; i < count; i++) {
+			if (at + 46 > end || view.getUint32(at, true) !== 33639248) return null;
+			const flags = view.getUint16(at + 8, true);
+			const method = view.getUint16(at + 10, true);
+			const packedSize = view.getUint32(at + 20, true);
+			const size = view.getUint32(at + 24, true);
+			const nameLength = view.getUint16(at + 28, true);
+			const local = view.getUint32(at + 42, true);
+			const next = at + 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+			if (flags & 1 || method !== 0 && method !== 8 || packedSize === 0xffffffff || size === 0xffffffff || next > end) return null;
+			if (local + 30 > bytes.length || view.getUint32(local, true) !== 67324752) return null;
+			const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+			if (start + packedSize > bytes.length || method === 8 && size > packedSize * 1032) return null;
+			const rawName = bytes.subarray(at + 46, at + 46 + nameLength);
+			entries.set(strFromU8(rawName, !(flags & UTF8_NAME)), {
+				rawName,
+				flags: flags & UTF8_NAME,
+				method,
+				time: view.getUint32(at + 12, true),
+				crc: view.getUint32(at + 16, true),
+				size,
+				packed: bytes.subarray(start, start + packedSize)
+			});
+			at = next;
+		}
+		return entries;
+	}
+	var Zip = class {
+		/** Throws when the bytes are not a ZIP file. */
+		constructor(bytes) {
+			_defineProperty(this, "entries", void 0);
+			_defineProperty(
+				this,
+				/** Parts unpacked so far, and parts added or replaced. */
+				"unpacked",
+				/* @__PURE__ */ new Map()
+			);
+			_defineProperty(this, "changed", /* @__PURE__ */ new Set());
+			const entries = readDirectory(bytes);
+			this.entries = entries ?? /* @__PURE__ */ new Map();
+			if (!entries) for (const [name, data] of Object.entries(unzipSync(bytes))) this.set(name, data);
+		}
+		/** Part names, in the order of the file; added parts come last. */
+		names() {
+			return [.../* @__PURE__ */ new Set([...this.entries.keys(), ...this.unpacked.keys()])];
+		}
+		has(name) {
+			return this.entries.has(name) || this.unpacked.has(name);
+		}
+		get(name) {
+			const ready = this.unpacked.get(name);
+			if (ready) return ready;
+			const entry = this.entries.get(name);
+			if (!entry) return void 0;
+			const data = entry.method === 0 ? entry.packed : inflateSync(entry.packed, { out: new Uint8Array(entry.size) });
+			this.unpacked.set(name, data);
+			return data;
+		}
+		set(name, data) {
+			this.unpacked.set(name, data);
+			this.changed.add(name);
+		}
+		/**
+		* Writes a ZIP file of the named parts (all of them if left out). Parts in
+		* `replaced` take those bytes; `store` says which new bytes are written
+		* without packing.
+		*/
+		write(store, names = this.names(), replaced) {
+			const now = dosTime();
+			const out = names.map((name) => {
+				const data = replaced?.get(name) ?? (this.changed.has(name) ? this.unpacked.get(name) : void 0);
+				if (!data) return this.entries.get(name);
+				const rawName = strToU8(name);
+				const stored = data.length === 0 || store(name);
+				return {
+					rawName,
+					flags: rawName.length === name.length ? 0 : UTF8_NAME,
+					method: stored ? 0 : 8,
+					time: now,
+					crc: crc32(data),
+					size: data.length,
+					packed: stored ? data : deflateSync(data, { level: 6 })
+				};
+			});
+			const directorySize = out.reduce((n, e) => n + 46 + e.rawName.length, 0);
+			const total = out.reduce((n, e) => n + 30 + e.rawName.length + e.packed.length, directorySize + 22);
+			if (total >= 0xffffffff || out.length >= 65535) throw new Error("The presentation is too large.");
+			const bytes = new Uint8Array(total);
+			const view = new DataView(bytes.buffer);
+			let at = 0;
+			let directory = total - 22 - directorySize;
+			const directoryStart = directory;
+			const fields = (to, e) => {
+				view.setUint16(to, 20, true);
+				view.setUint16(to + 2, e.flags, true);
+				view.setUint16(to + 4, e.method, true);
+				view.setUint32(to + 6, e.time, true);
+				view.setUint32(to + 10, e.crc, true);
+				view.setUint32(to + 14, e.packed.length, true);
+				view.setUint32(to + 18, e.size, true);
+				view.setUint16(to + 22, e.rawName.length, true);
+			};
+			for (const e of out) {
+				view.setUint32(directory, 33639248, true);
+				view.setUint16(directory + 4, 20, true);
+				fields(directory + 6, e);
+				view.setUint32(directory + 42, at, true);
+				bytes.set(e.rawName, directory + 46);
+				directory += 46 + e.rawName.length;
+				view.setUint32(at, 67324752, true);
+				fields(at + 4, e);
+				bytes.set(e.rawName, at + 30);
+				bytes.set(e.packed, at + 30 + e.rawName.length);
+				at += 30 + e.rawName.length + e.packed.length;
+			}
+			view.setUint32(directory, 0x6054b50, true);
+			view.setUint16(directory + 8, out.length, true);
+			view.setUint16(directory + 10, out.length, true);
+			view.setUint32(directory + 12, directorySize, true);
+			view.setUint32(directory + 16, directoryStart, true);
+			return bytes;
+		}
+	};
 	// engine/src/pptx.ts
 	var OpenError = class extends Error {
 		constructor(message, code) {
@@ -9096,20 +9161,24 @@ var AccessibleSlidesEngine = (function(exports) {
 	var Package = class {
 		constructor(bytes) {
 			_defineProperty(this, "files", void 0);
-			_defineProperty(this, "order", void 0);
 			_defineProperty(this, "docs", /* @__PURE__ */ new Map());
 			_defineProperty(this, "dirty", /* @__PURE__ */ new Set());
+			_defineProperty(
+				this,
+				/** Relationships read so far, by the path of their own part. */
+				"links",
+				/* @__PURE__ */ new Map()
+			);
 			_defineProperty(this, "slides", []);
 			_defineProperty(this, "slideWidth", void 0);
 			_defineProperty(this, "slideHeight", void 0);
 			if (bytes.length > 8 && bytes[0] === 208 && bytes[1] === 207 && bytes[2] === 17 && bytes[3] === 224) throw new OpenError("This file is password-protected or in the old .ppt format.", "encrypted");
 			try {
-				this.files = unzipSync(bytes);
+				this.files = new Zip(bytes);
 			} catch {
 				throw new OpenError("This file is not a PowerPoint (.pptx) file.", "not-zip");
 			}
-			this.order = Object.keys(this.files);
-			if (!this.files["ppt/presentation.xml"]) throw new OpenError("This file is not a PowerPoint (.pptx) presentation.", "not-pptx");
+			if (!this.files.has("ppt/presentation.xml")) throw new OpenError("This file is not a PowerPoint (.pptx) presentation.", "not-pptx");
 			try {
 				const pres = this.xml("ppt/presentation.xml");
 				if (pres.documentElement?.namespaceURI === STRICT_PRESENTATION) throw new OpenError("This presentation is saved as Strict Open XML, which this app cannot read. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file.", "not-pptx");
@@ -9123,34 +9192,32 @@ var AccessibleSlidesEngine = (function(exports) {
 			}
 		}
 		has(partPath) {
-			return partPath in this.files;
+			return this.files.has(partPath);
 		}
 		bytes(partPath) {
-			return this.files[partPath];
+			return this.files.get(partPath);
 		}
 		partPaths() {
-			return [...this.order];
+			return this.files.names();
 		}
 		xml(partPath) {
 			const cached = this.docs.get(partPath);
 			if (cached) return cached;
-			const raw = this.files[partPath];
+			const raw = this.files.get(partPath);
 			if (!raw) return null;
-			const doc = parseXml(strFromU8(raw));
+			const doc = parseXmlBytes(raw);
 			this.docs.set(partPath, doc);
 			return doc;
 		}
 		touch(partPath) {
+			this.links.delete(partPath);
 			this.dirty.add(partPath);
 		}
 		/** Adds a new XML part, or replaces one, to be written on save. */
 		putXml(partPath, doc) {
-			if (!(partPath in this.files)) {
-				this.files[partPath] = /* @__PURE__ */ new Uint8Array();
-				this.order.push(partPath);
-			}
+			if (!this.files.has(partPath)) this.files.set(partPath, /* @__PURE__ */ new Uint8Array());
 			this.docs.set(partPath, doc);
-			this.dirty.add(partPath);
+			this.touch(partPath);
 		}
 		/** Adds a relationship from one part to another and returns its id. */
 		addRelationship(partPath, type, target) {
@@ -9189,9 +9256,11 @@ var AccessibleSlidesEngine = (function(exports) {
 			const slash = partPath.lastIndexOf("/");
 			const dir = partPath.slice(0, slash);
 			const relsPath = `${dir}/_rels/${partPath.slice(slash + 1)}.rels`;
+			const known = this.links.get(relsPath);
+			if (known) return known;
 			const doc = this.xml(relsPath);
 			if (!doc?.documentElement) return [];
-			return kids(doc.documentElement, NS.rel, "Relationship").map((rel) => {
+			const links = kids(doc.documentElement, NS.rel, "Relationship").map((rel) => {
 				const external = rel.getAttribute("TargetMode") === "External";
 				const target = rel.getAttribute("Target") ?? "";
 				return {
@@ -9201,6 +9270,8 @@ var AccessibleSlidesEngine = (function(exports) {
 					external
 				};
 			});
+			this.links.set(relsPath, links);
+			return links;
 		}
 		loadSlides(pres) {
 			const presRels = this.rels("ppt/presentation.xml");
@@ -9208,7 +9279,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			(list ? kids(list, NS.p, "sldId") : []).forEach((sldId) => {
 				const rid = sldId.getAttributeNS(NS.r, "id");
 				const rel = presRels.find((r) => r.id === rid);
-				if (!rel || !this.files[rel.target]) return;
+				if (!rel || !this.files.has(rel.target)) return;
 				const rels = this.rels(rel.target);
 				const layoutPath = rels.find((r) => r.type.endsWith("/slideLayout"))?.target ?? null;
 				const masterPath = layoutPath ? this.rels(layoutPath).find((r) => r.type.endsWith("/slideMaster"))?.target ?? null : null;
@@ -9272,12 +9343,11 @@ var AccessibleSlidesEngine = (function(exports) {
 			}
 		}
 		save() {
-			const out = {};
-			for (const name of this.order) {
-				const doc = this.dirty.has(name) ? this.docs.get(name) : void 0;
-				out[name] = [doc ? strToU8(serializeXml(doc)) : this.files[name], { level: STORE_EXTENSIONS.test(name) ? 0 : 6 }];
+			for (const name of this.dirty) {
+				const doc = this.docs.get(name);
+				if (doc) this.files.set(name, xmlBytes(doc));
 			}
-			return zipSync(out);
+			return this.files.write((name) => STORE_EXTENSIONS.test(name));
 		}
 	};
 	/** Relationship targets are URIs: a space in a file name is written %20. */
@@ -9301,6 +9371,10 @@ var AccessibleSlidesEngine = (function(exports) {
 	var OLD_SLIDE_NUMBER = "Slide number (Accessible Slides)";
 	/** True for a slide number this app added, under its current or old name. */
 	var isAddedSlideNumber = (name) => name === "Slide number (EverySlide)" || name === OLD_SLIDE_NUMBER;
+	/** What is added to the title of a slide that carries on from the one before. */
+	var continuedLabel = (page, total) => total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+	/** True for a run holding only that label, which is English whatever the deck. */
+	var isContinuedLabel = (run) => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, "t")?.textContent ?? "");
 	var SHAPE_KINDS = [
 		"sp",
 		"pic",
@@ -9364,17 +9438,45 @@ var AccessibleSlidesEngine = (function(exports) {
 		walk(tree);
 		return out;
 	}
+	/**
+	* The placeholders of a layout or master, kept once read: every run of text
+	* asks for them, and no check adds, removes or renames one on a template.
+	*/
+	var templatePlaceholders = /* @__PURE__ */ new WeakMap();
+	function placeholdersOf(template) {
+		let all = templatePlaceholders.get(template);
+		if (!all) templatePlaceholders.set(template, all = shapes(template).filter((s) => s.placeholder));
+		return all;
+	}
+	/** The layout's or master's own version of a slide's placeholder. */
 	function findPlaceholder(doc, ph) {
 		if (!doc) return null;
-		const all = shapes(doc).filter((s) => s.placeholder);
+		const all = placeholdersOf(doc);
 		return all.find((s) => s.placeholder.idx === ph.idx && ph.idx !== "0") ?? all.find((s) => s.placeholder.type === ph.type) ?? (ph.type === "ctrTitle" ? all.find((s) => s.placeholder.type === "title") : void 0) ?? (ph.type === "title" ? all.find((s) => s.placeholder.type === "ctrTitle") : void 0) ?? null;
+	}
+	/**
+	* The master placeholder that a slide or layout placeholder takes its look
+	* from. A master has one of each kind (title, body, date, footer, number) and
+	* its idx values mean nothing outside it: idx 2 is its date, but the second
+	* column on a Two Content slide. So the kind decides, never the idx.
+	*/
+	function findMasterPlaceholder(master, ph) {
+		if (!master) return null;
+		const type = ph.type === "ctrTitle" ? "title" : [
+			"title",
+			"dt",
+			"ftr",
+			"sldNum",
+			"hdr"
+		].includes(ph.type) ? ph.type : "body";
+		return placeholdersOf(master).find((s) => s.placeholder.type === type) ?? null;
 	}
 	function paragraphs(txBody) {
 		return kids(txBody, NS.a, "p");
 	}
 	function paragraphText(p) {
 		let text = "";
-		for (const child of kids(p, NS.a)) if (child.localName === "r" || child.localName === "fld") text += kid(child, NS.a, "t")?.textContent ?? "";
+		for (const child of kids(p, NS.a)) if (child.localName === "r" || child.localName === "fld") text += textOf(kid(child, NS.a, "t"));
 		else if (child.localName === "br") text += "\n";
 		return text;
 	}
@@ -9415,8 +9517,15 @@ var AccessibleSlidesEngine = (function(exports) {
 		for (const el of desc(doc, NS.p, "cNvPr")) max = Math.max(max, Number(el.getAttribute("id") ?? 0));
 		return max;
 	}
+	/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+	function nextSlideId(list) {
+		const used = new Set(kids(list, NS.p, "sldId").map((el) => Number(el.getAttribute("id") ?? 0)));
+		let id = Math.max(255, ...used) + 1;
+		if (id >= 0x80000000) for (id = 256; used.has(id);) id++;
+		return id;
+	}
 	// engine/src/report.ts
-	var escape$1 = (text) => text.replace(/[&<>"]/g, (c) => ({
+	var escape$2 = (text) => text.replace(/[&<>"]/g, (c) => ({
 		"&": "&amp;",
 		"<": "&lt;",
 		">": "&gt;",
@@ -9430,10 +9539,10 @@ var AccessibleSlidesEngine = (function(exports) {
 		return item.slide === 0 ? "Whole deck" : `Slide ${at(item.slide)}`;
 	}
 	function list(items, empty, at) {
-		if (!items.length) return `<p>${escape$1(empty)}</p>`;
+		if (!items.length) return `<p>${escape$2(empty)}</p>`;
 		return `<ul>${items.map((i) => {
 			const check = CHECK_BY_ID[i.checkId];
-			return `<li><strong>${escape$1(where(i, at))}: ${escape$1(check.title)}</strong> (${escape$1(check.reference)}). ${escape$1(i.detail)}</li>`;
+			return `<li><strong>${escape$2(where(i, at))}: ${escape$2(check.title)}</strong> (${escape$2(check.reference)}). ${escape$2(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
 	var ADDED_SLIDE_NAMES = {
@@ -9465,7 +9574,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessibility report: ${escape$1(input.outputName)}</title>
+<title>Accessibility report: ${escape$2(input.outputName)}</title>
 <style>
   :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
@@ -9483,7 +9592,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <body>
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape$1(input.outputName)}, made from ${escape$1(input.fileName)} on ${escape$1(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escape$2(input.outputName)}, made from ${escape$2(input.fileName)} on ${escape$2(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 ${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
 
 ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="note">
@@ -9501,13 +9610,13 @@ ${list(fixed, "No changes were applied.", at)}
 ${list(excluded, "You kept every change.", at)}
 
 <h2>Checks turned off (${off.length})</h2>
-${off.length ? `<ul>${off.map((c) => `<li>${escape$1(c.title)} (${escape$1(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
+${off.length ? `<ul>${off.map((c) => `<li>${escape$2(c.title)} (${escape$2(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
 ${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", at)}` : ""}
 ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>" : ""}
 
 <h2>Settings used</h2>
 <ul>
-<li>Font: ${escape$1(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
+<li>Font: ${escape$2(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
@@ -9523,7 +9632,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	/** Turns a Harvard reference written in Markdown (*italic*, [url](url)) into HTML. */
 	function harvardHtml(markdown) {
-		return escape$1(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
+		return escape$2(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
 	}
 	// engine/src/geometry.ts
 	var EMU_PER_POINT = 12700;
@@ -9572,15 +9681,68 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (vert && vert !== "horz") return false;
 		return Number(bodyPr?.getAttribute("rot") ?? 0) % 216e5 === 0;
 	}
+	/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
+	function placedBy(shape, slide) {
+		const own = xfrmOf(shape.el);
+		if (boxOf(own) || !shape.placeholder) return own;
+		const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
+		if (boxOf(fromLayout)) return fromLayout;
+		return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
+	}
 	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 	function shapeBox(shape, slide) {
-		if (inGroup(shape.el)) return null;
-		const own = boxOf(xfrmOf(shape.el));
-		if (own) return own;
-		if (!shape.placeholder) return null;
-		const fromLayout = boxOf(xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el));
-		if (fromLayout) return fromLayout;
-		return boxOf(xfrmOf(findPlaceholder(slide.master, shape.placeholder)?.el));
+		return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
+	}
+	/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
+	function turned(box, rot) {
+		const angle = rot / 6e4 % 180 * (Math.PI / 180);
+		if (!angle) return {
+			...box,
+			exact: true
+		};
+		const cos = Math.abs(Math.cos(angle));
+		const sin = Math.abs(Math.sin(angle));
+		const cx = box.cx * cos + box.cy * sin;
+		const cy = box.cx * sin + box.cy * cos;
+		return {
+			x: box.x + (box.cx - cx) / 2,
+			y: box.y + (box.cy - cy) / 2,
+			cx,
+			cy,
+			exact: rot % 54e5 === 0
+		};
+	}
+	/**
+	* Where the shape is drawn on the slide, with its rotation and the scaling of
+	* any groups it is in worked out. Null if unknown, including inside a group
+	* that is itself turned. For seeing what lies behind what; text is only ever
+	* resized using shapeBox().
+	*/
+	function drawnBox(shape, slide) {
+		const xfrm = placedBy(shape, slide);
+		const box = boxOf(xfrm);
+		if (!box) return null;
+		let out = turned(box, Number(xfrm?.getAttribute("rot") ?? 0));
+		for (let node = shape.el.parentNode; node && node.localName !== "spTree"; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const group = xfrmOf(node);
+			if (!group) continue;
+			const at = boxOf(group);
+			const chOff = kid(group, NS.a, "chOff");
+			const chExt = kid(group, NS.a, "chExt");
+			if (!at || !chOff || !chExt || Number(group.getAttribute("rot") ?? 0) || ["1", "true"].includes(group.getAttribute("flipH") ?? "") || ["1", "true"].includes(group.getAttribute("flipV") ?? "")) return null;
+			const scale = (size, inside) => inside > 0 ? size / inside : 1;
+			const sx = scale(at.cx, Number(chExt.getAttribute("cx")));
+			const sy = scale(at.cy, Number(chExt.getAttribute("cy")));
+			out = {
+				x: at.x + (out.x - Number(chOff.getAttribute("x"))) * sx,
+				y: at.y + (out.y - Number(chOff.getAttribute("y"))) * sy,
+				cx: out.cx * sx,
+				cy: out.cy * sy,
+				exact: out.exact
+			};
+		}
+		return out;
 	}
 	function overlapShare(inner, outer) {
 		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
@@ -9588,25 +9750,35 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
 		return w * h / (inner.cx * inner.cy);
 	}
+	var DRAWN = [
+		"sp",
+		"pic",
+		"graphicFrame",
+		"cxnSp"
+	];
+	/**
+	* Every shape in the order it is drawn, with the shapes in groups and in
+	* mc:AlternateContent (whose first choice PowerPoint draws) in their place.
+	*/
+	function drawingOrder(parent, out = []) {
+		for (const el of kids(parent)) if (el.namespaceURI === NS.mc && el.localName === "AlternateContent") {
+			const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+			if (choice) drawingOrder(choice, out);
+		} else if (el.localName === "grpSp") drawingOrder(el, out);
+		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
+		return out;
+	}
 	/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
 	function shapesBehind(shape, slide) {
 		const out = [];
 		const tree = spTree(slide.doc);
 		if (tree) {
-			const top = kids(tree, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			const index = top.indexOf(shape.el);
-			const below = index >= 0 ? top.slice(0, index) : [];
-			for (const el of below.reverse()) {
+			const all = drawingOrder(tree);
+			for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
 				const info = shapeInfo(el);
 				out.push({
 					info,
-					box: shapeBox(info, slide)
+					box: drawnBox(info, slide)
 				});
 			}
 		}
@@ -9614,19 +9786,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const artwork = (doc) => {
 			const t = doc ? spTree(doc) : null;
 			if (!t) return;
-			const els = kids(t, NS.p).filter((k) => [
-				"sp",
-				"pic",
-				"graphicFrame",
-				"cxnSp",
-				"grpSp"
-			].includes(k.localName ?? ""));
-			for (const el of els.reverse()) {
+			for (const el of drawingOrder(t).reverse()) {
 				const info = shapeInfo(el);
 				if (info.placeholder) continue;
 				out.push({
 					info,
-					box: boxOf(xfrmOf(el))
+					box: drawnBox(info, slide)
 				});
 			}
 		};
@@ -9644,23 +9809,28 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Share of a text box a shape must cover to count as the whole background. */
 	var FULLY_BEHIND = .9;
 	function whatIsBehind(shape, slide, fillKind) {
-		const box = shapeBox(shape, slide);
-		if (!box) return { kind: "complex" };
+		const drawn = drawnBox(shape, slide);
+		if (!drawn) return { kind: "complex" };
+		const box = {
+			...drawn,
+			cx: Math.max(1, drawn.cx),
+			cy: Math.max(1, drawn.cy)
+		};
 		for (const { info, box: other } of shapesBehind(shape, slide)) {
 			if (!other) {
 				if (info.kind === "cxnSp") continue;
-				if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 				if (fillKind(info.el) === "none") continue;
 				return { kind: "complex" };
 			}
 			const share = overlapShare(box, other);
 			if (share < .25) continue;
-			if (info.kind === "pic" || info.kind === "graphicFrame" || info.kind === "grpSp") return { kind: "complex" };
+			if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
 			if (info.kind === "cxnSp") continue;
 			const kind = fillKind(info.el);
 			if (kind === "none") continue;
 			if (kind === "complex") return { kind: "complex" };
-			if (share < FULLY_BEHIND) return { kind: "complex" };
+			if (share < FULLY_BEHIND || !other.exact) return { kind: "complex" };
 			return {
 				kind: "solid",
 				el: info.el
@@ -9717,6 +9887,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function lineHeight(font) {
 		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
 	}
+	/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
+	var FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
 	/**
 	* An estimate of the height the text needs. Each run's characters are given
 	* the average width of its font (bold 6% wider) with a 5% margin for
@@ -9741,8 +9913,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const room = roomOf(paragraph, index);
 			const usable = Math.max(1, width - lIns - rIns - room.indent);
 			const sizes = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld").map((r) => sizeOf(r, paragraph));
-			const endSize = Number(kid(paragraph, NS.a, "endParaRPr")?.getAttribute("sz") ?? 0) / 100;
-			const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
+			const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, "endParaRPr") ?? paragraph, paragraph);
 			const stretches = [{
 				words: [0],
 				spaces: [0]
@@ -9753,10 +9924,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				spaces: [0]
 			});
 			else if (child.localName === "r" || child.localName === "fld") {
-				const t = kid(child, NS.a, "t")?.textContent ?? "";
+				const t = textOf(kid(child, NS.a, "t"));
 				const rPr = kid(child, NS.a, "rPr");
 				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
-				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i] * EMU_PER_POINT;
+				const em = sizes[i] * EMU_PER_POINT;
+				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
 				const stretch = stretches[stretches.length - 1];
 				for (const ch of t) if (ch === " " || ch === "	") {
 					stretch.spaces[stretch.spaces.length - 1] += glyph;
@@ -9764,7 +9936,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						stretch.words.push(0);
 						stretch.spaces.push(0);
 					}
-				} else stretch.words[stretch.words.length - 1] += glyph;
+				} else stretch.words[stretch.words.length - 1] += FULL_WIDTH.test(ch) ? em : glyph;
 				i++;
 			}
 			let lines = 0;
@@ -9844,6 +10016,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function channel(v) {
 		const s = v / 255;
 		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+	}
+	/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
+	function fromLinear(v) {
+		return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
 	}
 	function luminance([r, g, b]) {
 		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
@@ -9938,10 +10114,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					]);
 					break;
 				}
-				case "shade":
-					out = out.map((c) => c * val);
+				case "satMod": {
+					const [h, s, l] = rgbToHsl$1(out);
+					out = hslToRgb$1([
+						h,
+						Math.min(1, s * val),
+						l
+					]);
 					break;
-				case "tint": out = out.map((c) => c + (255 - c) * (1 - val));
+				}
+				case "shade":
+					out = out.map((c) => fromLinear(channel(c) * val));
+					break;
+				case "tint": out = out.map((c) => fromLinear(channel(c) * val + (1 - val)));
 			}
 		}
 		return out.map((c) => Math.round(c));
@@ -9994,11 +10179,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 		};
 		apply(masterMap);
-		for (const doc of [slide.layout, slide.doc]) apply(path(doc?.documentElement, NS.p, "clrMapOvr")?.getElementsByTagNameNS(NS.a, "overrideClrMapping").item(0) ?? null);
+		for (const doc of [slide.layout, slide.doc]) apply(firstDesc(path(doc?.documentElement, NS.p, "clrMapOvr"), NS.a, "overrideClrMapping"));
 		return map;
 	}
 	function themeColour(slide, name) {
-		const scheme = slide.theme?.getElementsByTagNameNS(NS.a, "clrScheme").item(0);
+		const scheme = firstDesc(slide.theme, NS.a, "clrScheme");
 		if (!scheme) return null;
 		const mapped = colourMap(slide)[name] ?? name;
 		const el = kid(scheme, NS.a, mapped);
@@ -10096,7 +10281,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		if (bgRef) {
 			const idx = Number(bgRef.getAttribute("idx") ?? 0);
 			const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
-			const list = slide.theme?.getElementsByTagNameNS(NS.a, "bgFillStyleLst").item(0);
+			const list = firstDesc(slide.theme, NS.a, "bgFillStyleLst");
 			const style = list && idx > 1e3 ? kids(list, NS.a)[idx - 1001] : null;
 			if (style?.localName === "solidFill") {
 				const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
@@ -10143,10 +10328,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			source: "default"
 		};
 	}
+	/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
+	function groupFill(el, slide) {
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const props = kid(node, NS.p, "grpSpPr");
+			if (!kid(props, NS.a, "grpFill")) return fillOf(props, slide);
+		}
+	}
 	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
 	function ownFill(el, slide) {
 		const own = fillOf(kid(el, NS.p, "spPr"), slide);
 		if (own) return own;
+		if (kid(kid(el, NS.p, "spPr"), NS.a, "grpFill")) return groupFill(el, slide);
 		const fillRef = path(el, NS.p, "style", "fillRef");
 		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
 			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
@@ -10171,11 +10365,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const onLayout = findPlaceholder(slide.layout, shape.placeholder);
 			own = onLayout ? ownFill(onLayout.el, slide) : void 0;
 			if (!own) {
-				const onMaster = findPlaceholder(slide.master, shape.placeholder);
+				const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
 				own = onMaster ? ownFill(onMaster.el, slide) : void 0;
 			}
 		}
 		if (own && own.kind !== "none") return own;
+		return fillBehind(shape, slide);
+	}
+	/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
+	function fillBehind(shape, slide) {
 		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
 		if (behind?.kind === "complex") return {
 			kind: "complex",
@@ -10186,7 +10384,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	/** The shape itself and the layout and master placeholders it takes its look from. */
 	function lookFrom(shape, slide) {
-		const inherited = shape.placeholder ? [slide.layout, slide.master].map((doc) => findPlaceholder(doc, shape.placeholder)?.el) : [];
+		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
 		return [shape.el, ...inherited].filter((el) => !!el);
 	}
 	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
@@ -10246,13 +10444,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			origin: "shape"
 		});
 		if (shape.placeholder) {
-			for (const [doc, origin] of [[slide.layout, "layout"], [slide.master, "master"]]) {
-				const ph = findPlaceholder(doc, shape.placeholder);
-				chain.push({
-					el: levelStyle(ph ? listStyle(ph.el) : null, level),
-					origin
-				});
-			}
+			for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), "layout"], [findMasterPlaceholder(slide.master, shape.placeholder), "master"]]) chain.push({
+				el: levelStyle(ph ? listStyle(ph.el) : null, level),
+				origin
+			});
 			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
 			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
 			chain.push({
@@ -10358,7 +10553,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		if (face && !face.startsWith("+")) return face;
 		const heading = face ? face.startsWith("+mj") : shape.role === "title";
-		return kid(slide.theme?.getElementsByTagNameNS(NS.a, heading ? "majorFont" : "minorFont").item(0), NS.a, "latin")?.getAttribute("typeface") || null;
+		return kid(firstDesc(slide.theme, NS.a, heading ? "majorFont" : "minorFont"), NS.a, "latin")?.getAttribute("typeface") || null;
 	}
 	// engine/src/edit.ts
 	/** a:rPr must be the first child of a:r, a:fld and a:br. */
@@ -10387,8 +10582,33 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
 		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
 	}
+	var LINK_COLOUR_URI = "{A12FA001-AC4F-418D-AE19-62706E023703}";
+	/**
+	* True when a link is drawn in its text's own colour. PowerPoint draws links
+	* in the theme's link colour, whatever colour the text has, unless the link
+	* has this setting (PowerPoint 2019 and later).
+	*/
+	function linkUsesTextColour(link) {
+		return kids(kid(link, NS.a, "extLst") ?? link, NS.a, "ext").some((ext) => kids(ext, NS.ahyp, "hlinkClr").some((c) => c.getAttribute("val") === "tx"));
+	}
+	function useTextColour(link) {
+		if (linkUsesTextColour(link)) return;
+		const doc = link.ownerDocument;
+		let extLst = kid(link, NS.a, "extLst");
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			link.appendChild(extLst);
+		}
+		for (const old of kids(extLst, NS.a, "ext")) if (old.getAttribute("uri") === LINK_COLOUR_URI) remove(old);
+		const ext = make(doc, NS.a, "a:ext", { uri: LINK_COLOUR_URI });
+		ext.appendChild(make(doc, NS.ahyp, "ahyp:hlinkClr", { val: "tx" }));
+		extLst.appendChild(ext);
+	}
 	function setRunColour(run, rgb) {
-		setFill(ensureRunProps(run), rgb, RPR_ORDER);
+		const rPr = ensureRunProps(run);
+		setFill(rPr, rgb, RPR_ORDER);
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (link) useTextColour(link);
 	}
 	function setLatinFont(rPr, typeface) {
 		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
@@ -10404,6 +10624,30 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const lnSpc = make(doc, NS.a, "a:lnSpc");
 		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
 		insertOrdered(pPr, lnSpc, PPR_ORDER);
+	}
+	/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+	var BULLET_INDENT = 342900;
+	/**
+	* Gives a paragraph a real bullet of its own, in place of any other bullet
+	* settings (a second choice of either kind would make the file invalid).
+	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+	* the bullet against the first letter, so an indent with no room is replaced.
+	*/
+	function setBullet(pPr) {
+		const doc = pPr.ownerDocument;
+		for (const old of kids(pPr, NS.a)) if ([
+			"buNone",
+			"buAutoNum",
+			"buChar",
+			"buBlip",
+			"buFontTx"
+		].includes(old.localName ?? "")) remove(old);
+		const margin = Number(pPr.getAttribute("marL") ?? 0);
+		const left = margin > 0 ? margin : BULLET_INDENT;
+		if (left !== margin) pPr.setAttribute("marL", String(left));
+		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
 	}
 	/** Replaces the slide, layout or master background with a solid colour. */
 	function setBackground(doc, rgb) {
@@ -10471,10 +10715,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return `${part.slice(0, slash + 1)}_rels/${part.slice(slash + 1)}.rels`;
 	};
 	var dirOf = (part) => part.slice(0, Math.max(0, part.lastIndexOf("/")));
-	function relationships(files, part) {
-		const rels = files[relsPathOf(part)];
+	function readLinks(part, rels) {
 		if (!rels) return [];
-		return kids(parseXml(strFromU8(rels)).documentElement).map((el) => {
+		return kids(parseXmlBytes(rels).documentElement).map((el) => {
 			const external = el.getAttribute("TargetMode") === "External";
 			const target = el.getAttribute("Target") ?? "";
 			return {
@@ -10490,7 +10733,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* slide, and one lecture video can be larger than all its slides together.
 	* A video keeps its poster picture, so the slide looks the same.
 	*/
-	function dropPlayableMedia(files, part, slide) {
+	function dropPlayableMedia(deck, changes, part, slide) {
 		const ids = new Set(slide.rels.filter((r) => /\/(video|audio|media)$/.test(r.type)).map((r) => r.id));
 		if (!ids.size) return;
 		const root = slide.doc.documentElement;
@@ -10506,114 +10749,150 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (el.localName === "timing" || el.localName === "transition" || inside.length) remove(el);
 		}
 		const relsPath = relsPathOf(part);
-		const relsDoc = parseXml(strFromU8(files[relsPath]));
+		const relsDoc = parseXmlBytes(deck.get(relsPath));
 		for (const el of kids(relsDoc.documentElement)) if (ids.has(el.getAttribute("Id") ?? "")) remove(el);
-		files[relsPath] = strToU8(serializeXml(relsDoc));
+		changes.set(relsPath, xmlBytes(relsDoc));
 	}
-	function quickSingleSlide(bytes, number) {
-		const files = unzipSync(bytes);
-		const presPath = "ppt/presentation.xml";
-		const presBytes = files[presPath];
-		if (!presBytes) throw new Error("This file is not a PowerPoint (.pptx) presentation.");
-		const pres = parseXml(strFromU8(presBytes));
-		const root = pres.documentElement;
-		const list = path(root, NS.p, "sldIdLst");
-		if (!list) return bytes;
-		const presRels = relationships(files, presPath);
-		const ids = kids(list, NS.p, "sldId").filter((el) => {
-			const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, "id"));
-			return !!rel && !!files[rel.target];
-		});
-		if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
-		const selected = presRels.find((r) => !r.external && r.id === ids[number - 1].getAttributeNS(NS.r, "id"));
-		if (selected && files[selected.target]) {
-			const related = (part, type) => part ? relationships(files, part).find((r) => !r.external && r.type.endsWith("/" + type))?.target ?? null : null;
-			const read = (part) => part && files[part] ? parseXml(strFromU8(files[part])) : null;
-			const layoutPath = related(selected.target, "slideLayout");
-			const masterPath = related(layoutPath, "slideMaster");
-			const slide = {
-				number,
-				path: selected.target,
-				doc: read(selected.target),
-				rels: relationships(files, selected.target),
-				layoutPath,
-				masterPath,
-				layout: read(layoutPath),
-				master: read(masterPath),
-				theme: read(related(masterPath, "theme"))
+	/**
+	* A deck that one-slide copies are made from. Moving between slides makes
+	* many copies of the same deck, so what they share is read once and kept:
+	* the relationships, and the layouts, masters and themes, which a copy never
+	* changes.
+	*/
+	var SlideCopier = class {
+		constructor(bytes) {
+			_defineProperty(this, "bytes", void 0);
+			_defineProperty(this, "deck", void 0);
+			_defineProperty(this, "links", /* @__PURE__ */ new Map());
+			_defineProperty(this, "templates", /* @__PURE__ */ new Map());
+			this.bytes = bytes;
+			this.deck = new Zip(bytes);
+		}
+		linksOf(part) {
+			let links = this.links.get(part);
+			if (!links) this.links.set(part, links = readLinks(part, this.deck.get(relsPathOf(part))));
+			return links;
+		}
+		template(part) {
+			if (!part) return null;
+			const kept = this.templates.get(part);
+			if (kept) return kept;
+			const raw = this.deck.get(part);
+			if (!raw) return null;
+			const doc = parseXmlBytes(raw);
+			this.templates.set(part, doc);
+			return doc;
+		}
+		/** A copy that holds only slide `number` (1-based). */
+		copy(number) {
+			const { deck } = this;
+			const changes = /* @__PURE__ */ new Map();
+			/** A part as it is in the copy so far. */
+			const current = (part) => changes.get(part) ?? deck.get(part);
+			const relationships = (part) => {
+				const changed = changes.get(relsPathOf(part));
+				return changed ? readLinks(part, changed) : this.linksOf(part);
 			};
-			const themed = (which) => slide.theme && kid(desc(slide.theme, NS.a, which + "Font")[0], NS.a, "latin")?.getAttribute("typeface");
-			const major = themed("major"), minor = themed("minor");
-			for (const { body, shape } of textBodies(slide.doc)) for (const paragraph of kids(body, NS.a, "p")) {
-				const pPr = kid(paragraph, NS.a, "pPr");
-				const inherited = [pPr, ...levelChain(shape, slide, pres, Number(pPr?.getAttribute("lvl") ?? 0)).map((s) => s.el)].map((el) => path(el, NS.a, "defRPr", "latin")?.getAttribute("typeface")).find(Boolean);
-				const ref = path(shape.el, NS.p, "style", "fontRef")?.getAttribute("idx");
-				for (const run of runs(paragraph)) {
-					const own = path(run, NS.a, "rPr", "latin")?.getAttribute("typeface");
-					if (own && !own.startsWith("+")) continue;
-					const face = own || inherited || (ref === "major" || !ref && shape.role === "title" ? "+mj-lt" : "+mn-lt");
-					const resolved = face === "+mj-lt" ? major : face === "+mn-lt" ? minor : face;
-					if (resolved && !resolved.startsWith("+")) setLatinFont(ensureRunProps(run), resolved);
+			const presPath = "ppt/presentation.xml";
+			const presBytes = deck.get(presPath);
+			if (!presBytes) throw new Error("This file is not a PowerPoint (.pptx) presentation.");
+			const pres = parseXmlBytes(presBytes);
+			const root = pres.documentElement;
+			const list = path(root, NS.p, "sldIdLst");
+			if (!list) return this.bytes;
+			const presRels = relationships(presPath);
+			const ids = kids(list, NS.p, "sldId").filter((el) => {
+				const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, "id"));
+				return !!rel && deck.has(rel.target);
+			});
+			if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+			const selected = presRels.find((r) => !r.external && r.id === ids[number - 1].getAttributeNS(NS.r, "id"));
+			if (selected && deck.has(selected.target)) {
+				const related = (part, type) => part ? relationships(part).find((r) => !r.external && r.type.endsWith("/" + type))?.target ?? null : null;
+				const layoutPath = related(selected.target, "slideLayout");
+				const masterPath = related(layoutPath, "slideMaster");
+				const slide = {
+					number,
+					path: selected.target,
+					doc: parseXmlBytes(deck.get(selected.target)),
+					rels: relationships(selected.target),
+					layoutPath,
+					masterPath,
+					layout: this.template(layoutPath),
+					master: this.template(masterPath),
+					theme: this.template(related(masterPath, "theme"))
+				};
+				const themed = (which) => slide.theme && kid(desc(slide.theme, NS.a, which + "Font")[0], NS.a, "latin")?.getAttribute("typeface");
+				const major = themed("major"), minor = themed("minor");
+				for (const { body, shape } of textBodies(slide.doc)) for (const paragraph of kids(body, NS.a, "p")) {
+					const pPr = kid(paragraph, NS.a, "pPr");
+					const inherited = [pPr, ...levelChain(shape, slide, pres, Number(pPr?.getAttribute("lvl") ?? 0)).map((s) => s.el)].map((el) => path(el, NS.a, "defRPr", "latin")?.getAttribute("typeface")).find(Boolean);
+					const ref = path(shape.el, NS.p, "style", "fontRef")?.getAttribute("idx");
+					for (const run of runs(paragraph)) {
+						const own = path(run, NS.a, "rPr", "latin")?.getAttribute("typeface");
+						if (own && !own.startsWith("+")) continue;
+						const face = own || inherited || (ref === "major" || !ref && shape.role === "title" ? "+mj-lt" : "+mn-lt");
+						const resolved = face === "+mj-lt" ? major : face === "+mn-lt" ? minor : face;
+						if (resolved && !resolved.startsWith("+")) setLatinFont(ensureRunProps(run), resolved);
+					}
 				}
+				dropPlayableMedia(deck, changes, selected.target, slide);
+				changes.set(selected.target, xmlBytes(slide.doc));
 			}
-			dropPlayableMedia(files, selected.target, slide);
-			files[selected.target] = strToU8(serializeXml(slide.doc));
+			const dropped = /* @__PURE__ */ new Set();
+			const chosen = ids[number - 1];
+			for (const el of kids(list, NS.p, "sldId")) {
+				if (el === chosen) continue;
+				dropped.add(el.getAttributeNS(NS.r, "id") ?? "");
+				list.removeChild(el);
+			}
+			const first = Number(root.getAttribute("firstSlideNum") ?? 1);
+			root.setAttribute("firstSlideNum", String((Number.isFinite(first) ? first : 1) + number - 1));
+			const shows = path(root, NS.p, "custShowLst");
+			if (shows) remove(shows);
+			changes.set(presPath, xmlBytes(pres));
+			const presRelsPath = relsPathOf(presPath);
+			const relsDoc = parseXmlBytes(deck.get(presRelsPath));
+			for (const el of kids(relsDoc.documentElement)) if (dropped.has(el.getAttribute("Id") ?? "")) relsDoc.documentElement.removeChild(el);
+			changes.set(presRelsPath, xmlBytes(relsDoc));
+			const droppedTargets = new Set(presRels.filter((r) => dropped.has(r.id)).map((r) => r.target));
+			const keep = /* @__PURE__ */ new Set(["[Content_Types].xml", "_rels/.rels"]);
+			const queue = relationships("").filter((r) => !r.external).map((r) => r.target);
+			while (queue.length) {
+				const part = queue.pop();
+				if (keep.has(part) || droppedTargets.has(part) || !deck.has(part)) continue;
+				keep.add(part);
+				if (deck.has(relsPathOf(part))) keep.add(relsPathOf(part));
+				for (const rel of relationships(part)) if (!rel.external && !keep.has(rel.target)) queue.push(rel.target);
+			}
+			for (const part of keep) {
+				const relsPath = relsPathOf(part);
+				if (!keep.has(relsPath) || !/\.xml$/.test(part)) continue;
+				const links = relationships(part).filter((r) => !r.external && droppedTargets.has(r.target)).map((r) => r.id);
+				if (!links.length) continue;
+				const relsXml = parseXmlBytes(current(relsPath));
+				for (const el of kids(relsXml.documentElement)) if (links.includes(el.getAttribute("Id") ?? "")) relsXml.documentElement.removeChild(el);
+				changes.set(relsPath, xmlBytes(relsXml));
+				const doc = parseXmlBytes(current(part));
+				for (const el of desc(doc, NS.a, "hlinkClick").concat(desc(doc, NS.a, "hlinkMouseOver"))) if (links.includes(el.getAttributeNS(NS.r, "id") ?? "")) el.setAttributeNS(NS.r, "r:id", "");
+				changes.set(part, xmlBytes(doc));
+			}
+			const typesDoc = parseXmlBytes(deck.get("[Content_Types].xml"));
+			for (const el of kids(typesDoc.documentElement)) {
+				const partName = el.getAttribute("PartName");
+				if (el.localName === "Override" && partName && !keep.has(partName.replace(/^\//, ""))) typesDoc.documentElement.removeChild(el);
+			}
+			changes.set("[Content_Types].xml", xmlBytes(typesDoc));
+			return deck.write(() => true, deck.names().filter((name) => keep.has(name)), changes);
 		}
-		const dropped = /* @__PURE__ */ new Set();
-		const chosen = ids[number - 1];
-		for (const el of kids(list, NS.p, "sldId")) {
-			if (el === chosen) continue;
-			dropped.add(el.getAttributeNS(NS.r, "id") ?? "");
-			list.removeChild(el);
-		}
-		const first = Number(root.getAttribute("firstSlideNum") ?? 1);
-		root.setAttribute("firstSlideNum", String((Number.isFinite(first) ? first : 1) + number - 1));
-		const shows = path(root, NS.p, "custShowLst");
-		if (shows) remove(shows);
-		files[presPath] = strToU8(serializeXml(pres));
-		const presRelsPath = relsPathOf(presPath);
-		const relsDoc = parseXml(strFromU8(files[presRelsPath]));
-		for (const el of kids(relsDoc.documentElement)) if (dropped.has(el.getAttribute("Id") ?? "")) relsDoc.documentElement.removeChild(el);
-		files[presRelsPath] = strToU8(serializeXml(relsDoc));
-		const droppedTargets = new Set(presRels.filter((r) => dropped.has(r.id)).map((r) => r.target));
-		const keep = /* @__PURE__ */ new Set(["[Content_Types].xml", "_rels/.rels"]);
-		const queue = relationships(files, "").filter((r) => !r.external).map((r) => r.target);
-		while (queue.length) {
-			const part = queue.pop();
-			if (keep.has(part) || droppedTargets.has(part) || !files[part]) continue;
-			keep.add(part);
-			if (files[relsPathOf(part)]) keep.add(relsPathOf(part));
-			for (const rel of relationships(files, part)) if (!rel.external && !keep.has(rel.target)) queue.push(rel.target);
-		}
-		for (const part of keep) {
-			const relsPath = relsPathOf(part);
-			if (!keep.has(relsPath) || !/\.xml$/.test(part)) continue;
-			const links = relationships(files, part).filter((r) => !r.external && droppedTargets.has(r.target)).map((r) => r.id);
-			if (!links.length) continue;
-			const relsXml = parseXml(strFromU8(files[relsPath]));
-			for (const el of kids(relsXml.documentElement)) if (links.includes(el.getAttribute("Id") ?? "")) relsXml.documentElement.removeChild(el);
-			files[relsPath] = strToU8(serializeXml(relsXml));
-			const doc = parseXml(strFromU8(files[part]));
-			for (const el of desc(doc, NS.a, "hlinkClick").concat(desc(doc, NS.a, "hlinkMouseOver"))) if (links.includes(el.getAttributeNS(NS.r, "id") ?? "")) el.removeAttributeNS(NS.r, "id");
-			files[part] = strToU8(serializeXml(doc));
-		}
-		const typesDoc = parseXml(strFromU8(files["[Content_Types].xml"]));
-		for (const el of kids(typesDoc.documentElement)) {
-			const partName = el.getAttribute("PartName");
-			if (el.localName === "Override" && partName && !keep.has(partName.replace(/^\//, ""))) typesDoc.documentElement.removeChild(el);
-		}
-		files["[Content_Types].xml"] = strToU8(serializeXml(typesDoc));
-		const out = {};
-		for (const name of Object.keys(files)) if (keep.has(name)) out[name] = [files[name], { level: 0 }];
-		return zipSync(out);
-	}
+	};
 	// engine/src/review-notes.ts
 	var REL$1 = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT$1 = "application/vnd.openxmlformats-officedocument.presentationml";
 	var AUTHOR = "EverySlide";
 	/** The author name used before the app was called EverySlide. */
 	var OLD_AUTHOR = "Accessible Slides";
-	var escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+	var escape$1 = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	var hex = (rgb) => rgb.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 	var relative = (fromDir, target) => {
 		const from = fromDir.split("/");
@@ -10659,8 +10938,100 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		pkg.touch(authorsPath);
 		return id;
 	}
+	var MODERN = "http://schemas.microsoft.com/office/2018/10/relationships";
+	var MODERN_COMMENTS = `${MODERN}/comments`;
+	var MODERN_AUTHORS = `${MODERN}/authors`;
+	var MODERN_CT = "application/vnd.ms-powerpoint";
+	var P188 = "http://schemas.microsoft.com/office/powerpoint/2018/8/main";
+	var PC = "http://schemas.microsoft.com/office/powerpoint/2013/main/command";
+	var COMMENT_LINK_URI = "{6950BFC3-D8DA-4A85-94F7-54DA5524770B}";
+	var MODERN_AUTHOR_ID = "{E5E27511-DE00-4C0A-9A51-0E7E5C0A11E5}";
+	/** An id for a comment, worked out from its slide and words so the same deck always gives the same file. */
+	function commentId(seed) {
+		let out = "";
+		for (let block = 0; block < 4; block++) {
+			let hash = 0x811c9dc5 ^ block * 0x9e3779b1;
+			for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+			out += (hash >>> 0).toString(16).padStart(8, "0");
+		}
+		const h = out.toUpperCase();
+		return `{${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}}`;
+	}
+	function modernAuthorId(pkg) {
+		let authorsPath = pkg.rels("ppt/presentation.xml").find((r) => r.type === MODERN_AUTHORS)?.target;
+		let doc = authorsPath ? pkg.xml(authorsPath) : null;
+		if (!authorsPath || !doc) {
+			authorsPath = nextFreePath(pkg, (n) => `ppt/authors${n === 1 ? "" : n}.xml`);
+			doc = parseXml(`<p188:authorLst xmlns:p188="${P188}"/>`);
+			pkg.putXml(authorsPath, doc);
+			pkg.addRelationship("ppt/presentation.xml", MODERN_AUTHORS, relative("ppt", authorsPath));
+			pkg.addContentType(authorsPath, `${MODERN_CT}.authors+xml`);
+		}
+		const root = doc.documentElement;
+		const ours = kids(root, P188, "author").find((a) => a.getAttribute("name") === AUTHOR || a.getAttribute("name") === OLD_AUTHOR);
+		if (ours) return ours.getAttribute("id") ?? MODERN_AUTHOR_ID;
+		root.appendChild(make(doc, P188, "p188:author", {
+			id: MODERN_AUTHOR_ID,
+			name: AUTHOR,
+			initials: "ES",
+			userId: AUTHOR,
+			providerId: "None"
+		}));
+		pkg.touch(authorsPath);
+		return MODERN_AUTHOR_ID;
+	}
+	function addModernComment(pkg, slide, text, date, existing) {
+		const author = modernAuthorId(pkg);
+		let commentsPath = existing;
+		let doc = commentsPath ? pkg.xml(commentsPath) : null;
+		const words = (cm) => desc(cm, NS.a, "t").map((t) => t.textContent ?? "").join("");
+		if (doc && kids(doc.documentElement, P188, "cm").some((cm) => cm.getAttribute("authorId") === author && words(cm) === text)) return;
+		if (!commentsPath || !doc) {
+			commentsPath = nextFreePath(pkg, (n) => `ppt/comments/modernComment_${n}.xml`);
+			doc = parseXml(`<p188:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p188="${P188}"/>`);
+			pkg.putXml(commentsPath, doc);
+			const id = pkg.addRelationship(slide.path, MODERN_COMMENTS, relative("ppt/slides", commentsPath));
+			pkg.addContentType(commentsPath, `${MODERN_CT}.comments+xml`);
+			removeCommentLink(slide.doc);
+			const root = slide.doc.documentElement;
+			const extLst = kid(root, NS.p, "extLst") ?? insertOrdered(root, make(slide.doc, NS.p, "p:extLst"), [
+				"cSld",
+				"clrMapOvr",
+				"transition",
+				"timing",
+				"extLst"
+			]);
+			const ext = make(slide.doc, NS.p, "p:ext", { uri: COMMENT_LINK_URI });
+			const link = make(slide.doc, P188, "p188:commentRel");
+			link.setAttributeNS(NS.r, "r:id", id);
+			ext.appendChild(link);
+			extLst.appendChild(ext);
+			pkg.touch(slide.path);
+		}
+		const list = path(pkg.xml("ppt/presentation.xml")?.documentElement, NS.p, "sldIdLst");
+		const rel = pkg.rels("ppt/presentation.xml").find((r) => r.target === slide.path)?.id;
+		const sldId = (list ? kids(list, NS.p, "sldId") : []).find((el) => el.getAttributeNS(NS.r, "id") === rel)?.getAttribute("id") ?? "0";
+		const cSld = path(slide.doc.documentElement, NS.p, "cSld");
+		const cId = (cSld ? desc(cSld, NS.p14, "creationId") : [])[0]?.getAttribute("val") ?? "0";
+		const count = kids(doc.documentElement, P188, "cm").length;
+		const cm = parseXml(`<p188:cm xmlns:p188="${P188}" xmlns:a="${NS.a}" id="${commentId(`${slide.path} ${count} ${text}`)}" authorId="${author}" created="${escape$1(date)}"><pc:sldMkLst xmlns:pc="${PC}"><pc:docMk/><pc:sldMk cId="${escape$1(cId)}" sldId="${escape$1(sldId)}"/></pc:sldMkLst><p188:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}"/><a:t>${escape$1(text)}</a:t></a:r></a:p></p188:txBody></p188:cm>`).documentElement;
+		doc.documentElement.appendChild(doc.importNode(cm, true));
+		pkg.touch(commentsPath);
+	}
+	/** Takes out a slide's link to its comments part, for a copy that has none. */
+	function removeCommentLink(doc) {
+		const extLst = kid(doc.documentElement, NS.p, "extLst");
+		if (!extLst) return;
+		for (const ext of kids(extLst, NS.p, "ext")) if (ext.getAttribute("uri") === COMMENT_LINK_URI) remove(ext);
+		if (!kids(extLst).length) remove(extLst);
+	}
 	/** Adds a comment to a slide, visible in PowerPoint's and Keynote's comment panes. */
 	function addSlideComment(pkg, slide, text, date) {
+		const existing = pkg.rels(slide.path).find((r) => r.type.endsWith("/comments"));
+		if (existing ? existing.type === MODERN_COMMENTS : pkg.rels("ppt/presentation.xml").some((r) => r.type === MODERN_AUTHORS)) {
+			addModernComment(pkg, slide, text, date, existing?.target);
+			return;
+		}
 		const existingPath = pkg.rels(slide.path).find((r) => r.type.endsWith("/comments"))?.target;
 		const existingDoc = existingPath ? pkg.xml(existingPath) : null;
 		if (existingDoc?.documentElement) {
@@ -10718,9 +11089,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	/** True for a "Slides to review" slide this tool added on an earlier run. */
 	function isReviewSlide(slide) {
-		const cSld = path(slide.doc.documentElement, NS.p, "cSld");
+		if (path(slide.doc.documentElement, NS.p, "cSld")?.getAttribute("name") !== REVIEW_SLIDE_NAME) return false;
 		const text = slide.doc.documentElement?.textContent ?? "";
-		return cSld?.getAttribute("name") === REVIEW_SLIDE_NAME && (text.includes("a comment from EverySlide") || text.includes("a comment from Accessible Slides"));
+		return text.includes("a comment from EverySlide") || text.includes("a comment from Accessible Slides");
 	}
 	/** Name of the overview slide this tool adds (p:cSld name). */
 	var OVERVIEW_SLIDE_NAME = "In this presentation (EverySlide)";
@@ -10750,7 +11121,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
 		const size = Math.max(24, settings.minimumPointSize) * 100;
-		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`;
+		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr><a:t>${escape$1(text)}</a:t></a:r>`;
 		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
@@ -10772,7 +11143,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		pkg.addRelationship(slidePath, `${REL$1}/slideLayout`, relative("ppt/slides", layoutPath));
 		pkg.addContentType(slidePath, `${CT$1}.slide+xml`);
 		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$1}/slide`, relative("ppt", slidePath));
-		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
+		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
 		sldId.setAttributeNS(NS.r, "r:id", rid);
@@ -10800,17 +11171,87 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
 		const size = Math.max(24, settings.minimumPointSize) * 100;
-		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape(settings.font)}"/></a:rPr>`;
+		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape$1(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
-		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+	}
+	// engine/src/animations.ts
+	/**
+	* Removes a time node, then any list it leaves empty, working up the tree.
+	* If the whole animation timing ends up empty, it is removed.
+	*/
+	function removeTimeNode(node) {
+		let current = node;
+		for (;;) {
+			const list = current.parentNode;
+			remove(current);
+			if (!list || kids(list).length > 0) return;
+			if (list.localName === "tnLst") {
+				const timing = list.parentNode;
+				if (timing?.localName === "timing") remove(timing);
+				return;
+			}
+			const cTn = list.parentNode;
+			const owner = cTn?.parentNode;
+			if (!cTn || !owner || owner.localName === "timing") {
+				remove(list);
+				return;
+			}
+			current = owner;
+		}
+	}
+	/** True when the timing animates single paragraphs of the shape. */
+	function animatesParagraphs(timing, shapeId) {
+		return !!timing && targets(timing, shapeId).some((t) => path(t, NS.p, "txEl", "pRg"));
+	}
+	var targets = (timing, shapeId) => desc(timing, NS.p, "spTgt").filter((t) => t.getAttribute("spid") === String(shapeId));
+	/** The whole effect (one entry in PowerPoint's Animation pane) a target belongs to, else its one behaviour. */
+	function effectOf(target) {
+		let behaviour = null;
+		for (let node = target.parentNode; node && node.localName !== "timing"; node = node.parentNode) {
+			if (!behaviour && node.parentNode?.localName === "childTnLst") behaviour = node;
+			if (node.localName === "par" && /^(click|with|after)Effect$/.test(kid(node, NS.p, "cTn")?.getAttribute("nodeType") ?? "")) return node;
+		}
+		return behaviour;
+	}
+	/**
+	* Updates the animations of a shape's paragraphs. `now` gives, for each old
+	* position, the positions its text is at now: none when it has gone from this
+	* slide, several when it became several paragraphs. Effects left with no
+	* paragraph are removed, so no click does nothing. Returns false when no
+	* animation is left at all.
+	*/
+	function moveParagraphAnimations(timing, shapeId, now) {
+		for (const target of targets(timing, shapeId)) {
+			const range = path(target, NS.p, "txEl", "pRg");
+			if (!range) continue;
+			const start = Number(range.getAttribute("st") ?? 0);
+			const end = Number(range.getAttribute("end") ?? start);
+			const places = now.slice(start, end + 1).flat();
+			if (places.length) {
+				range.setAttribute("st", String(Math.min(...places)));
+				range.setAttribute("end", String(Math.max(...places)));
+				continue;
+			}
+			const effect = effectOf(target);
+			if (effect?.parentNode) removeTimeNode(effect);
+		}
+		if (!targets(timing, shapeId).length) {
+			const builds = kid(timing, NS.p, "bldLst");
+			if (builds) {
+				for (const build of kids(builds)) if (build.getAttribute("spid") === String(shapeId)) remove(build);
+				if (!kids(builds).length) remove(builds);
+			}
+		}
+		return kids(kid(timing, NS.p, "tnLst") ?? timing).length > 0;
 	}
 	// engine/src/split.ts
 	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
-	/** Relationship types a copied slide can share with the slide it copies. */
-	var SHAREABLE = /\/(slideLayout|image|hyperlink|media|audio|video)$/;
+	/** Relationship types a copied slide can share with the slide it copies (a "slide" one is a link to another slide). */
+	var SHAREABLE = /\/(slide|slideLayout|image|hyperlink|media|audio|video)$/;
 	/** Relationship types that belong to one slide and are not copied. */
 	var NOT_COPIED = /\/(notesSlide|comments)$/;
 	var level = (paragraph) => Number(kid(paragraph, NS.a, "pPr")?.getAttribute("lvl") ?? 0);
@@ -10894,11 +11335,85 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function applyFirstPage(plan) {
 		const body = path(plan.shape.el, NS.p, "txBody");
 		if (!body) return;
+		const timing = kid(plan.slide.doc.documentElement, NS.p, "timing");
+		if (animatesParagraphs(timing, plan.shape.id)) {
+			const before = kids(body, NS.a, "p");
+			plan.timings = plan.pages.map((page) => {
+				const copy = timing.cloneNode(true);
+				const now = before.map((p) => page.includes(p) ? [page.indexOf(p)] : []);
+				return moveParagraphAnimations(copy, plan.shape.id, now) ? copy : null;
+			});
+			setTiming(plan.slide.doc, plan.timings[0]);
+		}
 		const keep = new Set(plan.pages[0]);
 		for (const paragraph of kids(body, NS.a, "p")) if (!keep.has(paragraph)) remove(paragraph);
 		if (plan.heights[0] > plan.box.cy) setShapeBox(plan.shape, {
 			...plan.box,
 			cy: plan.heights[0]
+		});
+	}
+	/** Replaces a slide's animations. */
+	function setTiming(doc, timing) {
+		const root = doc.documentElement;
+		const old = kid(root, NS.p, "timing");
+		if (old) remove(old);
+		if (timing) root.insertBefore(doc.importNode(timing, true), kid(root, NS.p, "extLst"));
+	}
+	/** How a paragraph is numbered (its own setting or an inherited one), or null when it is not. */
+	function autoNumber(shape, slide, presentation, paragraph) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		for (const el of [pPr, ...levelChain(shape, slide, presentation, level(paragraph)).map((s) => s.el)]) {
+			const kind = el && kids(el, NS.a).find((k) => [
+				"buNone",
+				"buAutoNum",
+				"buChar",
+				"buBlip"
+			].includes(k.localName ?? ""));
+			if (kind) return kind.localName === "buAutoNum" ? kind : null;
+		}
+		return null;
+	}
+	/**
+	* PowerPoint numbers each text box from the start, so a numbered list that
+	* continues on a new slide is told which number to carry on from. Every point
+	* of the list gets the same start, as PowerPoint itself writes it. `pages`
+	* holds the paragraphs as they were; `copies` the same paragraphs of `page`
+	* on the new slide.
+	*/
+	function continueNumbers(plan, page, copies, presentation) {
+		const lists = /* @__PURE__ */ new Map();
+		const first = plan.pages.slice(0, page).reduce((n, p) => n + p.length, 0);
+		plan.pages.slice(0, page + 1).flat().forEach((paragraph, index) => {
+			var _list;
+			if (!hasText(paragraph)) return;
+			const lvl = level(paragraph);
+			for (const deeper of [...lists.keys()]) if (deeper > lvl) lists.delete(deeper);
+			const auto = autoNumber(plan.shape, plan.slide, presentation, paragraph);
+			if (!auto) {
+				lists.delete(lvl);
+				return;
+			}
+			const startAt = Number(auto.getAttribute("startAt") ?? 1);
+			const kind = `${auto.getAttribute("type")} ${startAt}`;
+			let list = lists.get(lvl);
+			if (list?.kind !== kind) {
+				list = {
+					kind,
+					count: 0,
+					startAt,
+					from: null
+				};
+				lists.set(lvl, list);
+			}
+			const number = list.startAt + list.count++;
+			const copy = copies[index - first];
+			if (index < first || !copy) return;
+			(_list = list).from ?? (_list.from = number);
+			if (list.from === startAt) return;
+			const pPr = ensureParagraphProps(copy);
+			let own = kid(pPr, NS.a, "buAutoNum");
+			if (!own) own = insertOrdered(pPr, copy.ownerDocument.importNode(auto, true), PPR_ORDER);
+			own.setAttribute("startAt", String(list.from));
 		});
 	}
 	/** Index of a shape among all shapes of its slide, to find it again in a copy. */
@@ -10932,7 +11447,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				const body = shape ? path(shape.el, NS.p, "txBody") : null;
 				if (!shape || !body) break;
 				for (const paragraph of kids(body, NS.a, "p")) remove(paragraph);
-				for (const paragraph of plan.pages[page]) body.appendChild(doc.importNode(paragraph, true));
+				const moved = plan.pages[page].map((paragraph) => body.appendChild(doc.importNode(paragraph, true)));
+				continueNumbers(plan, page, moved, presDoc);
+				removeCommentLink(doc);
+				if (plan.timings) setTiming(doc, plan.timings[page]);
 				setShapeBox(shape, {
 					...plan.box,
 					cy: Math.max(plan.box.cy, plan.heights[page])
@@ -10972,7 +11490,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		ensureRunProps(run).setAttribute("lang", language);
 		const t = kid(run, NS.a, "t");
 		if (!t) return;
-		t.textContent = total > 2 ? ` (continued, ${page} of ${total})` : " (continued)";
+		t.textContent = continuedLabel(page, total);
 		last.insertBefore(run, lastRun.nextSibling);
 	}
 	/** Saves `doc` as a new slide after the slide `after` in the slide list, with the same relationships as `source` (less its notes and comments). */
@@ -10988,7 +11506,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			pkg.putXml(`ppt/slides/_rels/${slidePath.slice(11)}.rels`, rels);
 		}
 		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL}/slide`, relative("ppt", slidePath));
-		const id = kids(list, NS.p, "sldId").reduce((max, el) => Math.max(max, Number(el.getAttribute("id") ?? 255)), 255) + 1;
+		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
 		sldId.setAttributeNS(NS.r, "r:id", rid);
@@ -11038,36 +11556,48 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			doc
 		};
 		for (const { body, shape } of textBodies(doc)) {
-			const autofit = path(body, NS.a, "bodyPr", "normAutofit");
-			if (!autofit) continue;
-			const scale = autofit.getAttribute("fontScale");
-			const reduction = Number(autofit.getAttribute("lnSpcReduction") ?? 0);
-			if (!scale && !reduction) continue;
-			for (const paragraph of kids(body, NS.a, "p")) {
-				if (scale) {
-					const targets = [...kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld"), ...kids(paragraph, NS.a, "endParaRPr")];
-					for (const run of targets) {
-						const size = runStyle(run, paragraph, shape, view, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
-						(run.localName === "endParaRPr" ? run : ensureRunProps(run)).setAttribute("sz", String(Math.max(100, size)));
-					}
-				}
-				if (reduction) {
-					const inherited = path(paragraph, NS.a, "pPr", "lnSpc") ?? inheritedSpacing(shape, view, presentation, paragraph);
-					if (inherited && kid(inherited, NS.a, "spcPts")) continue;
-					const pct = Number(inherited ? kid(inherited, NS.a, "spcPct")?.getAttribute("val") ?? 1e5 : 1e5);
-					setLineSpacing(kid(paragraph, NS.a, "pPr") ?? insertParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1e3)));
-				}
-			}
-			autofit.removeAttribute("fontScale");
-			autofit.removeAttribute("lnSpcReduction");
-			changed = true;
+			const sizes = writeOutSizes(body, shape, view, presentation);
+			const spacing = writeOutSpacing(body, shape, view, presentation);
+			changed || (changed = sizes || spacing);
 		}
 		return changed;
 	}
-	function insertParagraphProps(paragraph) {
-		const pPr = paragraph.ownerDocument.createElementNS(NS.a, "a:pPr");
-		paragraph.insertBefore(pPr, paragraph.firstChild);
-		return pPr;
+	/** Everything in a paragraph with a text size: its runs, fields, line breaks and the mark at its end. */
+	function sizedParts(paragraph) {
+		return kids(paragraph, NS.a).filter((k) => [
+			"r",
+			"fld",
+			"br",
+			"endParaRPr"
+		].includes(k.localName ?? ""));
+	}
+	/** The element that holds the text size of one of the `sizedParts`. */
+	var sizeHolder = (part) => part.localName === "endParaRPr" ? part : kid(part, NS.a, "rPr");
+	/** Writes the scaled text sizes of one text box into its text, and removes the scale. */
+	function writeOutSizes(body, shape, slide, presentation) {
+		const autofit = path(body, NS.a, "bodyPr", "normAutofit");
+		const scale = autofit?.getAttribute("fontScale");
+		if (!autofit || !scale) return false;
+		for (const paragraph of kids(body, NS.a, "p")) for (const part of sizedParts(paragraph)) {
+			const size = runStyle(part, paragraph, shape, slide, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
+			(sizeHolder(part) ?? ensureRunProps(part)).setAttribute("sz", String(Math.max(100, size)));
+		}
+		autofit.removeAttribute("fontScale");
+		return true;
+	}
+	/** Writes the reduced line spacing of one text box into its paragraphs, and removes the reduction. */
+	function writeOutSpacing(body, shape, slide, presentation) {
+		const autofit = path(body, NS.a, "bodyPr", "normAutofit");
+		const reduction = Number(autofit?.getAttribute("lnSpcReduction") ?? 0);
+		if (!autofit || !reduction) return false;
+		for (const paragraph of kids(body, NS.a, "p")) {
+			const inherited = path(paragraph, NS.a, "pPr", "lnSpc") ?? inheritedSpacing(shape, slide, presentation, paragraph);
+			if (inherited && kid(inherited, NS.a, "spcPts")) continue;
+			const pct = Number(inherited ? kid(inherited, NS.a, "spcPct")?.getAttribute("val") ?? 1e5 : 1e5);
+			setLineSpacing(ensureParagraphProps(paragraph), Math.max(50, Math.round((pct - reduction) / 1e3)));
+		}
+		autofit.removeAttribute("lnSpcReduction");
+		return true;
 	}
 	function inheritedSpacing(shape, slide, presentation, paragraph) {
 		const lvl = level(paragraph);
@@ -11081,6 +11611,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var P = (phrase, plain, pattern) => ({
 		phrase,
 		plain,
+		...pattern ? {} : { word: phrase.toLowerCase().split(/[^a-z]+/).reduce((a, b) => b.length > a.length ? b : a) },
 		pattern: pattern ?? phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")
 	});
 	var COMPILED = [
@@ -11177,7 +11708,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	/** Idioms found in the text, each listed once, in list order. */
 	function findIdioms(text) {
 		const plain = text.replace(/[‘’ʼ]/g, "'").replace(/\s+/g, " ");
-		return COMPILED.filter(({ re }) => re.test(plain)).map(({ idiom }) => idiom);
+		const lower = plain.toLowerCase();
+		return COMPILED.filter(({ idiom, re }) => (!idiom.word || lower.includes(idiom.word)) && re.test(plain)).map(({ idiom }) => idiom);
 	}
 	// engine/src/checks-calm.ts
 	/** Slides of the original deck, leaving out the review and overview slides this tool writes. */
@@ -11338,30 +11870,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			ctx.pkg.touch(slide.path);
 		}
 	}
-	/**
-	* Removes a time node, then any list it leaves empty, working up the tree.
-	* If the whole animation timing ends up empty, it is removed.
-	*/
-	function removeTimeNode(node) {
-		let current = node;
-		for (;;) {
-			const list = current.parentNode;
-			remove(current);
-			if (!list || kids(list).length > 0) return;
-			if (list.localName === "tnLst") {
-				const timing = list.parentNode;
-				if (timing?.localName === "timing") remove(timing);
-				return;
-			}
-			const cTn = list.parentNode;
-			const owner = cTn?.parentNode;
-			if (!cTn || !owner || owner.localName === "timing") {
-				remove(list);
-				return;
-			}
-			current = owner;
-		}
-	}
 	/** Number of videos or sounds that start playing without a click. */
 	function autoplayCount(timing) {
 		let count = 0;
@@ -11400,6 +11908,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: sounds + autoplay,
 				severity: "suggestion",
 				canFix: sounds > 0,
+				changes: sounds,
 				detail
 			})) continue;
 			for (const snd of transitionSounds) remove(snd);
@@ -11559,36 +12068,60 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
 	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
+	var native = Uint8Array;
+	/** Two characters for every 12 bits, so three bytes take two look-ups. Made on first use. */
+	var pairs;
 	function encodeBase64(bytes) {
+		if (native.prototype.toBase64) return native.prototype.toBase64.call(bytes);
+		return encodeInScript(bytes);
+	}
+	function decodeBase64(text) {
+		if (native.fromBase64) try {
+			return native.fromBase64(text);
+		} catch {}
+		return decodeInScript(text);
+	}
+	function encodeInScript(bytes) {
+		if (!pairs) {
+			pairs = [];
+			for (const a of ALPHABET) for (const b of ALPHABET) pairs.push(a + b);
+		}
 		const parts = [];
 		let chunk = "";
-		for (let i = 0; i < bytes.length; i += 3) {
-			const a = bytes[i];
-			const b = i + 1 < bytes.length ? bytes[i + 1] : 0;
-			const c = i + 2 < bytes.length ? bytes[i + 2] : 0;
-			const n = a << 16 | b << 8 | c;
-			chunk += ALPHABET[n >> 18 & 63] + ALPHABET[n >> 12 & 63] + (i + 1 < bytes.length ? ALPHABET[n >> 6 & 63] : "=") + (i + 2 < bytes.length ? ALPHABET[n & 63] : "=");
+		const whole = bytes.length - bytes.length % 3;
+		for (let i = 0; i < whole; i += 3) {
+			const n = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+			chunk += pairs[n >> 12] + pairs[n & 4095];
 			if (chunk.length > 8192) {
 				parts.push(chunk);
 				chunk = "";
 			}
 		}
+		if (whole < bytes.length) {
+			const two = whole + 1 < bytes.length;
+			const n = bytes[whole] << 16 | (two ? bytes[whole + 1] << 8 : 0);
+			chunk += pairs[n >> 12] + (two ? ALPHABET[n >> 6 & 63] : "=") + "=";
+		}
 		parts.push(chunk);
 		return parts.join("");
 	}
-	function decodeBase64(text) {
-		const clean = text.replace(/[^A-Za-z0-9+/]/g, "");
+	function decodeInScript(text) {
+		const clean = /[^A-Za-z0-9+/]/.test(text) ? text.replace(/[^A-Za-z0-9+/]+/g, "") : text;
 		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
+		const whole = clean.length - clean.length % 4;
 		let o = 0;
-		for (let i = 0; i < clean.length; i += 4) {
-			const a = LOOKUP[clean.charCodeAt(i)];
-			const b = LOOKUP[clean.charCodeAt(i + 1)];
-			const c = i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] : 0;
-			const d = i + 3 < clean.length ? LOOKUP[clean.charCodeAt(i + 3)] : 0;
-			const n = a << 18 | b << 12 | c << 6 | d;
-			if (o < out.length) out[o++] = n >> 16 & 255;
-			if (o < out.length) out[o++] = n >> 8 & 255;
-			if (o < out.length) out[o++] = n & 255;
+		let i = 0;
+		for (; i < whole; i += 4) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | LOOKUP[clean.charCodeAt(i + 2)] << 6 | LOOKUP[clean.charCodeAt(i + 3)];
+			out[o] = n >> 16;
+			out[o + 1] = n >> 8;
+			out[o + 2] = n;
+			o += 3;
+		}
+		if (o < out.length) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | (i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] << 6 : 0);
+			out[o++] = n >> 16;
+			if (o < out.length) out[o] = n >> 8;
 		}
 		return out;
 	}
@@ -11655,6 +12188,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: transitions.length + animations,
 				severity: "suggestion",
 				canFix: transitions.length > 0 || animations > 0 && !keepAnimations,
+				changes: transitions.length + (keepAnimations ? 0 : animations),
 				detail
 			})) {
 				for (const t of transitions) remove(t);
@@ -11759,21 +12293,23 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	var normalise = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 	/** The language used most on a slide, else in the deck, else the deck's default, else ''. Used for text the engine writes from the slide's own words (titles) and for reading direction. */
-	function mainLanguage(ctx, slide) {
-		const commonest = (docs) => {
-			const counts = /* @__PURE__ */ new Map();
-			for (const s of docs) for (const shape of shapes(s.doc, { intoGroups: true })) {
-				if (isAddedSlideNumber(shape.name)) continue;
-				for (const rPr of desc(shape.el, NS.a, "rPr")) {
-					const lang = rPr.getAttribute("lang");
-					if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
-				}
-			}
-			return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
-		};
+	function mainLanguage(ctx, slide, rest = () => deckLanguage(ctx)) {
+		return commonestLanguage([slide]) || rest();
+	}
+	function deckLanguage(ctx) {
 		const defaults = ctx.presentation ? path(ctx.presentation.documentElement, NS.p, "defaultTextStyle") : null;
-		const fallback = defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "";
-		return commonest([slide]) || commonest(ctx.pkg.slides) || fallback;
+		return commonestLanguage(ctx.pkg.slides) || (defaults ? desc(defaults, NS.a, "defRPr").map((d) => d.getAttribute("lang")).find(Boolean) ?? "" : "");
+	}
+	function commonestLanguage(slides) {
+		const counts = /* @__PURE__ */ new Map();
+		for (const slide of slides.filter((s) => !isAddedSlide(s))) for (const shape of shapes(slide.doc, { intoGroups: true })) {
+			if (isAddedSlideNumber(shape.name)) continue;
+			for (const rPr of desc(shape.el, NS.a, "rPr")) {
+				const lang = rPr.getAttribute("lang");
+				if (lang && !isContinuedLabel(rPr.parentNode)) counts.set(lang, (counts.get(lang) ?? 0) + 1);
+			}
+		}
+		return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
@@ -11866,8 +12402,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	*/
 	function checkReadingOrder(ctx) {
 		const rowTolerance = ctx.pkg.slideHeight * .05;
+		let deck;
 		for (const slide of ctx.slides()) {
-			const rtl = RTL_LANGUAGES.test(mainLanguage(ctx, slide));
 			const tree = spTree(slide.doc);
 			if (!tree) continue;
 			const content = kids(tree).filter((k) => k.nodeType === 1 && ![
@@ -11882,7 +12418,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					el,
 					index,
 					info,
-					box: el.localName === "AlternateContent" ? null : shapeBox(info, slide),
+					box: el.localName === "AlternateContent" ? null : drawnBox(info, slide),
 					band: info.role === "title" ? 0 : info.role === "footer" ? 2 : 1,
 					rank: 0
 				};
@@ -11895,6 +12431,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				else rows.push([e]);
 			}
 			let rank = 0;
+			const rtl = rows.some((row) => row.length > 1) && RTL_LANGUAGES.test(mainLanguage(ctx, slide, () => deck ?? (deck = deckLanguage(ctx))));
 			for (const row of rows) {
 				row.sort((a, b) => rtl ? b.box.x + b.box.cx - (a.box.x + a.box.cx) : a.box.x - b.box.x);
 				for (const e of row) e.rank = ++rank;
@@ -12058,6 +12595,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "fail",
 				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				canFix: answered.length > 0,
+				changes: answered.length,
 				reviewed: allReviewed && answered.length === missing.length
 			});
 			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
@@ -12154,7 +12692,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	function isAnimatedGif(bytes) {
 		if (!bytes) return false;
 		let frames = 0;
-		for (let i = 0; i < bytes.length - 3; i++) if (bytes[i] === 33 && bytes[i + 1] === 249 && bytes[i + 2] === 4) {
+		for (let i = bytes.indexOf(33); i >= 0 && i < bytes.length - 3; i = bytes.indexOf(33, i + 1)) if (bytes[i + 1] === 249 && bytes[i + 2] === 4) {
 			frames++;
 			if (frames > 1) return true;
 		}
@@ -12243,8 +12781,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	function checkNonTextContrast(ctx) {
 		for (const slide of ctx.slides()) {
-			const bg = slideBackground(slide).fill;
-			if (bg.kind !== "solid") continue;
 			const weak = [];
 			let lowest = 21;
 			for (const shape of shapes(slide.doc)) {
@@ -12260,6 +12796,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (lnRef && Number(lnRef.getAttribute("idx") ?? 0) > 0) lineColour = resolveColour(kids(lnRef, NS.a)[0], slide);
 				}
 				if (!lineColour) continue;
+				const bg = fillBehind(shape, slide);
+				if (bg.kind !== "solid") continue;
 				const ownFill = fillOf(spPr, slide);
 				if (ownFill?.kind === "solid" && contrast(ownFill.rgb, bg.rgb) >= 3) continue;
 				if (ownFill?.kind === "complex") continue;
@@ -12269,7 +12807,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				lowest = Math.min(lowest, ratio);
 				weak.push({
 					spPr,
-					ln
+					ln,
+					colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT
 				});
 			}
 			if (!weak.length) continue;
@@ -12278,8 +12817,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "fail",
 				detail: `${plural(weak.length, "line or outline", "lines or outlines")} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.`
 			})) {
-				const colour = contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT;
-				for (const { spPr, ln } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
+				for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument, NS.a, "a:ln"), SPPR_ORDER), colour, LN_ORDER);
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12327,7 +12865,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	var runText = (run) => kid(run, NS.a, "t")?.textContent ?? "";
+	var runText = (run) => textOf(kid(run, NS.a, "t"));
 	var isBody = (s) => s.role === "body" || s.role === "subtitle";
 	var isTableShape = (s) => s.kind === "graphicFrame";
 	/**
@@ -12374,7 +12912,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		const themes = parts.filter((p) => p.kind === "theme");
 		const wrong = [];
 		for (const theme of themes) for (const which of ["majorFont", "minorFont"]) {
-			const latin = path(theme.doc.getElementsByTagNameNS(NS.a, which).item(0), NS.a, "latin");
+			const latin = path(firstDesc(theme.doc, NS.a, which), NS.a, "latin");
 			if (latin && !keep(latin.getAttribute("typeface") ?? "")) wrong.push(latin);
 		}
 		const inTemplates = parts.filter((p) => p.kind === "master" || p.kind === "layout").map((part) => ({
@@ -12441,21 +12979,22 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: small.length + inTables.length + unmeasured.length + inFooters.length,
 				severity: "suggestion",
 				canFix: small.length > 0,
+				changes: small.length,
 				detail: notes.join(" ")
 			})) {
-				for (const { run, shape } of small) {
+				for (const { run, shape, body } of small) {
+					writeOutSizes(body, shape, slide, ctx.presentation);
 					ensureRunProps(run).setAttribute("sz", String(min));
-					const autofit = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit");
-					autofit?.removeAttribute("fontScale");
-					autofit?.removeAttribute("lnSpcReduction");
 				}
 				if (small.length) ctx.pkg.touch(slide.path);
 			}
 		}
 	}
+	/** What PowerPoint's shrink on overflow takes off the line spacing of a text box, in thousandths of a percent. */
+	var spacingReduction = (body) => Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0);
 	function checkLineSpacing(ctx) {
 		for (const slide of ctx.slides()) {
-			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape }) => {
+			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape, body }) => {
 				if (!paragraphText(paragraph).trim()) return false;
 				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 					const lnSpc = kid(pPr, NS.a, "lnSpc");
@@ -12463,7 +13002,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					const pct = kid(lnSpc, NS.a, "spcPct");
 					return pct ? pct.getAttribute("val") ?? "100000" : "points";
 				});
-				return value === null || value === "points" || Number(value) < 15e4;
+				return value === null || value === "points" || Number(value) - spacingReduction(body) < 15e4;
 			});
 			if (!tight.length) continue;
 			const safe = canGrowSafely(slide);
@@ -12474,9 +13013,13 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: tight.length,
 				severity: "suggestion",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail
 			})) {
-				for (const { paragraph } of fixable) setLineSpacing(ensureParagraphProps(paragraph), 150);
+				for (const { paragraph, shape, body } of fixable) {
+					writeOutSpacing(body, shape, slide, ctx.presentation);
+					setLineSpacing(ensureParagraphProps(paragraph), 150);
+				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12500,7 +13043,10 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				severity: "suggestion",
 				detail: `${plural(justified.length, "justified paragraph")}.`
 			})) {
-				for (const { paragraph } of justified) ensureParagraphProps(paragraph).setAttribute("algn", "l");
+				for (const { paragraph, shape } of justified) {
+					const rtl = on(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("rtl") || null));
+					ensureParagraphProps(paragraph).setAttribute("algn", rtl ? "r" : "l");
+				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
@@ -12523,8 +13069,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			})) {
 				for (const { run } of targets) {
 					const rPr = kid(run, NS.a, "rPr");
-					rPr.removeAttribute("i");
-					if (!kid(rPr, NS.a, "hlinkClick")) rPr.removeAttribute("u");
+					if (on(rPr.getAttribute("i"))) rPr.setAttribute("i", "0");
+					if (rPr.getAttribute("u") && !kid(rPr, NS.a, "hlinkClick")) rPr.setAttribute("u", "none");
 					rPr.setAttribute("b", "1");
 				}
 				ctx.pkg.touch(slide.path);
@@ -12624,6 +13170,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: total,
 				severity: "fail",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail: parts.join(" ")
 			})) {
 				for (const tbl of fixable) {
@@ -12645,7 +13192,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.slides()) {
 			const candidates = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph }) => {
 				const pPr = kid(paragraph, NS.a, "pPr");
-				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum"))) return false;
+				if (pPr && (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip"))) return false;
 				return TYPED_BULLET.test(paragraphText(paragraph));
 			});
 			const dashes = /* @__PURE__ */ new Map();
@@ -12670,21 +13217,22 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					}
 					if (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
 						if (kid(pPr, NS.a, "buNone")) return "none";
-						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum")) return "bullet";
+						if (kid(pPr, NS.a, "buChar") || kid(pPr, NS.a, "buAutoNum") || kid(pPr, NS.a, "buBlip")) return "bullet";
 						return null;
 					}) === "bullet") continue;
-					const pPr = ensureParagraphProps(paragraph);
-					const none = kid(pPr, NS.a, "buNone");
-					if (none) remove(none);
-					if (!pPr.getAttribute("marL")) pPr.setAttribute("marL", "342900");
-					if (!pPr.getAttribute("indent")) pPr.setAttribute("indent", "-342900");
-					if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(slide.doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-					insertOrdered(pPr, make(slide.doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+					setBullet(ensureParagraphProps(paragraph));
 				}
 				ctx.pkg.touch(slide.path);
 			}
 		}
 	}
+	/**
+	* Text the engine wrote is English whatever the deck, so it never decides the
+	* deck's language: slide numbers, the slides it added at the start, and the
+	* "(continued)" at the end of a title.
+	*/
+	var ownRuns = (paragraph) => runs(paragraph).filter((run) => !isContinuedLabel(run));
+	var deckRuns = (slide) => isAddedSlide(slide) ? [] : slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)).filter(({ run }) => !isContinuedLabel(run));
 	/**
 	* Keeps every language the deck already uses. Text with no language takes
 	* the language of the text around it (its paragraph, then its text box, then
@@ -12705,7 +13253,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			return distinct.size === 1 ? [...distinct][0] : distinct.size === 0 ? "" : null;
 		};
 		const langOf = (run) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "";
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deck = only(runsBySlide.flat().map(({ run }) => langOf(run)));
 		const pres = ctx.presentation;
 		const defaults = pres ? path(pres.documentElement, NS.p, "defaultTextStyle") : null;
@@ -12725,7 +13273,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			const distinct = new Set(tags);
 			return distinct.size === 0 ? "" : distinct.size === 1 ? [...distinct][0] : null;
 		};
-		const runsBySlide = ctx.pkg.slides.map((slide) => slideRuns(slide, (shape) => !isAddedSlideNumber(shape.name)));
+		const runsBySlide = ctx.pkg.slides.map(deckRuns);
 		const deckTags = runsBySlide.flat().map(({ run }) => kid(run, NS.a, "rPr")?.getAttribute("lang") || "").filter(Boolean);
 		const deckLanguage = only(deckTags);
 		const pres = ctx.presentation;
@@ -12742,8 +13290,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { run, paragraph, body } of all) {
 				if (rPr(run)?.getAttribute("lang") || !runText(run).trim()) continue;
 				const levels = [
-					() => only(tagsOf([...runs(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
-					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => runs(p).map(rPr)))),
+					() => only(tagsOf([...ownRuns(paragraph).map(rPr), kid(paragraph, NS.a, "endParaRPr")])),
+					() => only(tagsOf(kids(body, NS.a, "p").flatMap((p) => ownRuns(p).map(rPr)))),
 					() => slideLanguage,
 					() => deckLanguage,
 					() => defaultLanguage
@@ -12776,6 +13324,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count,
 				severity: unresolved || detected.length ? "review" : "fail",
 				canFix: fixable.length > 0,
+				changes: fixable.length,
 				detail: parts.join(" ")
 			}) && fixable.length) {
 				for (const { run, lang } of fixable) ensureRunProps(run).setAttribute("lang", lang);
@@ -12796,18 +13345,32 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	}
 	function hyperlinkColour(run, slide) {
 		const rPr = kid(run, NS.a, "rPr");
-		if (!rPr || !kid(rPr, NS.a, "hlinkClick")) return null;
-		if (kids(rPr, NS.a).some((k) => k.localName === "solidFill")) return null;
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (!rPr || !link || linkUsesTextColour(link)) return null;
 		const ref = rPr.ownerDocument.createElementNS(NS.a, "a:schemeClr");
 		ref.setAttribute("val", "hlink");
 		return resolveColour(ref, slide);
+	}
+	/** The highlighter colour behind a run, which hides whatever is behind the text box. */
+	function highlightOf(run, slide) {
+		const highlight = kid(kid(run, NS.a, "rPr"), NS.a, "highlight");
+		if (!highlight) return null;
+		const choice = kids(highlight, NS.a)[0];
+		const rgb = resolveColour(choice, slide);
+		return rgb && opacity(choice) >= 1 ? {
+			kind: "solid",
+			rgb
+		} : {
+			kind: "complex",
+			type: "highlight"
+		};
 	}
 	/** Text on the slide below the WCAG contrast minimum against what is really behind it (solid colours only). */
 	function contrastFailures(ctx, slide) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 			if (!runText(run).trim()) continue;
-			const background = textBackground(body, shape, slide);
+			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
 			if (background.kind !== "solid") continue;
 			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 			const own = hyperlinkColour(run, slide) ?? style.colour;
@@ -12856,7 +13419,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	var lineEm = (ctx, slide, shape, paragraph) => Math.max(0, ...runs(paragraph).map((r) => lineHeight(runFont(r, paragraph, shape, slide, ctx.presentation)))) || 1.2;
 	function measure(ctx, slide, shape, body, width, unlistedWidth, realLines = false) {
 		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
-		const reduction = Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0) / 1e5;
+		const reduction = spacingReduction(body) / 1e5;
 		const spacing = (paragraph) => {
 			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
 			return Math.max(.5, (value ? Number(value) / 1e5 : 1) - reduction);
@@ -12884,10 +13447,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					const lnSpc = path(paragraph, NS.a, "pPr", "lnSpc");
 					lines.set(paragraph, lineEm(ctx, slide, shape, paragraph));
 					spacing.set(paragraph, lnSpc ? lnSpc.cloneNode(true) : null);
-					for (const run of runs(paragraph)) {
-						sizes.set(run, kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null);
-						if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
-					}
+					for (const part of sizedParts(paragraph)) sizes.set(part, sizeHolder(part)?.getAttribute("sz") ?? null);
+					for (const run of runs(paragraph)) if (runText(run).trim()) smallest = Math.min(smallest, (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100);
 				}
 				const normAutofit = path(body, NS.a, "bodyPr", "normAutofit");
 				const autofit = normAutofit ? {
@@ -12914,15 +13475,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return out;
 	}
 	function restoreSizes(snap) {
-		for (const [run, sz] of snap.sizes) {
-			const rPr = kid(run, NS.a, "rPr");
-			if (sz === null) rPr?.removeAttribute("sz");
-			else ensureRunProps(run).setAttribute("sz", sz);
-		}
-		const normAutofit = path(snap.body, NS.a, "bodyPr", "normAutofit");
-		if (normAutofit && snap.autofit) {
-			for (const [name, value] of Object.entries(snap.autofit)) if (value !== null) normAutofit.setAttribute(name, value);
-		}
+		for (const [part, sz] of snap.sizes) if (sz === null) sizeHolder(part)?.removeAttribute("sz");
+		else (sizeHolder(part) ?? ensureRunProps(part)).setAttribute("sz", sz);
+		restoreAutofit(snap, "fontScale");
+	}
+	/** Puts back PowerPoint's own shrinking: the text scale with the sizes, the reduction with the line spacing. */
+	function restoreAutofit(snap, name) {
+		const value = snap.autofit?.[name];
+		if (value) path(snap.body, NS.a, "bodyPr", "normAutofit")?.setAttribute(name, value);
 	}
 	function restoreSpacing(snap) {
 		for (const [paragraph, original] of snap.spacing) {
@@ -12931,10 +13491,19 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (current) remove(current);
 			if (original && pPr) insertOrdered(pPr, original, PPR_ORDER);
 		}
+		restoreAutofit(snap, "lnSpcReduction");
 	}
 	/** True when a fix changed the size of any run in this text. */
 	function wasEnlarged(snap) {
-		return [...snap.sizes].some(([run, sz]) => (kid(run, NS.a, "rPr")?.getAttribute("sz") ?? null) !== sz);
+		return [...snap.sizes].some(([part, sz]) => (sizeHolder(part)?.getAttribute("sz") ?? null) !== sz);
+	}
+	/** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */
+	function changesLeft(snap, min) {
+		const lnSpc = (el) => path(el, NS.a, "spcPct")?.getAttribute("val") ?? null;
+		return {
+			sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => runText(part).trim() && sizeHolder(part)?.getAttribute("sz") === String(min) && sz !== String(min)).length : 0,
+			spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, "pPr", "lnSpc")) === "150000" && lnSpc(original) !== "150000").length : 0
+		};
 	}
 	/** True when a fix changed the line spacing of any paragraph in this text. */
 	function spacingChanged(snap) {
@@ -13054,6 +13623,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		for (const slide of ctx.slides()) {
 			let splitHere = false;
 			const kept = [];
+			/** What the comment can truthfully say about the line spacing of text that gave back its larger size. */
+			const afterSizes = (snap) => {
+				if (matched.has(snap)) return "nothing";
+				return kids(snap.body, NS.a, "p").filter((p) => paragraphText(p).trim()).every((p) => Number(inheritedParagraph(ctx, slide, snap.shape, p, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null) ?? 0) - spacingReduction(snap.body) >= 15e4) ? "spacing" : "original";
+			};
 			const obstacles = [
 				slide.doc,
 				slide.layout,
@@ -13083,6 +13657,8 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				};
 			};
 			const matched = /* @__PURE__ */ new Set();
+			const enlargedBefore = (snapshots.get(slide) ?? []).filter(wasEnlarged);
+			const spacedBefore = (snapshots.get(slide) ?? []).filter(spacingChanged);
 			for (const row of sideBySide(snapshots.get(slide) ?? [], slide, slideHeight)) {
 				widenColumns(ctx, slide, row);
 				if (row.some(({ snap, box }) => {
@@ -13148,7 +13724,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 					if (fits(smaller, box.cy)) {
 						kept.push({
 							snap,
-							kept: matched.has(snap) ? "nothing" : "spacing"
+							kept: afterSizes(snap)
 						});
 						continue;
 					}
@@ -13159,14 +13735,15 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 						});
 						kept.push({
 							snap,
-							kept: matched.has(snap) ? "nothing" : "spacing"
+							kept: afterSizes(snap)
 						});
 						continue;
 					}
+					const spaced = spacingChanged(snap);
 					restoreSpacing(snap);
 					kept.push({
 						snap,
-						kept: "nothing"
+						kept: spaced ? "nothing" : afterSizes(snap)
 					});
 				} else {
 					restoreSpacing(snap);
@@ -13186,13 +13763,24 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
-				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "matched" ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
+				const text = what === "font" ? `The text in ${where} may run below this slide in the new font. For easier reading, split this content over two or more slides so the text fits comfortably.` : what === "matched" ? `The text in ${where} keeps its original line spacing. Lists side by side share the same spacing, and with 1.5 line spacing they would not all fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides.` : what === "size" ? `The text in ${where} keeps its original line spacing, because with 1.5 line spacing it would not fit on this slide. For easier reading, use 1.5 line spacing and split this content over two or more slides so the text fits comfortably.` : what === "original" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : what === "spacing" ? `The text in ${where} was left at its original size${original}, because at ${min} pt it would not fit on this slide. It now has 1.5 line spacing. For easier reading, use ${ctx.settings.font} at ${min} pt or larger, and split this content over two or more slides so the text fits comfortably.` : `The text in ${where} was left at its original size${original} and line spacing, because at ${min} pt it would not fit on this slide, and with 1.5 line spacing it would not fit either. For easier reading, use ${ctx.settings.font} at ${min} pt or larger with 1.5 line spacing, and split this content over two or more slides so the text fits comfortably.`;
 				addSlideComment(ctx.pkg, slide, text, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 			}
-			const snaps = snapshots.get(slide) ?? [];
-			for (const item of ctx.items.filter((i) => i.slide === slide.number && (i.checkId === "larger-text" || i.checkId === "line-spacing"))) {
+			for (const [checkId, before, kind] of [[
+				"larger-text",
+				enlargedBefore,
+				"sizes"
+			], [
+				"line-spacing",
+				spacedBefore,
+				"spacing"
+			]]) {
+				const item = ctx.items.find((i) => i.slide === slide.number && i.checkId === checkId);
+				const gaveBack = before.some((snap) => !(kind === "sizes" ? wasEnlarged(snap) : spacingChanged(snap)));
+				if (!item || !item.changed || !gaveBack) continue;
 				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
-				if (!(item.checkId === "larger-text" ? snaps.some(wasEnlarged) : snaps.some(spacingChanged)) && (item.status === "fixed" || item.status === "needs-review")) item.status = "flag";
+				item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
+				if (!item.changed) item.status = "flag";
 			}
 		}
 		return flagged;
@@ -13234,7 +13822,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			}
 			if (kept.length) {
 				const item = ctx.items.find((i) => i.id === `background-colour:${slideId}`);
-				if (item) item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+				if (item) {
+					item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+					item.changed -= kept.length;
+					if (!item.changed) item.status = "flag";
+				}
 			}
 		}
 	}
@@ -13335,7 +13927,14 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			let stop = i + 1 < starts.length ? starts[i + 1] : text.length;
 			while (stop > start && /\s/u.test(text[stop - 1])) stop--;
 			return [start, stop];
-		}).filter(([a, b]) => b > a && /\p{L}/u.test(text.slice(a, b)));
+		}).reduce((out, [a, b]) => {
+			if (b <= a) return out;
+			const previous = out[out.length - 1];
+			const words = (from, to) => /\p{L}/u.test(text.slice(from, to));
+			if (previous && (!words(a, b) || !words(...previous))) previous[1] = b;
+			else out.push([a, b]);
+			return out;
+		}, []);
 	}
 	/** Paragraphs with only plain runs, no bullet or number of their own and three or more sentences. */
 	function candidateParagraphs(ctx, slide, shape, body) {
@@ -13362,7 +13961,6 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		}
 		return out;
 	}
-	var BULLET_INDENT = 342900;
 	/** New paragraphs, one per sentence, with the original formatting and a bullet each. */
 	function splitParagraph(ctx, slide, shape, paragraph, ranges) {
 		const doc = paragraph.ownerDocument;
@@ -13388,15 +13986,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		return ranges.map(([start, end]) => {
 			const p = make(doc, NS.a, "a:p");
 			if (pPr) p.appendChild(pPr.cloneNode(true));
-			if (!inheritsBullet) {
-				const props = ensureParagraphProps(p);
-				const none = kid(props, NS.a, "buNone");
-				if (none) remove(none);
-				if (!props.getAttribute("marL")) props.setAttribute("marL", String(BULLET_INDENT));
-				if (!props.getAttribute("indent")) props.setAttribute("indent", String(-342900));
-				if (!kid(props, NS.a, "buFont")) insertOrdered(props, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-				insertOrdered(props, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
-			}
+			if (!inheritsBullet) setBullet(ensureParagraphProps(p));
 			for (const { run, start: rs, end: re } of offsets) {
 				const a = Math.max(start, rs);
 				const b = Math.min(end, re);
@@ -13409,6 +13999,16 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			if (endPr) p.appendChild(endPr.cloneNode(true));
 			return p;
 		});
+	}
+	/** For each paragraph as it was, where its text is now that some became several bullet points. */
+	function positionsNow(body, changes) {
+		const out = [];
+		kids(body, NS.a, "p").forEach((p, index) => {
+			const parts = changes.find((c) => c.parts.includes(p))?.parts;
+			if (parts && parts[0] !== p) out[out.length - 1].push(index);
+			else out.push([index]);
+		});
+		return out;
 	}
 	var overlaps = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 	/**
@@ -13510,6 +14110,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				count: converted + left.length,
 				severity: "suggestion",
 				canFix: converted > 0,
+				changes: converted,
 				detail: parts.join(" ")
 			});
 			if (ctx.mode !== "apply") continue;
@@ -13520,7 +14121,11 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 				}
 				if (!ctx.enabled("paragraph-bullets")) continue;
 			} else {
-				for (const { shape, box, grown } of applied) if (grown.cy > box.cy) setShapeBox(shape, grown);
+				for (const { shape, body, changes, box, grown } of applied) {
+					if (grown.cy > box.cy) setShapeBox(shape, grown);
+					const timing = kid(slide.doc.documentElement, NS.p, "timing");
+					if (animatesParagraphs(timing, shape.id)) moveParagraphAnimations(timing, shape.id, positionsNow(body, changes));
+				}
 				if (applied.length) ctx.pkg.touch(slide.path);
 			}
 			if (left.length && ctx.enabled("paragraph-bullets")) {
@@ -13724,12 +14329,12 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			slideMap,
 			slideParts,
 			counts: {
-				changesApplied: items.filter((i) => i.status === "fixed" || i.status === "needs-review").reduce((n, i) => n + i.count, 0),
+				changesApplied: items.reduce((n, i) => n + i.changed, 0),
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
 				titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
 				needsReview: items.filter((i) => i.status === "needs-review" || i.status === "flag").length,
 				turnedOff: CHECKS.filter((c) => !ctx.enabled(c.id)).length,
-				slidesChanged: new Set(items.filter((i) => (i.status === "fixed" || i.status === "needs-review") && i.slide > 0).map((i) => i.slide)).size
+				slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size
 			}
 		};
 	}
@@ -13761,7 +14366,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 	* parts stay in the package but are no longer listed, so viewers skip them.
 	*/
 	function singleSlide(bytes, number) {
-		return quickSingleSlide(bytes, number);
+		return new SlideCopier(bytes).copy(number);
 	}
 	var remembered = /* @__PURE__ */ new Map();
 	var bridge = {
@@ -13804,7 +14409,7 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 			return wrap(() => {
 				remembered.set(slot, {
 					version,
-					bytes: decodeBase64(base64)
+					deck: new SlideCopier(decodeBase64(base64))
 				});
 				return true;
 			});
@@ -13812,9 +14417,9 @@ ${off.some((c) => c.standard === "wcag") ? "<p><strong>WCAG 2.2 AA needs every a
 		/** A one-slide copy of a remembered deck. */
 		rememberedSlide(slot, version, number) {
 			return wrap(() => {
-				const deck = remembered.get(slot);
-				if (!deck || deck.version !== version) throw new Error("The preview deck is out of date.");
-				return encodeBase64(singleSlide(deck.bytes, number));
+				const kept = remembered.get(slot);
+				if (!kept || kept.version !== version) throw new Error("The preview deck is out of date.");
+				return encodeBase64(kept.deck.copy(number));
 			});
 		},
 		/** Returns several parts at once as { path: base64 }, opening the ZIP only once. */

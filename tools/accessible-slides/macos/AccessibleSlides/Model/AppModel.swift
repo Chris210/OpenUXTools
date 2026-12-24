@@ -69,6 +69,15 @@ struct SavedCopy: Identifiable {
     let file: URL
     let report: URL?
     let reviewCount: Int
+    /// Which opened file it was made from (see `fileGeneration`).
+    let generation: Int
+}
+
+/// Why a file could not be opened while another one is open.
+struct OpenProblem {
+    let message: String
+    /// The PDF, when the problem is that the file is one.
+    var pdf: URL?
 }
 
 struct RecentFile: Codable, Identifiable, Hashable {
@@ -113,7 +122,10 @@ final class AppModel {
         if case .working = automaticStage { automatic = true } else { automatic = false }
         guard automatic || mode == .pro else { return nil }
         if mode == .pro { conversionProgress = 0 }
-        let token = progressToken
+        // Each run has its own token, so a slide count still on its way from an
+        // older run, or an older file, never moves this run's bar.
+        let token = UUID()
+        progressToken = token
         return { [weak self] number, total, pass, done in
             Task { @MainActor in
                 guard let self, self.progressToken == token else { return }
@@ -211,7 +223,8 @@ final class AppModel {
     var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
         didSet {
             UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
-            exportFormat = defaultExportFormat.orPowerPointIfUnavailable
+            // Automatic saves in the original's format instead.
+            if mode == .pro { exportFormat = defaultExportFormat.orPowerPointIfUnavailable }
         }
     }
     var includeReportByDefault: Bool = UserDefaults.standard.bool(forKey: "includeReportByDefault") {
@@ -239,6 +252,8 @@ final class AppModel {
         if busyCount == 0 { conversionProgress = nil; if mode == .pro { slideProgress = nil } }
     }
     var errorMessage: String?
+    /// Shown as an alert: the screen behind belongs to the file that is open.
+    var openProblem: OpenProblem?
     /// A PDF the person dropped or chose. The Import screen offers to convert
     /// it with LibreOffice; nothing happens unless they choose to.
     var pdfToConvert: URL?
@@ -268,9 +283,13 @@ final class AppModel {
             }
             recentDocuments = NSDocumentController.shared.recentDocumentURLs
         }
-        Task { await loadCatalogue() }
+        catalogueTask = Task { await loadCatalogue() }
         Self.removeLeftoverTemporaryFiles()
     }
+
+    /// Loads the list of changes at launch. Checking a deck waits for it: a
+    /// file opened from Finder can be read before the switches are known.
+    private var catalogueTask: Task<Void, Never>?
 
     var windowTitle: String { fileURL?.lastPathComponent ?? "EverySlide" }
 
@@ -392,6 +411,31 @@ final class AppModel {
         announce(String(localized: "Profile saved: \(name)"))
     }
 
+    /// Sets the switches and settings from a profile file. All switches change
+    /// together, so a half-loaded profile is never kept as Custom.
+    func loadProfile(from data: Data) throws {
+        let file = try ProfileFile.read(data, current: settings)
+        var values = enabled
+        for (id, on) in file.enabled where catalogue?.check(id) != nil { values[id] = on }
+        enabled = values
+        var loaded = file.settings.withinLimits
+        // A font or background this version does not offer would leave its menu empty.
+        if let fonts = catalogue?.fonts, !fonts.contains(loaded.font) { loaded.font = settings.font }
+        if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
+        settings = loaded
+    }
+
+    /// One saved profile for Settings, found by its id each time, so removing
+    /// a profile never leaves a text field pointing at the wrong one.
+    func savedProfile(_ profile: SavedProfile) -> Binding<SavedProfile> {
+        Binding(
+            get: { self.savedProfiles.first { $0.id == profile.id } ?? profile },
+            set: { value in
+                if let index = self.savedProfiles.firstIndex(where: { $0.id == profile.id }) { self.savedProfiles[index] = value }
+            }
+        )
+    }
+
     /// True once switches have been set by hand, so Custom has something to bring back.
     var hasCustomProfile: Bool { !customEnabled.isEmpty }
 
@@ -448,49 +492,77 @@ final class AppModel {
         if panel.runModal() == .OK, let url = panel.url { open(url) }
     }
 
+    /// The file being converted or read. Cancelled by a newer open or close,
+    /// which stops LibreOffice if it is still working on the old one.
+    private var openTask: Task<Void, Never>?
+
+    /// Starts opening a file, in place of any still being opened.
+    private func startOpening(_ work: @escaping (_ request: Int) async -> Void) {
+        openTask?.cancel()
+        let request = openRequest
+        openTask = Task { await work(request) }
+    }
+
+    /// Says why a file could not be opened. With no file open, the start page
+    /// says it. Otherwise an alert does, because the open file's screens stay
+    /// as they are and may have nowhere to show it.
+    private func failToOpen(_ message: String, pdf: URL? = nil) {
+        if fileURL == nil {
+            fail(message)
+            pdfToConvert = pdf
+        } else {
+            openProblem = OpenProblem(message: message, pdf: pdf)
+        }
+    }
+
     func open(_ url: URL) {
-        errorMessage = nil
+        // An error about the file that is open stays until that file is replaced.
+        if fileURL == nil { errorMessage = nil }
+        openProblem = nil
         pdfToConvert = nil
         openRequest += 1
-        let request = openRequest
+        openTask?.cancel()
         let name = url.lastPathComponent
         switch url.pathExtension.lowercased() {
         case "key":
-            Task { await convertAndLoad(url, withKeynote: true, request: request) }
+            startOpening { await self.convertAndLoad(url, withKeynote: true, request: $0) }
             return
         case "ppt", "odp", "dps", "dpt":
-            Task { await convertAndLoad(url, request: request) }
+            startOpening { await self.convertAndLoad(url, request: $0) }
             return
         case "pdf":
             // A PDF has lost the slide structure (titles, reading order, alt
             // text) that the checks depend on, so ask for the original deck.
             // The Import screen then offers to convert it anyway, with a
             // warning; the original deck stays the recommended choice.
-            fail(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."))
-            pdfToConvert = url
+            failToOpen(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."), pdf: url)
             return
         case "pptx", "ppsx", "potx":
             // A PowerPoint show or template is the same kind of file; the
             // copy is saved as an ordinary presentation (.pptx).
             break
         case "pptm", "ppsm", "potm":
-            fail(String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
+            failToOpen(String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
             return
         default:
-            fail(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
+            failToOpen(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
             return
         }
-        Task { await load(url, request: request) }
+        startOpening { await self.load(url, request: $0) }
     }
 
     /// Converts the PDF on the Import screen with LibreOffice, after the
     /// person has read the warning and chosen to. The PDF is never changed.
     func convertPDF() {
         guard let url = pdfToConvert, !isBusy else { return }
-        errorMessage = nil
+        convertPDF(url)
+    }
+
+    /// The same, for the alert shown when another file is open.
+    func convertPDF(_ url: URL) {
+        if fileURL == nil { errorMessage = nil }
         openRequest += 1
-        let request = openRequest
-        Task { await convertAndLoad(url, fromPDF: true, request: request) }
+        startOpening { await self.convertAndLoad(url, fromPDF: true, request: $0) }
     }
 
     /// Old PowerPoint (.ppt), OpenDocument (.odp) and WPS files are converted
@@ -537,10 +609,9 @@ final class AppModel {
         } catch {
             endBusy()
             guard request == openRequest else { return }
-            fail(error.localizedDescription)
             // Keep the offer, so the person can install LibreOffice and try
             // again, or choose the original file.
-            if fromPDF { pdfToConvert = url }
+            failToOpen(error.localizedDescription, pdf: fromPDF ? url : nil)
         }
     }
 
@@ -554,29 +625,33 @@ final class AppModel {
             var data: Data?
             var coordinationError: NSError?
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
-                data = try? Data(contentsOf: readable)
+                data = try? DeckFile.read(readable)
             }
-            return data ?? (try? Data(contentsOf: url))
+            return data ?? (try? DeckFile.read(url))
         }.value
         endBusy()
         // A newer open or close came while this file was being read.
         guard request == openRequest else { return }
         guard let data = read else {
-            fail(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+            failToOpen(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
             return
         }
         // Check the contents, not just the name: a .pptx file is a ZIP
         // package; old .ppt and password-protected files are not.
         let signature = [UInt8](data.prefix(4))
         if signature == [0xD0, 0xCF, 0x11, 0xE0] {
-            fail(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
+            failToOpen(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
             return
         }
         guard signature == [0x50, 0x4B, 0x03, 0x04] else {
-            fail(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
+            failToOpen(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
             return
         }
         resetFileState()
+        errorMessage = nil
+        // The last file's step has nothing to show for this one yet.
+        step = .importFile
+        furthestStep = .importFile
         convertedFromPDF = fromPDF
         automaticActive = false
         noteRecentDocument(original ?? url)
@@ -598,7 +673,21 @@ final class AppModel {
 
     func closeFile() {
         openRequest += 1
+        openTask?.cancel()
+        clearFile()
+    }
+
+    /// The file that was opened cannot be checked: back to the start page,
+    /// with the reason. Another file may already be opening, so unlike
+    /// closing, this leaves that alone.
+    private func abandonFile(_ message: String) {
+        clearFile()
+        fail(message)
+    }
+
+    private func clearFile() {
         resetFileState()
+        errorMessage = nil
         convertedFromPDF = false
         pdfToConvert = nil
         fileURL = nil
@@ -611,6 +700,8 @@ final class AppModel {
     private func resetFileState() {
         // Work still running for the previous file must not change this one.
         fileGeneration += 1
+        slideRequest += 1
+        previewRequest += 1
         removePreviewFiles()
         analysis = nil
         preview = nil
@@ -668,6 +759,9 @@ final class AppModel {
 
     func go(to step: ProStep) {
         guard step.rawValue <= furthestStep.rawValue + 1 else { return }
+        // An error belongs to the step it happened on. One that still applies
+        // comes back when the copy is made again.
+        errorMessage = nil
         self.step = step
         furthestStep = max(furthestStep, step)
         // The fixes are applied once, on the way into Preview. Moving on to
@@ -681,7 +775,7 @@ final class AppModel {
     }
 
     func back() {
-        if let previous = ProStep(rawValue: step.rawValue - 1) { step = previous }
+        if let previous = ProStep(rawValue: step.rawValue - 1) { go(to: previous) }
     }
 
     /// True while Automatic mode is processing: every change is on, except
@@ -696,7 +790,9 @@ final class AppModel {
         var options = RunOptions(
             enabled: effective,
             settings: settings,
-            excluded: Array(excluded),
+            // Undone in Review Each Change. Automatic makes every change, and
+            // has no list where one could be put back.
+            excluded: automaticActive ? [] : Array(excluded),
             reviewed: Array(reviewed),
             altText: altText,
             titles: titles,
@@ -712,11 +808,13 @@ final class AppModel {
     /// Checks the deck. When Natural Language finds slides clearly in one
     /// language, checks once more with those, so untagged text can be tagged.
     private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
+        await catalogueTask?.value
         languageHints = [:]
         let first = try await Engine.shared.analyse(data, options: options, progress: progressHandler())
         let hints = SlideLanguage.hints(for: first.slides ?? [])
         guard !hints.isEmpty else { return first }
         languageHints = hints
+        guard SlideLanguage.canChange(first, hints: hints) else { return first }
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
@@ -772,6 +870,8 @@ final class AppModel {
     /// Plainer versions of long paragraphs (25 words or more), up to 12, when
     /// the person has turned this on. Shown in Preview to copy; never applied.
     func suggestPlainEnglish(_ result: AnalysisResult) async {
+        // Another file is open by now, and these are its suggestions.
+        if Task.isCancelled { return }
         plainEnglish = []
         guard OnDeviceIntelligence.isOn, IntelligenceSettings.suggestPlainEnglish else { return }
         var found = 0
@@ -833,7 +933,7 @@ final class AppModel {
             // A different file was opened while this one was being checked.
             guard generation == fileGeneration else { return }
             analysis = result
-            for title in result.titles { titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false) }
+            addTitleSuggestions(result)
             startOnDeviceSuggestions(result)
             step = .chooseFixes
             furthestStep = .chooseFixes
@@ -842,7 +942,15 @@ final class AppModel {
             startAltTextSuggestions()
         } catch {
             guard generation == fileGeneration else { return }
-            fail(error.localizedDescription)
+            abandonFile(error.localizedDescription)
+        }
+    }
+
+    /// The engine's title suggestions, for slides with no answer yet. After a
+    /// mode switch, titles the person wrote or checked are still there.
+    private func addTitleSuggestions(_ result: AnalysisResult) {
+        for title in result.titles where titles[String(title.slide)] == nil {
+            titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false)
         }
     }
 
@@ -883,7 +991,9 @@ final class AppModel {
         guard let fileData, let analysis else { return }
         let generation = fileGeneration
         let paths = analysis.images.compactMap(\.mediaPath)
-        let media = (try? await Engine.shared.media(fileData, paths: paths)) ?? [:]
+        let pictures = await Engine.shared.pictures(fileData, paths: paths)
+        // A logo on every slide is one picture, so it needs one thumbnail.
+        var made: [String: NSImage] = [:]
         let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
         let toSuggest = suggest ? analysis.images.filter { $0.needsAltText && altText[$0.key] == nil }.count : 0
         var suggested = 0
@@ -893,11 +1003,14 @@ final class AppModel {
             if case .working(step: 3, detail: _) = automaticStage {
                 reportSlide(image.slide, analysis.slideCount)
             }
-            if let path = image.mediaPath, let data = media[path], let picture = NSImage(data: data) {
-                thumbnails[image.key] = picture
+            let data = pictures.data(image.mediaPath)
+            if let path = image.mediaPath, let data {
+                if made[path] == nil { made[path] = await Thumbnail.make(from: data) }
+                guard generation == fileGeneration else { return }
+                if let thumbnail = made[path] { thumbnails[image.key] = thumbnail }
             }
             guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
-            let text = await AltTextSuggester.suggestion(for: image, data: image.mediaPath.flatMap { media[$0] }, context: slides[image.slide])
+            let text = await AltTextSuggester.suggestion(for: image, data: data, context: slides[image.slide])
             guard generation == fileGeneration else { return }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
             suggested += 1
@@ -998,8 +1111,16 @@ final class AppModel {
             leftovers += ((try? manager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? [])
         }
         let names = (try? manager.contentsOfDirectory(atPath: temporary.path)) ?? []
-        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-") {
+        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-")
+            || name.hasPrefix(DeckFile.temporaryPrefix) {
             leftovers.append(temporary.appendingPathComponent(name))
+        }
+        // Decks another app passed to the Make Slides Accessible action. The
+        // shortcut may still be using a recent one.
+        for name in names where name.hasPrefix("AccessibleSlidesShortcut-") {
+            let url = temporary.appendingPathComponent(name)
+            let made = (try? url.resourceValues(forKeys: [.creationDateKey]))?.creationDate ?? Date()
+            if made < Date().addingTimeInterval(-24 * 60 * 60) { leftovers.append(url) }
         }
         guard !leftovers.isEmpty else { return }
         Task.detached(priority: .utility) {
@@ -1030,6 +1151,8 @@ final class AppModel {
         slideRequest += 1
         let request = slideRequest
         do {
+            // Taken before waiting, so both panes come from the same deck.
+            let afterData = self.afterData, afterVersion = self.afterVersion
             let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
             var after: URL?
             if let afterData, let afterVersion {
@@ -1055,10 +1178,14 @@ final class AppModel {
     /// Previous are instant.
     private func prefetchSlides(around number: Int) {
         guard let fileData else { return }
+        // Taken now, together: by the time the work below runs, another file
+        // may be open, and this deck must not be kept as that one's.
+        let beforeVersion = self.beforeVersion, afterData = self.afterData, afterVersion = self.afterVersion
         for neighbour in [number + 1, number - 1] where neighbour >= 1 && neighbour <= slideCount {
             Task {
+                guard beforeVersion == self.beforeVersion else { return }
                 _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
-                if let afterData, let afterVersion {
+                if let afterData, let afterVersion, afterVersion == self.afterVersion {
                     _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: afterSlideNumber(neighbour))
                 }
             }
@@ -1111,52 +1238,46 @@ final class AppModel {
     func export(chooseFormat: Bool = false) async {
         guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
-        guard let chosen = chooseDestination(for: fileURL, chooseFormat: chooseFormat) else { return }
+        let generation = fileGeneration
+        guard let destination = chooseDestination(for: fileURL, chooseFormat: chooseFormat), generation == fileGeneration else { return }
+        if Self.isSameFile(destination, fileURL) {
+            fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
+            return
+        }
         isExporting = true
         defer { isExporting = false }
-        let destination = chosen
-        let generation = fileGeneration
+        // Taken now: saving can last minutes, and the person can click another
+        // format or open another file meanwhile.
+        let format = exportFormat
+        let includeReport = self.includeReport
+        let name = pptxName
         // Reuses the preview's copy when nothing has changed since it was made.
         guard await ensurePreview(), generation == fileGeneration,
               let preview else { return }
         let data = preview.fileData
         do {
-            if Self.isSameFile(destination, fileURL) {
-                fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
-                return
-            }
-            // The Save dialog has already asked before replacing a file, so
-            // an existing one goes to the Bin (recoverable), not overwritten.
-            // Only just before the new file is written, so a failed
-            // conversion never leaves the person with nothing.
-            func binExistingFile() throws {
-                if FileManager.default.fileExists(atPath: destination.path) {
-                    try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
-                }
-            }
-            if exportFormat.needsLibreOffice || exportFormat.needsKeynote {
+            let profile = includeProfile ? try ProfileFile.data(enabled: enabled, settings: settings) : nil
+            if format.needsLibreOffice || format.needsKeynote {
                 // LibreOffice or Keynote converts the fixed PowerPoint file in a private
                 // temporary folder; only the finished file is moved to the selected folder.
                 let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
                 try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
                 defer { try? FileManager.default.removeItem(at: work) }
-                let pptx = work.appendingPathComponent(pptxName)
+                let pptx = work.appendingPathComponent(name)
                 beginBusy()
                 defer { endBusy() }
                 try await Self.write(data, to: pptx)
                 let converted: URL
-                if exportFormat.needsKeynote {
+                if format.needsKeynote {
                     announce(String(localized: "Saving a Keynote copy with Keynote."))
                     converted = try await KeynoteConverter.convertToKeynote(pptx)
                 } else {
-                    announce(String(localized: "Converting to \(exportFormat.label) with LibreOffice."))
-                    converted = try await OfficeConverter.convert(pptx, to: exportFormat)
+                    announce(String(localized: "Converting to \(format.label) with LibreOffice."))
+                    converted = try await OfficeConverter.convert(pptx, to: format)
                 }
-                try binExistingFile()
-                try FileManager.default.moveItem(at: converted, to: destination)
+                try await Self.save(to: destination) { try FileManager.default.moveItem(at: converted, to: $0) }
             } else {
-                try binExistingFile()
-                try await Self.write(data, to: destination)
+                try await Self.save(to: destination) { try data.write(to: $0, options: .withoutOverwriting) }
             }
             var reportURL: URL?
             do {
@@ -1165,22 +1286,46 @@ final class AppModel {
                     try Data(preview.reportHtml.utf8).write(to: url, options: .withoutOverwriting)
                     reportURL = url
                 }
-                if includeProfile {
+                if let profile {
                     let url = Self.unusedURL(destination.deletingPathExtension().appendingPathExtension("profile.json"))
-                    let profile = ["enabled": enabled.mapValues { $0 ? 1 : 0 }]
-                    try JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]).write(to: url, options: .withoutOverwriting)
+                    try profile.write(to: url, options: .withoutOverwriting)
                 }
             } catch {
                 let alert = NSAlert(error: error)
                 alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
                 alert.runModal()
             }
-            saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview)
+            saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview, generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
-            addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"))
+            addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {
-            fail(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"))
+            let message = String(localized: "The accessible copy could not be saved: \(error.localizedDescription)")
+            if generation == fileGeneration {
+                fail(message)
+            } else {
+                // Another file is open now, and its screens must not show this.
+                let alert = NSAlert()
+                alert.alertStyle = .warning
+                alert.messageText = message
+                alert.runModal()
+            }
         }
+    }
+
+    /// Done on the saved sheet: back to the start page, ready for the next
+    /// deck, unless the person has opened that already.
+    func finishSaved(_ copy: SavedCopy) {
+        saved = nil
+        if copy.generation == fileGeneration { closeFile() }
+    }
+
+    /// Puts the finished copy in place away from the main thread. The Save
+    /// dialog has already asked before replacing a file, so an existing one
+    /// goes to the Bin, where it can still be found.
+    private nonisolated static func save(to destination: URL, write: @escaping @Sendable (URL) throws -> Void) async throws {
+        try await Task.detached(priority: .userInitiated) {
+            try FileSaving.save(to: destination, bin: { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }, write: write)
+        }.value
     }
 
     /// True when both URLs name the same file. APFS is usually not case
@@ -1249,7 +1394,8 @@ final class AppModel {
             includeReport = options.includeReport
         }
         if url.pathExtension.lowercased() != exportFormat.fileExtension {
-            url = url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension)
+            // The dialog has not asked about replacing a file with this name.
+            url = Self.unusedURL(url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension))
         }
         outputName = url.lastPathComponent
         return url
@@ -1270,10 +1416,7 @@ final class AppModel {
             guard generation == fileGeneration else { return }
             analysis = result
             automaticStage = .working(step: 2, detail: String(localized: "Preparing slide titles"))
-            for title in result.titles {
-                reportSlide(title.slide, result.slideCount)
-                titles[String(title.slide)] = TitleDecision(text: title.suggestion, reviewed: false)
-            }
+            addTitleSuggestions(result)
             await readTitlesFromPDF(result)
             guard generation == fileGeneration else { return }
             await improveTitles(result)
@@ -1298,8 +1441,7 @@ final class AppModel {
             announce(String(localized: "Your accessible copy is ready."))
         } catch {
             guard generation == fileGeneration else { return }
-            automaticStage = .upload
-            fail(error.localizedDescription)
+            abandonFile(error.localizedDescription)
         }
     }
 
@@ -1358,6 +1500,9 @@ final class AppModel {
         stopAltTextSuggestions()
         if newMode == .pro {
             automaticActive = false
+            automaticStage = .upload
+            step = .importFile
+            furthestStep = .importFile
             preview = nil
             exportFormat = defaultExportFormat.orPowerPointIfUnavailable
             Task { await analyse() }
@@ -1407,8 +1552,8 @@ final class AppModel {
         announce(String(localized: "Recent files cleared."))
     }
 
-    private func addRecent(note: String) {
-        guard let fileURL, !UITestSupport.isActive else { return }
+    private func addRecent(note: String, for file: URL? = nil) {
+        guard let fileURL = file ?? fileURL, !UITestSupport.isActive else { return }
         recents.removeAll { $0.path == fileURL.path }
         recents.insert(RecentFile(path: fileURL.path, name: fileURL.lastPathComponent, note: note), at: 0)
         recents = Array(recents.prefix(5))

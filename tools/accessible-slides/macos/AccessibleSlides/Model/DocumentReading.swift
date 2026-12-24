@@ -41,6 +41,20 @@ enum DocumentReading {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
+    /// Takes off quotation marks put round the whole text. Marks round only
+    /// some of the words, such as a sign saying “Stop”, belong to the text.
+    static func withoutSurroundingQuotes(_ text: String) -> String {
+        var text = text
+        let pairs: [(Character, Character)] = [("“", "”"), ("\"", "\""), ("‘", "’"), ("'", "'")]
+        while text.count >= 2, let first = text.first, let last = text.last, pairs.contains(where: { $0 == (first, last) }) {
+            let inner = text.dropFirst().dropLast()
+            // “Stop” and “Go” starts and ends with marks, but not one pair.
+            if inner.contains(first) || (last != "’" && inner.contains(last)) { break }
+            text = String(inner)
+        }
+        return text
+    }
+
     private static func wordCount(_ text: String) -> Int {
         text.split(whereSeparator: \.isWhitespace).count
     }
