@@ -76,6 +76,8 @@ struct RootView: View {
                 .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
+                // So does every slide in Preview, as the lists are its own.
+                .onChange(of: model.previewSlide) { proxy.scrollTo(Self.top, anchor: .top) }
                 .pinnedStepActions()
                 .pinnedPreviewSlides()
             }
