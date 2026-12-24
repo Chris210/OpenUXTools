@@ -23,7 +23,7 @@ EverySlide checks 13 selected WCAG 2.2 level A or AA criteria for supported Powe
 | 3.1.1 Language | Preserve existing language information and infer missing language from context where confident | Verify language of document |
 | 3.1.2 Language of parts | Retain mixed languages; flag uncertainty | Verify language changes and pronunciation |
 
-EverySlide additionally offers 21 configurable neuroinclusive adjustments and flags. These are different from WCAG checks; some defaults are design heuristics.
+EverySlide additionally offers 20 configurable neuroinclusive adjustments and flags. These are different from WCAG checks; some defaults are design heuristics.
 
 ## Scope of this matrix
 WCAG was developed for web content; WCAG2ICT provides informative guidance for applying it to non-web documents, including presentations. A presentation's applicable requirements depend on the context. Other WCAG criteria, content quality, viewer behaviour, conversion fidelity and institutional obligations may require separate evaluation. Keep the source deck, inspect the output and test with assistive technology.
