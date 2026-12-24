@@ -340,21 +340,22 @@ private struct IssueRow: View {
                 .foregroundStyle(group.level.colour)
                 .frame(width: 20)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
-                Text("\(group.check.reference). \((group.items.first?.detail ?? "").regionalSpelling)")
-                    .ouxFont(.body)
-                    .foregroundStyle(OUX.textMuted)
-                    .readableWidth()
-                HStack(spacing: OUX.space3) {
-                    Text(group.level.label).ouxFont(.small, weight: .bold).foregroundStyle(group.level.colour)
-                    Label(group.check.behaviour.fixerLabel, systemImage: group.check.behaviour.fixerSymbol)
-                        .ouxFont(.small)
+            TextWithControls {
+                VStack(alignment: .leading, spacing: OUX.space1) {
+                    Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
+                    Text("\(group.check.reference). \((group.items.first?.detail ?? "").regionalSpelling)")
+                        .ouxFont(.body)
                         .foregroundStyle(OUX.textMuted)
+                        .readableWidth()
+                    WrapRow(spacing: OUX.space3, lineSpacing: OUX.space1) {
+                        Text(group.level.label).ouxFont(.small, weight: .bold).foregroundStyle(group.level.colour)
+                        Label(group.check.behaviour.fixerLabel, systemImage: group.check.behaviour.fixerSymbol)
+                            .ouxFont(.small)
+                            .foregroundStyle(OUX.textMuted)
+                    }
                 }
+                Text(slideList(group.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
-            Spacer(minLength: OUX.space4)
-            Text(slideList(group.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)

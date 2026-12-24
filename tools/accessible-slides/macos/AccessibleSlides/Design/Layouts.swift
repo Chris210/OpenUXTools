@@ -83,6 +83,23 @@ struct WrapRow: Layout {
     }
 }
 
+/// A menu with its title beside it, or above it when both do not fit. The
+/// system's own title sits in one fixed row, which runs out of a narrow
+/// window. VoiceOver still reads the title as part of the menu.
+struct TitledMenu<Menu: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder var menu: Menu
+
+    var body: some View {
+        WrapRow(spacing: OUX.space2, lineSpacing: OUX.space1) {
+            Text(title).accessibilityHidden(true)
+            menu
+                .pickerStyle(.menu)
+                .labelsHidden()
+        }
+    }
+}
+
 /// Text with its controls at the trailing edge. When that would leave the
 /// text less than `minimumText` wide, the controls go underneath instead.
 /// Takes exactly two views: the text, then the controls.

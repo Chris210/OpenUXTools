@@ -151,10 +151,11 @@ private struct SettingRow: View {
         @Bindable var model = model
         switch check.id {
         case "dyslexia-font":
-            Picker("Font", selection: $model.settings.font) {
-                ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
+            TitledMenu(title: "Font") {
+                Picker("Font", selection: $model.settings.font) {
+                    ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
+                }
             }
-            .fixedSize()
             .padding(.top, OUX.space2)
         case "larger-text":
             VStack(alignment: .leading, spacing: OUX.space2) {

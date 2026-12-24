@@ -278,13 +278,14 @@ struct BackgroundColourControl: View {
         @Bindable var model = model
         let choice = SlideBackground(rawValue: model.settings.backgroundColour) ?? .deckDefault
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Picker("Background colour", selection: Binding(
-                get: { choice },
-                set: { model.settings.backgroundColour = $0.rawValue }
-            )) {
-                ForEach(SlideBackground.allCases) { Text($0.label).tag($0) }
+            TitledMenu(title: "Background colour") {
+                Picker("Background colour", selection: Binding(
+                    get: { choice },
+                    set: { model.settings.backgroundColour = $0.rawValue }
+                )) {
+                    ForEach(SlideBackground.allCases) { Text($0.label).tag($0) }
+                }
             }
-            .fixedSize()
             HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
                 if let swatch = choice.swatch {
                     RoundedRectangle(cornerRadius: 4)

@@ -11,22 +11,22 @@ struct ProfilePicker: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Picker("Fix profile", selection: Binding(get: { model.profileChoice }, set: { model.choose($0) })) {
-            ForEach(AppModel.BuiltInProfile.allCases) { profile in
-                Text(profile.label).tag(AppModel.ProfileChoice.builtIn(profile))
-            }
-            if !model.savedProfiles.isEmpty {
-                Divider()
-                ForEach(model.savedProfiles) { profile in
-                    Text(profile.name).tag(AppModel.ProfileChoice.saved(profile.id))
+        TitledMenu(title: "Fix profile") {
+            Picker("Fix profile", selection: Binding(get: { model.profileChoice }, set: { model.choose($0) })) {
+                ForEach(AppModel.BuiltInProfile.allCases) { profile in
+                    Text(profile.label).tag(AppModel.ProfileChoice.builtIn(profile))
                 }
+                if !model.savedProfiles.isEmpty {
+                    Divider()
+                    ForEach(model.savedProfiles) { profile in
+                        Text(profile.name).tag(AppModel.ProfileChoice.saved(profile.id))
+                    }
+                }
+                Divider()
+                Text("Custom").tag(AppModel.ProfileChoice.custom)
+                    .disabled(!model.hasCustomProfile && model.profileChoice != .custom)
             }
-            Divider()
-            Text("Custom").tag(AppModel.ProfileChoice.custom)
-                .disabled(!model.hasCustomProfile && model.profileChoice != .custom)
         }
-        .pickerStyle(.menu)
-        .fixedSize()
     }
 }
 
