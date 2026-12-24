@@ -280,11 +280,13 @@ struct StepActions: View {
     /// then shows a spinner and `workingTitle` (button to progress).
     var isWorking = false
     var workingTitle: String? = nil
+    /// Said beside the buttons, such as what is still to do.
+    var note: String? = nil
     var back: (() -> Void)?
     let next: () -> Void
 
     private var spec: StepActionsSpec {
-        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, back: back, next: next)
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, note: note, back: back, next: next)
     }
 
     var body: some View {
@@ -307,6 +309,7 @@ struct StepActionsSpec: Equatable {
     let nextDisabled: Bool
     let isWorking: Bool
     let workingTitle: String?
+    let note: String?
     let back: (() -> Void)?
     let next: () -> Void
 
@@ -314,7 +317,7 @@ struct StepActionsSpec: Equatable {
     // the titles and state are enough to tell two specs apart.
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
-            && lhs.isWorking == rhs.isWorking && lhs.workingTitle == rhs.workingTitle
+            && lhs.isWorking == rhs.isWorking && lhs.workingTitle == rhs.workingTitle && lhs.note == rhs.note
     }
 }
 
@@ -338,6 +341,15 @@ struct StepActionButtons: View {
             // Longer languages and larger text put the buttons one above the
             // other rather than cutting their titles off.
             WrapRow(packing: .trailing) {
+                if let note = spec.note {
+                    // Two lines at most, so a long list of slides leaves
+                    // room for the page. The tooltip and VoiceOver have it all.
+                    Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        .lineLimit(2)
+                        .help(note)
+                        .accessibilityLabel(note)
+                        .accessibilityIdentifier("step-note")
+                }
                 if let backTitle = spec.backTitle, let back = spec.back {
                     // No Esc shortcut: on the Mac, Esc cancels or closes; it
                     // does not go back a page (HIG, Keyboards). Tab reaches it.

@@ -60,6 +60,14 @@ struct PreviewView: View {
     @Environment(\.previewSlidesPinned) private var slidesPinned
     @State private var hasTrackpad = false
 
+    /// How much of the deck is left to review and on which slides, as the
+    /// lists show one slide at a time. Only what can be ticked or kept here
+    /// is counted, so it can reach nothing left.
+    private var stillToReview: String? {
+        let slides = (model.preview?.items ?? []).filter { $0.status == .needsReview }.map { max($0.slide, 1) }
+        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slides.count.formatted()) · \(slideList(slides))"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             // Usually pinned above the page (see PinnedPreviewSlides).
@@ -87,7 +95,7 @@ struct PreviewView: View {
             }
             .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
 
-            StepActions(nextTitle: String(localized: "Continue to Export"), back: { model.back() }, next: { model.go(to: .export) })
+            StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
         .task {
