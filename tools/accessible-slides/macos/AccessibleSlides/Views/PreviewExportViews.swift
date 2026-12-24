@@ -610,7 +610,9 @@ private struct ChangeRow: View {
     var body: some View {
         TextWithControls(scale: scale) {
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text("\(place) · \(name)").ouxFont(.body, weight: .semibold)
+                // Not a localised format: that marks each part off, and the
+                // line then runs left to right in Arabic and Hebrew.
+                Text(verbatim: "\(place) · \(name)").ouxFont(.body, weight: .semibold)
                 Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
             }
             WrapRow {

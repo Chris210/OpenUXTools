@@ -155,7 +155,7 @@ private struct SettingRow: View {
         case "dyslexia-font":
             TitledMenu(title: "Font") {
                 Picker("Font", selection: $model.settings.font) {
-                    ForEach(model.fontChoices, id: \.self) { Text($0).controlText().tag($0) }
+                    ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
                 }
             }
             .padding(.top, OUX.space2)

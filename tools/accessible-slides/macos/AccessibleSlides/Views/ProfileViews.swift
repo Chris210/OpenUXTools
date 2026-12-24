@@ -14,16 +14,16 @@ struct ProfilePicker: View {
         TitledMenu(title: "Fix profile") {
             Picker("Fix profile", selection: Binding(get: { model.profileChoice }, set: { model.choose($0) })) {
                 ForEach(AppModel.BuiltInProfile.allCases) { profile in
-                    Text(profile.label).controlText().tag(AppModel.ProfileChoice.builtIn(profile))
+                    Text(profile.label).menuText().tag(AppModel.ProfileChoice.builtIn(profile))
                 }
                 if !model.savedProfiles.isEmpty {
                     Divider()
                     ForEach(model.savedProfiles) { profile in
-                        Text(profile.name).controlText().tag(AppModel.ProfileChoice.saved(profile.id))
+                        Text(profile.name).menuText().tag(AppModel.ProfileChoice.saved(profile.id))
                     }
                 }
                 Divider()
-                Text("Custom").controlText().tag(AppModel.ProfileChoice.custom)
+                Text("Custom").menuText().tag(AppModel.ProfileChoice.custom)
                     .disabled(!model.hasCustomProfile && model.profileChoice != .custom)
             }
         }

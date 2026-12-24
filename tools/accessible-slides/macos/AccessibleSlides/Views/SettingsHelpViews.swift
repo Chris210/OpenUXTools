@@ -101,8 +101,8 @@ private struct AutomaticSettingsPane: View {
         Form {
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
-                    Text("Write them into the file").controlText().tag("write")
-                    Text("Leave them as comments on their slides").controlText().tag("comments")
+                    Text("Write them into the file").menuText().tag("write")
+                    Text("Leave them as comments on their slides").menuText().tag("comments")
                 }
                 .menuTextSize()
                 Text("Shortcuts, Siri and Quick Actions always leave them as comments, because no one checks those copies.")
@@ -110,7 +110,7 @@ private struct AutomaticSettingsPane: View {
             }
             Section("Text and background") {
                 Picker("Font", selection: $model.settings.font) {
-                    ForEach(model.fontChoices, id: \.self) { Text($0).controlText().tag($0) }
+                    ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
                 }
                 .menuTextSize()
                 Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
@@ -155,7 +155,7 @@ private struct SavingSettingsPane: View {
         Form {
             Section {
                 Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
-                    ForEach(ExportFormat.allCases) { Text($0.label).controlText().tag($0) }
+                    ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag($0) }
                 }
                 .menuTextSize()
                 Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
@@ -290,7 +290,7 @@ struct BackgroundColourControl: View {
                     get: { choice },
                     set: { model.settings.backgroundColour = $0.rawValue }
                 )) {
-                    ForEach(SlideBackground.allCases) { Text($0.label).controlText().tag($0) }
+                    ForEach(SlideBackground.allCases) { Text($0.label).menuText().tag($0) }
                 }
             }
             HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {

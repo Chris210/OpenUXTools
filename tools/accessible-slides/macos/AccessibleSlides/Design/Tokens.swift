@@ -322,10 +322,15 @@ extension View {
 
     /// The app's text size for a label inside a button, such as an icon and
     /// its title. For plain text use `Text.controlText()`.
-    func controlLabel() -> some View { modifier(ControlTextSize()) }
+    func controlLabel() -> some View { modifier(ControlTextSize()).wrapsInButton() }
+
+    /// A label too long for its button wraps instead of ending in "…".
+    fileprivate func wrapsInButton() -> some View {
+        lineLimit(nil).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+    }
 
     /// Makes room for larger text in a menu. Each choice in the menu needs
-    /// `controlText()` as well.
+    /// `menuText()` as well.
     func menuTextSize() -> some View { modifier(MenuTextSize()) }
 
     /// A note under a setting or a control drawn in the system font.
@@ -348,6 +353,9 @@ extension View {
 }
 
 extension Text {
-    /// Text inside a button or menu, at the app's text size.
-    func controlText() -> some View { ControlText(text: self) }
+    /// Text inside a button, at the app's text size.
+    func controlText() -> some View { ControlText(text: self).wrapsInButton() }
+
+    /// A choice in a menu, at the app's text size.
+    func menuText() -> some View { ControlText(text: self) }
 }

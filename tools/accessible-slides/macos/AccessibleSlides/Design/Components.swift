@@ -250,9 +250,14 @@ struct PageHeading: View {
 struct GroupHeading: View {
     let title: String
     var note: String = ""
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+        // Beside a long note, a large heading would break inside its words.
+        let layout = scale > 1
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: OUX.space1))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: OUX.space3))
+        layout {
             Text(title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
             if !note.isEmpty { Text(note).ouxFont(.body).foregroundStyle(OUX.textMuted) }
         }

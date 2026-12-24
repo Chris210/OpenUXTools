@@ -89,15 +89,26 @@ struct WrapRow: Layout {
 struct TitledMenu<Menu: View>: View {
     let title: LocalizedStringKey
     @ViewBuilder var menu: Menu
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
         WrapRow(spacing: OUX.space2, lineSpacing: OUX.space1) {
             Text(title).accessibilityHidden(true)
-            menu
-                .pickerStyle(.menu)
-                .labelsHidden()
-                .menuTextSize()
+            // A menu cuts a long choice short instead of wrapping it, so
+            // where the choice does not fit, its text is less enlarged.
+            ViewThatFits(in: .horizontal) {
+                sizedMenu
+                sizedMenu.environment(\.ouxTextScale, min(scale, 1.5))
+                sizedMenu.environment(\.ouxTextScale, 1)
+            }
         }
+    }
+
+    private var sizedMenu: some View {
+        menu
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .menuTextSize()
     }
 }
 
