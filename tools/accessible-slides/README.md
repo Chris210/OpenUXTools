@@ -47,7 +47,7 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
 
 - **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Review Now**) or **Save and Mark for Later**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
-- **Review Each Change:** five steps. Import, Review issues, Choose fixes, Preview (before and after, with undo per change), Export.
+- **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export.
 
 Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
 
@@ -75,7 +75,7 @@ The export saves, next to the original:
 | Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
 | Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
 
-### Neurodivergent-friendly changes (21)
+### Neurodivergent-friendly changes (20, plus background colour in Settings)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 

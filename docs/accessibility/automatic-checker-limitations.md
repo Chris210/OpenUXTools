@@ -16,7 +16,7 @@ An automated accessibility checker can inspect properties of a presentation, ide
 ## Common false reassurance
 A populated alt text field can contain the wrong description. A text box can be visually first but read last. A large font on a crowded slide can still be unreadable. A tagged PDF can still have incorrect reading order. A checklist measures parts of the task, not the total experience.
 
-EverySlide implements 13 selected WCAG A/AA checks and 21 neuroinclusive adjustments; some findings are flags rather than automatic fixes. It leaves some uncertain values alone, for example when contrast cannot be reliably derived. Check the documentation for limitations.
+EverySlide implements 13 selected WCAG A/AA checks and 20 neuroinclusive adjustments; some findings are flags rather than automatic fixes. It leaves some uncertain values alone, for example when contrast cannot be reliably derived. Check the documentation for limitations.
 
 ## Manual checks to retain
 - Listen to the slide sequence in the program your audience will use.
