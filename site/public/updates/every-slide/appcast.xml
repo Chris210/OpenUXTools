@@ -3,6 +3,23 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.13</title>
+            <pubDate>Thu, 24 Dec 2026 07:25:26 +0000</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.0.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.13.zip" length="6140711" type="application/octet-stream" sparkle:edSignature="/EqC8XXhJK+M9DWG+17tGhiIDjgCa9BTZpqKP+2gw9xb52Mu+riyEifalEwMHClBwlspqP0/uLKpj50g+f+VCA==" />
+            <description sparkle:format="plain-text">This update fixes 28 problems in how EverySlide converts slides. Contrast is now measured against what is really behind text, text no longer falls off the slide after a font change, and lists side by side stay level. Saved files open in PowerPoint without needing repair.
+
+Large decks with video are much faster and no longer run out of memory. The preview now waits for suggested alt text and slide titles, so what you export matches what you previewed. When you save over an existing file, the new copy is written in full first.
+
+New: Tools &gt; Install Accessible Fonts installs Atkinson Hyperlegible Next on this Mac, so exported decks show in that font in PowerPoint and Keynote.
+
+Shortcuts, Siri, Spotlight and Finder Quick Actions now leave unchecked alt text and slide titles as comments on the slide, instead of saving them into the deck.
+
+The app's text size setting now reaches buttons, menus, Help and Settings, and long words in other languages are no longer cut off.</description>
+        </item>
+        <item>
             <title>1.0.12</title>
             <pubDate>Fri, 18 Dec 2026 14:57:11 +0000</pubDate>
             <sparkle:version>13</sparkle:version>
