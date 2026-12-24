@@ -349,26 +349,21 @@ private struct ProfileBox: View {
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "accessible-slides-profile.json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let profile: [String: Any] = ["enabled": model.enabled, "settings": ["font": model.settings.font, "minimumPointSize": model.settings.minimumPointSize, "busySlideWords": model.settings.busySlideWords, "busySlideObjects": model.settings.busySlideObjects, "longSentenceWords": model.settings.longSentenceWords]]
-        if let data = try? JSONSerialization.data(withJSONObject: profile, options: [.prettyPrinted, .sortedKeys]) {
-            try? data.write(to: url)
+        do {
+            try ProfileFile.data(enabled: model.enabled, settings: model.settings).write(to: url, options: .atomic)
+        } catch {
+            NSAlert(error: error).runModal()
         }
     }
 
     private func loadProfile() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.json]
-        guard panel.runModal() == .OK, let url = panel.url,
-              let data = try? Data(contentsOf: url),
-              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
-        else { return }
-        if let enabled = object["enabled"] as? [String: Bool] {
-            for (key, value) in enabled where model.catalogue?.check(key) != nil { model.enabled[key] = value }
-        }
-        if let settings = object["settings"] as? [String: Any],
-           let json = try? JSONSerialization.data(withJSONObject: settings),
-           let decoded = try? JSONDecoder().decode(EngineSettings.self, from: json) {
-            model.settings = decoded
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try model.loadProfile(from: Data(contentsOf: url))
+        } catch {
+            NSAlert(error: error).runModal()
         }
     }
 }

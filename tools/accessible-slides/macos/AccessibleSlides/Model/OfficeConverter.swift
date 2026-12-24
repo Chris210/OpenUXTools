@@ -56,7 +56,7 @@ enum OfficeConverter {
             return try await run(input, filter: filter(for: format), fileExtension: format.fileExtension, into: input.deletingLastPathComponent())
         } catch is Failed {
             throw ConversionError(message: String(localized: "LibreOffice could not convert this presentation. The PowerPoint copy still works; try exporting as PowerPoint."))
-        } catch is TimedOut {
+        } catch is CommandRun.TimedOut {
             throw ConversionError(message: String(localized: "LibreOffice took too long to convert this presentation. Try PowerPoint export, or export again."))
         }
     }
@@ -80,9 +80,15 @@ enum OfficeConverter {
             .appendingPathComponent("AccessibleSlidesImport", isDirectory: true)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // The caller removes the folder once the copy is read. When there is
+        // no copy, nothing is left behind.
+        var succeeded = false
+        defer { if !succeeded { try? FileManager.default.removeItem(at: folder) } }
         do {
-            return try await run(input, filter: "pptx:Impress MS PowerPoint 2007 XML", fileExtension: "pptx", into: folder)
-        } catch is TimedOut {
+            let converted = try await run(input, filter: "pptx:Impress MS PowerPoint 2007 XML", fileExtension: "pptx", into: folder)
+            succeeded = true
+            return converted
+        } catch is CommandRun.TimedOut {
             throw ConversionError(message: String(localized: "LibreOffice took too long to convert \(name). Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here."))
         } catch {
             throw ConversionError(message: String(localized: "LibreOffice could not convert \(name). It may be password-protected or damaged. Save it as PowerPoint (.pptx) in the app that made it, then choose the new file here."))
@@ -105,6 +111,8 @@ enum OfficeConverter {
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         let source = folder.appendingPathComponent("source", isDirectory: true)
         try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
+        var succeeded = false
+        defer { if !succeeded { try? FileManager.default.removeItem(at: folder) } }
         let copy = source.appendingPathComponent(name)
         do {
             try FileManager.default.copyItem(at: input, to: copy)
@@ -114,8 +122,9 @@ enum OfficeConverter {
         do {
             let converted = try await run(copy, filter: "pptx:Impress MS PowerPoint 2007 XML", inputFilter: "impress_pdf_import", fileExtension: "pptx", into: folder)
             try? FileManager.default.removeItem(at: source)
+            succeeded = true
             return converted
-        } catch is TimedOut {
+        } catch is CommandRun.TimedOut {
             throw ConversionError(message: String(localized: "LibreOffice took too long to convert \(name). Choose the original PowerPoint, Keynote or OpenDocument file instead."))
         } catch {
             throw ConversionError(message: String(localized: "LibreOffice could not convert \(name). It may be password-protected or damaged. Choose the original PowerPoint, Keynote or OpenDocument file instead."))
@@ -125,7 +134,9 @@ enum OfficeConverter {
     private static let logger = Logger(subsystem: "org.openuxtools.accessibleslides", category: "LibreOffice")
 
     private struct Failed: Error {}
-    private struct TimedOut: Error {}
+    /// LibreOffice runs once at a time with these settings: a second start
+    /// hands its work to the first and quits, which looked like a failure.
+    private static let turns = Turnstile()
 
     private static func run(_ input: URL, filter: String, inputFilter: String? = nil, fileExtension: String, into folder: URL) async throws -> URL {
         guard let soffice = sofficeURL else { throw Failed() }
@@ -149,27 +160,20 @@ enum OfficeConverter {
             .appendingPathComponent("LibreOffice-\(UUID().uuidString).txt")
         FileManager.default.createFile(atPath: messages.path, contents: nil)
 
-        let status: Int32 = try await Task.detached(priority: .userInitiated) {
-            let process = Process()
-            process.executableURL = soffice
-            process.arguments = arguments
-            process.standardOutput = FileHandle.nullDevice
-            let log = try? FileHandle(forWritingTo: messages)
-            process.standardError = log ?? FileHandle.nullDevice
-            defer { try? log?.close() }
-            try process.run()
+        defer { try? FileManager.default.removeItem(at: messages) }
+
+        await turns.enter()
+        let status: Int32
+        do {
             // Large decks can take a while; give up after three minutes.
-            let deadline = Date().addingTimeInterval(180)
-            while process.isRunning && Date() < deadline { try await Task.sleep(nanoseconds: 200_000_000) }
-            if process.isRunning {
-                process.terminate()
-                throw TimedOut()
-            }
-            return process.terminationStatus
-        }.value
+            status = try await CommandRun.run(soffice, arguments, timeout: 180, messages: messages)
+            await turns.leave()
+        } catch {
+            await turns.leave()
+            throw error
+        }
 
         let said = (try? String(contentsOf: messages, encoding: .utf8)) ?? ""
-        try? FileManager.default.removeItem(at: messages)
         guard FileManager.default.fileExists(atPath: output.path) else {
             logger.error("LibreOffice exited with status \(status) and wrote no file. Sandboxed: \(ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil). Messages: \(String(said.suffix(2000)), privacy: .private)")
             throw Failed()

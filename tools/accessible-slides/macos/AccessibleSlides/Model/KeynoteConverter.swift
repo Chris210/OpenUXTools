@@ -44,7 +44,12 @@ enum KeynoteConverter {
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension("pptx")
-        try await run(app, toPowerPoint: true, input: input, output: output, name: name)
+        do {
+            try await run(app, toPowerPoint: true, input: input, output: output, name: name)
+        } catch {
+            try? FileManager.default.removeItem(at: folder)
+            throw error
+        }
         return output
     }
 
