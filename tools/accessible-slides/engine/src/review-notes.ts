@@ -3,13 +3,13 @@
 // on the slide itself, and a "Slides to review" slide at the start of the deck
 // that lists every slide with such a comment.
 
-import { NS, desc, kid, kids, parseXml, path } from './xml.ts';
-import type { Document } from './xml.ts';
+import { NS, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
+import type { Document, Element } from './xml.ts';
 import type { Package, Slide } from './pptx.ts';
 import { DARK_TEXT, SOFT_BACKGROUND } from './style.ts';
 import type { RGB } from './style.ts';
 import { ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
-import { ADDED_SLIDE_NUMBER } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, nextSlideId } from './pptx.ts';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const CT = 'application/vnd.openxmlformats-officedocument.presentationml';
@@ -65,8 +65,100 @@ function authorId(pkg: Package): string {
   return id;
 }
 
+// --- Comments in the format PowerPoint has used since 2021 ------------------
+// A deck uses one format or the other. The newer one has its own authors and
+// comments parts, and the slide names its comments part in an extension.
+
+const MODERN = 'http://schemas.microsoft.com/office/2018/10/relationships';
+const MODERN_COMMENTS = `${MODERN}/comments`;
+const MODERN_AUTHORS = `${MODERN}/authors`;
+const MODERN_CT = 'application/vnd.ms-powerpoint';
+const P188 = 'http://schemas.microsoft.com/office/powerpoint/2018/8/main';
+const PC = 'http://schemas.microsoft.com/office/powerpoint/2013/main/command';
+const COMMENT_LINK_URI = '{6950BFC3-D8DA-4A85-94F7-54DA5524770B}';
+const MODERN_AUTHOR_ID = '{E5E27511-DE00-4C0A-9A51-0E7E5C0A11E5}';
+
+/** An id for a comment, worked out from its slide and words so the same deck always gives the same file. */
+function commentId(seed: string): string {
+  let out = '';
+  for (let block = 0; block < 4; block++) {
+    let hash = 0x811c9dc5 ^ (block * 0x9e3779b1);
+    for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 0x01000193);
+    out += (hash >>> 0).toString(16).padStart(8, '0');
+  }
+  const h = out.toUpperCase();
+  return `{${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}}`;
+}
+
+function modernAuthorId(pkg: Package): string {
+  let authorsPath = pkg.rels('ppt/presentation.xml').find((r) => r.type === MODERN_AUTHORS)?.target;
+  let doc = authorsPath ? pkg.xml(authorsPath) : null;
+  if (!authorsPath || !doc) {
+    authorsPath = nextFreePath(pkg, (n) => `ppt/authors${n === 1 ? '' : n}.xml`);
+    doc = parseXml(`<p188:authorLst xmlns:p188="${P188}"/>`);
+    pkg.putXml(authorsPath, doc);
+    pkg.addRelationship('ppt/presentation.xml', MODERN_AUTHORS, relative('ppt', authorsPath));
+    pkg.addContentType(authorsPath, `${MODERN_CT}.authors+xml`);
+  }
+  const root = doc.documentElement!;
+  const ours = kids(root, P188, 'author').find((a) => a.getAttribute('name') === AUTHOR || a.getAttribute('name') === OLD_AUTHOR);
+  if (ours) return ours.getAttribute('id') ?? MODERN_AUTHOR_ID;
+  root.appendChild(make(doc, P188, 'p188:author', { id: MODERN_AUTHOR_ID, name: AUTHOR, initials: 'ES', userId: AUTHOR, providerId: 'None' }));
+  pkg.touch(authorsPath);
+  return MODERN_AUTHOR_ID;
+}
+
+function addModernComment(pkg: Package, slide: Slide, text: string, date: string, existing?: string): void {
+  const author = modernAuthorId(pkg);
+  let commentsPath = existing;
+  let doc = commentsPath ? pkg.xml(commentsPath) : null;
+  const words = (cm: Element) => desc(cm, NS.a, 't').map((t) => t.textContent ?? '').join('');
+  if (doc && kids(doc.documentElement!, P188, 'cm').some((cm) => cm.getAttribute('authorId') === author && words(cm) === text)) return;
+  if (!commentsPath || !doc) {
+    commentsPath = nextFreePath(pkg, (n) => `ppt/comments/modernComment_${n}.xml`);
+    doc = parseXml(`<p188:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p188="${P188}"/>`);
+    pkg.putXml(commentsPath, doc);
+    const id = pkg.addRelationship(slide.path, MODERN_COMMENTS, relative('ppt/slides', commentsPath));
+    pkg.addContentType(commentsPath, `${MODERN_CT}.comments+xml`);
+    removeCommentLink(slide.doc);
+    const root = slide.doc.documentElement!;
+    const extLst = kid(root, NS.p, 'extLst') ?? insertOrdered(root, make(slide.doc, NS.p, 'p:extLst'), ['cSld', 'clrMapOvr', 'transition', 'timing', 'extLst']);
+    const ext = make(slide.doc, NS.p, 'p:ext', { uri: COMMENT_LINK_URI });
+    const link = make(slide.doc, P188, 'p188:commentRel');
+    link.setAttributeNS(NS.r, 'r:id', id);
+    ext.appendChild(link);
+    extLst.appendChild(ext);
+    pkg.touch(slide.path);
+  }
+  // The slide is named by its place in the deck's slide list and its creation id.
+  const list = path(pkg.xml('ppt/presentation.xml')?.documentElement, NS.p, 'sldIdLst');
+  const rel = pkg.rels('ppt/presentation.xml').find((r) => r.target === slide.path)?.id;
+  const sldId = (list ? kids(list, NS.p, 'sldId') : []).find((el) => el.getAttributeNS(NS.r, 'id') === rel)?.getAttribute('id') ?? '0';
+  const cSld = path(slide.doc.documentElement, NS.p, 'cSld');
+  const cId = (cSld ? desc(cSld, NS.p14, 'creationId') : [])[0]?.getAttribute('val') ?? '0';
+  const count = kids(doc.documentElement!, P188, 'cm').length;
+  const cm = parseXml(`<p188:cm xmlns:p188="${P188}" xmlns:a="${NS.a}" id="${commentId(`${slide.path} ${count} ${text}`)}" authorId="${author}" created="${escape(date)}">`
+    + `<pc:sldMkLst xmlns:pc="${PC}"><pc:docMk/><pc:sldMk cId="${escape(cId)}" sldId="${escape(sldId)}"/></pc:sldMkLst>`
+    + `<p188:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}"/><a:t>${escape(text)}</a:t></a:r></a:p></p188:txBody></p188:cm>`).documentElement!;
+  doc.documentElement!.appendChild(doc.importNode(cm, true));
+  pkg.touch(commentsPath);
+}
+
+/** Takes out a slide's link to its comments part, for a copy that has none. */
+export function removeCommentLink(doc: Document): void {
+  const extLst = kid(doc.documentElement!, NS.p, 'extLst');
+  if (!extLst) return;
+  for (const ext of kids(extLst, NS.p, 'ext')) if (ext.getAttribute('uri') === COMMENT_LINK_URI) remove(ext);
+  if (!kids(extLst).length) remove(extLst);
+}
+
 /** Adds a comment to a slide, visible in PowerPoint's and Keynote's comment panes. */
 export function addSlideComment(pkg: Package, slide: Slide, text: string, date: string): void {
+  const existing = pkg.rels(slide.path).find((r) => r.type.endsWith('/comments'));
+  if (existing ? existing.type === MODERN_COMMENTS : pkg.rels('ppt/presentation.xml').some((r) => r.type === MODERN_AUTHORS)) {
+    addModernComment(pkg, slide, text, date, existing?.target);
+    return;
+  }
   // The same note from this tool is never added twice, so running the
   // engine again on its own output leaves the comments as they were.
   const existingPath = pkg.rels(slide.path).find((r) => r.type.endsWith('/comments'))?.target;
@@ -207,8 +299,7 @@ export function insertSlideAtStart(pkg: Package, xml: string, layoutPath: string
   pkg.addContentType(slidePath, `${CT}.slide+xml`);
   const rid = pkg.addRelationship('ppt/presentation.xml', `${REL}/slide`, relative('ppt', slidePath));
 
-  const ids = kids(list, NS.p, 'sldId');
-  const id = ids.reduce((max, el) => Math.max(max, Number(el.getAttribute('id') ?? 255)), 255) + 1;
+  const id = nextSlideId(list);
   const sldId = presDoc.createElementNS(NS.p, 'p:sldId');
   sldId.setAttribute('id', String(id));
   sldId.setAttributeNS(NS.r, 'r:id', rid);
@@ -244,7 +335,7 @@ export function addOverviewSlide(pkg: Package, entries: string[], settings: { fo
   const box = (x: number, y: number, cx: number, cy: number) =>
     `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
   const item = (text: string) =>
-    `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape(text.length > 70 ? `${text.slice(0, 70).trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+    `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape([...text].length > 70 ? `${[...text].slice(0, 70).join('').trimEnd()}…` : text)}</a:t></a:r></a:p>`;
   const number = numbered
     ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2.8 * 914400, height - 0.6 * 914400, 2.6 * 914400, 0.5 * 914400)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>`
     : '';

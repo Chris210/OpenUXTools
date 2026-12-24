@@ -6,17 +6,18 @@
 //   - paragraphs of three or more sentences as bullet points;
 //   - gold coins rather than other reward symbols.
 
-import { NS, PPR_ORDER, desc, insertOrdered, kid, kids, make, remove } from './xml.ts';
+import { NS, desc, kid, kids, make, remove } from './xml.ts';
 import type { Element } from './xml.ts';
 import { paragraphText, shapes, textBodies } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { rgbToHex } from './style.ts';
-import { ensureParagraphProps, setBackground } from './edit.ts';
+import { BULLET_INDENT, ensureParagraphProps, setBackground, setBullet } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { BACKGROUND_COLOURS } from './catalogue.ts';
 import { inGroup, isUpright, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment, isAddedSlide } from './review-notes.ts';
+import { animatesParagraphs, moveParagraphAnimations } from './animations.ts';
 import { backgroundSources, chosenBackground } from './checks-slide.ts';
 import { contrastFailures, inheritedParagraph, measure } from './checks-text.ts';
 
@@ -65,7 +66,11 @@ export function checkBackgroundColour(ctx: Context): void {
     }
     if (kept.length) {
       const item = ctx.items.find((i) => i.id === `background-colour:${slideId}`);
-      if (item) item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(', ')}`} kept ${kept.length === 1 ? 'its' : 'their'} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+      if (item) {
+        item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(', ')}`} kept ${kept.length === 1 ? 'its' : 'their'} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
+        item.changed -= kept.length;
+        if (!item.changed) item.status = 'flag';
+      }
     }
   }
 }
@@ -114,7 +119,16 @@ function sentenceRanges(text: string): [number, number][] {
     let stop = i + 1 < starts.length ? starts[i + 1]! : text.length;
     while (stop > start && /\s/u.test(text[stop - 1]!)) stop--;
     return [start, stop] as [number, number];
-  }).filter(([a, b]) => b > a && /\p{L}/u.test(text.slice(a, b)));
+  }).reduce<[number, number][]>((out, [a, b]) => {
+    if (b <= a) return out;
+    // Figures or marks on their own ("45%.") are not a sentence: they stay
+    // with the one before, or wait for the one after.
+    const previous = out[out.length - 1];
+    const words = (from: number, to: number) => /\p{L}/u.test(text.slice(from, to));
+    if (previous && (!words(a, b) || !words(...previous))) previous[1] = b;
+    else out.push([a, b]);
+    return out;
+  }, []);
 }
 
 /** Paragraphs with only plain runs, no bullet or number of their own and three or more sentences. */
@@ -139,8 +153,6 @@ function candidateParagraphs(ctx: Context, slide: Slide, shape: ShapeInfo, body:
   return out;
 }
 
-const BULLET_INDENT = 342900; // 0.375 inch, as PowerPoint uses for a first-level bullet
-
 /** New paragraphs, one per sentence, with the original formatting and a bullet each. */
 function splitParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, ranges: [number, number][]): Element[] {
   const doc = paragraph.ownerDocument!;
@@ -163,13 +175,7 @@ function splitParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph:
     const p = make(doc, NS.a, 'a:p');
     if (pPr) p.appendChild(pPr.cloneNode(true));
     if (!inheritsBullet) {
-      const props = ensureParagraphProps(p);
-      const none = kid(props, NS.a, 'buNone');
-      if (none) remove(none);
-      if (!props.getAttribute('marL')) props.setAttribute('marL', String(BULLET_INDENT));
-      if (!props.getAttribute('indent')) props.setAttribute('indent', String(-BULLET_INDENT));
-      if (!kid(props, NS.a, 'buFont')) insertOrdered(props, make(doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
-      insertOrdered(props, make(doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
+      setBullet(ensureParagraphProps(p));
     }
     for (const { run, start: rs, end: re } of offsets) {
       const a = Math.max(start, rs);
@@ -183,6 +189,17 @@ function splitParagraph(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph:
     if (endPr) p.appendChild(endPr.cloneNode(true));
     return p;
   });
+}
+
+/** For each paragraph as it was, where its text is now that some became several bullet points. */
+function positionsNow(body: Element, changes: { paragraph: Element; parts: Element[] }[]): number[][] {
+  const out: number[][] = [];
+  kids(body, NS.a, 'p').forEach((p, index) => {
+    const parts = changes.find((c) => c.parts.includes(p))?.parts;
+    if (parts && parts[0] !== p) out[out.length - 1]!.push(index);
+    else out.push([index]);
+  });
+  return out;
 }
 
 const overlaps = (a: Box, b: Box) =>
@@ -281,6 +298,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
       count: converted + left.length,
       severity: 'suggestion',
       canFix: converted > 0,
+      changes: converted,
       detail: parts.join(' '),
     });
     if (ctx.mode !== 'apply') continue;
@@ -294,7 +312,11 @@ export function convertParagraphsToBullets(ctx: Context): void {
       }
       if (!ctx.enabled('paragraph-bullets')) continue;
     } else {
-      for (const { shape, box, grown } of applied) if (grown.cy > box.cy) setShapeBox(shape, grown);
+      for (const { shape, body, changes, box, grown } of applied) {
+        if (grown.cy > box.cy) setShapeBox(shape, grown);
+        const timing = kid(slide.doc.documentElement!, NS.p, 'timing');
+        if (animatesParagraphs(timing, shape.id)) moveParagraphAnimations(timing, shape.id, positionsNow(body, changes));
+      }
       if (applied.length) ctx.pkg.touch(slide.path);
     }
     if (left.length && ctx.enabled('paragraph-bullets')) {

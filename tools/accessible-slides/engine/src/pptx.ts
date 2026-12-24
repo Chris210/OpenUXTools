@@ -3,9 +3,9 @@
 // Only parts that a fix changes are re-serialised; everything else is copied
 // byte for byte, so untouched content cannot be damaged.
 
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import type { Zippable } from 'fflate';
-import { NS, desc, kid, kids, parseXml, path, serializeXml } from './xml.ts';
+import { NS, desc, kid, kids, parseXml, path, serializeXml, xmlText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
 export interface Relationship {
@@ -95,7 +95,7 @@ export class Package {
     if (cached) return cached;
     const raw = this.files[partPath];
     if (!raw) return null;
-    const doc = parseXml(strFromU8(raw));
+    const doc = parseXml(xmlText(raw));
     this.docs.set(partPath, doc);
     return doc;
   }
@@ -271,6 +271,11 @@ const OLD_SLIDE_NUMBER = 'Slide number (Accessible Slides)';
 /** True for a slide number this app added, under its current or old name. */
 export const isAddedSlideNumber = (name: string | null | undefined): boolean => name === ADDED_SLIDE_NUMBER || name === OLD_SLIDE_NUMBER;
 
+/** What is added to the title of a slide that carries on from the one before. */
+export const continuedLabel = (page: number, total: number): string => (total > 2 ? ` (continued, ${page} of ${total})` : ' (continued)');
+/** True for a run holding only that label, which is English whatever the deck. */
+export const isContinuedLabel = (run: Element): boolean => /^ \(continued(, \d+ of \d+)?\)$/.test(kid(run, NS.a, 't')?.textContent ?? '');
+
 export type ShapeRole = 'title' | 'subtitle' | 'body' | 'footer' | 'other';
 
 export interface ShapeInfo {
@@ -355,6 +360,18 @@ export function findPlaceholder(doc: Document | null, ph: { type: string; idx: s
   );
 }
 
+/**
+ * The master placeholder that a slide or layout placeholder takes its look
+ * from. A master has one of each kind (title, body, date, footer, number) and
+ * its idx values mean nothing outside it: idx 2 is its date, but the second
+ * column on a Two Content slide. So the kind decides, never the idx.
+ */
+export function findMasterPlaceholder(master: Document | null, ph: { type: string; idx: string }): ShapeInfo | null {
+  if (!master) return null;
+  const type = ph.type === 'ctrTitle' ? 'title' : ['title', 'dt', 'ftr', 'sldNum', 'hdr'].includes(ph.type) ? ph.type : 'body';
+  return shapes(master).find((s) => s.placeholder?.type === type) ?? null;
+}
+
 export function paragraphs(txBody: Element): Element[] {
   return kids(txBody, NS.a, 'p');
 }
@@ -406,4 +423,12 @@ export function maxShapeId(doc: Document): number {
   let max = 0;
   for (const el of desc(doc, NS.p, 'cNvPr')) max = Math.max(max, Number(el.getAttribute('id') ?? 0));
   return max;
+}
+
+/** An id for a new slide: one more than the highest in the deck's slide list, or the lowest free one when that would pass PowerPoint's limit. */
+export function nextSlideId(list: Element): number {
+  const used = new Set(kids(list, NS.p, 'sldId').map((el) => Number(el.getAttribute('id') ?? 0)));
+  let id = Math.max(255, ...used) + 1;
+  if (id >= 2147483648) for (id = 256; used.has(id); ) id++;
+  return id;
 }

@@ -36,8 +36,38 @@ export function setFill(parent: Element, rgb: RGB, order: (string | string[])[])
   insertOrdered(parent, solidFill(parent.ownerDocument!, rgb), order);
 }
 
+const LINK_COLOUR_URI = '{A12FA001-AC4F-418D-AE19-62706E023703}';
+
+/**
+ * True when a link is drawn in its text's own colour. PowerPoint draws links
+ * in the theme's link colour, whatever colour the text has, unless the link
+ * has this setting (PowerPoint 2019 and later).
+ */
+export function linkUsesTextColour(link: Element): boolean {
+  const exts = kids(kid(link, NS.a, 'extLst') ?? link, NS.a, 'ext');
+  return exts.some((ext) => kids(ext, NS.ahyp, 'hlinkClr').some((c) => c.getAttribute('val') === 'tx'));
+}
+
+function useTextColour(link: Element): void {
+  if (linkUsesTextColour(link)) return;
+  const doc = link.ownerDocument!;
+  // a:extLst is the last child of a:hlinkClick.
+  let extLst = kid(link, NS.a, 'extLst');
+  if (!extLst) {
+    extLst = make(doc, NS.a, 'a:extLst');
+    link.appendChild(extLst);
+  }
+  for (const old of kids(extLst, NS.a, 'ext')) if (old.getAttribute('uri') === LINK_COLOUR_URI) remove(old);
+  const ext = make(doc, NS.a, 'a:ext', { uri: LINK_COLOUR_URI });
+  ext.appendChild(make(doc, NS.ahyp, 'ahyp:hlinkClr', { val: 'tx' }));
+  extLst.appendChild(ext);
+}
+
 export function setRunColour(run: Element, rgb: RGB): void {
-  setFill(ensureRunProps(run), rgb, RPR_ORDER);
+  const rPr = ensureRunProps(run);
+  setFill(rPr, rgb, RPR_ORDER);
+  const link = kid(rPr, NS.a, 'hlinkClick');
+  if (link) useTextColour(link);
 }
 
 export function setLatinFont(rPr: Element, typeface: string): void {
@@ -55,6 +85,26 @@ export function setLineSpacing(pPr: Element, percent: number): void {
   const lnSpc = make(doc, NS.a, 'a:lnSpc');
   lnSpc.appendChild(make(doc, NS.a, 'a:spcPct', { val: String(percent * 1000) }));
   insertOrdered(pPr, lnSpc, PPR_ORDER);
+}
+
+/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+export const BULLET_INDENT = 342900;
+
+/**
+ * Gives a paragraph a real bullet of its own, in place of any other bullet
+ * settings (a second choice of either kind would make the file invalid).
+ * Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+ * the bullet against the first letter, so an indent with no room is replaced.
+ */
+export function setBullet(pPr: Element): void {
+  const doc = pPr.ownerDocument!;
+  for (const old of kids(pPr, NS.a)) if (['buNone', 'buAutoNum', 'buChar', 'buBlip', 'buFontTx'].includes(old.localName ?? '')) remove(old);
+  const margin = Number(pPr.getAttribute('marL') ?? 0);
+  const left = margin > 0 ? margin : BULLET_INDENT;
+  if (left !== margin) pPr.setAttribute('marL', String(left));
+  if (!(Number(pPr.getAttribute('indent') ?? 0) < 0)) pPr.setAttribute('indent', String(-Math.min(left, BULLET_INDENT)));
+  if (!kid(pPr, NS.a, 'buFont')) insertOrdered(pPr, make(doc, NS.a, 'a:buFont', { typeface: 'Arial' }), PPR_ORDER);
+  insertOrdered(pPr, make(doc, NS.a, 'a:buChar', { char: '•' }), PPR_ORDER);
 }
 
 /** Replaces the slide, layout or master background with a solid colour. */

@@ -24,6 +24,7 @@ import { shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { Context, plural } from './context.ts';
 import { findIdioms } from './figurative.ts';
+import { removeTimeNode } from './animations.ts';
 import { isAddedSlide, isOverviewSlide } from './review-notes.ts';
 
 /** Slides of the original deck, leaving out the review and overview slides this tool writes. */
@@ -167,32 +168,6 @@ export function checkCalmColours(ctx: Context): void {
 
 // --- Sound effects and media that plays by itself ---------------------------------------
 
-/**
- * Removes a time node, then any list it leaves empty, working up the tree.
- * If the whole animation timing ends up empty, it is removed.
- */
-function removeTimeNode(node: Element): void {
-  let current: Element = node;
-  for (;;) {
-    const list = current.parentNode as Element | null;
-    remove(current);
-    if (!list || kids(list).length > 0) return;
-    if (list.localName === 'tnLst') {
-      const timing = list.parentNode as Element | null;
-      if (timing?.localName === 'timing') remove(timing);
-      return;
-    }
-    // An empty childTnLst sits in a p:cTn, which sits in a p:par, p:seq and so on.
-    const cTn = list.parentNode as Element | null;
-    const owner = cTn?.parentNode as Element | null;
-    if (!cTn || !owner || owner.localName === 'timing') {
-      remove(list);
-      return;
-    }
-    current = owner;
-  }
-}
-
 /** Number of videos or sounds that start playing without a click. */
 export function autoplayCount(timing: Element): number {
   let count = 0;
@@ -241,6 +216,7 @@ export function checkSoundEffects(ctx: Context): void {
       count: sounds + autoplay,
       severity: 'suggestion',
       canFix: sounds > 0,
+      changes: sounds,
       detail,
     });
     if (!fix) continue;

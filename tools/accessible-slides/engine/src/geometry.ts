@@ -6,7 +6,7 @@
 
 import { NS, kid, kids, make, insertOrdered, SPPR_ORDER } from './xml.ts';
 import type { Element } from './xml.ts';
-import { findPlaceholder, paragraphs, spTree, shapeInfo } from './pptx.ts';
+import { findMasterPlaceholder, findPlaceholder, paragraphs, spTree, shapeInfo } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 
 export interface Box {
@@ -64,17 +64,67 @@ export function isUpright(shape: ShapeInfo): boolean {
   return Number(bodyPr?.getAttribute('rot') ?? 0) % 21600000 === 0;
 }
 
+/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
+function placedBy(shape: ShapeInfo, slide: Slide): Element | null {
+  const own = xfrmOf(shape.el);
+  if (boxOf(own) || !shape.placeholder) return own;
+  const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
+  if (boxOf(fromLayout)) return fromLayout;
+  return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
+}
+
 /** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
 export function shapeBox(shape: ShapeInfo, slide: Slide): Box | null {
-  if (inGroup(shape.el)) return null;
-  const own = boxOf(xfrmOf(shape.el));
-  if (own) return own;
-  if (!shape.placeholder) return null;
-  const onLayout = findPlaceholder(slide.layout, shape.placeholder);
-  const fromLayout = boxOf(xfrmOf(onLayout?.el));
-  if (fromLayout) return fromLayout;
-  const onMaster = findPlaceholder(slide.master, shape.placeholder);
-  return boxOf(xfrmOf(onMaster?.el));
+  return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
+}
+
+/** Where a shape is drawn. `exact` is false when it is turned at an angle, so it fills only part of the box. */
+export interface DrawnBox extends Box {
+  exact: boolean;
+}
+
+/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
+function turned(box: Box, rot: number): DrawnBox {
+  const angle = ((rot / 60000) % 180) * (Math.PI / 180);
+  if (!angle) return { ...box, exact: true };
+  const cos = Math.abs(Math.cos(angle));
+  const sin = Math.abs(Math.sin(angle));
+  const cx = box.cx * cos + box.cy * sin;
+  const cy = box.cx * sin + box.cy * cos;
+  return { x: box.x + (box.cx - cx) / 2, y: box.y + (box.cy - cy) / 2, cx, cy, exact: rot % 5400000 === 0 };
+}
+
+/**
+ * Where the shape is drawn on the slide, with its rotation and the scaling of
+ * any groups it is in worked out. Null if unknown, including inside a group
+ * that is itself turned. For seeing what lies behind what; text is only ever
+ * resized using shapeBox().
+ */
+export function drawnBox(shape: ShapeInfo, slide: Slide): DrawnBox | null {
+  const xfrm = placedBy(shape, slide);
+  const box = boxOf(xfrm);
+  if (!box) return null;
+  let out = turned(box, Number(xfrm?.getAttribute('rot') ?? 0));
+  for (let node = shape.el.parentNode as Element | null; node && node.localName !== 'spTree'; node = node.parentNode as Element | null) {
+    if (node.localName !== 'grpSp') continue;
+    const group = xfrmOf(node);
+    if (!group) continue; // no transform: the shapes in it use slide coordinates
+    const at = boxOf(group);
+    const chOff = kid(group, NS.a, 'chOff');
+    const chExt = kid(group, NS.a, 'chExt');
+    if (!at || !chOff || !chExt || Number(group.getAttribute('rot') ?? 0) || ['1', 'true'].includes(group.getAttribute('flipH') ?? '') || ['1', 'true'].includes(group.getAttribute('flipV') ?? '')) return null;
+    const scale = (size: number, inside: number) => (inside > 0 ? size / inside : 1);
+    const sx = scale(at.cx, Number(chExt.getAttribute('cx')));
+    const sy = scale(at.cy, Number(chExt.getAttribute('cy')));
+    out = {
+      x: at.x + (out.x - Number(chOff.getAttribute('x'))) * sx,
+      y: at.y + (out.y - Number(chOff.getAttribute('y'))) * sy,
+      cx: out.cx * sx,
+      cy: out.cy * sy,
+      exact: out.exact,
+    };
+  }
+  return out;
 }
 
 function overlapShare(inner: Box, outer: Box): number {
@@ -84,28 +134,42 @@ function overlapShare(inner: Box, outer: Box): number {
   return (w * h) / (inner.cx * inner.cy);
 }
 
+const DRAWN = ['sp', 'pic', 'graphicFrame', 'cxnSp'];
+
+/**
+ * Every shape in the order it is drawn, with the shapes in groups and in
+ * mc:AlternateContent (whose first choice PowerPoint draws) in their place.
+ */
+function drawingOrder(parent: Element, out: Element[] = []): Element[] {
+  for (const el of kids(parent)) {
+    if (el.namespaceURI === NS.mc && el.localName === 'AlternateContent') {
+      const choice = kid(el, NS.mc, 'Choice') ?? kid(el, NS.mc, 'Fallback');
+      if (choice) drawingOrder(choice, out);
+    } else if (el.localName === 'grpSp') drawingOrder(el, out);
+    else if (DRAWN.includes(el.localName ?? '')) out.push(el);
+  }
+  return out;
+}
+
 /** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
-export function shapesBehind(shape: ShapeInfo, slide: Slide): { info: ShapeInfo; box: Box | null }[] {
-  const out: { info: ShapeInfo; box: Box | null }[] = [];
+export function shapesBehind(shape: ShapeInfo, slide: Slide): { info: ShapeInfo; box: DrawnBox | null }[] {
+  const out: { info: ShapeInfo; box: DrawnBox | null }[] = [];
   const tree = spTree(slide.doc);
   if (tree) {
-    const top = kids(tree, NS.p).filter((k) => ['sp', 'pic', 'graphicFrame', 'cxnSp', 'grpSp'].includes(k.localName ?? ''));
-    const index = top.indexOf(shape.el);
-    const below = index >= 0 ? top.slice(0, index) : [];
-    for (const el of below.reverse()) {
+    const all = drawingOrder(tree);
+    for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
       const info = shapeInfo(el);
-      out.push({ info, box: shapeBox(info, slide) });
+      out.push({ info, box: drawnBox(info, slide) });
     }
   }
   const showMaster = (doc: typeof slide.doc | null) => doc?.documentElement?.getAttribute('showMasterSp') !== '0';
   const artwork = (doc: typeof slide.doc | null) => {
     const t = doc ? spTree(doc) : null;
     if (!t) return;
-    const els = kids(t, NS.p).filter((k) => ['sp', 'pic', 'graphicFrame', 'cxnSp', 'grpSp'].includes(k.localName ?? ''));
-    for (const el of els.reverse()) {
+    for (const el of drawingOrder(t).reverse()) {
       const info = shapeInfo(el);
       if (info.placeholder) continue; // placeholders only show through on the slide itself
-      out.push({ info, box: boxOf(xfrmOf(el)) });
+      out.push({ info, box: drawnBox(info, slide) });
     }
   };
   if (showMaster(slide.doc)) {
@@ -126,28 +190,30 @@ const FULLY_BEHIND = 0.9;
 export type Behind = { kind: 'solid'; el: Element } | { kind: 'complex' } | null;
 
 export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Element) => 'solid' | 'none' | 'complex'): Behind {
-  const box = shapeBox(shape, slide);
-  if (!box) return { kind: 'complex' };
+  const drawn = drawnBox(shape, slide);
+  if (!drawn) return { kind: 'complex' };
+  // A straight line has no height (or width) of its own.
+  const box = { ...drawn, cx: Math.max(1, drawn.cx), cy: Math.max(1, drawn.cy) };
   for (const { info, box: other } of shapesBehind(shape, slide)) {
     if (!other) {
-      // Unknown position (for example inside a group, or inherited from a
+      // Unknown position (for example inside a turned group, or inherited from a
       // placeholder that has none). It may well sit behind the text, so
       // anything visible makes the background unknown rather than assumed.
       if (info.kind === 'cxnSp') continue;
-      if (info.kind === 'pic' || info.kind === 'graphicFrame' || info.kind === 'grpSp') return { kind: 'complex' };
+      if (info.kind === 'pic' || info.kind === 'graphicFrame') return { kind: 'complex' };
       if (fillKind(info.el) === 'none') continue;
       return { kind: 'complex' };
     }
     const share = overlapShare(box, other);
     if (share < 0.25) continue;
-    if (info.kind === 'pic' || info.kind === 'graphicFrame' || info.kind === 'grpSp') return { kind: 'complex' };
+    if (info.kind === 'pic' || info.kind === 'graphicFrame') return { kind: 'complex' };
     if (info.kind === 'cxnSp') continue;
     const kind = fillKind(info.el);
     if (kind === 'none') continue;
     if (kind === 'complex') return { kind: 'complex' };
     // A coloured shape under only part of the box: some of the text may sit
     // on the shape and some beside it, so neither colour can be trusted.
-    if (share < FULLY_BEHIND) return { kind: 'complex' };
+    if (share < FULLY_BEHIND || !other.exact) return { kind: 'complex' };
     return { kind: 'solid', el: info.el };
   }
   return null;
@@ -216,6 +282,9 @@ export function lineHeight(font: string | null | undefined): number {
   return (font && LINE_HEIGHT[font.trim().toLowerCase()]) || 1.2;
 }
 
+/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
+const FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
+
 /** Room each paragraph takes besides its lines: its indent and the space before and after it. */
 export interface ParagraphRoom {
   indent: number; // EMU taken from the left of every line (marL)
@@ -254,8 +323,9 @@ export function estimateText(
     const usable = Math.max(1, width - lIns - rIns - room.indent);
     const runs = kids(paragraph, NS.a).filter((k) => k.localName === 'r' || k.localName === 'fld');
     const sizes = runs.map((r) => sizeOf(r, paragraph));
-    const endSize = Number(kid(paragraph, NS.a, 'endParaRPr')?.getAttribute('sz') ?? 0) / 100;
-    const size = Math.max(...sizes, endSize || 0, sizes.length ? 0 : 18);
+    // The mark at the end only sets the height of a paragraph with no text;
+    // without one, that takes the size the text box gives its text.
+    const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, 'endParaRPr') ?? paragraph, paragraph);
     // A line break (a:br, Shift+Return) starts a new line within the
     // paragraph, so each stretch between breaks wraps on its own. Each
     // stretch is a list of words with their widths; spaces end words.
@@ -267,14 +337,15 @@ export function estimateText(
         const t = kid(child, NS.a, 't')?.textContent ?? '';
         const rPr = kid(child, NS.a, 'rPr');
         const bold = rPr?.getAttribute('b') === '1' || rPr?.getAttribute('b') === 'true';
-        const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * sizes[i]! * EMU_PER_POINT;
+        const em = sizes[i]! * EMU_PER_POINT;
+        const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
         const stretch = stretches[stretches.length - 1]!;
         for (const ch of t) {
           if (ch === ' ' || ch === '\t') {
             stretch.spaces[stretch.spaces.length - 1]! += glyph;
             if (stretch.words[stretch.words.length - 1]! > 0) { stretch.words.push(0); stretch.spaces.push(0); }
           } else {
-            stretch.words[stretch.words.length - 1]! += glyph;
+            stretch.words[stretch.words.length - 1]! += FULL_WIDTH.test(ch) ? em : glyph;
           }
         }
         i++;
