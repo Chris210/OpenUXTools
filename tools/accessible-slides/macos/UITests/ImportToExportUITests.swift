@@ -94,6 +94,16 @@ struct ImportToExportUITests {
         // Import: the deck is checked, then the app moves on to Choose fixes.
         pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
         // Preview: the fixed copy is made on the way in.
+        // The sidebar, slides and buttons must all be inside the window: the
+        // page once grew taller than it and pushed them out of sight.
+        let back = app.buttons["step-back"].firstMatch
+        let slide = app.buttons["preview-next-slide"].firstMatch
+        let step = app.buttons["sidebar-step-3"].firstMatch
+        #expect(slide.waitForExistence(timeout: Self.workTimeout), "The preview slides did not appear.")
+        let window = app.windows.firstMatch.frame
+        for element in [step, slide, back] {
+            #expect(element.exists && window.contains(element.frame), "\(element) is outside the window in Preview.")
+        }
         pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
         // Export: the folder comes from the test, not the folder picker.
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")

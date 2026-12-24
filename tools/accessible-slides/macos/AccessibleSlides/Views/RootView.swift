@@ -333,6 +333,7 @@ private struct StepRowContent: View {
         }
         .buttonStyle(.plain)
         .disabled(!reachable)
+        .accessibilityIdentifier("sidebar-step-\(step.rawValue + 1)")
         .accessibilityLabel("Step \(step.rawValue + 1), \(step.title)")
         .accessibilityValue(state.label)
         .accessibilityAddTraits(step == model.step ? .isSelected : [])
