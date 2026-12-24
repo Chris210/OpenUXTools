@@ -56,7 +56,7 @@ struct SettingsView: View {
     @Environment(\.ouxTextScale) private var scale
     /// Shared with Choose fixes, whose Change Level button opens General.
     static let tabKey = "settingsTab"
-    @AppStorage(tabKey) private var tab = "automatic"
+    @AppStorage(SettingsView.tabKey) private var tab = "automatic"
 
     var body: some View {
         // Tabs in the order people are most likely to change them (Chris,
