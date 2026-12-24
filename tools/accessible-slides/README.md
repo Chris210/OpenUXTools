@@ -1,6 +1,6 @@
 # EverySlide — free presentation accessibility checker for Mac
 
-EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It checks 13 selected WCAG 2.2 AA criteria, applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It makes 16 accessibility checks against WCAG 2.2 AA (or 12 at level A, 26 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
 
@@ -57,7 +57,15 @@ The export saves, next to the original:
 - `name-accessible.report.html`, `.report.csv` or `.report.pdf` (any or all of them), an accessibility report listing what changed, what was skipped and what still needs checking;
 - optionally, `name-accessible.profile.json`, your fix profile.
 
-### WCAG 2.2 AA checks (13)
+### WCAG level
+
+Settings › General sets the WCAG 2.2 level to check against. AA is the default. A leaves out higher checks such as contrast, and AAA adds stricter ones. Checks above the chosen level are not shown or made. The report names the level and lists what only a person can check at it.
+
+W3C does not recommend AAA as a general policy, because some content cannot meet it, and its guidance on non-web documents (WCAG2ICT) does not cover AAA. How AAA applies to slides is therefore this tool's own reading.
+
+### WCAG 2.2 AA checks (16)
+
+Level A has the same checks without text contrast, non-text contrast, pictures of text, and size of buttons and links.
 
 | Check | Success criterion | What the app does |
 |---|---|---|
@@ -74,6 +82,25 @@ The export saves, next to the original:
 | Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
 | Flashing content | 2.3.1 | Lists animated GIFs and video for you to check |
 | Language | 3.1.1, 3.1.2 | Keeps every language the deck already uses (single or mixed). Text with no language takes the language of the text around it; where that text uses several languages, it is listed for review instead of guessed |
+| Video and audio alternatives | 1.2.1, 1.2.3, 1.2.5 | Lists each video and sound, so you can check it has a transcript or an audio description |
+| Pictures of text | 1.4.5 | Lists pictures in which Apple's Vision framework reads five words or more (Latin alphabet only; five is this tool's choice) |
+| Size of buttons and links | 2.5.8 | Enlarges buttons and linked shapes smaller than 24 pixels where there is room; lists the rest |
+
+### Extra checks at AAA (10 more, 26 in all)
+
+| Check | Success criterion | What the app does |
+|---|---|---|
+| Panels behind text | 1.4.6 | Lightens or darkens a panel on which no text colour reaches 7:1, for you to check. Off in Automatic, because it may change brand colours |
+| Line length and paragraph gaps | 1.4.8 | Lists lines over 80 characters (40 in Chinese, Japanese and Korean) and paragraphs that sit too close |
+| Abbreviations | 3.1.4 | Lists abbreviations that are not explained, with the full form when the deck has it |
+| Reading level | 3.1.5 | Lists slides in English that need more than nine years of schooling, by the Flesch–Kincaid formula (Kincaid et al., 1975). An estimate, for slides with 30 words or more |
+| Line spacing, Left-aligned text | 1.4.8 | The neurodivergent-friendly changes below, counted as accessibility checks |
+| Reduce motion | 2.3.3 | As above |
+| No sound effects | 2.2.4 | As above |
+| Slide numbers | 2.4.8 | As above, and on by default |
+| Figures of speech | 3.1.3 | As above |
+
+Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
 ### Neurodivergent-friendly changes (20, plus background colour in Settings)
 
@@ -122,7 +149,7 @@ Settings › Slide background colour applies one colour to every slide before an
 
 The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are adjustable defaults chosen for this tool. They are not taken from a published source. COGA advises keeping text succinct but gives no sentence length.
 
-**Review issues** opens with one plain sentence: whether the deck meets WCAG 2.2 AA, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
+**Review issues** opens with one plain sentence: whether accessibility issues were found, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
 ## Shortcuts, Siri, Spotlight and Finder
 
@@ -150,7 +177,7 @@ Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app'
 - A line starting with a dash or asterisk is only treated as a typed bullet when the same text box has at least two such lines, so a quote's attribution (“– Name”) is left alone.
 - The font choices are one list, `FONT_CHOICES` in `engine/src/catalogue.ts`. The app's font menus read it from the engine, and the dyslexia-friendly font check keeps any text, theme, master or layout font that is already in it (matched without regard to case), whichever font is chosen. Add a font there and both follow. If its licence allows, also add its files to `Resources/Fonts` and to `FontInstaller.included`, so that Tools › Install Accessible Fonts installs it.
 - Fonts are not embedded. People without Atkinson Hyperlegible Next installed will see a substitute (on your own Mac, use Tools › Install Accessible Fonts); choose Arial or Verdana if the deck will be shared widely.
-- Automatic checks cannot prove WCAG 2.2 AA conformance. Check flagged items yourself, ideally with VoiceOver.
+- Automatic checks cannot prove WCAG conformance at any level. Check flagged items yourself, ideally with VoiceOver.
 
 ## How it is built
 
@@ -224,6 +251,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
 - Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17). New York: ACM, pp. 72–80. Available at: [https://doi.org/10.1145/3132525.3132546](https://doi.org/10.1145/3132525.3132546) (Accessed: 16 December 2026).
 - Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’, Educational Media International, 63(1), pp. 6–27. Available at: [https://doi.org/10.1080/09523987.2025.2544118](https://doi.org/10.1080/09523987.2025.2544118) (Accessed: 16 December 2026).
+- Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975) Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. Research Branch Report 8-75. Available at: [https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary) (Accessed: 24 December 2026).
 
 ## Sidebar
 
