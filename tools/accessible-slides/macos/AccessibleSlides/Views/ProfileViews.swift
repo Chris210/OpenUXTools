@@ -14,16 +14,16 @@ struct ProfilePicker: View {
         TitledMenu(title: "Fix profile") {
             Picker("Fix profile", selection: Binding(get: { model.profileChoice }, set: { model.choose($0) })) {
                 ForEach(AppModel.BuiltInProfile.allCases) { profile in
-                    Text(profile.label).tag(AppModel.ProfileChoice.builtIn(profile))
+                    Text(profile.label).controlText().tag(AppModel.ProfileChoice.builtIn(profile))
                 }
                 if !model.savedProfiles.isEmpty {
                     Divider()
                     ForEach(model.savedProfiles) { profile in
-                        Text(profile.name).tag(AppModel.ProfileChoice.saved(profile.id))
+                        Text(profile.name).controlText().tag(AppModel.ProfileChoice.saved(profile.id))
                     }
                 }
                 Divider()
-                Text("Custom").tag(AppModel.ProfileChoice.custom)
+                Text("Custom").controlText().tag(AppModel.ProfileChoice.custom)
                     .disabled(!model.hasCustomProfile && model.profileChoice != .custom)
             }
         }
@@ -37,9 +37,11 @@ struct SaveProfileButton: View {
     @State private var name = ""
 
     var body: some View {
-        Button("Save as Profile…") {
+        Button {
             name = ""
             isNaming = true
+        } label: {
+            Text("Save as Profile…").controlText()
         }
         .alert("Save as Profile", isPresented: $isNaming) {
             TextField("Profile name", text: $name)

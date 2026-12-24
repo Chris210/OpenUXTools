@@ -29,7 +29,7 @@ struct PDFConversionOffer: View {
                     Text("Use the PowerPoint, Keynote, OpenDocument or Slide Show file the PDF was made from. It keeps the slide titles, reading order and structure, so the accessible copy is much better.")
                         .ouxFont(.body)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button("Choose Original File…", action: model.chooseFile)
+                    Button(action: model.chooseFile) { Text("Choose Original File…").controlText() }
                         .controlSize(.large)
                         .disabled(model.isBusy)
                 }

@@ -267,7 +267,28 @@ private struct ControlTextSize: ViewModifier {
     @Environment(\.ouxTextScale) private var scale
 
     func body(content: Content) -> some View {
-        content.font(scale > 1 ? .system(size: NSFont.systemFontSize * scale) : nil)
+        content.transformEnvironment(\.font) { if scale > 1 { $0 = .system(size: NSFont.systemFontSize * scale) } }
+    }
+}
+
+/// macOS draws buttons and menus in its own fixed font, whatever font the
+/// window has. Only a font on the text itself, inside the button or menu, is
+/// used, and a menu also needs a taller box.
+private struct ControlText: View {
+    let text: Text
+    @Environment(\.ouxTextScale) private var scale
+
+    var body: some View {
+        scale > 1 ? text.font(.system(size: NSFont.systemFontSize * scale)) : text
+    }
+}
+
+private struct MenuTextSize: ViewModifier {
+    @Environment(\.ouxTextScale) private var scale
+    @Environment(\.controlSize) private var controlSize
+
+    func body(content: Content) -> some View {
+        content.controlSize(scale > 1 ? .extraLarge : controlSize)
     }
 }
 
@@ -299,6 +320,14 @@ extension View {
     /// Every window uses this, so the text size in Settings changes all of them.
     func followsAppTextSize() -> some View { modifier(FollowsAppTextSize()) }
 
+    /// The app's text size for a label inside a button, such as an icon and
+    /// its title. For plain text use `Text.controlText()`.
+    func controlLabel() -> some View { modifier(ControlTextSize()) }
+
+    /// Makes room for larger text in a menu. Each choice in the menu needs
+    /// `controlText()` as well.
+    func menuTextSize() -> some View { modifier(MenuTextSize()) }
+
     /// A note under a setting or a control drawn in the system font.
     func noteStyle() -> some View { modifier(NoteStyle()) }
 
@@ -316,4 +345,9 @@ extension View {
         frame(maxWidth: OUX.measure, alignment: .leading)
             .multilineTextAlignment(.leading)
     }
+}
+
+extension Text {
+    /// Text inside a button or menu, at the app's text size.
+    func controlText() -> some View { ControlText(text: self) }
 }

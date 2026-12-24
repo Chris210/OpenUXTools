@@ -259,6 +259,7 @@ private struct SlideNavigator: View {
             } label: {
                 Label("Previous Slide", systemImage: "chevron.backward")
                     .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly))
+                    .controlLabel()
             }
             .keyboardShortcut("[", modifiers: .command)
             .disabled(model.previewSlide <= 1)
@@ -280,6 +281,7 @@ private struct SlideNavigator: View {
             } label: {
                 Label("Next Slide", systemImage: "chevron.forward")
                     .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly, iconTrails: true))
+                    .controlLabel()
             }
             .keyboardShortcut("]", modifiers: .command)
             .disabled(model.previewSlide >= model.slideCount)
@@ -302,6 +304,7 @@ private struct GlassNavigator: ViewModifier {
         if OUXGlassAvailability.isAvailable && !reduceTransparency {
             content
                 .buttonStyle(.borderless)
+                .readableLinks()
                 .padding(.horizontal, OUX.space4)
                 .frame(minHeight: OUX.targetMinimum)
                 .ouxGlass(Capsule(), interactive: true)
@@ -341,7 +344,7 @@ private struct GoToSlideButton: View {
         Button {
             goTo(slide)
         } label: {
-            Label("Go to Slide \(slide)", systemImage: "arrow.up.forward.square")
+            Label("Go to Slide \(slide)", systemImage: "arrow.up.forward.square").controlLabel()
         }
         .help("Show slide \(slide) in the previews above")
     }
@@ -358,6 +361,7 @@ private struct CheckedToggle: View {
     var body: some View {
         Toggle(isOn: Binding(get: { isChecked }, set: set)) {
             Label(isChecked ? "Checked" : "Mark as Checked", systemImage: isChecked ? "checkmark.circle.fill" : "circle")
+                .controlLabel()
         }
         .toggleStyle(.button)
         .squashOnChange(of: isChecked)
@@ -517,13 +521,15 @@ private struct PlainEnglishPanel: View {
                                     .ouxFont(.body, weight: .semibold)
                                     .foregroundStyle(OUX.accentText)
                                     .help("Show slide \(item.slide) in the previews above")
-                                Badge(kind: .needsReview).fixedSize()
+                                Badge(kind: .needsReview)
                             }
                             Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                             Text(item.suggestion).ouxFont(.body).textSelection(.enabled).readableWidth()
-                            Button("Copy Suggestion") {
+                            Button {
                                 NSPasteboard.general.clearContents()
                                 NSPasteboard.general.setString(item.suggestion, forType: .string)
+                            } label: {
+                                Text("Copy Suggestion").controlText()
                             }
                             .controlSize(.large)
                         }
@@ -576,6 +582,7 @@ private struct ChangesList: View {
 
 private struct ChangeRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
     let item: Item
 
     private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
@@ -601,7 +608,7 @@ private struct ChangeRow: View {
     }
 
     var body: some View {
-        TextWithControls {
+        TextWithControls(scale: scale) {
             VStack(alignment: .leading, spacing: OUX.space1) {
                 Text("\(place) · \(name)").ouxFont(.body, weight: .semibold)
                 Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
@@ -609,11 +616,13 @@ private struct ChangeRow: View {
             WrapRow {
                 Badge(kind: badge)
                 if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
-                    Button("Keep") {
+                    Button {
                         // Keep goes away once pressed, so the keyboard moves
                         // to Undo beside it instead of back to the top.
                         if keepFocused { undoFocused = true }
                         model.confirm(item.id)
+                    } label: {
+                        Text("Keep").controlText()
                     }
                     .focused($keepFocused)
                     .accessibilityLabel(label(String(localized: "Keep")))
@@ -621,7 +630,7 @@ private struct ChangeRow: View {
                 if canUndo {
                     // One button that changes its name, not two that swap, so
                     // keyboard and VoiceOver focus stay on it (SC 2.4.3).
-                    Button(isUndone ? "Redo" : "Undo") { model.toggleExcluded(item.id) }
+                    Button { model.toggleExcluded(item.id) } label: { Text(isUndone ? "Redo" : "Undo").controlText() }
                         .focused($undoFocused)
                         .accessibilityLabel(label(isUndone ? String(localized: "Redo") : String(localized: "Undo")))
                 }
@@ -854,7 +863,7 @@ struct ReportSheet: View {
             Divider()
             HStack {
                 Spacer()
-                Button("Done") { dismiss() }
+                Button { dismiss() } label: { Text("Done").controlText() }
                     .keyboardShortcut(.defaultAction)
                     .controlSize(.large)
             }
@@ -928,22 +937,22 @@ struct SavedSheet: View {
             Text(savedMessage)
                 .textSelection(.enabled)
                 .ouxFont(.body)
-                .multilineTextAlignment(.center)
                 .frame(maxWidth: 440)
             WrapRow(packing: .center) {
-                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+                Button { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) } label: { Text("Show in Finder").controlText() }
                 if let report = saved.report {
-                    Button("Open Report") { NSWorkspace.shared.open(report) }
+                    Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
                 }
-                Button("Open") { openCopy() }
+                Button(action: openCopy) { Text("Open").controlText() }
                     .accessibilityLabel(Text("Open the accessible copy"))
-                Button("Done", action: finish)
-                .accessibilityIdentifier("saved-done")
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
+                Button(action: finish) { Text("Done").controlText() }
+                    .accessibilityIdentifier("saved-done")
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)
         }
+        .multilineTextAlignment(.center)
         .padding(OUX.space6)
         .frame(width: 520)
         .onExitCommand(perform: finish)

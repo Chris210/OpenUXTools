@@ -9,6 +9,7 @@ import UniformTypeIdentifiers
 
 struct ChooseFixesView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
     @State private var tab: Standard = .wcag
     @State private var query = ""
 
@@ -42,8 +43,8 @@ struct ChooseFixesView: View {
 
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: OUX.space6) {
-                        settingsList(catalogue: catalogue).frame(minWidth: 460)
-                        Aside(checks: checks, standard: tab).frame(width: 320)
+                        settingsList(catalogue: catalogue).frame(minWidth: 460 * scale)
+                        Aside(checks: checks, standard: tab).frame(width: 320 * scale)
                     }
                     VStack(alignment: .leading, spacing: OUX.space6) {
                         settingsList(catalogue: catalogue)
@@ -83,10 +84,11 @@ struct ChooseFixesView: View {
         WrapRow {
             Text("No fixes on this tab match “\(query)”.").ouxFont(.body).foregroundStyle(OUX.textMuted)
             if elsewhere {
-                Button(other == .wcag
-                       ? String(localized: "Show Matches on the Accessibility Tab")
-                       : String(localized: "Show Matches on the Neurodivergent-friendly Tab")) {
-                    tab = other
+                Button { tab = other } label: {
+                    Text(other == .wcag
+                         ? String(localized: "Show Matches on the Accessibility Tab")
+                         : String(localized: "Show Matches on the Neurodivergent-friendly Tab"))
+                        .controlText()
                 }
             }
         }
@@ -100,23 +102,23 @@ extension CheckDefinition {
     func matches(_ query: String) -> Bool {
         let words = query.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return true }
-        let text = [displayTitle, displayDescription, reference, group.fromCatalogue].joined(separator: " ")
+        let text = [displayTitle, displayDescription, reference.fromCatalogue, group.fromCatalogue].joined(separator: " ")
         return words.allSatisfy { text.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 }
 
 private struct SettingRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
     let check: CheckDefinition
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space1) {
-            HStack(alignment: .center, spacing: OUX.space5) {
+            TextWithControls(scale: scale, centred: true) {
                 VStack(alignment: .leading, spacing: OUX.space1) {
                     Text(check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
                     Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
                 }
-                Spacer(minLength: 0)
                 Toggle(check.displayTitle, isOn: model.binding(for: check.id))
                     .toggleStyle(.squashSwitch(labelHidden: true))
                     .accessibilityLabel(check.displayTitle)
@@ -125,8 +127,8 @@ private struct SettingRow: View {
             // The reference on the left, the flag on the right edge of the box.
             // The flag goes underneath when both do not fit.
             WrapRow(packing: .spread) {
-                Text(check.reference).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
-                Badge(kind: BadgeKind(check.behaviour)).fixedSize()
+                Text(check.reference.fromCatalogue).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
+                Badge(kind: BadgeKind(check.behaviour))
             }
             .padding(.top, OUX.space1)
             if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
@@ -153,7 +155,7 @@ private struct SettingRow: View {
         case "dyslexia-font":
             TitledMenu(title: "Font") {
                 Picker("Font", selection: $model.settings.font) {
-                    ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
+                    ForEach(model.fontChoices, id: \.self) { Text($0).controlText().tag($0) }
                 }
             }
             .padding(.top, OUX.space2)
@@ -331,8 +333,8 @@ private struct ProfileBox: View {
     private var buttons: some View {
         WrapRow(spacing: OUX.space2) {
             SaveProfileButton()
-            Button("Load from File…", action: loadProfile)
-            Button("Save to File…", action: saveProfile)
+            Button(action: loadProfile) { Text("Load from File…").controlText() }
+            Button(action: saveProfile) { Text("Save to File…").controlText() }
         }
         .controlSize(.large)
     }

@@ -58,6 +58,7 @@ private struct AutomaticUploadView: View {
 
 private struct AutomaticWorkingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
     let step: Int
     let detail: String
 
@@ -88,7 +89,7 @@ private struct AutomaticWorkingView: View {
             Card {
                 ForEach(stages.indices, id: \.self) { index in
                     let number = index + 1
-                    HStack {
+                    TextWithControls(scale: scale, centred: true) {
                         VStack(alignment: .leading, spacing: OUX.space1) {
                             Text(number == step ? detail : stages[index]).ouxFont(.body)
                             if number == step, let progress = model.slideProgress {
@@ -96,7 +97,6 @@ private struct AutomaticWorkingView: View {
                                     .monospacedDigit().foregroundStyle(OUX.accentText)
                             }
                         }
-                        Spacer()
                         Badge(kind: number < step ? .done : number == step ? .inProgress : .waiting)
                     }
                     .padding(OUX.space4)
@@ -197,7 +197,7 @@ private struct AutomaticReadyView: View {
             if uncheckedCount > 0 {
                 // Saving without checking stays possible, but it is not the
                 // highlighted way on.
-                Button("Save Without Checking…") { Task { await model.export(chooseFormat: true) } }
+                Button { Task { await model.export(chooseFormat: true) } } label: { Text("Save Without Checking…").controlText() }
                     .controlSize(.large)
                     .disabled(model.isBusy || model.isExporting)
                     // For the UI tests (PR 37), which press it on a deck with suggestions.
@@ -275,9 +275,9 @@ private struct AutomaticFixSheet: View {
                 }.padding(OUX.space2)
             }
             HStack {
-                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button { dismiss() } label: { Text("Cancel").controlText() }.keyboardShortcut(.cancelAction)
                 Spacer()
-                Button("Apply and Return to Export") {
+                Button {
                     for image in images {
                         guard var value = alt[image.key] else { continue }
                         value.text = value.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -297,6 +297,8 @@ private struct AutomaticFixSheet: View {
                     }
                     dismiss()
                     Task { await model.buildPreview() }
+                } label: {
+                    Text("Apply and Return to Export").controlText()
                 }
                 .buttonStyle(.borderedProminent)
             }.controlSize(.large)

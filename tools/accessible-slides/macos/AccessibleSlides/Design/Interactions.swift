@@ -643,13 +643,13 @@ struct WorkingLabel: View {
 
     var body: some View {
         ZStack {
-            Text(title).opacity(isWorking ? 0 : 1)
+            Text(title).controlText().opacity(isWorking ? 0 : 1)
             HStack(spacing: OUX.space2) {
                 Group {
                     if isWorking { Spinner() } else { Color.clear }
                 }
                 .frame(width: 13, height: 13)
-                Text(workingTitle)
+                Text(workingTitle).controlText()
             }
             .opacity(isWorking ? 1 : 0)
         }
