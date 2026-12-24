@@ -110,8 +110,12 @@ final class AppModel {
 
     private func reportSlide(_ number: Int, _ total: Int, _ pass: String = "") {
         guard number > 0, number <= total else { return }
-        slideProgress = String(localized: "Working on slide \(number) out of \(total)") + (pass.isEmpty ? "" : " · " + pass)
+        slideProgress = String(localized: "Working on slide \(number) out of \(total)") + (pass.isEmpty || !Self.isInEnglish ? "" : " · " + pass)
     }
+
+    /// The engine names what it is doing in English, so it is only shown when
+    /// the app itself is in English.
+    private static let isInEnglish = Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? true
 
     private func progressHandler() -> Engine.ProgressHandler? {
         let automatic: Bool
@@ -934,7 +938,7 @@ final class AppModel {
             step = .chooseFixes
             furthestStep = .chooseFixes
             announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
-            addRecent(note: String(localized: "Checked \(Self.today) · \(result.items.count) items found"))
+            addRecent(note: String(localized: "Checked \(Self.displayDate) · \(result.items.count) items found"))
             startAltTextSuggestions()
         } catch {
             guard generation == fileGeneration else { return }
@@ -1293,7 +1297,7 @@ final class AppModel {
             }
             saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview, generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
-            addRecent(note: String(localized: "Exported \(Self.today) · \(preview.counts.changesApplied) changes"), for: fileURL)
+            addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {
             let message = String(localized: "The accessible copy could not be saved: \(error.localizedDescription)")
             if generation == fileGeneration {
@@ -1515,6 +1519,10 @@ final class AppModel {
         formatter.dateFormat = "d MMMM yyyy"
         return formatter.string(from: Date())
     }
+
+    /// Today, written the way the Mac's language writes it. (`today` is for
+    /// the report, which is in English.)
+    static var displayDate: String { Date().formatted(date: .long, time: .omitted) }
 
     func announce(_ message: String) {
         AccessibilityNotification.Announcement(message).post()

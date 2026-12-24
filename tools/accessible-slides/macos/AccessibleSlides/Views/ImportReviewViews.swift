@@ -29,6 +29,13 @@ struct ProScreens: View {
         .onChange(of: model.step) { old, new in
             forward = new > old
             withAnimation(OUXMotion.page) { shown = new }
+            // The Continue button stays where it is while the page changes
+            // around it, so VoiceOver is told which step this is (WCAG 2.2
+            // SC 4.1.3). Opening a file already says what was found, and
+            // closing one goes back to the start.
+            if old != .importFile, new != .importFile {
+                model.announce(String(localized: "Step \(new.rawValue + 1), \(new.title)"))
+            }
         }
     }
 }
@@ -184,18 +191,19 @@ private struct ReviewView: View {
                     intro: verdict(analysis)
                 )
                 if !groups.isEmpty { summary }
-                HStack(spacing: OUX.space3) {
-                    Text("Show").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-                    PillPicker(
-                        label: String(localized: "Show"),
-                        selection: $filter,
-                        options: [
-                            .init(value: "all", title: String(localized: "All (\(groups.count))")),
-                            .init(value: "wcag", title: String(localized: "Accessibility (\(groups.filter { $0.check.standard == .wcag }.count))")),
-                            .init(value: "nd", title: String(localized: "Neurodivergent (\(groups.filter { $0.check.standard == .neurodivergent }.count))")),
-                        ]
-                    )
-                    Spacer(minLength: OUX.space3)
+                WrapRow(packing: .spread) {
+                    HStack(spacing: OUX.space3) {
+                        Text("Show").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
+                        PillPicker(
+                            label: String(localized: "Show"),
+                            selection: $filter,
+                            options: [
+                                .init(value: "all", title: String(localized: "All (\(groups.count))")),
+                                .init(value: "wcag", title: String(localized: "Accessibility (\(groups.filter { $0.check.standard == .wcag }.count))")),
+                                .init(value: "nd", title: String(localized: "Neurodivergent (\(groups.filter { $0.check.standard == .neurodivergent }.count))")),
+                            ]
+                        )
+                    }
                     ExpandingSearchField(text: $query, prompt: String(localized: "Find an issue"))
                 }
                 if groups.isEmpty {
@@ -208,7 +216,7 @@ private struct ReviewView: View {
                     if !rows.isEmpty {
                         VStack(alignment: .leading, spacing: OUX.space3) {
                             // WCAG principle notes stay on the Help and sources page.
-                            GroupHeading(title: group.name.regionalSpelling, note: group.standard == .neurodivergent ? group.note : "")
+                            GroupHeading(title: group.name.fromCatalogue, note: group.standard == .neurodivergent ? group.note.fromCatalogue : "")
                             Card {
                                 ForEach(rows) { row in
                                     IssueRow(group: row)
@@ -327,10 +335,11 @@ private struct IssueRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
-            Label(group.level.label, systemImage: group.level.symbol)
-                .labelStyle(.iconOnly)
+            // Hidden from VoiceOver: the same words follow under the title.
+            Image(systemName: group.level.symbol)
                 .foregroundStyle(group.level.colour)
                 .frame(width: 20)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space1) {
                 Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
                 Text("\(group.check.reference). \((group.items.first?.detail ?? "").regionalSpelling)")

@@ -58,6 +58,7 @@ struct QuickLookView: NSViewRepresentable {
 struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var hasTrackpad = false
     /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
     /// so each preview box is exactly the height of its slide.
@@ -74,7 +75,7 @@ struct PreviewView: View {
                 ConvertedFromPDFNote()
                 // Said here too: an empty After box alone does not say why.
                 if let error = model.errorMessage {
-                    Text(LibreOfficeLink.text(error)).foregroundStyle(OUX.danger).textSelection(.enabled)
+                    Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
                 }
                 // Before and After always sit side by side (Chris, 2026-12-17:
                 // no Before / After / Side by Side switch in step 3).
@@ -90,8 +91,9 @@ struct PreviewView: View {
                 // Two-finger swipe left or right on the trackpad changes slide,
                 // like the Previous and Next buttons.
                 .onHorizontalSwipe(
-                    previous: { if model.previewSlide > 1 { Task { await model.showSlide(model.previewSlide - 1) } } },
-                    next: { if model.previewSlide < model.slideCount { Task { await model.showSlide(model.previewSlide + 1) } } }
+                    // Right-to-left languages read, and so swipe, the other way.
+                    previous: { swipe(layoutDirection == .rightToLeft ? 1 : -1) },
+                    next: { swipe(layoutDirection == .rightToLeft ? -1 : 1) }
                 )
                 .task {
                     // Refresh only while Preview is visible, including Bluetooth changes.
@@ -136,6 +138,12 @@ struct PreviewView: View {
         .task(id: model.beforeSlideURL) { await measureSlide() }
     }
 
+    private func swipe(_ step: Int) {
+        let slide = model.previewSlide + step
+        guard slide >= 1, slide <= model.slideCount else { return }
+        Task { await model.showSlide(slide) }
+    }
+
     /// Reads the slide shape from a small Quick Look thumbnail. Keeps the last
     /// value (16:9 at first) if Quick Look cannot make one.
     private func measureSlide() async {
@@ -161,7 +169,7 @@ struct PreviewView: View {
 
     private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            HStack(alignment: .firstTextBaseline) {
+            WrapRow(spacing: OUX.space2, lineSpacing: 0) {
                 Text(title).ouxFont(.bodyLarge, weight: .bold)
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
@@ -226,7 +234,6 @@ private struct SplitSlideParts: View {
                 ),
                 options: (1...model.previewParts).map { .init(value: $0, title: String(localized: "Part \($0)")) }
             )
-            .fixedSize()
         }
     }
 }
@@ -236,11 +243,22 @@ private struct SlideNavigator: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        // Where the words do not fit, the arrows stay and VoiceOver still
+        // reads the names.
+        ViewThatFits(in: .horizontal) {
+            controls(iconsOnly: false)
+            controls(iconsOnly: true)
+        }
+        .controlSize(.large)
+    }
+
+    private func controls(iconsOnly: Bool) -> some View {
         HStack(spacing: OUX.space3) {
             Button {
                 Task { await model.showSlide(model.previewSlide - 1) }
             } label: {
                 Label("Previous Slide", systemImage: "chevron.backward")
+                    .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly))
             }
             .keyboardShortcut("[", modifiers: .command)
             .disabled(model.previewSlide <= 1)
@@ -249,6 +267,8 @@ private struct SlideNavigator: View {
             Text("Slide \(model.previewSlide) of \(model.slideCount)")
                 .ouxFont(.body, weight: .semibold)
                 .monospacedDigit()
+                .lineLimit(1)
+                .fixedSize()
                 // The number rolls to the next one, as counters do in macOS 27.
                 .contentTransition(.numericText(value: Double(model.previewSlide)))
                 .animation(OUXMotion.handoff, value: model.previewSlide)
@@ -259,13 +279,12 @@ private struct SlideNavigator: View {
                 Task { await model.showSlide(model.previewSlide + 1) }
             } label: {
                 Label("Next Slide", systemImage: "chevron.forward")
-                    .labelStyle(TrailingIconLabelStyle())
+                    .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly, iconTrails: true))
             }
             .keyboardShortcut("]", modifiers: .command)
             .disabled(model.previewSlide >= model.slideCount)
             .help("Next slide (⌘])")
         }
-        .controlSize(.large)
         // macOS 26 and later: one floating Liquid Glass capsule holding both
         // buttons and the slide number, like the playback controls in
         // QuickTime and Photos. Solid on earlier systems and with Reduce
@@ -292,12 +311,23 @@ private struct GlassNavigator: ViewModifier {
     }
 }
 
-/// Puts the icon after the text, so "Next Slide ›" reads in the direction it moves.
-private struct TrailingIconLabelStyle: LabelStyle {
+/// The icon goes after the text in "Next Slide ›", so it reads in the direction
+/// it moves. With `iconOnly` the title is not drawn but still names the button.
+private struct NavigatorLabelStyle: LabelStyle {
+    let iconOnly: Bool
+    var iconTrails = false
+
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: OUX.space2) {
-            configuration.title
-            configuration.icon
+        if iconOnly {
+            Label(configuration)
+                .labelStyle(.iconOnly)
+                .frame(minWidth: 24, minHeight: 24)
+        } else {
+            HStack(spacing: OUX.space2) {
+                if !iconTrails { configuration.icon }
+                configuration.title
+                if iconTrails { configuration.icon }
+            }
         }
     }
 }
@@ -439,9 +469,8 @@ private struct TitleEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            HStack {
+            WrapRow(packing: .spread) {
                 Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
-                Spacer()
                 if let number = Int(slide) { GoToSlideButton(slide: number, goTo: goTo) }
             }
             TextField("Title for slide \(slide)", text: decision.text)
@@ -482,11 +511,12 @@ private struct PlainEnglishPanel: View {
                 Card {
                     ForEach(model.plainEnglish) { item in
                         VStack(alignment: .leading, spacing: OUX.space2) {
-                            HStack {
+                            WrapRow(packing: .spread) {
                                 Button(String(localized: "Slide \(item.slide)")) { goTo(item.slide) }
                                     .buttonStyle(.link)
                                     .ouxFont(.body, weight: .semibold)
-                                Spacer()
+                                    .foregroundStyle(OUX.accentText)
+                                    .help("Show slide \(item.slide) in the previews above")
                                 Badge(kind: .needsReview).fixedSize()
                             }
                             Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
@@ -549,7 +579,16 @@ private struct ChangeRow: View {
     let item: Item
 
     private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
-    private var place: String { item.slide == 0 ? "whole deck" : "slide \(item.slide)" }
+    private var place: String { item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)") }
+    private var name: String { check?.displayTitle ?? item.checkId }
+    private var isUndone: Bool { item.status == .excluded }
+    private var canUndo: Bool { isUndone || item.status == .fixed || item.status == .needsReview }
+    @FocusState private var keepFocused: Bool
+    @FocusState private var undoFocused: Bool
+
+    /// The visible label first (SC 2.5.3), then which change it is about, as
+    /// separate parts, so no language gets half an English sentence.
+    private func label(_ action: String) -> Text { Text(verbatim: "\(action), \(name), \(place)") }
 
     private var badge: BadgeKind {
         switch item.status {
@@ -562,24 +601,30 @@ private struct ChangeRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space4) {
+        TextWithControls {
             VStack(alignment: .leading, spacing: OUX.space1) {
-                Text("\(item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)")) · \(check?.displayTitle ?? item.checkId)").ouxFont(.body, weight: .semibold)
+                Text("\(place) · \(name)").ouxFont(.body, weight: .semibold)
                 Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
             }
-            Spacer()
-            Badge(kind: badge)
-            if item.status == .excluded {
-                Button("Redo") { model.toggleExcluded(item.id) }
-                    .accessibilityLabel("Redo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
-            } else if item.status == .fixed || item.status == .needsReview {
+            WrapRow {
+                Badge(kind: badge)
                 if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
-                    Button("Keep") { model.confirm(item.id) }
-                        .accessibilityLabel("Keep \(check?.displayTitle.lowercased() ?? "") change on \(place)")
+                    Button("Keep") {
+                        // Keep goes away once pressed, so the keyboard moves
+                        // to Undo beside it instead of back to the top.
+                        if keepFocused { undoFocused = true }
+                        model.confirm(item.id)
+                    }
+                    .focused($keepFocused)
+                    .accessibilityLabel(label(String(localized: "Keep")))
                 }
-                // Visible label starts the accessible name (SC 2.5.3).
-                Button("Undo") { model.toggleExcluded(item.id) }
-                    .accessibilityLabel("Undo \(check?.displayTitle.lowercased() ?? "") change on \(place)")
+                if canUndo {
+                    // One button that changes its name, not two that swap, so
+                    // keyboard and VoiceOver focus stay on it (SC 2.4.3).
+                    Button(isUndone ? "Redo" : "Undo") { model.toggleExcluded(item.id) }
+                        .focused($undoFocused)
+                        .accessibilityLabel(label(isUndone ? String(localized: "Redo") : String(localized: "Undo")))
+                }
             }
         }
         .padding(.horizontal, OUX.space4)
@@ -617,7 +662,7 @@ struct SaveAccessoryView: View {
             .fixedSize()
             if let note {
                 // Beside the choice it explains (proximity).
-                Text(note).font(.callout).foregroundStyle(.secondary)
+                Text(note).noteStyle()
                     .frame(maxWidth: 420, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -643,13 +688,13 @@ struct ExportError: View {
             }
             .ouxFont(.body)
             .foregroundStyle(OUX.danger)
+            .readableLinks()
         }
     }
 }
 
 struct ExportView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
     @State private var showingReport = false
 
@@ -692,10 +737,11 @@ struct ExportView: View {
                     }
                 }
                 if !OfficeConverter.isAvailable {
-                    HStack(spacing: OUX.space2) {
+                    WrapRow(spacing: OUX.space2) {
                         Text(LibreOfficeLink.text(String(localized: "PDF and ODP need LibreOffice, which is free."))).ouxFont(.small).foregroundStyle(OUX.textMuted)
                         Link("Get LibreOffice", destination: OfficeConverter.downloadPage).ouxFont(.small)
                     }
+                    .readableLinks()
                 }
             }
             VStack(alignment: .leading, spacing: OUX.space3) {
@@ -733,7 +779,10 @@ struct ExportView: View {
                     .animation(OUXMotion.handoff, value: selected)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
+                    // Muted, not faded, when it is unavailable: the line
+                    // below says what is needed, so it has to stay readable.
                     Text(format.label).ouxFont(.body, weight: .semibold)
+                        .foregroundStyle(available ? OUX.text : OUX.textMuted)
                     Text(available ? detail(for: format) : (format.needsKeynote ? String(localized: "Needs Keynote on this Mac.") : String(localized: "Needs LibreOffice, which is free. See the link below.")))
                         .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
@@ -744,9 +793,6 @@ struct ExportView: View {
         }
         .buttonStyle(HoverRowStyle())
         .disabled(!available)
-        // Fading lowers contrast, so with Increase Contrast an unavailable
-        // format is not faded; its "Needs …" line already says why.
-        .opacity(available || contrast == .increased ? 1 : 0.7)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
@@ -815,6 +861,7 @@ struct ReportSheet: View {
             .padding(OUX.space4)
         }
         .frame(minWidth: 640, idealWidth: 760, minHeight: 520, idealHeight: 720)
+        .onExitCommand { dismiss() }
     }
 }
 
@@ -872,7 +919,9 @@ struct SavedSheet: View {
             SavedTick()
             Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("saved-heading")
+            // A path always reads left to right, in Arabic and Hebrew too.
             Text(saved.file.path(percentEncoded: false))
+                .environment(\.layoutDirection, .leftToRight)
                 .ouxFont(.small).textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 440)
@@ -881,19 +930,14 @@ struct SavedSheet: View {
                 .ouxFont(.body)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 440)
-            HStack(spacing: OUX.space3) {
+            WrapRow(packing: .center) {
                 Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
                 if let report = saved.report {
                     Button("Open Report") { NSWorkspace.shared.open(report) }
                 }
                 Button("Open") { openCopy() }
                     .accessibilityLabel(Text("Open the accessible copy"))
-                Button("Done") {
-                    dismiss()
-                    // Once the copy is saved, go back to the start page, ready
-                    // for the next deck, in both Automatic and Review Each Change.
-                    model.finishSaved(saved)
-                }
+                Button("Done", action: finish)
                 .accessibilityIdentifier("saved-done")
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
@@ -902,12 +946,20 @@ struct SavedSheet: View {
         }
         .padding(OUX.space6)
         .frame(width: 520)
+        .onExitCommand(perform: finish)
         .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
             Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
             Button("OK", role: .cancel) {}
         } message: {
             Text(openFailureMessage)
         }
+    }
+
+    /// Once the copy is saved, go back to the start page, ready for the next
+    /// deck, in both Automatic and Review Each Change.
+    private func finish() {
+        dismiss()
+        model.finishSaved(saved)
     }
 
     @State private var openFailed = false

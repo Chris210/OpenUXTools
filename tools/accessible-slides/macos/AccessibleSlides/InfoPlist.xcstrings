@@ -1,0 +1,227 @@
+{
+  "sourceLanguage" : "en-GB",
+  "strings" : {
+    "NSAppleEventsUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يطلب EverySlide من Keynote تحويل ملفات Keynote إلى PowerPoint والعكس. تبقى ملفاتك على جهاز Mac هذا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide demana al Keynote que converteixi fitxers del Keynote a PowerPoint i a l’inrevés. Els vostres fitxers es queden en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide žádá Keynote o převod souborů Keynote do PowerPointu a zpět. Vaše soubory zůstávají v tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae EverySlide yn gofyn i Keynote drosi ffeiliau Keynote i PowerPoint ac yn ôl. Mae eich ffeiliau’n aros ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide beder Keynote om at konvertere Keynote-filer til PowerPoint og tilbage. Dine filer bliver på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide bittet Keynote, Keynote-Dateien in PowerPoint und zurück umzuwandeln. Ihre Dateien bleiben auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το EverySlide ζητά από το Keynote να μετατρέψει αρχεία Keynote σε PowerPoint και αντίστροφα. Τα αρχεία σας μένουν σε αυτό το Mac."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EverySlide asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide pide a Keynote que convierta archivos de Keynote a PowerPoint y viceversa. Sus archivos se quedan en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide pyytää Keynotea muuntamaan Keynote-tiedostoja PowerPoint-muotoon ja takaisin. Tiedostosi pysyvät tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide demande à Keynote de convertir les fichiers Keynote en PowerPoint et inversement. Vos fichiers restent sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide מבקש מ־Keynote להמיר קובצי Keynote ל־PowerPoint ובחזרה. הקבצים שלכם נשארים ב־Mac הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide, Keynote से Keynote फ़ाइलों को PowerPoint में और वापस बदलने को कहता है। आपकी फ़ाइलें इसी Mac पर रहती हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide traži od Keynotea da pretvori Keynote datoteke u PowerPoint i natrag. Vaše datoteke ostaju na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EverySlide a Keynote segítségével alakítja át a Keynote-fájlokat PowerPoint-formátumba és vissza. A fájljai ezen a Macen maradnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide meminta Keynote mengonversi file Keynote ke PowerPoint dan sebaliknya. File Anda tetap di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide chiede a Keynote di convertire i file Keynote in PowerPoint e viceversa. I tuoi file restano su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlideはKeynoteに依頼して、KeynoteファイルとPowerPointファイルを相互に変換します。ファイルはこのMacの中に残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide는 Keynote에 Keynote 파일을 PowerPoint로, 또 그 반대로 변환하도록 요청합니다. 파일은 이 Mac에 그대로 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide meminta Keynote menukar fail Keynote kepada PowerPoint dan sebaliknya. Fail anda kekal pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide ber Keynote konvertere Keynote-filer til PowerPoint og tilbake. Filene dine blir på denne Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide vraagt Keynote om Keynote-bestanden om te zetten naar PowerPoint en terug. Je bestanden blijven op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide prosi Keynote o konwersję plików Keynote do PowerPointa i z powrotem. Twoje pliki pozostają na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O EverySlide pede ao Keynote que converta arquivos do Keynote para PowerPoint e vice-versa. Seus arquivos ficam neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O EverySlide pede ao Keynote que converta ficheiros do Keynote para PowerPoint e vice-versa. Os seus ficheiros ficam neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide cere aplicației Keynote să convertească fișiere Keynote în PowerPoint și înapoi. Fișierele dvs. rămân pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide просит Keynote преобразовать файлы Keynote в PowerPoint и обратно. Ваши файлы остаются на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide žiada Keynote o prevod súborov Keynote do PowerPointu a späť. Vaše súbory zostávajú v tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide prosi Keynote, naj pretvori datoteke Keynote v PowerPoint in nazaj. Vaše datoteke ostanejo v tem Macu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide ber Keynote att konvertera Keynote-filer till PowerPoint och tillbaka. Dina filer stannar på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide ขอให้ Keynote แปลงไฟล์ Keynote เป็น PowerPoint และแปลงกลับ ไฟล์ของคุณยังอยู่บน Mac เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide, Keynote’tan Keynote dosyalarını PowerPoint’e ve geriye dönüştürmesini ister. Dosyalarınız bu Mac’te kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide просить Keynote перетворити файли Keynote на PowerPoint і назад. Ваші файли залишаються на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide yêu cầu Keynote chuyển đổi tệp Keynote sang PowerPoint và ngược lại. Tệp của bạn vẫn ở trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 请 Keynote 讲演把 Keynote 文件转换为 PowerPoint 或转换回来。你的文件始终留在这台 Mac 上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 會請 Keynote 將 Keynote 檔案轉換為 PowerPoint 或轉換回來。你的檔案會留在這部 Mac 上。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -201,6 +201,7 @@ struct AccessibleSlidesApp: App {
 
         Window("Help and Sources", id: "help") {
             HelpView()
+                .followsAppTextSize()
                 .tint(OUX.accentFill)
                 .respectsReduceMotion()
                 .environment(model)
@@ -209,6 +210,7 @@ struct AccessibleSlidesApp: App {
 
         Settings {
             SettingsView()
+                .followsAppTextSize()
                 .writingToolsSetting()
                 .tint(OUX.accentFill)
                 .respectsReduceMotion()

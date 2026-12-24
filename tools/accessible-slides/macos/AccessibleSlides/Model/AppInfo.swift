@@ -15,7 +15,7 @@ enum AppInfo {
     }
 
     static let author = "Christopher J. Parker"
-    static let authorRole = "Author and developer"
+    static var authorRole: String { String(localized: "Author and developer") }
     static let orcid = URL(string: "https://orcid.org/0000-0002-3435-1883")!
     /// The public source code, so anyone can check what the app does.
     static let sourceCode = URL(string: "https://github.com/Chris210/OpenUXTools")!
@@ -73,12 +73,13 @@ enum AppInfo {
             attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .link: orcid]
         ))
         credits.append(NSAttributedString(
-            string: "\n\nFree software under the GNU General Public License 3.0.",
-            attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: NSColor.secondaryLabelColor]
+            string: "\n\n" + String(localized: "Free software under the GNU General Public License 3.0."),
+            attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: NSColor.labelColor]
         ))
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationVersion: "\(version) (beta)",
-            .version: "Build \(build)",
+            // macOS puts this in brackets after the version, in every language.
+            .version: build,
             .credits: credits,
         ])
         NSApp.activate()

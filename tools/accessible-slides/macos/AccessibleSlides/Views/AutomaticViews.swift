@@ -106,6 +106,11 @@ private struct AutomaticWorkingView: View {
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Stage \(step) of \(stages.count): \(detail)"))
+            // Each stage is said as it starts, as nothing else moves the
+            // VoiceOver cursor while the deck is worked on (SC 4.1.3).
+            .onChange(of: step, initial: true) {
+                model.announce(String(localized: "Stage \(step) of \(stages.count): \(detail)"))
+            }
         }
     }
 }

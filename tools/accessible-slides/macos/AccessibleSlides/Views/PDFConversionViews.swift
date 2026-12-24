@@ -52,7 +52,7 @@ struct PDFConversionOffer: View {
                             .ouxFont(.body)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    HStack(spacing: OUX.space3) {
+                    WrapRow {
                         // Button to progress: shows "Converting…" while LibreOffice works.
                         Button { model.convertPDF() } label: {
                             WorkingLabel(title: String(localized: "Convert PDF Anyway"), workingTitle: String(localized: "Converting…"), isWorking: model.isBusy)
@@ -70,6 +70,7 @@ struct PDFConversionOffer: View {
                 .accessibilityElement(children: .contain)
             }
             .multilineTextAlignment(.leading)
+            .readableLinks()
             .padding(OUX.space5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))

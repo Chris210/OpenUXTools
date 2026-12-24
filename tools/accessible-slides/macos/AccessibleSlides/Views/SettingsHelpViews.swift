@@ -52,6 +52,9 @@ enum SlideBackground: String, CaseIterable, Identifiable {
 /// Choose fixes, beside the change they control (HIG: task-specific options
 /// in the screens they affect).
 struct SettingsView: View {
+    /// Larger text needs a wider window, or labels and menus collide.
+    @Environment(\.ouxTextScale) private var scale
+
     var body: some View {
         // Tabs in the order people are most likely to change them (Chris,
         // 23 December 2026): what Automatic does, then how copies are saved,
@@ -70,7 +73,17 @@ struct SettingsView: View {
         }
         // Every switch in Settings, saved profiles included, squashes when pressed.
         .toggleStyle(.squashSwitch())
-        .frame(width: 560)
+        .frame(width: 560 * min(scale, 1.5))
+    }
+}
+
+/// A Settings tab as tall as its contents. With larger text it could be
+/// taller than the screen, so it stops at a fixed height and scrolls.
+private struct PaneHeight: ViewModifier {
+    @Environment(\.ouxTextScale) private var scale
+
+    func body(content: Content) -> some View {
+        if scale > 1 { content.frame(height: 620) } else { content.fixedSize(horizontal: false, vertical: true) }
     }
 }
 
@@ -92,8 +105,7 @@ private struct AutomaticSettingsPane: View {
                     Text("Leave them as comments on their slides").tag("comments")
                 }
                 Text("Shortcuts, Siri and Quick Actions always leave them as comments, because no one checks those copies.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
             Section("Text and background") {
                 Picker("Font", selection: $model.settings.font) {
@@ -102,8 +114,7 @@ private struct AutomaticSettingsPane: View {
                 Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
                 BackgroundColourControl()
                 Text("Review Each Change uses the same font, size and background colour.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
             Section {
                 ForEach(model.catalogue?.checks ?? []) { check in
@@ -116,8 +127,7 @@ private struct AutomaticSettingsPane: View {
                 Text("Changes Automatic makes")
             } footer: {
                 Text("Changes that are off at first add a slide or change brand colours, so they wait for your choice.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
             Section {
                 Button("Restore Automatic Defaults") {
@@ -147,12 +157,12 @@ private struct SavingSettingsPane: View {
                 Text(LibreOfficeLink.text(OfficeConverter.isAvailable
                      ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
                      : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
+                    .readableLinks()
             }
         }
         .formStyle(.grouped)
-        .fixedSize(horizontal: false, vertical: true)
+        .modifier(PaneHeight())
     }
 }
 
@@ -201,12 +211,11 @@ private struct GeneralSettingsPane: View {
                     showMenuIcons = false
                 }
                 Text("Restores every setting in every tab, including the font, sizes and background colour on Choose fixes.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
         }
         .formStyle(.grouped)
-        .fixedSize(horizontal: false, vertical: true)
+        .modifier(PaneHeight())
     }
 }
 
@@ -227,17 +236,14 @@ private struct IntelligenceSettingsPane: View {
                     Toggle("Suggest plain-English versions of long sentences", isOn: $suggestPlainEnglish)
                     Toggle("Let Apple Intelligence read each slide’s title and text when it writes alt text", isOn: $readSlideText)
                     Text("This helps it say what an image is for, not just what it shows. The model reads the slide on this Mac only; nothing leaves this Mac. On unless you turn it off. Title and plain-English suggestions always read the slide’s text, because they are made from it.")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .noteStyle()
                     Text("Suggestions are written in each slide’s own language. Where that is unclear, or Apple Intelligence cannot write it, the app’s own suggestion is used instead.")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .noteStyle()
                 }
                 Text(OnDeviceIntelligence.isSupported
                      ? "These run on this Mac only, with Apple’s on-device model. Your slides are not sent anywhere. Every suggestion is marked for your review."
                      : "Apple Intelligence is not available on this Mac, so suggestions come from the app’s own rules and Apple’s Vision framework, on this Mac.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .noteStyle()
             }
             Section("Writing Tools") {
                 Toggle("Allow Apple’s Writing Tools in text boxes", isOn: $allowWritingTools)
@@ -246,11 +252,11 @@ private struct IntelligenceSettingsPane: View {
                 } icon: {
                     Image(systemName: "exclamationmark.triangle").foregroundStyle(OUX.warning)
                 }
-                .font(.callout)
+                .noteStyle()
             }
         }
         .formStyle(.grouped)
-        .fixedSize(horizontal: false, vertical: true)
+        .modifier(PaneHeight())
     }
 }
 
@@ -425,6 +431,7 @@ struct HelpView: View {
                 }
                 .padding(OUX.space6)
                 .frame(maxWidth: OUX.measure + 2 * OUX.space6, alignment: .leading)
+                .readableLinks()
             }
             .onAppear { show(navigator.requestedTopic, proxy) }
             .onChange(of: navigator.requestedTopic) { show(navigator.requestedTopic, proxy) }
@@ -488,12 +495,12 @@ struct PrivacySheet: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            HStack(spacing: OUX.space3) {
+            WrapRow(packing: .spread) {
                 Link(destination: AppInfo.sourceCode) {
                     Text("View the Source Code")
                 }
+                .readableLinks()
                 .accessibilityHint(Text("Opens the project on GitHub in your web browser"))
-                Spacer()
                 Button("Done") { dismiss() }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
@@ -503,6 +510,7 @@ struct PrivacySheet: View {
         .padding(OUX.space6)
         .frame(width: 560)
         .frame(minHeight: 480, idealHeight: 560)
+        .onExitCommand { dismiss() }
     }
 
     private func paragraph(_ text: LocalizedStringKey) -> some View {
