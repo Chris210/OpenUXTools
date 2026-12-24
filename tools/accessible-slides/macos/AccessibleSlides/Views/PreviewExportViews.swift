@@ -64,7 +64,8 @@ struct PreviewView: View {
     /// lists show one slide at a time. Only what can be ticked or kept here
     /// is counted, so it can reach nothing left.
     private var stillToReview: String? {
-        let slides = (model.preview?.items ?? []).filter { $0.status == .needsReview }.map { max($0.slide, 1) }
+        let toKeep = (model.preview?.items ?? []).filter { $0.status == .needsReview && !["alt-text", "slide-titles"].contains($0.checkId) }
+        let slides = model.uncheckedSlides + toKeep.map { max($0.slide, 1) }
         return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slides.count.formatted()) · \(slideList(slides))"
     }
 
@@ -456,22 +457,28 @@ private struct PreviewGroup<Content: View>: View {
     }
 }
 
+private extension AppModel {
+    /// Everything in the deck that a person ticks as checked, ticked or not.
+    var imagesToReview: [ImageInfo] { isOn("alt-text") ? analysis?.images.filter(\.needsAltText) ?? [] : [] }
+    var titlesToReview: [String] { isOn("slide-titles") ? Array(titles.keys) : [] }
+    /// The slide of each one not ticked yet, once for each.
+    var uncheckedSlides: [Int] {
+        imagesToReview.filter { altText[$0.key]?.reviewed != true }.map(\.slide)
+            + titlesToReview.filter { titles[$0]?.reviewed != true }.compactMap { Int($0) }
+    }
+}
+
 /// Alt text, titles and other changes that a person must check.
 private struct ReviewPanel: View {
     @Environment(AppModel.self) private var model
 
-    /// In the whole deck, then on the slide in the previews.
-    private var allImages: [ImageInfo] { model.isOn("alt-text") ? model.analysis?.images.filter(\.needsAltText) ?? [] : [] }
-    private var allTitles: [String] { model.isOn("slide-titles") ? Array(model.titles.keys) : [] }
-    private var images: [ImageInfo] { allImages.filter { $0.slide == model.previewSlide } }
-    private var titleSlides: [String] { allTitles.filter { $0 == "\(model.previewSlide)" } }
+    private var images: [ImageInfo] { model.imagesToReview.filter { $0.slide == model.previewSlide } }
+    private var titleSlides: [String] { model.titlesToReview.filter { $0 == "\(model.previewSlide)" } }
     /// Counts down as things are ticked, so the closed heading says what is left.
-    private var unchecked: Int {
-        images.filter { model.altText[$0.key]?.reviewed != true }.count + titleSlides.filter { model.titles[$0]?.reviewed != true }.count
-    }
+    private var unchecked: Int { model.uncheckedSlides.filter { $0 == model.previewSlide }.count }
 
     var body: some View {
-        if !allImages.isEmpty || !allTitles.isEmpty {
+        if !model.imagesToReview.isEmpty || !model.titlesToReview.isEmpty {
             PreviewGroup(title: String(localized: "Needs your review"), count: unchecked, isEmpty: images.isEmpty && titleSlides.isEmpty) {
                 Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
                 Card {

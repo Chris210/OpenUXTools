@@ -342,10 +342,10 @@ struct StepActionButtons: View {
             // other rather than cutting their titles off.
             WrapRow(packing: .trailing) {
                 if let note = spec.note {
-                    // Two lines at most, so a long list of slides leaves
-                    // room for the page. The tooltip and VoiceOver have it all.
+                    // One line, so a long list of slides leaves room for the
+                    // page. The tooltip and VoiceOver have it all.
                     Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
-                        .lineLimit(2)
+                        .lineLimit(1)
                         .help(note)
                         .accessibilityLabel(note)
                         .accessibilityIdentifier("step-note")
