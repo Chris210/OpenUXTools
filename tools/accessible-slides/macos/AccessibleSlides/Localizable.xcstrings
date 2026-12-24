@@ -9456,9 +9456,6 @@
         }
       }
     },
-    "%@ · %@" : {
-      "shouldTranslate" : false
-    },
     "%@ · %lld slides. Your original file is not changed." : {
       "localizations" : {
         "ar" : {

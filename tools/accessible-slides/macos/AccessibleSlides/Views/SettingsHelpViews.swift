@@ -101,16 +101,18 @@ private struct AutomaticSettingsPane: View {
         Form {
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
-                    Text("Write them into the file").tag("write")
-                    Text("Leave them as comments on their slides").tag("comments")
+                    Text("Write them into the file").menuText().tag("write")
+                    Text("Leave them as comments on their slides").menuText().tag("comments")
                 }
+                .menuTextSize()
                 Text("Shortcuts, Siri and Quick Actions always leave them as comments, because no one checks those copies.")
                     .noteStyle()
             }
             Section("Text and background") {
                 Picker("Font", selection: $model.settings.font) {
-                    ForEach(model.fontChoices, id: \.self) { Text($0).tag($0) }
+                    ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
                 }
+                .menuTextSize()
                 Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
                 BackgroundColourControl()
                 Text("Review Each Change uses the same font, size and background colour.")
@@ -130,10 +132,12 @@ private struct AutomaticSettingsPane: View {
                     .noteStyle()
             }
             Section {
-                Button("Restore Automatic Defaults") {
+                Button {
                     AutomaticChoices.restoreDefaults()
                     unchecked = "write"
                     version += 1
+                } label: {
+                    Text("Restore Automatic Defaults").controlText()
                 }
             }
         }
@@ -151,8 +155,9 @@ private struct SavingSettingsPane: View {
         Form {
             Section {
                 Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
-                    ForEach(ExportFormat.allCases) { Text($0.label).tag($0) }
+                    ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag($0) }
                 }
+                .menuTextSize()
                 Toggle("Include the accessibility report (HTML)", isOn: $model.includeReportByDefault)
                 Text(LibreOfficeLink.text(OfficeConverter.isAvailable
                      ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
@@ -185,9 +190,9 @@ private struct GeneralSettingsPane: View {
                     Text("Text size")
                 } minimumValueLabel: {
                     // Percentages follow the Mac's language (100 %, %100, ١٠٠٪).
-                    Text(1.0, format: .percent)
+                    Text(1.0, format: .percent).controlText().foregroundStyle(OUX.text)
                 } maximumValueLabel: {
-                    Text(2.0, format: .percent)
+                    Text(2.0, format: .percent).controlText().foregroundStyle(OUX.text)
                 }
                 .accessibilityValue(Text(textScale, format: .percent))
             }
@@ -198,7 +203,7 @@ private struct GeneralSettingsPane: View {
                 Toggle("Show menu icons", isOn: $showMenuIcons)
             }
             Section {
-                Button("Restore Defaults") {
+                Button {
                     model.settings = .defaults
                     model.defaultExportFormat = .pptx
                     model.includeReportByDefault = false
@@ -209,6 +214,8 @@ private struct GeneralSettingsPane: View {
                     allowWritingTools = false
                     readSlideText = true
                     showMenuIcons = false
+                } label: {
+                    Text("Restore Defaults").controlText()
                 }
                 Text("Restores every setting in every tab, including the font, sizes and background colour on Choose fixes.")
                     .noteStyle()
@@ -278,13 +285,14 @@ struct BackgroundColourControl: View {
         @Bindable var model = model
         let choice = SlideBackground(rawValue: model.settings.backgroundColour) ?? .deckDefault
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Picker("Background colour", selection: Binding(
-                get: { choice },
-                set: { model.settings.backgroundColour = $0.rawValue }
-            )) {
-                ForEach(SlideBackground.allCases) { Text($0.label).tag($0) }
+            TitledMenu(title: "Background colour") {
+                Picker("Background colour", selection: Binding(
+                    get: { choice },
+                    set: { model.settings.backgroundColour = $0.rawValue }
+                )) {
+                    ForEach(SlideBackground.allCases) { Text($0.label).menuText().tag($0) }
+                }
             }
-            .fixedSize()
             HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
                 if let swatch = choice.swatch {
                     RoundedRectangle(cornerRadius: 4)
@@ -501,7 +509,7 @@ struct PrivacySheet: View {
                 }
                 .readableLinks()
                 .accessibilityHint(Text("Opens the project on GitHub in your web browser"))
-                Button("Done") { dismiss() }
+                Button { dismiss() } label: { Text("Done").controlText() }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
             }

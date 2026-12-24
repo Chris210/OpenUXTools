@@ -83,13 +83,47 @@ struct WrapRow: Layout {
     }
 }
 
+/// A menu with its title beside it, or above it when both do not fit. The
+/// system's own title sits in one fixed row, which runs out of a narrow
+/// window. VoiceOver still reads the title as part of the menu.
+struct TitledMenu<Menu: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder var menu: Menu
+    @Environment(\.ouxTextScale) private var scale
+
+    var body: some View {
+        WrapRow(spacing: OUX.space2, lineSpacing: OUX.space1) {
+            Text(title).accessibilityHidden(true)
+            // A menu cuts a long choice short instead of wrapping it, so
+            // where the choice does not fit, its text is less enlarged.
+            ViewThatFits(in: .horizontal) {
+                sizedMenu
+                sizedMenu.environment(\.ouxTextScale, min(scale, 1.5))
+                sizedMenu.environment(\.ouxTextScale, 1)
+            }
+        }
+    }
+
+    private var sizedMenu: some View {
+        menu
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .menuTextSize()
+    }
+}
+
 /// Text with its controls at the trailing edge. When that would leave the
 /// text less than `minimumText` wide, the controls go underneath instead.
 /// Takes exactly two views: the text, then the controls.
 struct TextWithControls: Layout {
-    var minimumText: CGFloat = 260
+    /// The app's text size (`ouxTextScale`), so large text gets more room.
+    let scale: CGFloat
+    /// Centres the controls beside the text, not on its first line.
+    var centred = false
     var spacing: CGFloat = OUX.space4
     var lineSpacing: CGFloat = OUX.space2
+
+    private var minimumText: CGFloat { max(260, 200 * scale) }
 
     private func isSideBySide(_ width: CGFloat, _ controls: CGSize) -> Bool {
         width - controls.width - spacing >= minimumText
@@ -103,6 +137,7 @@ struct TextWithControls: Layout {
         if isSideBySide(width, controls) {
             let text = subviews[0].dimensions(in: ProposedViewSize(width: width - controls.width - spacing, height: nil))
             let buttons = subviews[1].dimensions(in: .unspecified)
+            if centred { return CGSize(width: width, height: max(text.height, buttons.height)) }
             let base = max(text[.firstTextBaseline], buttons[.firstTextBaseline])
             let height = max(base - text[.firstTextBaseline] + text.height, base - buttons[.firstTextBaseline] + buttons.height)
             return CGSize(width: width, height: height)
@@ -120,9 +155,11 @@ struct TextWithControls: Layout {
             let text = subviews[0].dimensions(in: textProposal)
             let buttons = subviews[1].dimensions(in: .unspecified)
             let base = max(text[.firstTextBaseline], buttons[.firstTextBaseline])
-            subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY + base - text[.firstTextBaseline]), proposal: textProposal)
+            let textTop = centred ? (bounds.height - text.height) / 2 : base - text[.firstTextBaseline]
+            let controlsTop = centred ? (bounds.height - buttons.height) / 2 : base - buttons[.firstTextBaseline]
+            subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY + textTop), proposal: textProposal)
             subviews[1].place(
-                at: CGPoint(x: bounds.maxX - controls.width, y: bounds.minY + base - buttons[.firstTextBaseline]),
+                at: CGPoint(x: bounds.maxX - controls.width, y: bounds.minY + controlsTop),
                 proposal: ProposedViewSize(controls)
             )
         } else {

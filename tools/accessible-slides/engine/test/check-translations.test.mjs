@@ -15,6 +15,8 @@ const { checks: definitions, groups } = loadEngine().call('catalogue');
 
 const shown = new Set([
   ...definitions.flatMap((c) => [c.title, c.description]),
+  // References are titles of published sources, so only words of our own are translated.
+  ...definitions.map((c) => c.reference).filter((r) => /adjustable/i.test(r)),
   ...groups.map((g) => g.name),
   // The app shows the notes of the neurodivergent-friendly groups only.
   ...groups.filter((g) => g.standard === 'neurodivergent' && g.note).map((g) => g.note),
@@ -22,7 +24,7 @@ const shown = new Set([
 /** The languages of the interface, taken from a string every one of them has. */
 const languages = Object.keys(table('Localizable')['Choose fixes'].localizations).filter((l) => !l.startsWith('en'));
 
-test('every check name, description and group is in Checks.xcstrings, and nothing else is', () => {
+test('every check name, description, group and adjustable limit is in Checks.xcstrings, and nothing else is', () => {
   assert.deepEqual([...shown].filter((text) => !(text in checks)), []);
   assert.deepEqual(Object.keys(checks).filter((text) => !shown.has(text)), []);
 });

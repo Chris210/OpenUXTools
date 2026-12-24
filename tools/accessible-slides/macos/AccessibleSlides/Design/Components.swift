@@ -93,7 +93,7 @@ struct Badge: View {
                     .fill(kind.colour, style: FillStyle(eoFill: true))
                     .allowsHitTesting(false)
             }
-            .fixedSize()
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -250,9 +250,14 @@ struct PageHeading: View {
 struct GroupHeading: View {
     let title: String
     var note: String = ""
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+        // Beside a long note, a large heading would break inside its words.
+        let layout = scale > 1
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: OUX.space1))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: OUX.space3))
+        layout {
             Text(title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
             if !note.isEmpty { Text(note).ouxFont(.body).foregroundStyle(OUX.textMuted) }
         }
@@ -336,7 +341,7 @@ struct StepActionButtons: View {
                     // does not go back a page (HIG, Keyboards). Tab reaches it.
                     // Back is a plain bordered button (grey, never accent),
                     // so only the way forward is coloured.
-                    Button(backTitle, action: back)
+                    Button(action: back) { Text(backTitle).controlText() }
                         // Not translated: lets the UI tests find the button in any language.
                         .accessibilityIdentifier("step-back")
                         .controlSize(.large)
@@ -486,7 +491,7 @@ struct DropZone: View {
 
     private var chooseButton: some View {
         WrapRow(packing: .center) {
-            Button("Choose File…", action: onChoose)
+            Button(action: onChoose) { Text("Choose File…").controlText() }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .fixedSize()

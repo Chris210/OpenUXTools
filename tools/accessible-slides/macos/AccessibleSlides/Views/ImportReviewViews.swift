@@ -131,7 +131,7 @@ struct IssueSummaryView: View {
                             VStack(alignment: .leading, spacing: OUX.space2) { totals(findings) }
                         }
                     }
-                    Button("View Full Issues Summary") { showingDetails = true }
+                    Button { showingDetails = true } label: { Text("View Full Issues Summary").controlText() }
                         .controlSize(.large)
                 }
                 .padding(OUX.space4)
@@ -147,7 +147,7 @@ struct IssueSummaryView: View {
                     Divider()
                     HStack {
                         Spacer()
-                        Button("Done") { showingDetails = false }
+                        Button { showingDetails = false } label: { Text("Done").controlText() }
                             .keyboardShortcut(.cancelAction)
                             .controlSize(.large)
                     }.padding(OUX.space4)
@@ -331,6 +331,7 @@ extension Behaviour {
 }
 
 private struct IssueRow: View {
+    @Environment(\.ouxTextScale) private var scale
     let group: IssueGroup
 
     var body: some View {
@@ -340,21 +341,22 @@ private struct IssueRow: View {
                 .foregroundStyle(group.level.colour)
                 .frame(width: 20)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
-                Text("\(group.check.reference). \((group.items.first?.detail ?? "").regionalSpelling)")
-                    .ouxFont(.body)
-                    .foregroundStyle(OUX.textMuted)
-                    .readableWidth()
-                HStack(spacing: OUX.space3) {
-                    Text(group.level.label).ouxFont(.small, weight: .bold).foregroundStyle(group.level.colour)
-                    Label(group.check.behaviour.fixerLabel, systemImage: group.check.behaviour.fixerSymbol)
-                        .ouxFont(.small)
+            TextWithControls(scale: scale) {
+                VStack(alignment: .leading, spacing: OUX.space1) {
+                    Text(group.check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
+                    Text("\(group.check.reference.fromCatalogue). \((group.items.first?.detail ?? "").regionalSpelling)")
+                        .ouxFont(.body)
                         .foregroundStyle(OUX.textMuted)
+                        .readableWidth()
+                    WrapRow(spacing: OUX.space3, lineSpacing: OUX.space1) {
+                        Text(group.level.label).ouxFont(.small, weight: .bold).foregroundStyle(group.level.colour)
+                        Label(group.check.behaviour.fixerLabel, systemImage: group.check.behaviour.fixerSymbol)
+                            .ouxFont(.small)
+                            .foregroundStyle(OUX.textMuted)
+                    }
                 }
+                Text(slideList(group.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
-            Spacer(minLength: OUX.space4)
-            Text(slideList(group.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)
