@@ -25,7 +25,7 @@ Choose a legible font, strong foreground/background contrast, generous spacing a
 4. Save it as a reusable PowerPoint template and document the authoring rules.
 5. Re-test new presentations made with the template. Content can introduce barriers that the template itself did not have.
 
-EverySlide can support checking completed decks using the template. It is not a template certification tool. This page is a build specification, not a downloadable PowerPoint template.
+EverySlide can support checking completed decks using the template. It is not a template certification tool. This page is a build specification. If you want a ready-made template, [download the free EverySlide templates](https://everyslide.co.uk/resources/).
 
 ## Sources and further reading
 

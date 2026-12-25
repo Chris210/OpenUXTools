@@ -186,12 +186,18 @@ struct AccessibleSlidesApp: App {
             // Install Accessible Fonts (Chris, 23 December 2026) makes every
             // font on Choose fixes available to other apps. No ellipsis: it
             // acts at once, then says what it did.
+            // Download Slide Templates (Chris, 25 December 2026) downloads
+            // the zip from the website, so the app does not grow and people
+            // always get the current templates.
             CommandMenu("Tools") {
                 Button { NSWorkspace.shared.open(OfficeConverter.downloadPage) } label: {
                     MenuItemLabel("Install LibreOffice", systemImage: "arrow.down.circle")
                 }
                 Button { FontInstaller.run(offered: model.catalogue?.fonts ?? [EngineSettings.defaults.font]) } label: {
                     MenuItemLabel("Install Accessible Fonts", systemImage: "textformat")
+                }
+                Button { NSWorkspace.shared.open(AppInfo.slideTemplates) } label: {
+                    MenuItemLabel("Download Slide Templates", systemImage: "rectangle.on.rectangle")
                 }
             }
             CommandGroup(replacing: .help) {

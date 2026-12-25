@@ -30,6 +30,10 @@ enum AppInfo {
         NSWorkspace.shared.open(feedbackForm)
     }
 
+    /// The five slide templates (built in tools/accessible-slides/templates), as one zip file on
+    /// the website. The web browser downloads it.
+    static let slideTemplates = URL(string: "https://everyslide.co.uk/downloads/everyslide-templates.zip")!
+
     /// The public download page, where people can pay what they like
     /// (Chris's Gumroad page). Free remains the default.
     static let downloadPage = URL(string: "https://openuxtools.gumroad.com/l/EverySlide")!
