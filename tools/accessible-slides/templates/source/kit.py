@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE
 from pptx.enum.dml import MSO_LINE, MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -439,7 +439,8 @@ class Deck:
                 tc.append(parse_xml(f'<a:tcPr {NS} marL="{emu(left)}" marR="{emu(0 if last else 12)}" marT="{emu(4)}" marB="{emu(4)}" anchor="ctr">'
                                     f'{none("lnL")}{none("lnR")}{top}{bottom}{solid("ink") if rev else "<a:noFill/>"}</a:tcPr>'))
 
-    def chart(self, slide, shape, d, how, names, series, alt, key=0, fmt='0', top=None):
+    def chart(self, slide, shape, d, how, names, series, alt, key=0, fmt='0', top=None, marks=()):
+        """`marks`: a marker for each line, such as 'SQUARE'. It also shows the first value of each line."""
         data = CategoryChartData(number_format=fmt)
         data.categories = names
         for n, v in series:
@@ -470,7 +471,19 @@ class Deck:
                 s.format.line.width = Pt(6 if i == key else 4)
                 s.format.line.color.theme_color = THEME['accent' if i == key else 'ink']
                 s.format.line.dash_style = (MSO_LINE.SOLID, MSO_LINE.DASH, MSO_LINE.ROUND_DOT)[i]
-                s.marker.style = -4142
+                s.marker.style = XL_MARKER_STYLE[marks[i]] if marks else -4142
+                if marks:
+                    s.marker.size = 20
+                    s.marker.format.fill.solid()
+                    s.marker.format.fill.fore_color.theme_color = THEME['accent' if i == key else 'ink']
+                    s.marker.format.line.width = Pt(3)
+                    s.marker.format.line.color.theme_color = THEME['ink']
+                    first = s.points[0].data_label
+                    first.position = XL_LABEL_POSITION.BELOW if list(s.values)[0] == min(v[0] for _, v in series) else XL_LABEL_POSITION.ABOVE
+                    first.text_frame.text = f'{list(s.values)[0]:.0f}'
+                    f = first.text_frame.paragraphs[0].runs[0].font
+                    f.size, f.bold, f.name = Pt(24), i == key, FONT
+                    f.color.theme_color = THEME['ink']
                 label = s.points[len(names) - 1].data_label   # the name sits at the end of its line
                 label.position = XL_LABEL_POSITION.RIGHT
                 tf = label.text_frame
@@ -483,8 +496,8 @@ class Deck:
             area = ch._chartSpace.chart.plotArea
             lay = area.find('{http://schemas.openxmlformats.org/drawingml/2006/chart}layout')
             new = parse_xml('<c:layout xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:manualLayout><c:layoutTarget val="inner"/>'
-                            '<c:xMode val="edge"/><c:yMode val="edge"/><c:x val="0.01"/><c:y val="0.04"/><c:w val="0.76"/><c:h val="0.8"/>'
-                            '</c:manualLayout></c:layout>')
+                            '<c:xMode val="edge"/><c:yMode val="edge"/><c:x val="0.01"/><c:y val="0.04"/>'
+                            f'<c:w val="{.74 if marks else .76}"/><c:h val="0.8"/></c:manualLayout></c:layout>')
             area.replace(lay, new) if lay is not None else area.insert(0, new)
             return
         if how == 'bars':
@@ -531,7 +544,7 @@ class Deck:
         cp.author = cp.last_modified_by = 'Christopher J. Parker'
         cp.subject = 'Accessible slide template'
         cp.keywords = 'slide template; accessible; neurodivergent friendly; EverySlide'
-        cp.language, cp.version = LANG, '1.0'
+        cp.language, cp.version = LANG, '1.2'
         cp.created = cp.modified = datetime.datetime(2026, 12, 25, 12)
         cp.comments = (f'{s["name"]} is a slide template by Christopher J. Parker for EverySlide ({SITE}). © 2026 Christopher J. Parker. '
                        f'Licence: CC BY-NC 4.0, with extra permission; see README.')
@@ -558,7 +571,7 @@ def draw_group(slide, name, shapes, alt=None):
     for x, y, w, h, colour, kind, line in shapes:
         if line:   # keep the outline inside the shape's own size
             x, y, w, h = x + line[1] / 2, y + line[1] / 2, w - line[1], h - line[1]
-        s = g.shapes.add_shape(MSO_SHAPE.OVAL if kind == 'oval' else MSO_SHAPE.RECTANGLE, *(Emu(emu(v)) for v in (x, y, w, h)))
+        s = g.shapes.add_shape({'oval': MSO_SHAPE.OVAL, 'diamond': MSO_SHAPE.DIAMOND}.get(kind, MSO_SHAPE.RECTANGLE), *(Emu(emu(v)) for v in (x, y, w, h)))
         s._element.remove(s._element.find(P + 'style'))   # no shadow and no colours from outside the set
         s.name = 'Part of ' + name.lower()
         if colour:

@@ -1,4 +1,4 @@
-EverySlide templates, version 1.1
+EverySlide templates, version 1.2
 
 Nine slide templates by Christopher J. Parker for EverySlide
 https://everyslide.co.uk/
@@ -38,6 +38,11 @@ HOW TO START
 3. Read the speaker notes. They say what to write on each slide.
 4. Delete the slides you do not need.
 5. In PowerPoint, choose New Slide to see every layout in the template.
+6. Say every important point aloud, in your own words. Read the exact words
+   only for tasks, questions and quotations.
+
+The slide about EverySlide, second from the end, is hidden. It does not appear
+when you present. You may show it, or delete it.
 
 Every person, study and figure in the samples is invented.
 

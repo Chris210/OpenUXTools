@@ -22,9 +22,25 @@ source/build.sh <path to everyslide-templates.zip>
 | Template | Design choice | Why |
 | --- | --- | --- |
 | Colour Blind Friendly | A shape, pattern or name with every colour. Orange, blue and near-black, which stay apart in a simulation of three types of colour blindness (contrast between any two is at least 2.6 to 1). | Crameri et al. (2020); WCAG 2.2, 1.4.1 |
-| Dyslexia Friendly | 28-point text on most slides, short lines from one strong left edge, plain sans serif, no italics, a warm page. | Rello and Baeza-Yates (2013); Rello and Bigham (2017) |
+| Dyslexia Friendly | 28-point reading text, new words split into beats with their real spelling, short lines from one strong left edge, plain sans serif, no italics, a warm page. | Rello and Baeza-Yates (2013); Rello and Bigham (2017); Burt and Long (2011) |
 | Autism Friendly | Muted colours, literal words, exact times, a strip with "Now" and "Next" in one place, few pictures. | Raymaker et al. (2019); Kalandadze et al. (2018); Hanley et al. (2017) |
-| ADHD Friendly | One task on a slide with its time, no decorative pictures, a pause, and one accent colour that always means "now". | Forster et al. (2014); Sundararajan and Adesope (2020) |
+| ADHD Friendly | One task on a slide with its length and the clock time when it stops, no decorative pictures, a pause, and one accent colour that always means "now". | Forster et al. (2014); Sundararajan and Adesope (2020); Metcalfe et al. (2023) |
+
+## How the templates support learning
+
+Version 1.2 follows a review from an educational psychology viewpoint.
+
+| Design choice | Where | Why |
+| --- | --- | --- |
+| People recall the points before they see them, then check. | Teaching, Conference, Colour Blind Friendly, Dyslexia Friendly | Yang et al. (2021) |
+| Last week's ideas come back this week. | Teaching | Ruitenburg et al. (2026) |
+| Two drawings side by side, with one change between them. | Teaching | Design judgement |
+| Speaker notes ask for key points in the presenter's own words, not a reading of the slide. | All | Adesope and Nesbit (2012) |
+| Labels sit beside what they describe, and extras are left out. | All | Noetel et al. (2021) |
+| Views are asked for before a suggestion is shown. | Meetings | Design judgement |
+| The slide about EverySlide is hidden while presenting. | All | Design judgement |
+
+## Limits
 
 The studies support the principles, not these exact layouts. The "Now" and "Next" strip, the pause, the progress bar, the text sizes and the choice of colours are design judgements. Nobody has yet tested the templates with people from these groups. We read the abstracts of the studies, not always the full papers.
 
@@ -33,6 +49,13 @@ The studies support the principles, not these exact layouts. The "Now" and "Next
 The templates are **not** under the licences used in the rest of this repository. They are © 2026 Christopher J. Parker, CC BY-NC 4.0, with an extra permission to present with them at work, in paid teaching and at paid events. See [LICENSE.txt](LICENSE.txt). That covers the slide designs and sample text in `source/decks.py` and `source/specialised.py` and the files built from them. The scripts are GPL 3.0 or later, like the rest of the code.
 
 ## Sources
+
+- Adesope, O. and Nesbit, J. (2012) Verbal redundancy in multimedia learning environments: a meta-analysis. *Journal of Educational Psychology*.
+- Burt, J. S. and Long, J. (2011) Are word representations abstract or instance-based? Effects of spelling inconsistency in orthographic learning. *Canadian Journal of Experimental Psychology*, 65(3), 214–228. [doi:10.1037/a0023708](https://doi.org/10.1037/a0023708). The people in this study were not chosen for dyslexia.
+- Metcalfe et al. (2023) Time-perception deficits in attention-deficit/hyperactivity disorder. *Developmental Neuropsychology*.
+- Noetel, M. et al. (2021) Multimedia design for learning: an overview of reviews. *Review of Educational Research*.
+- Ruitenburg et al. (2026) A meta-analysis of retrieval, distributed and interleaved practice in authentic school classrooms. *Educational Psychology Review*.
+- Yang, C. et al. (2021) Testing (quizzing) boosts classroom learning. *Psychological Bulletin*.
 
 - Wada, S. *A Dictionary of Color Combinations*. Seigensha. Combinations 151, 207, 84, 221, 268, 295, 50, 139 and 341. Screen values from [Matt DesLauriers' dataset](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT).
 - W3C (2023) [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/).
