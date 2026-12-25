@@ -509,6 +509,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: COGA,
 			behaviour: "flag",
 			defaultOn: true
+		},
+		{
+			id: "speaker-notes",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Speaker notes",
+			description: "Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode.",
+			reference: "W3C Making Events Accessible (2022)",
+			behaviour: "flag",
+			defaultOn: true
 		}
 	];
 	/** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -556,7 +566,8 @@ var AccessibleSlidesEngine = (function(exports) {
 	var NOT_AUTOMATIC = [
 		"calm-colours",
 		"overview-slide",
-		"panel-colour"
+		"panel-colour",
+		"speaker-notes"
 	];
 	var CHECKS = DEFINITIONS.map((c) => ({
 		...c,
@@ -745,6 +756,15 @@ var AccessibleSlidesEngine = (function(exports) {
 				title: "Making Content Usable for People with Cognitive and Learning Disabilities",
 				rest: ". W3C Working Group Note",
 				url: "https://www.w3.org/TR/coga-usable/"
+			})
+		},
+		{
+			id: "wai-events",
+			...harvard({
+				lead: "W3C Web Accessibility Initiative (2022)",
+				title: "Making Events Accessible: Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid",
+				url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+				accessed: "25 December 2026"
 			})
 		},
 		{
@@ -13922,6 +13942,32 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			});
 		}
 	}
+	/** Slide numbers in words, with runs joined: "2 to 5, 9". */
+	var numberRanges = (numbers) => numbers.filter((n, i) => numbers[i - 1] !== n - 1).map((from) => {
+		let to = from;
+		while (numbers.includes(to + 1)) to++;
+		return to > from ? `${from} to ${to}` : `${from}`;
+	}).join(", ");
+	/** Good practice, not a WCAG criterion. One entry for the whole deck, because many decks have no notes at all. */
+	function checkSpeakerNotes(ctx) {
+		const missing = [];
+		const first = ctx.pkg.slides.find((s) => !isAddedSlide(s));
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide) || slide === first || slide.layout?.documentElement?.getAttribute("type") === "title") continue;
+			const title = titleShape(slide);
+			if (title?.placeholder?.type === "ctrTitle" || title && desc(title.el, NS.a, "r").some(isContinuedLabel)) continue;
+			const part = slide.rels.find((r) => r.type.endsWith("/notesSlide"))?.target;
+			const notes = part ? ctx.pkg.xml(part) : null;
+			if (!notes || !shapes(notes).some((s) => s.role !== "footer" && shapeText(s.el))) missing.push(slide.number);
+		}
+		if (!missing.length) return;
+		ctx.report("speaker-notes", 0, {
+			count: missing.length,
+			severity: "suggestion",
+			canFix: false,
+			detail: `${plural(missing.length, "slide")} with no speaker notes. In the original: ${missing.length === 1 ? "slide" : "slides"} ${numberRanges(missing)}. If you share the deck, notes give the words you say to people who missed them or could not hear or follow them. This is good practice, not a WCAG requirement.`
+		});
+	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
 		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
@@ -14221,24 +14267,58 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			return alt.split(" ").length >= 3 && slideText.includes(alt);
 		});
 		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
-		const undescribed = shapes(slide.doc).filter(mayCarryMeaning).length;
+		const diagrams = undescribedDiagrams(slide);
+		if (diagrams.size) notes.push(`${plural(diagrams.size, "group")} of shapes with no alt text, which may be a diagram. Screen readers do not say how the shapes relate. Give ${diagrams.size === 1 ? "the group" : "each group"} alt text that says what it shows, or mark it as decorative if it has no words and adds nothing.`);
+		const undescribed = shapes(slide.doc).filter((s) => mayCarryMeaning(s, diagrams)).length;
 		if (undescribed) notes.push(`${plural(undescribed, "shape")} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? "it if it means" : "any that mean"} something, or mark ${undescribed === 1 ? "it" : "the rest"} as decorative.`);
 		return notes;
 	}
 	/** Shapes used as panels, lines and frames, which seldom mean anything themselves. */
 	var PLAIN_SHAPE = /^(rect|line|ellipse|round\w*Rect|snip\w*Rect|\w*Connector\d*|\w*(Bracket|Brace)|frame|actionButton\w*)$/;
+	/** True when the shape, or a group it is in, is described, marked as decorative or already listed as a diagram. */
+	function spokenFor(shape, diagrams) {
+		for (let el = shape.el; el && (el === shape.el || el.localName === "grpSp"); el = el.parentNode) {
+			const { cNvPr } = shapeInfo(el);
+			if (diagrams.has(el) || cNvPr && (cNvPr.getAttribute("descr")?.trim() || isDecorative(cNvPr))) return true;
+		}
+		return false;
+	}
+	/** True when a shape has a fill or an outline of its own, unlike a plain text box. */
+	function isDrawn({ el }) {
+		const styled = !!kid(el, NS.p, "style");
+		const painted = (props) => {
+			const fill = props && kids(props, NS.a).find((k) => k.localName.endsWith("Fill"));
+			return fill ? fill.localName !== "noFill" : styled;
+		};
+		const spPr = kid(el, NS.p, "spPr");
+		return painted(spPr) || painted(kid(spPr, NS.a, "ln"));
+	}
+	/**
+	* Groups that look like a diagram and that nobody has described: three or more
+	* drawn shapes, or two circles (a Venn diagram). Fewer is usually a panel
+	* behind text. The numbers are this tool's choice. A group inside a listed one
+	* is not listed again. Groups with a picture, chart or table are left out:
+	* most are a picture with marks on it, and the picture needs its own alt text.
+	*/
+	function undescribedDiagrams(slide) {
+		const found = /* @__PURE__ */ new Set();
+		for (const group of shapes(slide.doc)) {
+			if (group.kind !== "grpSp" || spokenFor(group, found)) continue;
+			if (desc(group.el, NS.p, "pic").length || desc(group.el, NS.p, "graphicFrame").length) continue;
+			const drawn = [...desc(group.el, NS.p, "sp"), ...desc(group.el, NS.p, "cxnSp")].map(shapeInfo).filter((s) => isDrawn(s) && !spokenFor(s, found));
+			const circles = drawn.filter((s) => desc(s.el, NS.a, "prstGeom")[0]?.getAttribute("prst") === "ellipse");
+			if (drawn.length > 2 || circles.length > 1) found.add(group.el);
+		}
+		return found;
+	}
 	/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
-	function mayCarryMeaning(shape) {
-		if (shape.kind !== "sp" || shape.placeholder || !shape.cNvPr || shape.cNvPr.getAttribute("descr")?.trim() || isDecorative(shape.cNvPr)) return false;
+	function mayCarryMeaning(shape, diagrams) {
+		if (shape.kind !== "sp" || shape.placeholder || !shape.cNvPr) return false;
 		if (shapeText(shape.el).trim()) return false;
 		const spPr = kid(shape.el, NS.p, "spPr");
 		const preset = spPr ? kid(spPr, NS.a, "prstGeom") : null;
 		if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute("prst") ?? "") : !kid(spPr, NS.a, "custGeom"))) return false;
-		for (let up = shape.el.parentNode; up?.localName === "grpSp"; up = up.parentNode) {
-			const group = shapeInfo(up).cNvPr;
-			if (group && (group.getAttribute("descr")?.trim() || isDecorative(group))) return false;
-		}
-		return true;
+		return !spokenFor(shape, diagrams);
 	}
 	function checkAltText(ctx) {
 		for (const slide of ctx.slides()) {
@@ -15205,6 +15285,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		checkFigurativeLanguage,
 		checkRewardSymbols,
 		checkLeftoverText,
+		checkSpeakerNotes,
 		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,

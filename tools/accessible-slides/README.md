@@ -72,7 +72,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 | Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text. Lists text whose contrast it cannot measure, such as text over a picture, for you to check |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
-| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images. Also lists arrows and drawings with no description, and alt text that PowerPoint marks as AI-generated |
+| Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images. Also lists arrows and drawings with no description, groups of shapes that may be a diagram (three or more drawn shapes, or two circles; the numbers are this tool's choice), and alt text that PowerPoint marks as AI-generated. A diagram whose shapes are not grouped is not found |
 | Reading order | 1.3.2 | Title first, then content, then date, footer and slide number last. Content that already reads sensibly, down each column or across each row, is left alone. Otherwise it goes top to bottom and across each row or, where side-by-side text could be read either way, only top to bottom within each column; if that is not enough, the slide is listed for you to check. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets and numbers typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
@@ -102,7 +102,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
-### Neurodivergent-friendly changes (21, plus background colour in Settings)
+### Neurodivergent-friendly changes (22, plus background colour in Settings)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
@@ -130,10 +130,13 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Slide numbers (off by default) | Adds “Slide 3 of 24” to every slide | ADHD |
 | Focus and orientation | Reward symbols | Finds stars, trophies, medals, gift boxes and pictures named or described as rewards, badges or stickers, and adds a comment suggesting gold coins. Nothing is changed | Autistic, dyslexic, ADHD |
 | Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
+| Focus and orientation | Speaker notes | Lists slides with no speaker notes, once for the whole deck. Good practice, not a WCAG criterion. The first slide, other title slides and slides EverySlide added are skipped, and notes are never written for you | |
 
-Automatic mode makes every change except calmer colours and the overview slide. Calmer colours changes how the deck looks and the overview slide adds a slide, so both are only made in Review Each Change. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
+Automatic mode makes every change except calmer colours, the overview slide and speaker notes. Calmer colours changes how the deck looks and the overview slide adds a slide, so both are only made in Review Each Change. Speaker notes are left to Review Each Change because many decks have none. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
 
 Where the tags come from: dyslexic tags follow the British Dyslexia Association style guide; autistic tags follow the Home Office posters on designing for autistic users (simple colours, plain English, simple sentences, simple and consistent layouts; avoid bright contrasting colours, figures of speech and idioms, and cluttered layouts); the motion and sound tags also rest on the sensory reactivity described in DSM-5; ADHD tags follow the W3C COGA patterns on helping users focus and orient (limit interruptions, avoid too much content, a summary of long content, consistent design). Matching a change to a group is this tool’s judgement from those sources, not a published classification.
+
+The speaker notes check follows the W3C Web Accessibility Initiative (2022), which suggests putting information that goes beyond the slide in a handout or in slides with notes. It has no tag, because we found no source that ties it to one group.
 
 The bullet points, background colour and reward symbol changes follow Otermans et al. (2026), a survey of 204 UK adults with ADHD, autism, or dyslexia, dyscalculia or dyspraxia. Every group preferred instructions as bullet points over a paragraph, and the gold coin was the most preferred reward icon in every group (the difference between groups was not significant). The study measured preferences, not learning, so these tags rest on preference.
 
@@ -256,6 +259,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
 - Rello, L. and Bigham, J.P. (2017) ‘Good background colors for readers: a study of people with and without dyslexia’, in Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’17). New York: ACM, pp. 72–80. Available at: [https://doi.org/10.1145/3132525.3132546](https://doi.org/10.1145/3132525.3132546) (Accessed: 16 December 2026).
 - Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’, Educational Media International, 63(1), pp. 6–27. Available at: [https://doi.org/10.1080/09523987.2025.2544118](https://doi.org/10.1080/09523987.2025.2544118) (Accessed: 16 December 2026).
+- W3C Web Accessibility Initiative (2022) Making Events Accessible: Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid. Available at: [https://www.w3.org/WAI/teach-advocate/accessible-presentations/](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) (Accessed: 25 December 2026).
 - Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975) Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. Research Branch Report 8-75. Available at: [https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary) (Accessed: 24 December 2026).
 
 ## Sidebar

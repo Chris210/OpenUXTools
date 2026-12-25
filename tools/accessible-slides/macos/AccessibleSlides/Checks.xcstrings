@@ -10966,6 +10966,221 @@
         }
       }
     },
+    "Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسرد الشرائح التي لا تحتوي على ملاحظات المتحدث. عند مشاركة العرض، تتيح الملاحظات للناس قراءة ما تقوله. يتم تخطي شرائح العنوان. لا تُكتب الملاحظات نيابةً عنك أبدًا. لا يُستخدم في الوضع التلقائي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les diapositives sense notes de l’orador. Quan compartiu la presentació, les notes donen a la gent les paraules que dieu. S’ometen les diapositives de títol. Les notes no s’escriuen mai per vós. No es fa servir en el mode Automàtic."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše snímky bez poznámek řečníka. Když prezentaci sdílíte, poznámky lidem předají slova, která říkáte. Úvodní snímky se přeskakují. Poznámky se nikdy nepíšou za vás. V režimu Automatický se nepoužívá."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru sleidiau heb nodiadau’r siaradwr. Pan fyddwch yn rhannu’r cyflwyniad, mae nodiadau’n rhoi i bobl y geiriau rydych yn eu dweud. Caiff sleidiau teitl eu hepgor. Ni chaiff nodiadau byth eu hysgrifennu ar eich rhan. Heb ei ddefnyddio yn y modd Awtomatig."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser en liste over dias uden talernoter. Når du deler præsentationen, giver noterne folk de ord, du siger. Titeldias springes over. Noter skrives aldrig for dig. Bruges ikke i Automatisk tilstand."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Folien ohne Vortragsnotizen auf. Wenn Sie die Präsentation weitergeben, können andere in den Notizen lesen, was Sie sagen. Titelfolien werden übersprungen. Notizen werden nie für Sie geschrieben. Wird im Modus „Automatisch“ nicht verwendet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει τις διαφάνειες χωρίς σημειώσεις ομιλητή. Όταν μοιράζεστε την παρουσίαση, οι σημειώσεις δίνουν στους άλλους τα λόγια που λέτε. Οι διαφάνειες τίτλου παραλείπονται. Οι σημειώσεις δεν γράφονται ποτέ για εσάς. Δεν χρησιμοποιείται στην Αυτόματη λειτουργία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera las diapositivas sin notas del orador. Cuando comparte la presentación, las notas dan a los demás las palabras que usted dice. Se omiten las diapositivas de título. Las notas nunca se escriben por usted. No se usa en el modo Automático."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee diat, joilla ei ole puhujan muistiinpanoja. Kun jaat esityksen, muistiinpanoista voi lukea, mitä sanot. Otsikkodiat ohitetaan. Muistiinpanoja ei koskaan kirjoiteta puolestasi. Ei käytössä Automaattinen-tilassa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les diapositives sans commentaires du présentateur. Quand vous partagez la présentation, les commentaires donnent à lire ce que vous dites. Les diapositives de titre sont ignorées. Les commentaires ne sont jamais écrits à votre place. Non utilisé en mode Automatique."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג רשימה של שקופיות ללא הערות דובר. כשמשתפים את המצגת, ההערות נותנות לאנשים את המילים שאתם אומרים. מדלג על שקופיות כותרת. הערות לעולם אינן נכתבות במקומכם. לא בשימוש במצב אוטומטי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बिना वक्ता नोट्स वाली स्लाइडों की सूची देता है। जब आप प्रस्तुति साझा करते हैं, तो नोट्स से लोग पढ़ सकते हैं कि आप क्या कहते हैं। शीर्षक स्लाइडें छोड़ दी जाती हैं। नोट्स कभी आपकी ओर से नहीं लिखे जाते। ऑटोमैटिक मोड में इस्तेमाल नहीं होता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi slajdove bez bilješki govornika. Kada podijelite prezentaciju, bilješke ljudima daju riječi koje izgovarate. Naslovni slajdovi se preskaču. Bilješke se nikada ne pišu umjesto vas. Ne koristi se u načinu Automatski."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja az előadói jegyzet nélküli diákat. Amikor megosztja a bemutatót, a jegyzetekből mások elolvashatják, amit Ön elmond. A címdiák kimaradnak. A jegyzeteket soha nem írjuk meg Ön helyett. Az Automatikus módban nem használatos."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan slide tanpa catatan pembicara. Saat Anda membagikan presentasi, catatan memberi orang kata-kata yang Anda ucapkan. Slide judul dilewati. Catatan tidak pernah ditulis untuk Anda. Tidak dipakai dalam mode Otomatis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le slide senza note del relatore. Quando condividi la presentazione, le note danno alle persone le parole che dici. Le slide del titolo vengono saltate. Le note non vengono mai scritte al posto tuo. Non usato in modalità Automatica."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "発表者ノートのないスライドを一覧に載せます。資料を共有したとき、話す内容をノートで読めるようになります。タイトルスライドは対象外です。ノートを代わりに書くことはありません。自動モードでは使いません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "발표자 노트가 없는 슬라이드를 목록에 넣습니다. 프레젠테이션을 공유하면 사람들이 노트에서 발표 내용을 읽을 수 있습니다. 제목 슬라이드는 건너뜁니다. 노트를 대신 작성하지는 않습니다. 자동 모드에서는 사용하지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan slaid tanpa nota penceramah. Apabila anda berkongsi pembentangan, nota memberi orang kata-kata yang anda sebut. Slaid tajuk dilangkau. Nota tidak sekali-kali ditulis untuk anda. Tidak digunakan dalam mod Automatik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp lysbilder uten talernotater. Når du deler presentasjonen, gir notatene folk ordene du sier. Tittellysbilder hoppes over. Notater skrives aldri for deg. Brukes ikke i Automatisk modus."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noemt dia’s zonder sprekersnotities. Als je de presentatie deelt, geven notities mensen de woorden die je uitspreekt. Titeldia’s worden overgeslagen. Notities worden nooit voor je geschreven. Niet gebruikt in de modus Automatisch."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia slajdy bez notatek prelegenta. Gdy udostępniasz prezentację, notatki pozwalają przeczytać to, co mówisz. Slajdy tytułowe są pomijane. Notatki nigdy nie są pisane za Ciebie. Nieużywane w trybie Automatyczny."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os slides sem anotações do orador. Quando você compartilha a apresentação, as anotações dão às pessoas as palavras que você diz. Os slides de título são ignorados. As anotações nunca são escritas por você. Não é usado no modo Automático."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os diapositivos sem notas do orador. Quando partilha a apresentação, as notas dão às pessoas as palavras que diz. Os diapositivos de título são ignorados. As notas nunca são escritas por si. Não é usado no modo Automático."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează diapozitivele fără note ale vorbitorului. Când partajați prezentarea, notele le oferă oamenilor cuvintele pe care le rostiți. Diapozitivele de titlu sunt omise. Notele nu sunt scrise niciodată în locul dumneavoastră. Nu se folosește în modul Automat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет слайды без заметок докладчика. Когда вы делитесь презентацией, по заметкам можно прочитать то, что вы говорите. Титульные слайды пропускаются. Заметки никогда не пишутся за вас. Не используется в режиме «Автоматический»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše snímky bez poznámok rečníka. Keď prezentáciu zdieľate, poznámky ľuďom odovzdajú slová, ktoré hovoríte. Titulné snímky sa preskakujú. Poznámky sa nikdy nepíšu za vás. V režime Automatický sa nepoužíva."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede diapozitive brez govornikovih opomb. Ko predstavitev delite, opombe ljudem dajo besede, ki jih izgovorite. Naslovni diapozitivi se preskočijo. Opombe se nikoli ne napišejo namesto vas. V načinu Samodejno se ne uporablja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bilder utan talaranteckningar. När du delar presentationen ger anteckningarna andra orden du säger. Rubrikbilder hoppas över. Anteckningar skrivs aldrig åt dig. Används inte i läget Automatiskt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย เมื่อคุณแชร์งานนำเสนอ บันทึกย่อช่วยให้ผู้อื่นอ่านสิ่งที่คุณพูดได้ ข้ามสไลด์ชื่อเรื่อง และจะไม่เขียนบันทึกย่อแทนคุณ ไม่ใช้ในโหมดอัตโนมัติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konuşmacı notu olmayan slaytları listeler. Sunuyu paylaştığınızda notlar, söylediklerinizi insanlara yazılı olarak verir. Başlık slaytları atlanır. Notlar hiçbir zaman sizin yerinize yazılmaz. Otomatik modda kullanılmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує слайди без нотаток доповідача. Коли ви ділитеся презентацією, з нотаток можна прочитати те, що ви говорите. Титульні слайди пропускаються. Нотатки ніколи не пишуться за вас. Не використовується в режимі «Автоматичний»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các trang chiếu không có ghi chú của diễn giả. Khi bạn chia sẻ bài trình chiếu, ghi chú cho mọi người đọc được những lời bạn nói. Bỏ qua trang chiếu tiêu đề. Ghi chú không bao giờ được viết thay bạn. Không dùng trong chế độ Tự động."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出没有演讲者备注的幻灯片。分享演示文稿时，备注能让大家读到你讲的内容。标题幻灯片会跳过。绝不会替你撰写备注。自动模式下不使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出沒有演講者備忘稿的投影片。分享簡報時，備忘稿能讓大家讀到你講的內容。標題投影片會略過。絕不會替你撰寫備忘稿。自動模式不使用。"
+          }
+        }
+      }
+    },
     "Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18487,6 +18702,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "柔和背景"
+          }
+        }
+      }
+    },
+    "Speaker notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملاحظات المتحدث"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notes de l’orador"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poznámky řečníka"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nodiadau’r siaradwr"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talernoter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vortragsnotizen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Σημειώσεις ομιλητή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notas del orador"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puhujan muistiinpanot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Commentaires du présentateur"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הערות הדובר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वक्ता के नोट्स"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bilješke govornika"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Előadói jegyzetek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catatan pembicara"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note del relatore"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "発表者ノート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "발표자 노트"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota penceramah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talernotater"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprekersnotities"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notatki prelegenta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anotações do orador"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notas do orador"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notele vorbitorului"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заметки докладчика"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poznámky rečníka"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Govornikove opombe"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talaranteckningar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึกย่อของผู้บรรยาย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konuşmacı notları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нотатки доповідача"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ghi chú của diễn giả"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "演讲者备注"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "演講者備忘稿"
           }
         }
       }
