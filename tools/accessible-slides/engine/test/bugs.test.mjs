@@ -241,11 +241,11 @@ test('preview resolves theme fonts and honours explicit faces', () => {
   assert.deepEqual([...shapeXml(slide,'Heading').matchAll(/<a:latin typeface="([^"]+)"/g)].map(m => m[1]), [major, 'Georgia', minor]);
 });
 
-test('a shared white background stays white on every slide when one of them holds a picture', () => {
+test('softening a shared white background leaves the slide master unchanged, and reaches slides with text and a picture', () => {
   const result = call('apply', fixture('problem-deck.pptx').toString('base64'), '{}', names);
   const files = unzip(result.fileBase64);
-  assert.doesNotMatch(text(files,'ppt/slides/slide1.xml'), /<p:bg>/);
-  assert.doesNotMatch(text(files,'ppt/slides/slide2.xml'), /<p:bg>/);
+  assert.match(text(files,'ppt/slides/slide1.xml'), /<p:bg>/);
+  assert.match(text(files,'ppt/slides/slide2.xml'), /<p:bg>/);
   assert.equal(text(files,'ppt/slideMasters/slideMaster1.xml').match(/<p:bg>.*?<\/p:bg>/s)[0], text(unzipSync(fixture('problem-deck.pptx')), 'ppt/slideMasters/slideMaster1.xml').match(/<p:bg>.*?<\/p:bg>/s)[0]);
 });
 

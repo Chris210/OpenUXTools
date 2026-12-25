@@ -104,15 +104,19 @@ export function chosenBackground(ctx: Context): RGB | null {
 const holdsPicture = (slide: Slide): boolean =>
   [slide.doc, slide.layout, slide.master].some((doc) => doc && desc(doc, NS.a, 'blip').length);
 
-/** True when a white slide has to stay white. The others then do too: a deck that switches between white and off-white is harder to follow. */
-const staysWhite = (ctx: Context): boolean =>
-  ctx.pkg.slides.some((s) => holdsPicture(s) && isWhite(slideBackground(s).fill));
+/** True when there are words to read on the slide itself: not only a footer or slide number, or a title added above the slide for screen readers. */
+const hasTextToRead = (slide: Slide): boolean =>
+  textBodies(slide.doc).some(({ body, shape }) => {
+    if (shape.role === 'footer' || !kids(body, NS.a, 'p').some((p) => paragraphText(p).trim())) return false;
+    const box = drawnBox(shape, slide);
+    return !box || box.y + box.cy > 0;
+  });
 
 /** Groups slides by where their background is defined, so each part is changed once. */
-export function backgroundSources(ctx: Context) {
+export function backgroundSources(ctx: Context, keepsItsOwn = holdsPicture) {
   const groups = new Map<string, { path: string; slides: Slide[]; fill: Fill; source: string }>();
   for (const slide of ctx.slides()) {
-    if (holdsPicture(slide)) continue;
+    if (keepsItsOwn(slide)) continue;
     const { fill, source } = slideBackground(slide);
     const partPath = source === 'slide' ? slide.path : source === 'layout' ? slide.layoutPath! : slide.masterPath ?? slide.path;
     const key = partPath;
@@ -143,7 +147,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
         // not be corrected afterwards, the slide keeps that background.
         const old = path(slide.doc.documentElement, NS.p, 'cSld', 'bg')?.cloneNode(true) as Element | undefined;
         const failing = contrastFailures(ctx, slide).length;
-        setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') && !staysWhite(ctx) ? SOFT_BACKGROUND : [255, 255, 255]));
+        setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
         if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failing) {
           const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld')!;
           remove(kid(cSld, NS.p, 'bg')!);
@@ -162,18 +166,9 @@ export function checkPlainBackgrounds(ctx: Context): void {
 export function checkSoftBackground(ctx: Context): void {
   // A background colour chosen in Settings wins, including white for autistic readers.
   if (chosenBackground(ctx)) return;
-  const white = ctx.pkg.slides.filter((s) => isWhite(slideBackground(s).fill));
-  if (staysWhite(ctx)) {
-    const held = white.filter(holdsPicture).length;
-    ctx.report('soft-background', 0, {
-      count: white.length,
-      severity: 'suggestion',
-      canFix: false,
-      detail: `Pure white background on ${slideNumbers(white)}, kept so that the deck has one background. ${held === 1 ? '1 of them holds a picture' : `${held} of them hold pictures`}, and a picture or logo with a white box around it would stand out on off-white.`,
-    });
-    return;
-  }
-  for (const group of backgroundSources(ctx)) {
+  // Text always gets the soft background, even beside a picture (Chris, 25
+  // December 2026). A slide that is only a picture stays white.
+  for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
     if (!isWhite(group.fill)) continue;
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
     if (ctx.report('soft-background', slideId, {

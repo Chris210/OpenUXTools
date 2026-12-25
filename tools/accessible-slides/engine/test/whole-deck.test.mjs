@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Faults that only show when a deck is looked at as a whole: slides larger
-// than standard, text whose contrast cannot be measured, and backgrounds that
-// change from slide to slide. Run with: npm test
+// than standard, text whose contrast cannot be measured, and backgrounds
+// that follow what is on each slide. Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { b64, box, deckFiles, edit, engine, para, picture, run, slideXml } from './deck.mjs';
@@ -48,22 +48,20 @@ test('text whose contrast cannot be measured is listed for a person, and other t
   assert.match(slide, /FFFFFF"\/><\/a:solidFill>(?:(?!<a:t>).)*<a:t>Over the photo/);
 });
 
-test('the soft background goes on every white slide, or on none', () => {
-  const soft = ({ slides }) => slides.map((s) => /<p:bg>.*FAF8F3.*<\/p:bg>/s.test(s));
-  const plain = slideXml(box({ id: 3, name: 'Words', paras: para(run('Words', { sz: 2400 })) }));
+test('every white slide with text gets the soft background, and one that is only a picture stays white', () => {
+  const soft = (files) => {
+    const { result, slides } = apply(files);
+    return result.slideMap.map((n) => /<p:bg>.*FAF8F3.*<\/p:bg>/s.test(slides[n - 1]));
+  };
+  const words = (over) => box({ id: 3, name: 'Words', paras: para(run('Words', { sz: 2400 })), ...over });
+  const logo = picture({ id: 5, name: 'Logo', y: 4000000, cx: 900000, cy: 900000 });
   const files = deckFiles();
-  for (const name of Object.keys(files)) if (/^ppt\/slides\/slide\d+\.xml$/.test(name)) files[name] = plain;
-  assert.ok(soft(apply(files)).every(Boolean));
+  for (const name of Object.keys(files)) if (/^ppt\/slides\/slide\d+\.xml$/.test(name)) files[name] = slideXml(words());
+  assert.ok(soft(files).every(Boolean));
 
-  files['ppt/slides/slide2.xml'] = slideXml(picture({ id: 5, name: 'Logo', y: 0, cx: 900000, cy: 900000 }));
-  const held = apply(files);
-  assert.ok(!soft(held).some(Boolean));
-  assert.equal(item(held.result, 'soft-background:0').status, 'flag');
-  assert.match(item(held.result, 'soft-background:0').detail, /1 of them holds a picture/);
-
-  // A gradient made plain on one slide takes the same white.
-  files['ppt/slides/slide3.xml'] = edit({ s: plain }, 's', (x) => x.replace('<p:cSld>', '<p:cSld><p:bg><p:bgPr><a:gradFill><a:gsLst><a:gs pos="0"><a:srgbClr val="FFFFFF"/></a:gs><a:gs pos="100000"><a:srgbClr val="CCCCCC"/></a:gs></a:gsLst></a:gradFill><a:effectLst/></p:bgPr></p:bg>')).s;
-  const { slides } = apply(files);
-  assert.ok(!soft({ slides }).some(Boolean));
-  assert.ok(!slides.some((s) => s.includes('gradFill')));
+  files['ppt/slides/slide2.xml'] = slideXml(logo + words());
+  files['ppt/slides/slide3.xml'] = slideXml(logo);
+  // Neither a footer nor a title above the slide is text to read on it.
+  files['ppt/slides/slide4.xml'] = slideXml(logo + words({ y: -900000 }) + words({ id: 6, ph: '<p:ph type="ftr"/>', y: 6000000, cy: 500000 }));
+  assert.deepEqual(soft(files).slice(0, 4), [true, true, false, false]);
 });

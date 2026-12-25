@@ -13779,13 +13779,17 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		slide.layout,
 		slide.master
 	].some((doc) => doc && desc(doc, NS.a, "blip").length);
-	/** True when a white slide has to stay white. The others then do too: a deck that switches between white and off-white is harder to follow. */
-	var staysWhite = (ctx) => ctx.pkg.slides.some((s) => holdsPicture(s) && isWhite(slideBackground(s).fill));
+	/** True when there are words to read on the slide itself: not only a footer or slide number, or a title added above the slide for screen readers. */
+	var hasTextToRead = (slide) => textBodies(slide.doc).some(({ body, shape }) => {
+		if (shape.role === "footer" || !kids(body, NS.a, "p").some((p) => paragraphText(p).trim())) return false;
+		const box = drawnBox(shape, slide);
+		return !box || box.y + box.cy > 0;
+	});
 	/** Groups slides by where their background is defined, so each part is changed once. */
-	function backgroundSources(ctx) {
+	function backgroundSources(ctx, keepsItsOwn = holdsPicture) {
 		const groups = /* @__PURE__ */ new Map();
 		for (const slide of ctx.slides()) {
-			if (holdsPicture(slide)) continue;
+			if (keepsItsOwn(slide)) continue;
 			const { fill, source } = slideBackground(slide);
 			const partPath = source === "slide" ? slide.path : source === "layout" ? slide.layoutPath : slide.masterPath ?? slide.path;
 			const key = partPath;
@@ -13816,7 +13820,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			})) for (const slide of group.slides) {
 				const old = path(slide.doc.documentElement, NS.p, "cSld", "bg")?.cloneNode(true);
 				const failing = contrastFailures(ctx, slide).length;
-				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") && !staysWhite(ctx) ? SOFT_BACKGROUND : [
+				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
 					255,
 					255,
 					255
@@ -13836,18 +13840,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	}
 	function checkSoftBackground(ctx) {
 		if (chosenBackground(ctx)) return;
-		const white = ctx.pkg.slides.filter((s) => isWhite(slideBackground(s).fill));
-		if (staysWhite(ctx)) {
-			const held = white.filter(holdsPicture).length;
-			ctx.report("soft-background", 0, {
-				count: white.length,
-				severity: "suggestion",
-				canFix: false,
-				detail: `Pure white background on ${slideNumbers(white)}, kept so that the deck has one background. ${held === 1 ? "1 of them holds a picture" : `${held} of them hold pictures`}, and a picture or logo with a white box around it would stand out on off-white.`
-			});
-			return;
-		}
-		for (const group of backgroundSources(ctx)) {
+		for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
 			if (!isWhite(group.fill)) continue;
 			const slideId = group.source === "slide" ? group.slides[0].number : 0;
 			if (ctx.report("soft-background", slideId, {

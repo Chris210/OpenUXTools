@@ -118,7 +118,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Language | Paragraphs as bullet points | Turns a paragraph of three or more sentences into bullet points, one sentence each, only where the text box (grown downwards if needed) stays on the slide and touches no other object. Otherwise the paragraph stays and gets a comment. Wording is never changed | Autistic, dyslexic, ADHD |
 | Language | Figures of speech | Lists idioms such as “piece of cake” that may be read literally, with a plainer alternative, from a list of about 85 UK idioms kept in the app. Wording is never changed | Autistic |
 | Colour and backgrounds | Background colour (set in Settings) | Gives every slide the colour chosen in Settings before contrast is checked: Default (the deck’s own), Dyslexia (yellow), ADHD (blue) or Autism (white). See [Background colours](#background-colours) | Autistic, dyslexic, ADHD |
-| Colour and backgrounds | Soft background | Off-white instead of pure white slide backgrounds, on every white slide or on none. If any white slide holds a picture, the deck stays white, because a picture or logo with a white box around it would stand out | Dyslexic |
+| Colour and backgrounds | Soft background | Off-white instead of pure white behind every slide with text to read, including slides that also hold a picture. A slide that is only a picture stays white. A picture or logo with a white box around it can show against the off-white | Dyslexic |
 | Colour and backgrounds | Plain backgrounds behind text | Replaces picture, pattern and gradient slide backgrounds with a plain colour, for you to check | Autistic, dyslexic |
 | Colour and backgrounds | Plain fills instead of patterns | Replaces striped, dotted and checked fills with a plain colour that looks like the pattern from a distance | Autistic |
 | Colour and backgrounds | Calmer colours (off by default) | Softens large areas of very bright, saturated colour, keeping the hue, for you to check. Text contrast is checked again afterwards | Autistic |
@@ -138,7 +138,7 @@ The bullet points, background colour and reward symbol changes follow Otermans e
 
 #### Background colours
 
-Settings › Slide background colour applies one colour to every slide before any contrast check, so text contrast is measured against it. Slides whose background, layout or master holds a picture keep their own background, as with the other background changes. Picture, pattern and gradient backgrounds are only replaced when Plain backgrounds behind text is on. When Text contrast is off, a slide keeps its background if the new colour would leave text below the contrast minimum. Soft background is not used when a colour is chosen.
+Settings › Slide background colour applies one colour to every slide before any contrast check, so text contrast is measured against it. Slides whose background, layout or master holds a picture keep their own background, as with Plain backgrounds behind text. Picture, pattern and gradient backgrounds are only replaced when Plain backgrounds behind text is on. When Text contrast is off, a slide keeps its background if the new colour would leave text below the contrast minimum. Soft background is not used when a colour is chosen.
 
 | Option | Colour | Where the colour comes from |
 | --- | --- | --- |
