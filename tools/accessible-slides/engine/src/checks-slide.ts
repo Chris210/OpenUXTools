@@ -97,13 +97,26 @@ export function chosenBackground(ctx: Context): RGB | null {
   return entry ? hexToRgb(entry.hex) : null;
 }
 
+/**
+ * Artwork may have an opaque matte. Its slide keeps the original backdrop,
+ * including for logos inherited from a layout or master, even when siblings share it.
+ */
+const holdsPicture = (slide: Slide): boolean =>
+  [slide.doc, slide.layout, slide.master].some((doc) => doc && desc(doc, NS.a, 'blip').length);
+
+/** True when there are words to read on the slide itself: not only a footer or slide number, or a title added above the slide for screen readers. */
+const hasTextToRead = (slide: Slide): boolean =>
+  textBodies(slide.doc).some(({ body, shape }) => {
+    if (shape.role === 'footer' || !kids(body, NS.a, 'p').some((p) => paragraphText(p).trim())) return false;
+    const box = drawnBox(shape, slide);
+    return !box || box.y + box.cy > 0;
+  });
+
 /** Groups slides by where their background is defined, so each part is changed once. */
-export function backgroundSources(ctx: Context) {
+export function backgroundSources(ctx: Context, keepsItsOwn = holdsPicture) {
   const groups = new Map<string, { path: string; slides: Slide[]; fill: Fill; source: string }>();
   for (const slide of ctx.slides()) {
-    // Artwork may have an opaque matte. Keep its original backdrop, including
-    // logos inherited from a layout or master, even when siblings share it.
-    if ([slide.doc, slide.layout, slide.master].some(doc => doc && desc(doc, NS.a, 'blip').length)) continue;
+    if (keepsItsOwn(slide)) continue;
     const { fill, source } = slideBackground(slide);
     const partPath = source === 'slide' ? slide.path : source === 'layout' ? slide.layoutPath! : slide.masterPath ?? slide.path;
     const key = partPath;
@@ -153,7 +166,9 @@ export function checkPlainBackgrounds(ctx: Context): void {
 export function checkSoftBackground(ctx: Context): void {
   // A background colour chosen in Settings wins, including white for autistic readers.
   if (chosenBackground(ctx)) return;
-  for (const group of backgroundSources(ctx)) {
+  // Text always gets the soft background, even beside a picture (Chris, 25
+  // December 2026). A slide that is only a picture stays white.
+  for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
     if (!isWhite(group.fill)) continue;
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
     if (ctx.report('soft-background', slideId, {
@@ -813,13 +828,13 @@ export function checkSlideNumbers(ctx: Context): void {
     if (!tree) continue;
     const bg = slideBackground(slide).fill;
     const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
-    const inch = 914400;
+    const inch = 914400 * ctx.pkg.scale;
     const cx = Math.round(2.6 * inch);
     const cy = Math.round(0.5 * inch);
     const x = ctx.pkg.slideWidth - cx - Math.round(0.2 * inch);
     const y = ctx.pkg.slideHeight - cy - Math.round(0.1 * inch);
     const font = ctx.enabled('dyslexia-font') ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : '';
-    const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
+    const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${Math.round(1800 * ctx.pkg.scale)}" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
     // Plain text, numbered as in the finished deck: a "Slides to review"
     // slide added at the start is meant to be deleted. (A slide-number field
     // would follow later edits, but viewers that ignore the deck's first

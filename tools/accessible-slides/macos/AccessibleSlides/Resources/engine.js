@@ -9137,6 +9137,10 @@ var AccessibleSlidesEngine = (function(exports) {
 			this.checks = new Map(checksAt(this.settings.wcagLevel).map((c) => [c.id, c]));
 			this.presentation = pkg.xml("ppt/presentation.xml");
 		}
+		/** The smallest body text, in points on these slides: the size chosen in Settings, scaled up on slides larger than standard. */
+		get minimumPoints() {
+			return Math.round(this.settings.minimumPointSize * this.pkg.scale);
+		}
 		/** The least contrast text may have at the chosen level. */
 		contrastNeeded(large) {
 			if (this.settings.wcagLevel === "AAA") return large ? 4.5 : 7;
@@ -9362,6 +9366,16 @@ var AccessibleSlidesEngine = (function(exports) {
 	var MAIN_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml";
 	var STORE_EXTENSIONS = /\.(png|jpe?g|gif|mp4|m4v|mov|mp3|m4a|wav|wmv|emf|wmf|tiff?|webp|svg)$/i;
 	var Package = class {
+		/**
+		* How many times larger than PowerPoint's standard slide (7.5 inches high)
+		* these slides are. Every slide is shown at the size of the screen, so 24 pt
+		* on a slide twice the size looks like 12 pt. Never below 1, so small slides
+		* keep the plain point sizes, and 1 for portrait pages, which are mostly printed.
+		* shortcut: a landscape poster is judged as if shown on a screen, add a setting if that gets in the way.
+		*/
+		get scale() {
+			return this.slideWidth < this.slideHeight ? 1 : Math.max(1, this.slideHeight / 6858e3);
+		}
 		constructor(bytes) {
 			_defineProperty(this, "files", void 0);
 			_defineProperty(this, "docs", /* @__PURE__ */ new Map());
@@ -9900,7 +9914,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 <ul>
 <li>Accessibility level: WCAG 2.2 ${level}.</li>
 <li>Font: ${escape$2(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
-<li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
+<li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
 <li>Language: the languages already set in the deck are kept.</li>
@@ -10858,8 +10872,9 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			alpha
 		};
 	}
-	function isLargeText(style) {
-		const pt = (style.sizeHundredths ?? 1800) / 100;
+	/** WCAG's large text, 18 pt or 14 pt bold, judged by how large it looks: `scale` is the size of the slides (Package.scale). */
+	function isLargeText(style, scale) {
+		const pt = (style.sizeHundredths ?? 1800) / 100 / scale;
 		return pt >= 18 || style.bold && pt >= 14;
 	}
 	/**
@@ -11608,13 +11623,14 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		const reuse = existingReviewSlide(pkg);
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
-		const size = Math.max(24, settings.minimumPointSize) * 100;
+		const points = (pt) => Math.round(pt * 100 * pkg.scale);
+		const size = points(Math.max(24, settings.minimumPointSize));
 		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr><a:t>${escape$1(text)}</a:t></a:r>`;
-		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
+		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
-		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${REVIEW_SLIDE_NAME}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", 4e3, true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from EverySlide.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+		const xml = `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${REVIEW_SLIDE_NAME}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/>${para("Slides to review", points(40), true)}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .72)}</p:spPr><p:txBody><a:bodyPr anchor="t"/><a:lstStyle/>` + para(`${label} ${listNumbers(newNumbers)} ${newNumbers.length === 1 ? "has" : "have"} a comment from EverySlide.`, size, true) + para("Larger text or 1.5 line spacing would not fit, so that text was left as it was.", size) + para("Read each comment and decide whether to split the content over more slides.", size) + para("Delete this slide when you have finished.", size) + `</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 		if (reuse) {
 			pkg.putXml(reuse.path, parseXml(xml));
 			return 0;
@@ -11658,12 +11674,14 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		if (!layoutPath) return 0;
 		const width = pkg.slideWidth;
 		const height = pkg.slideHeight;
-		const size = Math.max(24, settings.minimumPointSize) * 100;
+		const points = (pt) => Math.round(pt * 100 * pkg.scale);
+		const size = points(Math.max(24, settings.minimumPointSize));
+		const inch = 914400 * pkg.scale;
 		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape$1(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const item = (text) => `<a:p><a:pPr marL="457200" indent="-457200" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="600"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
-		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2560320, height - 548640, 2377440, 457200)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(1800, ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
-		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(4e3, "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+		const item = (text) => `<a:p><a:pPr marL="${points(36) * 127}" indent="-${points(36) * 127}" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2.8 * inch, height - .6 * inch, 2.6 * inch, .5 * inch)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(points(18), ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
+		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(points(40), "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
 	}
 	// engine/src/animations.ts
 	/**
@@ -12730,7 +12748,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		}
 	}
 	function checkTextSize(ctx) {
-		const min = ctx.settings.minimumPointSize * 100;
+		const min = ctx.minimumPoints * 100;
 		for (const slide of ctx.slides()) {
 			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
 			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
@@ -12749,6 +12767,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
 			if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
 			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
+			if (ctx.pkg.scale > 1) notes.push(`These slides are ${Number(ctx.pkg.scale.toFixed(1))} times the standard size, so ${min / 100} pt here looks like ${ctx.settings.minimumPointSize} pt on a standard slide.`);
 			if (ctx.report("larger-text", slide.number, {
 				count: small.length + inTables.length + unmeasured.length + inFooters.length,
 				severity: "suggestion",
@@ -13176,18 +13195,28 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			type: "highlight"
 		};
 	}
-	/** Text on the slide below the contrast the chosen WCAG level needs, against what is really behind it (solid colours only). */
-	function contrastFailures(ctx, slide) {
+	/**
+	* Text on the slide below the contrast the chosen WCAG level needs, against
+	* what is really behind it. Only solid colours can be measured: other text is
+	* added to `unmeasured`, when given, so that it is never passed in silence.
+	*/
+	function contrastFailures(ctx, slide, unmeasured = []) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 			if (!runText(run).trim()) continue;
 			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
-			if (background.kind !== "solid") continue;
+			if (background.kind !== "solid") {
+				unmeasured.push(run);
+				continue;
+			}
 			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 			const own = hyperlinkColour(run, slide) ?? style.colour;
-			if (!own) continue;
+			if (!own) {
+				unmeasured.push(run);
+				continue;
+			}
 			const ratio = contrast(style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own, background.rgb);
-			const needed = ctx.contrastNeeded(isLargeText(style));
+			const needed = ctx.contrastNeeded(isLargeText(style, ctx.pkg.scale));
 			if (ratio >= needed) continue;
 			const best = bestTextColour(background.rgb, needed);
 			failures.push({
@@ -13230,7 +13259,16 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		}
 	}
 	function checkTextContrast(ctx) {
-		for (const slide of ctx.slides()) fixContrast(ctx, slide, contrastFailures(ctx, slide));
+		for (const slide of ctx.slides()) {
+			const unmeasured = [];
+			fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
+			if (unmeasured.length) ctx.report("text-contrast", slide.number, {
+				count: unmeasured.length,
+				severity: "review",
+				canFix: false,
+				detail: `Contrast not measured for ${plural(unmeasured.length, "text run")}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? "it is" : "they are"} easy to read.`
+			});
+		}
 	}
 	/**
 	* Text that no longer fits goes back to its first size, which may be too
@@ -13621,7 +13659,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			});
 			if (!kept.length) continue;
 			flagged.push(slide.number);
-			const min = ctx.settings.minimumPointSize;
+			const min = ctx.minimumPoints;
 			for (const { snap, kept: what } of kept) {
 				const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : "";
 				const where = snap.shape.name ? `"${snap.shape.name}"` : "this text box";
@@ -13732,15 +13770,26 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		const entry = BACKGROUND_COLOURS[choice];
 		return entry ? hexToRgb(entry.hex) : null;
 	}
+	/**
+	* Artwork may have an opaque matte. Its slide keeps the original backdrop,
+	* including for logos inherited from a layout or master, even when siblings share it.
+	*/
+	var holdsPicture = (slide) => [
+		slide.doc,
+		slide.layout,
+		slide.master
+	].some((doc) => doc && desc(doc, NS.a, "blip").length);
+	/** True when there are words to read on the slide itself: not only a footer or slide number, or a title added above the slide for screen readers. */
+	var hasTextToRead = (slide) => textBodies(slide.doc).some(({ body, shape }) => {
+		if (shape.role === "footer" || !kids(body, NS.a, "p").some((p) => paragraphText(p).trim())) return false;
+		const box = drawnBox(shape, slide);
+		return !box || box.y + box.cy > 0;
+	});
 	/** Groups slides by where their background is defined, so each part is changed once. */
-	function backgroundSources(ctx) {
+	function backgroundSources(ctx, keepsItsOwn = holdsPicture) {
 		const groups = /* @__PURE__ */ new Map();
 		for (const slide of ctx.slides()) {
-			if ([
-				slide.doc,
-				slide.layout,
-				slide.master
-			].some((doc) => doc && desc(doc, NS.a, "blip").length)) continue;
+			if (keepsItsOwn(slide)) continue;
 			const { fill, source } = slideBackground(slide);
 			const partPath = source === "slide" ? slide.path : source === "layout" ? slide.layoutPath : slide.masterPath ?? slide.path;
 			const key = partPath;
@@ -13791,7 +13840,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	}
 	function checkSoftBackground(ctx) {
 		if (chosenBackground(ctx)) return;
-		for (const group of backgroundSources(ctx)) {
+		for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
 			if (!isWhite(group.fill)) continue;
 			const slideId = group.source === "slide" ? group.slides[0].number : 0;
 			if (ctx.report("soft-background", slideId, {
@@ -14376,12 +14425,13 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			if (!tree) continue;
 			const bg = slideBackground(slide).fill;
 			const colour = bg.kind === "solid" ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
-			const inch = 914400;
+			const inch = 914400 * ctx.pkg.scale;
 			const cx = Math.round(2.6 * inch);
 			const cy = Math.round(.5 * inch);
 			const x = ctx.pkg.slideWidth - cx - Math.round(.2 * inch);
 			const y = ctx.pkg.slideHeight - cy - Math.round(.1 * inch);
-			const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${ctx.enabled("dyslexia-font") ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : ""}</a:rPr>`;
+			const font = ctx.enabled("dyslexia-font") ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : "";
+			const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${Math.round(1800 * ctx.pkg.scale)}" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
 			const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${maxShapeId(slide.doc) + 1}" name="${NUMBER_SHAPE_NAME}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr}<a:t>Slide ${shown} of ${total}</a:t></a:r></a:p></p:txBody></p:sp>`;
 			const el = slide.doc.importNode(parseFragment(xml), true);
 			for (const props of desc(el, NS.a, "rPr")) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, "solidFill"));

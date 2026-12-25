@@ -317,7 +317,9 @@ test('white text on dark table cells is measured against the cell, and table cel
   const slide = slideXml(result);
   const header = slide.slice(slide.indexOf('Table 100'));
   assert.equal([...header.matchAll(/<a:srgbClr val="FFFFFF"\/><\/a:solidFill><\/a:rPr><a:t>(Name|Score)</g)].length, 2, 'header text stays white');
-  assert.ok(!result.items.some((i) => i.id === 'text-contrast:5'));
+  // The second row takes its fill from the table style, which is not read.
+  const item = result.items.find((i) => i.id === 'text-contrast:5');
+  assert.deepEqual([item.status, item.count, item.changed], ['flag', 2, 0]);
   assert.doesNotMatch(header.slice(0, header.indexOf('</p:graphicFrame>')), /<a:lnSpc>/, 'no line spacing added in the table');
 });
 

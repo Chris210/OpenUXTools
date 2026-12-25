@@ -131,6 +131,11 @@ export class Context {
     this.presentation = pkg.xml('ppt/presentation.xml');
   }
 
+  /** The smallest body text, in points on these slides: the size chosen in Settings, scaled up on slides larger than standard. */
+  get minimumPoints(): number {
+    return Math.round(this.settings.minimumPointSize * this.pkg.scale);
+  }
+
   /** The least contrast text may have at the chosen level. */
   contrastNeeded(large: boolean): number {
     if (this.settings.wcagLevel === 'AAA') return large ? 4.5 : 7;

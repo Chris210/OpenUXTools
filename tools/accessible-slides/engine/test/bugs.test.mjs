@@ -87,7 +87,8 @@ test('text on a see-through shape is left alone, because what shows through is u
   const words = textBox({ id: 71, name: 'Words on overlay', y: 1200000, run: run('White words', { colour: 'FFFFFF' }) });
   const result = call('apply', deckWith(5, overlay + words), '{}', names);
   assert.match(shapeXml(text(unzip(result.fileBase64), 'ppt/slides/slide5.xml'), 'Words on overlay'), /val="FFFFFF"/);
-  assert.ok(!result.items.some((i) => i.id === 'text-contrast:5'));
+  const item = result.items.find((i) => i.id === 'text-contrast:5');
+  assert.deepEqual([item.status, item.changed], ['flag', 0]);
 });
 
 test('see-through text is measured as it looks, blended with the background', () => {
@@ -240,11 +241,11 @@ test('preview resolves theme fonts and honours explicit faces', () => {
   assert.deepEqual([...shapeXml(slide,'Heading').matchAll(/<a:latin typeface="([^"]+)"/g)].map(m => m[1]), [major, 'Georgia', minor]);
 });
 
-test('softening a shared white background keeps picture slides unchanged', () => {
+test('softening a shared white background leaves the slide master unchanged, and reaches slides with text and a picture', () => {
   const result = call('apply', fixture('problem-deck.pptx').toString('base64'), '{}', names);
   const files = unzip(result.fileBase64);
   assert.match(text(files,'ppt/slides/slide1.xml'), /<p:bg>/);
-  assert.doesNotMatch(text(files,'ppt/slides/slide2.xml'), /<p:bg>/);
+  assert.match(text(files,'ppt/slides/slide2.xml'), /<p:bg>/);
   assert.equal(text(files,'ppt/slideMasters/slideMaster1.xml').match(/<p:bg>.*?<\/p:bg>/s)[0], text(unzipSync(fixture('problem-deck.pptx')), 'ppt/slideMasters/slideMaster1.xml').match(/<p:bg>.*?<\/p:bg>/s)[0]);
 });
 

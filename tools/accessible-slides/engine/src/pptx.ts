@@ -50,6 +50,17 @@ export class Package {
   readonly slideWidth: number;
   readonly slideHeight: number;
 
+  /**
+   * How many times larger than PowerPoint's standard slide (7.5 inches high)
+   * these slides are. Every slide is shown at the size of the screen, so 24 pt
+   * on a slide twice the size looks like 12 pt. Never below 1, so small slides
+   * keep the plain point sizes, and 1 for portrait pages, which are mostly printed.
+   * shortcut: a landscape poster is judged as if shown on a screen, add a setting if that gets in the way.
+   */
+  get scale(): number {
+    return this.slideWidth < this.slideHeight ? 1 : Math.max(1, this.slideHeight / 6858000);
+  }
+
   constructor(bytes: Uint8Array) {
     if (bytes.length > 8 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0) {
       throw new OpenError('This file is password-protected or in the old .ppt format.', 'encrypted');
