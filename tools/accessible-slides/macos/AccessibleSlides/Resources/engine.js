@@ -499,6 +499,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: OTERMANS,
 			behaviour: "flag",
 			defaultOn: true
+		},
+		{
+			id: "leftover-text",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Leftover text",
+			description: "Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed.",
+			reference: COGA,
+			behaviour: "flag",
+			defaultOn: true
 		}
 	];
 	/** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -539,7 +549,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			"autistic",
 			"dyslexic",
 			"adhd"
-		]
+		],
+		"leftover-text": ["adhd"]
 	};
 	/** Changes Automatic mode leaves off. */
 	var NOT_AUTOMATIC = [
@@ -13863,7 +13874,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 			if (!body) continue;
 			for (const p of kids(body, NS.a, "p")) {
 				const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, "").trim();
-				if (!text) continue;
+				if (!text || LEFTOVER_TEXT.test(text)) continue;
 				const link = text.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#]\S*)?$/i);
 				if (link) return `Link to ${link[1]}`;
 				const words = text.split(/\s+/);
@@ -13895,6 +13906,22 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	}
 	/** Prompts and filler that templates leave behind. */
 	var LEFTOVER_TITLE = /^(click|tap) to (add|edit) (the )?(title|text|master title style)$|^(your )?title (goes )?here$|^lorem ipsum\b/i;
+	/** The same in the rest of a slide: a whole paragraph that is a prompt, or the start of the usual Latin filler. */
+	var LEFTOVER_TEXT = /^(double[- ])?(click|tap)( here| icon)? to (add|edit|insert|enter)( (a|an|the|your|master))?( (text|subtitle|content|notes|picture|image|caption|text styles))?[.…]*$|^((add|insert|type|enter|put) )?(your |some )?(sub)?(text|title|content) (goes )?here[.…]*$|^slide bullet text$|^lorem ipsum\b|\bdolor sit amet\b/i;
+	function checkLeftoverText(ctx) {
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide)) continue;
+			const found = textBodies(slide.doc).filter(({ shape }) => shape.role !== "title").flatMap(({ body }) => kids(body, NS.a, "p").map((p) => paragraphText(p).trim())).filter((text) => LEFTOVER_TEXT.test(text));
+			if (!found.length) continue;
+			const examples = [...new Set(found)].slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40).trimEnd()}…` : t}”`).join(", ");
+			ctx.report("leftover-text", slide.number, {
+				count: found.length,
+				severity: "suggestion",
+				canFix: false,
+				detail: `${plural(found.length, "paragraph")} that ${found.length === 1 ? "looks" : "look"} left over from a template: ${examples}. Replace or delete ${found.length === 1 ? "it" : "them"} in PowerPoint, unless ${found.length === 1 ? "it is" : "they are"} there on purpose.`
+			});
+		}
+	}
 	function checkTitles(ctx) {
 		const seen = /* @__PURE__ */ new Map();
 		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
@@ -15177,6 +15204,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		checkReadingLevel,
 		checkFigurativeLanguage,
 		checkRewardSymbols,
+		checkLeftoverText,
 		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,

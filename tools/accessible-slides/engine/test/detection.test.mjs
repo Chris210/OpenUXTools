@@ -34,6 +34,18 @@ test('a title left over from the template is replaced', () => {
   assert.equal(found(deck('', 'Click to buy: dark patterns'), 'slide-titles'), undefined);
 });
 
+test('text left over from the template in the body of a slide is listed, and never used as a title', () => {
+  for (const words of ['Lorem ipsum dolor sit amet, consectetur elit', 'Click to add text', 'Click to add subtitle', 'Double-click to edit', 'Insert text here', 'Your text here']) {
+    const item = found(deck(list('Real words', words)), 'leftover-text');
+    assert.deepEqual([item?.count, item?.severity], [1, 'suggestion'], words);
+  }
+  for (const words of ['Click to add your order to the basket', 'Designers fill gaps with lorem ipsum', 'Click here to add text to a wiki page', 'Start here']) assert.equal(found(deck(list(words)), 'leftover-text'), undefined, words);
+  const { result, slide } = apply(deck(list('Click to add text', 'Real words'), ''), {}, 1);
+  assert.equal(result.items.find((i) => i.id === 'leftover-text:1').status, 'flag');
+  assert.match(slide, /Click to add text/);
+  assert.equal(result.items.find((i) => i.id === 'slide-titles:1').suggestion, 'Real words');
+});
+
 test('PowerPoint’s note that alt text was written by AI means nobody has checked it', () => {
   const photo = picture({ id: 5, name: 'Photo', y: 2000000, cx: 900000, cy: 900000 });
   assert.equal(found(deck(photo), 'alt-text'), undefined);

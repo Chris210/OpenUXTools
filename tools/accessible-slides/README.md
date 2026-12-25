@@ -46,10 +46,10 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
 
-- **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Review Now**) or **Save and Mark for Later**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Check Suggestions…**, or **Add Alt Text…** when some images have none) or **Save Without Checking…**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
 - **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export.
 
-Alt text and slide titles written by the app are always marked **Needs your review**, in the app and in the report, until a person checks them.
+Alt text and slide titles written by the app are marked **Needs your review** in the app and in the report until a person checks them. The saved presentation is different: if you save without checking, they are written into it as they are, with nothing to mark them. To leave them as comments on their slides instead, change Settings › Automatic.
 
 The export saves, next to the original:
 
@@ -102,7 +102,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
-### Neurodivergent-friendly changes (20, plus background colour in Settings)
+### Neurodivergent-friendly changes (21, plus background colour in Settings)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
@@ -129,6 +129,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Overview slide (off by default) | Adds an “In this presentation” slide listing the deck’s sections, or its section and divider slides | ADHD |
 | Focus and orientation | Slide numbers (off by default) | Adds “Slide 3 of 24” to every slide | ADHD |
 | Focus and orientation | Reward symbols | Finds stars, trophies, medals, gift boxes and pictures named or described as rewards, badges or stickers, and adds a comment suggesting gold coins. Nothing is changed | Autistic, dyslexic, ADHD |
+| Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
 
 Automatic mode makes every change except calmer colours and the overview slide. Calmer colours changes how the deck looks and the overview slide adds a slide, so both are only made in Review Each Change. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
 

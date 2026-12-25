@@ -8171,6 +8171,221 @@
         }
       }
     },
+    "Leftover text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نص متبقٍّ"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text sobrant"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zbylý text šablony"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun dros ben"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Efterladt tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Übrig gebliebener Text"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κείμενο που ξέμεινε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto sobrante"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mallista jäänyt teksti"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texte oublié"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "טקסט שנשאר מהתבנית"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेम्पलेट का बचा हुआ टेक्स्ट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaostali tekst"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sablonból maradt szöveg"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks sisa templat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testo rimasto dal modello"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "消し忘れのテキスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "남아 있는 서식 텍스트"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks tertinggal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjenglemt tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achtergebleven tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekst pozostały z szablonu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto esquecido do modelo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto esquecido do modelo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text rămas din șablon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Забытый текст шаблона"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zvyšný text šablóny"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preostalo besedilo predloge"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kvarglömd text"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ข้อความที่ตกค้าง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şablondan kalan metin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Забутий текст шаблону"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Văn bản còn sót"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "模板残留文字"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "範本殘留文字"
+          }
+        }
+      }
+    },
     "Lightens or darkens panels where no text colour can reach the contrast needed. This may change brand colours." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10747,6 +10962,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "列出需要九年以上學校教育才能讀懂的英文投影片。"
+          }
+        }
+      }
+    },
+    "Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج النص المتبقي من القالب، مثل “Lorem ipsum” أو “Click to add text”، لتتمكن من استبداله أو حذفه. لا يتغيّر شيء."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista el text que ha quedat d’una plantilla, com “Lorem ipsum” o “Click to add text”, perquè el pugueu substituir o suprimir. No es canvia res."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše text, který zbyl ze šablony, například “Lorem ipsum” nebo “Click to add text”, abyste ho mohli nahradit nebo odstranit. Nic se nemění."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru testun sydd ar ôl o dempled, fel “Lorem ipsum” neu “Click to add text”, er mwyn i chi allu ei newid neu ei ddileu. Does dim yn cael ei newid."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser en liste over tekst, der er tilbage fra en skabelon, som “Lorem ipsum” eller “Click to add text”, så du kan erstatte eller slette den. Intet ændres."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Text auf, der aus einer Vorlage übrig geblieben ist, wie “Lorem ipsum” oder “Click to add text”, damit Sie ihn ersetzen oder löschen können. Nichts wird geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει κείμενο που έχει μείνει από πρότυπο, όπως “Lorem ipsum” ή “Click to add text”, ώστε να το αντικαταστήσετε ή να το διαγράψετε. Τίποτα δεν αλλάζει."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enumera el texto que ha quedado de una plantilla, como “Lorem ipsum” o “Click to add text”, para que pueda sustituirlo o eliminarlo. No se cambia nada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee mallista jääneen tekstin, kuten “Lorem ipsum” tai “Click to add text”, jotta voit korvata tai poistaa sen. Mitään ei muuteta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste le texte resté d’un modèle, comme “Lorem ipsum” ou “Click to add text”, pour que vous puissiez le remplacer ou le supprimer. Rien n’est modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג רשימה של טקסט שנשאר מתבנית, כמו “Lorem ipsum” או “Click to add text”, כדי שתוכלו להחליף או למחוק אותו. שום דבר לא משתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेम्पलेट से बचे हुए टेक्स्ट, जैसे “Lorem ipsum” या “Click to add text”, की सूची देता है, ताकि आप उसे बदल या हटा सकें। कुछ भी बदला नहीं जाता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi tekst zaostao iz predloška, poput “Lorem ipsum” ili “Click to add text”, kako biste ga mogli zamijeniti ili izbrisati. Ništa se ne mijenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja a sablonból ott maradt szöveget, például “Lorem ipsum” vagy “Click to add text”, hogy lecserélhesse vagy törölhesse. Semmi sem változik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan teks yang tersisa dari templat, seperti “Lorem ipsum” atau “Click to add text”, agar Anda dapat mengganti atau menghapusnya. Tidak ada yang diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca il testo rimasto da un modello, come “Lorem ipsum” o “Click to add text”, così puoi sostituirlo o eliminarlo. Non viene modificato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“Lorem ipsum” や “Click to add text” など、テンプレートから残ったテキストを一覧に載せ、置き換えや削除ができるようにします。何も変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“Lorem ipsum”이나 “Click to add text”처럼 서식 파일에서 남은 텍스트를 목록에 넣어, 바꾸거나 삭제할 수 있게 합니다. 아무것도 바꾸지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan teks yang tertinggal daripada templat, seperti “Lorem ipsum” atau “Click to add text”, supaya anda boleh menggantikan atau memadamkannya. Tiada apa yang diubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lister opp tekst som er igjen fra en mal, som “Lorem ipsum” eller “Click to add text”, så du kan erstatte eller slette den. Ingenting endres."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noemt tekst die uit een sjabloon is achtergebleven, zoals “Lorem ipsum” of “Click to add text”, zodat je die kunt vervangen of verwijderen. Er wordt niets veranderd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia tekst pozostały z szablonu, taki jak “Lorem ipsum” lub “Click to add text”, aby można było go zastąpić lub usunąć. Nic nie jest zmieniane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista o texto que sobrou de um modelo, como “Lorem ipsum” ou “Click to add text”, para você substituir ou excluir. Nada é alterado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista o texto que ficou de um modelo, como “Lorem ipsum” ou “Click to add text”, para que o possa substituir ou eliminar. Nada é alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează textul rămas dintr-un șablon, precum “Lorem ipsum” sau “Click to add text”, ca să îl puteți înlocui sau șterge. Nimic nu se schimbă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет текст, оставшийся от шаблона, вроде “Lorem ipsum” или “Click to add text”, чтобы вы могли заменить или удалить его. Ничего не меняется."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše text, ktorý zostal zo šablóny, napríklad “Lorem ipsum” alebo “Click to add text”, aby ste ho mohli nahradiť alebo odstrániť. Nič sa nemení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede besedilo, ki je ostalo iz predloge, kot je “Lorem ipsum” ali “Click to add text”, da ga lahko zamenjate ali izbrišete. Nič se ne spremeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar text som blivit kvar från en mall, som “Lorem ipsum” eller “Click to add text”, så att du kan ersätta eller ta bort den. Inget ändras."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการข้อความที่ตกค้างจากเทมเพลต เช่น “Lorem ipsum” หรือ “Click to add text” เพื่อให้คุณแทนที่หรือลบได้ ไม่มีสิ่งใดถูกเปลี่ยน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Değiştirebilmeniz veya silebilmeniz için “Lorem ipsum” ya da “Click to add text” gibi şablondan kalan metinleri listeler. Hiçbir şey değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує текст, що залишився від шаблону, на кшталт “Lorem ipsum” або “Click to add text”, щоб ви могли замінити або видалити його. Нічого не змінюється."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê văn bản còn sót lại từ mẫu, như “Lorem ipsum” hoặc “Click to add text”, để bạn thay thế hoặc xóa. Không có gì bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出模板中残留的文字，例如“Lorem ipsum”或“Click to add text”，方便你替换或删除。不会更改任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出範本中殘留的文字，例如「Lorem ipsum」或「Click to add text」，方便你取代或刪除。不會更改任何內容。"
           }
         }
       }
