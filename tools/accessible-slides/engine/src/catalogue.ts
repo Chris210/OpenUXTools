@@ -52,6 +52,7 @@ export type CheckId =
   | 'background-colour'
   | 'reward-symbols'
   | 'leftover-text'
+  | 'speaker-notes'
   | 'media-alternatives'
   | 'text-pictures'
   | 'target-size'
@@ -122,6 +123,7 @@ const BDA = 'BDA Dyslexia Style Guide (2023)';
 const COGA = 'W3C Making Content Usable (2021)';
 const HOME_OFFICE = 'Home Office accessibility posters (2016)';
 const OTERMANS = 'Otermans et al. (2026)';
+const WAI_EVENTS = 'W3C Making Events Accessible (2022)';
 const RELLO = 'Rello and Bigham (2017)';
 
 const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
@@ -335,6 +337,11 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
     description: 'Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed.',
     reference: COGA, behaviour: 'flag', defaultOn: true,
   },
+  {
+    id: 'speaker-notes', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Speaker notes',
+    description: 'Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode.',
+    reference: WAI_EVENTS, behaviour: 'flag', defaultOn: true,
+  },
 ];
 
 /** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -364,7 +371,7 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
 };
 
 /** Changes Automatic mode leaves off. */
-const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour'];
+const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour', 'speaker-notes'];
 
 export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [], automatic: !NOT_AUTOMATIC.includes(c.id) }));
 
@@ -505,6 +512,10 @@ export const SOURCES = [
   {
     id: 'coga',
     ...harvard({ lead: 'W3C (2021)', title: 'Making Content Usable for People with Cognitive and Learning Disabilities', rest: '. W3C Working Group Note', url: 'https://www.w3.org/TR/coga-usable/' }),
+  },
+  {
+    id: 'wai-events',
+    ...harvard({ lead: 'W3C Web Accessibility Initiative (2022)', title: 'Making Events Accessible: Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid', url: 'https://www.w3.org/WAI/teach-advocate/accessible-presentations/', accessed: '25 December 2026' }),
   },
   {
     id: 'otermans2026',

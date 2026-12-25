@@ -4,7 +4,7 @@
 // with no description. Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { b64, box, deckFiles, engine, para, picture, rect, run, slideXml } from './deck.mjs';
+import { b64, box, deckFiles, edit, engine, para, picture, rect, run, slideXml } from './deck.mjs';
 
 const { call, apply } = engine();
 const title = (words) => box({ id: 2, name: 'Title', ph: '<p:ph type="title"/>', paras: para(run(words)) });
@@ -61,4 +61,46 @@ test('arrows and drawings with no description are listed, but panels, described 
   const group = `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="9" name="Group" descr="A flow"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${arrow}</p:grpSp>`;
   assert.equal(found(deck(group), 'alt-text'), undefined);
   assert.ok(found(deck(group.replace(' descr="A flow"', '')), 'alt-text'));
+});
+
+const grouped = (shapes, attrs = '') => `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="9" name="Group"${attrs}/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes}</p:grpSp>`;
+
+test('an undescribed group that looks like a diagram is listed once, but a panel behind text or a marked-up picture is not', () => {
+  const square = (id) => rect({ id, name: `Box ${id}`, x: id * 900000, y: 2000000, cx: 800000, cy: 800000, fill: '1D1F23' });
+  const circle = (id) => square(id).replace('prst="rect"', 'prst="ellipse"');
+  const arrow = square(12).replace('prst="rect"', 'prst="rightArrow"');
+  const line = '<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="13" name="Line"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln><a:solidFill><a:srgbClr val="1D1F23"/></a:solidFill></a:ln></p:spPr></p:cxnSp>';
+  const words = box({ id: 14, name: 'Words', y: 2100000, paras: para(run('Label')) });
+  const detail = (shapes) => found(deck(shapes), 'alt-text')?.detail ?? '';
+  for (const shapes of [square(10) + line + square(11), circle(10) + circle(11), square(10) + arrow + square(11) + words]) {
+    assert.match(detail(grouped(shapes)), /^1 group of shapes with no alt text/);
+    assert.doesNotMatch(detail(grouped(shapes)), /such as an arrow/);
+    assert.equal(detail(grouped(shapes, ' descr="A flow"')), '');
+  }
+  assert.match(detail(grouped(grouped(square(10) + line + square(11)) + circle(15))), /^1 group/);
+  const photo = picture({ id: 5, name: 'Photo', y: 2000000, cx: 900000, cy: 900000 });
+  const clear = square(11).replace(/<a:solidFill>.*?<\/a:solidFill>/, '<a:noFill/>');
+  for (const shapes of [grouped(square(10) + words), grouped(square(10) + line), grouped(photo + square(10) + square(11) + line), grouped(square(10) + clear + clear), square(10) + line + square(11)]) assert.equal(detail(shapes), '');
+});
+
+test('slides with no speaker notes are listed once for the whole deck', () => {
+  const NOTES = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide';
+  const withNotes = (files, slide, words) => {
+    files[`ppt/notesSlides/notesSlide${slide}.xml`] = slideXml(
+      box({ id: 2, name: 'Notes', ph: '<p:ph type="body" idx="1"/>', paras: para(run(words)) }) + box({ id: 3, name: 'Number', ph: '<p:ph type="sldNum" idx="2"/>', paras: para(run('7')) }));
+    return edit(files, `ppt/slides/_rels/slide${slide}.xml.rels`, (x) => x.replace('</Relationships>', `<Relationship Id="rIdNotes" Type="${NOTES}" Target="../notesSlides/notesSlide${slide}.xml"/></Relationships>`));
+  };
+  const notes = (files) => call('analyse', b64(files), '{}').items.filter((i) => i.checkId === 'speaker-notes');
+  const [all, ...rest] = notes(deckFiles());
+  assert.equal(rest.length, 0);
+  assert.deepEqual([all.slide, all.count, all.severity], [0, 4, 'suggestion']); // slide 1 is the title slide
+  const [some] = notes(withNotes(withNotes(deckFiles(), 3, 'What I say'), 4, ' '));
+  assert.equal(some.count, all.count - 1);
+  assert.match(some.detail, /slides 2, 4 to 5\./);
+
+  const titled = edit(deckFiles(), 'ppt/slides/slide5.xml', (x) => x.replace('type="title"', 'type="ctrTitle"'));
+  assert.equal(notes(titled)[0].count, all.count - 1);
+  const continued = edit(deckFiles(), 'ppt/slides/slide5.xml', (x) => x.replace('</a:t></a:r>', '</a:t></a:r><a:r><a:t> (continued)</a:t></a:r>'));
+  assert.equal(notes(continued)[0].count, all.count - 1);
+  assert.equal(apply(deckFiles()).result.items.find((i) => i.checkId === 'speaker-notes').status, 'flag');
 });
