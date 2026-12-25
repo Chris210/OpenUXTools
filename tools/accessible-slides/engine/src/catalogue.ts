@@ -51,6 +51,7 @@ export type CheckId =
   | 'paragraph-bullets'
   | 'background-colour'
   | 'reward-symbols'
+  | 'leftover-text'
   | 'media-alternatives'
   | 'text-pictures'
   | 'target-size'
@@ -329,6 +330,11 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
     description: 'Finds stars, trophies, medals, badges and similar symbols that may be used as rewards, and adds a comment suggesting gold coins instead. Nothing is changed.',
     reference: OTERMANS, behaviour: 'flag', defaultOn: true,
   },
+  {
+    id: 'leftover-text', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Leftover text',
+    description: 'Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed.',
+    reference: COGA, behaviour: 'flag', defaultOn: true,
+  },
 ];
 
 /** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -354,6 +360,7 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
   'paragraph-bullets': ['autistic', 'dyslexic', 'adhd'],
   'background-colour': ['autistic', 'dyslexic', 'adhd'],
   'reward-symbols': ['autistic', 'dyslexic', 'adhd'],
+  'leftover-text': ['adhd'],
 };
 
 /** Changes Automatic mode leaves off. */
