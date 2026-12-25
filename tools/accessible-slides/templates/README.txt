@@ -1,16 +1,29 @@
-EverySlide templates, version 1.0
+EverySlide templates, version 1.1
 
-Five slide templates by Christopher J. Parker for EverySlide
+Nine slide templates by Christopher J. Parker for EverySlide
 https://everyslide.co.uk/
 
 
 WHICH FILE TO OPEN
+
+For an occasion:
 
 EverySlide Teaching      Lectures, seminars and workshops
 EverySlide Meetings      Meetings that need a decision
 EverySlide Occasions     Birthdays, weddings, memorials and other days
 EverySlide Company       Results, plans and requests
 EverySlide Conference    Research talks and other short talks
+
+When one need comes first:
+
+EverySlide Colour Blind Friendly   A shape, pattern or name with every colour
+EverySlide Dyslexia Friendly       Short lines, larger text, one new word a slide
+EverySlide Autism Friendly         Exact words, exact times, "Now" and "Next"
+EverySlide ADHD Friendly           One task at a time, with its time and next step
+
+All nine are designed for mixed audiences. The last four put the needs of one
+group first. People in a group differ, so ask your audience what helps them.
+ADHD stands for attention deficit hyperactivity disorder.
 
 Each folder has a light file and a dark file. Start with the light one.
 
@@ -73,7 +86,8 @@ The full licence is in LICENSE.txt.
 COLOURS
 
 Each template uses one combination from "A Dictionary of Color Combinations" by
-Sanzo Wada: 151 (Teaching), 207 (Meetings), 84 (Occasions), 221 (Company) and
-268 (Conference). The screen colours come from an open dataset by
+Sanzo Wada: 151 (Teaching), 207 (Meetings), 84 (Occasions), 221 (Company),
+268 (Conference), 295 (Colour Blind Friendly), 50 (Dyslexia Friendly),
+139 (Autism Friendly) and 341 (ADHD Friendly). The screen colours come from an open dataset by
 Matt DesLauriers (MIT licence):
 https://github.com/mattdesl/dictionary-of-colour-combinations

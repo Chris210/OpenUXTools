@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Part of EverySlide (Open UX Tools). Copyright (C) 2026 Christopher J. Parker.
-# The five templates: their colours, layouts and starter slides.
+# The five templates for occasions, and the parts that all nine share.
 # Each uses one combination from Sanzo Wada's "A Dictionary of Color Combinations"
 # and nothing else. Hex values: github.com/mattdesl/dictionary-of-colour-combinations (MIT).
 from kit import LICENCE, SITE, block, col, one, ph, rule, wide
@@ -60,9 +60,9 @@ def credit_layout():
            'Provided as is, without warranties. The content of this presentation is the presenter’s own.'), number()])
 
 
-def credit(name):
+def credit(name, full=''):
     return dict(layout='Credit', title='Template credit and licence', text=[
-        f'**{name}** is a slide template by Christopher J. Parker for **EverySlide** ([everyslide.co.uk]({SITE})).',
+        f'**{name}** is a slide template {full}by Christopher J. Parker for **EverySlide** ([everyslide.co.uk]({SITE})).',
         f'© 2026 Christopher J. Parker. Use at work is also allowed. Licence:\n[Creative Commons Attribution-NonCommercial 4.0]({LICENCE})',
         'Changes to the template: [none, or say what changed]',
         'Provided as is, without warranties. The content of this presentation is the presenter’s own.'],

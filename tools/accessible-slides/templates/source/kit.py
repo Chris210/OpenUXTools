@@ -275,7 +275,7 @@ class Deck:
             self.link(slide, el, target)
         self.properties()
 
-    def add(self, layout, key=None, notes='', hidden=False, title=None, marker=None, **content):
+    def add(self, layout, key=None, notes='', hidden=False, title=None, marker=None, track=None, **content):
         lay = next(x for x in self.prs.slide_layouts if x.name == layout)
         slide = self.prs.slides.add_slide(lay)
         n = len(self.slides) + 1
@@ -306,6 +306,8 @@ class Deck:
                 tree.append(shape._element)
             if k in content:
                 self.fill(slide, shape, d, content[k])
+            if d['title'] and track:   # sits at the top of the page, so it comes next in the reading order
+                draw_group(slide, *track)
         if layout == 'EverySlide':   # these colours never swap, so the link needs the dark colour too
             slide._element.find(P + 'clrMapOvr').getparent().replace(slide._element.find(P + 'clrMapOvr'), parse_xml(FIXED_COLOURS))
         for i, el in enumerate(slide._element.iter(P + 'cNvPr'), 1):

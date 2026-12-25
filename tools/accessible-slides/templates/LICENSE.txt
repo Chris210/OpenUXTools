@@ -1,7 +1,7 @@
 EverySlide templates
 (c) 2026 Christopher J. Parker
 
-The five EverySlide templates are licensed under the Creative Commons
+The EverySlide templates are licensed under the Creative Commons
 Attribution-NonCommercial 4.0 International licence. Its full text follows the
 line below.
 

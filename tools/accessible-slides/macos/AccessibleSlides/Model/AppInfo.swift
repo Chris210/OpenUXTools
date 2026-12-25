@@ -30,7 +30,7 @@ enum AppInfo {
         NSWorkspace.shared.open(feedbackForm)
     }
 
-    /// The five slide templates (built in tools/accessible-slides/templates), as one zip file on
+    /// The slide templates (built in tools/accessible-slides/templates), as one zip file on
     /// the website. The web browser downloads it.
     static let slideTemplates = URL(string: "https://everyslide.co.uk/downloads/everyslide-templates.zip")!
 
