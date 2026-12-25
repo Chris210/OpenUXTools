@@ -145,7 +145,7 @@ export function checkFont(ctx: Context): void {
 // --- Larger text --------------------------------------------------------------
 
 export function checkTextSize(ctx: Context): void {
-  const min = ctx.settings.minimumPointSize * 100;
+  const min = ctx.minimumPoints * 100;
   for (const slide of ctx.slides()) {
     const sizeOf = ({ run, paragraph, shape }: { run: Element; paragraph: Element; shape: ShapeInfo }) =>
       runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
@@ -171,6 +171,7 @@ export function checkTextSize(ctx: Context): void {
     if (inTables.length) notes.push(`Table text is as small as ${Math.min(...inTables.map(sizeOf)) / 100} pt. It is not enlarged automatically because the table could grow off the slide; consider larger text or splitting the table.`);
     if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
     if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
+    if (ctx.pkg.scale > 1) notes.push(`These slides are ${Number(ctx.pkg.scale.toFixed(1))} times the standard size, so ${min / 100} pt here looks like ${ctx.settings.minimumPointSize} pt on a standard slide.`);
     if (ctx.report('larger-text', slide.number, {
       count: small.length + inTables.length + unmeasured.length + inFooters.length,
       severity: 'suggestion',
@@ -621,20 +622,30 @@ interface ContrastFailure {
   reachable: boolean;
 }
 
-/** Text on the slide below the contrast the chosen WCAG level needs, against what is really behind it (solid colours only). */
-export function contrastFailures(ctx: Context, slide: Slide): ContrastFailure[] {
+/**
+ * Text on the slide below the contrast the chosen WCAG level needs, against
+ * what is really behind it. Only solid colours can be measured: other text is
+ * added to `unmeasured`, when given, so that it is never passed in silence.
+ */
+export function contrastFailures(ctx: Context, slide: Slide, unmeasured: Element[] = []): ContrastFailure[] {
   const failures: ContrastFailure[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
     if (!runText(run).trim()) continue;
     const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
-    if (background.kind !== 'solid') continue;
+    if (background.kind !== 'solid') {
+      unmeasured.push(run);
+      continue;
+    }
     const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
     const own = hyperlinkColour(run, slide) ?? style.colour;
-    if (!own) continue;
+    if (!own) {
+      unmeasured.push(run);
+      continue;
+    }
     // See-through text looks like its colour blended with what is behind.
     const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
     const ratio = contrast(colour, background.rgb);
-    const needed = ctx.contrastNeeded(isLargeText(style));
+    const needed = ctx.contrastNeeded(isLargeText(style, ctx.pkg.scale));
     if (ratio >= needed) continue;
     const best = bestTextColour(background.rgb, needed);
     failures.push({ run, shape, body, background: background.rgb, ratio, needed, best, reachable: contrast(best, background.rgb) >= needed });
@@ -672,7 +683,18 @@ export function checkPanelColour(ctx: Context): void {
 }
 
 export function checkTextContrast(ctx: Context): void {
-  for (const slide of ctx.slides()) fixContrast(ctx, slide, contrastFailures(ctx, slide));
+  for (const slide of ctx.slides()) {
+    const unmeasured: Element[] = [];
+    fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
+    if (unmeasured.length) {
+      ctx.report('text-contrast', slide.number, {
+        count: unmeasured.length,
+        severity: 'review',
+        canFix: false,
+        detail: `Contrast not measured for ${plural(unmeasured.length, 'text run')}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? 'it is' : 'they are'} easy to read.`,
+      });
+    }
+  }
 }
 
 /**
@@ -1096,7 +1118,7 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
     for (const snap of matched) if (!kept.some((k) => k.snap === snap)) kept.push({ snap, kept: 'matched' });
     if (!kept.length) continue;
     flagged.push(slide.number);
-    const min = ctx.settings.minimumPointSize;
+    const min = ctx.minimumPoints;
     for (const { snap, kept: what } of kept) {
       const original = Number.isFinite(snap.smallest) ? ` (smallest ${snap.smallest} pt)` : '';
       const where = snap.shape.name ? `"${snap.shape.name}"` : 'this text box';

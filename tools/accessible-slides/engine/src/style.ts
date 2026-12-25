@@ -488,8 +488,9 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
   return { sizeHundredths: size, bold: bold ?? false, colour, alpha };
 }
 
-export function isLargeText(style: RunStyle): boolean {
-  const pt = (style.sizeHundredths ?? 1800) / 100;
+/** WCAG's large text, 18 pt or 14 pt bold, judged by how large it looks: `scale` is the size of the slides (Package.scale). */
+export function isLargeText(style: RunStyle, scale: number): boolean {
+  const pt = (style.sizeHundredths ?? 1800) / 100 / scale;
   return pt >= 18 || (style.bold && pt >= 14);
 }
 

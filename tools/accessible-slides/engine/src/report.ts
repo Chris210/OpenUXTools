@@ -173,7 +173,7 @@ ${off.some((c) => c.standard === 'wcag') ? `<p><strong>WCAG 2.2 ${level} needs e
 <ul>
 <li>Accessibility level: WCAG 2.2 ${level}.</li>
 <li>Font: ${escape(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
-<li>Minimum body text size: ${input.settings.minimumPointSize} pt (a default chosen for this tool, not a published threshold).</li>
+<li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
 <li>Language: the languages already set in the deck are kept.</li>

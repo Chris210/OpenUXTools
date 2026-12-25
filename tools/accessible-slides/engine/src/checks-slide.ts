@@ -97,13 +97,22 @@ export function chosenBackground(ctx: Context): RGB | null {
   return entry ? hexToRgb(entry.hex) : null;
 }
 
+/**
+ * Artwork may have an opaque matte. Its slide keeps the original backdrop,
+ * including for logos inherited from a layout or master, even when siblings share it.
+ */
+const holdsPicture = (slide: Slide): boolean =>
+  [slide.doc, slide.layout, slide.master].some((doc) => doc && desc(doc, NS.a, 'blip').length);
+
+/** True when a white slide has to stay white. The others then do too: a deck that switches between white and off-white is harder to follow. */
+const staysWhite = (ctx: Context): boolean =>
+  ctx.pkg.slides.some((s) => holdsPicture(s) && isWhite(slideBackground(s).fill));
+
 /** Groups slides by where their background is defined, so each part is changed once. */
 export function backgroundSources(ctx: Context) {
   const groups = new Map<string, { path: string; slides: Slide[]; fill: Fill; source: string }>();
   for (const slide of ctx.slides()) {
-    // Artwork may have an opaque matte. Keep its original backdrop, including
-    // logos inherited from a layout or master, even when siblings share it.
-    if ([slide.doc, slide.layout, slide.master].some(doc => doc && desc(doc, NS.a, 'blip').length)) continue;
+    if (holdsPicture(slide)) continue;
     const { fill, source } = slideBackground(slide);
     const partPath = source === 'slide' ? slide.path : source === 'layout' ? slide.layoutPath! : slide.masterPath ?? slide.path;
     const key = partPath;
@@ -134,7 +143,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
         // not be corrected afterwards, the slide keeps that background.
         const old = path(slide.doc.documentElement, NS.p, 'cSld', 'bg')?.cloneNode(true) as Element | undefined;
         const failing = contrastFailures(ctx, slide).length;
-        setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
+        setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') && !staysWhite(ctx) ? SOFT_BACKGROUND : [255, 255, 255]));
         if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failing) {
           const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld')!;
           remove(kid(cSld, NS.p, 'bg')!);
@@ -153,6 +162,17 @@ export function checkPlainBackgrounds(ctx: Context): void {
 export function checkSoftBackground(ctx: Context): void {
   // A background colour chosen in Settings wins, including white for autistic readers.
   if (chosenBackground(ctx)) return;
+  const white = ctx.pkg.slides.filter((s) => isWhite(slideBackground(s).fill));
+  if (staysWhite(ctx)) {
+    const held = white.filter(holdsPicture).length;
+    ctx.report('soft-background', 0, {
+      count: white.length,
+      severity: 'suggestion',
+      canFix: false,
+      detail: `Pure white background on ${slideNumbers(white)}, kept so that the deck has one background. ${held === 1 ? '1 of them holds a picture' : `${held} of them hold pictures`}, and a picture or logo with a white box around it would stand out on off-white.`,
+    });
+    return;
+  }
   for (const group of backgroundSources(ctx)) {
     if (!isWhite(group.fill)) continue;
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
@@ -813,13 +833,13 @@ export function checkSlideNumbers(ctx: Context): void {
     if (!tree) continue;
     const bg = slideBackground(slide).fill;
     const colour = bg.kind === 'solid' ? bestTextColour(bg.rgb, ctx.contrastNeeded(true)) : DARK_TEXT;
-    const inch = 914400;
+    const inch = 914400 * ctx.pkg.scale;
     const cx = Math.round(2.6 * inch);
     const cy = Math.round(0.5 * inch);
     const x = ctx.pkg.slideWidth - cx - Math.round(0.2 * inch);
     const y = ctx.pkg.slideHeight - cy - Math.round(0.1 * inch);
     const font = ctx.enabled('dyslexia-font') ? `<a:latin typeface="${escapeXml(ctx.settings.font)}"/>` : '';
-    const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="1800" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
+    const rPr = `<a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${Math.round(1800 * ctx.pkg.scale)}" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill>${font}</a:rPr>`;
     // Plain text, numbered as in the finished deck: a "Slides to review"
     // slide added at the start is meant to be deleted. (A slide-number field
     // would follow later edits, but viewers that ignore the deck's first

@@ -69,7 +69,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 | Check | Success criterion | What the app does |
 |---|---|---|
-| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text |
+| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text. Lists text whose contrast it cannot measure, such as text over a picture, for you to check |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
 | Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images. Also lists arrows and drawings with no description, and alt text that PowerPoint marks as AI-generated |
@@ -109,7 +109,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Group | Change | What the app does | Helps |
 | --- | --- | --- | --- |
 | Text and type | Dyslexia-friendly font | Atkinson Hyperlegible Next, Arial or Verdana; text already in one of these is left as it is | Dyslexic |
-| Text and type | Larger text | At least 24 pt (adjustable); text that would no longer fit keeps its size and gets a comment | Dyslexic |
+| Text and type | Larger text | At least 24 pt on a standard slide (adjustable; see [Large slides](#large-slides)); text that would no longer fit keeps its size and gets a comment | Dyslexic |
 | Text and type | Line spacing | 1.5 for body text | Dyslexic |
 | Text and type | Left-aligned text | Removes justified alignment so word spacing stays even | Dyslexic |
 | Text and type | Bold for emphasis | Bold instead of italics and underlining | Dyslexic |
@@ -118,7 +118,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Language | Paragraphs as bullet points | Turns a paragraph of three or more sentences into bullet points, one sentence each, only where the text box (grown downwards if needed) stays on the slide and touches no other object. Otherwise the paragraph stays and gets a comment. Wording is never changed | Autistic, dyslexic, ADHD |
 | Language | Figures of speech | Lists idioms such as “piece of cake” that may be read literally, with a plainer alternative, from a list of about 85 UK idioms kept in the app. Wording is never changed | Autistic |
 | Colour and backgrounds | Background colour (set in Settings) | Gives every slide the colour chosen in Settings before contrast is checked: Default (the deck’s own), Dyslexia (yellow), ADHD (blue) or Autism (white). See [Background colours](#background-colours) | Autistic, dyslexic, ADHD |
-| Colour and backgrounds | Soft background | Off-white instead of pure white slide backgrounds | Dyslexic |
+| Colour and backgrounds | Soft background | Off-white instead of pure white slide backgrounds, on every white slide or on none. If any white slide holds a picture, the deck stays white, because a picture or logo with a white box around it would stand out | Dyslexic |
 | Colour and backgrounds | Plain backgrounds behind text | Replaces picture, pattern and gradient slide backgrounds with a plain colour, for you to check | Autistic, dyslexic |
 | Colour and backgrounds | Plain fills instead of patterns | Replaces striped, dotted and checked fills with a plain colour that looks like the pattern from a distance | Autistic |
 | Colour and backgrounds | Calmer colours (off by default) | Softens large areas of very bright, saturated colour, keeping the hue, for you to check. Text contrast is checked again afterwards | Autistic |
@@ -151,6 +151,10 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 **Review issues** opens with one plain sentence: whether accessibility issues were found, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
+### Large slides
+
+A slide is shown at the size of the screen, whatever its own size, so 24 pt on a slide twice the standard height looks like 12 pt. PowerPoint's standard slide is 7.5 inches (19.05 cm) high. On taller landscape slides, the 24 pt minimum and the sizes that count as large text for contrast (18 pt, or 14 pt bold) are scaled up to match, and so are the slide numbers and slides the app adds. Scaling WCAG's sizes this way is our reading, not something WCAG states. Smaller slides and portrait pages keep the plain point sizes. A landscape poster is judged as if it were shown on a screen; turn Larger text off for one if you do not want its text enlarged.
+
 ## Shortcuts, Siri, Spotlight and Finder
 
 The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Because no one checks the copy before it is saved, suggested alt text and slide titles are never written into the file: each is left as a comment on its slide, for you to check and add yourself. Label-only image guesses are left out.
@@ -171,7 +175,7 @@ Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app'
 - Reward symbols are found by character (★ ⭐ 🌟 🏆 🥇 🥈 🥉 🏅 🎖 🎁 and similar), by star-shaped preset shapes, and by pictures whose name or alt text says trophy, medal, award, reward, prize, sticker or badge. A star or a gift box is not always a reward, so the comment asks you to decide.
 - The overview slide needs sections (Home > Section > Add Section in PowerPoint), Section Header slides, or template layouts named as section, divider or chapter slides. It is added at the very start of the deck, before the title slide.
 - Consistent layout only looks at slide titles. It moves a title back only when the template’s title box is about the same size and nothing else on the slide is in the way.
-- Colours are worked out from the slide, layout, master and theme, and from table cell fills. Where a colour cannot be worked out with confidence (for example text over a picture, or table cells coloured by a table style), the text is left alone rather than guessed.
+- Colours are worked out from the slide, layout, master and theme, and from table cell fills. Where a colour cannot be worked out with confidence (for example text over a picture, or table cells coloured by a table style), the text is left alone rather than guessed, and listed so that you can check it.
 - Small text in tables, groups and footers is reported but not enlarged, and table cells and grouped text keep their line spacing, so nothing is pushed off the slide.
 - Text typed in capitals is changed to sentence case and marked for review, because names and acronyms such as UK may become lower case. Capitals with no vowel, such as NHS or GDPR, are kept.
 - A line starting with a dash or asterisk is only treated as a typed bullet when the same text box has at least two such lines, so a quote's attribution (“– Name”) is left alone.
