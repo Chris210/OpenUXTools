@@ -36098,6 +36098,220 @@
         }
       }
     },
+    "Download Slide Templates" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تنزيل قوالب الشرائح"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baixar plantilles de diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stáhnout šablony snímků"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lawrlwytho Templedi Sleidiau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hent slideskabeloner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folienvorlagen laden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Λήψη προτύπων διαφανειών"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descargar plantillas de diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lataa diamalleja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Télécharger les modèles de diapositives"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הורדת תבניות שקופיות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड टेम्पलेट डाउनलोड करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preuzmi predloške slajdova"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diasablonok letöltése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unduh Templat Slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scarica i modelli di diapositive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドテンプレートをダウンロード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 템플릿 다운로드"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muat Turun Templat Slaid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Last ned lysbildemaler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Download diasjablonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pobierz szablony slajdów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baixar Modelos de Slides"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descarregar modelos de diapositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descarcă șabloane de diapozitive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Загрузить шаблоны слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stiahnuť šablóny snímok"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prenesi predloge diapozitivov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hämta bildmallar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ดาวน์โหลดเทมเพลตสไลด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slayt Şablonlarını İndir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Завантажити шаблони слайдів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tải về mẫu trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下载幻灯片模板"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下載投影片範本"
+          }
+        }
+      }
+    },
     "Drop a presentation here" : {
       "localizations" : {
         "ar" : {
@@ -73636,6 +73850,220 @@
         }
       }
     },
+    "Slide templates" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قوالب الشرائح"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plantilles de diapositives"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Šablony snímků"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Templedi sleidiau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slideskabeloner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folienvorlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Πρότυπα διαφανειών"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plantillas de diapositivas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diamallit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modèles de diapositives"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תבניות שקופיות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड टेम्पलेट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlošci slajdova"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diasablonok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Templat slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelli di diapositive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドテンプレート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 템플릿"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Templat slaid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lysbildemaler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diasjablonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szablony slajdów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelos de slides"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelos de diapositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șabloane de diapozitive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Шаблоны слайдов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Šablóny snímok"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predloge diapozitivov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bildmallar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เทมเพลตสไลด์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slayt şablonları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Шаблони слайдів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mẫu trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "幻灯片模板"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "投影片範本"
+          }
+        }
+      }
+    },
     "Slide titles confirmed" : {
       "localizations" : {
         "ar" : {
@@ -86069,6 +86497,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "工具"
+          }
+        }
+      }
+    },
+    "Tools › Download Slide Templates opens your web browser and downloads a zip file with the templates, as .pptx and .odp files. They are designed to WCAG 2.2 AAA, but the words and pictures you add can bring in new barriers. Check your finished presentation with EverySlide." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح الأدوات › تنزيل قوالب الشرائح متصفح الويب وينزّل ملف zip يضم قوالب بتنسيقي ‎.pptx و‎.odp. صُممت القوالب وفق WCAG 2.2 AAA، لكن ما تضيفه من كلمات وصور قد يسبب عوائق جديدة. افحص عرضك التقديمي النهائي باستخدام EverySlide."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eines › Baixar plantilles de diapositives obre el navegador web i baixa un fitxer zip amb les plantilles, en format .pptx i .odp. Estan dissenyades segons les WCAG 2.2 AAA, però les paraules i les imatges que hi afegiu poden crear barreres noves. Comproveu la presentació acabada amb EverySlide."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje › Stáhnout šablony snímků otevře webový prohlížeč a stáhne soubor zip se šablonami ve formátech .pptx a .odp. Jsou navrženy podle WCAG 2.2 AAA, ale slova a obrázky, které přidáte, mohou vytvořit nové bariéry. Hotovou prezentaci zkontrolujte v EverySlide."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Offer › Lawrlwytho Templedi Sleidiau yn agor eich porwr gwe ac yn lawrlwytho ffeil zip gyda’r templedi, fel ffeiliau .pptx ac .odp. Maen nhw wedi’u dylunio i WCAG 2.2 AAA, ond gall y geiriau a’r lluniau rydych chi’n eu hychwanegu greu rhwystrau newydd. Gwiriwch eich cyflwyniad gorffenedig gydag EverySlide."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Værktøjer › Hent slideskabeloner åbner din webbrowser og henter en zip-fil med skabelonerne som .pptx- og .odp-filer. De er designet efter WCAG 2.2 AAA, men de ord og billeder, du tilføjer, kan skabe nye barrierer. Tjek din færdige præsentation med EverySlide."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "„Werkzeuge“ › „Folienvorlagen laden“ öffnet den Webbrowser und lädt eine ZIP-Datei mit den Vorlagen als .pptx- und .odp-Dateien. Sie sind nach WCAG 2.2 AAA gestaltet, aber hinzugefügte Texte und Bilder können neue Barrieren schaffen. Prüfen Sie die fertige Präsentation mit EverySlide."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εντολή Εργαλεία › Λήψη προτύπων διαφανειών ανοίγει το πρόγραμμα περιήγησης ιστού και κατεβάζει ένα αρχείο zip με τα πρότυπα, σε μορφή .pptx και .odp. Έχουν σχεδιαστεί σύμφωνα με τις WCAG 2.2 AAA, αλλά οι λέξεις και οι εικόνες που προσθέτετε μπορεί να δημιουργήσουν νέα εμπόδια. Ελέγξτε την τελική παρουσίασή σας με το EverySlide."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Herramientas › Descargar plantillas de diapositivas abre el navegador web y descarga un archivo zip con las plantillas, en formato .pptx y .odp. Están diseñadas según las WCAG 2.2 AAA, pero las palabras y las imágenes que añada pueden crear barreras nuevas. Compruebe la presentación terminada con EverySlide."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Työkalut › Lataa diamalleja avaa verkkoselaimen ja lataa zip-tiedoston, jossa mallit ovat .pptx- ja .odp-tiedostoina. Ne on suunniteltu WCAG 2.2 AAA -tason mukaan, mutta lisäämäsi sanat ja kuvat voivat luoda uusia esteitä. Tarkista valmis esitys EverySlidella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outils › Télécharger les modèles de diapositives ouvre votre navigateur web et télécharge un fichier zip contenant les modèles, aux formats .pptx et .odp. Ils sont conçus selon les WCAG 2.2 AAA, mais les mots et les images que vous ajoutez peuvent créer de nouveaux obstacles. Vérifiez votre présentation terminée avec EverySlide."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כלים › הורדת תבניות שקופיות פותח את דפדפן האינטרנט ומוריד קובץ zip עם התבניות, כקובצי ‎.pptx ו‎.odp. הן עוצבו לפי WCAG 2.2 AAA, אך המילים והתמונות שמוסיפים עלולות ליצור מחסומים חדשים. יש לבדוק את המצגת המוגמרת עם EverySlide."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टूल › स्लाइड टेम्पलेट डाउनलोड करें आपका वेब ब्राउज़र खोलता है और टेम्पलेट वाली एक zip फ़ाइल डाउनलोड करता है, जो .pptx और .odp फ़ाइलों में हैं। इन्हें WCAG 2.2 AAA के अनुसार डिज़ाइन किया गया है, लेकिन आपके जोड़े गए शब्द और चित्र नई बाधाएँ ला सकते हैं। अपनी तैयार प्रस्तुति को EverySlide से जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alati › Preuzmi predloške slajdova otvara web-preglednik i preuzima zip datoteku s predlošcima, u formatima .pptx i .odp. Oblikovani su prema WCAG 2.2 AAA, ali riječi i slike koje dodate mogu stvoriti nove prepreke. Provjerite gotovu prezentaciju pomoću aplikacije EverySlide."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Eszközök › Diasablonok letöltése parancs megnyitja a webböngészőt, és letölt egy zip-fájlt a sablonokkal, .pptx és .odp formátumban. A sablonok a WCAG 2.2 AAA szerint készültek, de a hozzáadott szövegek és képek új akadályokat okozhatnak. Ellenőrizze a kész bemutatót az EverySlide alkalmazással."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat › Unduh Templat Slide membuka browser web Anda dan mengunduh file zip berisi templat, dalam format .pptx dan .odp. Templat ini dirancang menurut WCAG 2.2 AAA, tetapi kata dan gambar yang Anda tambahkan dapat menimbulkan hambatan baru. Periksa presentasi akhir Anda dengan EverySlide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strumenti › Scarica i modelli di diapositive apre il browser web e scarica un file zip con i modelli, in formato .pptx e .odp. Sono progettati secondo le WCAG 2.2 AAA, ma le parole e le immagini che aggiungi possono creare nuove barriere. Controlla la presentazione finita con EverySlide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「ツール」›「スライドテンプレートをダウンロード」を選ぶと、Webブラウザが開き、テンプレート（.pptxと.odp）が入ったzipファイルをダウンロードします。テンプレートはWCAG 2.2 AAAに沿ってデザインされていますが、追加した文章や画像が新たな障壁になることがあります。完成したプレゼンテーションをEverySlideで確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "도구 › 슬라이드 템플릿 다운로드를 선택하면 웹 브라우저가 열리고 템플릿이 .pptx 및 .odp 파일로 들어 있는 zip 파일을 다운로드합니다. 템플릿은 WCAG 2.2 AAA에 맞춰 디자인되었지만, 추가한 글과 그림 때문에 새로운 장벽이 생길 수 있습니다. 완성한 프레젠테이션을 EverySlide로 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alat › Muat Turun Templat Slaid membuka pelayar web anda dan memuat turun fail zip dengan templat, sebagai fail .pptx dan .odp. Templat ini direka mengikut WCAG 2.2 AAA, tetapi perkataan dan gambar yang anda tambah boleh menimbulkan halangan baharu. Semak pembentangan anda yang siap dengan EverySlide."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verktøy › Last ned lysbildemaler åpner nettleseren og laster ned en zip-fil med malene, som .pptx- og .odp-filer. De er utformet etter WCAG 2.2 AAA, men ordene og bildene du legger til, kan skape nye barrierer. Sjekk den ferdige presentasjonen med EverySlide."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hulpmiddelen › Download diasjablonen opent je webbrowser en downloadt een zipbestand met de sjablonen, als .pptx- en .odp-bestanden. Ze zijn ontworpen volgens WCAG 2.2 AAA, maar de woorden en afbeeldingen die je toevoegt, kunnen nieuwe drempels opwerpen. Controleer je voltooide presentatie met EverySlide."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Narzędzia › Pobierz szablony slajdów otwiera przeglądarkę i pobiera plik zip z szablonami w formatach .pptx i .odp. Zaprojektowano je zgodnie z WCAG 2.2 AAA, ale dodane słowa i obrazy mogą tworzyć nowe bariery. Sprawdź gotową prezentację w EverySlide."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas › Baixar Modelos de Slides abre o navegador e baixa um arquivo zip com os modelos, nos formatos .pptx e .odp. Eles foram projetados de acordo com as WCAG 2.2 AAA, mas as palavras e imagens que você adiciona podem criar novas barreiras. Verifique a apresentação pronta com o EverySlide."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferramentas › Descarregar modelos de diapositivos abre o navegador web e descarrega um ficheiro zip com os modelos, nos formatos .pptx e .odp. Foram concebidos de acordo com as WCAG 2.2 AAA, mas as palavras e imagens que adicionar podem criar novas barreiras. Verifique a apresentação concluída com o EverySlide."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instrumente › Descarcă șabloane de diapozitive deschide browserul web și descarcă un fișier zip cu șabloanele, în formatele .pptx și .odp. Sunt proiectate conform WCAG 2.2 AAA, dar cuvintele și imaginile pe care le adăugați pot crea bariere noi. Verificați prezentarea finală cu EverySlide."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Команда «Инструменты» › «Загрузить шаблоны слайдов» открывает веб-браузер и загружает ZIP-файл с шаблонами в форматах .pptx и .odp. Они разработаны с учётом WCAG 2.2 AAA, но добавленные вами слова и изображения могут создать новые барьеры. Проверьте готовую презентацию в EverySlide."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nástroje › Stiahnuť šablóny snímok otvorí webový prehliadač a stiahne súbor zip so šablónami vo formátoch .pptx a .odp. Sú navrhnuté podľa WCAG 2.2 AAA, ale slová a obrázky, ktoré pridáte, môžu vytvoriť nové bariéry. Hotovú prezentáciu skontrolujte v EverySlide."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orodja › Prenesi predloge diapozitivov odpre spletni brskalnik in prenese datoteko zip s predlogami v oblikah .pptx in .odp. Oblikovane so po WCAG 2.2 AAA, vendar lahko besede in slike, ki jih dodate, ustvarijo nove ovire. Končano predstavitev preverite z EverySlide."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verktyg › Hämta bildmallar öppnar webbläsaren och hämtar en zip-fil med mallarna, som .pptx- och .odp-filer. De är utformade enligt WCAG 2.2 AAA, men orden och bilderna du lägger till kan skapa nya hinder. Kontrollera din färdiga presentation med EverySlide."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เครื่องมือ › ดาวน์โหลดเทมเพลตสไลด์ จะเปิดเว็บเบราว์เซอร์และดาวน์โหลดไฟล์ zip ที่มีเทมเพลต เป็นไฟล์ .pptx และ .odp เทมเพลตออกแบบตาม WCAG 2.2 AAA แต่ข้อความและรูปภาพที่คุณเพิ่มอาจสร้างอุปสรรคใหม่ได้ ตรวจสอบงานนำเสนอที่เสร็จแล้วด้วย EverySlide"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Araçlar › Slayt Şablonlarını İndir, web tarayıcınızı açar ve .pptx ve .odp dosyaları olarak şablonları içeren bir zip dosyası indirir. Şablonlar WCAG 2.2 AAA’ya göre tasarlanmıştır, ancak eklediğiniz sözcükler ve resimler yeni engeller oluşturabilir. Tamamladığınız sunuyu EverySlide ile denetleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Команда «Інструменти» › «Завантажити шаблони слайдів» відкриває веббраузер і завантажує ZIP-файл із шаблонами у форматах .pptx і .odp. Вони розроблені з урахуванням WCAG 2.2 AAA, але додані вами слова й зображення можуть створити нові бар’єри. Перевірте готову презентацію в EverySlide."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Công cụ › Tải về mẫu trang chiếu mở trình duyệt web và tải về một tệp zip gồm các mẫu, ở định dạng .pptx và .odp. Các mẫu được thiết kế theo WCAG 2.2 AAA, nhưng từ ngữ và hình ảnh bạn thêm vào có thể tạo ra rào cản mới. Hãy kiểm tra bài thuyết trình hoàn chỉnh bằng EverySlide."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“工具”›“下载幻灯片模板”会打开网页浏览器，并下载一个包含模板的 zip 文件，格式为 .pptx 和 .odp。模板按照 WCAG 2.2 AAA 设计，但您添加的文字和图片可能带来新的障碍。请使用 EverySlide 检查完成的演示文稿。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「工具」›「下載投影片範本」會打開網頁瀏覽器，並下載一個包含範本的 zip 檔案，格式為 .pptx 和 .odp。範本依照 WCAG 2.2 AAA 設計，但您加入的文字和圖片可能帶來新的障礙。請使用 EverySlide 檢查完成的簡報。"
           }
         }
       }
