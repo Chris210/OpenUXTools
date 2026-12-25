@@ -3,6 +3,23 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.14</title>
+            <pubDate>Fri, 25 Dec 2026 12:53:23 +0000</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.14.zip" length="6412390" type="application/octet-stream" sparkle:edSignature="oR3ypYdO8mRmBpD+XfNC9EFoUKwjSfZmZ/Bk83ZDis9pB/MWV3cu/LNm5+QmJ2n4UXSg23zVgh5LeEDzbDMPBw==" />
+            <description sparkle:format="plain-text">You can now choose the WCAG level, A, AA or AAA, in Settings &gt; General. AA is the default. Checks above the level you choose are not shown. Reports name the level but never say that a deck meets it.
+
+New checks cover video and audio alternatives, pictures of text, button size, line length, abbreviations, reading level and leftover template text such as “Click to add text”. Text whose contrast cannot be measured, such as text over a picture, is now listed for you to check. Text on mid-tone panels now reaches 4.5:1 at AA.
+
+On slides larger than PowerPoint’s standard size, text size and contrast are judged by how large the text looks. Every white slide with text now gets the soft cream background.
+
+You can set the reading order of each slide, and save the report as CSV or PDF. In Review Each Change, the preview stays inside the window and each list shows only the slide you are previewing.
+
+Settings now opens with Automatic, then General.</description>
+        </item>
+        <item>
             <title>1.0.13</title>
             <pubDate>Thu, 24 Dec 2026 07:25:26 +0000</pubDate>
             <sparkle:version>14</sparkle:version>
