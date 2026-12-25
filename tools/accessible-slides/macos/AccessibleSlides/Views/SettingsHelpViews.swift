@@ -60,12 +60,16 @@ struct SettingsView: View {
 
     var body: some View {
         // Tabs in the order people are most likely to change them (Chris,
-        // 23 December 2026): what Automatic does, then how copies are saved,
-        // Apple Intelligence, saved profiles, and the app itself.
+        // 25 December 2026): what Automatic does, then the WCAG level and the
+        // app's text size, how copies are saved, Apple Intelligence, and
+        // saved profiles, which are made on Choose fixes.
         TabView(selection: $tab) {
             AutomaticSettingsPane()
                 .tabItem { Label("Automatic", systemImage: "wand.and.stars") }
                 .tag("automatic")
+            GeneralSettingsPane()
+                .tabItem { Label("General", systemImage: "gearshape") }
+                .tag("general")
             SavingSettingsPane()
                 .tabItem { Label("Saving", systemImage: "square.and.arrow.down") }
                 .tag("saving")
@@ -75,9 +79,6 @@ struct SettingsView: View {
             ProfilesSettingsPane()
                 .tabItem { Label("Profiles", systemImage: "slider.horizontal.3") }
                 .tag("profiles")
-            GeneralSettingsPane()
-                .tabItem { Label("General", systemImage: "gearshape") }
-                .tag("general")
         }
         // Every switch in Settings, saved profiles included, squashes when pressed.
         .toggleStyle(.squashSwitch())
