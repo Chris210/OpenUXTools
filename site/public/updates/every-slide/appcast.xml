@@ -3,6 +3,17 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.0.15</title>
+            <pubDate>Sat, 26 Dec 2026 07:24:41 +0000</pubDate>
+            <sparkle:version>16</sparkle:version>
+            <sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://chris210.github.io/OpenUXTools/updates/every-slide/EverySlide-1.0.15.zip" length="6431794" type="application/octet-stream" sparkle:edSignature="vhMFH4S4stE8rAru26Xl6CymnD13ThBYfWJ+ePkj+jR4GH5/sV6317wra8zh/oD0BXnZ6qDUn/EF/xBNynesBw==" />
+            <description sparkle:format="plain-text">Download nine free slide templates from Tools &gt; Download Slide Templates, including four designed for colour blindness, dyslexia, autism and ADHD. The templates are designed to WCAG 2.2 AAA. Help has a new topic about them.
+
+EverySlide now lists slides with no speaker notes, as good practice rather than a WCAG requirement. This check is on in Review Each Change and off in Automatic. It also lists groups of plain shapes that look like a diagram with no description.</description>
+        </item>
+        <item>
             <title>1.0.14</title>
             <pubDate>Fri, 25 Dec 2026 12:53:23 +0000</pubDate>
             <sparkle:version>15</sparkle:version>
