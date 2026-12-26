@@ -4,20 +4,20 @@ Evidence-informed resources for educators, designers and presentation authors, f
 
 ## Tools
 
-- [Best PowerPoint accessibility checkers for Mac: how to choose](choosing-an-accessibility-checker.md) — Compare EverySlide, PowerPoint's built-in checker, Grackle and manual review for different Mac presentation workflows.
-- [How to automatically fix PowerPoint accessibility issues on Mac](automatic-powerpoint-accessibility.md) — A safe workflow for supported automatic remediation, reviewing generated text and validating the exported deck.
-- [EverySlide vs Microsoft PowerPoint Accessibility Checker](everyslide-vs-powerpoint-checker.md) — Understand when to use PowerPoint’s own checker, when EverySlide complements it, and when to use both.
-- [Free and open-source presentation accessibility tools](free-open-source-accessibility-tools.md) — Choose free presentation accessibility software, local tools and manual testing resources without confusing free with open source.
-- [Check PowerPoint accessibility without uploading confidential slides](privacy-accessibility-checker.md) — How to assess sensitive presentation files locally on Mac, including EverySlide’s optional features and privacy boundaries.
-- [How to fix accessibility issues across an entire PowerPoint presentation](fix-entire-presentation.md) — A whole-deck review workflow for existing presentations, including prioritisation, consistency and export checks.
+- [Best PowerPoint accessibility checkers for Mac: how to choose](choosing-an-accessibility-checker.md) — Which PowerPoint accessibility checker should you use on a Mac? Compare EverySlide, PowerPoint’s own checker, Grackle Office and manual review.
+- [How to automatically fix PowerPoint accessibility issues on Mac](automatic-powerpoint-accessibility.md) — Fix the accessibility problems software can correct for you, check the ones it cannot, and keep your original PowerPoint file.
+- [EverySlide vs Microsoft PowerPoint Accessibility Checker](everyslide-vs-powerpoint-checker.md) — PowerPoint’s checker helps while you write. EverySlide improves a finished deck. See what each one does, and when to use both.
+- [Free and open-source presentation accessibility tools](free-open-source-accessibility-tools.md) — Find free tools for checking and fixing presentations, and learn why free and open source are not the same thing.
+- [Check PowerPoint accessibility without uploading confidential slides](privacy-accessibility-checker.md) — Check a confidential PowerPoint deck on your own Mac, without uploading it, and know which optional features go online.
+- [How to fix accessibility issues across an entire PowerPoint presentation](fix-entire-presentation.md) — Improve a whole PowerPoint deck in one working session: fix repeated problems first, then review the slides that need you.
 - [What automated presentation accessibility checkers can and cannot fix](automatic-checker-limitations.md) — Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.
-- [Presentation accessibility software for universities](university-accessibility-software.md) — A selection and pilot guide for learning technologists, teaching teams and university accessibility leads.
+- [Presentation accessibility software for universities](university-accessibility-software.md) — Choose and pilot presentation accessibility software for your university, with questions for teaching, IT and procurement.
 - [How to make PowerPoint presentations accessible](powerpoint-accessibility.md) — A practical starting guide for accessible PowerPoint presentations.
 - [How to make Keynote presentations accessible on Mac](keynote-accessibility.md) — Improve Keynote slides and verify accessibility after conversion.
 
 ## Visual design
 
-- [How to fix poor colour contrast in PowerPoint](powerpoint-colour-contrast.md) — Measure contrast, fix text and meaningful graphics, and verify slides with photographs and complex backgrounds.
+- [How to fix poor colour contrast in PowerPoint](powerpoint-colour-contrast.md) — Find pale or low-contrast text in PowerPoint, measure it, and fix it, including text over photographs.
 - [Best accessible fonts for PowerPoint presentations](accessible-presentation-fonts.md) — Choose legible presentation fonts, spacing and hierarchy, and avoid font substitution on other devices.
 - [Accessible PowerPoint colour palettes: five starting combinations](accessible-powerpoint-colours.md) — Use tested solid colour pairs, contrast references and non-colour cues to build your own accessible presentation theme.
 - [What font size makes a PowerPoint presentation accessible?](presentation-font-size.md) — Distinguish WCAG contrast thresholds from practical slide typography and room-size recommendations.
@@ -25,7 +25,7 @@ Evidence-informed resources for educators, designers and presentation authors, f
 
 ## Screen readers
 
-- [How to fix PowerPoint reading order](powerpoint-reading-order.md) — Check and correct the order that slide objects are exposed to assistive technologies.
+- [How to fix PowerPoint reading order](powerpoint-reading-order.md) — Check what a screen reader says first, second and third on a PowerPoint slide, and correct the order when it makes no sense.
 - [How to write effective alt text for PowerPoint images](alt-text-powerpoint.md) — Decide which images need descriptions, write contextual alternatives and review automated suggestions.
 - [How to add accessible slide titles in PowerPoint](powerpoint-slide-titles.md) — Give slides unique meaningful titles that help users navigate and understand the presentation.
 - [How to test PowerPoint slides with VoiceOver on Mac](voiceover-powerpoint.md) — A keyboard and screen-reader test protocol for presentation navigation, descriptions and the final delivered file.
@@ -33,7 +33,7 @@ Evidence-informed resources for educators, designers and presentation authors, f
 
 ## Neuroinclusive design
 
-- [How to make PowerPoint slides dyslexia-friendly](dyslexia-friendly-powerpoint.md) — Practical typography, text layout and background choices that can support dyslexic readers without prescribing one style.
+- [How to make PowerPoint slides dyslexia-friendly](dyslexia-friendly-powerpoint.md) — Make PowerPoint slides more comfortable for many dyslexic readers, with practical choices for type, spacing, layout and background.
 - [Designing ADHD-friendly PowerPoint presentations](adhd-friendly-presentations.md) — Help learners orient, focus and return to the task through structure, pace and reduced unnecessary distraction.
 - [Designing autism-inclusive PowerPoint presentations](autism-inclusive-presentations.md) — Use predictable layouts, concrete instructions and controllable sensory content while respecting individual preferences.
 - [How to reduce unnecessary cognitive load in presentation slides](cognitive-load-slides.md) — Use hierarchy, chunking and clear instructions without removing important evidence or disciplinary complexity.

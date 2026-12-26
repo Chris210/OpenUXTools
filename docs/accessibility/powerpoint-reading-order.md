@@ -1,10 +1,10 @@
 # How to fix PowerPoint reading order
 
-Check and correct the order that slide objects are exposed to assistive technologies.
+Check what a screen reader says first, second and third on a PowerPoint slide, and correct the order when it makes no sense.
 
 Open UX Tools · Updated 26 December 2026
 
-Reading order is the sequence in which a screen reader encounters content. It should convey the same intended meaning as the visual layout. Moving an object visually does not necessarily change that sequence.
+A screen reader does not see your layout. It reads the items on a slide in a stored order, which may start with a picture and end with the title. That stored list is the reading order. It should tell the same story as the slide you see. Moving an object on the slide does not always change it.
 
 ## Review and repair
 1. Open a working copy in PowerPoint. Run Review → Check Accessibility. Review any reading-order findings and use the reading-order or selection tools available in your version.

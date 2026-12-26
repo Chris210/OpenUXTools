@@ -1,6 +1,6 @@
 # How to make PowerPoint slides dyslexia-friendly
 
-Practical typography, text layout and background choices that can support dyslexic readers without prescribing one style.
+Make PowerPoint slides more comfortable for many dyslexic readers, with practical choices for type, spacing, layout and background.
 
 Open UX Tools · Published 21 December 2026
 

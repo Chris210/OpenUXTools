@@ -1,6 +1,6 @@
 # Dyslexia-friendly and neuroinclusive presentation design
 
-There is no single slide style that meets every person's needs. Make it easier to perceive, read and navigate information, while allowing people to use their own accommodations and preferences.
+No slide style suits everyone. Clear type, steady layouts and less movement may help some dyslexic, autistic and ADHD readers, while other people will want something different. Make information easier to see and follow, and let people adjust it to their own needs.
 
 ## Make text easier to read
 

@@ -1,6 +1,6 @@
 # Free and open-source presentation accessibility tools
 
-Choose free presentation accessibility software, local tools and manual testing resources without confusing free with open source.
+Find free tools for checking and fixing presentations, and learn why free and open source are not the same thing.
 
 Open UX Tools · Published 21 December 2026
 

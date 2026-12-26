@@ -1,6 +1,6 @@
 # How to fix poor colour contrast in PowerPoint
 
-Measure contrast, fix text and meaningful graphics, and verify slides with photographs and complex backgrounds.
+Find pale or low-contrast text in PowerPoint, measure it, and fix it, including text over photographs.
 
 Open UX Tools · Updated 26 December 2026
 

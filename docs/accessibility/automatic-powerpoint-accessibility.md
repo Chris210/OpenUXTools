@@ -1,10 +1,12 @@
 # How to automatically fix PowerPoint accessibility issues on Mac
 
-A safe workflow for supported automatic remediation, reviewing generated text and validating the exported deck.
+Fix the accessibility problems software can correct for you, check the ones it cannot, and keep your original PowerPoint file.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
-Some accessibility problems in PowerPoint can be corrected automatically, particularly when the change follows a predictable rule. Others require the author's knowledge of the content. EverySlide is a free local macOS tool that can apply supported fixes to PowerPoint presentations, while preserving the original file.
+Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules a program can apply. What a picture means, or whether a title makes sense, does not.
+
+EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. PowerPoint’s own checker is a good second opinion on the copy.
 
 ## Start with a copy and choose a mode
 1. Open a .pptx in EverySlide on macOS 14 or later. If the original is Keynote, converting it to PowerPoint may change some features; retain the original.
