@@ -876,6 +876,15 @@ struct ExportError: View {
     }
 }
 
+extension VerticalAlignment {
+    private enum CardTop: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[.top] }
+    }
+    /// Lines a card up with a card beside it that has a heading above, however
+    /// tall the heading is.
+    fileprivate static let cardTop = VerticalAlignment(CardTop.self)
+}
+
 struct ExportView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
@@ -887,7 +896,7 @@ struct ExportView: View {
             PageHeading(stepLabel: String(localized: "Step 4 of 4"), title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
 
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: OUX.space6) {
+                HStack(alignment: .cardTop, spacing: OUX.space6) {
                     options.frame(minWidth: 420, idealWidth: 420, maxWidth: .infinity)
                     summary.frame(width: 320)
                 }
@@ -928,6 +937,7 @@ struct ExportView: View {
                         formatRow(format)
                     }
                 }
+                .alignmentGuide(.cardTop) { $0[.top] }
                 if !OfficeConverter.isAvailable {
                     WrapRow(spacing: OUX.space2) {
                         Text(LibreOfficeLink.text(String(localized: "PDF and ODP need LibreOffice, which is free."))).ouxFont(.small).foregroundStyle(OUX.textMuted)
