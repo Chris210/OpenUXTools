@@ -378,7 +378,13 @@ In Review Each Change, **Who is this for?** is asked above the box where a deck 
 
 Author and developer: Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org/0000-0002-3435-1883)).
 
-Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH, with a final .0 left off (1.1, not 1.1.0). Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
+Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH, always with all three numbers (1.1.0, not 1.1). For the app this means:
+
+- **Patch** (1.1.0 to 1.1.1): fixes only.
+- **Minor** (1.1.0 to 1.2.0): new features, and everything people already use still works.
+- **Major** (1.1.0 to 2.0.0): people must relearn the app, or lose something they rely on.
+
+The build number (`CURRENT_PROJECT_VERSION`) is separate: a whole number that goes up by one with every release, which Sparkle uses to find updates. Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
 
 ## Licence
 
