@@ -1018,7 +1018,7 @@ private struct ReportWebView: NSViewRepresentable {
     /// The report's links (its sources) open in the web browser. In the sheet
     /// they would replace the report, with no way back.
     final class Coordinator: NSObject, WKNavigationDelegate {
-        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
             guard action.navigationType == .linkActivated, let url = action.request.url, ["http", "https"].contains(url.scheme) else {
                 return decisionHandler(.allow)
             }
