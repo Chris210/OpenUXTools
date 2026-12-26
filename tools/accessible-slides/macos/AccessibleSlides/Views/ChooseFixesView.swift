@@ -78,7 +78,7 @@ struct ChooseFixesView: View {
         let slides = Dictionary(grouping: model.analysis?.items ?? [], by: \.checkId).mapValues { $0.map(\.slide) }
         // Rows with a choice of their own stay in the main list, so none
         // moves away while its limit is being changed.
-        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || Self.adjustable.contains(check.id) }
+        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || (check.standard == .neurodivergent && Self.adjustable.contains(check.id)) }
         let rest = catalogue.checks.filter { $0.standard == tab && !isNeeded($0) && $0.matches(query) }
         let restIsOpen = showsRest || !query.isEmpty
         return VStack(alignment: .leading, spacing: OUX.space6) {
