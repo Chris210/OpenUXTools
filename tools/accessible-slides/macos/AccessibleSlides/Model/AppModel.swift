@@ -193,7 +193,7 @@ final class AppModel {
     var settings: EngineSettings = .defaults {
         didSet {
             saveSettings()
-            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() }
+            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() } else if settings != oldValue { refreshFindings() }
         }
     }
     var excluded: Set<String> = []
@@ -1010,6 +1010,25 @@ final class AppModel {
         } catch {
             guard generation == fileGeneration else { return }
             abandonFile(error.localizedDescription)
+        }
+    }
+
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
+
+    /// Checks the deck again after a limit changes on Choose Fixes, so the
+    /// slides listed beside each fix match it. Quiet: the step, titles, alt
+    /// text and the page all stay as they are.
+    private func refreshFindings() {
+        refreshTask?.cancel()
+        guard mode == .pro, analysis != nil, let fileData else { return }
+        let generation = fileGeneration
+        refreshTask = Task {
+            // Several clicks on a stepper make one check.
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled, generation == fileGeneration,
+                  let result = try? await Engine.shared.analyse(fileData, options: options, progress: nil),
+                  !Task.isCancelled, generation == fileGeneration else { return }
+            analysis = result
         }
     }
 

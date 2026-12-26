@@ -69,13 +69,16 @@ struct ChooseFixesView: View {
         }
     }
 
+    /// Fixes with a menu, colour or number to choose (see `SettingRow.extraControl`).
+    private static let adjustable: Set = ["dyslexia-font", "larger-text", "busy-slides", "soft-background", "long-sentences", "reading-level"]
+
     /// The fixes that this deck needs come first. The rest are one click
     /// away, or shown at once while searching.
     private func settingsList(catalogue: Catalogue) -> some View {
         let slides = Dictionary(grouping: model.analysis?.items ?? [], by: \.checkId).mapValues { $0.map(\.slide) }
-        // The background colour is a choice, not something found, so its row
-        // is always in the main list.
-        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || check.id == "soft-background" }
+        // Rows with a choice of their own stay in the main list, so none
+        // moves away while its limit is being changed.
+        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || Self.adjustable.contains(check.id) }
         let rest = catalogue.checks.filter { $0.standard == tab && !isNeeded($0) && $0.matches(query) }
         let restIsOpen = showsRest || !query.isEmpty
         return VStack(alignment: .leading, spacing: OUX.space6) {
