@@ -197,7 +197,7 @@ struct PreviewSlides: View {
                     SlideNavigator()
                 }
             }
-            HStack(spacing: OUX.space4) {
+            HStack(alignment: .cardTop, spacing: OUX.space4) {
                 pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
                 pane(title: String(localized: "After"), subtitle: isStep ? String(localized: "With your chosen fixes") : String(localized: "Your accessible copy"), url: model.afterSlideURL, isAfter: true)
             }
@@ -258,9 +258,6 @@ struct PreviewSlides: View {
                 Text(title).ouxFont(.bodyLarge, weight: .bold)
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
-            if isAfter, model.previewParts > 1 {
-                SplitSlideParts()
-            }
             // Skeleton handoff: a placeholder slide until the first copy of
             // the slide is ready, then the slide fades in over it. If making
             // the copy failed, the error shows instead and the box is empty.
@@ -293,21 +290,22 @@ struct PreviewSlides: View {
             .accessibilityLabel(url == nil
                 ? (model.errorMessage ?? String(localized: "Preparing the preview…"))
                 : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
+            .alignmentGuide(.cardTop) { $0[.top] }
+            // Under the slide, so Before and After stay level.
+            if isAfter, model.previewParts > 1 {
+                SplitSlideParts()
+            }
         }
     }
 }
 
-/// Shown above the After preview when the slide's text was moved onto new
+/// Shown below the After preview when the slide's text was moved onto new
 /// slides in the copy, so every slide it became can be checked.
 private struct SplitSlideParts: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Text("Split into \(model.previewParts) slides so the text stays on the slide")
-                .ouxFont(.small)
-                .foregroundStyle(OUX.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
             PillPicker(
                 label: String(localized: "Part"),
                 selection: Binding(
@@ -316,6 +314,10 @@ private struct SplitSlideParts: View {
                 ),
                 options: (1...model.previewParts).map { .init(value: $0, title: String(localized: "Part \($0)")) }
             )
+            Text("Split into \(model.previewParts) slides so the text stays on the slide")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -880,8 +882,8 @@ extension VerticalAlignment {
     private enum CardTop: AlignmentID {
         static func defaultValue(in context: ViewDimensions) -> CGFloat { context[.top] }
     }
-    /// Lines a card up with a card beside it that has a heading above, however
-    /// tall the heading is.
+    /// Lines up cards, or slides, that sit side by side with headings above
+    /// them, however tall each heading is.
     fileprivate static let cardTop = VerticalAlignment(CardTop.self)
 }
 
