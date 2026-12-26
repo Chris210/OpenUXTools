@@ -35,11 +35,11 @@ struct RootView: View {
                     // step's heading, takes its own space and pushes the page
                     // down while the deck converts, then folds away.
                     if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
-                        ConversionProgress(title: model.step < .preview ? String(localized: "Checking your slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
+                        ConversionProgress(title: model.step < .preview ? String(localized: "Checking slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
                             .transition(.opacity.combined(with: .move(edge: .top)))
-                    } else if model.mode == .pro, let progress = model.altTextProgress {
-                        // Said in the same place as the conversion, so a
-                        // greyed-out Preview or Export always has a reason.
+                    } else if model.mode == .pro, model.step != .preview, let progress = model.altTextProgress {
+                        // Said in the same place as the conversion. Preview
+                        // has it in the note above its lists instead.
                         SuggestionProgress(title: String(localized: "Writing alt text"), done: progress.done, total: progress.total)
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     } else if model.mode == .pro, let progress = model.titleProgress {
@@ -77,7 +77,7 @@ struct RootView: View {
                 .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                 // So does every slide in Preview, as the lists are its own.
-                .onChange(of: model.previewSlide) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.previewSlide) { if model.mode == .pro { proxy.scrollTo(Self.top, anchor: .top) } }
                 .pinnedStepActions()
                 .pinnedPreviewSlides()
             }
@@ -426,7 +426,7 @@ struct SuggestionProgress: View {
             ProgressView(value: Double(done), total: Double(max(total, 1)))
                 .progressViewStyle(.linear)
                 .animation(OUXMotion.glide, value: done)
-            Text("The preview opens when the suggestions are ready.")
+            Text("You do not have to wait. Each suggestion is added when it is ready.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }

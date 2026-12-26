@@ -68,3 +68,10 @@ let reading = catalogue.check("reading-level")!
 stored[reading.id] = !BuiltInProfile.accessibleOnly.isOn(reading)
 check(switches(switches(stored).withReadingLevelFromProfile()).choice(saved: []) == .builtIn(.accessibleOnly), "the reading level switch follows the profile in use")
 check(switches([:]).withReadingLevelFromProfile().isEmpty, "and is left alone when nothing is saved")
+
+// "Who is this for?": both modes share one answer, stored as a preset's id.
+for preset in catalogue.presets {
+    check(ProfileChoice(presetID: preset.id).presetID == preset.id, "\(preset.id) is the same answer in both modes")
+}
+check(ProfileChoice(presetID: Preset.recommended) == .builtIn(.both), "Anyone makes every accessibility change in Review Each Change")
+check(ProfileChoice.custom.presetID == nil && ProfileChoice.saved(UUID()).presetID == nil, "a person's own profile is not shared with Automatic")

@@ -2,7 +2,6 @@
 // Step 2: turn each change on or off.
 
 import { announce } from '@openuxtools/common';
-import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import { app, changed, go, step } from '../app.ts';
 import type { View } from '../app.ts';
@@ -10,8 +9,9 @@ import { ask } from '../engine.ts';
 import { button, h, icon, notice } from '../dom.ts';
 import type { IconName } from '../icons.ts';
 import { heading } from '../frame.ts';
-import { changeCounts, changedSwitches, checksIn, choosePreset, count, helpsWords, rows } from '../model.ts';
+import { changeCounts, changedSwitches, checksIn, choosePreset, clear, count, helpsWords, rows } from '../model.ts';
 import type { Row } from '../model.ts';
+import { audienceQuestion, presetName } from './audience.ts';
 
 const BADGES = {
   auto: ['wand', 'Fixes automatically'],
@@ -33,60 +33,41 @@ export function fixesView(): View {
   const update = () => {
     const { found, on } = changeCounts(deck);
     total.textContent = `${count(found, 'change')} found, ${on} on`;
-    presets.update();
+    audience.update();
   };
   const draw = () => {
+    // A new answer draws the list again, with the full list left as it was.
+    const open = TABS.filter(({ standard }) => list.querySelector<HTMLDetailsElement>(`#all-${standard}`)?.open);
     list.replaceChildren(...findings(update));
+    for (const { standard } of open) list.querySelector<HTMLDetailsElement>(`#all-${standard}`)?.setAttribute('open', '');
     update();
   };
-  const presets = presetCard(draw);
+  const audience = audienceCard(draw);
   draw();
 
   return {
     title: 'Choose fixes',
     step: 2,
     content: [
-      heading('Step 2 of 4', 'Choose fixes', 'Pick a preset, then turn any change on or off. Nothing changes until you make your copy.'),
-      presets.card,
+      heading('Step 2 of 4', 'Choose fixes', 'Turn any change on or off. Nothing changes until you make your copy.'),
+      audience.card,
       list,
     ],
     actions: [total, button('primary', 'Continue', () => go(step('fixes', 1)), undefined, 'arrow')],
   };
 }
 
-// --- Presets --------------------------------------------------------------------
+// --- Who it is for ----------------------------------------------------------------
 
-const presetName = ({ need, audience }: Preset) => (audience ? `${need}: ${audience}` : need);
-
-/** The menus of presets and what the chosen one does. `draw` shows the list of changes again. */
-function presetCard(draw: () => void): { card: HTMLElement; update: () => void } {
+/** One line with the answer, which opens to change it. `draw` shows the list of changes again. */
+function audienceCard(draw: () => void): { card: HTMLElement; update: () => void } {
   const deck = app.deck!;
-  const about = h('div', { id: 'preset-about', class: 'preset__about' });
+  const now = h('span', { class: 'strong' });
   const edits = h('p', { class: 'small strong' });
-  const edited = h('div', { class: 'preset__edited' }, edits, button('quiet', 'Reset to Preset', () => {
-    select.focus(); // before this button goes
+  const edited = h('div', { class: 'preset__edited' }, edits, button('quiet', 'Reset These Changes', () => {
+    card.querySelector('select')!.focus(); // before this button goes
     void choose(deck.preset);
   }));
-  const needs = [...new Set(PRESETS.map((p) => p.need))];
-  const select = h('select', { id: 'preset', class: 'field', 'aria-describedby': 'preset-about', onchange: () => {
-    // Remembered across needs that have no audience, such as Low vision.
-    void choose(presetFor(select.value, audience.value));
-  } }, ...needs.map((need) => h('option', {}, need)));
-  const audience = h('select', { id: 'audience', class: 'field', 'aria-describedby': 'preset-about', onchange: () => {
-    void choose(presetFor(deck.preset.need, audience.value));
-  } }, ...[...new Set(PRESETS.map((p) => p.audience).filter(Boolean))].map((name) => h('option', {}, name)));
-  const audienceField = h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'audience' }, 'Audience'), audience);
-  audience.value = deck.preset.audience || PRESETS.find((p) => p.audience && p.first)!.audience;
-
-  const update = () => {
-    const { need, description, note } = deck.preset;
-    select.value = need;
-    audienceField.hidden = !deck.preset.audience;
-    about.replaceChildren(h('p', {}, description), ...(note ? [h('p', {}, note)] : []));
-    const switches = changedSwitches(deck);
-    edited.hidden = !switches;
-    edits.textContent = `You have changed ${count(switches, 'switch', 'switches')}.`;
-  };
 
   const choose = async (preset: Preset) => {
     choosePreset(deck, preset);
@@ -103,13 +84,18 @@ function presetCard(draw: () => void): { card: HTMLElement; update: () => void }
     announce(`${presetName(preset)}. ${count(found, 'change')} found, ${on} on.`);
   };
 
-  return {
-    update,
-    card: h('section', { class: 'card preset', 'aria-label': 'Preset' },
-      h('div', { class: 'preset__menus' }, h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'preset' }, 'Preset'), select), audienceField),
-      about, edited,
-      h('p', { class: 'small muted' }, 'A preset is a starting point. What helps differs from person to person, so ask your audience where you can.')),
+  const question = audienceQuestion(deck.preset, (preset) => void choose(preset));
+  const card = h('details', { class: 'card asks' },
+    h('summary', { class: 'asks__line' }, h('span', {}, 'For: ', now), h('span', { class: 'asks__change' }, 'Change')),
+    h('div', { class: 'preset' }, question.content, edited));
+  const update = () => {
+    now.textContent = presetName(deck.preset);
+    question.show(deck.preset);
+    const switches = changedSwitches(deck);
+    edited.hidden = !switches;
+    edits.textContent = `You have changed ${count(switches, 'switch', 'switches')}.`;
   };
+  return { card, update };
 }
 
 // --- What was found ---------------------------------------------------------------
@@ -142,8 +128,12 @@ function findings(update: () => void): HTMLElement[] {
   const made = checksIn('wcag').length;
   const panels = TABS.map(({ standard }, index) => {
     const found = index ? rows(deck, standard) : wcag;
+    const rest = clear(deck, standard);
     return h('div', { role: 'tabpanel', id: `panel-${standard}`, 'aria-labelledby': `tab-${standard}`, class: 'handoff' },
-      found.length ? h('ul', { class: 'card fixes' }, ...found.map(row)) : h('p', { class: 'card' }, 'Nothing was found here.'));
+      found.length ? h('ul', { class: 'card fixes' }, ...found.map(row)) : h('p', { class: 'card' }, 'Nothing was found here.'),
+      rest.length > 0 && h('details', { class: 'card all', id: `all-${standard}` },
+        h('summary', { class: 'strong' }, `Show all changes (${rest.length} more)`),
+        h('ul', { class: 'fixes' }, ...rest.map((check) => row({ check, where: 'Found nothing in this deck.' })))));
   });
   const glider = h('span', { class: 'tabs__pill', 'aria-hidden': 'true' });
   const tabs = TABS.map(({ standard, name }, index) =>
@@ -166,7 +156,6 @@ function findings(update: () => void): HTMLElement[] {
 
   const card = (mark: IconName, kind: string, n: number, words: string) =>
     h('li', { class: 'card total' }, icon(mark, kind), h('span', { class: 'h2' }, String(n)), h('span', {}, words));
-  const clear = made - wcag.length;
 
   return [
     h('ul', { class: 'totals' },
@@ -174,7 +163,7 @@ function findings(update: () => void): HTMLElement[] {
       card('eye', 'warning', summary.wcagReview, summary.wcagReview === 1 ? 'possible issue' : 'possible issues'),
       card('bulb', 'accent', rows(deck, 'neurodivergent').length, 'suggestions for easier reading')),
     h('div', { class: 'stack' }, tabList, ...panels),
-    notice('info', `${count(made, 'check')} made. ${clear} found nothing to fix.`,
+    notice('info', `${count(made, 'check')} made. ${made - wcag.length} found nothing to fix.`,
       'Pictures of text were not checked, because this page can’t read words inside pictures. Look for these yourself.'),
   ];
 }

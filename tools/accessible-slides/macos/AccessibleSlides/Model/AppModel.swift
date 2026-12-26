@@ -213,18 +213,17 @@ final class AppModel {
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
     /// Title suggestions for Review Each Change (read from a PDF, or written
-    /// by Apple Intelligence), in the background like `altTextTask`. Making
-    /// the copy waits for them too, so a title never reaches the saved file
-    /// without having been in the preview.
+    /// by Apple Intelligence), in the background like `altTextTask`.
     private var titleTask: Task<Void, Never>?
     /// How many slide titles have been looked at so far while `titleTask`
     /// runs; nil otherwise.
     var titleProgress: (done: Int, total: Int)?
     /// Alt text suggestions for Review Each Change, written in the background
-    /// so Choose Fixes can be used meanwhile. Making the copy waits for them
-    /// (see `finishSuggestions`), so the preview always has them and
-    /// the saved file matches the preview.
+    /// so Choose fixes and Preview can be used meanwhile. The copy is made
+    /// again when the last one is written, and exporting waits for them (see
+    /// `finishSuggestions`), so the saved file still matches the preview.
     private var altTextTask: Task<Void, Never>?
+    var isWritingSuggestions: Bool { altTextTask != nil || titleTask != nil }
     /// How many of the images that need alt text have a suggestion so far,
     /// while `altTextTask` runs; nil otherwise. The first run after a macOS
     /// update can take a minute while the Mac prepares text recognition, so
@@ -363,23 +362,23 @@ final class AppModel {
     /// Which profile the switches match now.
     var profileChoice: ProfileChoice { switches?.choice(saved: savedProfiles) ?? .builtIn(.both) }
 
-    /// The preset chosen in Review Each Change, if any.
-    var reviewPreset: Preset? {
-        guard case .preset(let id) = profileChoice else { return nil }
-        return catalogue?.presets.first { $0.id == id }
-    }
-
+    /// The answer to "Who is this for?" in Review Each Change, in words.
     var profileLabel: String {
-        switch profileChoice {
-        case .builtIn(let builtIn): builtIn.label
-        case .preset: reviewPreset.map { [$0.need, $0.audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ") } ?? ""
+        if let id = profileChoice.presetID, let preset = catalogue?.presets.first(where: { $0.id == id }) {
+            return [preset.need, preset.audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ")
+        }
+        return switch profileChoice {
+        case .builtIn, .preset: String(localized: "Neurodivergent only")
         case .saved(let id): savedProfiles.first { $0.id == id }?.name ?? String(localized: "Custom")
         case .custom: String(localized: "Custom")
         }
     }
 
+    /// Sets the switches. An answer to "Who is this for?" is shared with
+    /// Automatic and Shortcuts; a saved profile is for Review Each Change only.
     func choose(_ choice: ProfileChoice) {
         guard let catalogue else { return }
+        if let id = choice.presetID { UserDefaults.standard.set(id, forKey: AutomaticChoices.presetKey) }
         var values: [String: Bool] = [:]
         var limits: Preset.Limits?
         switch choice {
@@ -399,7 +398,7 @@ final class AppModel {
             for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
         }
         setProfile(values, settings: ownSettings, limits: limits)
-        announce(String(localized: "Fix profile: \(profileLabel)"))
+        announce(String(localized: "For: \(profileLabel)"))
     }
 
     /// Sets the switches and the settings together.
@@ -907,6 +906,7 @@ final class AppModel {
             guard generation == fileGeneration else { return }
             titleProgress = nil
             titleTask = nil
+            addSuggestionsToPreview()
         }
         titleTask = titles
         // Plain-English suggestions are only shown, never applied, so the
@@ -1007,6 +1007,7 @@ final class AppModel {
             guard generation == fileGeneration else { return }
             altTextProgress = nil
             altTextTask = nil
+            addSuggestionsToPreview()
         }
     }
 
@@ -1016,12 +1017,29 @@ final class AppModel {
         altTextProgress = nil
     }
 
+    /// Makes the copy in Preview again, once, with everything written since.
+    private func addSuggestionsToPreview() {
+        if !isWritingSuggestions, step >= .preview { buildPreviewSoon() }
+    }
+
+    /// True while an export waits for the last suggestions. The person can
+    /// stop waiting, which stops the export too.
+    private(set) var isWaitingToExport = false
+    func stopWaitingToExport() { isWaitingToExport = false }
+
     /// Waits for alt text and title suggestions still being written, so a
-    /// copy is never made without them and then made again, differently, on
-    /// export.
-    private func finishSuggestions() async {
-        await altTextTask?.value
-        await titleTask?.value
+    /// copy is never saved without them. False if the person stopped it or
+    /// opened another file.
+    private func finishSuggestions() async -> Bool {
+        guard isWritingSuggestions else { return true }
+        let generation = fileGeneration
+        isWaitingToExport = true
+        defer { isWaitingToExport = false }
+        announce(String(localized: "Suggestions are still being written. Your copy is saved when they are done."))
+        while isWritingSuggestions, isWaitingToExport, generation == fileGeneration {
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        return isWaitingToExport && generation == fileGeneration
     }
 
     /// Loads thumbnails and, when asked, writes unreviewed alt text suggestions.
@@ -1120,9 +1138,6 @@ final class AppModel {
         previewRequest += 1
         let request = previewRequest
         let generation = fileGeneration
-        await finishSuggestions()
-        guard request == previewRequest, generation == fileGeneration else { return false }
-        // Taken after the suggestions, which are part of the choices.
         let fingerprint = buildFingerprint
         do {
             let options = options, name = pptxName, source = convertedFromPDF ? "pdf" : nil, progress = progressHandler()
@@ -1291,7 +1306,7 @@ final class AppModel {
         let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
         // Reuses the preview's copy when nothing has changed since it was made.
-        guard await ensurePreview(), generation == fileGeneration,
+        guard await finishSuggestions(), await ensurePreview(), generation == fileGeneration,
               let preview else { return }
         let data = preview.fileData
         do {
@@ -1452,6 +1467,9 @@ final class AppModel {
                 return
             }
             exportFormat = ExportFormat.automatic(for: fileURL)
+            // The ready screen opens on the slide with the most to see.
+            await showSlide(preview?.mostChangedSlide ?? 1, announcing: false)
+            guard generation == fileGeneration else { return }
             automaticStage = .ready
             announce(copyHeading)
         } catch {
@@ -1499,6 +1517,8 @@ final class AppModel {
             step = .importFile
             furthestStep = .importFile
             preview = nil
+            previewSlide = 1
+            previewPart = 1
             askedAbout = []
             exportFormat = defaultExportFormat.orPowerPointIfUnavailable
             Task { await analyse() }

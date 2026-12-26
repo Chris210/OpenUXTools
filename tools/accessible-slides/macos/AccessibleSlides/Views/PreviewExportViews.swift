@@ -170,13 +170,15 @@ private struct PinnedPreviewSlides: ViewModifier {
 
 /// The step's heading, the slide navigator and the two slides. Before and
 /// After always sit side by side (Chris, 2026-12-17: no Before / After / Side
-/// by Side switch in step 3).
-private struct PreviewSlides: View {
+/// by Side switch in step 3). Automatic shows them once its copy is made.
+struct PreviewSlides: View {
     @Environment(AppModel.self) private var model
     @Environment(\.layoutDirection) private var layoutDirection
     /// On a very wide window each slide stops at this height, narrowing to
     /// keep the slide's shape.
     var maxSlideHeight: CGFloat = 720
+    /// Automatic has no steps, so there the slides have a heading of their own.
+    var isStep = true
     /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
     /// so each preview box is exactly the height of its slide.
     @State private var slideAspect: CGFloat = 16.0 / 9.0
@@ -197,7 +199,7 @@ private struct PreviewSlides: View {
             }
             HStack(spacing: OUX.space4) {
                 pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
-                pane(title: String(localized: "After"), subtitle: String(localized: "With your chosen fixes"), url: model.afterSlideURL, isAfter: true)
+                pane(title: String(localized: "After"), subtitle: isStep ? String(localized: "With your chosen fixes") : String(localized: "Your accessible copy"), url: model.afterSlideURL, isAfter: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             // Two-finger swipe left or right on the trackpad changes slide,
@@ -213,8 +215,12 @@ private struct PreviewSlides: View {
         .task(id: model.beforeSlideURL) { await measureSlide() }
     }
 
-    private var heading: some View {
-        PageHeading(stepLabel: String(localized: "Step 3 of 4"), title: String(localized: "Preview changes"))
+    @ViewBuilder private var heading: some View {
+        if isStep {
+            PageHeading(stepLabel: String(localized: "Step 3 of 4"), title: String(localized: "Preview changes"))
+        } else {
+            GroupHeading(title: String(localized: "Before and after"))
+        }
     }
 
     private func swipe(_ step: Int) {
@@ -479,7 +485,7 @@ private extension AppModel {
 
 /// Says that the copy is longer than the deck, with a way to each slide whose
 /// text goes on to a new one.
-private struct GrowthNote: View {
+struct GrowthNote: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -508,12 +514,18 @@ private struct UncheckedNote: View {
 
     var body: some View {
         let review = model.review
-        let missing = review.missingAltText, suggested = review.suggestions
-        if missing + suggested > 0 {
+        // An image whose description is still being written is not missing one yet.
+        let writing = model.altTextProgress
+        let missing = writing == nil ? review.missingAltText : 0, suggested = review.suggestions
+        if missing + suggested > 0 || writing != nil {
             TextWithControls(scale: scale, centred: true) {
                 HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                     Image(systemName: "eye").foregroundStyle(OUX.warning).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 0) {
+                        if let writing {
+                            Text("Descriptions written so far: \(writing.done) of \(writing.total). You can start checking.")
+                                .monospacedDigit()
+                        }
                         if missing > 0 { Text("Images with no alt text: \(missing).") }
                         if suggested > 0 { Text("Suggested alt text and titles not yet checked: \(suggested).") }
                         if review.otherCount > 0 { Text("Other items to check: \(review.otherCount).") }
@@ -867,6 +879,7 @@ struct ExportError: View {
 struct ExportView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
+    @Environment(\.ouxTextScale) private var scale
     @State private var showingReport = false
 
     var body: some View {
@@ -883,6 +896,14 @@ struct ExportView: View {
 
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
                     text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 \(model.settings.wcagLevel.rawValue). Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+
+            if model.isWaitingToExport {
+                TextWithControls(scale: scale, centred: true) {
+                    Callout(symbol: "hourglass", text: String(localized: "Suggestions are still being written. Your copy is saved when they are done."))
+                    Button { model.stopWaitingToExport() } label: { Text("Cancel Export").controlText() }
+                        .controlSize(.large)
+                }
+            }
 
             StepActions(
                 nextTitle: String(localized: "Export Accessible Copy…"),

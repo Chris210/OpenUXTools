@@ -180,6 +180,7 @@ struct Preset: Codable, Identifiable {
     let on: [String: Set<String>]
 
     static let recommended = "recommended"
+    static let accessibility = "accessibility"
 
     /// Review Each Change makes every accessibility change, as its other
     /// profiles do, because there a person sees each one.
@@ -253,9 +254,9 @@ struct Catalogue: Codable {
         (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
     }
 
-    /// The presets offered in Review Each Change, whose own profiles already
-    /// cover Recommended and Accessibility only.
-    var reviewPresets: [Preset] { presets.filter { $0.id != Preset.recommended && $0.id != "accessibility" } }
+    /// The presets that Review Each Change has no profile of its own for: its
+    /// own cover Anyone and Accessibility only (see `ProfileChoice`).
+    var reviewPresets: [Preset] { presets.filter { $0.id != Preset.recommended && $0.id != Preset.accessibility } }
 
     /// The preset for a need: for the same audience as now if it has one.
     func preset(need: String, audience: String) -> Preset? {
@@ -274,6 +275,8 @@ struct Item: Codable, Identifiable, Hashable {
     let checkId: String
     let slide: Int
     let count: Int
+    /// How many changes were made here.
+    let changed: Int
     /// How many are left for a person to check (see `ReviewList`).
     let left: Int
     let severity: Severity

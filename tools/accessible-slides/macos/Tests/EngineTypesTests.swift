@@ -16,7 +16,6 @@ func sample(_ name: String) throws -> Data { try Data(contentsOf: samples.append
 
 /// Sent by the engine but not used by the app, on purpose.
 let notUsed: Set<String> = [
-    "items.changed", // the report and the totals already count what was changed
     "checks", // the checks at AA, also sent under levels
     "levels.A.level", "levels.AA.level", "levels.AAA.level", // used inside the engine; the app asks for the checks of a level
 ]

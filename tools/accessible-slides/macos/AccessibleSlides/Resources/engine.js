@@ -940,23 +940,13 @@ var AccessibleSlidesEngine = (function(exports) {
 	var PRESETS = [
 		{
 			id: "recommended",
-			need: "Recommended",
+			need: "Anyone",
 			audience: "",
 			first: true,
 			note: "",
 			settings: {},
 			description: "The changes EverySlide suggests for most presentations. Use this when you do not know your audience.",
 			on: on$1((c) => c.automatic)
-		},
-		{
-			id: "accessibility",
-			need: "Accessibility only",
-			audience: "",
-			first: true,
-			note: "",
-			settings: {},
-			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
-			on: on$1(() => false)
 		},
 		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
 		...forNeed("autism", "Autism", "autistic", "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change."),
@@ -983,6 +973,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			},
 			description: "Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.",
 			on: these("figurative-language", "long-sentences", "reading-level", "paragraph-bullets")
+		},
+		{
+			id: "accessibility",
+			need: "Accessibility only",
+			audience: "",
+			first: true,
+			note: "",
+			settings: {},
+			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
+			on: on$1(() => false)
 		}
 	];
 	// ../../node_modules/@xmldom/xmldom/lib/conventions.js

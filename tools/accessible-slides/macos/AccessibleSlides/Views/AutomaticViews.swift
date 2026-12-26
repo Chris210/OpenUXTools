@@ -49,7 +49,7 @@ private struct AutomaticUploadView: View {
             )
             // Before the file, because Automatic starts as soon as it has one.
             Card {
-                AutomaticPresetControl()
+                AudienceControl(automatic: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
@@ -59,47 +59,6 @@ private struct AutomaticUploadView: View {
                     ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
                     : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
-    }
-}
-
-/// The menus of presets and what the chosen one does. Used before a file is
-/// added and in Settings › Automatic, so the two always agree.
-struct AutomaticPresetControl: View {
-    @Environment(AppModel.self) private var model
-    @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
-    /// Remembered across needs that have no audience, such as Low vision.
-    @State private var audience = ""
-    /// Bumped when a switch changes in Settings, which may be another window.
-    @State private var version = 0
-
-    var body: some View {
-        if let catalogue = model.catalogue, let preset = catalogue.presets.first(where: { $0.id == presetID }) ?? catalogue.presets.first {
-            VStack(alignment: .leading, spacing: OUX.space2) {
-                TitledMenu(title: "Preset") {
-                    Picker("Preset", selection: Binding(get: { preset.need }, set: { need in
-                        if !preset.audience.isEmpty { audience = preset.audience }
-                        presetID = catalogue.preset(need: need, audience: audience)?.id ?? presetID
-                    })) {
-                        ForEach(catalogue.presets.filter(\.first)) { Text(verbatim: $0.need.fromCatalogue).menuText().tag($0.need) }
-                    }
-                }
-                if !preset.audience.isEmpty {
-                    TitledMenu(title: "Audience") {
-                        Picker("Audience", selection: $presetID) {
-                            ForEach(catalogue.presets.filter { $0.need == preset.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.id) }
-                        }
-                    }
-                }
-                PresetNotes(preset: preset, changed: changed(in: catalogue))
-            }
-            .ouxFont(.body)
-            .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in version += 1 }
-        }
-    }
-
-    private func changed(in catalogue: Catalogue) -> Int {
-        _ = version
-        return AutomaticChoices.changedCount(in: catalogue)
     }
 }
 
@@ -241,17 +200,6 @@ private struct AutomaticReadyView: View {
                 intro: result
             )
             ConvertedFromPDFNote()
-            if let growth = model.growth { Callout(symbol: "rectangle.stack.badge.plus", text: growth.sentence) }
-            Card {
-                // Numbers sit in their own left-aligned column, so they line
-                // up and stay close to their labels.
-                Grid(alignment: .leading, horizontalSpacing: OUX.space6, verticalSpacing: OUX.space3) {
-                    row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
-                    row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
-                }
-                .padding(OUX.space5)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
             // One warning, drawn as a warning.
             Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"), text: warning)
             if uncheckedCount > 0 {
@@ -264,6 +212,10 @@ private struct AutomaticReadyView: View {
                     .accessibilityIdentifier("save-without-checking")
             }
             ExportError()
+            // Shorter than in Preview, so the warning and these stay in view together.
+            PreviewSlides(maxSlideHeight: 280, isStep: false)
+            GrowthNote()
+            card
             // One next step: check the suggestions while any are unchecked,
             // then save. Start Again and the next step sit in the same pinned
             // bar as Back and Continue in Review Each Change.
@@ -288,6 +240,19 @@ private struct AutomaticReadyView: View {
                 alt: model.altText,
                 titles: model.titles
             )
+        }
+    }
+
+    private var card: some View {
+        Card {
+            // Numbers sit in their own left-aligned column, so they line
+            // up and stay close to their labels.
+            Grid(alignment: .leading, horizontalSpacing: OUX.space6, verticalSpacing: OUX.space3) {
+                row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
+                row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
+            }
+            .padding(OUX.space5)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

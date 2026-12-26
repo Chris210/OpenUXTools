@@ -52,6 +52,11 @@ struct ImportView: View {
                 title: String(localized: "Make your presentation accessible"),
                 intro: String(localized: "Add a slide deck. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
+            Card {
+                AudienceControl()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(OUX.space4)
+            }
             DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             if !model.recents.isEmpty {
@@ -104,6 +109,8 @@ struct IssueGroup: Identifiable {
     var level: Severity { check.standard == .neurodivergent ? .suggestion : severity }
 }
 
+/// One line at the top of Choose fixes, so the first fix is in view. The
+/// totals by how serious they are, and each slide, are in the full summary.
 struct IssueSummaryView: View {
     @Environment(AppModel.self) private var model
     @State private var showingDetails = false
@@ -117,20 +124,17 @@ struct IssueSummaryView: View {
     }
 
     var body: some View {
-        if let analysis = model.analysis {
+        if let catalogue = model.catalogue, model.analysis != nil {
             let findings = groups
-            VStack(alignment: .leading, spacing: OUX.space3) {
-                GroupHeading(title: String(localized: "Issues summary"))
-                if findings.isEmpty {
-                    Text("No issues found by automatic checks. A manual review is still recommended.").ouxFont(.body)
-                } else {
-                    Text("Checks flagged \(analysis.summary.slidesWithIssues) of \(analysis.slideCount) slides. Counts below are by issue type.").ouxFont(.body)
-                    StatTiles { totals(findings) }
-                }
+            WrapRow {
+                Text(findings.isEmpty
+                     ? String(localized: "No issues found by automatic checks. A manual review is still recommended.")
+                     : String(localized: "Fixes this deck needs: \(findings.count). Checks that found nothing: \(catalogue.checks.count - findings.count)."))
+                    .ouxFont(.body)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button { showingDetails = true } label: { Text("View Full Issues Summary").controlText() }
                     .controlSize(.large)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             .sheet(isPresented: $showingDetails) {
                 VStack(spacing: 0) {
                     ScrollView {
@@ -148,12 +152,6 @@ struct IssueSummaryView: View {
                 }
                 .frame(minWidth: 600, idealWidth: 760, minHeight: 360, idealHeight: 580)
             }
-        }
-    }
-
-    private func totals(_ findings: [IssueGroup]) -> some View {
-        ForEach([Severity.fail, .review, .suggestion], id: \.self) { level in
-            StatTile(value: findings.filter { $0.level == level }.count, label: level.pluralLabel, symbol: level.symbol, colour: level.colour)
         }
     }
 }

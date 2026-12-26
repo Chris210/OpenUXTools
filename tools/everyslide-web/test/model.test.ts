@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { CHECKS, changedSwitches, choosePreset, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
+import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -58,6 +58,13 @@ test('the first preset leaves every switch as it starts, and sends no limits', (
   assert.equal(start.preset.id, 'recommended');
   for (const check of CHECKS) assert.equal(start.enabled[check.id], check.defaultOn, check.id);
   assert.deepEqual(runOptions(start).settings, {});
+});
+
+test('every check is listed once: with what it found, or as finding nothing', () => {
+  const some = deck([item('text-contrast', 1)]);
+  assert.deepEqual(rows(some, 'wcag').map((r) => r.check.id), ['text-contrast']);
+  assert.equal(clear(some, 'wcag').length + 1, checksIn('wcag').length);
+  assert.equal(clear(some, 'neurodivergent').length, checksIn('neurodivergent').length);
 });
 
 test('choosing a preset sets every switch and its limits, and counts later changes', () => {

@@ -24,11 +24,15 @@ check(growth.splitSlides == [2, 4], "slides 2 and 4 were split")
 
 // The report says how many slides the copy has, worked out by the engine.
 let samples = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-let real = try JSONDecoder().decode(ApplyResult.self, from: Data(contentsOf: samples.appendingPathComponent("comments-result.json")))
+let real = try JSONDecoder().decode(ApplyResult.self, from: Data(contentsOf: samples.appendingPathComponent("longer-result.json")))
 if let growth = SlideGrowth(real) {
     check(real.reportHtml.contains("\(growth.after) slides. Made with"), "the report gives the same total, \(growth.after)")
 } else {
-    check(false, "the sample deck with comments has a slide added")
+    check(false, "the sample deck with an overview slide has a slide added")
 }
+
+let totals = Dictionary(grouping: real.items.filter { $0.slide > 0 }, by: \.slide).mapValues { $0.reduce(0) { $0 + $1.changed } }
+check(totals[real.mostChangedSlide] == totals.values.max() && totals.values.max()! > 0, "the slide with the most changes is found")
+check(try result(parts: [1], atStart: 0).mostChangedSlide == 1, "and is slide 1 when nothing was changed")
 
 if failures > 0 { exit(1) }

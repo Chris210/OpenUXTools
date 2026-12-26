@@ -10,13 +10,6 @@ import Foundation
 enum BuiltInProfile: String, CaseIterable, Identifiable {
     case both, accessibleOnly, neurodivergentOnly
     var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .both: String(localized: "Accessible + Neurodivergent")
-        case .accessibleOnly: String(localized: "Accessible only")
-        case .neurodivergentOnly: String(localized: "Neurodivergent only")
-        }
-    }
     /// Every accessibility check is on unless the profile leaves them out.
     /// Neurodivergent changes follow their recommended defaults.
     func isOn(_ check: CheckDefinition) -> Bool {
@@ -43,6 +36,27 @@ enum ProfileChoice: Hashable {
     case preset(String)
     case saved(UUID)
     case custom
+
+    /// The answer to "Who is this for?" with this preset's id. Review Each
+    /// Change has its own profiles for the first and last answers, which make
+    /// every accessibility change.
+    init(presetID: String) {
+        switch presetID {
+        case Preset.recommended: self = .builtIn(.both)
+        case Preset.accessibility: self = .builtIn(.accessibleOnly)
+        default: self = .preset(presetID)
+        }
+    }
+
+    /// The preset with the same answer, if there is one.
+    var presetID: String? {
+        switch self {
+        case .builtIn(.both): Preset.recommended
+        case .builtIn(.accessibleOnly): Preset.accessibility
+        case .preset(let id): id
+        case .builtIn(.neurodivergentOnly), .saved, .custom: nil
+        }
+    }
 }
 
 /// The switches and settings as they are now, seen as a profile.

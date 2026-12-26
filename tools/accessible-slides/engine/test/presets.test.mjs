@@ -15,16 +15,16 @@ const AUDIENCES = ['primary', 'secondary', 'university', 'work'];
 
 test('the presets, in menu order, each with its own id and words', () => {
   assert.deepEqual(presets.map((p) => p.id), [
-    'recommended', 'accessibility',
+    'recommended',
     ...['dyslexia', 'autism', 'adhd'].flatMap((need) => AUDIENCES.map((audience) => `${need}-${audience}`)),
-    'low-vision', 'international-students']);
+    'low-vision', 'international-students', 'accessibility']);
   for (const p of presets) assert.ok(p.need && p.description, p.id);
   assert.equal(new Set(presets.map((p) => `${p.need} ${p.audience}`)).size, presets.length);
   // Choosing a need has to lead to exactly one preset.
   for (const need of new Set(presets.map((p) => p.need))) assert.equal(presets.filter((p) => p.need === need && p.first).length, 1, need);
 });
 
-test('Recommended is exactly what Automatic did before there were presets', () => {
+test('Anyone is exactly what Automatic did before there were presets', () => {
   for (const level of ['A', 'AA', 'AAA']) assert.deepEqual(on('recommended', level), levels[level].filter((c) => c.automatic).map((c) => c.id));
   assert.deepEqual(preset('recommended').settings, {});
 });

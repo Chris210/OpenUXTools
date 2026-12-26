@@ -8,6 +8,7 @@ import { button, h, icon, notice, outsideLink, saveFile, working } from '../dom.
 import { ask, EngineError, stop } from '../engine.ts';
 import type { IconName } from '../icons.ts';
 import { GITHUB, heading, macApp } from '../frame.ts';
+import { beforeAfter } from './before-after.ts';
 import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck } from '../model.ts';
 
 const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
@@ -40,10 +41,16 @@ export function downloadView(): View {
   const row = (mark: IconName, title: string | Node, text: string) => h('li', { class: 'line' }, icon(mark), h('p', {}, h('span', { class: 'strong' }, title), h('span', { class: 'small muted' }, text)));
   const left = h('span', {}, 'Counting what is left to check');
   const growth = h('div', { role: 'status' });
-  void preview().then(({ needsReview, growth: words }) => {
+  const slides = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Making a trial copy to show you…'));
+  void preview().then((answer) => {
+    const { needsReview, growth: words } = answer;
+    slides.replaceChildren(beforeAfter(deck, answer));
     if (words) growth.replaceChildren(grown(words));
     left.textContent = needsReview ? `${count(needsReview, 'item is', 'items are')} left for you to check` : 'Nothing is left on the list to check';
-  }, () => { left.textContent = 'Some items may be left for you to check'; });
+  }, () => {
+    slides.remove();
+    left.textContent = 'Some items may be left for you to check';
+  });
 
   const report = (type: 'html' | 'csv', title: string, text: string) => {
     const input = h('input', { type: 'checkbox', class: 'checkbox', id: `report-${type}`, 'aria-describedby': `report-${type}-help`, onchange: () => { app.reports[type] = input.checked; } });
@@ -112,8 +119,9 @@ export function downloadView(): View {
         orders.length && row('order', `The reading order is changed on ${count(orders.length, 'slide')}`, slideWords(orders)),
         row('eye', left, 'Listed after you download')),
       growth,
+      slides,
       choices,
-      notice('check', 'Check the layout before you share the copy.', 'This page can’t show the fixed slides. Open the copy in PowerPoint and look at each slide.'),
+      notice('check', 'Check the layout before you share the copy.', 'This page draws the slides itself, and PowerPoint may lay out some text differently. Open the copy there and look at each slide.'),
       problem,
     ].filter((n) => n instanceof HTMLElement),
     actions: [leave, note, make],
@@ -133,8 +141,8 @@ function invitation(): HTMLElement | false {
   const panel = h('section', { class: 'invite', 'aria-labelledby': 'invite-title' },
     h('div', { class: 'invite__top' },
       h('div', {},
-        h('h2', { class: 'h2', id: 'invite-title' }, 'See each slide before and after'),
-        h('p', {}, 'EverySlide for Mac shows your slides as you fix them. It also reads words inside pictures and drafts image descriptions for you to check.'),
+        h('h2', { class: 'h2', id: 'invite-title' }, 'Watch each slide change as you fix it'),
+        h('p', {}, 'EverySlide for Mac shows before and after with the list of changes, and you can undo any one of them. It also reads words inside pictures and drafts image descriptions for you to check.'),
         h('p', { class: 'small muted' }, 'Free. Needs macOS 14 or later.')),
       h('div', { class: 'window', 'aria-hidden': 'true' },
         h('p', { class: 'window__bar' }, h('i'), h('i'), h('i'), h('b', {}, 'Slide 3 of 13')),
@@ -178,7 +186,7 @@ export function doneView(): View {
         h('ul', { class: 'card lines' }, ...left.map((entry) => h('li', { class: 'line line--check' }, icon('eye', 'warning'),
           h('p', {}, h('span', { class: 'strong' }, entry.title), entry.detail && h('span', { class: 'small muted' }, entry.detail)),
           h('span', { class: 'small muted line__where' }, entry.where))))),
-      notice('check', 'Look at every slide before you share the copy.', 'This page can’t show the fixed slides, and pictures of text were not checked. Automatic checks can’t prove that a deck meets WCAG.'),
+      notice('check', 'Look at every slide before you share the copy.', 'Pictures of text were not checked. Automatic checks can’t prove that a deck meets WCAG.'),
       invitation() || (!onMac && h('p', { class: 'muted' }, 'EverySlide is free and open source. ', h('a', { href: GITHUB, target: '_blank', rel: 'noopener noreferrer' }, 'Follow the project on GitHub'), ' to hear about new versions.')),
     ].filter((n): n is HTMLElement => !!n),
     actions: [button('quiet', 'Change Fixes', () => go('fixes')), button('primary', 'Fix Another Deck', () => void startAgain(app.unsaved), 'file')],

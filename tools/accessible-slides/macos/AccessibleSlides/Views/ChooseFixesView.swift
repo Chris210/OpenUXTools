@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pro mode, step 2: Choose fixes. Two tabs (WCAG 2.2 and
-// Neurodivergent-friendly), a switch per change, the fix profile at the
-// top and a summary.
+// Neurodivergent-friendly), the changes this deck needs with a switch each,
+// who it is for at the top, and a summary.
 
-import AppKit
 import SwiftUI
-import UniformTypeIdentifiers
 
 struct ChooseFixesView: View {
     @Environment(AppModel.self) private var model
@@ -13,6 +11,10 @@ struct ChooseFixesView: View {
     @State private var tab: Standard = .wcag
     @State private var query = ""
     @State private var showsRest = false
+    /// The changes in the main list, by id: those that found something when
+    /// the page opened, and any that did later. It never gets shorter while
+    /// the page is open, so no change moves away while it is being set.
+    @State private var main: Set<String> = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(SettingsView.tabKey) private var settingsTab = "automatic"
     @Environment(\.openSettings) private var openSettings
@@ -27,15 +29,15 @@ struct ChooseFixesView: View {
                     intro: String(localized: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export.")
                 )
                 ConvertedFromPDFNote()
+                AudienceLine()
                 IssueSummaryView()
-                ProfileBox()
                 WrapRow(packing: .spread) {
                     PillPicker(
                         label: String(localized: "Standard"),
                         selection: $tab,
                         options: [
-                            .init(value: .wcag, title: String(localized: "Accessibility (\(catalogue.checks.filter { $0.standard == .wcag }.count))")),
-                            .init(value: .neurodivergent, title: String(localized: "Neurodivergent-friendly (\(catalogue.checks.filter { $0.standard == .neurodivergent }.count))")),
+                            .init(value: .wcag, title: String(localized: "Accessibility (\(needed(catalogue, .wcag)))")),
+                            .init(value: .neurodivergent, title: String(localized: "Neurodivergent-friendly (\(needed(catalogue, .neurodivergent)))")),
                         ]
                     )
                     // Search expand: finds a fix by name, description or reference.
@@ -66,25 +68,38 @@ struct ChooseFixesView: View {
                 }
                 StepActions(nextTitle: String(localized: "Preview Changes"), back: { model.back() }, next: { model.go(to: .preview) })
             }
+            .onChange(of: found, initial: true) { addFound() }
+            .onChange(of: showsRest) { addFound() }
         }
     }
 
-    /// Fixes with a menu, colour or number to choose (see `SettingRow.extraControl`).
-    private static let adjustable: Set = ["dyslexia-font", "larger-text", "busy-slides", "soft-background", "long-sentences", "reading-level"]
+    /// The changes that found something in this deck, by id.
+    private var found: Set<String> { Set((model.analysis?.items ?? []).map(\.checkId)) }
+
+    /// With the full list open, a change stays where it is, as the person may
+    /// be setting it there. It joins the main list when that is closed.
+    private func addFound() {
+        if !showsRest || main.isEmpty { main.formUnion(found) }
+    }
+
+    /// How many changes on a tab this deck needs.
+    private func needed(_ catalogue: Catalogue, _ standard: Standard) -> Int {
+        let found = found
+        return catalogue.checks.filter { $0.standard == standard && found.contains($0.id) }.count
+    }
 
     /// The fixes that this deck needs come first. The rest are one click
     /// away, or shown at once while searching.
     private func settingsList(catalogue: Catalogue) -> some View {
         let slides = Dictionary(grouping: model.analysis?.items ?? [], by: \.checkId).mapValues { $0.map(\.slide) }
-        // Rows with a choice of their own stay in the main list, so none
-        // moves away while its limit is being changed.
-        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || (check.standard == .neurodivergent && Self.adjustable.contains(check.id)) }
+        let main = main
+        let isNeeded = { (check: CheckDefinition) in main.contains(check.id) }
         let rest = catalogue.checks.filter { $0.standard == tab && !isNeeded($0) && $0.matches(query) }
         let restIsOpen = showsRest || !query.isEmpty
         return VStack(alignment: .leading, spacing: OUX.space6) {
             groupedRows(catalogue: catalogue, slides: slides, where: isNeeded)
             if !rest.isEmpty {
-                DisclosureHeader(title: String(localized: "Found nothing to fix"), count: rest.count, isExpanded: restIsOpen) {
+                DisclosureHeader(title: String(localized: "Show all changes"), count: rest.count, isExpanded: restIsOpen) {
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showsRest.toggle() }
                 }
                 // Searching keeps it open, so there is nothing to close then.
@@ -361,80 +376,5 @@ private struct Aside: View {
             Text(value).ouxFont(.body, weight: .bold)
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// The fix profile, at the top of Choose fixes, where it is applied.
-/// Changing any switch makes the menu show Custom (or a saved profile
-/// that matches exactly).
-private struct ProfileBox: View {
-    @Environment(AppModel.self) private var model
-
-    private var catalogue: [CheckDefinition] { model.catalogue?.checks ?? [] }
-    private var wcagTotal: Int { catalogue.filter { $0.standard == .wcag }.count }
-    private var wcagOn: Int { catalogue.filter { $0.standard == .wcag && model.isOn($0.id) }.count }
-    private var ndTotal: Int { catalogue.filter { $0.standard == .neurodivergent }.count }
-    private var ndOn: Int { catalogue.filter { $0.standard == .neurodivergent && model.isOn($0.id) }.count }
-
-    var body: some View {
-        Card {
-            VStack(alignment: .leading, spacing: OUX.space3) {
-                picker
-                if let preset = model.reviewPreset { PresetNotes(preset: preset) }
-                Text(wcagOn == wcagTotal
-                     ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
-                     : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
-                    .ouxFont(.small)
-                    .foregroundStyle(OUX.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .readableWidth()
-                buttons
-            }
-            .padding(OUX.space5)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    private var picker: some View {
-        HStack(spacing: OUX.space3) {
-            Image(systemName: "slider.horizontal.3")
-                .foregroundStyle(OUX.textMuted)
-                .accessibilityHidden(true)
-            ProfilePicker()
-                .controlSize(.large)
-        }
-    }
-
-    // Files, so colleagues can share a profile.
-    private var buttons: some View {
-        WrapRow(spacing: OUX.space2) {
-            SaveProfileButton()
-            Button(action: loadProfile) { Text("Load from File…").controlText() }
-            Button(action: saveProfile) { Text("Save to File…").controlText() }
-        }
-        .controlSize(.large)
-    }
-
-    private func saveProfile() {
-        let panel = NSSavePanel()
-        panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "accessible-slides-profile.json"
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        do {
-            try ProfileFile.data(enabled: model.enabled, settings: model.settings).write(to: url, options: .atomic)
-        } catch {
-            NSAlert(error: error).runModal()
-        }
-    }
-
-    private func loadProfile() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.json]
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        do {
-            try model.loadProfile(from: Data(contentsOf: url))
-        } catch {
-            NSAlert(error: error).runModal()
-        }
     }
 }

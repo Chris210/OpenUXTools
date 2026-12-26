@@ -111,7 +111,7 @@ private struct AutomaticSettingsPane: View {
         @Bindable var model = model
         Form {
             // First, because it sets the switches at the end.
-            Section { AutomaticPresetControl() }
+            Section { AudienceControl(automatic: true) }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")

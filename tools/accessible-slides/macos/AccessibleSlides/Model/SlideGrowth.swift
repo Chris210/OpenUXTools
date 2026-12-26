@@ -6,6 +6,15 @@
 
 import Foundation
 
+extension ApplyResult {
+    /// The original slide with the most changes, or the first one.
+    var mostChangedSlide: Int {
+        var changes: [Int: Int] = [:]
+        for item in items where item.slide > 0 { changes[item.slide, default: 0] += item.changed }
+        return changes.max { ($0.value, -$0.key) < ($1.value, -$1.key) }?.key ?? 1
+    }
+}
+
 struct SlideGrowth: Equatable {
     let before: Int
     /// Slides added at the start, such as "Slides to review".

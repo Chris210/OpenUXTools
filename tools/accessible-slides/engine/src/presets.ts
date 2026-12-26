@@ -17,9 +17,9 @@ type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceW
 
 export interface Preset {
   id: string;
-  /** Who it was put together for: the first menu. */
+  /** Who it was put together for: the answer to "Who is this for?". */
   need: string;
-  /** Where the deck will be used: the second menu, shown when a need has more than one. */
+  /** The answer to "Where will they use it?", asked when a need has more than one. */
   audience: string;
   /** The one to start with when its need is chosen. */
   first: boolean;
@@ -69,14 +69,9 @@ export const presetFor = (need: string, audience: string): Preset => {
 
 export const PRESETS: Preset[] = [
   {
-    id: 'recommended', need: 'Recommended', audience: '', first: true, note: '', settings: {},
+    id: 'recommended', need: 'Anyone', audience: '', first: true, note: '', settings: {},
     description: 'The changes EverySlide suggests for most presentations. Use this when you do not know your audience.',
     on: on((c) => c.automatic),
-  },
-  {
-    id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
-    description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
-    on: on(() => false),
   },
   ...forNeed('dyslexia', 'Dyslexia', 'dyslexic',
     'Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),
@@ -93,5 +88,10 @@ export const PRESETS: Preset[] = [
     id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
     description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
     on: these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
+  },
+  {
+    id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
+    description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
+    on: on(() => false),
   },
 ];
