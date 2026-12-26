@@ -177,6 +177,8 @@ textarea::placeholder { color: var(--oux-color-text-muted); opacity: 1; }
   border-bottom: 1px solid var(--oux-color-border-subtle);
 }
 .top__name { display: flex; align-items: center; gap: var(--oux-space-3); }
+.top__home { display: flex; align-items: center; gap: var(--oux-space-3); min-height: 2.75rem; color: inherit; text-decoration: none; }
+.top__home:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .top__name img { display: block; }
 .top__links { display: flex; flex-wrap: wrap; }
 .chip { padding: 0.1rem 0.75rem; border-radius: var(--oux-radius-pill); background: var(--oux-color-accent-tint); color: var(--oux-color-accent); font: 700 1rem/1.75 var(--oux-font-sans); letter-spacing: 0; }
