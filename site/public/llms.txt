@@ -1,9 +1,10 @@
 # EverySlide — Open UX Tools
 
-> Free, open-source native macOS application for PowerPoint presentation accessibility checks and neuroinclusive adjustments. Requires macOS 14 or newer. Core processing is local; supported checks and fixes do not certify conformance. Review suggested changes. Not a browser application.
+> Free, open-source PowerPoint presentation accessibility checks and neuroinclusive adjustments, as a native macOS application (macOS 14 or newer) and as a web version that runs in the browser without uploading slides. Core processing is local; supported checks and fixes do not certify conformance. Review suggested changes. The web version opens .pptx only, makes 15 of the 16 AA checks and cannot preview slides.
 
 - [Official EverySlide website](https://everyslide.co.uk/)
-- [Download EverySlide](https://openuxtools.gumroad.com/l/EverySlide)
+- [EverySlide on the web](https://everyslide.co.uk/check/)
+- [Download EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide)
 - [Source and documented capabilities](https://github.com/Chris210/OpenUXTools/tree/main/tools/accessible-slides)
 - [Guide collection](https://everyslide.co.uk/guides/)
 - [WCAG supported checks and manual review](https://everyslide.co.uk/guides/wcag-coverage-matrix/)
