@@ -173,6 +173,7 @@ struct RootView: View {
 
 struct ModeSwitch: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
         HStack(spacing: OUX.space2) {
@@ -184,6 +185,9 @@ struct ModeSwitch: View {
                 options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) },
                 inToolbar: true
             )
+            // The toolbar has a fixed height, so larger text is cut off. The
+            // View menu has the same two choices.
+            .environment(\.ouxTextScale, min(scale, 1.3))
             .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
     }

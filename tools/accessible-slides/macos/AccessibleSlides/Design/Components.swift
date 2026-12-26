@@ -132,7 +132,8 @@ struct StatTile: View {
         .multilineTextAlignment(.leading)
         .padding(.horizontal, OUX.space4)
         .padding(.vertical, OUX.space3)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        // As tall as the tallest tile in the row, with the numbers in line.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
         .accessibilityElement(children: .ignore)
@@ -149,6 +150,7 @@ struct StatTiles<Content: View>: View {
             HStack(spacing: OUX.space3) { content }
             VStack(spacing: OUX.space3) { content }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -621,6 +623,8 @@ struct FittedScroll<Content: View>: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
         .scrollBounceBehavior(.basedOnSize)
+        // Shows for a moment that there is more to scroll to.
+        .scrollIndicatorsFlash(onAppear: true)
         .frame(height: min(max(height, 80), maxHeight))
     }
 }

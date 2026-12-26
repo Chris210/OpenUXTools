@@ -258,6 +258,7 @@ private struct SettingRow: View {
                      : "IELTS scores people, not texts, and we found no published way to give a text an IELTS band. These limits are the average for Cambridge English exam texts at the matching CEFR level, so treat them as a rough guide.")
                     .ouxFont(.small)
                     .foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
                     .readableWidth()
             }
             .padding(.top, OUX.space2)

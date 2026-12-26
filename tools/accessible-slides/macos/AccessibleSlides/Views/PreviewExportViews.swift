@@ -61,13 +61,13 @@ struct PreviewView: View {
     @State private var hasTrackpad = false
     @State private var isChecking = false
 
-    /// How much of the deck is left to review and on which slides, as the
-    /// lists show one slide at a time. Only what can be ticked or kept here
+    /// The slides left to review, as the lists show one slide at a time. No
+    /// number, as Export counts items, not slides. Only what can be ticked or kept here
     /// is counted, so it can reach nothing left.
     private var stillToReview: String? {
         let toKeep = (model.preview?.items ?? []).filter { $0.status == .needsReview && !["alt-text", "slide-titles"].contains($0.checkId) }
         let slides = model.uncheckedSlides + toKeep.map { max($0.slide, 1) }
-        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slides.count.formatted()) · \(slideList(slides))"
+        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slideList(slides))"
     }
 
     var body: some View {
@@ -1095,7 +1095,7 @@ struct SavedSheet: View {
             StatTiles {
                 StatTile(value: saved.counts.changesApplied, label: String(localized: "Changes applied"))
                 StatTile(value: saved.counts.slidesChanged, label: String(localized: "Slides changed"))
-                StatTile(value: toCheck.count, label: String(localized: "Items to check"))
+                StatTile(value: saved.toCheck.count, label: String(localized: "Items to check"))
             }
             if !toCheck.isEmpty { checkList }
         }
