@@ -13,10 +13,12 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 5. **Check the reading order**, and move items that are out of place.
 6. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
+While you check images, titles and reading order, the page shows the slide in question. Select the picture to see it larger.
+
 ## What it does not do
 
 - It does not find pictures of text or draft image descriptions. Both need Apple software in the Mac app. The report lists pictures of text as a check that was not made.
-- It does not draw the slides, so look at the layout of the new copy in PowerPoint before you teach with it.
+- It shows your original slides, not the fixed copy. Look at the layout of the new copy in PowerPoint before you teach with it.
 - It opens .pptx only. The Mac app also opens Keynote, PDF and older PowerPoint files, some through extra software.
 - It cannot confirm that a description is right or that a reading order makes sense. Those need a person.
 - A clean result is not proof of conformance with WCAG.
@@ -30,6 +32,14 @@ There is no second copy of the engine. The page imports the source in [`tools/ac
 Some changes also need a decision about the page. `OPTION_USE` in [`src/model.ts`](src/model.ts) lists every option the engine accepts and how the page uses it. When the engine gains an option, `npm run typecheck` fails until someone adds it there. New fixes and checks need no such step: the page builds its list from the engine's catalogue.
 
 The engine runs in a Web Worker, so the page stays responsive during a large deck.
+
+## Slide pictures
+
+[`src/slide.ts`](src/slide.ts) draws the slides in the browser with [`@aiden0z/pptx-renderer`](https://github.com/aiden0z/pptx-renderer) (Apache 2.0). Browsers can't draw a PowerPoint slide themselves, and sending the deck to a server to be drawn would break the promise that it never leaves the device.
+
+The library is larger than the rest of the page, so it is loaded only when a slide is about to be shown. The page's security policy stops it, like everything else here, from contacting another site.
+
+The pictures are close, but they are not PowerPoint's own. Fonts missing from the device are replaced, and effects, charts and diagrams can look different. Videos show their still picture.
 
 ## Run and test it
 

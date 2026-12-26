@@ -7,6 +7,7 @@ import type { Answer } from './engine.ts';
 import { confirmChoice } from './dom.ts';
 import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck } from './model.ts';
 import type { Deck, FileHelp } from './model.ts';
+import { forgetSlides } from './slide.ts';
 import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
 
 export type Screen = 'start' | 'help' | 'checking' | 'fixes' | 'images' | 'titles' | 'order' | 'download' | 'done' | 'compare';
@@ -63,6 +64,7 @@ export async function openFile(file: File): Promise<void> {
     `Your choices for “${app.deck.name}” are not saved. Download your copy first if you want to keep them.`,
     'Keep Working', 'Open New Deck'))) return;
   stop();
+  forgetSlides();
   Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: file.name });
   app.help = helpForName(file.name);
   if (app.help) return go('help', 'replace');
@@ -97,6 +99,7 @@ export async function startAgain(ask = true): Promise<void> {
     'Keep Working', 'Start Again'))) return;
   lastDeck++;
   stop();
+  forgetSlides();
   Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: '' });
   go('start', 'replace');
 }

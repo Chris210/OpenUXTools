@@ -70,11 +70,16 @@ export function confirmChoice(title: string, text: string, no: string, yes: stri
       dialog.remove();
       resolve(dialog.returnValue === 'yes');
     });
-    document.body.append(dialog);
-    dialog.showModal();
-    const box = dialog.getBoundingClientRect();
-    if (from.width && from.height < innerHeight) dialog.style.transformOrigin = `${from.x + from.width / 2 - box.x}px ${from.y + from.height / 2 - box.y}px`;
+    openDialog(dialog, from);
   });
+}
+
+/** Shows a dialog that grows out of the control that opened it. */
+export function openDialog(dialog: HTMLDialogElement, from: DOMRect): void {
+  document.body.append(dialog);
+  dialog.showModal();
+  const box = dialog.getBoundingClientRect();
+  if (from.width && from.height < innerHeight) dialog.style.transformOrigin = `${from.x + from.width / 2 - box.x}px ${from.y + from.height / 2 - box.y}px`;
 }
 
 /** An ordinary browser download, which works in every browser. */

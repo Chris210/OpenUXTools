@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@aiden0z/pptx-renderer": "^1.4.0",
     "@openuxtools/accessible-slides": "*",
     "@openuxtools/common": "*"
   }
