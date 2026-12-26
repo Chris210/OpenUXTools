@@ -166,6 +166,8 @@ struct Preset: Decodable, Identifiable {
     let need: String
     /// Where the deck will be used, such as "University". Often empty.
     let audience: String
+    /// The one to start with when its need is chosen.
+    let first: Bool
     let description: String
     let note: String
     let settings: Limits
@@ -173,10 +175,6 @@ struct Preset: Decodable, Identifiable {
     let on: [String: Set<String>]
 
     static let recommended = "recommended"
-
-    var name: String {
-        [need, audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ")
-    }
 }
 
 struct Catalogue: Decodable {
@@ -217,6 +215,12 @@ struct Catalogue: Decodable {
 
     func checks(at level: WCAGLevel) -> [CheckDefinition] {
         (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
+    }
+
+    /// The preset for a need: for the same audience as now if it has one.
+    func preset(need: String, audience: String) -> Preset? {
+        let choices = presets.filter { $0.need == need }
+        return choices.first { $0.audience == audience } ?? choices.first(where: \.first)
     }
 
     func check(_ id: String) -> CheckDefinition? { allChecks.first { $0.id == id } }

@@ -271,7 +271,8 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .findings { display: grid; gap: 1.75rem; }
 .findings > * { min-width: 0; }
 .preset { display: grid; gap: var(--oux-space-3); }
-.preset .field { max-width: 26rem; font-weight: 700; }
+.preset__menus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--oux-space-3) var(--oux-space-4); }
+.preset__field { display: grid; gap: var(--oux-space-1); }
 .preset__about { display: grid; gap: var(--oux-space-2); }
 .preset__edited { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--oux-space-2); }
 .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oux-space-4); }

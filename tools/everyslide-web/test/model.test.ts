@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
-import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
+import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import { CHECKS, changedSwitches, choosePreset, helpForName, isMac, leftToCheck, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
@@ -64,4 +64,10 @@ test('choosing a preset sets every switch and its limits, and counts later chang
   assert.equal(changedSwitches(chosen), 0);
   chosen.enabled['larger-text'] = false;
   assert.equal(changedSwitches(chosen), 1);
+});
+
+test('a new need keeps the audience, or starts with university', () => {
+  assert.equal(presetFor('Autism', 'Work').id, 'autism-work');
+  assert.equal(presetFor('Autism', '').id, 'autism-university');
+  assert.equal(presetFor('Low vision', 'Work').id, 'low-vision');
 });

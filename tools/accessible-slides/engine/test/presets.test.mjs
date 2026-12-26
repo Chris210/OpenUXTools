@@ -11,12 +11,17 @@ const on = (id, level = 'AA') => preset(id).on[level];
 /** Run options for a preset, as the web version and Automatic send them. */
 const options = (p) => ({ enabled: Object.fromEntries(levels.AA.map((c) => [c.id, p.on.AA.includes(c.id)])), settings: p.settings });
 
+const AUDIENCES = ['primary', 'secondary', 'university', 'work'];
+
 test('the presets, in menu order, each with its own id and words', () => {
   assert.deepEqual(presets.map((p) => p.id), [
-    'recommended', 'accessibility', 'dyslexia-school', 'dyslexia-university', 'autism-school', 'autism-university',
-    'adhd-school', 'adhd-university', 'low-vision', 'international-students']);
+    'recommended', 'accessibility',
+    ...['dyslexia', 'autism', 'adhd'].flatMap((need) => AUDIENCES.map((audience) => `${need}-${audience}`)),
+    'low-vision', 'international-students']);
   for (const p of presets) assert.ok(p.need && p.description, p.id);
   assert.equal(new Set(presets.map((p) => `${p.need} ${p.audience}`)).size, presets.length);
+  // Choosing a need has to lead to exactly one preset.
+  for (const need of new Set(presets.map((p) => p.need))) assert.equal(presets.filter((p) => p.need === need && p.first).length, 1, need);
 });
 
 test('Recommended is exactly what Automatic did before there were presets', () => {
@@ -35,7 +40,7 @@ test('every preset makes every WCAG check, apart from changing panel colours at 
 
 test('dyslexia, autism and ADHD make every change tagged as helping, and none tagged only for others', () => {
   for (const [id, helps] of [['dyslexia', 'dyslexic'], ['autism', 'autistic'], ['adhd', 'adhd']]) {
-    for (const audience of ['school', 'university']) {
+    for (const audience of AUDIENCES) {
       for (const c of levels.AA.filter((c) => c.helps.length && c.id !== 'long-sentences' && c.id !== 'leftover-text')) {
         assert.equal(on(`${id}-${audience}`).includes(c.id), c.helps.includes(helps), `${id} ${c.id}`);
       }
@@ -44,8 +49,8 @@ test('dyslexia, autism and ADHD make every change tagged as helping, and none ta
 });
 
 test('the words match the changes', () => {
-  assert.ok(on('autism-school').includes('calm-colours') && !on('autism-school').includes('dyslexia-font'));
-  assert.ok(['overview-slide', 'slide-numbers', 'busy-slides'].every((id) => on('adhd-school').includes(id)) && !on('adhd-school').includes('dyslexia-font'));
+  assert.ok(on('autism-secondary').includes('calm-colours') && !on('autism-secondary').includes('dyslexia-font'));
+  assert.ok(['overview-slide', 'slide-numbers', 'busy-slides'].every((id) => on('adhd-secondary').includes(id)) && !on('adhd-secondary').includes('dyslexia-font'));
   assert.ok(!['dyslexia-font', 'larger-text', 'soft-background', 'plain-backgrounds', 'background-colour'].some((id) => on('accessibility').includes(id)));
   for (const p of presets) {
     const words = `${p.description} ${p.note}`;
@@ -67,8 +72,10 @@ test('the same slide comes out differently for each audience', () => {
     return { size: Math.max(...[...slide.slice(slide.indexOf('name="Body"')).matchAll(/ sz="(\d+)"/g)].map((m) => Number(m[1]))), italic: / i="1"/.test(slide), long: result.items.some((i) => i.id === 'long-sentences:1' && i.status === 'flag') };
   };
   assert.deepEqual(made('accessibility'), { size: 1800, italic: true, long: false });
-  assert.deepEqual(made('dyslexia-school'), { size: 2400, italic: false, long: true });
+  assert.deepEqual(made('dyslexia-secondary'), { size: 2400, italic: false, long: true });
+  assert.deepEqual(made('dyslexia-primary'), { size: 2400, italic: false, long: true });
+  assert.deepEqual(made('dyslexia-work'), { size: 2400, italic: false, long: false });
   assert.deepEqual(made('dyslexia-university'), { size: 2400, italic: false, long: false });
-  assert.deepEqual(made('autism-school'), { size: 1800, italic: true, long: true });
+  assert.deepEqual(made('autism-secondary'), { size: 1800, italic: true, long: true });
   assert.deepEqual(made('low-vision'), { size: 3200, italic: false, long: false });
 });

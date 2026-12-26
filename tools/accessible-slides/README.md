@@ -175,7 +175,7 @@ A preset is one choice that decides which changes are made. Automatic in the Mac
 
 A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The app and the page say so beside the menu, and every switch can still be changed.
 
-Every preset makes every accessibility (WCAG) change, except **Panels behind text** at level AAA, which stays off because it may change brand colours. This table shows the neurodivergent-friendly changes. School and University versions of a preset make the same changes and differ only in the limits below.
+Every preset makes every accessibility (WCAG) change, except **Panels behind text** at level AAA, which stays off because it may change brand colours. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask for an audience: Primary school, Secondary school, University or Work. The audience changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
 
 | Change | Recommended | Accessibility only | Dyslexia | Autism | ADHD | Low vision | International students |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -208,8 +208,10 @@ This is what Automatic does. On the web, Recommended starts with the switches th
 | Preset | Long sentences: lists more than | Reading level: lists more than | Smallest body text |
 | --- | --- | --- | --- |
 | Recommended, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
-| School (Dyslexia, Autism, ADHD) | 15 words | 9 years of schooling | Your setting |
+| Primary school (Dyslexia, Autism, ADHD) | 10 words | 6 years of schooling | Your setting |
+| Secondary school (Dyslexia, Autism, ADHD) | 15 words | 9 years of schooling | Your setting |
 | University (Dyslexia, Autism, ADHD) | 25 words | 13 years of schooling | Your setting |
+| Work (Dyslexia, Autism, ADHD) | 20 words | 9 years of schooling | Your setting |
 | Low vision | Not listed | Not listed | 32 pt, or your setting if larger |
 | International students | 20 words | IELTS 5.5–6.5 | Your setting |
 
@@ -218,8 +220,8 @@ At WCAG level AAA, the reading level limit is always nine years.
 **Where these come from**
 
 - **Dyslexia, Autism and ADHD** make the changes with that tag in the table [above](#neurodivergent-friendly-changes-23-plus-background-colour-in-settings), plus Leftover text, Long sentences and Reading level. A new change joins the right presets when it is given its tags.
-- **25 words** is the GOV.UK limit for a sentence (Vincent, 2014). **15 words** for schools is our choice.
-- **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
+- **25 words** is the GOV.UK limit for a sentence (Vincent, 2014). **10 words** for primary schools, **15** for secondary schools and **20** for work are our choices.
+- **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5, used for secondary schools and for work, where readers' education varies. **6 years** for primary schools is our choice, as primary school in England ends after Year 6. It is an upper limit, so it does not suit the youngest classes. Reading level only checks slides with 30 words or more, so it says nothing about many primary school slides. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
 - **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 

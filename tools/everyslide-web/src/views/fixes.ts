@@ -2,7 +2,7 @@
 // Step 2: turn each change on or off.
 
 import { announce } from '@openuxtools/common';
-import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
+import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import { app, changed, go, step } from '../app.ts';
 import type { View } from '../app.ts';
@@ -58,16 +58,7 @@ export function fixesView(): View {
 
 const presetName = ({ need, audience }: Preset) => (audience ? `${need}: ${audience}` : need);
 
-/** The menu's choices. Presets for the same need sit together under its name. */
-function presetOptions(): HTMLElement[] {
-  const needs = [...new Set(PRESETS.map((p) => p.need))];
-  return needs.map((need) => {
-    const options = PRESETS.filter((p) => p.need === need).map((p) => h('option', { value: p.id }, presetName(p)));
-    return options.length > 1 ? h('optgroup', { label: need }, ...options) : options[0]!;
-  });
-}
-
-/** The menu of presets and what the chosen one does. `draw` shows the list of changes again. */
+/** The menus of presets and what the chosen one does. `draw` shows the list of changes again. */
 function presetCard(draw: () => void): { card: HTMLElement; update: () => void } {
   const deck = app.deck!;
   const about = h('div', { id: 'preset-about', class: 'preset__about' });
@@ -76,13 +67,21 @@ function presetCard(draw: () => void): { card: HTMLElement; update: () => void }
     select.focus(); // before this button goes
     void choose(deck.preset);
   }));
+  const needs = [...new Set(PRESETS.map((p) => p.need))];
   const select = h('select', { id: 'preset', class: 'field', 'aria-describedby': 'preset-about', onchange: () => {
-    void choose(PRESETS.find((p) => p.id === select.value)!);
-  } }, ...presetOptions());
-  select.value = deck.preset.id;
+    // Remembered across needs that have no audience, such as Low vision.
+    void choose(presetFor(select.value, audience.value));
+  } }, ...needs.map((need) => h('option', {}, need)));
+  const audience = h('select', { id: 'audience', class: 'field', 'aria-describedby': 'preset-about', onchange: () => {
+    void choose(presetFor(deck.preset.need, audience.value));
+  } }, ...[...new Set(PRESETS.map((p) => p.audience).filter(Boolean))].map((name) => h('option', {}, name)));
+  const audienceField = h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'audience' }, 'Audience'), audience);
+  audience.value = deck.preset.audience || PRESETS.find((p) => p.audience && p.first)!.audience;
 
   const update = () => {
-    const { description, note } = deck.preset;
+    const { need, description, note } = deck.preset;
+    select.value = need;
+    audienceField.hidden = !deck.preset.audience;
     about.replaceChildren(h('p', {}, description), ...(note ? [h('p', {}, note)] : []));
     const switches = changedSwitches(deck);
     edited.hidden = !switches;
@@ -106,9 +105,9 @@ function presetCard(draw: () => void): { card: HTMLElement; update: () => void }
 
   return {
     update,
-    card: h('section', { class: 'card preset', 'aria-labelledby': 'preset-title' },
-      h('h2', { class: 'h3', id: 'preset-title' }, h('label', { for: 'preset' }, 'Preset')),
-      select, about, edited,
+    card: h('section', { class: 'card preset', 'aria-label': 'Preset' },
+      h('div', { class: 'preset__menus' }, h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'preset' }, 'Preset'), select), audienceField),
+      about, edited,
       h('p', { class: 'small muted' }, 'A preset is a starting point. What helps differs from person to person, so ask your audience where you can.')),
   };
 }

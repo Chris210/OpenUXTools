@@ -62,11 +62,13 @@ private struct AutomaticUploadView: View {
     }
 }
 
-/// The menu of presets and what the chosen one does. Used before a file is
+/// The menus of presets and what the chosen one does. Used before a file is
 /// added and in Settings › Automatic, so the two always agree.
 struct AutomaticPresetControl: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
+    /// Remembered across needs that have no audience, such as Low vision.
+    @State private var audience = ""
     /// Bumped when a switch changes in Settings, which may be another window.
     @State private var version = 0
 
@@ -74,8 +76,18 @@ struct AutomaticPresetControl: View {
         if let catalogue = model.catalogue, let preset = catalogue.presets.first(where: { $0.id == presetID }) ?? catalogue.presets.first {
             VStack(alignment: .leading, spacing: OUX.space2) {
                 TitledMenu(title: "Preset") {
-                    Picker("Preset", selection: Binding(get: { preset.id }, set: { presetID = $0 })) {
-                        ForEach(catalogue.presets) { Text(verbatim: $0.name).menuText().tag($0.id) }
+                    Picker("Preset", selection: Binding(get: { preset.need }, set: { need in
+                        if !preset.audience.isEmpty { audience = preset.audience }
+                        presetID = catalogue.preset(need: need, audience: audience)?.id ?? presetID
+                    })) {
+                        ForEach(catalogue.presets.filter(\.first)) { Text(verbatim: $0.need.fromCatalogue).menuText().tag($0.need) }
+                    }
+                }
+                if !preset.audience.isEmpty {
+                    TitledMenu(title: "Audience") {
+                        Picker("Audience", selection: $presetID) {
+                            ForEach(catalogue.presets.filter { $0.need == preset.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.id) }
+                        }
                     }
                 }
                 Text(verbatim: preset.description.fromCatalogue).readableWidth()

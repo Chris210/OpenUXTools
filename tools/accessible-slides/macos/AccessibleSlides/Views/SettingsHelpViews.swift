@@ -110,6 +110,8 @@ private struct AutomaticSettingsPane: View {
     var body: some View {
         @Bindable var model = model
         Form {
+            // First, because it sets the switches at the end.
+            Section { AutomaticPresetControl() }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")
@@ -130,7 +132,6 @@ private struct AutomaticSettingsPane: View {
                     .noteStyle()
             }
             Section {
-                AutomaticPresetControl()
                 if let catalogue = model.catalogue {
                     ForEach(catalogue.checks) { check in
                         Toggle(check.displayTitle, isOn: Binding(

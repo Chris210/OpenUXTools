@@ -888,24 +888,35 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 	];
 	// engine/src/presets.ts
-	/** What each audience is assumed to read. Sources and reasons are in the README. */
-	var AUDIENCES = [{
-		id: "school",
-		audience: "School",
-		note: "Lists sentences of more than 15 words, and slides that need more than 9 years of schooling to read.",
-		settings: {
-			longSentenceWords: 15,
-			readingLimit: "9"
+	/** What each audience is assumed to read: words in a sentence, and years of schooling. Sources and reasons are in the README. */
+	var AUDIENCES = [
+		{
+			id: "primary",
+			audience: "Primary school",
+			words: 10,
+			years: 6
+		},
+		{
+			id: "secondary",
+			audience: "Secondary school",
+			words: 15,
+			years: 9
+		},
+		{
+			id: "university",
+			audience: "University",
+			words: 25,
+			years: 13
+		},
+		{
+			id: "work",
+			audience: "Work",
+			words: 20,
+			years: 9
 		}
-	}, {
-		id: "university",
-		audience: "University",
-		note: "Lists sentences of more than 25 words, and slides that need more than 13 years of schooling to read.",
-		settings: {
-			longSentenceWords: 25,
-			readingLimit: "13"
-		}
-	}];
+	];
+	/** The audience picked first when a need is chosen. The app was first made for lectures. */
+	var FIRST_AUDIENCE = "university";
 	/** The changes the audience's limits belong to. */
 	var LANGUAGE = ["long-sentences", "reading-level"];
 	/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
@@ -917,9 +928,13 @@ var AccessibleSlidesEngine = (function(exports) {
 		id: `${id}-${a.id}`,
 		need,
 		audience: a.audience,
+		first: a.id === FIRST_AUDIENCE,
 		description,
-		note: a.note,
-		settings: a.settings,
+		note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
+		settings: {
+			longSentenceWords: a.words,
+			readingLimit: String(a.years)
+		},
 		on: on$1((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id))
 	}));
 	var PRESETS = [
@@ -927,6 +942,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "recommended",
 			need: "Recommended",
 			audience: "",
+			first: true,
 			note: "",
 			settings: {},
 			description: "The changes EverySlide suggests for most presentations. Use this when you do not know your audience.",
@@ -936,6 +952,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "accessibility",
 			need: "Accessibility only",
 			audience: "",
+			first: true,
 			note: "",
 			settings: {},
 			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
@@ -948,6 +965,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "low-vision",
 			need: "Low vision",
 			audience: "",
+			first: true,
 			note: "",
 			settings: { minimumPointSize: 32 },
 			description: "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.",
@@ -957,6 +975,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			id: "international-students",
 			need: "International students",
 			audience: "",
+			first: true,
 			note: "",
 			settings: {
 				longSentenceWords: 20,

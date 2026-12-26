@@ -12041,6 +12041,221 @@
         }
       }
     },
+    "Lists sentences of more than 10 words, and slides that need more than 6 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 10 كلمات، والشرائح التي تحتاج قراءتها إلى أكثر من 6 سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 10 paraules i de les diapositives que demanen més de 6 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 10 slov a snímky, k jejichž přečtení je potřeba více než 6 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 10 gair, a sleidiau sydd angen mwy na 6 blynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 10 ord og dias, der kræver mere end 6 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 10 Wörtern auf sowie Folien, für die man mehr als 6 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 10 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 6 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 10 palabras y de las diapositivas que exigen más de 6 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 10 sanan virkkeet ja diat, joiden lukeminen vaatii yli 6 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 10 mots et des diapositives qui demandent plus de 6 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־10 מילים ושל שקופיות שקריאתן דורשת יותר מ־6 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 10 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 6 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 10 riječi i slajdove za čije je čitanje potrebno više od 6 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 10 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 6 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 10 kata dan slide yang memerlukan lebih dari 6 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 10 parole e le slide che richiedono più di 6 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10語を超える文と、読むのに6年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 10단어를 초과하는 문장과 읽는 데 6년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 10 patah perkataan dan slaid yang memerlukan lebih daripada 6 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 10 ord og lysbilder som krever mer enn 6 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 10 woorden en van dia’s waarvoor meer dan 6 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 10 słów oraz slajdy, których przeczytanie wymaga więcej niż 6 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 10 palavras e os slides que exigem mais de 6 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 10 palavras e os diapositivos que exigem mais de 6 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 10 cuvinte și diapozitivele care cer peste 6 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 10 слов и слайдов, для чтения которых нужно более 6 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 10 slov a snímky, na ktorých prečítanie treba viac ako 6 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 10 besedami in diapozitive, za branje katerih je potrebnih več kot 6 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 10 ord och bilder som kräver mer än 6 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 10 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 6 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 10 sözcükten uzun cümleleri ve okunması 6 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 10 слів, і слайдів, для читання яких потрібно більше ніж 6 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 10 từ và các trang chiếu cần hơn 6 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 10 个词的句子，以及需要 6 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 10 個詞的句子，以及需要 6 年以上學校教育才能讀懂的投影片。"
+          }
+        }
+      }
+    },
     "Lists sentences of more than 15 words, and slides that need more than 9 years of schooling to read." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12467,6 +12682,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "列出超過 20 個字詞的句子，方便你拆分。措辭絕不會被自動更改。"
+          }
+        }
+      }
+    },
+    "Lists sentences of more than 20 words, and slides that need more than 9 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 20 كلمة، والشرائح التي تحتاج قراءتها إلى أكثر من 9 سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 20 paraules i de les diapositives que demanen més de 9 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 20 slov a snímky, k jejichž přečtení je potřeba více než 9 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 20 gair, a sleidiau sydd angen mwy na 9 mlynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 20 ord og dias, der kræver mere end 9 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 20 Wörtern auf sowie Folien, für die man mehr als 9 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 20 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 9 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 20 palabras y de las diapositivas que exigen más de 9 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 20 sanan virkkeet ja diat, joiden lukeminen vaatii yli 9 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 20 mots et des diapositives qui demandent plus de 9 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־20 מילים ושל שקופיות שקריאתן דורשת יותר מ־9 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 20 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 9 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 20 riječi i slajdove za čije je čitanje potrebno više od 9 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 20 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 9 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 20 kata dan slide yang memerlukan lebih dari 9 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 20 parole e le slide che richiedono più di 9 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "20語を超える文と、読むのに9年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 20단어를 초과하는 문장과 읽는 데 9년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 20 patah perkataan dan slaid yang memerlukan lebih daripada 9 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 20 ord og lysbilder som krever mer enn 9 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 20 woorden en van dia’s waarvoor meer dan 9 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 20 słów oraz slajdy, których przeczytanie wymaga więcej niż 9 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 20 palavras e os slides que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 20 palavras e os diapositivos que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 20 de cuvinte și diapozitivele care cer peste 9 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 20 слов и слайдов, для чтения которых нужно более 9 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 20 slov a snímky, na ktorých prečítanie treba viac ako 9 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 20 besedami in diapozitive, za branje katerih je potrebnih več kot 9 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 20 ord och bilder som kräver mer än 9 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 20 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 9 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 20 sözcükten uzun cümleleri ve okunması 9 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 20 слів, і слайдів, для читання яких потрібно більше ніж 9 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 20 từ và các trang chiếu cần hơn 9 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 20 个词的句子，以及需要 9 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 20 個詞的句子，以及需要 9 年以上學校教育才能讀懂的投影片。"
           }
         }
       }
@@ -16556,6 +16986,221 @@
         }
       }
     },
+    "Primary school" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدرسة الابتدائية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escola primària"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Základní škola, 1. stupeň"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ysgol gynradd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grundskolens yngre klasser"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grundschule"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δημοτικό σχολείο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Educación primaria"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alakoulu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "École primaire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בית ספר יסודי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्राथमिक स्कूल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osnovna škola"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Általános iskola"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah dasar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scuola primaria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小学校"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "초등학교"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah rendah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barneskole"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basisschool"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła podstawowa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino fundamental, anos iniciais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino primário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școală primară"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Начальная школа"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Základná škola, 1. stupeň"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osnovna šola"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Låg- och mellanstadiet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โรงเรียนประถมศึกษา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlkokul"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Початкова школа"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trường tiểu học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小學"
+          }
+        }
+      }
+    },
     "Raises body text to at least 24 pt. You can change the size. Text that would no longer fit keeps its size and gets a comment on the slide." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20211,217 +20856,217 @@
         }
       }
     },
-    "School" : {
+    "Secondary school" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المدرسة"
+            "value" : "المدرسة الثانوية"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escola"
+            "value" : "Escola secundària"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Střední škola"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ysgol"
+            "value" : "Ysgol uwchradd"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skole"
+            "value" : "Grundskolens ældre klasser og gymnasium"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schule"
+            "value" : "Weiterführende Schule"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Σχολείο"
+            "value" : "Γυμνάσιο και λύκειο"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Colegio"
+            "value" : "Educación secundaria"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Koulu"
+            "value" : "Yläkoulu ja lukio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "École"
+            "value" : "Collège et lycée"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "בית ספר"
+            "value" : "בית ספר תיכון"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्कूल"
+            "value" : "माध्यमिक स्कूल"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Srednja škola"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iskola"
+            "value" : "Középiskola"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sekolah"
+            "value" : "Sekolah menengah"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scuola"
+            "value" : "Scuola secondaria"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校"
+            "value" : "中学校・高校"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "학교"
+            "value" : "중·고등학교"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sekolah"
+            "value" : "Sekolah menengah"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skole"
+            "value" : "Ungdomsskole og videregående"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "School"
+            "value" : "Middelbare school"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Szkoła"
+            "value" : "Szkoła średnia"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escola"
+            "value" : "Ensino fundamental, anos finais, e médio"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escola"
+            "value" : "Ensino secundário"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Școală"
+            "value" : "Gimnaziu și liceu"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа"
+            "value" : "Средняя школа"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Stredná škola"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Šola"
+            "value" : "Srednja šola"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skola"
+            "value" : "Högstadiet och gymnasiet"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "โรงเรียน"
+            "value" : "โรงเรียนมัธยมศึกษา"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Okul"
+            "value" : "Ortaokul ve lise"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа"
+            "value" : "Середня школа"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trường phổ thông"
+            "value" : "Trường trung học"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "中小学"
+            "value" : "中学"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "中小學"
+            "value" : "中學"
           }
         }
       }
@@ -25582,6 +26227,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "W3C Making Content Usable (2021) · 門檻可調整"
+          }
+        }
+      }
+    },
+    "Work" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العمل"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feina"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práce"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwaith"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbejde"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbeit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εργασία"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabajo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Työ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Travail"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "עבודה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कार्यस्थल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Posao"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Munkahely"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tempat kerja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lavoro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "職場"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "직장"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tempat kerja"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbeid"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Werk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Praca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabalho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabalho"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serviciu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Работа"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práca"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbete"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ที่ทำงาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Робота"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nơi làm việc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "职场"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "職場"
           }
         }
       }

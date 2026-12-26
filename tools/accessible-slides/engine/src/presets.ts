@@ -17,10 +17,12 @@ type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceW
 
 export interface Preset {
   id: string;
-  /** Who it was put together for. Presets with the same `need` sit together in the menu. */
+  /** Who it was put together for: the first menu. */
   need: string;
-  /** Where the deck will be used, when there is a choice. */
+  /** Where the deck will be used: the second menu, shown when a need has more than one. */
   audience: string;
+  /** The one to start with when its need is chosen. */
+  first: boolean;
   description: string;
   /** What the audience changes. */
   note: string;
@@ -30,19 +32,15 @@ export interface Preset {
   on: Record<Level, CheckId[]>;
 }
 
-/** What each audience is assumed to read. Sources and reasons are in the README. */
-const AUDIENCES: { id: string; audience: string; note: string; settings: PresetSettings }[] = [
-  {
-    id: 'school', audience: 'School',
-    note: 'Lists sentences of more than 15 words, and slides that need more than 9 years of schooling to read.',
-    settings: { longSentenceWords: 15, readingLimit: '9' },
-  },
-  {
-    id: 'university', audience: 'University',
-    note: 'Lists sentences of more than 25 words, and slides that need more than 13 years of schooling to read.',
-    settings: { longSentenceWords: 25, readingLimit: '13' },
-  },
+/** What each audience is assumed to read: words in a sentence, and years of schooling. Sources and reasons are in the README. */
+const AUDIENCES = [
+  { id: 'primary', audience: 'Primary school', words: 10, years: 6 },
+  { id: 'secondary', audience: 'Secondary school', words: 15, years: 9 },
+  { id: 'university', audience: 'University', words: 25, years: 13 },
+  { id: 'work', audience: 'Work', words: 20, years: 9 },
 ];
+/** The audience picked first when a need is chosen. The app was first made for lectures. */
+const FIRST_AUDIENCE = 'university';
 /** The changes the audience's limits belong to. */
 const LANGUAGE: CheckId[] = ['long-sentences', 'reading-level'];
 
@@ -57,18 +55,26 @@ const these = (...ids: CheckId[]) => on((c) => [...ALWAYS, ...ids].includes(c.id
 
 const forNeed = (id: string, need: string, helps: Helps, description: string): Preset[] =>
   AUDIENCES.map((a) => ({
-    id: `${id}-${a.id}`, need, audience: a.audience, description, note: a.note, settings: a.settings,
+    id: `${id}-${a.id}`, need, audience: a.audience, first: a.id === FIRST_AUDIENCE, description,
+    note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
+    settings: { longSentenceWords: a.words, readingLimit: String(a.years) },
     on: on((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id)),
   }));
 
+/** The preset for a need: for the same audience as now if it has one. */
+export const presetFor = (need: string, audience: string): Preset => {
+  const choices = PRESETS.filter((p) => p.need === need);
+  return choices.find((p) => p.audience === audience) ?? choices.find((p) => p.first)!;
+};
+
 export const PRESETS: Preset[] = [
   {
-    id: 'recommended', need: 'Recommended', audience: '', note: '', settings: {},
+    id: 'recommended', need: 'Recommended', audience: '', first: true, note: '', settings: {},
     description: 'The changes EverySlide suggests for most presentations. Use this when you do not know your audience.',
     on: on((c) => c.automatic),
   },
   {
-    id: 'accessibility', need: 'Accessibility only', audience: '', note: '', settings: {},
+    id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
     description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
     on: on(() => false),
   },
@@ -79,12 +85,12 @@ export const PRESETS: Preset[] = [
   ...forNeed('adhd', 'ADHD', 'adhd',
     'Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides.'),
   {
-    id: 'low-vision', need: 'Low vision', audience: '', note: '', settings: { minimumPointSize: 32 },
+    id: 'low-vision', need: 'Low vision', audience: '', first: true, note: '', settings: { minimumPointSize: 32 },
     description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.',
     on: these('dyslexia-font', 'larger-text', 'line-spacing', 'left-aligned', 'bold-emphasis', 'no-capitals', 'plain-backgrounds', 'pattern-fills'),
   },
   {
-    id: 'international-students', need: 'International students', audience: '', note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
+    id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
     description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
     on: these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
   },
