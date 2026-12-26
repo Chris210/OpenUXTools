@@ -12,7 +12,7 @@
 // Nothing here reads or writes files or the network. The caller passes the
 // presentation in and decides where the result goes.
 
-import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, LEVELS, SOURCES, checksAt } from './catalogue.ts';
+import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, IELTS_LIMITS, LEVELS, SOURCES, checksAt } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
@@ -365,7 +365,7 @@ const remembered = new Map<string, { version: string; deck: SlideCopier }>();
 export const bridge = {
   version: VERSION,
   catalogue(): string {
-    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES }));
+    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES, ieltsLimits: IELTS_LIMITS }));
   },
   analyse(base64: string, optionsJson: string): string {
     return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));

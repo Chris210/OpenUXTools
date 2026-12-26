@@ -308,7 +308,17 @@ final class AppModel {
             var catalogue = try await Engine.shared.catalogue()
             catalogue.level = settings.wcagLevel
             self.catalogue = catalogue
-            let stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
+            var stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
+            // Reading level was made only at AAA until it joined A and AA as good
+            // practice. The switch saved for AAA must not turn a built-in profile
+            // into Custom, so once, at A or AA, it follows the profile in use.
+            let readingLevelKey = "readingLevelBelowAAA"
+            if catalogue.level != .aaa, !UserDefaults.standard.bool(forKey: readingLevelKey) {
+                if let check = catalogue.check("reading-level"), let profile = BuiltInProfile.allCases.first(where: { profile in
+                    catalogue.checks.allSatisfy { $0.id == check.id || stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
+                }), !stored.isEmpty { stored[check.id] = profile.isOn(check) }
+                UserDefaults.standard.set(true, forKey: readingLevelKey)
+            }
             // Checks added since the switches were saved follow the built-in
             // profile in use, so an update does not turn it into Custom.
             let profile = BuiltInProfile.allCases.first { profile in

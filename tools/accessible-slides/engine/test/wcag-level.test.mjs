@@ -2,6 +2,7 @@
 // The WCAG level chosen in Settings: which checks are made at A, AA and AAA,
 // and the checks that depend on it. Run with: npm test
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { XFRM, b64, box, deckFiles, edit, engine, para, rect, run, slideXml } from './deck.mjs';
 
@@ -156,6 +157,47 @@ test('reading level lists hard English text, and leaves short, plain or other-la
   assert.equal(found(deck(text('Interdisciplinary methodological considerations')), 'AAA', 'reading-level'), undefined);
   const german = edit(deck(text(hard)), 'ppt/slides/slide1.xml', (x) => x.replaceAll('lang="en-GB"', 'lang="de-DE"'));
   assert.equal(found(german, 'AAA', 'reading-level'), undefined);
+});
+
+test('below AAA, reading level is good practice with a limit people can change', () => {
+  const definition = (level) => levels[level].find((c) => c.id === 'reading-level');
+  for (const level of ['A', 'AA']) {
+    const { standard, group, automatic, behaviour } = definition(level);
+    assert.deepEqual({ standard, group, automatic, behaviour }, { standard: 'neurodivergent', group: 'Language', automatic: false, behaviour: 'flag' });
+  }
+  const aaa = definition('AAA');
+  assert.deepEqual([aaa.standard, aaa.group, aaa.automatic, aaa.reference], ['wcag', 'Understandable', true, 'SC 3.1.5 Reading Level · AAA']);
+
+  // About 15 years: over the default nine, under a limit of 18.
+  const files = deck(text('Students compare several interface patterns and explain which design supports the intended activity. They record observational evidence from each evaluation session and discuss the implications with another group. Every team then presents a considered summary of the principal usability problems.'));
+  const years = (level, readingLimit) => found(files, level, 'reading-level', readingLimit ? { settings: { readingLimit } } : {});
+  for (const level of ['A', 'AA']) {
+    assert.match(years(level)?.detail ?? '', /years of schooling/, level);
+    assert.equal(years(level, '18'), undefined, level);
+  }
+  assert.ok(years('AAA', '18'), 'AAA always uses nine years');
+  // Below AAA it is a suggestion, not a WCAG item, and it never changes the slide.
+  const only = { enabled: Object.fromEntries(levels.AA.map((c) => [c.id, c.id === 'reading-level'])) };
+  assert.deepEqual([years('A').severity, years('AA').severity, years('AAA').severity], ['suggestion', 'suggestion', 'review']);
+  assert.equal(apply(files, at('AA', only), 1).result.items.find((i) => i.checkId === 'reading-level').status, 'flag');
+});
+
+test('an IELTS band can be the reading level limit, except at AAA', () => {
+  const { ieltsLimits } = call('catalogue');
+  assert.deepEqual(ieltsLimits.map((l) => [l.bands, l.cefr, l.years]), [['4–5', 'B1', 7.9], ['5.5–6.5', 'B2', 8.4], ['7–8', 'C1', 9.6], ['8.5–9', 'C2', 9.9]]);
+  // The Mac app checks profile files against its own copy of the ids.
+  const swift = readFileSync(new URL('../../macos/AccessibleSlides/Model/Engine.swift', import.meta.url), 'utf8');
+  assert.deepEqual(/static let ids: Set<String> = \[(.*)\]/.exec(swift)[1].match(/[\w-]+/g), ieltsLimits.map((l) => l.id));
+
+  // About 9.5 years: over the limit for IELTS 5.5–6.5 and the default nine, under the one for IELTS 7–8.
+  const files = deck(text('Students compare two interface patterns and explain which design supports the task best. They record what every participant does in each session and discuss the implications with another group. Every team then gives a useful summary of the main usability problems.'));
+  const detail = (level, readingLimit) => found(files, level, 'reading-level', { settings: { readingLimit } })?.detail;
+  assert.match(detail('AA', 'ielts-b2') ?? '', /^Needs about 9\.\d years .* IELTS 5\.5–6\.5 \(CEFR B2\), about 8\.4 years of schooling, a rough guide\.$/);
+  assert.equal(detail('AA', 'ielts-c1'), undefined);
+  assert.ok(detail('AA', 'unknown'), 'an unknown limit is taken as nine years');
+  assert.doesNotMatch(detail('AAA', 'ielts-c1') ?? '', /IELTS/);
+  assert.ok(detail('AAA', 'ielts-c1'), 'AAA always uses nine years');
+  assert.match(apply(files, at('AA', { settings: { readingLimit: 'ielts-b2' } }), 1).result.reportHtml, /Reading level limit: IELTS 5\.5–6\.5 \(CEFR B2\)/);
 });
 
 test('the same link words for different places are listed at AAA only', () => {
