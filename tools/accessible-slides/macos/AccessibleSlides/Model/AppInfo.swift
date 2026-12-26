@@ -5,7 +5,7 @@
 import AppKit
 
 enum AppInfo {
-    /// Semantic Versioning (semver.org): MAJOR.MINOR.PATCH. 0.x means beta.
+    /// Semantic Versioning (semver.org): MAJOR.MINOR.PATCH, with a final .0 left off (1.1, not 1.1.0).
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
     }

@@ -378,7 +378,7 @@ In Review Each Change, **Who is this for?** is asked above the box where a deck 
 
 Author and developer: Christopher J. Parker ([ORCID 0000-0002-3435-1883](https://orcid.org/0000-0002-3435-1883)).
 
-Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH. A version starting with 0 is a beta. Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
+Versions follow [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH, with a final .0 left off (1.1, not 1.1.0). Change the version in one place, the Xcode target's **Marketing Version** (`MARKETING_VERSION`). The app reads it for Help and Sources and the About panel.
 
 ## Licence
 
