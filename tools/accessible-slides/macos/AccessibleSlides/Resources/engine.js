@@ -9301,6 +9301,23 @@ var AccessibleSlidesEngine = (function(exports) {
 		}) : e[r] = t, e;
 	}
 	// engine/src/context.ts
+	/**
+	* The name of every option. The type makes sure none is missing, and
+	* macos/Tests/EngineTypesTests.swift checks that the Mac app sends the same ones.
+	*/
+	var RUN_OPTIONS = {
+		enabled: true,
+		settings: true,
+		excluded: true,
+		reviewed: true,
+		altText: true,
+		titles: true,
+		commentDate: true,
+		languageHints: true,
+		pictureText: true,
+		suggestAsComments: true,
+		readingOrder: true
+	};
 	var Context = class {
 		*slides() {
 			const total = this.pkg.slides.length;
@@ -15733,6 +15750,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	exports.CHECKS = CHECKS;
 	exports.DEFAULT_SETTINGS = DEFAULT_SETTINGS;
 	exports.GROUPS = GROUPS;
+	exports.RUN_OPTIONS = RUN_OPTIONS;
 	exports.SOURCES = SOURCES;
 	exports.VERSION = VERSION;
 	exports.analyse = analyse;

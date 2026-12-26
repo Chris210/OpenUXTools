@@ -82,6 +82,7 @@ import type { ImageInfo } from './checks-slide.ts';
 
 export type { CheckId, Item, RunOptions, ImageInfo };
 export { CHECKS, GROUPS, SOURCES, DEFAULT_SETTINGS };
+export { RUN_OPTIONS } from './context.ts';
 export { sentenceStarts } from './checks-neuro.ts';
 
 export const VERSION = '0.1.0';

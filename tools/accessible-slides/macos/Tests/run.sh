@@ -53,3 +53,21 @@ build DelayedWork
 # DeckOpening reads files through DeckFile on a Mac.
 build DeckOpening DeckFile
 "$out/DeckOpening/tests" "$sample"
+
+build CopyNames
+mkdir "$out/names"
+"$out/CopyNames/tests" "$out/names"
+
+build SlideCopies
+"$out/SlideCopies/tests" "$out"
+
+# What the engine really sends, made by the engine.js inside the app. Without
+# Node.js, ENGINE_SAMPLES can name a folder of samples made earlier.
+samples=${ENGINE_SAMPLES:-$out/samples}
+[ -n "$ENGINE_SAMPLES" ] || node "$here/engine-samples.mjs" "$samples"
+
+build FixProfiles EngineTypes
+"$out/FixProfiles/tests" "$samples"
+
+build EngineTypes
+"$out/EngineTypes/tests" "$samples"

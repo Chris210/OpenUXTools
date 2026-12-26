@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Writes what the app's own copy of the engine answers for the test deck, as
+// JSON files, for the Swift tests to read. Needs only Node.js, no packages.
+// Usage: node engine-samples.mjs <folder>
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const at = (path) => new URL(path, import.meta.url);
+const folder = process.argv[2];
+mkdirSync(folder, { recursive: true });
+
+const context = vm.createContext({});
+vm.runInContext(readFileSync(at('../AccessibleSlides/Resources/engine.js'), 'utf8'), context);
+const { bridge, RUN_OPTIONS } = vm.runInContext('AccessibleSlidesEngine', context);
+const deck = readFileSync(at('../../engine/test/fixtures/problem-deck.pptx')).toString('base64');
+const names = JSON.stringify({ fileName: 'deck.pptx', outputName: 'copy.pptx', date: '1 January 2027' });
+
+const save = (name, answer) => {
+  const { ok, value, error } = JSON.parse(answer);
+  if (!ok) throw new Error(`${name}: ${error.message}`);
+  writeFileSync(`${folder}/${name}.json`, JSON.stringify(value));
+};
+save('catalogue', bridge.catalogue());
+save('analysis', bridge.analyse(deck, '{}'));
+save('result', bridge.apply(deck, '{}', names));
+writeFileSync(`${folder}/options.json`, JSON.stringify(Object.keys(RUN_OPTIONS)));
+writeFileSync(`${folder}/error.json`, bridge.analyse('bm90IGEgZGVjaw==', '{}'));

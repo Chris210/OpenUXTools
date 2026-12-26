@@ -57,7 +57,7 @@ enum AutomaticPipeline {
         // The same preset and changes as Automatic in the window (Settings › Automatic).
         var options = RunOptions(enabled: AutomaticChoices.enabled(in: catalogue),
                                  settings: AutomaticChoices.settings(settings, in: catalogue), excluded: [], reviewed: [],
-                                 altText: [:], titles: [:], commentDate: commentDate())
+                                 altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.
         options.suggestAsComments = true
@@ -96,9 +96,9 @@ enum AutomaticPipeline {
         }
 
         // 4. Apply and save next to the original.
-        let format = AppModel.automaticFormat(for: url)
-        let outputName = AppModel.defaultOutputName(for: url, format: format)
-        let pptxName = AppModel.baseName(outputName) + ".pptx"
+        let format = ExportFormat.automatic(for: url)
+        let outputName = CopyNames.suggested(for: url, ending: format.fileExtension)
+        let pptxName = CopyNames.base(outputName) + ".pptx"
         let result = try await Engine.shared.apply(data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
         let fixed = result.fileData
         guard !fixed.isEmpty else {
@@ -107,30 +107,19 @@ enum AutomaticPipeline {
         }
         // Chosen just before the file is written: the same shortcut may be
         // running on another file whose copy has the same name.
-        func destination() -> URL { AppModel.unusedURL(url.deletingLastPathComponent().appendingPathComponent(outputName)) }
+        func destination() -> URL { CopyNames.unused(url.deletingLastPathComponent().appendingPathComponent(outputName)) }
         let saved: URL
         if format.needsKeynote || format.needsLibreOffice {
-            let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
-            try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-            defer { try? FileManager.default.removeItem(at: work) }
-            let pptx = work.appendingPathComponent(pptxName)
-            try fixed.write(to: pptx, options: .atomic)
-            let converted = format.needsKeynote
-                ? try await KeynoteConverter.convertToKeynote(pptx)
-                : try await OfficeConverter.convert(pptx, to: format)
-            saved = destination()
-            try FileManager.default.moveItem(at: converted, to: saved)
+            saved = try await TemporaryFiles.withExportFolder { work in
+                let converted = try await format.convert(fixed, named: pptxName, in: work)
+                let place = destination()
+                try FileManager.default.moveItem(at: converted, to: place)
+                return place
+            }
         } else {
             saved = destination()
             try fixed.write(to: saved, options: .atomic)
         }
         return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview)
-    }
-
-    private static func commentDate() -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
-        return formatter.string(from: Date())
     }
 }

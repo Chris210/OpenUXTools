@@ -571,3 +571,11 @@ struct PrivacySheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+extension Source {
+    /// The Harvard reference with an italic title and a working link.
+    var reference: AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: harvard ?? citation, options: options)) ?? AttributedString(citation)
+    }
+}
