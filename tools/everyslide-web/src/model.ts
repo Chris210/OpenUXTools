@@ -211,6 +211,8 @@ export interface FileHelp {
   stepsTitle: string;
   steps: string[];
   keynote?: boolean;
+  /** True when the page must be loaded again before anything else works. */
+  reload?: boolean;
 }
 
 const saveAs = (why: string, title: string, name: string): FileHelp => ({
@@ -275,10 +277,25 @@ export function helpForError(code: string, message: string, name: string): FileH
         stepsTitle: 'Save a new copy first',
         steps: [`Open “${name}” in PowerPoint. If it does not open there, find another copy.`, 'Choose File › Save As and pick PowerPoint Presentation (.pptx).', 'Add the new copy here.'],
       };
+    case 'not-loaded':
+      return {
+        title: 'This page needs to be reloaded',
+        why: 'EverySlide was updated while this page was open, or your connection dropped. Nothing is wrong with your deck.',
+        stepsTitle: 'Reload, then add your deck again',
+        steps: ['Choose Reload This Page.', `Add “${name}” again.`, 'If this message comes back, check your internet connection.'],
+        reload: true,
+      };
+    case 'moved':
+      return {
+        title: 'This page can no longer read your file',
+        why: `“${name}” was moved, renamed or saved again after you added it.`,
+        stepsTitle: 'Add it again',
+        steps: ['Close the deck in PowerPoint if it is open there.', 'If it is in OneDrive, iCloud or another cloud folder, wait until it has downloaded.', 'Add the file here again.'],
+      };
     case 'crashed':
       return {
         title: 'This deck is too large for this browser',
-        why: 'The browser ran out of memory while working on it. Your file has not changed.',
+        why: 'It is over 4 GB, or the browser ran out of memory while working on it. Your file has not changed.',
         stepsTitle: 'Make it smaller, or use a computer',
         steps: ['Close other tabs, then try again. On a phone or tablet, try a computer.', 'If that does not work, use Compress Pictures in PowerPoint and save a copy.', 'Add the new copy here.'],
       };

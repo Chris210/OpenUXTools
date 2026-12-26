@@ -33,11 +33,17 @@ Some changes also need a decision about the page. `OPTION_USE` in [`src/model.ts
 
 The engine runs in a Web Worker, so the page stays responsive during a large deck.
 
+## Large decks
+
+Decks can be up to 4 GB. Pictures, video and sound are nearly all of a large file, and the engine never needs them. So [`src/deck-file.ts`](src/deck-file.ts) gives the engine the deck with those parts empty, then puts them back from the original file. The Mac app does the same.
+
+A deck over 100 MB is not copied into memory. The page reads it from the disk as it goes, and asks for it again if the file has changed since it was added.
+
 ## Slide pictures
 
 [`src/slide.ts`](src/slide.ts) draws the slides in the browser with [`@aiden0z/pptx-renderer`](https://github.com/aiden0z/pptx-renderer) (Apache 2.0). Browsers can't draw a PowerPoint slide themselves, and sending the deck to a server to be drawn would break the promise that it never leaves the device.
 
-The library is larger than the rest of the page, so it is loaded only when a slide is about to be shown. The page's security policy stops it, like everything else here, from contacting another site.
+The library is given a deck with only the one slide in it. It is larger than the rest of the page, so it is loaded only when a slide is about to be shown. The page's security policy stops it, like everything else here, from contacting another site.
 
 The pictures are close, but they are not PowerPoint's own. Fonts missing from the device are replaced, and effects, charts and diagrams can look different. Videos show their still picture.
 

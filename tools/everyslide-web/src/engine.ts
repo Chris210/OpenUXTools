@@ -4,8 +4,8 @@
 import type { Reply, Request, Tasks } from './engine.worker.ts';
 
 export type Progress = { slide: number; total: number; pass: string; done: number };
-type Rest<T> = T extends (bytes: never, ...args: infer A) => unknown ? A : never;
-export type Answer<K extends keyof Tasks> = ReturnType<Tasks[K]>;
+type Rest<T> = T extends (deck: never, ...args: infer A) => unknown ? A : never;
+export type Answer<K extends keyof Tasks> = Awaited<ReturnType<Tasks[K]>>;
 
 export class EngineError extends Error {
   constructor(readonly code: string, message: string) {
@@ -25,7 +25,12 @@ const waiting = new Map<number, Waiting>();
 
 function start(): Worker {
   const started = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' });
+  let ready = false;
   started.onmessage = ({ data }: MessageEvent<Reply>) => {
+    if ('ready' in data) {
+      ready = true;
+      return;
+    }
     const caller = waiting.get(data.id);
     if (!caller) return;
     if ('progress' in data) {
@@ -36,8 +41,10 @@ function start(): Worker {
     if ('error' in data) caller.reject(new EngineError(data.error.code, data.error.message));
     else caller.resolve(data.value);
   };
-  // The worker itself failed, most likely because the deck needs more memory than the browser allows.
-  started.onerror = () => stop('crashed');
+  // Before it is ready, the engine could not be loaded: the site was updated
+  // while the page was open, or the connection dropped. After that, the deck
+  // most likely needs more memory than the browser allows.
+  started.onerror = () => stop(ready ? 'crashed' : 'not-loaded');
   return started;
 }
 
@@ -60,7 +67,7 @@ export function ask<K extends keyof Tasks>(
   const id = ++lastId;
   return new Promise((resolve, reject) => {
     waiting.set(id, { resolve: resolve as (value: unknown) => void, reject, onProgress });
-    // A Blob is passed by reference, so a large deck is not copied each time.
+    // A Blob or File is passed by reference, so a large deck is not copied each time.
     const request: Request = { id, deck: deck.id, file: deck.file, task, args };
     worker!.postMessage(request);
   });

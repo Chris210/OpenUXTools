@@ -35,8 +35,9 @@ const iconMaskableSvg = readFileSync(
 /**
  * Emits manifest.webmanifest, the app icons and sw.js. The service worker
  * caches every file in the build (cache first), so the tool works offline
- * after the first visit. Each build gets a new cache name, and old caches
- * are removed when the new worker takes over.
+ * after the first visit. Each build gets a new cache name. When a new build
+ * takes over, the one before it is kept: a page that was already open still
+ * asks for its own files, which the server no longer has. Older ones go.
  */
 export function offlinePlugin(tool: ToolInfo): Plugin {
   return {
@@ -124,7 +125,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith(PREFIX) && key !== CACHE).map((key) => caches.delete(key)),
+        // Keys come in the order they were made, so the last is the one before this.
+        keys.filter((key) => key.startsWith(PREFIX) && key !== CACHE).slice(0, -1).map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),
   );
@@ -136,9 +138,11 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     // Hosts that send "Vary: Origin" would otherwise never match scripts, which
     // the browser asks for with a different Origin from the one cached.
-    caches.match(request, { ignoreSearch: request.mode === 'navigate', ignoreVary: true }).then(
-      (cached) => cached || fetch(request),
-    ),
+    caches.open(CACHE)
+      .then((cache) => cache.match(request, { ignoreSearch: request.mode === 'navigate', ignoreVary: true }))
+      // Not in this build: a file of the build before it, for a page that is still open.
+      .then((cached) => cached || caches.match(request, { ignoreVary: true }))
+      .then((cached) => cached || fetch(request)),
   );
 });
 `;

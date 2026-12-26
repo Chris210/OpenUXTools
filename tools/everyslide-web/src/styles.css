@@ -302,7 +302,7 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 
 .notice { display: flex; gap: var(--oux-space-4); padding: 1.125rem 1.25rem; border-radius: 1rem; background: var(--oux-color-accent-tint); }
 .notice > .icon { margin-top: 0.2rem; color: var(--oux-color-accent); }
-.notice p { max-width: 70ch; }
+.notice p, .help__main p { max-width: none; }
 .notice--check { background: var(--oux-color-warning-tint); }
 .notice--check > .icon { color: var(--oux-color-warning); }
 .notice--done { background: var(--oux-color-success-tint); }

@@ -55,7 +55,7 @@ export function helpView(): View {
           help.why && h('p', {}, help.why),
           h('h2', { class: 'h3' }, help.stepsTitle),
           h('ol', { class: 'help__steps' }, ...help.steps.map((step) => h('li', {}, step))),
-          h('div', { class: 'row' }, chooseFile('Choose Another File'), help.title.startsWith('Something went wrong') && outsideLink('quiet', 'Report a Problem', `${GITHUB}/issues`))),
+          h('div', { class: 'row' }, help.reload ? button('primary', 'Reload This Page', () => location.replace(location.pathname + location.search)) : chooseFile('Choose Another File'), help.title.startsWith('Something went wrong') && outsideLink('quiet', 'Report a Problem', `${GITHUB}/issues`))),
         // Only a Mac visitor can use it, and only after the way that needs no Mac.
         help.keynote && onMac && h('div', { class: 'card help__side' },
           h('h2', { class: 'h3' }, 'Work with Keynote often?'),

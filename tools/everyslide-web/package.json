@@ -14,12 +14,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test test/*.test.ts",
+    "test": "node --experimental-transform-types --test test/*.test.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@aiden0z/pptx-renderer": "^1.4.0",
     "@openuxtools/accessible-slides": "*",
-    "@openuxtools/common": "*"
+    "@openuxtools/common": "*",
+    "fflate": "^0.8.4"
   }
 }
