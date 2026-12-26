@@ -39,6 +39,7 @@ const answers = {
   comments: { ...mixed, suggestAsComments: true },
   checked: { ...none, altText: alt(true)(pictures), titles: named(true) },
   off: { ...none, titles: named(true), enabled: { 'alt-text': false } },
+  longer: { ...none, enabled: { 'overview-slide': true } }, // adds a slide at the start
 };
 for (const [name, options] of Object.entries(answers)) {
   writeFileSync(`${folder}/${name}-answers.json`, JSON.stringify(options));

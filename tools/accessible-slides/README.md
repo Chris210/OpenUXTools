@@ -6,7 +6,7 @@ EverySlide is an open-source native macOS application for improving PowerPoint p
 
 [Official EverySlide website](https://everyslide.co.uk/) · [Presentation accessibility knowledge centre](https://everyslide.co.uk/guides/)
 
-**Requirements:** macOS 14 Sonoma or later. Keynote and LibreOffice are needed only for relevant conversions. The Mac application is currently in beta.
+**Requirements:** macOS 14 Sonoma or later. Keynote and LibreOffice are needed only for relevant conversions.
 
 Your slides are processed on-device, with no account or cloud upload. Optional Apple Intelligence features are disabled by default, and the app may connect to GitHub to check for updates. Review suggested image descriptions and unresolved accessibility issues before sharing a deck. The tool cannot prove WCAG conformance.
 
@@ -21,7 +21,7 @@ Your slides are processed on-device, with no account or cloud upload. Optional A
 
 EverySlide was called Accessible Slides during early development. The code still lives in `tools/accessible-slides/`, the Xcode project and module are still named `AccessibleSlides`, and the bundle identifier is still `org.openuxtools.accessibleslides`, so settings, saved fix profiles, recent files and the Keynote permission carry over. Decks saved under the old name are recognised, so their slide numbers and comments are not added twice.
 
-**Status:** macOS beta. The Mac app is native Swift and SwiftUI. After beta, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
+**Status:** macOS app released. The Mac app is native Swift and SwiftUI. Later, the same engine will be reused in a Tauri app for Windows, macOS and Linux.
 
 ## Open and run it in Xcode
 
@@ -44,10 +44,10 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 ## What it does
 
-Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
+Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time. Both start with one question, **Who is this for?**, and share the answer.
 
-- **Automatic:** choose a [preset](#presets), add a deck, and the app makes that preset's changes. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Check Suggestions…**, or **Add Alt Text…** when some images have none) or **Save Without Checking…**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
-- **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export.
+- **Automatic:** answer the question (each answer is a [preset](#presets)), add a deck, and the app makes that preset's changes. Before saving, one screen shows the slides before and after, starting with the slide that changed most, and the alt text and slide titles it wrote: check them now (**Check Suggestions…**, or **Add Alt Text…** when some images have none) or **Save Without Checking…**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export. Choose fixes shows only the fixes the deck needs; **Show all changes** lists the rest. Preview opens while alt text is still being written, and each description is added when it is ready. An export waits for the last one, and can be cancelled.
 
 Alt text and slide titles written by the app are marked **Needs your review** in the app and in the report until a person checks them. The saved presentation is different: if you save without checking, they are written into it as they are, with nothing to mark them. To leave them as comments on their slides instead, change Settings › Automatic.
 
@@ -133,7 +133,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
 | Focus and orientation | Speaker notes | Lists slides with no speaker notes, once for the whole deck. Good practice, not a WCAG criterion. The first slide, other title slides and slides EverySlide added are skipped, and notes are never written for you | |
 
-Automatic makes the changes in the chosen [preset](#presets). The first one, Recommended, leaves out calmer colours, the overview slide, speaker notes and, at A and AA, reading level. Calmer colours changes how the deck looks and the overview slide adds a slide, so both wait for a choice. Speaker notes are left out because many decks have none, and reading level because subject terms alone can raise it. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
+Automatic makes the changes in the chosen [preset](#presets). The first one, Anyone, leaves out calmer colours, the overview slide, speaker notes and, at A and AA, reading level. Calmer colours changes how the deck looks and the overview slide adds a slide, so both wait for a choice. Speaker notes are left out because many decks have none, and reading level because subject terms alone can raise it. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
 
 Where the tags come from: dyslexic tags follow the British Dyslexia Association style guide; autistic tags follow the Home Office posters on designing for autistic users (simple colours, plain English, simple sentences, simple and consistent layouts; avoid bright contrasting colours, figures of speech and idioms, and cluttered layouts); the motion and sound tags also rest on the sensory reactivity described in DSM-5; ADHD tags follow the W3C COGA patterns on helping users focus and orient (limit interruptions, avoid too much content, a summary of long content, consistent design). Matching a change to a group is this tool’s judgement from those sources, not a published classification.
 
@@ -171,43 +171,43 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 ### Presets
 
-A preset is one choice that decides which changes are made. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
+A preset is the answer to **Who is this for?**: one choice that decides which changes are made. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
 
 A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The app and the page say so beside the menu, and every switch can still be changed.
 
-Every preset makes every accessibility (WCAG) change, except **Panels behind text** at level AAA, which stays off because it may change brand colours. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask for an audience: Primary school, Secondary school, University or Work. The audience changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
+Every preset makes every accessibility (WCAG) change, except **Panels behind text** at level AAA, which stays off because it may change brand colours. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask **Where will they use it?**: Primary school, Secondary school, University or Work. The place changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
 
-| Change | Recommended | Accessibility only | Dyslexia | Autism | ADHD | Low vision | International students |
+| Change | Anyone | Dyslexia | Autism | ADHD | Low vision | International students | Accessibility only |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Dyslexia-friendly font | Yes | – | Yes | – | – | Yes | – |
-| Larger text | Yes | – | Yes | – | – | Yes | – |
-| Line spacing 1.5 | Yes | – | Yes | – | – | Yes | – |
-| Left-aligned text | Yes | – | Yes | – | – | Yes | – |
-| Bold for emphasis | Yes | – | Yes | – | – | Yes | – |
-| No continuous capitals | Yes | – | Yes | – | – | Yes | – |
-| Soft background | Yes | – | Yes | – | – | – | – |
-| Plain backgrounds behind text | Yes | – | Yes | Yes | – | Yes | – |
-| Reduce motion | Yes | – | – | Yes | Yes | – | – |
-| Busy slides | Yes | – | Yes | Yes | Yes | – | – |
-| Slide numbers | Yes | – | – | – | Yes | – | – |
-| Plain fills instead of patterns | Yes | – | – | Yes | – | Yes | – |
-| Calmer colours | – | – | – | Yes | – | – | – |
-| No sound effects | Yes | – | – | Yes | Yes | – | – |
-| Long sentences | Yes | – | Yes | Yes | Yes | – | Yes |
-| Reading level | – | – | Yes | Yes | Yes | – | Yes |
-| Figures of speech | Yes | – | – | Yes | – | – | Yes |
-| Consistent layout | Yes | – | Yes | Yes | – | – | – |
-| Overview slide | – | – | – | – | Yes | – | – |
-| Paragraphs as bullet points | Yes | – | Yes | Yes | Yes | – | Yes |
-| Reward symbols | Yes | – | Yes | Yes | Yes | – | – |
-| Leftover text | Yes | – | Yes | Yes | Yes | Yes | Yes |
+| Dyslexia-friendly font | Yes | Yes | – | – | Yes | – | – |
+| Larger text | Yes | Yes | – | – | Yes | – | – |
+| Line spacing 1.5 | Yes | Yes | – | – | Yes | – | – |
+| Left-aligned text | Yes | Yes | – | – | Yes | – | – |
+| Bold for emphasis | Yes | Yes | – | – | Yes | – | – |
+| No continuous capitals | Yes | Yes | – | – | Yes | – | – |
+| Soft background | Yes | Yes | – | – | – | – | – |
+| Plain backgrounds behind text | Yes | Yes | Yes | – | Yes | – | – |
+| Reduce motion | Yes | – | Yes | Yes | – | – | – |
+| Busy slides | Yes | Yes | Yes | Yes | – | – | – |
+| Slide numbers | Yes | – | – | Yes | – | – | – |
+| Plain fills instead of patterns | Yes | – | Yes | – | Yes | – | – |
+| Calmer colours | – | – | Yes | – | – | – | – |
+| No sound effects | Yes | – | Yes | Yes | – | – | – |
+| Long sentences | Yes | Yes | Yes | Yes | – | Yes | – |
+| Reading level | – | Yes | Yes | Yes | – | Yes | – |
+| Figures of speech | Yes | – | Yes | – | – | Yes | – |
+| Consistent layout | Yes | Yes | Yes | – | – | – | – |
+| Overview slide | – | – | – | Yes | – | – | – |
+| Paragraphs as bullet points | Yes | Yes | Yes | Yes | – | Yes | – |
+| Reward symbols | Yes | Yes | Yes | Yes | – | – | – |
+| Leftover text | Yes | Yes | Yes | Yes | Yes | Yes | – |
 | Speaker notes | – | – | – | – | – | – | – |
 
-This is what Automatic does. On the web, Recommended starts with the switches the page always started with: Busy slides and Slide numbers off, Reading level and Speaker notes on. The person sees and can change that list before anything is made.
+This is what Automatic does. On the web, Anyone starts with the switches the page always started with: Busy slides and Slide numbers off, Reading level and Speaker notes on. The person sees and can change that list before anything is made.
 
 | Preset | Long sentences: lists more than | Reading level: lists more than | Smallest body text |
 | --- | --- | --- | --- |
-| Recommended, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
+| Anyone, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
 | Primary school (Dyslexia, Autism, ADHD) | 10 words | 6 years of schooling | Your setting |
 | Secondary school (Dyslexia, Autism, ADHD) | 15 words | 9 years of schooling | Your setting |
 | University (Dyslexia, Autism, ADHD) | 25 words | 13 years of schooling | Your setting |
@@ -225,7 +225,7 @@ At WCAG level AAA, the reading level limit is always nine years.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
 - **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 
-**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Switches you change in Settings › Automatic are kept when you choose another preset, and the app says how many there are. On the web and in Review Each Change, choosing a preset sets every switch.
+**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Switches you change in Settings › Automatic are kept when you choose another preset, and the app says how many there are. On the web and in Review Each Change, choosing a preset sets every switch. In the Mac app the answer is remembered and shared by both modes and Shortcuts.
 
 ### Large slides
 
@@ -239,11 +239,12 @@ Files you open are added to **File › Open Recent** and the app's Dock menu, li
 
 Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
-## Known limits of this beta
+## Known limits
 
 - Reads **PowerPoint (.pptx)**. Old **.ppt**, **OpenDocument (.odp)** and **WPS Presentation (.dps, .dpt)** files are converted to .pptx on the Mac by LibreOffice, if it is installed, then processed as normal; the original is never changed. LibreOffice reads WPS files with its PowerPoint 97 filter and ignores WPS-only features; fixed WPS decks are saved as .pptx, which WPS Office opens. **Keynote (.key)** files are converted to .pptx by Keynote itself, which must be installed (macOS asks once for permission to control Keynote); the Keynote file format is private, and LibreOffice only reads files from Keynote 5 and earlier. A PDF has lost the slide structure (titles, reading order) the checks need, so the app asks for the original deck first. As a second choice, the Import screen offers to convert the PDF to a .pptx with LibreOffice's PDF import (`--infilter=impress_pdf_import`), only if the person presses Convert PDF Anyway, after a warning that slide titles will be missing, text may become loose boxes and the layout may change. LibreOffice reads a temporary copy, so the PDF is never changed. The review screens and the report say that the copy was converted from a PDF. Automatic saves such a copy as .pptx. The Make Slides Accessible action does not convert PDFs. A **Tools** menu has **Install LibreOffice**, which opens the LibreOffice download page, and every mention of LibreOffice in the interface text links to that page (underlined; the menu item and the Get LibreOffice buttons give the same link from the keyboard). **Tools › Install Accessible Fonts** makes every font offered on Choose fixes available to other apps: Atkinson Hyperlegible Next (Regular, Bold, Italic and Bold Italic, included in the app) is copied to `~/Library/Fonts`, with no download or password. Files already there are never replaced. Arial and Verdana come with macOS and their licences do not allow EverySlide to include them, so if one is missing the app says so and offers to open Font Book. **Tools › Download Slide Templates** opens the browser and downloads the [EverySlide templates](templates/README.md) from the website.
 - Exports **.pptx**, **Keynote (.key)**, **tagged PDF (PDF/UA)** and **.odp**; in Review Each Change you choose the format on the Export step (Settings sets the default), and Automatic saves in the same format as the original (.pptx, .odp or .key; old .ppt and WPS files are saved as .pptx). Keynote copies are made by Keynote from the fixed .pptx. Each Keynote ⇄ PowerPoint conversion can change some animations, text and image effects, and missing fonts (for PowerPoint into Keynote, see [Apple: Keynote compatibility](https://www.apple.com/keynote/compatibility/)); Keynote has no reading-order setting, so reading-order fixes may not survive, and whether alt text survives the round trip has not yet been tested. PDF and ODP are made from the fixed .pptx by [LibreOffice](https://www.libreoffice.org) (free, open source), which must be installed separately; it runs locally with no window. PDF tagging is only as good as LibreOffice's conversion, so check exported PDFs with a PDF/UA checker such as PAC. The accessibility report is off by default; choose HTML, CSV or PDF in Settings or on the Export step. All three hold the same findings. The CSV has one row for each finding, and cells that a spreadsheet could run as a formula start with a tab, as [OWASP advises](https://owasp.org/www-community/attacks/CSV_Injection). The PDF is made from the HTML report by LibreOffice, opened as a Writer document (`--infilter="HTML (StarWriter)"`): opened as a web page, LibreOffice's default, it loses the main heading and fails PDF/UA-1. The Writer route passed veraPDF's PDF/UA-1 check in December 2026 (LibreOffice 24.2 on Linux), which covers only what a machine can verify.
 - **Before and After** stay at the top of the Preview step while the lists under them scroll. Reading order, Needs your review, Plain-English suggestions and Changes each start closed, with the number of items beside the name. Each list holds only what belongs to the slide being previewed, so a deck is reviewed slide by slide. Changes to the whole deck are listed with slide 1. **Needs your review** holds alt text, slide titles, changes to confirm and anything only flagged; **Changes** holds the rest. Beside the buttons, the app says how many items still need your review and on which slides. With very large text in a short window the slides scroll with the page instead, so there is room to read the lists
+- **Slides added:** when the copy has more slides than the deck, Preview, Automatic, Export, Shortcuts, the report and the web version all say so, with how many were added at the start and how many continue text that ran over (`growthNote` in the engine; `SlideGrowth.swift` on the Mac).
 - **One count of what is left to check:** each picture without checked alt text, each slide title nobody has checked, and each other thing listed on a slide counts as one. Preview, Export, Automatic, the saved sheet, Shortcuts, the report and the web version all add up the same number from the engine (`Item.left`; `ReviewList.swift` on the Mac). The numbers on Choose fixes are different: they count kinds of issue. The app says a copy is ready only when no alt text is missing and no alt text or title is unchecked.
 - **Alt text is checked beside its slide:** the sheet that goes through alt text and titles one at a time shows the picture and the whole slide it is on.
 - **Reading order** on the Preview step lists what screen readers find on the After slide, in the order saved in the file, with a warning for anything that has no description. **Move Up** and **Move Down** change the order for that slide, **Use Automatic Order** goes back, and every exported format is made from the result. A chosen order is kept even if the automatic Reading order check is off. PowerPoint uses one list for reading order and layers, so shapes with nothing to read stay behind what they were behind, and overlapping objects that swap places are marked Needs your review. **Listen** asks VoiceOver to read the slide when VoiceOver is on, and uses the Mac's own voice when it is off. VoiceOver is the only screen reader [built into macOS](https://support.apple.com/guide/mac-help/accessibility-features-for-vision-mchl67c83f41/mac); the rows are ordinary selectable text, so Speak selection, Speak item under the pointer and Accessibility Reader can use them as well. The list shows what the file says, not the exact words PowerPoint or Keynote will use. JAWS, NVDA and Narrator are left until there is a Windows version. The panel says that the order is saved in the file but that each screen reader, such as VoiceOver, NVDA, JAWS or Narrator, may announce it differently; it does not imitate any of them.
@@ -359,7 +360,7 @@ When the app opens, the sidebar is hidden in Automatic and shown in Review Each 
 
 ## Fix profiles
 
-In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). The menu also has the [presets](#presets) for Dyslexia, Autism, ADHD, Low vision and International students, with an Audience menu beside it for the first three. Recommended and Accessibility only are left out, because the built-in profiles cover them. A preset here makes every accessibility change, including Panels behind text at AAA, because you see each one before you export. Its limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another profile brings back your own, and Automatic never uses them. Choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
+In Review Each Change, **Who is this for?** is asked above the box where a deck is added, and one line at the top of Choose fixes shows the answer, with a **Change…** button. The answer sets which fixes are on. Changing any switch sets it to **Custom**. The menu has the [presets](#presets), then **Neurodivergent only** (the recommended neurodivergent changes), then your saved profiles under **My profiles**. A preset here makes every accessibility change, including Panels behind text at AAA, because you see each one before you export. Its limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another answer brings back your own, and Automatic never uses them. In the **Profile** menu on Choose fixes, choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to My profiles by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
 
 ## Languages
 

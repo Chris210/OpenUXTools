@@ -53,7 +53,7 @@ export interface Deck {
 }
 
 /**
- * Whether a preset makes a change. Recommended keeps each change as it starts
+ * Whether a preset makes a change. Anyone keeps each change as it starts
  * in Choose Fixes, because the person sees and confirms the list here. In
  * Automatic, nobody does, so it leaves out changes that need a decision.
  */
@@ -123,6 +123,9 @@ export function rows(deck: Deck, standard: Standard): Row[] {
       };
     });
 }
+
+/** The checks that found nothing. Their switches still work, as a later answer can change what they find. */
+export const clear = (deck: Deck, standard: Standard) => checksIn(standard).filter((check) => !deck.result.items.some((i) => i.checkId === check.id));
 
 const HELPS = { autistic: 'autistic', dyslexic: 'dyslexic', adhd: 'ADHD' };
 export const helpsWords = (check: CheckDefinition) => (check.helps.length ? `Helps: ${check.helps.map((h) => HELPS[h]).join(', ')}` : '');

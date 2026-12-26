@@ -81,7 +81,7 @@ enum AppInfo {
             attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: NSColor.labelColor]
         ))
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationVersion: "\(version) (beta)",
+            .applicationVersion: version,
             // macOS puts this in brackets after the version, in every language.
             .version: build,
             .credits: credits,

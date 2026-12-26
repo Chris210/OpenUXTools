@@ -6,7 +6,7 @@
 import { analyse, apply } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { RunOptions } from '@openuxtools/accessible-slides/engine/index.ts';
 import { OpenError } from '@openuxtools/accessible-slides/engine/pptx.ts';
-import { addedSlidesNote } from '@openuxtools/accessible-slides/engine/report.ts';
+import { addedSlidesNote, growthNote } from '@openuxtools/accessible-slides/engine/report.ts';
 import { SlideCopier } from '@openuxtools/accessible-slides/engine/slidecopy.ts';
 import type { ApplyNames } from '@openuxtools/accessible-slides/engine/index.ts';
 import { DeckFile, FileChanged } from './deck-file.ts';
@@ -16,22 +16,29 @@ const post = (message: unknown, transfer: Transferable[] = []) => (self as unkno
 /** What the page can ask for. The answer to each has the same key. */
 const tasks = {
   check: ({ light }: DeckFile, options: RunOptions) => analyse(light, options),
-  /** What the copy would hold, without the file: the reading order, and how much is left to check. */
+  /** What the copy would hold, without the file: the reading order, how much is left to check, and how many slides were added. */
   preview: ({ light }: DeckFile, options: RunOptions) => {
-    const { reading, counts } = apply(light, options);
-    return { reading, needsReview: counts.needsReview };
+    const { reading, counts, slideMap, slideParts, items, ...copy } = trialCopy(light, options);
+    const changes = slideParts.map((_, i) => items.reduce((n, item) => n + (item.slide === i + 1 ? item.changed : 0), 0));
+    return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, changes };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {
-    const { bytes: made, items, reportHtml, reportCsv, counts, slideMap, commentedSlides, slidesAddedAtStart } = apply(deck.light, options, names);
+    const { bytes: made, items, reportHtml, reportCsv, counts, slideMap, slideParts, commentedSlides, slidesAddedAtStart } = apply(deck.light, options, names);
     const review = commentedSlides.length ? (['review'] as const) : [];
     const added = slidesAddedAtStart > review.length ? [...review, 'overview' as const] : [...review];
-    return { file: await deck.filled(made as Uint8Array<ArrayBuffer>), items, reportHtml, reportCsv, counts, slideMap, addedNote: added.length ? addedSlidesNote(added) : '' };
+    return { file: await deck.filled(made as Uint8Array<ArrayBuffer>), items, reportHtml, reportCsv, counts, slideMap, growth: growthNote({ slideParts, slidesAddedAtStart }), addedNote: added.length ? addedSlidesNote(added) : '' };
   },
   picture: (deck: DeckFile, path: string) => deck.part(path),
   /** A deck that holds only this slide, for drawing it. Video and sound are left out. */
   slide: async (deck: DeckFile, number: number) => {
     copier ??= new SlideCopier(deck.light);
     return (await deck.filled(copier.copy(number) as Uint8Array<ArrayBuffer>)).arrayBuffer();
+  },
+  /** The same for a slide of the copy, by its number there. */
+  fixedSlide: async (deck: DeckFile, options: RunOptions, number: number) => {
+    trialCopy(deck.light, options);
+    trial!.copier ??= new SlideCopier(trial!.copy.bytes);
+    return (await deck.filled(trial!.copier.copy(number) as Uint8Array<ArrayBuffer>)).arrayBuffer();
   },
 };
 
@@ -47,6 +54,14 @@ export type Reply =
 let deck = 0;
 let opened: Promise<DeckFile>;
 let copier: SlideCopier | null = null;
+/** The last copy made for looking at, kept while the choices stay the same. */
+let trial: { key: string; copy: ReturnType<typeof apply>; copier?: SlideCopier } | null = null;
+
+function trialCopy(light: Uint8Array, options: RunOptions): ReturnType<typeof apply> {
+  const key = JSON.stringify(options);
+  if (trial?.key !== key) trial = { key, copy: apply(light, options) };
+  return trial.copy;
+}
 
 /** Browsers word a lack of memory differently, but it is always a RangeError. */
 const codeOf = (error: unknown) =>
@@ -62,6 +77,7 @@ self.onmessage = async ({ data }: MessageEvent<Request>) => {
     if (data.deck !== deck) {
       deck = data.deck;
       copier = null;
+      trial = null;
       opened = DeckFile.open(data.file);
     }
     const file = await opened;

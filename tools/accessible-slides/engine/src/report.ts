@@ -49,6 +49,19 @@ export function addedSlidesNote(added: AddedSlide[]): string {
   return `Slides ${numbers} of the copy were added by EverySlide: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}.`;
 }
 
+/** Says how many slides the copy has when it has more than the deck did, and why. Empty when it has the same number. */
+export function growthNote({ slideParts, slidesAddedAtStart: start }: { slideParts: number[]; slidesAddedAtStart: number }): string {
+  const before = slideParts.length;
+  const after = slideParts.reduce((n, parts) => n + parts, start);
+  const continued = after - before - start;
+  if (after === before) return '';
+  const why = [
+    continued && `${continued} ${continued === 1 ? 'continues' : 'continue'} text that ran over`,
+    start && `${start} ${start === 1 ? 'was' : 'were'} added at the start`,
+  ].filter(Boolean).join(', and ');
+  return `Your ${before === 1 ? '1 slide' : `${before} slides`} became ${after}. ${why}.`;
+}
+
 /** Warns that the copy was made from a PDF, so its structure was guessed. */
 export const PDF_NOTE = `<div class="note" role="note">
 <p><strong>Converted from a PDF.</strong> This copy was made from a PDF, which LibreOffice turned into slides. A PDF has lost the slide titles, reading order and structure of the original presentation, so text may be split into separate boxes, the reading order may be wrong and the layout may have changed. Check every slide carefully. If you can get the original PowerPoint, Keynote or OpenDocument file, make the accessible copy from that instead.</p>
@@ -60,6 +73,8 @@ export interface ReportInput {
   slideCount: number;
   /** Slides added at the start of the copy (the "Slides to review" slide). */
   slidesAddedAtStart?: number;
+  /** How many slides each original slide became. */
+  slideParts?: number[];
   /** Which slides were added at the start, in the order they appear in the copy. */
   addedSlides?: AddedSlide[];
   items: Item[];
@@ -112,6 +127,7 @@ export const leftToCheck = (items: Item[]) => items.reduce((n, i) => n + i.left,
 export function buildReport(input: ReportInput): string {
   const { items } = input;
   const offset = input.slidesAddedAtStart ?? 0;
+  const grew = growthNote({ slideParts: input.slideParts ?? [], slidesAddedAtStart: input.slideParts ? offset : 0 });
   const at = inCopy(input);
   const bySlide = (a: Item, b: Item) => a.slide - b.slide;
   const fixed = items.filter((i) => i.status === 'fixed').sort(bySlide);
@@ -148,7 +164,7 @@ export function buildReport(input: ReportInput): string {
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape(input.outputName)}, made from ${escape(input.fileName)} on ${escape(input.date)}. ${input.slideCount === 1 ? '1 slide' : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
-${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ['review'] : ['review', 'overview']))} The slide numbers below are the numbers in the copy.</p>` : ''}
+${grew ? `<p>${grew}</p>\n` : ''}${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ['review'] : ['review', 'overview']))} The slide numbers below are the numbers in the copy.</p>` : ''}
 
 ${input.convertedFrom === 'pdf' ? `${PDF_NOTE}\n` : ''}<div class="note" role="note">
 <p><strong>Before you share.</strong> This presentation was checked against WCAG 2.2 level ${level}. Automatic checks cannot prove that it meets that level. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>

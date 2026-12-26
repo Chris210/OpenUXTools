@@ -20,10 +20,14 @@ export function forgetSlides(): void {
   drawn = [];
 }
 
-async function draw(deck: Deck, slide: number, frame: HTMLElement): Promise<void> {
+/** Where a slide comes from: a deck that holds only that slide. */
+type Source = (deck: Deck, slide: number) => Promise<ArrayBuffer>;
+const original: Source = (deck, slide) => ask(deck, 'slide', [slide]);
+
+async function draw(deck: Deck, slide: number, source: Source, frame: HTMLElement): Promise<void> {
   // The library is loaded only when a slide is about to be shown: it is larger than the rest of the page.
   // It gets a deck that holds only this slide, so a large deck is never opened whole.
-  const [{ PptxViewer, parseZipLazyMedia, buildPresentation }, file] = await Promise.all([import('@aiden0z/pptx-renderer'), ask(deck, 'slide', [slide])]);
+  const [{ PptxViewer, parseZipLazyMedia, buildPresentation }, file] = await Promise.all([import('@aiden0z/pptx-renderer'), source(deck, slide)]);
   const presentation = buildPresentation(await parseZipLazyMedia(file), { lazySlides: true });
   if (!frame.isConnected) return;
   // Drawings that have left the page are let go here, so looking through a long deck does not fill the memory.
@@ -53,13 +57,13 @@ async function draw(deck: Deck, slide: number, frame: HTMLElement): Promise<void
 }
 
 /** The slide itself, with a placeholder until it is drawn. It waits until it is nearly in view. */
-function drawing(deck: Deck, slide: number, failed: () => void): HTMLElement {
+function drawing(deck: Deck, slide: number, source: Source, failed: () => void): HTMLElement {
   const frame = h('span', { class: 'slide__frame', inert: true });
   frame.style.aspectRatio = String(ratio);
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     seen.disconnect();
-    draw(deck, slide, frame).catch((error: Error) => {
+    draw(deck, slide, source, frame).catch((error: Error) => {
       console.warn(`Slide ${slide} could not be drawn: ${error.message}`);
       failed();
     });
@@ -68,29 +72,30 @@ function drawing(deck: Deck, slide: number, failed: () => void): HTMLElement {
   return frame;
 }
 
-const cannot = (slide: number) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw slide ${slide}. Open the deck beside this page to see it.`);
+const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw ${name}. ${source === original ? 'Open the deck beside this page to see it.' : 'Look at it in PowerPoint after you download.'}`);
 
-/** A picture of a slide that opens larger. */
-export function slidePicture(deck: Deck, slide: number, caption = ''): HTMLElement {
+/** A picture of a slide that opens larger. With a `source` of its own, the slide is one of the copy's. */
+export function slidePicture(deck: Deck, slide: number, caption = '', source = original): HTMLElement {
+  const name = source === original ? `slide ${slide}` : `slide ${slide} of the copy`;
   const figure = h('figure', { class: 'slide' });
-  const larger = h('button', { type: 'button', class: 'slide__open', 'aria-label': `See slide ${slide} larger`, onclick: () => showLarger(deck, slide, larger) },
+  const larger = h('button', { type: 'button', class: 'slide__open', 'aria-label': `See ${name} larger`, onclick: () => showLarger(deck, slide, source, name, larger) },
     h('span', { class: 'slide__larger' }, icon('larger')));
   // The button lies over the slide, not around it, so the slide's own words are not part of the button's name.
-  figure.append(h('div', { class: 'slide__view' }, drawing(deck, slide, () => figure.replaceChildren(cannot(slide))), larger), ...(caption ? [h('figcaption', { class: 'small muted' }, caption)] : []));
+  figure.append(h('div', { class: 'slide__view' }, drawing(deck, slide, source, () => figure.replaceChildren(cannot(name, source))), larger), ...(caption ? [h('figcaption', { class: 'small muted' }, caption)] : []));
   return figure;
 }
 
-function showLarger(deck: Deck, slide: number, from: HTMLElement): void {
+function showLarger(deck: Deck, slide: number, source: Source, name: string, from: HTMLElement): void {
   const dialog = h('dialog', { class: 'dialog dialog--slide', 'aria-labelledby': 'slide-title' },
     h('div', { class: 'dialog__top' },
-      h('h2', { id: 'slide-title', class: 'h2' }, `Slide ${slide}`),
+      h('h2', { id: 'slide-title', class: 'h2' }, name[0]!.toUpperCase() + name.slice(1)),
       button('secondary', 'Close', () => dialog.close())));
-  const picture = h('div', { class: 'slide', role: 'img', 'aria-label': `Slide ${slide}, before any fixes` });
-  picture.append(drawing(deck, slide, () => picture.replaceWith(cannot(slide))));
+  const picture = h('div', { class: 'slide', role: 'img', 'aria-label': `${name}, ${source === original ? 'before any fixes' : 'after the fixes'}` });
+  picture.append(drawing(deck, slide, source, () => picture.replaceWith(cannot(name, source))));
   dialog.append(picture);
   dialog.addEventListener('close', () => dialog.remove());
   openDialog(dialog, from.getBoundingClientRect());
 }
 
 /** Says what the pictures are. Shown once on each screen that has them. */
-export const drawnNote = () => h('p', { class: 'small muted' }, 'The slides are shown as they were before any fixes. Your browser draws them, so they can look a little different in PowerPoint.');
+export const drawnNote = (both = false) => h('p', { class: 'small muted' }, `${both ? '' : 'The slides are shown as they were before any fixes. '}Your browser draws ${both ? 'these slides' : 'them'}, so they can look a little different in PowerPoint.`);

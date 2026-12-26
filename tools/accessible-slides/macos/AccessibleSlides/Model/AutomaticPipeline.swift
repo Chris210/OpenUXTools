@@ -12,6 +12,8 @@ enum AutomaticPipeline {
         let file: URL
         let changes: Int
         let needsReview: Int
+        /// Set when the copy has more slides than the deck.
+        let growth: SlideGrowth?
     }
 
     struct Failure: LocalizedError {
@@ -120,6 +122,6 @@ enum AutomaticPipeline {
             saved = destination()
             try fixed.write(to: saved, options: .atomic)
         }
-        return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview)
+        return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview, growth: SlideGrowth(result))
     }
 }

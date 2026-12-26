@@ -7,6 +7,7 @@ import { button, h, icon, outsideLink } from '../dom.ts';
 import type { Progress } from '../engine.ts';
 import { GITHUB, macApp, STAYS_HERE } from '../frame.ts';
 import { checksIn, count, lowerFirst } from '../model.ts';
+import { audienceQuestion } from './audience.ts';
 
 /** Files the page opens, and the ones it can explain what to do with. */
 const ACCEPT = '.pptx,.ppsx,.potx,.pptm,.ppsm,.potm,.ppt,.pps,.pot,.key,.odp,.pdf';
@@ -28,6 +29,8 @@ export function startView(): View {
       h('div', { class: 'hero' },
         h('h1', { class: 'display', tabindex: -1 }, 'Clarity on', h('br'), ' every slide.'),
         h('p', { class: 'lead' }, 'Check a PowerPoint deck, fix common accessibility problems and download a new copy. Free, with no account.')),
+      // Before the file, because the deck is checked with this answer as soon as it is added.
+      h('section', { class: 'card asks', 'aria-label': 'Who is this for?' }, audienceQuestion(app.preset, (preset) => { app.preset = preset; }).content),
       h('div', { class: 'drop' },
         h('span', { class: 'drop__mark' }, icon('file')),
         h('p', { class: 'h2 drop__ask' }, 'Drop a PowerPoint file here'),
@@ -37,7 +40,7 @@ export function startView(): View {
         h('p', { class: 'small muted lock' }, icon('lock'), STAYS_HERE)),
       h('ul', { class: 'features' },
         feature(count(checksIn('wcag').length, 'accessibility check'), 'Contrast, titles, reading order, image descriptions and more, at WCAG 2.2 level AA.'),
-        feature(count(checksIn('neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Start from a preset, such as dyslexia at university, or choose your own.'),
+        feature(count(checksIn('neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Say who your deck is for, or choose each change yourself.'),
         feature('A new copy to download', 'Your original file stays as it was. Check the copy before you share it.')),
     ],
   };

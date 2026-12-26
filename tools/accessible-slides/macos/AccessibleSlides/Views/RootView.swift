@@ -35,11 +35,11 @@ struct RootView: View {
                     // step's heading, takes its own space and pushes the page
                     // down while the deck converts, then folds away.
                     if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
-                        ConversionProgress(done: done, detail: model.slideProgress)
+                        ConversionProgress(title: model.step < .preview ? String(localized: "Checking slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
                             .transition(.opacity.combined(with: .move(edge: .top)))
-                    } else if model.mode == .pro, let progress = model.altTextProgress {
-                        // Said in the same place as the conversion, so a
-                        // greyed-out Preview or Export always has a reason.
+                    } else if model.mode == .pro, model.step != .preview, let progress = model.altTextProgress {
+                        // Said in the same place as the conversion. Preview
+                        // has it in the note above its lists instead.
                         SuggestionProgress(title: String(localized: "Writing alt text"), done: progress.done, total: progress.total)
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     } else if model.mode == .pro, let progress = model.titleProgress {
@@ -77,7 +77,7 @@ struct RootView: View {
                 .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
                 .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                 // So does every slide in Preview, as the lists are its own.
-                .onChange(of: model.previewSlide) { proxy.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: model.previewSlide) { if model.mode == .pro { proxy.scrollTo(Self.top, anchor: .top) } }
                 .pinnedStepActions()
                 .pinnedPreviewSlides()
             }
@@ -426,7 +426,7 @@ struct SuggestionProgress: View {
             ProgressView(value: Double(done), total: Double(max(total, 1)))
                 .progressViewStyle(.linear)
                 .animation(OUXMotion.glide, value: done)
-            Text("The preview opens when the suggestions are ready.")
+            Text("You do not have to wait. Each suggestion is added when it is ready.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -442,11 +442,13 @@ struct SuggestionProgress: View {
 }
 
 /// How far the engine has got with the deck in Review Each Change, from 0 to
-/// 100%, so a long conversion shows that it is moving and why it takes time.
+/// 100%, so a long wait shows that it is moving and why it takes time.
 /// The bar only fills; it never sweeps back and forth, so it has no motion to
-/// reduce. VoiceOver reads it as "Converting the deck", with the percentage
+/// reduce. VoiceOver reads the title of the job, with the percentage
 /// and the slide being worked on.
 struct ConversionProgress: View {
+    /// The job being done: checking the deck, or making the copy.
+    let title: String
     let done: Double
     let detail: String?
 
@@ -460,7 +462,7 @@ struct ConversionProgress: View {
         // the detail in a quieter colour.
         VStack(alignment: .leading, spacing: OUX.space2) {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-                Text("Converting the deck").ouxFont(.body, weight: .semibold)
+                Text(title).ouxFont(.body, weight: .semibold)
                 Spacer(minLength: OUX.space3)
                 Text("\(percentText) complete").ouxFont(.small).monospacedDigit()
                     .contentTransition(.numericText(value: Double(percent)))
@@ -480,7 +482,7 @@ struct ConversionProgress: View {
         .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Converting the deck"))
+        .accessibilityLabel(Text(title))
         // Whole sentences, not glued fragments, so each language can order
         // and punctuate them its own way.
         .accessibilityValue(detail.map { String(localized: "\(percentText) complete, \($0)") } ?? String(localized: "\(percentText) complete"))

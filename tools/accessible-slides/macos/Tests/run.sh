@@ -74,3 +74,6 @@ build EngineTypes
 
 build ReviewList EngineTypes
 "$out/ReviewList/tests" "$samples"
+
+build SlideGrowth EngineTypes
+"$out/SlideGrowth/tests" "$samples"

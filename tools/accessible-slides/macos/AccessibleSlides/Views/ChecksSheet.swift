@@ -14,6 +14,9 @@ struct ChecksSheet: View {
     // Edits are kept here, so Cancel leaves the preview and export unchanged.
     @State private var alt: [String: AltTextDecision]
     @State private var titles: [String: TitleDecision]
+    /// The checks the person has answered or typed in, by id. Suggestions
+    /// still being written are added to the others as they arrive.
+    @State private var touched: Set<String> = []
     @State private var current: String
     @FocusState private var textFocused: Bool
 
@@ -110,6 +113,12 @@ struct ChecksSheet: View {
         }
         .frame(minWidth: 860, idealWidth: 1040, minHeight: 600, idealHeight: 700)
         .onAppear { textFocused = true }
+        .onChange(of: model.altText) { _, new in
+            for case .image(let image) in checks where !touched.contains(Check.image(image).id) { alt[image.key] = new[image.key] }
+        }
+        .onChange(of: model.titles) { _, new in
+            for case .title(let slide) in checks where !touched.contains(Check.title(slide).id) { titles[slide] = new[slide] }
+        }
         // The next slide is made ready while this one is checked.
         .task(id: current) { if let nextToDo { _ = await model.originalSlide(nextToDo.slide) } }
     }
@@ -213,16 +222,19 @@ struct ChecksSheet: View {
         TextField("Alt text for slide \(image.slide), \(image.name)", text: Binding(
             get: { value.text },
             // New words have not been checked yet.
-            set: { alt[key] = AltTextDecision(text: $0, decorative: false, reviewed: false) }
+            set: { answer(image, AltTextDecision(text: $0, decorative: false, reviewed: false)) }
         ), axis: .vertical)
             .lineLimit(2...5)
             .textFieldStyle(.roundedBorder)
             .focused($textFocused)
             .disabled(value.decorative)
-        Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+        Text(model.altTextProgress != nil && alt[key] == nil
+             ? String(localized: "A description is still being written. You can write your own now.")
+             : String(localized: "Describe what the image is for, not every detail."))
+            .ouxFont(.small).foregroundStyle(OUX.textMuted)
         Toggle("Decorative image (screen readers skip it)", isOn: Binding(
             get: { value.decorative },
-            set: { alt[key] = AltTextDecision(text: value.text, decorative: $0, reviewed: $0) }
+            set: { answer(image, AltTextDecision(text: value.text, decorative: $0, reviewed: $0)) }
         ))
         .toggleStyle(.squashCheckbox)
     }
@@ -232,13 +244,23 @@ struct ChecksSheet: View {
         WholeSlide(number: Int(slide) ?? 1, height: pictureHeight)
         TextField("Title for slide \(slide)", text: Binding(
             get: { titles[slide]?.text ?? "" },
-            set: { titles[slide] = TitleDecision(text: $0, reviewed: false) }
+            set: {
+                touched.insert(Check.title(slide).id)
+                titles[slide] = TitleDecision(text: $0, reviewed: false)
+            }
         ))
         .textFieldStyle(.roundedBorder)
         .focused($textFocused)
         Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
             .ouxFont(.small).foregroundStyle(OUX.textMuted)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func answer(_ image: ImageInfo, _ decision: AltTextDecision) {
+        // A text field can set the words it already shows.
+        if alt[image.key]?.text ?? "" == decision.text, alt[image.key]?.decorative ?? false == decision.decorative { return }
+        touched.insert(Check.image(image).id)
+        alt[image.key] = decision
     }
 
     // MARK: Buttons
@@ -273,6 +295,7 @@ struct ChecksSheet: View {
     /// The person has checked this one: on to the next, or finish.
     private func use() {
         let next = nextToDo
+        touched.insert(checks[index].id)
         switch checks[index] {
         case .image(let image): alt[image.key]?.reviewed = true
         case .title(let slide): titles[slide]?.reviewed = true
@@ -281,7 +304,7 @@ struct ChecksSheet: View {
     }
 
     private func saveAndClose() {
-        for check in checks {
+        for check in checks where touched.contains(check.id) {
             switch check {
             case .image(let image):
                 guard var value = alt[image.key] else { continue }

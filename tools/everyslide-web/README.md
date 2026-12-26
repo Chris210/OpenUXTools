@@ -6,19 +6,20 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 
 ## What it does
 
-1. **Open a .pptx deck.** The original file is never changed.
-2. **Choose fixes.** Pick a [preset](../accessible-slides/README.md#presets), such as Dyslexia for university, then turn any fix on or off.
+1. **Say who the deck is for, then open it.** The answer picks a [preset](../accessible-slides/README.md#presets), such as Dyslexia for university. The page opens .pptx files, and the original is never changed.
+2. **Choose fixes.** The page shows the fixes the deck needs. **Show all changes** lists the rest. Turn any of them on or off.
 3. **Describe images** that have no alternative text, or mark them as decorative.
 4. **Add missing slide titles.**
 5. **Check the reading order**, and move items that are out of place.
-6. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
+6. **See each slide before and after**, starting with the one that changed most.
+7. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
 While you check images, titles and reading order, the page shows the slide in question. Select the picture to see it larger.
 
 ## What it does not do
 
 - It does not find pictures of text or draft image descriptions. Both need Apple software in the Mac app. The report lists pictures of text as a check that was not made.
-- It shows your original slides, not the fixed copy. Look at the layout of the new copy in PowerPoint before you teach with it.
+- Its slide pictures are drawn in the browser, so they are close to PowerPoint's but not the same. Look at the new copy in PowerPoint before you teach with it.
 - It opens .pptx only. The Mac app also opens Keynote, PDF and older PowerPoint files, some through extra software.
 - It cannot confirm that a description is right or that a reading order makes sense. Those need a person.
 - A clean result is not proof of conformance with WCAG.
