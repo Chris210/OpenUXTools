@@ -156,10 +156,18 @@ private struct SettingRow: View {
         case "larger-text": String(localized: "Raises body text to at least \(model.settings.minimumPointSize) pt. Text that would no longer fit keeps its size and gets a comment on the slide.")
         case "busy-slides": String(localized: "Flags slides with more than \(model.settings.busySlideWords) words or more than \(model.settings.busySlideObjects) objects (text boxes, pictures, charts, tables) so you can decide where to split them.")
         case "long-sentences": String(localized: "Lists sentences of more than \(model.settings.longSentenceWords) words so you can split them. Wording is never changed automatically.")
-        case "reading-level" where check.standard == .neurodivergent: String(localized: "Lists slides in English that need more than \(model.settings.readingYears) years of schooling to read. This is an estimate. Wording is never changed.")
+        case "reading-level" where check.standard == .neurodivergent:
+            if let ieltsLimit {
+                String(localized: "Lists slides in English that are harder to read than the average exam text for IELTS \(ieltsLimit.bands). This is an estimate. Wording is never changed.")
+            } else {
+                String(localized: "Lists slides in English that need more than \(Int(model.settings.readingLimit) ?? 9) years of schooling to read. This is an estimate. Wording is never changed.")
+            }
         default: check.displayDescription
         }
     }
+
+    /// The IELTS band chosen as the reading level limit, if one is.
+    private var ieltsLimit: IELTSLimit? { model.catalogue?.ieltsLimits.first { $0.id == model.settings.readingLimit } }
 
     @ViewBuilder private var extraControl: some View {
         @Bindable var model = model
@@ -201,9 +209,20 @@ private struct SettingRow: View {
         // At AAA the limit is WCAG's own, so there is nothing to choose.
         case "reading-level" where check.standard == .neurodivergent:
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Stepper("Flag slides over \(model.settings.readingYears) years of schooling", value: $model.settings.readingYears, in: 9...18, step: 1)
-                    .ouxFont(.body)
-                Text("Nine years is the limit WCAG uses at level AAA. University teaching may need a higher limit, because subject terms raise the estimate.")
+                TitledMenu(title: "Reading level limit") {
+                    Picker("Reading level limit", selection: $model.settings.readingLimit) {
+                        ForEach(EngineSettings.readingYears, id: \.self) { years in
+                            Text("\(years) years of schooling").menuText().tag(String(years))
+                        }
+                        Divider()
+                        ForEach(model.catalogue?.ieltsLimits ?? []) { limit in
+                            Text("IELTS \(limit.bands) (CEFR \(limit.cefr)), about \(limit.years.formatted()) years").menuText().tag(limit.id)
+                        }
+                    }
+                }
+                Text(ieltsLimit == nil
+                     ? "Nine years is the limit WCAG uses at level AAA. University teaching may need a higher limit, because subject terms raise the estimate."
+                     : "IELTS scores people, not texts, and we found no published way to give a text an IELTS band. These limits are the average for Cambridge English exam texts at the matching CEFR level, so treat them as a rough guide.")
                     .ouxFont(.small)
                     .foregroundStyle(OUX.textMuted)
                     .readableWidth()
@@ -297,7 +316,7 @@ private struct Aside: View {
     }
 
     private var sources: [Source] {
-        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] + (model.settings.wcagLevel == .aaa ? ["kincaid1975"] : []) : ["bda", "home-office", "coga", "dsm5", "otermans2026", "rello2017"] + (model.settings.wcagLevel == .aaa ? [] : ["kincaid1975"])
+        let ids = standard == .wcag ? ["wcag22", "wcag2ict"] + (model.settings.wcagLevel == .aaa ? ["kincaid1975"] : []) : ["bda", "home-office", "coga", "dsm5", "otermans2026", "rello2017"] + (model.settings.wcagLevel == .aaa ? [] : ["kincaid1975", "taylor2012", "idp2026"])
         return (model.catalogue?.sources ?? []).filter { ids.contains($0.id) }
     }
 

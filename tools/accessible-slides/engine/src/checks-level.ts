@@ -10,7 +10,7 @@ import { paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo } from './pptx.ts';
 import { runFont, runStyle } from './style.ts';
 import { Context, plural } from './context.ts';
-import { WCAG_READING_YEARS } from './catalogue.ts';
+import { readingLimit } from './catalogue.ts';
 import { averageGlyphWidth, drawnBox, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { ownSlides, sentences, slideParagraphs } from './checks-calm.ts';
@@ -254,17 +254,17 @@ export function readingYears(paragraphs: string[]): number | null {
 }
 
 export function checkReadingLevel(ctx: Context): void {
-  const limit = ctx.settings.wcagLevel === 'AAA' ? WCAG_READING_YEARS : ctx.settings.readingYears;
+  const limit = readingLimit(ctx.settings);
   const languages = slideLanguages(ctx);
   for (const slide of ownSlides(ctx)) {
     if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || '')) continue;
     const years = readingYears(slideParagraphs(slide));
-    if (years === null || years <= limit) continue;
+    if (years === null || years <= limit.years) continue;
     ctx.report('reading-level', slide.number, {
       count: 1,
       severity: 'suggestion', // becomes 'review' at AAA, where it is a WCAG check
       canFix: false,
-      detail: `Needs about ${Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.`,
+      detail: `Needs about ${limit.ielts ? years.toFixed(1) : Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.${limit.ielts ? ` The limit chosen is ${limit.label}, a rough guide.` : ''}`,
     });
   }
 }

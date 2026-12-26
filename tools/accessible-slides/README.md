@@ -115,7 +115,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Text and type | Bold for emphasis | Bold instead of italics and underlining | Dyslexic |
 | Text and type | No continuous capitals | Sentence case, for you to check | Dyslexic |
 | Language | Long sentences | Lists sentences over 20 words (adjustable). Wording is never changed | Autistic, dyslexic |
-| Language | Reading level | At A and AA, lists slides in English that need more than nine years of schooling (adjustable up to 18), by the Flesch–Kincaid formula (Kincaid et al., 1975). Good practice, not a WCAG A or AA criterion. An estimate, for slides with 30 words or more. Wording is never changed. At AAA it is the accessibility check above, always at nine years | |
+| Language | Reading level | At A and AA, lists slides in English that need more than nine years of schooling (adjustable up to 18, or to an [IELTS band](#ielts-bands-as-a-reading-level-limit)), by the Flesch–Kincaid formula (Kincaid et al., 1975). Good practice, not a WCAG A or AA criterion. An estimate, for slides with 30 words or more. Wording is never changed. At AAA it is the accessibility check above, always at nine years | |
 | Language | Paragraphs as bullet points | Turns a paragraph of three or more sentences into bullet points, one sentence each, only where the text box (grown downwards if needed) stays on the slide and touches no other object. Otherwise the paragraph stays and gets a comment. Wording is never changed | Autistic, dyslexic, ADHD |
 | Language | Figures of speech | Lists idioms such as “piece of cake” that may be read literally, with a plainer alternative, from a list of about 85 UK idioms kept in the app. Wording is never changed | Autistic |
 | Colour and backgrounds | Background colour (set in Settings) | Gives every slide the colour chosen in Settings before contrast is checked: Default (the deck’s own), Dyslexia (yellow), ADHD (blue) or Autism (white). See [Background colours](#background-colours) | Autistic, dyslexic, ADHD |
@@ -140,6 +140,19 @@ Where the tags come from: dyslexic tags follow the British Dyslexia Association 
 The speaker notes check follows the W3C Web Accessibility Initiative (2022), which suggests putting information that goes beyond the slide in a handout or in slides with notes. It has no tag, because we found no source that ties it to one group.
 
 The bullet points, background colour and reward symbol changes follow Otermans et al. (2026), a survey of 204 UK adults with ADHD, autism, or dyslexia, dyscalculia or dyspraxia. Every group preferred instructions as bullet points over a paragraph, and the gold coin was the most preferred reward icon in every group (the difference between groups was not significant). The study measured preferences, not learning, so these tags rest on preference.
+
+#### IELTS bands as a reading level limit
+
+IELTS scores a person's English, not a text, and we found no published conversion from the Flesch–Kincaid formula to IELTS bands. The four IELTS options therefore join two published sources, and the app calls them a rough guide.
+
+| Option | CEFR level | Limit | Range in the exam texts |
+| --- | --- | --- | --- |
+| IELTS 4–5 | B1 | 7.9 years | 5 to 10.1 |
+| IELTS 5.5–6.5 | B2 | 8.4 years | 5 to 12.3 |
+| IELTS 7–8 | C1 | 9.6 years | 5.7 to 16 |
+| IELTS 8.5–9 | C2 | 9.9 years | 5.6 to 16.1 |
+
+The limits are the average Flesch–Kincaid grade of the reading texts in the Cambridge English exam at each level (PET, FCE, CAE and CPE), from Taylor and Weir (2012). The bands are those IDP IELTS (2026) matches to each CEFR level, and it says the two scales have no one-to-one correspondence. The averages are close together and the ranges overlap, so the formula separates these levels weakly. Taylor and Weir also note that such formulas look at little more than the length of words and sentences.
 
 #### Background colours
 
@@ -262,6 +275,8 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’, Educational Media International, 63(1), pp. 6–27. Available at: [https://doi.org/10.1080/09523987.2025.2544118](https://doi.org/10.1080/09523987.2025.2544118) (Accessed: 16 December 2026).
 - W3C Web Accessibility Initiative (2022) Making Events Accessible: Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid. Available at: [https://www.w3.org/WAI/teach-advocate/accessible-presentations/](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) (Accessed: 25 December 2026).
 - Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975) Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. Research Branch Report 8-75. Available at: [https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary) (Accessed: 24 December 2026).
+- Taylor, L. and Weir, C.J. (2012) Automated approaches to establishing context validity in reading tests. 9th EALTA Conference, Innsbruck, 31 May–3 June. Available at: [https://researchportal.beds.ac.uk/p/en/research-outputs/automated-approaches-to-establishing-context-validity-in-reading--3](https://researchportal.beds.ac.uk/p/en/research-outputs/automated-approaches-to-establishing-context-validity-in-reading--3) (Accessed: 26 December 2026).
+- IDP IELTS (2026) IELTS and CEFR Levels: In-Depth Score Comparison. Available at: [https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels](https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels) (Accessed: 26 December 2026).
 
 ## Sidebar
 

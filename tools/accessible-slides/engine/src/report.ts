@@ -3,7 +3,7 @@
 // The report is itself written to meet WCAG 2.2 AA: real headings, lists,
 // language set, system colour scheme respected, no colour-only meaning.
 
-import { SOURCES, checksAt } from './catalogue.ts';
+import { SOURCES, checksAt, readingLimit } from './catalogue.ts';
 import type { CheckDefinition, Level, Settings } from './catalogue.ts';
 import type { Item } from './context.ts';
 
@@ -176,7 +176,7 @@ ${off.some((c) => c.standard === 'wcag') ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-${level === 'AAA' ? '' : `<li>Reading level limit: ${input.settings.readingYears} years of schooling (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
+${level === 'AAA' ? '' : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>

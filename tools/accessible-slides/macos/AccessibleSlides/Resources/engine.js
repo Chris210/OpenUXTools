@@ -649,6 +649,60 @@ var AccessibleSlidesEngine = (function(exports) {
 		...AT_LEVEL[level]?.[c.id]
 	}));
 	Object.fromEntries(CHECKS.map((c) => [c.id, c]));
+	/**
+	* IELTS bands offered as a reading level limit (Chris, 26 December 2026).
+	* IELTS scores a person's English, not a text, and we found no published
+	* conversion from Flesch–Kincaid to IELTS bands. So this goes in two steps:
+	*   - `years` is the average Flesch–Kincaid grade of the reading texts in the
+	*     Cambridge English exam for a CEFR level: PET, FCE, CAE and CPE (Taylor
+	*     and Weir, 2012). The ranges are wide and overlap: B1 5 to 10.1, B2 5 to
+	*     12.3, C1 5.7 to 16, C2 5.6 to 16.1.
+	*   - `bands` are the IELTS bands IDP matches to that CEFR level (IDP IELTS,
+	*     2026), which it says is not a one-to-one correspondence.
+	* The result is a rough guide, and the app says so beside the choice.
+	*/
+	var IELTS_LIMITS = [
+		{
+			id: "ielts-b1",
+			bands: "4–5",
+			cefr: "B1",
+			years: 7.9
+		},
+		{
+			id: "ielts-b2",
+			bands: "5.5–6.5",
+			cefr: "B2",
+			years: 8.4
+		},
+		{
+			id: "ielts-c1",
+			bands: "7–8",
+			cefr: "C1",
+			years: 9.6
+		},
+		{
+			id: "ielts-c2",
+			bands: "8.5–9",
+			cefr: "C2",
+			years: 9.9
+		}
+	];
+	/** The limit in years, and its name in the report. A limit this version does not know is taken as nine years. */
+	function readingLimit(settings) {
+		const band = settings.wcagLevel === "AAA" ? void 0 : IELTS_LIMITS.find((b) => b.id === settings.readingLimit);
+		if (band) return {
+			years: band.years,
+			ielts: true,
+			label: `IELTS ${band.bands} (CEFR ${band.cefr}), about ${band.years} years of schooling`
+		};
+		const chosen = settings.wcagLevel === "AAA" ? 9 : Number(settings.readingLimit);
+		const years = chosen > 0 ? chosen : 9;
+		return {
+			years,
+			ielts: false,
+			label: `${years} years of schooling`
+		};
+	}
 	/** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
 	var ENGINE_TEXT_LANGUAGE = "en-GB";
 	var DEFAULT_SETTINGS = {
@@ -657,7 +711,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		busySlideWords: 40,
 		busySlideObjects: 6,
 		longSentenceWords: 20,
-		readingYears: 9,
+		readingLimit: String(9),
 		backgroundColour: "default",
 		wcagLevel: "AA"
 	};
@@ -734,6 +788,25 @@ var AccessibleSlidesEngine = (function(exports) {
 				rest: ". Research Branch Report 8-75",
 				url: "https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary",
 				accessed: "24 December 2026"
+			})
+		},
+		{
+			id: "taylor2012",
+			...harvard({
+				lead: "Taylor, L. and Weir, C.J. (2012)",
+				title: "Automated approaches to establishing context validity in reading tests",
+				rest: ". 9th EALTA Conference, Innsbruck, 31 May–3 June",
+				url: "https://researchportal.beds.ac.uk/p/en/research-outputs/automated-approaches-to-establishing-context-validity-in-reading--3",
+				accessed: "26 December 2026"
+			})
+		},
+		{
+			id: "idp2026",
+			...harvard({
+				lead: "IDP IELTS (2026)",
+				title: "IELTS and CEFR Levels: In-Depth Score Comparison",
+				url: "https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels",
+				accessed: "26 December 2026"
 			})
 		},
 		{
@@ -9955,7 +10028,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-${level === "AAA" ? "" : `<li>Reading level limit: ${input.settings.readingYears} years of schooling (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
+${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -15236,17 +15309,17 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${input.settings.readingYears
 		return .39 * (words.length / lines.length) + 11.8 * (words.reduce((n, w) => n + syllables(w), 0) / words.length) - 15.59;
 	}
 	function checkReadingLevel(ctx) {
-		const limit = ctx.settings.wcagLevel === "AAA" ? 9 : ctx.settings.readingYears;
+		const limit = readingLimit(ctx.settings);
 		const languages = slideLanguages(ctx);
 		for (const slide of ownSlides(ctx)) {
 			if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || "")) continue;
 			const years = readingYears(slideParagraphs$1(slide));
-			if (years === null || years <= limit) continue;
+			if (years === null || years <= limit.years) continue;
 			ctx.report("reading-level", slide.number, {
 				count: 1,
 				severity: "suggestion",
 				canFix: false,
-				detail: `Needs about ${Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.`
+				detail: `Needs about ${limit.ielts ? years.toFixed(1) : Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.${limit.ielts ? ` The limit chosen is ${limit.label}, a rough guide.` : ""}`
 			});
 		}
 	}
@@ -15468,7 +15541,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${input.settings.readingYears
 				groups: GROUPS,
 				sources: SOURCES,
 				settings: DEFAULT_SETTINGS,
-				fonts: FONT_CHOICES
+				fonts: FONT_CHOICES,
+				ieltsLimits: IELTS_LIMITS
 			}));
 		},
 		analyse(base64, optionsJson) {
