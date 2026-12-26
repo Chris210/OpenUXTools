@@ -283,7 +283,8 @@ extension Severity {
     var pluralLabel: String {
         switch self {
         case .fail: String(localized: "Accessibility failures")
-        case .review: String(localized: "Items to check")
+        // Kinds of issue, so not the words for what is left to check.
+        case .review: String(localized: "Possible issues")
         case .suggestion: String(localized: "Suggestions")
         }
     }

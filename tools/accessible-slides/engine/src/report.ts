@@ -106,6 +106,9 @@ export function buildCsv(input: ReportInput): string {
   return `\uFEFF${rows.map((cells) => cells.map(cell).join(',')).join('\r\n')}\r\n`;
 }
 
+/** Everything left for a person to check. The one total that every screen and report shows. */
+export const leftToCheck = (items: Item[]) => items.reduce((n, i) => n + i.left, 0);
+
 export function buildReport(input: ReportInput): string {
   const { items } = input;
   const offset = input.slidesAddedAtStart ?? 0;
@@ -151,7 +154,7 @@ ${input.convertedFrom === 'pdf' ? `${PDF_NOTE}\n` : ''}<div class="note" role="n
 <p><strong>Before you share.</strong> This presentation was checked against WCAG 2.2 level ${level}. Automatic checks cannot prove that it meets that level. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
 ${level === 'AAA' ? '<p>W3C’s guidance on documents does not cover level AAA, so how AAA is applied to slides here is EverySlide’s own reading.</p>\n' : ''}</div>
 
-<h2>Still needs your review (${review.length})</h2>
+<h2>Still needs your review (${leftToCheck(review)})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, 'Nothing is waiting for review.', at, checks)}
 

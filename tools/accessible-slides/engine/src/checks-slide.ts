@@ -154,7 +154,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
           if (old) cSld.insertBefore(old, cSld.firstChild);
           const item = ctx.items.find((i) => i.id === `plain-backgrounds:${slideId}`)!;
           item.detail += ` Slide ${slide.number} keeps its background, because its text would be hard to read on a plain one and text contrast is not checked.`;
-          if (!--item.changed) item.status = 'flag';
+          if (!--item.changed) ctx.flag(item);
           continue;
         }
         ctx.pkg.touch(slide.path);
@@ -723,6 +723,7 @@ export function checkAltText(ctx: Context): void {
     const decisions = missing.map((i) => { const d = ctx.options.altText?.[i.key]; return usable(d) ? d : undefined; });
     const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
     const allReviewed = decisions.every((d) => d?.reviewed);
+    const left = decisions.filter((d) => !d?.reviewed || !(d.decorative || d.text.trim())).length;
     const fix = ctx.report('alt-text', slide.number, {
       count: missing.length,
       severity: 'fail',
@@ -734,7 +735,8 @@ export function checkAltText(ctx: Context): void {
       // text: until then the images are listed, not counted as changed.
       canFix: answered.length > 0,
       changes: answered.length,
-      reviewed: allReviewed && answered.length === missing.length,
+      reviewed: !left,
+      left,
     });
     if (commentOnly && ctx.mode === 'apply' && ctx.enabled('alt-text') && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
       const unchecked = missing.filter((i) => { const d = ctx.options.altText?.[i.key]; return d && !d.reviewed && !d.decorative && d.text.trim(); });

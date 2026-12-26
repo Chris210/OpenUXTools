@@ -153,6 +153,13 @@ export interface LeftToCheck {
   detail: string;
 }
 
+/**
+ * True while an image has no alt text, or alt text or a title is unchecked.
+ * The page never says the copy is ready then, even with the check turned off.
+ */
+export const needsChecking = (items: Item[]) =>
+  items.some((i) => (i.checkId === 'alt-text' || i.checkId === 'slide-titles') && (i.left > 0 || (i.checkId === 'alt-text' && i.status === 'off')));
+
 /** One entry for each check with something left, with the slide numbers of the copy. */
 export function leftToCheck(items: Item[], slideMap: number[]): LeftToCheck[] {
   const left = items.filter((i) => i.status === 'needs-review' || i.status === 'flag');

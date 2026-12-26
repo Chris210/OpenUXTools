@@ -71,3 +71,6 @@ build FixProfiles EngineTypes
 
 build EngineTypes
 "$out/EngineTypes/tests" "$samples"
+
+build ReviewList EngineTypes
+"$out/ReviewList/tests" "$samples"

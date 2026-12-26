@@ -8,7 +8,7 @@ import { button, h, icon, notice, outsideLink, saveFile, working } from '../dom.
 import { ask, EngineError, stop } from '../engine.ts';
 import type { IconName } from '../icons.ts';
 import { GITHUB, heading, macApp } from '../frame.ts';
-import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, outputName, reportName, runOptions, slideWords, titlesToCheck } from '../model.ts';
+import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck } from '../model.ts';
 
 const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -149,12 +149,13 @@ function invitation(): HTMLElement | false {
 export function doneView(): View {
   const { counts, items, slideMap, name, reports, addedNote } = app.copy!;
   const left = leftToCheck(items, slideMap);
+  const title = needsChecking(items) ? 'Your copy still needs checking' : 'Your copy is ready';
   const total = (n: number, words: string) => h('li', { class: 'card total total--large' }, h('span', { class: 'h1' }, String(n)), h('span', { class: 'small strong muted' }, words));
   return {
-    title: 'Your copy is ready',
+    title,
     step: 5,
     content: [
-      heading('Finished', 'Your copy is ready'),
+      heading('Finished', title),
       h('div', { class: 'saved' }, icon('check', 'success'),
         h('p', {}, h('span', { class: 'strong' }, name), h('span', { class: 'small' }, `Look in your Downloads folder${reports.length ? `. ${reports.length === 1 ? 'The report is' : 'Both reports are'} there too` : ''}.`)),
         h('div', { class: 'saved__buttons' },

@@ -171,7 +171,7 @@ function findings(update: () => void): HTMLElement[] {
   return [
     h('ul', { class: 'totals' },
       card('fail', 'danger', summary.wcagFail, summary.wcagFail === 1 ? 'accessibility failure' : 'accessibility failures'),
-      card('eye', 'warning', summary.wcagReview, summary.wcagReview === 1 ? 'item to check by eye' : 'items to check by eye'),
+      card('eye', 'warning', summary.wcagReview, summary.wcagReview === 1 ? 'possible issue' : 'possible issues'),
       card('bulb', 'accent', rows(deck, 'neurodivergent').length, 'suggestions for easier reading')),
     h('div', { class: 'stack' }, tabList, ...panels),
     notice('info', `${count(made, 'check')} made. ${clear} found nothing to fix.`,

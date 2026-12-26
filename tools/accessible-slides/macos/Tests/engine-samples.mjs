@@ -25,3 +25,22 @@ save('analysis', bridge.analyse(deck, '{}'));
 save('result', bridge.apply(deck, '{}', names));
 writeFileSync(`${folder}/options.json`, JSON.stringify(Object.keys(RUN_OPTIONS)));
 writeFileSync(`${folder}/error.json`, bridge.analyse('bm90IGEgZGVjaw==', '{}'));
+
+// The same deck with different answers, to compare what is left to check.
+const { images, titles } = JSON.parse(bridge.analyse(deck, '{}')).value;
+const pictures = images.filter((i) => i.needsAltText);
+const alt = (reviewed) => (list) => Object.fromEntries(list.map((i) => [i.key, { text: 'A chart', decorative: false, reviewed }]));
+const named = (reviewed) => Object.fromEntries(titles.map((t) => [t.slide, { text: t.suggestion, reviewed }]));
+const none = { altText: {}, titles: named(false), reviewed: [], excluded: [] };
+const mixed = { ...none, altText: { ...alt(true)(pictures.slice(0, 1)), ...alt(false)(pictures.slice(1, 2)) }, titles: { ...named(false), [titles[0].slide]: { text: 'Checked', reviewed: true } } };
+const answers = {
+  unchecked: none,
+  partly: { ...mixed, reviewed: ['no-capitals:1'], excluded: [`slide-titles:${titles.at(-1).slide}`] },
+  comments: { ...mixed, suggestAsComments: true },
+  checked: { ...none, altText: alt(true)(pictures), titles: named(true) },
+  off: { ...none, titles: named(true), enabled: { 'alt-text': false } },
+};
+for (const [name, options] of Object.entries(answers)) {
+  writeFileSync(`${folder}/${name}-answers.json`, JSON.stringify(options));
+  save(`${name}-result`, bridge.apply(deck, JSON.stringify(options), names));
+}
