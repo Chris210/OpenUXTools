@@ -2,7 +2,7 @@
 
 EverySlide for the web checks a PowerPoint deck against WCAG 2.2, fixes what it can, and gives you a new copy to download. It runs in the browser. The deck never leaves your device: there is no upload, account or tracking.
 
-> **Not published yet.** `openuxtools.web` is `false` in `package.json`, so merging to `main` does not put this tool on GitHub Pages. See [Publish it](#publish-it).
+Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 
 ## What it does
 
@@ -52,9 +52,11 @@ Tested on 26 December 2026 with a 13-slide sample deck, from opening the deck to
 
 WebKitGTK uses Safari's engine, but it is not Safari. Safari on a Mac, a real iPhone and a screen reader have not been tested.
 
-## Publish it
+## How it is published
 
-Remove `"web": false` from `openuxtools` in [`package.json`](package.json). The next merge to `main` then publishes it to GitHub Pages. Before doing so, update the EverySlide privacy notice and FAQ, which describe a Mac app only.
+The page lives in the [EverySlide website repository](https://github.com/Chris210/everyslide-website), not on the Open UX Tools site. That is why `openuxtools.web` is `false` in [`package.json`](package.json).
+
+Once a day, a workflow there builds this tool from `main`, runs its checks and publishes the result if it has changed. To publish sooner, run **Update the web version** from that repository's Actions tab. So anything merged to `main` here, including an engine change, goes live within a day.
 
 ## Design notes
 
@@ -69,49 +71,4 @@ The checks and fixes are the engine's. Their published sources are cited in the 
 
 Code: [GPL 3.0](LICENSE). Documentation and design assets: CC BY 4.0.
 
-The icons in `src/icons.ts` are from [Lucide](https://lucide.dev), some of which derive from Feather. Their notices follow.
-
-<details>
-<summary>Lucide and Feather licences</summary>
-
-```text
-ISC License
-
-Copyright (c) 2026 Lucide Icons and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-The MIT License (MIT) (for the icons listed above)
-
-Copyright (c) 2013-present Cole Bemis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-</details>
+The icons in `src/icons.ts` are from [Lucide](https://lucide.dev), some of which derive from Feather. Their notices are in [LICENSE-ICONS](LICENSE-ICONS). The build puts every third-party notice in `licences.txt`, which the page links to.
