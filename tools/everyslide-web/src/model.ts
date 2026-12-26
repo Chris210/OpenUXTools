@@ -1,0 +1,275 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// What the screens show, worked out from the engine's results. Nothing here
+// touches the page, so it is tested with Node (test/model.test.ts).
+
+import { checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import type { CheckDefinition, CheckId, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import type { AltTextDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
+import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
+
+/** The page checks against AA, the level the prototype and the Mac app start with. */
+const LEVEL = 'AA';
+
+/**
+ * What the page does with each thing the engine can be told. It lists every
+ * one, so when the engine gains an option the type check fails here until
+ * someone decides what the web version should do with it.
+ */
+export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'not offered'> = {
+  enabled: 'used',
+  altText: 'used',
+  titles: 'used',
+  readingOrder: 'used',
+  commentDate: 'used',
+  pictureText: 'needs the Mac', // Apple's Vision reads the words
+  languageHints: 'needs the Mac', // Apple's Natural Language guesses the language
+  settings: 'not offered',
+  excluded: 'not offered', // undoing one slide's change needs a picture of the slide
+  reviewed: 'not offered',
+  suggestAsComments: 'not offered',
+};
+
+/** Checks that need the Mac. They are reported as not made. */
+const NEEDS_MAC: CheckId[] = ['text-pictures'];
+/** Does nothing until a colour is chosen in the Mac app's Settings. */
+const NEEDS_SETTING: CheckId[] = ['background-colour'];
+
+export const CHECKS: CheckDefinition[] = checksAt(LEVEL).filter((c) => !NEEDS_MAC.includes(c.id) && !NEEDS_SETTING.includes(c.id));
+export const checksIn = (standard: Standard) => CHECKS.filter((c) => c.standard === standard);
+
+export interface Deck {
+  id: number;
+  name: string;
+  size: number;
+  file: Blob;
+  result: AnalysisResult;
+  enabled: Partial<Record<CheckId, boolean>>;
+  altText: Record<string, AltTextDecision>;
+  titles: Record<string, TitleDecision>;
+  readingOrder: Record<string, string[]>;
+}
+
+export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult): Deck {
+  return {
+    id, name, file, result, size: file.size,
+    enabled: Object.fromEntries(CHECKS.map((c) => [c.id, c.defaultOn])),
+    altText: {}, titles: {}, readingOrder: {},
+  };
+}
+
+const two = (n: number) => String(n).padStart(2, '0');
+
+export function runOptions(deck: Deck, now = new Date()): RunOptions {
+  return {
+    // Off, not left out, so the report lists these checks as not made.
+    enabled: { ...deck.enabled, ...Object.fromEntries(NEEDS_MAC.map((id) => [id, false])) },
+    altText: deck.altText,
+    titles: deck.titles,
+    readingOrder: deck.readingOrder,
+    commentDate: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}.000`,
+  };
+}
+
+// --- Choose fixes ---------------------------------------------------------------
+
+export interface Row {
+  check: CheckDefinition;
+  /** Where the change is made, in words. */
+  where: string;
+}
+
+/** The checks that found something, failures first, with where they found it. */
+export function rows(deck: Deck, standard: Standard): Row[] {
+  const { items, slideCount } = deck.result;
+  const failed = (check: CheckDefinition) => items.some((i) => i.checkId === check.id && i.severity === 'fail');
+  return checksIn(standard)
+    .filter((check) => items.some((i) => i.checkId === check.id))
+    .sort((a, b) => Number(failed(b)) - Number(failed(a)))
+    .map((check) => {
+      const found = items.filter((i) => i.checkId === check.id);
+      const onSlides = found.filter((i) => i.slide > 0);
+      if (!onSlides.length) return { check, where: found.map((i) => i.detail).join(' ') };
+      const slides = (list: Item[]) => list.map((i) => i.slide);
+      if (check.behaviour !== 'auto') return { check, where: `${slideWords(slides(onSlides), slideCount)}.` };
+      const looks = slides(onSlides.filter((i) => i.severity === 'review'));
+      const fixes = slides(onSlides.filter((i) => i.severity !== 'review'));
+      return {
+        check,
+        where: [
+          fixes.length ? `${slideWords(fixes, slideCount)}.` : '',
+          looks.length ? `Look at ${lowerFirst(slideWords(looks, slideCount))} yourself.` : '',
+        ].filter(Boolean).join(' '),
+      };
+    });
+}
+
+const HELPS = { autistic: 'autistic', dyslexic: 'dyslexic', adhd: 'ADHD' };
+export const helpsWords = (check: CheckDefinition) => (check.helps.length ? `Helps: ${check.helps.map((h) => HELPS[h]).join(', ')}` : '');
+
+export function changeCounts(deck: Deck): { found: number; on: number } {
+  const found = [...rows(deck, 'wcag'), ...rows(deck, 'neurodivergent')];
+  return { found: found.length, on: found.filter((r) => deck.enabled[r.check.id]).length };
+}
+
+// --- Your checks ----------------------------------------------------------------
+
+/** Images to describe. None when the check is off, as nothing written would be used. */
+export const imagesToDescribe = (deck: Deck) => (deck.enabled['alt-text'] ? deck.result.images.filter((i) => i.needsAltText) : []);
+export const titlesToCheck = (deck: Deck) => (deck.enabled['slide-titles'] ? deck.result.titles : []);
+
+/** Why a slide needs a title, from the engine's own words. */
+export function titleReason(deck: Deck, slide: number): string {
+  const detail = deck.result.items.find((i) => i.id === `slide-titles:${slide}`)?.detail ?? '';
+  return detail.split(' Suggested title:')[0]!;
+}
+
+// --- After the copy is made -------------------------------------------------------
+
+export interface LeftToCheck {
+  title: string;
+  where: string;
+  /** The engine's explanation, when there is only one place to look. */
+  detail: string;
+}
+
+/** One entry for each check with something left, with the slide numbers of the copy. */
+export function leftToCheck(items: Item[], slideMap: number[]): LeftToCheck[] {
+  const left = items.filter((i) => i.status === 'needs-review' || i.status === 'flag');
+  return [...new Set(left.map((i) => i.checkId))].map((id) => {
+    const group = left.filter((i) => i.checkId === id);
+    const slides = group.filter((i) => i.slide > 0).map((i) => slideMap[i.slide - 1] ?? i.slide);
+    return {
+      title: CHECKS.find((c) => c.id === id)?.title ?? id,
+      where: slides.length ? slideWords(slides) : 'Whole deck',
+      detail: group.length === 1 ? group[0]!.detail : '',
+    };
+  });
+}
+
+// --- Words ----------------------------------------------------------------------
+
+export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const numberWord = (n: number) => NUMBERS[n] ?? String(n);
+
+const PLACES = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+/** "read second", or "read in place 12". */
+export const placeWord = (index: number) => PLACES[index] ?? `in place ${index + 1}`;
+
+/** "Slide 3", "Slides 2 to 13", "Slides 1, 4 and 6", or "All 13 slides" when `total` is given. */
+export function slideWords(numbers: number[], total?: number): string {
+  const slides = [...new Set(numbers)].sort((a, b) => a - b);
+  if (slides.length === 1) return `Slide ${slides[0]}`;
+  if (total && slides.length === total) return `All ${total} slides`;
+  const runs: number[][] = [];
+  for (const n of slides) {
+    const run = runs.at(-1);
+    if (run && run.at(-1) === n - 1) run.push(n);
+    else runs.push([n]);
+  }
+  const parts = runs.flatMap((run) => (run.length > 2 ? [`${run[0]} to ${run.at(-1)}`] : run.map(String)));
+  return `Slides ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]}`;
+}
+
+export function sizeWords(bytes: number): string {
+  if (bytes < 1e6) return `${Math.max(1, Math.round(bytes / 1000))} KB`;
+  return `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`;
+}
+
+const stem = (name: string) => name.replace(/\.[^.]+$/, '');
+export const outputName = (name: string) => `${stem(name)} (accessible).pptx`;
+export const reportName = (name: string, type: 'html' | 'csv') => `${stem(name)} (accessibility report).${type}`;
+
+// --- Files the page cannot open -----------------------------------------------------
+
+export interface FileHelp {
+  title: string;
+  why: string;
+  stepsTitle: string;
+  steps: string[];
+  keynote?: boolean;
+}
+
+const saveAs = (why: string, title: string, name: string): FileHelp => ({
+  title,
+  why,
+  stepsTitle: 'Save it as PowerPoint first',
+  steps: [`Open “${name}” in the app you made it with.`, 'Save or export a copy as PowerPoint Presentation (.pptx).', 'Add the new .pptx file here.'],
+});
+
+/** Says what to do about a file from its name, or null when it can be tried. */
+export function helpForName(name: string): FileHelp | null {
+  switch (name.toLowerCase().split('.').pop()) {
+    case 'pptx': case 'ppsx': case 'potx':
+      return null;
+    case 'key':
+      return {
+        title: 'This page can’t open Keynote files',
+        why: '',
+        stepsTitle: 'Save it as PowerPoint first',
+        steps: [`Open “${name}” in Keynote.`, 'Choose File › Export To › PowerPoint.', 'Add the new .pptx file here.'],
+        keynote: true,
+      };
+    case 'pptm': case 'ppsm': case 'potm':
+      return saveAs('It contains macros, which EverySlide does not change or keep.', 'This page can’t open files with macros', name);
+    case 'ppt': case 'pps': case 'pot':
+      return saveAs('It is in the format PowerPoint used before 2007.', 'This page can’t open older PowerPoint files', name);
+    case 'odp':
+      return saveAs('', 'This page can’t open OpenDocument files', name);
+    case 'pdf':
+      return {
+        title: 'This page can’t open PDF files',
+        why: 'A PDF has lost the slide titles and reading order that EverySlide fixes.',
+        stepsTitle: 'Use the original presentation',
+        steps: ['Find the PowerPoint or Keynote file the PDF was made from.', 'If it is not a .pptx file, save or export a copy as PowerPoint.', 'Add the .pptx file here.'],
+      };
+    default:
+      return {
+        title: 'This file is not a PowerPoint deck',
+        why: `“${name}” does not end in .pptx.`,
+        stepsTitle: 'Choose a PowerPoint file',
+        steps: ['Find your presentation. Its name ends in .pptx.', 'If you use another app, export a copy as PowerPoint.', 'Add the .pptx file here.'],
+      };
+  }
+}
+
+/** Says what to do when the engine could not read the file. */
+export function helpForError(code: string, message: string, name: string): FileHelp {
+  switch (code) {
+    case 'encrypted':
+      return {
+        title: 'This file is locked or in an old format',
+        why: 'It has a password, or it was saved in the format PowerPoint used before 2007.',
+        stepsTitle: 'Save an unlocked copy first',
+        steps: [`Open “${name}” in PowerPoint.`, 'Remove the password if it has one, then save a copy as PowerPoint Presentation (.pptx).', 'Add the new copy here.'],
+      };
+    case 'not-zip': case 'not-pptx': case 'damaged':
+      return {
+        title: 'This file could not be read',
+        why: message.includes('Strict Open XML')
+          ? 'It is saved as Strict Open XML, which EverySlide cannot read.'
+          : 'It may be damaged, not fully downloaded, or a different kind of file with a .pptx name.',
+        stepsTitle: 'Save a new copy first',
+        steps: [`Open “${name}” in PowerPoint. If it does not open there, find another copy.`, 'Choose File › Save As and pick PowerPoint Presentation (.pptx).', 'Add the new copy here.'],
+      };
+    case 'crashed':
+      return {
+        title: 'This deck is too large for this browser',
+        why: 'The browser ran out of memory while working on it. Your file has not changed.',
+        stepsTitle: 'Make it smaller, or use a computer',
+        steps: ['Close other tabs, then try again. On a phone or tablet, try a computer.', 'If that does not work, use Compress Pictures in PowerPoint and save a copy.', 'Add the new copy here.'],
+      };
+    default:
+      return {
+        title: 'Something went wrong with this deck',
+        why: `Your file has not changed. The problem was: ${message}`,
+        stepsTitle: 'What to try next',
+        steps: [`Open “${name}” in PowerPoint and save a new copy.`, 'Add the new copy here.', 'If it happens again, tell us with the Report a Problem link. Do not attach private slides.'],
+      };
+  }
+}
+
+/** A Mac, not an iPad, which also says it is a Mac but has a touch screen. */
+export const isMac = (nav: Pick<Navigator, 'platform' | 'maxTouchPoints'>) => /^Mac/.test(nav.platform) && nav.maxTouchPoints < 2;

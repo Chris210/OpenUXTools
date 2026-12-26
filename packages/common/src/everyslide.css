@@ -1,0 +1,74 @@
+/*
+ * Open UX Tools: EverySlide's own look, on top of the shared tokens.
+ * SPDX-License-Identifier: CC-BY-4.0
+ *
+ * Import after base.css. Colours come from the "EverySlide web colour"
+ * variables in the Figma file and are checked by `npm run check:contrast`.
+ * They follow the system light or dark setting.
+ */
+
+:root {
+  --oux-color-bg: #fbfaf8;
+  --oux-color-surface: #ffffff;
+  --oux-color-surface-sunken: #eeefef;
+  --oux-color-text: #161c27;
+  --oux-color-text-muted: #505863;
+  --oux-color-border: #737a86;
+  --oux-color-border-subtle: #cdd0d5;
+  --oux-color-accent: #2054b6;
+  --oux-color-accent-hover: #17469d;
+  --oux-color-accent-fill: #2358bd;
+  --oux-color-accent-fill-hover: #17469d;
+  --oux-color-accent-tint: #e9effb;
+  --oux-color-on-accent: #ffffff;
+  --oux-color-focus: #275fc9;
+  --oux-color-success: #1d6b3a;
+  --oux-color-success-tint: #e6f3ea;
+  --oux-color-on-success: #ffffff;
+  --oux-color-warning: #8a4b00;
+  --oux-color-warning-tint: #fdf1dc;
+  --oux-color-danger: #b0262b;
+  --oux-color-danger-tint: #fdeceb;
+
+  /* Headings use the system face: SF Pro on Apple devices. */
+  --oux-font-display: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --oux-radius-pill: 200px;
+  --oux-radius-xl: 22px;
+  --oux-radius-2xl: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* The same selector as tokens.css, or its dark colours would win. */
+  :root:not([data-theme="light"]) {
+    --oux-color-bg: #10141e;
+    --oux-color-surface: #1c2330;
+    --oux-color-surface-sunken: #1b2330;
+    --oux-color-text: #f1f3f7;
+    --oux-color-text-muted: #c0c7d3;
+    --oux-color-border: #8b97aa;
+    --oux-color-border-subtle: #526073;
+    --oux-color-accent: #a2c4ff;
+    --oux-color-accent-hover: #c4daff;
+    --oux-color-accent-fill: #386bd2;
+    --oux-color-accent-fill-hover: #2453ab;
+    --oux-color-accent-tint: #202f4c;
+    --oux-color-on-accent: #ffffff;
+    --oux-color-focus: #a2c4ff;
+    --oux-color-success: #7fd19b;
+    --oux-color-success-tint: #1b3326;
+    --oux-color-on-success: #10141e;
+    --oux-color-warning: #f2c46b;
+    --oux-color-warning-tint: #3a2d14;
+    --oux-color-danger: #ff9b95;
+    --oux-color-danger-tint: #3d2022;
+
+    color-scheme: dark;
+  }
+}
+
+/* Increase Contrast: every edge uses the 3:1 border colour. */
+@media (prefers-contrast: more) {
+  :root:root:root {
+    --oux-color-border-subtle: var(--oux-color-border);
+  }
+}

@@ -9,7 +9,7 @@ Free and open source are different things. Free software has no price for the re
 ## A toolkit, not a single all-purpose checker
 | Option | Role | Important constraint |
 | --- | --- | --- |
-| EverySlide | Check a PowerPoint deck, apply supported fixes and produce a reviewed copy | macOS 14+; not a browser application |
+| EverySlide | Check a PowerPoint deck, apply supported fixes and produce a reviewed copy | macOS 14+, or a [web version](https://everyslide.co.uk/check/) for .pptx files |
 | PowerPoint Accessibility Checker | Integrated checking for authors who already have a supported version of PowerPoint | Part of PowerPoint rather than an independent open-source product |
 | LibreOffice Impress | Free, open-source presentation authoring and conversion | Verify accessibility and formatting after moving between formats |
 | VoiceOver | Screen-reader testing on macOS | Built into macOS, not an automated deck remediator |
