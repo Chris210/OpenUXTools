@@ -15,6 +15,10 @@ struct ChooseFixesView: View {
     /// the page opened, and any that did later. It never gets shorter while
     /// the page is open, so no change moves away while it is being set.
     @State private var main: Set<String> = []
+    /// The suggestions last seen being written. Their box stays, marked as
+    /// done, until the person leaves the page, so the list under it never
+    /// moves while a change is being set.
+    @State private var lastWritten: SuggestionsBeingWritten?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(SettingsView.tabKey) private var settingsTab = "automatic"
     @Environment(\.openSettings) private var openSettings
@@ -52,6 +56,10 @@ struct ChooseFixesView: View {
                         } label: { Text("Change Level…").controlText() }
                     }
                 }
+                if let writing = model.writing ?? lastWritten {
+                    SuggestionProgress(writing: writing, isFinished: !model.isWritingSuggestions)
+                        .transition(.opacity)
+                }
                 if !query.isEmpty, !checks.contains(where: { $0.matches(query) }) {
                     noMatches(catalogue: catalogue)
                 }
@@ -70,6 +78,9 @@ struct ChooseFixesView: View {
             }
             .onChange(of: found, initial: true) { addFound() }
             .onChange(of: showsRest) { addFound() }
+            .onChange(of: model.writing, initial: true) { _, now in
+                if let now { lastWritten = now }
+            }
         }
     }
 
