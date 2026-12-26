@@ -77,10 +77,9 @@ enum AutomaticPipeline {
         }
         var catalogue = try await Engine.shared.catalogue()
         catalogue.level = settings.wcagLevel
-        var enabled: [String: Bool] = [:]
-        // The same changes as Automatic in the window (Settings › Automatic).
-        for check in catalogue.checks { enabled[check.id] = AutomaticChoices.isOn(check) }
-        var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
+        // The same preset and changes as Automatic in the window (Settings › Automatic).
+        var options = RunOptions(enabled: AutomaticChoices.enabled(in: catalogue),
+                                 settings: AutomaticChoices.settings(settings, in: catalogue), excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: commentDate())
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.

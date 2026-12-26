@@ -216,6 +216,221 @@
         }
       }
     },
+    "Accessibility only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إتاحة الوصول فقط"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Només accessibilitat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pouze přístupnost"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hygyrchedd yn unig"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kun tilgængelighed"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nur Barrierefreiheit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μόνο προσβασιμότητα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo accesibilidad"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vain saavutettavuus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accessibilité seulement"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נגישות בלבד"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "केवल सुलभता"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samo pristupačnost"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Csak akadálymentesség"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hanya aksesibilitas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo accessibilità"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシビリティのみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근성만"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kebolehcapaian sahaja"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bare tilgjengelighet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alleen toegankelijkheid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tylko dostępność"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Somente acessibilidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apenas acessibilidade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doar accesibilitate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Только доступность"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iba prístupnosť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samo dostopnost"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endast tillgänglighet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การช่วยการเข้าถึงเท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yalnızca erişilebilirlik"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Лише доступність"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chỉ trợ năng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "仅无障碍"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "僅無障礙"
+          }
+        }
+      }
+    },
     "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -646,6 +861,221 @@
         }
       }
     },
+    "ADHD" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHS"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ΔΕΠΥ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TDAH"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PHDA"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДВГ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "DEHB"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "СДУГ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ADHD"
+          }
+        }
+      }
+    },
     "Adjustable · default 24 pt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1072,6 +1502,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "替代文字"
+          }
+        }
+      }
+    },
+    "Autism" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التوحد"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismus"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awtistiaeth"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismus"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αυτισμός"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אוטיזם"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑटिज़्म"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizam"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizmus"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉スペクトラム症"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자폐"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autisme"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autyzm"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autismo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autism"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутизм"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autizmus"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avtizem"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autism"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ออทิซึม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otizm"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутизм"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tự kỷ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "孤独症"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自閉症"
           }
         }
       }
@@ -3441,6 +4086,221 @@
         }
       }
     },
+    "Dyslexia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عسر القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislèxia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslecsia"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ordblindhed"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legasthenie"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δυσλεξία"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lukihäiriö"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "דיסלקציה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डिस्लेक्सिया"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksija"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diszlexia"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislessia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ディスレクシア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "난독증"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dysleksi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dysleksja"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dislexie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дислексия"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexia"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksija"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dyslexi"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ดิสเล็กเซีย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disleksi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дислексія"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chứng khó đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "读写障碍"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "讀寫障礙"
+          }
+        }
+      }
+    },
     "Dyslexia-friendly font" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5157,6 +6017,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "尋找可能用作獎勵的星星、獎盃、獎牌、徽章等符號，並加入註解，建議改用金幣。不會更改任何內容。"
+          }
+        }
+      }
+    },
+    "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يصلح مشكلات إتاحة الوصول، مثل التباين وترتيب القراءة. ويحافظ على خطوطك وأحجام النص والخلفيات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corregeix problemes d’accessibilitat, com ara el contrast i l’ordre de lectura. Manté els teus tipus de lletra, mides de text i fons."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opravuje problémy s přístupností, jako je kontrast a pořadí čtení. Zachovává vaše písma, velikosti textu a pozadí."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn trwsio problemau hygyrchedd, fel cyferbyniad a threfn darllen. Yn cadw eich ffontiau, meintiau testun a chefndiroedd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retter tilgængelighedsproblemer som kontrast og læserækkefølge. Beholder dine skrifttyper, tekststørrelser og baggrunde."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Behebt Probleme bei der Barrierefreiheit, etwa bei Kontrast und Lesereihenfolge. Behält Ihre Schriften, Textgrößen und Hintergründe bei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Διορθώνει προβλήματα προσβασιμότητας, όπως η αντίθεση και η σειρά ανάγνωσης. Διατηρεί τις γραμματοσειρές, τα μεγέθη κειμένου και τα φόντα σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corrige problemas de accesibilidad, como el contraste y el orden de lectura. Mantiene tus tipos de letra, tamaños de texto y fondos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Korjaa saavutettavuusongelmia, kuten kontrastin ja lukemisjärjestyksen. Säilyttää fontit, tekstikoot ja taustat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corrige les problèmes d’accessibilité, comme le contraste et l’ordre de lecture. Conserve vos polices, tailles de texte et arrière-plans."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מתקן בעיות נגישות, כמו ניגודיות וסדר קריאה. שומר על הגופנים, על גודלי הטקסט ועל הרקעים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कंट्रास्ट और पढ़ने के क्रम जैसी सुलभता की समस्याएँ ठीक करता है। आपके फ़ॉन्ट, टेक्स्ट के आकार और बैकग्राउंड वैसे ही रखता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ispravlja probleme s pristupačnošću, kao što su kontrast i redoslijed čitanja. Zadržava vaše fontove, veličine teksta i pozadine."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kijavítja az akadálymentességi hibákat, például a kontrasztot és az olvasási sorrendet. Megtartja a betűtípusokat, a szövegméreteket és a háttereket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Memperbaiki masalah aksesibilitas, seperti kontras dan urutan baca. Mempertahankan font, ukuran teks, dan latar belakang Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corregge i problemi di accessibilità, come il contrasto e l’ordine di lettura. Mantiene font, dimensioni del testo e sfondi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コントラストや読み上げ順序など、アクセシビリティの問題を修正します。フォント、文字サイズ、背景はそのままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대비와 읽기 순서 같은 접근성 문제를 수정합니다. 서체, 텍스트 크기, 배경은 그대로 유지합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membetulkan masalah kebolehcapaian, seperti kontras dan susunan bacaan. Mengekalkan fon, saiz teks dan latar belakang anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retter tilgjengelighetsproblemer, som kontrast og leserekkefølge. Beholder skrifttypene, tekststørrelsene og bakgrunnene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lost toegankelijkheidsproblemen op, zoals contrast en leesvolgorde. Behoudt je lettertypen, tekstgroottes en achtergronden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naprawia problemy z dostępnością, takie jak kontrast i kolejność czytania. Zachowuje kroje pisma, rozmiary tekstu i tła."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corrige problemas de acessibilidade, como contraste e ordem de leitura. Mantém suas fontes, tamanhos de texto e fundos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corrige problemas de acessibilidade, como o contraste e a ordem de leitura. Mantém os seus tipos de letra, tamanhos de texto e fundos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Corectează probleme de accesibilitate, precum contrastul și ordinea de citire. Păstrează fonturile, dimensiunile textului și fundalurile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Исправляет проблемы доступности, например контраст и порядок чтения. Сохраняет ваши шрифты, размеры текста и фоны."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opravuje problémy s prístupnosťou, ako je kontrast a poradie čítania. Zachováva vaše písma, veľkosti textu a pozadia."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpravi težave z dostopnostjo, kot sta kontrast in vrstni red branja. Ohrani vaše pisave, velikosti besedila in ozadja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Åtgärdar tillgänglighetsproblem, som kontrast och läsordning. Behåller dina typsnitt, textstorlekar och bakgrunder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แก้ปัญหาการช่วยการเข้าถึง เช่น คอนทราสต์และลำดับการอ่าน โดยคงแบบอักษร ขนาดข้อความ และพื้นหลังของคุณไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrast ve okuma sırası gibi erişilebilirlik sorunlarını düzeltir. Yazı tiplerinizi, metin boyutlarınızı ve arka planlarınızı korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Виправляє проблеми доступності, як-от контраст і порядок читання. Зберігає ваші шрифти, розміри тексту й тло."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sửa các vấn đề trợ năng, như độ tương phản và thứ tự đọc. Giữ nguyên phông chữ, cỡ chữ và nền của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修复对比度和阅读顺序等无障碍问题。保留你的字体、文字大小和背景。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修正對比度和閱讀順序等無障礙問題。保留你的字體、文字大小和背景。"
           }
         }
       }
@@ -7307,6 +8382,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "標題與列表"
+          }
+        }
+      }
+    },
+    "International students" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الطلاب الدوليون"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estudiants internacionals"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zahraniční studenti"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Myfyrwyr rhyngwladol"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internationale studerende"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internationale Studierende"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Διεθνείς φοιτητές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estudiantes internacionales"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kansainväliset opiskelijat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Étudiants internationaux"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "סטודנטים בינלאומיים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अंतरराष्ट्रीय छात्र"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Međunarodni studenti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nemzetközi hallgatók"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mahasiswa internasional"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studenti internazionali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "留学生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "유학생"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pelajar antarabangsa"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internasjonale studenter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internationale studenten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studenci zagraniczni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estudantes internacionais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estudantes internacionais"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studenți internaționali"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Иностранные студенты"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zahraniční študenti"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mednarodni študenti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internationella studenter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "นักศึกษาต่างชาติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uluslararası öğrenciler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Іноземні студенти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sinh viên quốc tế"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "国际学生"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "國際學生"
           }
         }
       }
@@ -9891,6 +11181,221 @@
         }
       }
     },
+    "Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُعدّ قائمة بالتعابير المجازية والجمل التي تزيد على 20 كلمة والشرائح التي قد تصعب قراءتها عند مستوى IELTS من 5.5 إلى 6.5. ويحافظ على تصميمك، ويحوّل الفقرات الطويلة إلى نقاط."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fa una llista de les expressions figurades, les frases de més de 20 paraules i les diapositives que poden ser difícils de llegir amb un IELTS de 5,5 a 6,5. Manté el teu disseny i converteix els paràgrafs llargs en llistes de punts."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypisuje obrazná vyjádření, věty delší než 20 slov a snímky, které se mohou těžko číst při úrovni IELTS 5,5 až 6,5. Zachovává váš design a dlouhé odstavce mění na odrážky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru ymadroddion ffigurol, brawddegau o fwy na 20 gair a sleidiau a allai fod yn anodd eu darllen ar lefel IELTS 5.5 i 6.5. Yn cadw eich dyluniad, ac yn troi paragraffau hir yn bwyntiau bwled."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laver en liste over billedlige udtryk, sætninger på mere end 20 ord og dias, der kan være svære at læse på IELTS-niveau 5,5 til 6,5. Beholder dit design og laver lange afsnit om til punktopstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Redewendungen, Sätze mit mehr als 20 Wörtern und Folien auf, die mit IELTS 5,5 bis 6,5 schwer zu lesen sein können. Behält Ihre Gestaltung bei und macht aus langen Absätzen Aufzählungspunkte."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Καταγράφει τις μεταφορικές εκφράσεις, τις προτάσεις με περισσότερες από 20 λέξεις και τις διαφάνειες που μπορεί να είναι δύσκολες για επίπεδο IELTS 5,5 έως 6,5. Διατηρεί τη σχεδίασή σας και μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hace una lista de las expresiones figuradas, las frases de más de 20 palabras y las diapositivas que pueden ser difíciles de leer con un IELTS de 5,5 a 6,5. Mantiene tu diseño y convierte los párrafos largos en viñetas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee kielikuvat, yli 20 sanan virkkeet ja diat, joita voi olla vaikea lukea IELTS-tasolla 5,5–6,5. Säilyttää ulkoasun ja muuttaa pitkät kappaleet luetteloiksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dresse la liste des expressions figurées, des phrases de plus de 20 mots et des diapositives qui peuvent être difficiles à lire avec un IELTS de 5,5 à 6,5. Conserve votre mise en forme et transforme les longs paragraphes en listes à puces."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג רשימה של ביטויים ציוריים, של משפטים בני יותר מ־20 מילים ושל שקופיות שעלולות להיות קשות לקריאה ברמת IELTS של 5.5 עד 6.5. שומר על העיצוב והופך פסקאות ארוכות לרשימות תבליטים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुहावरेदार भाषा, 20 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें IELTS 5.5 से 6.5 के स्तर पर पढ़ना मुश्किल हो सकता है। आपका डिज़ाइन वैसा ही रखता है, और लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi izraze s prenesenim značenjem, rečenice s više od 20 riječi i slajdove koji mogu biti teški za čitanje na razini IELTS 5,5 do 6,5. Zadržava vaš dizajn i duge odlomke pretvara u natuknice."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listázza a képes kifejezéseket, a 20 szónál hosszabb mondatokat és azokat a diákat, amelyek 5,5–6,5-ös IELTS-szinten nehezen olvashatók lehetnek. Megtartja a megjelenést, és a hosszú bekezdéseket felsorolássá alakítja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuat daftar ungkapan kiasan, kalimat yang lebih dari 20 kata, dan slide yang mungkin sulit dibaca pada tingkat IELTS 5,5 hingga 6,5. Mempertahankan desain Anda, dan mengubah paragraf panjang menjadi poin-poin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le espressioni figurate, le frasi con più di 20 parole e le slide che possono essere difficili da leggere con un IELTS da 5,5 a 6,5. Mantiene il tuo design e trasforma i paragrafi lunghi in elenchi puntati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "比喩的な表現、20語を超える文、IELTS 5.5〜6.5では読みにくい可能性があるスライドを一覧にします。デザインはそのままで、長い段落を箇条書きにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "비유적 표현, 20단어를 초과하는 문장, IELTS 5.5~6.5 수준에서 읽기 어려울 수 있는 슬라이드를 목록으로 표시합니다. 디자인은 유지하고 긴 문단을 글머리 기호로 바꿉니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan ungkapan kiasan, ayat yang melebihi 20 patah perkataan dan slaid yang mungkin sukar dibaca pada tahap IELTS 5.5 hingga 6.5. Mengekalkan reka bentuk anda, dan menukar perenggan panjang kepada senarai berpoin."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lager en liste over billedlige uttrykk, setninger på mer enn 20 ord og lysbilder som kan være vanskelige å lese på IELTS-nivå 5,5 til 6,5. Beholder designet ditt og gjør lange avsnitt om til punktlister."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maakt een lijst van beeldspraak, zinnen met meer dan 20 woorden en dia’s die moeilijk te lezen kunnen zijn op IELTS-niveau 5,5 tot 6,5. Behoudt je ontwerp en maakt van lange alinea’s opsommingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wypisuje przenośnie i idiomy, zdania dłuższe niż 20 słów oraz slajdy, które mogą być trudne do czytania na poziomie IELTS od 5,5 do 6,5. Zachowuje wygląd prezentacji i zamienia długie akapity w listy punktowane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as figuras de linguagem, as frases com mais de 20 palavras e os slides que podem ser difíceis de ler com IELTS de 5,5 a 6,5. Mantém seu design e transforma parágrafos longos em marcadores."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista as expressões figuradas, as frases com mais de 20 palavras e os diapositivos que podem ser difíceis de ler com IELTS de 5,5 a 6,5. Mantém o seu design e transforma parágrafos longos em listas com marcas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează expresiile figurate, propozițiile de peste 20 de cuvinte și diapozitivele care pot fi greu de citit la nivelul IELTS 5,5–6,5. Păstrează designul și transformă paragrafele lungi în liste cu marcatori."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Составляет список образных выражений, предложений длиннее 20 слов и слайдов, которые может быть трудно читать с уровнем IELTS от 5,5 до 6,5. Сохраняет ваш дизайн и превращает длинные абзацы в маркированные списки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypisuje obrazné vyjadrenia, vety dlhšie ako 20 slov a snímky, ktoré sa môžu ťažko čítať pri úrovni IELTS 5,5 až 6,5. Zachováva váš dizajn a dlhé odseky mení na odrážky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede izraze s prenesenim pomenom, povedi z več kot 20 besedami in diapozitive, ki jih je na ravni IELTS od 5,5 do 6,5 morda težko brati. Ohrani vašo zasnovo in dolge odstavke spremeni v alineje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bildliga uttryck, meningar med mer än 20 ord och bilder som kan vara svåra att läsa på IELTS-nivå 5,5 till 6,5. Behåller din design och gör om långa stycken till punktlistor."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการสำนวนโวหาร ประโยคที่ยาวกว่า 20 คำ และสไลด์ที่อาจอ่านยากสำหรับผู้ที่มีระดับ IELTS 5.5 ถึง 6.5 คงการออกแบบของคุณไว้ และเปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mecazlı ifadeleri, 20 sözcükten uzun cümleleri ve IELTS 5,5 ile 6,5 düzeyinde okunması zor olabilecek slaytları listeler. Tasarımınızı korur ve uzun paragrafları madde işaretlerine dönüştürür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Складає список образних висловів, речень, довших за 20 слів, і слайдів, які може бути важко читати з рівнем IELTS від 5,5 до 6,5. Зберігає ваш дизайн і перетворює довгі абзаци на марковані списки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các cách nói bóng bẩy, các câu dài hơn 20 từ và các trang chiếu có thể khó đọc ở mức IELTS 5.5 đến 6.5. Giữ thiết kế của bạn và chuyển các đoạn dài thành gạch đầu dòng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出比喻说法、超过 20 个词的句子，以及雅思（IELTS）5.5 至 6.5 水平可能难以读懂的幻灯片。保留你的设计，并将长段落改为项目符号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出比喻說法、超過 20 個詞的句子，以及雅思（IELTS）5.5 至 6.5 程度可能難以讀懂的投影片。保留你的設計，並將長段落改為項目符號。"
+          }
+        }
+      }
+    },
     "Lists idioms and figures of speech, such as “piece of cake”, that may be read literally, with a plainer alternative. Wording is never changed automatically." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10536,6 +12041,436 @@
         }
       }
     },
+    "Lists sentences of more than 10 words, and slides that need more than 6 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 10 كلمات، والشرائح التي تحتاج قراءتها إلى أكثر من 6 سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 10 paraules i de les diapositives que demanen més de 6 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 10 slov a snímky, k jejichž přečtení je potřeba více než 6 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 10 gair, a sleidiau sydd angen mwy na 6 blynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 10 ord og dias, der kræver mere end 6 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 10 Wörtern auf sowie Folien, für die man mehr als 6 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 10 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 6 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 10 palabras y de las diapositivas que exigen más de 6 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 10 sanan virkkeet ja diat, joiden lukeminen vaatii yli 6 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 10 mots et des diapositives qui demandent plus de 6 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־10 מילים ושל שקופיות שקריאתן דורשת יותר מ־6 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 10 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 6 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 10 riječi i slajdove za čije je čitanje potrebno više od 6 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 10 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 6 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 10 kata dan slide yang memerlukan lebih dari 6 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 10 parole e le slide che richiedono più di 6 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10語を超える文と、読むのに6年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 10단어를 초과하는 문장과 읽는 데 6년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 10 patah perkataan dan slaid yang memerlukan lebih daripada 6 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 10 ord og lysbilder som krever mer enn 6 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 10 woorden en van dia’s waarvoor meer dan 6 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 10 słów oraz slajdy, których przeczytanie wymaga więcej niż 6 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 10 palavras e os slides que exigem mais de 6 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 10 palavras e os diapositivos que exigem mais de 6 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 10 cuvinte și diapozitivele care cer peste 6 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 10 слов и слайдов, для чтения которых нужно более 6 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 10 slov a snímky, na ktorých prečítanie treba viac ako 6 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 10 besedami in diapozitive, za branje katerih je potrebnih več kot 6 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 10 ord och bilder som kräver mer än 6 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 10 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 6 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 10 sözcükten uzun cümleleri ve okunması 6 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 10 слів, і слайдів, для читання яких потрібно більше ніж 6 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 10 từ và các trang chiếu cần hơn 6 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 10 个词的句子，以及需要 6 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 10 個詞的句子，以及需要 6 年以上學校教育才能讀懂的投影片。"
+          }
+        }
+      }
+    },
+    "Lists sentences of more than 15 words, and slides that need more than 9 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 15 كلمة، والشرائح التي تحتاج قراءتها إلى أكثر من 9 سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 15 paraules i de les diapositives que demanen més de 9 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 15 slov a snímky, k jejichž přečtení je potřeba více než 9 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 15 gair, a sleidiau sydd angen mwy na 9 mlynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 15 ord og dias, der kræver mere end 9 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 15 Wörtern auf sowie Folien, für die man mehr als 9 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 15 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 9 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 15 palabras y de las diapositivas que exigen más de 9 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 15 sanan virkkeet ja diat, joiden lukeminen vaatii yli 9 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 15 mots et des diapositives qui demandent plus de 9 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־15 מילים ושל שקופיות שקריאתן דורשת יותר מ־9 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 15 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 9 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 15 riječi i slajdove za čije je čitanje potrebno više od 9 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 15 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 9 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 15 kata dan slide yang memerlukan lebih dari 9 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 15 parole e le slide che richiedono più di 9 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "15語を超える文と、読むのに9年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 15단어를 초과하는 문장과 읽는 데 9년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 15 patah perkataan dan slaid yang memerlukan lebih daripada 9 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 15 ord og lysbilder som krever mer enn 9 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 15 woorden en van dia’s waarvoor meer dan 9 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 15 słów oraz slajdy, których przeczytanie wymaga więcej niż 9 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 15 palavras e os slides que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 15 palavras e os diapositivos que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 15 cuvinte și diapozitivele care cer peste 9 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 15 слов и слайдов, для чтения которых нужно более 9 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 15 slov a snímky, na ktorých prečítanie treba viac ako 9 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 15 besedami in diapozitive, za branje katerih je potrebnih več kot 9 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 15 ord och bilder som kräver mer än 9 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 15 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 9 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 15 sözcükten uzun cümleleri ve okunması 9 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 15 слів, і слайдів, для читання яких потрібно більше ніж 9 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 15 từ và các trang chiếu cần hơn 9 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 15 个词的句子，以及需要 9 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 15 個詞的句子，以及需要 9 年以上學校教育才能讀懂的投影片。"
+          }
+        }
+      }
+    },
     "Lists sentences of more than 20 words so you can split them. Wording is never changed automatically." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10747,6 +12682,436 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "列出超過 20 個字詞的句子，方便你拆分。措辭絕不會被自動更改。"
+          }
+        }
+      }
+    },
+    "Lists sentences of more than 20 words, and slides that need more than 9 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 20 كلمة، والشرائح التي تحتاج قراءتها إلى أكثر من 9 سنوات من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 20 paraules i de les diapositives que demanen més de 9 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 20 slov a snímky, k jejichž přečtení je potřeba více než 9 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 20 gair, a sleidiau sydd angen mwy na 9 mlynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 20 ord og dias, der kræver mere end 9 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 20 Wörtern auf sowie Folien, für die man mehr als 9 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 20 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 9 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 20 palabras y de las diapositivas que exigen más de 9 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 20 sanan virkkeet ja diat, joiden lukeminen vaatii yli 9 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 20 mots et des diapositives qui demandent plus de 9 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־20 מילים ושל שקופיות שקריאתן דורשת יותר מ־9 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 20 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 9 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 20 riječi i slajdove za čije je čitanje potrebno više od 9 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 20 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 9 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 20 kata dan slide yang memerlukan lebih dari 9 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 20 parole e le slide che richiedono più di 9 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "20語を超える文と、読むのに9年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 20단어를 초과하는 문장과 읽는 데 9년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 20 patah perkataan dan slaid yang memerlukan lebih daripada 9 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 20 ord og lysbilder som krever mer enn 9 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 20 woorden en van dia’s waarvoor meer dan 9 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 20 słów oraz slajdy, których przeczytanie wymaga więcej niż 9 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 20 palavras e os slides que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 20 palavras e os diapositivos que exigem mais de 9 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 20 de cuvinte și diapozitivele care cer peste 9 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 20 слов и слайдов, для чтения которых нужно более 9 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 20 slov a snímky, na ktorých prečítanie treba viac ako 9 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 20 besedami in diapozitive, za branje katerih je potrebnih več kot 9 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 20 ord och bilder som kräver mer än 9 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 20 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 9 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 20 sözcükten uzun cümleleri ve okunması 9 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 20 слів, і слайдів, для читання яких потрібно більше ніж 9 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 20 từ và các trang chiếu cần hơn 9 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 20 个词的句子，以及需要 9 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 20 個詞的句子，以及需要 9 年以上學校教育才能讀懂的投影片。"
+          }
+        }
+      }
+    },
+    "Lists sentences of more than 25 words, and slides that need more than 13 years of schooling to read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُدرج التطبيق في قائمة الجمل التي تزيد على 25 كلمة، والشرائح التي تحتاج قراءتها إلى أكثر من 13 سنة من الدراسة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app fa una llista de les frases de més de 25 paraules i de les diapositives que demanen més de 13 anys d’escolarització per llegir-les."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikace vypíše věty delší než 25 slov a snímky, k jejichž přečtení je potřeba více než 13 let školní docházky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r ap yn rhestru brawddegau o fwy na 25 gair, a sleidiau sydd angen mwy na 13 mlynedd o addysg i’w darllen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen laver en liste over sætninger på mere end 25 ord og dias, der kræver mere end 13 års skolegang at læse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die App listet Sätze mit mehr als 25 Wörtern auf sowie Folien, für die man mehr als 13 Jahre Schulbildung braucht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η εφαρμογή καταγράφει σε λίστα τις προτάσεις με περισσότερες από 25 λέξεις και τις διαφάνειες που απαιτούν περισσότερα από 13 χρόνια εκπαίδευσης για να διαβαστούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app hace una lista de las frases de más de 25 palabras y de las diapositivas que exigen más de 13 años de escolarización para leerlas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appi luettelee yli 25 sanan virkkeet ja diat, joiden lukeminen vaatii yli 13 vuotta koulunkäyntiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app dresse la liste des phrases de plus de 25 mots et des diapositives qui demandent plus de 13 ans de scolarité pour être lues."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "האפליקציה מציגה רשימה של משפטים בני יותר מ־25 מילים ושל שקופיות שקריאתן דורשת יותר מ־13 שנות לימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप 25 से ज़्यादा शब्दों वाले वाक्यों और उन स्लाइड की सूची बनाता है जिन्हें पढ़ने के लिए 13 साल से ज़्यादा की स्कूली पढ़ाई चाहिए।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navodi rečenice s više od 25 riječi i slajdove za čije je čitanje potrebno više od 13 godina školovanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app listázza a 25 szónál hosszabb mondatokat és azokat a diákat, amelyek elolvasásához 13 évnél több iskola kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App membuat daftar kalimat yang lebih dari 25 kata dan slide yang memerlukan lebih dari 13 tahun sekolah untuk dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app elenca le frasi con più di 25 parole e le slide che richiedono più di 13 anni di scuola per essere lette."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "25語を超える文と、読むのに13年を超える学校教育が必要なスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱이 25단어를 초과하는 문장과 읽는 데 13년을 초과하는 학교 교육이 필요한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App menyenaraikan ayat yang melebihi 25 patah perkataan dan slaid yang memerlukan lebih daripada 13 tahun persekolahan untuk dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen lager en liste over setninger på mer enn 25 ord og lysbilder som krever mer enn 13 års skolegang å lese."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De app maakt een lijst van zinnen met meer dan 25 woorden en van dia’s waarvoor meer dan 13 jaar onderwijs nodig is om ze te lezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacja wypisuje zdania dłuższe niż 25 słów oraz slajdy, których przeczytanie wymaga więcej niż 13 lat nauki szkolnej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O app lista as frases com mais de 25 palavras e os slides que exigem mais de 13 anos de escolaridade para serem lidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A app lista as frases com mais de 25 palavras e os diapositivos que exigem mais de 13 anos de escolaridade para serem lidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicația listează propozițiile de peste 25 de cuvinte și diapozitivele care cer peste 13 ani de școală pentru a fi citite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение составляет список предложений длиннее 25 слов и слайдов, для чтения которых нужно более 13 лет обучения в школе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikácia vypíše vety dlhšie ako 25 slov a snímky, na ktorých prečítanie treba viac ako 13 rokov školskej dochádzky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija navede povedi z več kot 25 besedami in diapozitive, za branje katerih je potrebnih več kot 13 let šolanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appen listar meningar med mer än 25 ord och bilder som kräver mer än 13 års skolgång att läsa."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แอปจะแสดงรายการประโยคที่ยาวกว่า 25 คำ และสไลด์ที่ต้องเรียนในโรงเรียนมากกว่า 13 ปีจึงจะอ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulama, 25 sözcükten uzun cümleleri ve okunması 13 yıldan fazla okul eğitimi gerektiren slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосунок складає список речень, довших за 25 слів, і слайдів, для читання яких потрібно більше ніж 13 років навчання у школі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ứng dụng liệt kê các câu dài hơn 25 từ và các trang chiếu cần hơn 13 năm học ở trường để đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 会列出超过 25 个词的句子，以及需要 13 年以上学校教育才能读懂的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App 會列出超過 25 個詞的句子，以及需要 13 年以上學校教育才能讀懂的投影片。"
           }
         }
       }
@@ -11607,6 +13972,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "長句"
+          }
+        }
+      }
+    },
+    "Low vision" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ضعف البصر"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baixa visió"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slabozrakost"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Golwg gwan"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svagsynethed"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sehbehinderung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χαμηλή όραση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baja visión"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heikkonäköisyys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basse vision"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לקות ראייה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कम दृष्टि"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slabovidnost"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gyengénlátás"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penglihatan rendah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ipovisione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ロービジョン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "저시력"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penglihatan rendah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svaksynthet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slechtziendheid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Słabowidzenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baixa visão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baixa visão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedere slabă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Слабое зрение"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slabozrakosť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slabovidnost"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Synnedsättning"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สายตาเลือนราง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az görme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Слабкий зір"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thị lực kém"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "低视力"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "低視能"
           }
         }
       }
@@ -14406,6 +16986,221 @@
         }
       }
     },
+    "Primary school" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدرسة الابتدائية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escola primària"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Základní škola, 1. stupeň"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ysgol gynradd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grundskolens yngre klasser"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grundschule"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δημοτικό σχολείο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Educación primaria"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alakoulu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "École primaire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בית ספר יסודי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्राथमिक स्कूल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osnovna škola"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Általános iskola"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah dasar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scuola primaria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小学校"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "초등학교"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah rendah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Barneskole"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Basisschool"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła podstawowa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino fundamental, anos iniciais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino primário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școală primară"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Начальная школа"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Základná škola, 1. stupeň"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osnovna šola"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Låg- och mellanstadiet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โรงเรียนประถมศึกษา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlkokul"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Початкова школа"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trường tiểu học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小學"
+          }
+        }
+      }
+    },
     "Raises body text to at least 24 pt. You can change the size. Text that would no longer fit keeps its size and gets a comment on the slide." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14617,6 +17412,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "把內文放大到至少 24 點。放大後放不下的文字會維持原來的大小，並在投影片上加入註解。"
+          }
+        }
+      }
+    },
+    "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يكبّر النص الأساسي إلى 32 نقطة على الأقل حيث تتسع المساحة، بخط واضح وتباعد أكبر بين الأسطر. ويجعل الخلفيات بسيطة، ويزيل الخط المائل والتسطير والأحرف الكبيرة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Augmenta el text principal fins a 32 pt com a mínim on hi cap, amb un tipus de lletra clar i més espai entre línies. Deixa els fons llisos i elimina la cursiva, el subratllat i les majúscules."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zvětší základní text alespoň na 32 pt tam, kde se vejde, čitelným písmem s větším řádkováním. Zjednodušuje pozadí a odstraňuje kurzívu, podtržení a velká písmena."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn codi’r prif destun i 32 pt o leiaf lle mae’n ffitio, mewn ffont clir gyda mwy o fwlch rhwng llinellau. Yn gwneud cefndiroedd yn blaen, ac yn tynnu italig, tanlinellu a phriflythrennau."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gør brødteksten mindst 32 pt, hvor der er plads, i en tydelig skrifttype med større linjeafstand. Gør baggrunde ensfarvede og fjerner kursiv, understregning og store bogstaver."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergrößert Fließtext auf mindestens 32 pt, wo er passt, in einer klaren Schrift mit mehr Zeilenabstand. Macht Hintergründe einfarbig und entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μεγαλώνει το κύριο κείμενο σε τουλάχιστον 32 pt όπου χωράει, με ευανάγνωστη γραμματοσειρά και μεγαλύτερο διάστιχο. Κάνει τα φόντα απλά και αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta el texto principal a 32 pt como mínimo donde cabe, con un tipo de letra claro y más interlineado. Deja los fondos lisos y quita la cursiva, el subrayado y las mayúsculas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suurentaa leipätekstin vähintään 32 pisteeseen, kun se mahtuu, selkeällä fontilla ja väljemmällä rivivälillä. Yksinkertaistaa taustat ja poistaa kursiivin, alleviivaukset ja suuraakkoset."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agrandit le texte principal à 32 pt au moins là où il tient, dans une police claire avec un interligne plus large. Rend les arrière-plans unis et retire l’italique, le soulignement et les majuscules."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מגדיל את הטקסט הראשי ל־32 נקודות לפחות היכן שיש מקום, בגופן ברור ובמרווח שורות גדול יותר. הופך רקעים לחלקים ומסיר הטיה, קו תחתון ואותיות גדולות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जहाँ जगह हो, मुख्य टेक्स्ट को कम से कम 32 pt करता है, साफ़ फ़ॉन्ट और पंक्तियों के बीच ज़्यादा जगह के साथ। बैकग्राउंड सादा बनाता है, और इटैलिक, रेखांकन और बड़े अक्षर हटाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povećava osnovni tekst na najmanje 32 pt gdje stane, u jasnom fontu s većim proredom. Pojednostavljuje pozadine te uklanja kurziv, podcrtavanje i velika slova."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legalább 32 pontosra növeli a törzsszöveget, ahol elfér, jól olvasható betűtípussal és nagyobb sorközzel. Egyszerűvé teszi a háttereket, és eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Memperbesar teks isi menjadi minimal 32 pt jika muat, dengan font yang jelas dan spasi baris lebih lebar. Membuat latar belakang polos, serta menghapus huruf miring, garis bawah, dan huruf kapital semua."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Porta il testo principale ad almeno 32 pt dove c’è spazio, con un font chiaro e un’interlinea più ampia. Rende gli sfondi semplici ed elimina corsivo, sottolineature e maiuscole."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "本文を、収まる場合は32 pt以上にし、読みやすいフォントと広めの行間を使用します。背景を無地にし、斜体、下線、すべて大文字の表記を取り除きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "공간이 있으면 본문을 32pt 이상으로 키우고, 읽기 쉬운 서체와 더 넓은 줄 간격을 사용합니다. 배경을 단순하게 만들고 기울임꼴, 밑줄, 전체 대문자를 없앱니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membesarkan teks isi kepada sekurang-kurangnya 32 pt jika muat, dalam fon yang jelas dengan jarak baris yang lebih luas. Menjadikan latar belakang kosong, serta membuang huruf condong, garis bawah dan huruf besar semua."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjør brødteksten minst 32 pt der den får plass, i en tydelig skrifttype med større linjeavstand. Gjør bakgrunner ensfargede og fjerner kursiv, understreking og store bokstaver."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vergroot de hoofdtekst tot minstens 32 pt waar dat past, in een duidelijk lettertype met meer regelafstand. Maakt achtergronden effen en verwijdert cursief, onderstreping en hoofdletters."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Powiększa tekst główny do co najmniej 32 pt tam, gdzie się mieści, czytelnym krojem pisma z większymi odstępami między wierszami. Upraszcza tła oraz usuwa kursywę, podkreślenia i wielkie litery."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta o texto principal para pelo menos 32 pt onde couber, em uma fonte clara com mais espaço entre linhas. Deixa os fundos lisos e remove itálico, sublinhado e maiúsculas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumenta o texto principal para, pelo menos, 32 pt onde couber, num tipo de letra claro com mais espaço entre linhas. Torna os fundos lisos e remove o itálico, o sublinhado e as maiúsculas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mărește textul principal la cel puțin 32 pt unde încape, cu un font clar și spațiere mai mare între rânduri. Simplifică fundalurile și elimină cursivele, sublinierile și majusculele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увеличивает основной текст минимум до 32 пт там, где он помещается, чётким шрифтом с большим межстрочным интервалом. Делает фоны простыми, убирает курсив, подчёркивание и прописные буквы."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zväčší základný text aspoň na 32 pt tam, kde sa zmestí, čitateľným písmom s väčším riadkovaním. Zjednodušuje pozadia a odstraňuje kurzívu, podčiarknutie a veľké písmená."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osnovno besedilo poveča na vsaj 32 pt, kjer je dovolj prostora, v jasni pisavi z večjim razmikom med vrsticami. Poenostavi ozadja ter odstrani ležeči tisk, podčrtavanje in velike črke."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gör brödtexten minst 32 pt där den får plats, i ett tydligt typsnitt med större radavstånd. Gör bakgrunder enfärgade och tar bort kursiv stil, understrykningar och versaler."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เพิ่มขนาดข้อความหลักเป็นอย่างน้อย 32 pt ในที่ที่มีพื้นที่พอ ด้วยแบบอักษรที่ชัดเจนและระยะห่างระหว่างบรรทัดมากขึ้น ทำพื้นหลังให้เรียบ และเอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gövde metnini, sığdığı yerlerde net bir yazı tipi ve daha geniş satır aralığıyla en az 32 pt yapar. Arka planları sadeleştirir; italikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Збільшує основний текст щонайменше до 32 пт там, де він уміщується, чітким шрифтом із більшим міжрядковим інтервалом. Робить тло простим, прибирає курсив, підкреслення й великі літери."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tăng chữ nội dung lên ít nhất 32 pt ở nơi đủ chỗ, bằng phông chữ rõ ràng với giãn dòng rộng hơn. Làm nền đơn giản, bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在空间允许时将正文放大到至少 32 pt，使用清晰的字体和更宽的行距。将背景改为纯色，并去除斜体、下划线和全大写。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在空間允許時將內文放大到至少 32 pt，使用清晰的字體和較寬的行距。將背景改為純色，並移除斜體、底線和全大寫。"
           }
         }
       }
@@ -15051,6 +18061,221 @@
         }
       }
     },
+    "Recommended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موصى به"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomanat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doporučeno"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Argymhellir"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anbefalet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empfohlen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτείνεται"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suositeltu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recommandé"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מומלץ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाया गया"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preporučeno"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajánlott"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disarankan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consigliato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おすすめ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "권장"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disyorkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anbefalt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aanbevolen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zalecane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomendado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recomandat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рекомендуется"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odporúčané"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Priporočeno"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rekommenderas"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แนะนำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Önerilen"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рекомендовано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đề xuất"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "推荐"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "建議"
+          }
+        }
+      }
+    },
     "Reduce motion" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15262,6 +18487,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "減少動態效果"
+          }
+        }
+      }
+    },
+    "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يزيل الحركة والمؤثرات الصوتية. ويضيف شريحة نظرة عامة في البداية ورقمًا على كل شريحة. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالشرائح المزدحمة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina l’animació i els efectes de so. Afegeix una diapositiva de resum al principi i un número a cada diapositiva. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les diapositives carregades."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstraňuje animace a zvukové efekty. Na začátek přidá přehledový snímek a na každý snímek číslo. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje přeplněné snímky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn tynnu animeiddio ac effeithiau sain. Yn ychwanegu sleid trosolwg ar y dechrau a rhif ar bob sleid. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru sleidiau prysur."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner animationer og lydeffekter. Tilføjer et oversigtsdias i starten og et nummer på hvert dias. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over overfyldte dias."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entfernt Animationen und Toneffekte. Fügt am Anfang eine Übersichtsfolie und auf jeder Folie eine Nummer hinzu. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet überladene Folien auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αφαιρεί κινήσεις και ηχητικά εφέ. Προσθέτει διαφάνεια επισκόπησης στην αρχή και αριθμό σε κάθε διαφάνεια. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις φορτωμένες διαφάνειες."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quita la animación y los efectos de sonido. Añade una diapositiva de resumen al principio y un número en cada diapositiva. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las diapositivas recargadas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poistaa animaatiot ja äänitehosteet. Lisää alkuun yleiskatsausdian ja jokaiseen diaan numeron. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee täyteen ahdetut diat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retire les animations et les effets sonores. Ajoute une diapositive de présentation du plan au début et un numéro sur chaque diapositive. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des diapositives chargées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מסיר הנפשה ואפקטים קוליים. מוסיף שקופית סקירה בהתחלה ומספר בכל שקופית. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של שקופיות עמוסות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐनिमेशन और ध्वनि प्रभाव हटाता है। शुरुआत में एक सारांश स्लाइड और हर स्लाइड पर नंबर जोड़ता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और भरी हुई स्लाइड की सूची बनाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uklanja animacije i zvučne efekte. Dodaje pregledni slajd na početak i broj na svaki slajd. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi pretrpane slajdove."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítja az animációkat és a hanghatásokat. Áttekintő diát tesz az elejére és számot minden diára. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a zsúfolt diákat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menghapus animasi dan efek suara. Menambahkan slide ikhtisar di awal dan nomor di setiap slide. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar slide padat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina animazioni ed effetti sonori. Aggiunge una slide di panoramica all’inizio e un numero su ogni slide. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le slide affollate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アニメーションと効果音を取り除きます。最初に概要スライドを、すべてのスライドに番号を追加します。フォントはそのままで、長い段落を箇条書きにし、情報の多いスライドを一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "애니메이션과 음향 효과를 제거합니다. 맨 앞에 개요 슬라이드를, 모든 슬라이드에 번호를 추가합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 복잡한 슬라이드를 목록으로 표시합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuang animasi dan kesan bunyi. Menambahkan slaid gambaran keseluruhan pada permulaan dan nombor pada setiap slaid. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan slaid sesak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner animasjoner og lydeffekter. Legger til et oversiktslysbilde i starten og et nummer på hvert lysbilde. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over overfylte lysbilder."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verwijdert animaties en geluidseffecten. Voegt aan het begin een overzichtsdia toe en op elke dia een nummer. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van drukke dia’s."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuwa animacje i efekty dźwiękowe. Dodaje slajd z przeglądem na początku i numer na każdym slajdzie. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przeładowane slajdy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove animações e efeitos sonoros. Adiciona um slide de visão geral no início e um número em cada slide. Mantém sua fonte, transforma parágrafos longos em marcadores e lista os slides carregados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove animações e efeitos sonoros. Adiciona um diapositivo de resumo no início e um número em cada diapositivo. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista os diapositivos sobrecarregados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimină animațiile și efectele sonore. Adaugă un diapozitiv de prezentare generală la început și un număr pe fiecare diapozitiv. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează diapozitivele aglomerate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Убирает анимацию и звуковые эффекты. Добавляет обзорный слайд в начало и номер на каждый слайд. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список перегруженных слайдов."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstraňuje animácie a zvukové efekty. Na začiatok pridá prehľadovú snímku a na každú snímku číslo. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje preplnené snímky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrani animacije in zvočne učinke. Na začetek doda pregledni diapozitiv in na vsak diapozitiv številko. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede natrpane diapozitive."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tar bort animeringar och ljudeffekter. Lägger till en översiktsbild i början och ett nummer på varje bild. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar överfulla bilder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เอาภาพเคลื่อนไหวและเสียงประกอบออก เพิ่มสไลด์ภาพรวมที่ตอนต้นและหมายเลขบนทุกสไลด์ คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสไลด์ที่แน่นเกินไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Animasyonları ve ses efektlerini kaldırır. Başa bir genel bakış slaytı ve her slayta bir numara ekler. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve kalabalık slaytları listeler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Прибирає анімацію та звукові ефекти. Додає оглядовий слайд на початку й номер на кожному слайді. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список перевантажених слайдів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bỏ hoạt hình và hiệu ứng âm thanh. Thêm trang chiếu tổng quan ở đầu và số trên mỗi trang chiếu. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các trang chiếu quá tải."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除动画和音效。在开头添加概览幻灯片，并在每张幻灯片上添加编号。保留你的字体，将长段落改为项目符号，并列出内容过多的幻灯片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除動畫和音效。在開頭加入概覽投影片，並在每張投影片加上編號。保留你的字體，將長段落改為項目符號，並列出內容過多的投影片。"
           }
         }
       }
@@ -17416,6 +20856,221 @@
         }
       }
     },
+    "Secondary school" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدرسة الثانوية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escola secundària"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Střední škola"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ysgol uwchradd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grundskolens ældre klasser og gymnasium"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weiterführende Schule"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Γυμνάσιο και λύκειο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Educación secundaria"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yläkoulu ja lukio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Collège et lycée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בית ספר תיכון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "माध्यमिक स्कूल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Srednja škola"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Középiskola"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah menengah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scuola secondaria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "中学校・高校"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "중·고등학교"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sekolah menengah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ungdomsskole og videregående"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Middelbare school"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła średnia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino fundamental, anos finais, e médio"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ensino secundário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gimnaziu și liceu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Средняя школа"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stredná škola"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Srednja šola"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Högstadiet och gymnasiet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โรงเรียนมัธยมศึกษา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ortaokul ve lise"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Середня школа"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trường trung học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "中学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "中學"
+          }
+        }
+      }
+    },
     "Sets line spacing to 1.5 for body text." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18702,6 +22357,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "柔和背景"
+          }
+        }
+      }
+    },
+    "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يخفف الألوان الساطعة، ويجعل الخلفيات بسيطة، ويزيل الحركة والمؤثرات الصوتية. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالتعابير المجازية. قد تتغير ألوان العلامة التجارية."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suavitza els colors vius, deixa els fons llisos i elimina l’animació i els efectes de so. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les expressions figurades. Els colors de marca poden canviar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zjemňuje výrazné barvy, zjednodušuje pozadí a odstraňuje animace a zvukové efekty. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje obrazná vyjádření. Barvy značky se mohou změnit."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn meddalu lliwiau llachar, yn gwneud cefndiroedd yn blaen ac yn tynnu animeiddio ac effeithiau sain. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru ymadroddion ffigurol. Gall lliwiau brand newid."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dæmper stærke farver, gør baggrunde ensfarvede og fjerner animationer og lydeffekter. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over billedlige udtryk. Brandfarver kan ændre sig."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mildert leuchtende Farben, macht Hintergründe einfarbig und entfernt Animationen und Toneffekte. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet Redewendungen auf. Markenfarben können sich ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Απαλύνει τα έντονα χρώματα, κάνει τα φόντα απλά και αφαιρεί κινήσεις και ηχητικά εφέ. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις μεταφορικές εκφράσεις. Τα χρώματα της επωνυμίας μπορεί να αλλάξουν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suaviza los colores vivos, deja los fondos lisos y quita la animación y los efectos de sonido. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las expresiones figuradas. Los colores de marca pueden cambiar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pehmentää kirkkaita värejä, yksinkertaistaa taustat ja poistaa animaatiot ja äänitehosteet. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee kielikuvat. Brändivärit voivat muuttua."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adoucit les couleurs vives, rend les arrière-plans unis et retire les animations et les effets sonores. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des expressions figurées. Les couleurs de marque peuvent changer."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מרכך צבעים בוהקים, הופך רקעים לחלקים ומסיר הנפשה ואפקטים קוליים. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של ביטויים ציוריים. צבעי המותג עשויים להשתנות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चमकीले रंगों को हल्का करता है, बैकग्राउंड सादा बनाता है और ऐनिमेशन व ध्वनि प्रभाव हटाता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और मुहावरेदार भाषा की सूची बनाता है। ब्रैंड के रंग बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ublažava jarke boje, pojednostavljuje pozadine te uklanja animacije i zvučne efekte. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi izraze s prenesenim značenjem. Boje marke mogu se promijeniti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tompítja az élénk színeket, egyszerűvé teszi a háttereket, és eltávolítja az animációkat és a hanghatásokat. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a képes kifejezéseket. A márkaszínek változhatnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melembutkan warna cerah, membuat latar belakang polos, serta menghapus animasi dan efek suara. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar ungkapan kiasan. Warna merek dapat berubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Attenua i colori vivaci, rende gli sfondi semplici ed elimina animazioni ed effetti sonori. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le espressioni figurate. I colori del marchio possono cambiare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "鮮やかな色を和らげ、背景を無地にし、アニメーションと効果音を取り除きます。フォントはそのままで、長い段落を箇条書きにし、比喩的な表現を一覧にします。ブランドカラーが変わることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "밝은 색을 부드럽게 하고, 배경을 단순하게 만들고, 애니메이션과 음향 효과를 제거합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 비유적 표현을 목록으로 표시합니다. 브랜드 색상이 바뀔 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melembutkan warna terang, menjadikan latar belakang kosong dan membuang animasi serta kesan bunyi. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan ungkapan kiasan. Warna jenama mungkin berubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demper sterke farger, gjør bakgrunner ensfargede og fjerner animasjoner og lydeffekter. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over billedlige uttrykk. Merkevarefarger kan endre seg."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verzacht felle kleuren, maakt achtergronden effen en verwijdert animaties en geluidseffecten. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van beeldspraak. Merkkleuren kunnen veranderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Łagodzi jaskrawe kolory, upraszcza tła oraz usuwa animacje i efekty dźwiękowe. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przenośnie i idiomy. Kolory marki mogą się zmienić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suaviza cores vivas, deixa os fundos lisos e remove animações e efeitos sonoros. Mantém sua fonte, transforma parágrafos longos em marcadores e lista as figuras de linguagem. As cores da marca podem mudar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suaviza as cores vivas, torna os fundos lisos e remove animações e efeitos sonoros. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista as expressões figuradas. As cores da marca podem mudar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atenuează culorile vii, simplifică fundalurile și elimină animațiile și efectele sonore. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează expresiile figurate. Culorile mărcii se pot schimba."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Смягчает яркие цвета, делает фоны простыми, убирает анимацию и звуковые эффекты. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список образных выражений. Фирменные цвета могут измениться."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zjemňuje výrazné farby, zjednodušuje pozadia a odstraňuje animácie a zvukové efekty. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje obrazné vyjadrenia. Farby značky sa môžu zmeniť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Omili žive barve, poenostavi ozadja ter odstrani animacije in zvočne učinke. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede izraze s prenesenim pomenom. Barve blagovne znamke se lahko spremenijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dämpar starka färger, gör bakgrunder enfärgade och tar bort animeringar och ljudeffekter. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar bildliga uttryck. Varumärkesfärger kan ändras."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ลดความจัดของสีสด ทำพื้นหลังให้เรียบ และเอาภาพเคลื่อนไหวและเสียงประกอบออก คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสำนวนโวหาร สีของแบรนด์อาจเปลี่ยน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parlak renkleri yumuşatır, arka planları sadeleştirir, animasyonları ve ses efektlerini kaldırır. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve mecazlı ifadeleri listeler. Marka renkleri değişebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пом’якшує яскраві кольори, робить тло простим, прибирає анімацію та звукові ефекти. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список образних висловів. Фірмові кольори можуть змінитися."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Làm dịu các màu rực rỡ, làm nền đơn giản và bỏ hoạt hình cùng hiệu ứng âm thanh. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các cách nói bóng bẩy. Màu thương hiệu có thể thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "柔化鲜艳的颜色，将背景改为纯色，并移除动画和音效。保留你的字体，将长段落改为项目符号，并列出比喻说法。品牌颜色可能会改变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "柔化鮮豔的顏色，將背景改為純色，並移除動畫和音效。保留你的字體，將長段落改為項目符號，並列出比喻說法。品牌顏色可能會改變。"
           }
         }
       }
@@ -20211,6 +24081,221 @@
         }
       }
     },
+    "The changes EverySlide suggests for most presentations. Use this when you do not know your audience." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التغييرات التي يقترحها EverySlide لمعظم العروض التقديمية. استخدم هذا الخيار عندما لا تعرف جمهورك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els canvis que EverySlide suggereix per a la majoria de presentacions. Fes-lo servir quan no coneguis el teu públic."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úpravy, které EverySlide navrhuje pro většinu prezentací. Použijte, když své publikum neznáte."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Y newidiadau y mae EverySlide yn eu hawgrymu ar gyfer y rhan fwyaf o gyflwyniadau. Defnyddiwch hwn pan nad ydych yn adnabod eich cynulleidfa."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De ændringer, EverySlide foreslår til de fleste præsentationer. Brug den, når du ikke kender dit publikum."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Änderungen, die EverySlide für die meisten Präsentationen vorschlägt. Wählen Sie diese Option, wenn Sie Ihr Publikum nicht kennen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι αλλαγές που προτείνει το EverySlide για τις περισσότερες παρουσιάσεις. Χρησιμοποιήστε το όταν δεν γνωρίζετε το κοινό σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los cambios que EverySlide sugiere para la mayoría de las presentaciones. Úsalo cuando no conozcas a tu público."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muutokset, joita EverySlide ehdottaa useimpiin esityksiin. Käytä tätä, kun et tunne yleisöäsi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les modifications qu’EverySlide propose pour la plupart des présentations. À choisir quand vous ne connaissez pas votre public."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "השינויים ש־EverySlide מציעה לרוב המצגות. מתאים כשהקהל אינו מוכר לכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वे बदलाव जो EverySlide ज़्यादातर प्रेज़ेंटेशन के लिए सुझाता है। जब आप अपने श्रोताओं को न जानते हों, तब इसे चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Promjene koje EverySlide predlaže za većinu prezentacija. Koristite kada ne poznajete svoju publiku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azok a módosítások, amelyeket az EverySlide a legtöbb bemutatóhoz javasol. Akkor használja, ha nem ismeri a közönségét."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan yang disarankan EverySlide untuk sebagian besar presentasi. Gunakan ini jika Anda tidak mengenal audiens Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le modifiche che EverySlide suggerisce per la maggior parte delle presentazioni. Da usare quando non conosci il tuo pubblico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlideがほとんどのプレゼンテーションに提案する変更です。聞き手が分からないときに使用してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide가 대부분의 프레젠테이션에 제안하는 변경입니다. 청중을 잘 모를 때 사용하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan yang dicadangkan oleh EverySlide untuk kebanyakan persembahan. Gunakan ini apabila anda tidak mengenali khalayak anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endringene EverySlide foreslår for de fleste presentasjoner. Bruk denne når du ikke kjenner publikummet ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De wijzigingen die EverySlide voor de meeste presentaties voorstelt. Gebruik dit als je je publiek niet kent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmiany, które EverySlide proponuje dla większości prezentacji. Użyj tej opcji, gdy nie znasz swoich odbiorców."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As alterações que o EverySlide sugere para a maioria das apresentações. Use quando você não conhece seu público."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As alterações que o EverySlide sugere para a maioria das apresentações. Use quando não conhece o seu público."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modificările pe care EverySlide le sugerează pentru majoritatea prezentărilor. Folosiți această opțiune când nu vă cunoașteți publicul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изменения, которые EverySlide предлагает для большинства презентаций. Используйте, если не знаете свою аудиторию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úpravy, ktoré EverySlide navrhuje pre väčšinu prezentácií. Použite, keď svoje publikum nepoznáte."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremembe, ki jih EverySlide predlaga za večino predstavitev. Uporabite, kadar svojega občinstva ne poznate."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ändringarna som EverySlide föreslår för de flesta presentationer. Använd det här när du inte känner din publik."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การเปลี่ยนแปลงที่ EverySlide แนะนำสำหรับงานนำเสนอส่วนใหญ่ ใช้ตัวเลือกนี้เมื่อคุณไม่รู้จักผู้ฟัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide’ın çoğu sunu için önerdiği değişiklikler. Dinleyicilerinizi tanımadığınızda bunu kullanın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зміни, які EverySlide пропонує для більшості презентацій. Використовуйте, коли не знаєте своєї аудиторії."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Những thay đổi EverySlide đề xuất cho hầu hết bản trình chiếu. Hãy dùng khi bạn không biết rõ khán giả của mình."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 为大多数演示文稿建议的修改。不了解受众时请使用此项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EverySlide 為大多數簡報建議的修改。不了解聽眾時請使用此項。"
+          }
+        }
+      }
+    },
     "Timing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21286,6 +25371,436 @@
         }
       }
     },
+    "University" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الجامعة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prifysgol"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universität"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Πανεπιστήμιο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universidad"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yliopisto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Université"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אוניברסיטה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विश्वविद्यालय"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sveučilište"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetem"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Università"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "대학교"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universiti"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universiteit"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uniwersytet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universidade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Университет"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerza"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "มหาวิทยาลัย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Üniversite"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Університет"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đại học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大學"
+          }
+        }
+      }
+    },
+    "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يستخدم خطًا واضحًا ونصًا أكبر وتباعدًا أكبر بين الأسطر وخلفية بيضاء مائلة إلى الدفء. ويزيل الخط المائل والتسطير والأحرف الكبيرة، ويحوّل الفقرات الطويلة إلى نقاط."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fa servir un tipus de lletra clar, text més gran, més espai entre línies i un fons blanc trencat. Elimina la cursiva, el subratllat i les majúscules, i converteix els paràgrafs llargs en llistes de punts."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Používá čitelné písmo, větší text, větší řádkování a krémově bílé pozadí. Odstraňuje kurzívu, podtržení a velká písmena a dlouhé odstavce mění na odrážky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn defnyddio ffont clir, testun mwy, mwy o fwlch rhwng llinellau a chefndir gwyn meddal. Yn tynnu italig, tanlinellu a phriflythrennau, ac yn troi paragraffau hir yn bwyntiau bwled."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bruger en tydelig skrifttype, større tekst, større linjeafstand og en råhvid baggrund. Fjerner kursiv, understregning og store bogstaver og laver lange afsnit om til punktopstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verwendet eine klare Schrift, größeren Text, mehr Zeilenabstand und einen cremeweißen Hintergrund. Entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter und macht aus langen Absätzen Aufzählungspunkte."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Χρησιμοποιεί ευανάγνωστη γραμματοσειρά, μεγαλύτερο κείμενο, μεγαλύτερο διάστιχο και υπόλευκο φόντο. Αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία και μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa un tipo de letra claro, texto más grande, más interlineado y un fondo blanco roto. Quita la cursiva, el subrayado y las mayúsculas, y convierte los párrafos largos en viñetas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Käyttää selkeää fonttia, suurempaa tekstiä, väljempää riviväliä ja luonnonvalkoista taustaa. Poistaa kursiivin, alleviivaukset ja suuraakkoset sekä muuttaa pitkät kappaleet luetteloiksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilise une police claire, un texte plus grand, un interligne plus large et un arrière-plan blanc cassé. Retire l’italique, le soulignement et les majuscules, et transforme les longs paragraphes en listes à puces."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "משתמש בגופן ברור, בטקסט גדול יותר, במרווח שורות גדול יותר וברקע לבן־שבור. מסיר הטיה, קו תחתון ואותיות גדולות, והופך פסקאות ארוכות לרשימות תבליטים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "साफ़ फ़ॉन्ट, बड़ा टेक्स्ट, पंक्तियों के बीच ज़्यादा जगह और हल्का सफ़ेद बैकग्राउंड इस्तेमाल करता है। इटैलिक, रेखांकन और बड़े अक्षर हटाता है, और लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Koristi jasan font, veći tekst, veći prored i prljavobijelu pozadinu. Uklanja kurziv, podcrtavanje i velika slova te duge odlomke pretvara u natuknice."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jól olvasható betűtípust, nagyobb szöveget, nagyobb sorközt és törtfehér hátteret használ. Eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt, a hosszú bekezdéseket pedig felsorolássá alakítja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menggunakan font yang jelas, teks lebih besar, spasi baris lebih lebar, dan latar belakang putih gading. Menghapus huruf miring, garis bawah, dan huruf kapital semua, serta mengubah paragraf panjang menjadi poin-poin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa un font chiaro, testo più grande, interlinea più ampia e uno sfondo bianco sporco. Elimina corsivo, sottolineature e maiuscole e trasforma i paragrafi lunghi in elenchi puntati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすいフォント、大きめの文字、広めの行間、オフホワイトの背景を使用します。斜体、下線、すべて大文字の表記を取り除き、長い段落を箇条書きにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 쉬운 서체, 더 큰 텍스트, 더 넓은 줄 간격, 미색 배경을 사용합니다. 기울임꼴, 밑줄, 전체 대문자를 없애고 긴 문단을 글머리 기호로 바꿉니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menggunakan fon yang jelas, teks yang lebih besar, jarak baris yang lebih luas dan latar belakang putih pudar. Membuang huruf condong, garis bawah dan huruf besar semua, serta menukar perenggan panjang kepada senarai berpoin."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bruker en tydelig skrifttype, større tekst, større linjeavstand og en offwhite bakgrunn. Fjerner kursiv, understreking og store bokstaver, og gjør lange avsnitt om til punktlister."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruikt een duidelijk lettertype, grotere tekst, meer regelafstand en een gebroken witte achtergrond. Verwijdert cursief, onderstreping en hoofdletters en maakt van lange alinea’s opsommingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stosuje czytelny krój pisma, większy tekst, większe odstępy między wierszami i złamaną biel w tle. Usuwa kursywę, podkreślenia i wielkie litery oraz zamienia długie akapity w listy punktowane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa uma fonte clara, texto maior, mais espaço entre linhas e fundo branco suave. Remove itálico, sublinhado e maiúsculas e transforma parágrafos longos em marcadores."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa um tipo de letra claro, texto maior, mais espaço entre linhas e um fundo branco suave. Remove o itálico, o sublinhado e as maiúsculas e transforma parágrafos longos em listas com marcas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folosește un font clar, text mai mare, spațiere mai mare între rânduri și un fundal alb-crem. Elimină cursivele, sublinierile și majusculele și transformă paragrafele lungi în liste cu marcatori."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Использует чёткий шрифт, более крупный текст, больший межстрочный интервал и кремово-белый фон. Убирает курсив, подчёркивание и прописные буквы, превращает длинные абзацы в маркированные списки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Používa čitateľné písmo, väčší text, väčšie riadkovanie a krémovobiele pozadie. Odstraňuje kurzívu, podčiarknutie a veľké písmená a dlhé odseky mení na odrážky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uporabi jasno pisavo, večje besedilo, večji razmik med vrsticami in umazano belo ozadje. Odstrani ležeči tisk, podčrtavanje in velike črke ter dolge odstavke spremeni v alineje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Använder ett tydligt typsnitt, större text, större radavstånd och en benvit bakgrund. Tar bort kursiv stil, understrykningar och versaler och gör om långa stycken till punktlistor."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ใช้แบบอักษรที่ชัดเจน ข้อความใหญ่ขึ้น ระยะห่างระหว่างบรรทัดมากขึ้น และพื้นหลังสีขาวนวล เอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก และเปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Net bir yazı tipi, daha büyük metin, daha geniş satır aralığı ve kırık beyaz arka plan kullanır. İtalikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır, uzun paragrafları madde işaretlerine dönüştürür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Використовує чіткий шрифт, більший текст, більший міжрядковий інтервал і кремово-біле тло. Прибирає курсив, підкреслення й великі літери та перетворює довгі абзаци на марковані списки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dùng phông chữ rõ ràng, chữ lớn hơn, giãn dòng rộng hơn và nền trắng ngà. Bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ, đồng thời chuyển các đoạn dài thành gạch đầu dòng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用清晰的字体、更大的文字、更宽的行距和米白色背景。去除斜体、下划线和全大写，并将长段落改为项目符号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用清晰的字體、較大的文字、較寬的行距和米白色背景。移除斜體、底線和全大寫，並將長段落改為項目符號。"
+          }
+        }
+      }
+    },
     "Video and audio alternatives" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21712,6 +26227,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "W3C Making Content Usable (2021) · 門檻可調整"
+          }
+        }
+      }
+    },
+    "Work" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العمل"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feina"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práce"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwaith"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbejde"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbeit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εργασία"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabajo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Työ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Travail"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "עבודה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कार्यस्थल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Posao"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Munkahely"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tempat kerja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lavoro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "職場"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "직장"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tempat kerja"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbeid"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Werk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Praca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabalho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trabalho"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serviciu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Работа"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Práca"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arbete"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ที่ทำงาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Робота"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nơi làm việc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "职场"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "職場"
           }
         }
       }

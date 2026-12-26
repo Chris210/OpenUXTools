@@ -102,12 +102,16 @@ private struct PaneHeight: ViewModifier {
 private struct AutomaticSettingsPane: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
+    /// Read so that the switches follow the preset.
+    @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
     /// Bumped on each change, so the switches redraw from UserDefaults.
     @State private var version = 0
 
     var body: some View {
         @Bindable var model = model
         Form {
+            // First, because it sets the switches at the end.
+            Section { AutomaticPresetControl() }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")
@@ -128,17 +132,21 @@ private struct AutomaticSettingsPane: View {
                     .noteStyle()
             }
             Section {
-                ForEach(model.catalogue?.checks ?? []) { check in
-                    Toggle(check.displayTitle, isOn: Binding(
-                        get: { _ = version; return AutomaticChoices.isOn(check) },
-                        set: { AutomaticChoices.set(check, on: $0); version += 1 }
-                    ))
+                if let catalogue = model.catalogue {
+                    ForEach(catalogue.checks) { check in
+                        Toggle(check.displayTitle, isOn: Binding(
+                            get: { _ = version; return AutomaticChoices.isOn(check, in: catalogue) },
+                            set: { AutomaticChoices.set(check, on: $0, in: catalogue); version += 1 }
+                        ))
+                    }
                 }
             } header: {
                 Text("Changes Automatic makes")
             } footer: {
-                Text("Changes that are off at first add a slide or change brand colours, so they wait for your choice.")
-                    .noteStyle()
+                if presetID == Preset.recommended {
+                    Text("Changes that are off at first add a slide or change brand colours, so they wait for your choice.")
+                        .noteStyle()
+                }
             }
             Section {
                 Button {

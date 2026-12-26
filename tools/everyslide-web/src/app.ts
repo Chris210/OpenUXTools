@@ -7,6 +7,7 @@ import type { Answer } from './engine.ts';
 import { confirmChoice } from './dom.ts';
 import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck } from './model.ts';
 import type { Deck, FileHelp } from './model.ts';
+import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
 
 export type Screen = 'start' | 'help' | 'checking' | 'fixes' | 'images' | 'titles' | 'order' | 'download' | 'done' | 'compare';
 
@@ -26,6 +27,8 @@ export const onMac = isMac(navigator);
 
 export const app = {
   deck: null as Deck | null,
+  /** Kept for the next deck until the page is closed. */
+  preset: PRESETS[0]!,
   /** The file being opened, shown while it is checked. */
   opening: '',
   help: null as FileHelp | null,
@@ -65,16 +68,17 @@ export async function openFile(file: File): Promise<void> {
   if (app.help) return go('help', 'replace');
   go('checking', 'replace');
   const id = ++lastDeck;
+  const { preset } = app;
   try {
     // The page's own copy, so nothing breaks if the file is moved or saved while the page is open.
     const blob = new Blob([await file.arrayBuffer()]);
     const [result] = await Promise.all([
-      ask({ id, file: blob }, 'check', [{}], (progress) => dispatchEvent(new CustomEvent('checking', { detail: progress }))),
+      ask({ id, file: blob }, 'check', [{ settings: preset.settings }], (progress) => dispatchEvent(new CustomEvent('checking', { detail: progress }))),
       // Most decks take a fraction of a second. A screen that flashes past is hard to follow.
       new Promise((done) => setTimeout(done, CHECKING_AT_LEAST)),
     ]);
     if (id !== lastDeck) return;
-    app.deck = newDeck(id, file.name, blob, result);
+    app.deck = newDeck(id, file.name, blob, result, preset);
     announce('Your slides are checked.');
     go('fixes', 'replace');
   } catch (error) {

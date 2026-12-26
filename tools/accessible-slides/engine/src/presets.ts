@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Presets: one choice that decides which changes are made, for Automatic in
+// the Mac app and for the web version. Each is a starting point named after
+// the audience it was put together for, never a claim that it suits everyone
+// in that audience.
+//
+// A preset holds no list of its own for dyslexia, autism or ADHD: it makes
+// the changes tagged "Helps: …" in catalogue.ts, so a new change joins the
+// right presets when it is given its tags. Every preset makes every WCAG
+// check. None changes the font, the background colour or the WCAG level
+// chosen in Settings, because those are the person's own.
+
+import { LEVELS, checksAt } from './catalogue.ts';
+import type { CheckDefinition, CheckId, Helps, Level, Settings } from './catalogue.ts';
+
+type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceWords' | 'readingLimit'>>;
+
+export interface Preset {
+  id: string;
+  /** Who it was put together for: the first menu. */
+  need: string;
+  /** Where the deck will be used: the second menu, shown when a need has more than one. */
+  audience: string;
+  /** The one to start with when its need is chosen. */
+  first: boolean;
+  description: string;
+  /** What the audience changes. */
+  note: string;
+  /** Used in place of the person's settings while the preset is on. The text size is a minimum: a larger one in Settings wins. */
+  settings: PresetSettings;
+  /** The changes that are on, at each WCAG level. */
+  on: Record<Level, CheckId[]>;
+}
+
+/** What each audience is assumed to read: words in a sentence, and years of schooling. Sources and reasons are in the README. */
+const AUDIENCES = [
+  { id: 'primary', audience: 'Primary school', words: 10, years: 6 },
+  { id: 'secondary', audience: 'Secondary school', words: 15, years: 9 },
+  { id: 'university', audience: 'University', words: 25, years: 13 },
+  { id: 'work', audience: 'Work', words: 20, years: 9 },
+];
+/** The audience picked first when a need is chosen. The app was first made for lectures. */
+const FIRST_AUDIENCE = 'university';
+/** The changes the audience's limits belong to. */
+const LANGUAGE: CheckId[] = ['long-sentences', 'reading-level'];
+
+/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
+const ALWAYS: CheckId[] = ['leftover-text', 'background-colour'];
+
+/** The changes that are on: every WCAG check, apart from those Automatic leaves for a person, and the ones `wanted` picks. */
+const on = (wanted: (check: CheckDefinition) => boolean): Preset['on'] =>
+  Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => (c.standard === 'wcag' ? c.automatic : wanted(c))).map((c) => c.id)])) as Preset['on'];
+
+const these = (...ids: CheckId[]) => on((c) => [...ALWAYS, ...ids].includes(c.id));
+
+const forNeed = (id: string, need: string, helps: Helps, description: string): Preset[] =>
+  AUDIENCES.map((a) => ({
+    id: `${id}-${a.id}`, need, audience: a.audience, first: a.id === FIRST_AUDIENCE, description,
+    note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
+    settings: { longSentenceWords: a.words, readingLimit: String(a.years) },
+    on: on((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id)),
+  }));
+
+/** The preset for a need: for the same audience as now if it has one. */
+export const presetFor = (need: string, audience: string): Preset => {
+  const choices = PRESETS.filter((p) => p.need === need);
+  return choices.find((p) => p.audience === audience) ?? choices.find((p) => p.first)!;
+};
+
+export const PRESETS: Preset[] = [
+  {
+    id: 'recommended', need: 'Recommended', audience: '', first: true, note: '', settings: {},
+    description: 'The changes EverySlide suggests for most presentations. Use this when you do not know your audience.',
+    on: on((c) => c.automatic),
+  },
+  {
+    id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
+    description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
+    on: on(() => false),
+  },
+  ...forNeed('dyslexia', 'Dyslexia', 'dyslexic',
+    'Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),
+  ...forNeed('autism', 'Autism', 'autistic',
+    'Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change.'),
+  ...forNeed('adhd', 'ADHD', 'adhd',
+    'Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides.'),
+  {
+    id: 'low-vision', need: 'Low vision', audience: '', first: true, note: '', settings: { minimumPointSize: 32 },
+    description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.',
+    on: these('dyslexia-font', 'larger-text', 'line-spacing', 'left-aligned', 'bold-emphasis', 'no-capitals', 'plain-backgrounds', 'pattern-fills'),
+  },
+  {
+    id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
+    description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
+    on: these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
+  },
+];

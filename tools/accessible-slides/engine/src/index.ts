@@ -14,6 +14,7 @@
 
 import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, IELTS_LIMITS, LEVELS, SOURCES, checksAt } from './catalogue.ts';
 import type { CheckId } from './catalogue.ts';
+import { PRESETS } from './presets.ts';
 import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
@@ -365,7 +366,7 @@ const remembered = new Map<string, { version: string; deck: SlideCopier }>();
 export const bridge = {
   version: VERSION,
   catalogue(): string {
-    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES, ieltsLimits: IELTS_LIMITS }));
+    return wrap(() => ({ checks: checksAt(DEFAULT_SETTINGS.wcagLevel), levels: Object.fromEntries(LEVELS.map((l) => [l, checksAt(l)])), groups: GROUPS, sources: SOURCES, settings: DEFAULT_SETTINGS, fonts: FONT_CHOICES, ieltsLimits: IELTS_LIMITS, presets: PRESETS }));
   },
   analyse(base64: string, optionsJson: string): string {
     return wrap(() => analyse(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions));

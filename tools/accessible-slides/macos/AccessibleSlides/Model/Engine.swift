@@ -152,6 +152,31 @@ struct IELTSLimit: Codable, Hashable, Identifiable {
     static let ids: Set<String> = ["ielts-b1", "ielts-b2", "ielts-c1", "ielts-c2"]
 }
 
+/// One choice that decides which changes Automatic makes (engine/src/presets.ts).
+struct Preset: Decodable, Identifiable {
+    /// The numbers a preset brings. Those it leaves out stay as they are in Settings.
+    struct Limits: Decodable {
+        var minimumPointSize: Int?
+        var longSentenceWords: Int?
+        var readingLimit: String?
+    }
+
+    let id: String
+    /// Who it was put together for, such as "Dyslexia".
+    let need: String
+    /// Where the deck will be used, such as "University". Often empty.
+    let audience: String
+    /// The one to start with when its need is chosen.
+    let first: Bool
+    let description: String
+    let note: String
+    let settings: Limits
+    /// The ids of the changes it makes, at each WCAG level.
+    let on: [String: Set<String>]
+
+    static let recommended = "recommended"
+}
+
 struct Catalogue: Decodable {
     /// The changes at each WCAG level. Wording and defaults can differ between levels.
     private let levels: [String: [CheckDefinition]]
@@ -169,11 +194,13 @@ struct Catalogue: Decodable {
     /// menus and that rule always use the same list.
     let fonts: [String]?
     let ieltsLimits: [IELTSLimit]
+    /// In menu order. The first is the one Automatic starts with.
+    let presets: [Preset]
 
     /// Changes controlled only from Settings, not switched on Choose fixes.
     static let settingsOnly: Set<String> = ["background-colour"]
 
-    private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts, ieltsLimits }
+    private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts, ieltsLimits, presets }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -183,10 +210,17 @@ struct Catalogue: Decodable {
         settings = try c.decode(EngineSettings.self, forKey: .settings)
         fonts = try c.decodeIfPresent([String].self, forKey: .fonts)
         ieltsLimits = try c.decodeIfPresent([IELTSLimit].self, forKey: .ieltsLimits) ?? []
+        presets = try c.decodeIfPresent([Preset].self, forKey: .presets) ?? []
     }
 
     func checks(at level: WCAGLevel) -> [CheckDefinition] {
         (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
+    }
+
+    /// The preset for a need: for the same audience as now if it has one.
+    func preset(need: String, audience: String) -> Preset? {
+        let choices = presets.filter { $0.need == need }
+        return choices.first { $0.audience == audience } ?? choices.first(where: \.first)
     }
 
     func check(_ id: String) -> CheckDefinition? { allChecks.first { $0.id == id } }

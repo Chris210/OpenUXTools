@@ -856,6 +856,133 @@ var AccessibleSlidesEngine = (function(exports) {
 				url: "https://doi.org/10.1080/09523987.2025.2544118",
 				accessed: "16 December 2026"
 			})
+		},
+		{
+			id: "govuk2014",
+			...harvard({
+				lead: "Vincent, S. (2014) ‘Sentence length: why 25 words is our limit’,",
+				title: "Inside GOV.UK",
+				rest: ", 4 August",
+				url: "https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/",
+				accessed: "26 December 2026"
+			})
+		},
+		{
+			id: "ukaaf2023",
+			...harvard({
+				lead: "UK Association for Accessible Formats (2023)",
+				title: "Creating clear print and large print documents",
+				url: "https://www.ukaaf.org/wp-content/uploads/2024/12/G003-UKAAF-Creating-clear-print-and-large-print-documents-v4.pdf",
+				accessed: "26 December 2026"
+			})
+		},
+		{
+			id: "littlemore2011",
+			...harvard({
+				lead: "Littlemore, J., Chen, P.T., Koester, A. and Barnden, J. (2011) ‘Difficulties in metaphor comprehension faced by international students whose first language is not English’,",
+				title: "Applied Linguistics",
+				rest: ", 32(4), pp. 408–429",
+				url: "https://doi.org/10.1093/applin/amr009",
+				accessed: "26 December 2026"
+			})
+		}
+	];
+	// engine/src/presets.ts
+	/** What each audience is assumed to read: words in a sentence, and years of schooling. Sources and reasons are in the README. */
+	var AUDIENCES = [
+		{
+			id: "primary",
+			audience: "Primary school",
+			words: 10,
+			years: 6
+		},
+		{
+			id: "secondary",
+			audience: "Secondary school",
+			words: 15,
+			years: 9
+		},
+		{
+			id: "university",
+			audience: "University",
+			words: 25,
+			years: 13
+		},
+		{
+			id: "work",
+			audience: "Work",
+			words: 20,
+			years: 9
+		}
+	];
+	/** The audience picked first when a need is chosen. The app was first made for lectures. */
+	var FIRST_AUDIENCE = "university";
+	/** The changes the audience's limits belong to. */
+	var LANGUAGE = ["long-sentences", "reading-level"];
+	/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
+	var ALWAYS = ["leftover-text", "background-colour"];
+	/** The changes that are on: every WCAG check, apart from those Automatic leaves for a person, and the ones `wanted` picks. */
+	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" ? c.automatic : wanted(c)).map((c) => c.id)]));
+	var these = (...ids) => on$1((c) => [...ALWAYS, ...ids].includes(c.id));
+	var forNeed = (id, need, helps, description) => AUDIENCES.map((a) => ({
+		id: `${id}-${a.id}`,
+		need,
+		audience: a.audience,
+		first: a.id === FIRST_AUDIENCE,
+		description,
+		note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
+		settings: {
+			longSentenceWords: a.words,
+			readingLimit: String(a.years)
+		},
+		on: on$1((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id))
+	}));
+	var PRESETS = [
+		{
+			id: "recommended",
+			need: "Recommended",
+			audience: "",
+			first: true,
+			note: "",
+			settings: {},
+			description: "The changes EverySlide suggests for most presentations. Use this when you do not know your audience.",
+			on: on$1((c) => c.automatic)
+		},
+		{
+			id: "accessibility",
+			need: "Accessibility only",
+			audience: "",
+			first: true,
+			note: "",
+			settings: {},
+			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
+			on: on$1(() => false)
+		},
+		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
+		...forNeed("autism", "Autism", "autistic", "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change."),
+		...forNeed("adhd", "ADHD", "adhd", "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides."),
+		{
+			id: "low-vision",
+			need: "Low vision",
+			audience: "",
+			first: true,
+			note: "",
+			settings: { minimumPointSize: 32 },
+			description: "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.",
+			on: these("dyslexia-font", "larger-text", "line-spacing", "left-aligned", "bold-emphasis", "no-capitals", "plain-backgrounds", "pattern-fills")
+		},
+		{
+			id: "international-students",
+			need: "International students",
+			audience: "",
+			first: true,
+			note: "",
+			settings: {
+				longSentenceWords: 20,
+				readingLimit: "ielts-b2"
+			},
+			description: "Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.",
+			on: these("figurative-language", "long-sentences", "reading-level", "paragraph-bullets")
 		}
 	];
 	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
@@ -15542,7 +15669,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				sources: SOURCES,
 				settings: DEFAULT_SETTINGS,
 				fonts: FONT_CHOICES,
-				ieltsLimits: IELTS_LIMITS
+				ieltsLimits: IELTS_LIMITS,
+				presets: PRESETS
 			}));
 		},
 		analyse(base64, optionsJson) {

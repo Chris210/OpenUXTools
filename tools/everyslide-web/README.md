@@ -7,7 +7,7 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 ## What it does
 
 1. **Open a .pptx deck.** The original file is never changed.
-2. **Choose fixes.** Turn the visual and neurodivergent fixes on or off.
+2. **Choose fixes.** Pick a [preset](../accessible-slides/README.md#presets), such as Dyslexia for university, then turn any fix on or off.
 3. **Describe images** that have no alternative text, or mark them as decorative.
 4. **Add missing slide titles.**
 5. **Check the reading order**, and move items that are out of place.

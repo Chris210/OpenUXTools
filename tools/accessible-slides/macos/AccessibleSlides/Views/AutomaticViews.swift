@@ -45,14 +45,77 @@ private struct AutomaticUploadView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Make your presentation accessible"),
-                intro: String(localized: "Add a slide deck. The app makes every accessibility and neurodivergent-friendly change it can, then prepares a copy for you to save.")
+                intro: String(localized: "Add a presentation. The app fixes a copy of it, and your original stays as it is.")
             )
+            // Before the file, because Automatic starts as soon as it has one.
+            Card {
+                AutomaticPresetControl()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(OUX.space4)
+            }
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             Callout(text: unchecked == "comments"
                     ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
                     : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
+    }
+}
+
+/// The menus of presets and what the chosen one does. Used before a file is
+/// added and in Settings › Automatic, so the two always agree.
+struct AutomaticPresetControl: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
+    /// Remembered across needs that have no audience, such as Low vision.
+    @State private var audience = ""
+    /// Bumped when a switch changes in Settings, which may be another window.
+    @State private var version = 0
+
+    var body: some View {
+        if let catalogue = model.catalogue, let preset = catalogue.presets.first(where: { $0.id == presetID }) ?? catalogue.presets.first {
+            // Each text keeps its full height: a short window would otherwise cut
+            // a description to one line.
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                TitledMenu(title: "Preset") {
+                    Picker("Preset", selection: Binding(get: { preset.need }, set: { need in
+                        if !preset.audience.isEmpty { audience = preset.audience }
+                        presetID = catalogue.preset(need: need, audience: audience)?.id ?? presetID
+                    })) {
+                        ForEach(catalogue.presets.filter(\.first)) { Text(verbatim: $0.need.fromCatalogue).menuText().tag($0.need) }
+                    }
+                }
+                if !preset.audience.isEmpty {
+                    TitledMenu(title: "Audience") {
+                        Picker("Audience", selection: $presetID) {
+                            ForEach(catalogue.presets.filter { $0.need == preset.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.id) }
+                        }
+                    }
+                }
+                Text(verbatim: preset.description.fromCatalogue).fixedSize(horizontal: false, vertical: true).readableWidth()
+                // At AAA the reading level is always nine years, so the note would be wrong.
+                if !preset.note.isEmpty, catalogue.level != .aaa {
+                    Text(verbatim: preset.note.fromCatalogue).fixedSize(horizontal: false, vertical: true).readableWidth()
+                }
+                Group {
+                    if changed(in: catalogue) > 0 {
+                        Text("Changes you made yourself in the app’s settings still apply: \(changed(in: catalogue)).")
+                    }
+                    Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
+                }
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+                .readableWidth()
+            }
+            .ouxFont(.body)
+            .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in version += 1 }
+        }
+    }
+
+    private func changed(in catalogue: Catalogue) -> Int {
+        _ = version
+        return AutomaticChoices.changedCount(in: catalogue)
     }
 }
 

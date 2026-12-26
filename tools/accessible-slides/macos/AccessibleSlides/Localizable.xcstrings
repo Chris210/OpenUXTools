@@ -646,6 +646,434 @@
         }
       }
     },
+    "A preset is a starting point. What helps differs from person to person, so ask your audience where you can." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإعداد المسبق نقطة بداية. ما يساعد يختلف من شخص إلى آخر، لذا اسأل جمهورك متى أمكنك ذلك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un preajust és un punt de partida. El que ajuda varia d’una persona a l’altra, així que pregunta-ho al teu públic quan puguis."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Předvolba je výchozí bod. Co pomáhá, se u každého liší, proto se svého publika zeptejte, pokud můžete."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Man cychwyn yw rhagosodiad. Mae’r hyn sy’n helpu yn amrywio o berson i berson, felly gofynnwch i’ch cynulleidfa lle gallwch."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En forudindstilling er et udgangspunkt. Hvad der hjælper, er forskelligt fra person til person, så spørg dit publikum, hvis du kan."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Voreinstellung ist ein Ausgangspunkt. Was hilft, ist von Person zu Person verschieden. Fragen Sie daher Ihr Publikum, wenn es möglich ist."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μια προεπιλογή είναι σημείο εκκίνησης. Το τι βοηθά διαφέρει από άτομο σε άτομο, γι’ αυτό ρωτήστε το κοινό σας όπου μπορείτε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un preajuste es un punto de partida. Lo que ayuda varía de una persona a otra, así que pregunta a tu público cuando puedas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esiasetus on lähtökohta. Se, mikä auttaa, vaihtelee henkilöstä toiseen, joten kysy yleisöltäsi, jos voit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un préréglage est un point de départ. Ce qui aide varie d’une personne à l’autre : interrogez votre public quand vous le pouvez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ערכה מוכנה היא נקודת התחלה. מה שעוזר משתנה מאדם לאדם, ולכן כדאי לשאול את הקהל כשאפשר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रीसेट एक शुरुआत है। क्या मददगार है, यह हर व्यक्ति के लिए अलग होता है, इसलिए जहाँ हो सके अपने श्रोताओं से पूछें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predložak postavki polazna je točka. Ono što pomaže razlikuje se od osobe do osobe, pa pitajte svoju publiku kad god možete."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az előbeállítás kiindulópont. Hogy mi segít, személyenként eltér, ezért ha teheti, kérdezze meg a közönségét."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preset adalah titik awal. Hal yang membantu berbeda bagi setiap orang, jadi tanyakan kepada audiens Anda jika bisa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un preset è un punto di partenza. Ciò che aiuta varia da persona a persona, quindi chiedi al tuo pubblico quando puoi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プリセットは出発点です。何が役立つかは人によって異なるため、できるだけ聞き手に確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프리셋은 출발점입니다. 도움이 되는 것은 사람마다 다르므로 가능하면 청중에게 물어보십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pratetap ialah titik permulaan. Perkara yang membantu berbeza bagi setiap orang, jadi tanya khalayak anda jika boleh."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En forhåndsinnstilling er et utgangspunkt. Hva som hjelper, varierer fra person til person, så spør publikummet ditt når du kan."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Een voorinstelling is een beginpunt. Wat helpt, verschilt per persoon, dus vraag het je publiek als dat kan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ustawienie wstępne to punkt wyjścia. To, co pomaga, zależy od osoby, więc w miarę możliwości zapytaj swoich odbiorców."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma predefinição é um ponto de partida. O que ajuda varia de pessoa para pessoa, então pergunte ao seu público quando puder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma predefinição é um ponto de partida. O que ajuda varia de pessoa para pessoa, por isso pergunte ao seu público quando puder."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O presetare este un punct de plecare. Ce ajută diferă de la o persoană la alta, așa că întrebați-vă publicul când puteți."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Готовый набор — это отправная точка. Разным людям помогает разное, поэтому по возможности спросите свою аудиторию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predvoľba je východiskový bod. Čo pomáha, sa u každého líši, preto sa svojho publika opýtajte, ak môžete."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prednastavitev je izhodišče. Kaj pomaga, se razlikuje od osebe do osebe, zato vprašajte svoje občinstvo, kadar lahko."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En förinställning är en utgångspunkt. Vad som hjälper skiljer sig från person till person, så fråga din publik när du kan."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ค่าสำเร็จรูปเป็นจุดเริ่มต้น สิ่งที่ช่วยได้แตกต่างกันไปในแต่ละคน จึงควรถามผู้ฟังของคุณเมื่อทำได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ön ayar bir başlangıç noktasıdır. Neyin yardımcı olduğu kişiden kişiye değişir, bu yüzden mümkün olduğunda dinleyicilerinize sorun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Готовий набір — це відправна точка. Різним людям допомагає різне, тож за можливості запитайте свою аудиторію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thiết lập sẵn là điểm khởi đầu. Điều hữu ích khác nhau ở mỗi người, vì vậy hãy hỏi khán giả của bạn khi có thể."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "预设只是起点。对每个人有帮助的做法各不相同，请尽可能询问你的受众。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "預設組合只是起點。對每個人有幫助的做法各不相同，請盡可能詢問你的聽眾。"
+          }
+        }
+      }
+    },
+    "Add a presentation. The app fixes a copy of it, and your original stays as it is." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف عرضًا تقديميًا. يُصلح التطبيق نسخة منه، ويبقى ملفك الأصلي كما هو."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afegeix una presentació. L’app en corregeix una còpia i l’original es queda com està."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidejte prezentaci. Aplikace opraví její kopii a originál zůstane beze změny."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ychwanegwch gyflwyniad. Mae’r ap yn trwsio copi ohono, ac mae’r gwreiddiol yn aros fel y mae."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilføj en præsentation. Appen retter en kopi af den, og din original forbliver, som den er."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fügen Sie eine Präsentation hinzu. Die App korrigiert eine Kopie davon, Ihr Original bleibt unverändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προσθέστε μια παρουσίαση. Η εφαρμογή διορθώνει ένα αντίγραφό της και το πρωτότυπο μένει όπως είναι."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añade una presentación. La app corrige una copia y tu original se queda como está."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lisää esitys. Appi korjaa siitä kopion, ja alkuperäinen säilyy ennallaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajoutez une présentation. L’app en corrige une copie et votre original reste tel quel."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יש להוסיף מצגת. האפליקציה מתקנת עותק שלה, והמקור נשאר כפי שהוא."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक प्रेज़ेंटेशन जोड़ें। ऐप उसकी एक कॉपी ठीक करता है, और आपकी मूल फ़ाइल वैसी ही रहती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodajte prezentaciju. Aplikacija ispravlja njezinu kopiju, a izvornik ostaje kakav jest."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adjon hozzá egy bemutatót. Az app egy másolatot javít ki, az eredeti változatlan marad."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambahkan presentasi. App memperbaiki salinannya, dan file asli Anda tetap seperti semula."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiungi una presentazione. L’app ne corregge una copia e l’originale resta com’è."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プレゼンテーションを追加してください。アプリはコピーを修正し、元のファイルはそのまま残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프레젠테이션을 추가하십시오. 앱은 사본을 수정하며 원본은 그대로 유지됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambahkan persembahan. App membetulkan salinannya, dan fail asal anda kekal seperti sedia ada."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legg til en presentasjon. Appen retter en kopi av den, og originalen forblir som den er."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voeg een presentatie toe. De app verbetert een kopie en je origineel blijft zoals het is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj prezentację. Aplikacja poprawi jej kopię, a oryginał pozostanie bez zmian."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicione uma apresentação. O app corrige uma cópia, e o original fica como está."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicione uma apresentação. A app corrige uma cópia e o original fica como está."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adăugați o prezentare. Aplicația corectează o copie, iar originalul rămâne așa cum este."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Добавьте презентацию. Приложение исправит её копию, а оригинал останется прежним."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridajte prezentáciu. Aplikácia opraví jej kópiu a originál zostane bez zmeny."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodajte predstavitev. Aplikacija popravi njeno kopijo, izvirnik pa ostane, kot je."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lägg till en presentation. Appen rättar en kopia av den, och originalet förblir som det är."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เพิ่มงานนำเสนอ แอปจะแก้ไขสำเนา และไฟล์ต้นฉบับของคุณจะยังคงเหมือนเดิม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir sunu ekleyin. Uygulama bir kopyasını düzeltir, özgün dosyanız olduğu gibi kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додайте презентацію. Застосунок виправить її копію, а оригінал залишиться незмінним."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thêm một bản trình chiếu. Ứng dụng sửa một bản sao, còn bản gốc của bạn vẫn giữ nguyên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加一份演示文稿。App 会修复它的副本，你的原文件保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "加入一份簡報。App 會修正它的副本，你的原始檔案保持不變。"
+          }
+        }
+      }
+    },
     "Add Alt Text…" : {
       "localizations" : {
         "ar" : {
@@ -856,6 +1284,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "加入替代文字…"
+          }
+        }
+      }
+    },
+    "Audience" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الجمهور"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Públic"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publikum"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cynulleidfa"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Målgruppe"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publikum"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κοινό"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Público"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yleisö"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Public"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "קהל"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "श्रोता"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publika"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Közönség"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Audiens"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pubblico"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "対象"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "청중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Khalayak"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Målgruppe"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publiek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odbiorcy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Público"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Público"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Public"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аудитория"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publikum"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Občinstvo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Målgrupp"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ผู้ฟัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hedef kitle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аудиторія"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Khán giả"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "受众"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "聽眾"
           }
         }
       }
@@ -2366,6 +3008,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "起初關閉的修改會加入投影片或更改品牌顏色，因此需要你來選擇。"
+          }
+        }
+      }
+    },
+    "Changes you made yourself in the app’s settings still apply: %lld." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التغييرات التي أجريتها بنفسك في إعدادات التطبيق ما زالت سارية: %lld."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els canvis que has fet a la configuració de l’app encara s’apliquen: %lld."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Změny, které jste sami provedli v nastavení aplikace, stále platí: %lld."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r newidiadau a wnaethoch eich hun yng ngosodiadau’r ap yn dal yn berthnasol: %lld."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ændringer, du selv har foretaget i appens indstillinger, gælder stadig: %lld."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Änderungen, die Sie selbst in den Einstellungen der App vorgenommen haben, gelten weiterhin: %lld."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι αλλαγές που κάνατε εσείς στις ρυθμίσεις της εφαρμογής ισχύουν ακόμη: %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los cambios que has hecho en los ajustes de la app se siguen aplicando: %lld."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apin asetuksissa itse tekemäsi muutokset ovat yhä voimassa: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les modifications que vous avez faites dans les réglages de l’app s’appliquent toujours : %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "השינויים שביצעת בהגדרות האפליקציה עדיין חלים: %lld."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप की सेटिंग में आपके किए गए बदलाव अब भी लागू हैं: %lld।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Promjene koje ste sami napravili u postavkama aplikacije i dalje vrijede: %lld."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az app beállításaiban végzett saját módosításai továbbra is érvényesek: %lld."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan yang Anda buat sendiri di pengaturan app tetap berlaku: %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le modifiche che hai fatto nelle impostazioni dell’app sono ancora valide: %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリの設定でご自身が行った変更は引き続き適用されます：%lld件。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱 설정에서 직접 변경한 내용은 계속 적용됩니다: %lld개."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan yang anda buat sendiri dalam tetapan app masih digunakan: %lld."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endringer du selv har gjort i appens innstillinger, gjelder fortsatt: %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wijzigingen die je zelf in de instellingen van de app hebt gemaakt, blijven gelden: %lld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmiany wprowadzone przez Ciebie w ustawieniach aplikacji nadal obowiązują: %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As alterações que você fez nos ajustes do app continuam valendo: %lld."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As alterações que fez nas definições da app continuam a aplicar-se: %lld."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modificările făcute de dvs. în configurările aplicației se aplică în continuare: %lld."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изменения, которые вы сами внесли в настройках приложения, продолжают действовать: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmeny, ktoré ste sami urobili v nastaveniach aplikácie, stále platia: %lld."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremembe, ki ste jih sami naredili v nastavitvah aplikacije, še vedno veljajo: %lld."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ändringar som du själv har gjort i appens inställningar gäller fortfarande: %lld."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การเปลี่ยนแปลงที่คุณทำเองในการตั้งค่าของแอปยังมีผลอยู่: %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulamanın ayarlarında kendi yaptığınız değişiklikler hâlâ geçerli: %lld."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зміни, які ви самі внесли в параметрах застосунку, і далі діють: %lld."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Những thay đổi bạn tự thực hiện trong cài đặt của ứng dụng vẫn được áp dụng: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在 App 设置中自行所做的更改仍然有效：%lld 项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在 App 設定中自行所做的更改仍然有效：%lld 項。"
           }
         }
       }
@@ -6866,6 +7722,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "第 %lld 部分"
+          }
+        }
+      }
+    },
+    "Preset" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعداد مسبق"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preajust"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Předvolba"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rhagosodiad"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forudindstilling"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voreinstellung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προεπιλογή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preajuste"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esiasetus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Préréglage"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ערכה מוכנה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रीसेट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predložak postavki"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Előbeállítás"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preset"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preset"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プリセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프리셋"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pratetap"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forhåndsinnstilling"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voorinstelling"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ustawienie wstępne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predefinição"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predefinição"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Presetare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Готовый набор"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predvoľba"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prednastavitev"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Förinställning"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ค่าสำเร็จรูป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ön ayar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Готовий набір"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thiết lập sẵn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "预设"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "預設組合"
           }
         }
       }
@@ -22148,220 +23218,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "加入簡報。EverySlide 會檢查它的無障礙情況，並建議照顧神經多樣性的修改。在你預覽並輸出之前，不會做任何修改。"
-          }
-        }
-      }
-    },
-    "Add a slide deck. The app makes every accessibility and neurodivergent-friendly change it can, then prepares a copy for you to save." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أضف عرض شرائح. يُجري التطبيق كل تغييرات إتاحة الوصول والتغييرات الملائمة للأشخاص ذوي التنوع العصبي التي يستطيعها، ثم يُعِدّ نسخة لتحفظها."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Afegeix una presentació. L’app fa tots els canvis d’accessibilitat i adaptats a la neurodivergència que pot i després prepara una còpia perquè la desis."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Přidejte prezentaci. Aplikace provede všechny úpravy přístupnosti a úpravy vhodné pro neurodivergentní lidi, které dokáže, a pak připraví kopii k uložení."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ychwanegwch sioe sleidiau. Mae’r ap yn gwneud pob newid hygyrchedd a newid sy’n addas i bobl niwrowahanol y gall, yna’n paratoi copi i chi ei gadw."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tilføj en præsentation. Appen laver alle de ændringer for tilgængelighed og neurodivergens, den kan, og gør derefter en kopi klar, som du kan gemme."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fügen Sie eine Präsentation hinzu. Die App nimmt alle Änderungen für Barrierefreiheit und Neurodivergenz vor, die sie kann, und bereitet dann eine Kopie zum Sichern vor."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Προσθέστε μια παρουσίαση. Η εφαρμογή κάνει όσες αλλαγές προσβασιμότητας και φιλικές προς τη νευροδιαφορετικότητα μπορεί και μετά ετοιμάζει ένα αντίγραφο για αποθήκευση."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añade una presentación. La app aplica todos los cambios de accesibilidad y adaptados a la neurodivergencia que puede y luego prepara una copia para que la guardes."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lisää esitys. Appi tekee kaikki mahdolliset saavutettavuutta ja neurokirjoa tukevat muutokset ja valmistelee sitten kopion tallennettavaksi."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajoutez une présentation. L’app applique toutes les modifications d’accessibilité et adaptées à la neurodivergence qu’elle peut, puis prépare une copie à enregistrer."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "יש להוסיף מצגת. האפליקציה מבצעת את כל השינויים לנגישות ולהתאמה לאנשים נוירו־מגוונים שהיא יכולה, ואז מכינה עותק לשמירה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एक स्लाइड डेक जोड़ें। ऐप सुलभता और न्यूरोडाइवर्जेंट लोगों के अनुकूल हर बदलाव करता है जो वह कर सकता है, फिर सेव करने के लिए एक कॉपी तैयार करता है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dodajte prezentaciju. Aplikacija napravi sve promjene za pristupačnost i prilagodbe za neurodivergentne osobe koje može, a zatim pripremi kopiju koju možete spremiti."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adjon hozzá egy diasort. Az app elvégzi az összes lehetséges akadálymentességi és neurodivergensbarát módosítást, majd előkészít egy menthető másolatot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambahkan presentasi. App membuat semua perubahan aksesibilitas dan ramah neurodivergen yang bisa dilakukannya, lalu menyiapkan salinan untuk Anda simpan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aggiungi una presentazione. L’app applica tutte le modifiche per l’accessibilità e la neurodivergenza che può, poi prepara una copia da salvare."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "スライドを追加してください。アプリは可能なアクセシビリティとニューロダイバージェントに配慮した変更をすべて行い、保存用のコピーを準備します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "슬라이드 자료를 추가하십시오. 앱이 가능한 모든 접근성 및 신경다양성 친화적 변경을 적용한 다음 저장할 사본을 준비합니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambahkan persembahan slaid. App membuat semua perubahan kebolehcapaian dan mesra neurodivergen yang boleh dibuatnya, kemudian menyediakan salinan untuk anda simpan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Legg til en presentasjon. Appen gjør alle endringene for tilgjengelighet og nevrodivergens den kan, og gjør deretter klar en kopi du kan lagre."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voeg een presentatie toe. De app voert alle wijzigingen voor toegankelijkheid en neurodivergentie door die hij kan, en maakt daarna een kopie klaar om te bewaren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dodaj prezentację. Aplikacja wprowadzi wszystkie możliwe zmiany poprawiające dostępność i przyjazne osobom neuroróżnorodnym, a potem przygotuje kopię do zapisania."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione uma apresentação. O app faz todas as alterações de acessibilidade e adequadas à neurodivergência que puder e depois prepara uma cópia para você salvar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione uma apresentação. A app faz todas as alterações de acessibilidade e adequadas à neurodivergência que conseguir e depois prepara uma cópia para guardar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adăugați o prezentare. Aplicația face toate modificările de accesibilitate și potrivite pentru neurodivergență pe care le poate face, apoi pregătește o copie pe care o puteți salva."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Добавьте презентацию. Приложение внесёт все возможные изменения для доступности и удобства нейроотличных людей, а затем подготовит копию для сохранения."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pridajte prezentáciu. Aplikácia urobí všetky úpravy prístupnosti a úpravy vhodné pre neurodivergentných ľudí, ktoré dokáže, a potom pripraví kópiu na uloženie."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dodajte predstavitev. Aplikacija naredi vse spremembe za dostopnost in prilagoditve za nevrodivergentne ljudi, ki jih zmore, nato pa pripravi kopijo, ki jo lahko shranite."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lägg till en presentation. Appen gör alla ändringar för tillgänglighet och neurodivergens som den kan och förbereder sedan en kopia som du kan spara."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "เพิ่มชุดสไลด์ แอปจะทำการเปลี่ยนแปลงด้านการช่วยการเข้าถึงและที่เป็นมิตรต่อผู้มีความหลากหลายทางระบบประสาททุกอย่างที่ทำได้ แล้วเตรียมสำเนาให้คุณบันทึก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir slayt sunusu ekleyin. Uygulama, yapabildiği tüm erişilebilirlik ve nöroçeşitlilik dostu değişiklikleri yapar, ardından kaydetmeniz için bir kopya hazırlar."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Додайте презентацію. Застосунок внесе всі можливі зміни для доступності та зручності нейровідмінних людей, а потім підготує копію для збереження."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Thêm một bản trình chiếu. Ứng dụng thực hiện mọi thay đổi về trợ năng và thân thiện với người đa dạng thần kinh mà nó có thể, rồi chuẩn bị một bản sao để bạn lưu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "添加一份幻灯片。App 会尽可能完成所有无障碍和神经多样性友好修改，然后准备一份副本供你存储。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "加入一份投影片。App 會盡可能完成所有無障礙和神經多樣性友善修改，然後準備一份副本讓你儲存。"
           }
         }
       }
