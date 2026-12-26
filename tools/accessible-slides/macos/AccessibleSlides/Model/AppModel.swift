@@ -34,6 +34,13 @@ enum AutomaticStage: Equatable {
     case ready
 }
 
+/// Suggestions being written in the background, and how many are done.
+struct SuggestionsBeingWritten: Equatable {
+    let title: String
+    let done: Int
+    let total: Int
+}
+
 struct SavedCopy: Identifiable {
     let id = UUID()
     let file: URL
@@ -229,6 +236,12 @@ final class AppModel {
     /// update can take a minute while the Mac prepares text recognition, so
     /// the wait is shown rather than left as a greyed-out button.
     var altTextProgress: (done: Int, total: Int)?
+    /// What the progress box shows: alt text first, then slide titles.
+    var writing: SuggestionsBeingWritten? {
+        if let altTextProgress { return .init(title: String(localized: "Writing alt text"), done: altTextProgress.done, total: altTextProgress.total) }
+        if let titleProgress { return .init(title: String(localized: "Preparing slide titles"), done: titleProgress.done, total: titleProgress.total) }
+        return nil
+    }
 
     // MARK: Export choices
 

@@ -37,13 +37,12 @@ struct RootView: View {
                     if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
                         ConversionProgress(title: model.step < .preview ? String(localized: "Checking slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
                             .transition(.opacity.combined(with: .move(edge: .top)))
-                    } else if model.mode == .pro, model.step != .preview, let progress = model.altTextProgress {
-                        // Said in the same place as the conversion. Preview
-                        // has it in the note above its lists instead.
-                        SuggestionProgress(title: String(localized: "Writing alt text"), done: progress.done, total: progress.total)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                    } else if model.mode == .pro, let progress = model.titleProgress {
-                        SuggestionProgress(title: String(localized: "Preparing slide titles"), done: progress.done, total: progress.total)
+                    } else if model.mode == .pro, model.step != .chooseFixes, let writing = model.writing,
+                              model.step != .preview || model.altTextProgress == nil {
+                        // Said in the same place as the conversion. Choose
+                        // fixes has it above its list, and Preview has alt
+                        // text in the note above its lists.
+                        SuggestionProgress(writing: writing)
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                     ZStack(alignment: .topLeading) {
@@ -410,9 +409,12 @@ private struct ControlActiveReader<Content: View>: View {
 /// why. Styled like `ConversionProgress`, which takes its place while
 /// converting.
 struct SuggestionProgress: View {
-    let title: String
-    let done: Int
-    let total: Int
+    let writing: SuggestionsBeingWritten
+    /// Everything is written, and the box says so.
+    var isFinished = false
+    private var title: String { writing.title }
+    private var total: Int { writing.total }
+    private var done: Int { isFinished ? total : writing.done }
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -426,9 +428,15 @@ struct SuggestionProgress: View {
             ProgressView(value: Double(done), total: Double(max(total, 1)))
                 .progressViewStyle(.linear)
                 .animation(OUXMotion.glide, value: done)
+            // Hidden, not removed, once finished: the box keeps its height,
+            // so nothing under it moves.
             Text("You do not have to wait. Each suggestion is added when it is ready.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
+                .opacity(isFinished ? 0 : 1)
+                .overlay(alignment: .topLeading) {
+                    if isFinished { Label("Done", systemImage: "checkmark").ouxFont(.small).foregroundStyle(OUX.success) }
+                }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(OUX.space4)
@@ -436,8 +444,8 @@ struct SuggestionProgress: View {
         .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text("\(done) of \(total)"))
-        .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityValue(isFinished ? Text("Done") : Text("\(done) of \(total)"))
+        .accessibilityAddTraits(isFinished ? [] : .updatesFrequently)
     }
 }
 
