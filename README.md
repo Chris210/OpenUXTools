@@ -34,7 +34,7 @@ This is an illustrative comparison. EverySlide does not rewrite your wording, an
 
 ### Requirements and limitations
 
-- macOS 14 Sonoma or later. EverySlide is currently in beta.
+- macOS 14 Sonoma or later.
 - PowerPoint (.pptx) is the principal format. Keynote support requires Apple's Keynote app; LibreOffice enables additional supported formats.
 - Review the [format and conversion limitations](tools/accessible-slides/README.md) before using Keynote, PDF or OpenDocument files.
 - Automated checks do not establish WCAG conformance. Review flagged issues, check the exported deck and test with assistive technology.
@@ -63,7 +63,7 @@ See the [Loughborough University publications record](https://publications.lboro
 
 | Tool | Status | Purpose |
 | --- | --- | --- |
-| [EverySlide](tools/accessible-slides/) | Native macOS beta | Presentation accessibility checks and supported fixes |
+| [EverySlide](tools/accessible-slides/) | Native macOS app | Presentation accessibility checks and supported fixes |
 | [EverySlide for the web](tools/everyslide-web/) | Live at [everyslide.co.uk/check](https://everyslide.co.uk/check/) | The same checks and fixes in a browser |
 | [Starter](tools/starter/) | Developer placeholder | Shared foundation for future tools; not an end-user product |
 
