@@ -52,7 +52,10 @@ export function draw(view: View): void {
       : main,
     h('footer', { class: 'foot small muted' },
       h('p', {}, 'EverySlide on the web is free and open source (GPL 3.0). It cannot prove that a deck meets WCAG.'),
-      h('p', {}, h('a', { href: GITHUB }, 'Source code'), ' · ', h('a', { href: `${GITHUB}/issues` }, 'Report a problem'))));
+      h('p', {}, h('a', { href: GITHUB }, 'Source code'), ' · ',
+        h('a', { href: 'https://everyslide.co.uk/privacy/' }, 'Privacy'), ' · ',
+        h('a', { href: './licences.txt' }, 'Licences'), ' · ',
+        h('a', { href: `${GITHUB}/issues` }, 'Report a problem'))));
   document.title = `${view.title} · EverySlide on the web`;
 }
 
