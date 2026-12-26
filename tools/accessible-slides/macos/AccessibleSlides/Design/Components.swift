@@ -106,20 +106,49 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) { content }
             .background(OUX.surface)
             .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-            // macOS 26 and later: no hairline. The card is told apart from
-            // the window by its fill alone, as grouped boxes are in macOS 27
-            // (design polish, 17 December 2026). Earlier systems keep the
-            // separator line. Increase Contrast always adds the 3:1 border.
-            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(CardEdge()))
+            // A fine line on every macOS, as in the web version's design,
+            // which Chris preferred to no line (26 December 2026).
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
     }
 }
 
-/// A card's edge: none on macOS 26 and later, the separator before that,
-/// the 3:1 border with Increase Contrast everywhere.
-private struct CardEdge: ShapeStyle {
-    func resolve(in environment: EnvironmentValues) -> Color {
-        if environment.colorSchemeContrast == .increased { return OUX.border }
-        return OUXGlassAvailability.isAvailable ? .clear : OUX.borderSubtle
+/// One count, large, with what it counts. Put a few in a `StatTiles` row.
+struct StatTile: View {
+    let value: Int
+    let label: String
+    var symbol: String?
+    var colour = OUX.textMuted
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            if let symbol {
+                Image(systemName: symbol).ouxFont(.heading).foregroundStyle(colour).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(value.formatted()).ouxFont(.title).monospacedDigit()
+                Text(label).ouxFont(.small, weight: .semibold).foregroundStyle(OUX.textMuted)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, OUX.space4)
+        .padding(.vertical, OUX.space3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "\(label): \(value)"))
+    }
+}
+
+/// Equal tiles side by side, or one above the other where they do not fit.
+struct StatTiles<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: OUX.space3) { content }
+            VStack(spacing: OUX.space3) { content }
+        }
     }
 }
 
@@ -194,15 +223,16 @@ struct Callout: View {
     let text: String
 
     /// A warning (a triangle symbol) gets an orange symbol and edge, so it
-    /// stands apart from ordinary notes. The shape and title carry the
-    /// meaning too, not the colour alone (WCAG 1.4.1); both colours reach
-    /// 4.5:1 against the background, above the 3:1 WCAG 1.4.11 asks.
+    /// stands apart from ordinary notes, which are blue, and good news, which
+    /// is green. The symbol and words carry the meaning too, not the colour
+    /// alone (WCAG 1.4.1).
     private var isWarning: Bool { symbol.hasPrefix("exclamationmark") }
+    private var isGood: Bool { symbol.hasPrefix("checkmark") }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
             Image(systemName: symbol)
-                .foregroundStyle(isWarning ? OUX.warning : OUX.text)
+                .foregroundStyle(isWarning ? OUX.warning : isGood ? OUX.success : OUX.accentText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space1) {
                 if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
@@ -216,8 +246,9 @@ struct Callout: View {
         .foregroundStyle(OUX.text)
         .padding(OUX.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(OUX.surfaceSunken)
+        .background(isWarning ? OUX.warningTint : isGood ? OUX.successTint : OUX.accentTint)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium), when: !isWarning)
         .overlay {
             if isWarning {
                 RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.warning, lineWidth: 1.5)
@@ -559,7 +590,7 @@ struct DropZone: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .background(isTargeted ? Color.accentColor.opacity(0.08) : OUX.surface)
+        .background(isTargeted ? OUX.accentTint : OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)

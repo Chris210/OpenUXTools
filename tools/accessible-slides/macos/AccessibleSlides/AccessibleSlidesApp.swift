@@ -156,11 +156,11 @@ struct AccessibleSlidesApp: App {
                 } label: {
                     MenuItemLabel("Open Recent", systemImage: "clock")
                 }
-                Button { model.closeFile() } label: {
+                Button { model.askToStartAgain() } label: {
                     MenuItemLabel("Close File", systemImage: "xmark")
                 }
                 .keyboardShortcut("w", modifiers: [.command, .shift])
-                .disabled(model.fileURL == nil)
+                .disabled(model.fileURL == nil || model.saved != nil)
             }
             // View menu: Show/Hide Sidebar (⌃⌘S), as the HIG's standard View
             // menu has, then the two modes with ⌘1 and ⌘2.

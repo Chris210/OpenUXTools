@@ -236,7 +236,7 @@ The app follows the settings in System Settings › Accessibility › Display in
 
 - **Increase Contrast:** card and preview edges use the stronger border colour, and pale highlights (the current step, hover, counts) get a solid outline. Unavailable export formats are no longer faded.
 - **Reduce Transparency:** tints that would let the sidebar's material show through become solid colours, and the Back and Continue bar at the bottom of the window gets a solid backing.
-- **Differentiate Without Colour:** finished steps in the sidebar show a tick instead of a number, the drop zone's edge turns solid while a file is held over it, and View Report is underlined. Severity and status were already shown with a symbol and words as well as colour.
+- **Differentiate Without Colour:** the drop zone's edge turns solid while a file is held over it, and View Report is underlined. Severity, status and finished steps always have a symbol and words as well as colour.
 - **Reduce Motion:** no animation runs anywhere in the app's windows.
 
 macOS does not give other apps its Bold Text or Text size settings, so use the app's own text size (Settings › Text size, 100% to 200%).
@@ -264,7 +264,7 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 
 ## Sidebar
 
-When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes. In a narrow window (under 900 points wide, for example in split screen) the sidebar hides itself until you open it; when the window is wide again, each mode's own choice comes back. The Dock icon's menu has Choose File…, as well as recent files.
+When the app opens, the sidebar is hidden in Automatic and shown in Review Each Change. Each mode remembers whether you opened or closed its sidebar until you quit the app, including when you switch modes. In a narrow window (under 900 points wide, for example in split screen) the sidebar hides itself until you open it; when the window is wide again, each mode's own choice comes back. In Review Each Change the sidebar also names the open deck and has Start Again. Start Again and File › Close File ask first, because the app then forgets the alt text, titles and other choices made for that deck. The Dock icon's menu has Choose File…, as well as recent files.
 
 ## On-device suggestions
 

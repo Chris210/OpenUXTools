@@ -119,24 +119,18 @@ struct IssueSummaryView: View {
     var body: some View {
         if let analysis = model.analysis {
             let findings = groups
-            Card {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    Text("Issues summary").ouxFont(.bodyLarge, weight: .bold).accessibilityAddTraits(.isHeader)
-                    if findings.isEmpty {
-                        Text("No issues found by automatic checks. A manual review is still recommended.").ouxFont(.body)
-                    } else {
-                        Text("Checks flagged \(analysis.summary.slidesWithIssues) of \(analysis.slideCount) slides. Counts below are by issue type.").ouxFont(.body)
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: OUX.space5) { totals(findings) }.fixedSize(horizontal: true, vertical: false)
-                            VStack(alignment: .leading, spacing: OUX.space2) { totals(findings) }
-                        }
-                    }
-                    Button { showingDetails = true } label: { Text("View Full Issues Summary").controlText() }
-                        .controlSize(.large)
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Issues summary"))
+                if findings.isEmpty {
+                    Text("No issues found by automatic checks. A manual review is still recommended.").ouxFont(.body)
+                } else {
+                    Text("Checks flagged \(analysis.summary.slidesWithIssues) of \(analysis.slideCount) slides. Counts below are by issue type.").ouxFont(.body)
+                    StatTiles { totals(findings) }
                 }
-                .padding(OUX.space4)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Button { showingDetails = true } label: { Text("View Full Issues Summary").controlText() }
+                    .controlSize(.large)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .sheet(isPresented: $showingDetails) {
                 VStack(spacing: 0) {
                     ScrollView {
@@ -159,11 +153,7 @@ struct IssueSummaryView: View {
 
     private func totals(_ findings: [IssueGroup]) -> some View {
         ForEach([Severity.fail, .review, .suggestion], id: \.self) { level in
-            HStack(spacing: OUX.space2) {
-                Image(systemName: level.symbol).foregroundStyle(level.colour).accessibilityHidden(true)
-                Text("\(findings.filter { $0.level == level }.count)").ouxFont(.bodyLarge, weight: .bold)
-                Text(level.pluralLabel).ouxFont(.body)
-            }.accessibilityElement(children: .combine)
+            StatTile(value: findings.filter { $0.level == level }.count, label: level.pluralLabel, symbol: level.symbol, colour: level.colour)
         }
     }
 }

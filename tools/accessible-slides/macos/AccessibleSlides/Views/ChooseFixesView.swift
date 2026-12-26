@@ -12,6 +12,8 @@ struct ChooseFixesView: View {
     @Environment(\.ouxTextScale) private var scale
     @State private var tab: Standard = .wcag
     @State private var query = ""
+    @State private var showsRest = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(SettingsView.tabKey) private var settingsTab = "automatic"
     @Environment(\.openSettings) private var openSettings
 
@@ -67,16 +69,41 @@ struct ChooseFixesView: View {
         }
     }
 
+    /// The fixes that this deck needs come first. The rest are one click
+    /// away, or shown at once while searching.
     private func settingsList(catalogue: Catalogue) -> some View {
+        let slides = Dictionary(grouping: model.analysis?.items ?? [], by: \.checkId).mapValues { $0.map(\.slide) }
+        // The background colour is a choice, not something found, so its row
+        // is always in the main list.
+        let isNeeded = { (check: CheckDefinition) in slides[check.id] != nil || check.id == "soft-background" }
+        let rest = catalogue.checks.filter { $0.standard == tab && !isNeeded($0) && $0.matches(query) }
+        let restIsOpen = showsRest || !query.isEmpty
+        return VStack(alignment: .leading, spacing: OUX.space6) {
+            groupedRows(catalogue: catalogue, slides: slides, where: isNeeded)
+            if !rest.isEmpty {
+                DisclosureHeader(title: String(localized: "Found nothing to fix"), count: rest.count, isExpanded: restIsOpen) {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showsRest.toggle() }
+                }
+                // Searching keeps it open, so there is nothing to close then.
+                .disabled(!query.isEmpty)
+                if restIsOpen {
+                    groupedRows(catalogue: catalogue, slides: slides) { !isNeeded($0) }
+                        .transition(.opacity)
+                }
+            }
+        }
+    }
+
+    private func groupedRows(catalogue: Catalogue, slides: [String: [Int]], where isShown: @escaping (CheckDefinition) -> Bool) -> some View {
         VStack(alignment: .leading, spacing: OUX.space6) {
             ForEach(catalogue.groups.filter { $0.standard == tab }, id: \.name) { group in
-                let rows = catalogue.checks.filter { $0.group == group.name && $0.matches(query) }
+                let rows = catalogue.checks.filter { $0.group == group.name && $0.matches(query) && isShown($0) }
                 if !rows.isEmpty {
                     VStack(alignment: .leading, spacing: OUX.space3) {
                         GroupHeading(title: group.name.fromCatalogue, note: group.standard == .neurodivergent ? group.note.fromCatalogue : "")
                         Card {
                             ForEach(rows) { check in
-                                SettingRow(check: check)
+                                SettingRow(check: check, slides: slides[check.id])
                                 if check.id != rows.last?.id { CardDivider() }
                             }
                         }
@@ -122,6 +149,8 @@ private struct SettingRow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.ouxTextScale) private var scale
     let check: CheckDefinition
+    /// The slides it was found on; nil where it found nothing.
+    let slides: [Int]?
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space1) {
@@ -129,19 +158,20 @@ private struct SettingRow: View {
                 VStack(alignment: .leading, spacing: OUX.space1) {
                     Text(check.displayTitle).ouxFont(.bodyLarge, weight: .semibold)
                     Text(description).ouxFont(.body).foregroundStyle(OUX.textMuted).readableWidth()
+                    // Who fixes it, where it was found and the guideline it
+                    // comes from, under the words they belong to.
+                    WrapRow(spacing: OUX.space3, lineSpacing: OUX.space1) {
+                        Badge(kind: BadgeKind(check.behaviour))
+                        if let slides { Text(slideList(slides)).ouxFont(.small, weight: .semibold) }
+                        Text(check.reference.fromCatalogue).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    }
+                    .padding(.top, OUX.space2)
                 }
                 Toggle(check.displayTitle, isOn: model.binding(for: check.id))
                     .toggleStyle(.squashSwitch(labelHidden: true))
                     .accessibilityLabel(check.displayTitle)
                     .accessibilityHint(description)
             }
-            // The reference on the left, the flag on the right edge of the box.
-            // The flag goes underneath when both do not fit.
-            WrapRow(packing: .spread) {
-                Text(check.reference.fromCatalogue).ouxFont(.body, weight: .bold).foregroundStyle(OUX.textMuted)
-                Badge(kind: BadgeKind(check.behaviour))
-            }
-            .padding(.top, OUX.space1)
             if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
             // The background colour is its own choice, so it stays visible
             // when Soft background is off.

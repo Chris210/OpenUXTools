@@ -36,6 +36,11 @@ enum OUX {
     static let successFill = Contrast.fillBehindWhite(.systemGreen)
     static let warning = Contrast.readable(.systemOrange)
     static let danger = Contrast.readable(.systemRed)
+    /// Pale backgrounds for notes: information, something to check, good news.
+    /// Solid, so they look the same on a card and on the page.
+    static let accentTint = Contrast.solid(.controlAccentColor, alpha: 0.10)
+    static let warningTint = Contrast.solid(.systemOrange, alpha: 0.10)
+    static let successTint = Contrast.solid(.systemGreen, alpha: 0.12)
     /// The logo tile and current-step number when the window is not in use.
     static let inactiveFill = Contrast.fillBehindWhite(.systemGray)
     /// The current-step highlight when the window is not in use: the
