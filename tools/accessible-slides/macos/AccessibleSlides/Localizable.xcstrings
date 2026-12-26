@@ -34778,216 +34778,430 @@
         }
       }
     },
-    "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it." : {
+    "Automatic fixes cannot prove that a presentation is fully accessible." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي متاح بالكامل. افحص الملف بقارئ شاشة قبل مشاركته."
+            "value" : "لا يمكن للإصلاحات التلقائية إثبات أن العرض التقديمي متاح بالكامل."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les correccions automàtiques no poden demostrar que una presentació sigui totalment accessible. Comprova el fitxer amb un lector de pantalla abans de compartir-lo."
+            "value" : "Les correccions automàtiques no poden demostrar que una presentació sigui totalment accessible."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemohou prokázat, že je prezentace plně přístupná. Než soubor sdílíte, zkontrolujte ho čtečkou obrazovky."
+            "value" : "Automatické opravy nemohou prokázat, že je prezentace plně přístupná."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn gwbl hygyrch. Gwiriwch y ffeil gyda darllenydd sgrin cyn ei rhannu."
+            "value" : "Ni all trwsio awtomatig brofi bod cyflwyniad yn gwbl hygyrch."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation er fuldt tilgængelig. Tjek filen med en skærmlæser, før du deler den."
+            "value" : "Automatiske rettelser kan ikke bevise, at en præsentation er fuldt tilgængelig."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation vollständig barrierefrei ist. Prüfen Sie die Datei mit einem Bildschirmleser, bevor Sie sie weitergeben."
+            "value" : "Automatische Korrekturen können nicht beweisen, dass eine Präsentation vollständig barrierefrei ist."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση είναι πλήρως προσβάσιμη. Ελέγξτε το αρχείο με αναγνώστη οθόνης πριν το μοιραστείτε."
+            "value" : "Οι αυτόματες διορθώσεις δεν μπορούν να αποδείξουν ότι μια παρουσίαση είναι πλήρως προσβάσιμη."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las correcciones automáticas no pueden demostrar que una presentación sea totalmente accesible. Comprueba el archivo con un lector de pantalla antes de compartirlo."
+            "value" : "Las correcciones automáticas no pueden demostrar que una presentación sea totalmente accesible."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys on täysin saavutettava. Tarkista tiedosto ruudunlukijalla ennen jakamista."
+            "value" : "Automaattiset korjaukset eivät voi todistaa, että esitys on täysin saavutettava."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation est entièrement accessible. Vérifiez le fichier avec un lecteur d’écran avant de le partager."
+            "value" : "Les corrections automatiques ne peuvent pas prouver qu’une présentation est entièrement accessible."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת נגישה במלואה. יש לבדוק את הקובץ עם קורא מסך לפני השיתוף."
+            "value" : "תיקונים אוטומטיים אינם יכולים להוכיח שמצגת נגישה במלואה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन पूरी तरह सुलभ है। शेयर करने से पहले फ़ाइल को स्क्रीन रीडर से जाँचें।"
+            "value" : "ऑटोमैटिक सुधार यह साबित नहीं कर सकते कि प्रेज़ेंटेशन पूरी तरह सुलभ है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna. Prije dijeljenja provjerite datoteku čitačem zaslona."
+            "value" : "Automatski ispravci ne mogu dokazati da je prezentacija potpuno pristupačna."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató teljesen akadálymentes. Megosztás előtt ellenőrizze a fájlt képernyőolvasóval."
+            "value" : "Az automatikus javítások nem bizonyíthatják, hogy egy bemutató teljesen akadálymentes."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel. Periksa file dengan pembaca layar sebelum dibagikan."
+            "value" : "Perbaikan otomatis tidak dapat membuktikan bahwa presentasi sepenuhnya aksesibel."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione sia del tutto accessibile. Controlla il file con uno screen reader prima di condividerlo."
+            "value" : "Le correzioni automatiche non possono dimostrare che una presentazione sia del tutto accessibile."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正では、プレゼンテーションが完全にアクセシブルであることを証明できません。共有する前にスクリーンリーダーでファイルを確認してください。"
+            "value" : "自動修正では、プレゼンテーションが完全にアクセシブルであることを証明できません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "자동 수정으로는 프레젠테이션이 완전히 접근 가능함을 증명할 수 없습니다. 공유하기 전에 화면 읽기 프로그램으로 파일을 확인하십시오."
+            "value" : "자동 수정으로는 프레젠테이션이 완전히 접근 가능함을 증명할 수 없습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya. Semak fail dengan pembaca skrin sebelum anda berkongsi."
+            "value" : "Pembetulan automatik tidak dapat membuktikan bahawa pembentangan boleh diakses sepenuhnya."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon er fullt tilgjengelig. Sjekk filen med en skjermleser før du deler den."
+            "value" : "Automatiske rettelser kan ikke bevise at en presentasjon er fullt tilgjengelig."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie volledig toegankelijk is. Controleer het bestand met een schermlezer voordat je het deelt."
+            "value" : "Automatische correcties kunnen niet bewijzen dat een presentatie volledig toegankelijk is."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja jest w pełni dostępna. Sprawdź plik czytnikiem ekranu przed udostępnieniem."
+            "value" : "Automatyczne poprawki nie mogą dowieść, że prezentacja jest w pełni dostępna."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Correções automáticas não podem provar que uma apresentação é totalmente acessível. Confira o arquivo com um leitor de tela antes de compartilhar."
+            "value" : "Correções automáticas não podem provar que uma apresentação é totalmente acessível."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As correções automáticas não podem provar que uma apresentação é totalmente acessível. Verifique o ficheiro com um leitor de ecrã antes de o partilhar."
+            "value" : "As correções automáticas não podem provar que uma apresentação é totalmente acessível."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corecturile automate nu pot dovedi că o prezentare este complet accesibilă. Verificați fișierul cu un cititor de ecran înainte să-l partajați."
+            "value" : "Corecturile automate nu pot dovedi că o prezentare este complet accesibilă."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматические исправления не могут доказать, что презентация полностью доступна. Проверьте файл с помощью экранного диктора, прежде чем делиться им."
+            "value" : "Автоматические исправления не могут доказать, что презентация полностью доступна."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické opravy nemôžu dokázať, že je prezentácia plne prístupná. Pred zdieľaním súbor skontrolujte čítačkou obrazovky."
+            "value" : "Automatické opravy nemôžu dokázať, že je prezentácia plne prístupná."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Samodejni popravki ne morejo dokazati, da je predstavitev povsem dostopna. Preden datoteko delite, jo preverite z bralnikom zaslona."
+            "value" : "Samodejni popravki ne morejo dokazati, da je predstavitev povsem dostopna."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation är helt tillgänglig. Kontrollera filen med en skärmläsare innan du delar den."
+            "value" : "Automatiska korrigeringar kan inte bevisa att en presentation är helt tillgänglig."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์ โปรดตรวจไฟล์ด้วยโปรแกรมอ่านหน้าจอก่อนแชร์"
+            "value" : "การแก้ไขอัตโนมัติพิสูจน์ไม่ได้ว่างานนำเสนอเข้าถึงได้อย่างสมบูรณ์"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatik düzeltmeler bir sununun tamamen erişilebilir olduğunu kanıtlayamaz. Paylaşmadan önce dosyayı bir ekran okuyucuyla kontrol edin."
+            "value" : "Otomatik düzeltmeler bir sununun tamamen erişilebilir olduğunu kanıtlayamaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматичні виправлення не можуть довести, що презентація повністю доступна. Перевірте файл за допомогою зчитувача екрана, перш ніж ділитися ним."
+            "value" : "Автоматичні виправлення не можуть довести, що презентація повністю доступна."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sửa tự động không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận. Hãy kiểm tra tệp bằng trình đọc màn hình trước khi chia sẻ."
+            "value" : "Sửa tự động không thể chứng minh bản trình bày hoàn toàn dễ tiếp cận."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自动修正无法证明演示文稿完全无障碍。共享前，请用屏幕阅读器检查文件。"
+            "value" : "自动修正无法证明演示文稿完全无障碍。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "自動修正無法證明簡報完全無障礙。分享前，請用螢幕閱讀器檢查檔案。"
+            "value" : "自動修正無法證明簡報完全無障礙。"
+          }
+        }
+      }
+    },
+    "Check the file with a screen reader before you share it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افحص الملف بقارئ شاشة قبل مشاركته."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprova el fitxer amb un lector de pantalla abans de compartir-lo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Než soubor sdílíte, zkontrolujte ho čtečkou obrazovky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwiriwch y ffeil gyda darllenydd sgrin cyn ei rhannu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tjek filen med en skærmlæser, før du deler den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prüfen Sie die Datei mit einem Bildschirmleser, bevor Sie sie weitergeben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ελέγξτε το αρχείο με αναγνώστη οθόνης πριν το μοιραστείτε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comprueba el archivo con un lector de pantalla antes de compartirlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tarkista tiedosto ruudunlukijalla ennen jakamista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifiez le fichier avec un lecteur d’écran avant de le partager."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יש לבדוק את הקובץ עם קורא מסך לפני השיתוף."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शेयर करने से पहले फ़ाइल को स्क्रीन रीडर से जाँचें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prije dijeljenja provjerite datoteku čitačem zaslona."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megosztás előtt ellenőrizze a fájlt képernyőolvasóval."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Periksa file dengan pembaca layar sebelum dibagikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controlla il file con uno screen reader prima di condividerlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "共有する前にスクリーンリーダーでファイルを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "공유하기 전에 화면 읽기 프로그램으로 파일을 확인하십시오."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semak fail dengan pembaca skrin sebelum anda berkongsi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sjekk filen med en skjermleser før du deler den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Controleer het bestand met een schermlezer voordat je het deelt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprawdź plik czytnikiem ekranu przed udostępnieniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Confira o arquivo com um leitor de tela antes de compartilhar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifique o ficheiro com um leitor de ecrã antes de o partilhar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificați fișierul cu un cititor de ecran înainte să-l partajați."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Проверьте файл с помощью экранного диктора, прежде чем делиться им."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pred zdieľaním súbor skontrolujte čítačkou obrazovky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preden datoteko delite, jo preverite z bralnikom zaslona."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrollera filen med en skärmläsare innan du delar den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โปรดตรวจไฟล์ด้วยโปรแกรมอ่านหน้าจอก่อนแชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paylaşmadan önce dosyayı bir ekran okuyucuyla kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перевірте файл за допомогою зчитувача екрана, перш ніж ділитися ним."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hãy kiểm tra tệp bằng trình đọc màn hình trước khi chia sẻ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "共享前，请用屏幕阅读器检查文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分享前，請用螢幕閱讀器檢查檔案。"
           }
         }
       }

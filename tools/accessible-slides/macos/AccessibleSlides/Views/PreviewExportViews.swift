@@ -589,13 +589,28 @@ private struct ReviewPanel: View {
 
 private struct AltTextEditor: View {
     @Environment(AppModel.self) private var model
+    @FocusState private var isTyping: Bool
     let image: ImageInfo
 
-    private var decision: Binding<AltTextDecision> {
-        Binding(
-            get: { model.altText[image.key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) },
-            set: { model.altText[image.key] = $0 }
-        )
+    private var decision: AltTextDecision { model.altText[image.key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) }
+    private var text: Binding<String> {
+        Binding(get: { decision.text }, set: { new in
+            let key = image.key, old = model.altText[key]
+            // A text field can set the words it already shows.
+            guard new != decision.text else { return }
+            model.type(in: "alt-text:\(key)", name: model.name(of: "alt-text"), putBack: { $0.altText[key] = old }) {
+                // New words have not been checked yet.
+                model.altText[key] = AltTextDecision(text: new, decorative: false, reviewed: false)
+            }
+        })
+    }
+
+    private func answer(_ change: (inout AltTextDecision) -> Void) {
+        // Typing ends first, so ⌘Z is then about this answer.
+        isTyping = false
+        var new = decision
+        change(&new)
+        model.undoable(model.name(of: "alt-text")) { model.altText[image.key] = new }
     }
 
     var body: some View {
@@ -611,26 +626,30 @@ private struct AltTextEditor: View {
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Text(image.kind == "chart" ? String(localized: "Slide \(image.slide): chart “\(image.name)”") : String(localized: "Slide \(image.slide): image “\(image.name)”")).ouxFont(.body, weight: .semibold)
-                TextField("Alt text for slide \(image.slide), \(image.name)", text: decision.text, axis: .vertical)
+                TextField("Alt text for slide \(image.slide), \(image.name)", text: text, axis: .vertical)
                     .lineLimit(2...4)
                     .textFieldStyle(.roundedBorder)
-                    .disabled(decision.wrappedValue.decorative)
-                    .onChange(of: decision.wrappedValue.text) { _, _ in model.altText[image.key]?.reviewed = false }
+                    .disabled(decision.decorative)
+                    .focused($isTyping)
+                    .onChange(of: isTyping) { if !isTyping { model.finishTyping() } }
+                    .onDisappear { model.finishTyping() }
                 Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                Toggle("This image is decorative (screen readers skip it)", isOn: decision.decorative)
-                    .toggleStyle(.squashCheckbox)
+                Toggle("This image is decorative (screen readers skip it)", isOn: Binding(
+                    get: { decision.decorative },
                     // A different answer, so the old tick no longer covers it.
-                    .onChange(of: decision.wrappedValue.decorative) { _, _ in model.altText[image.key]?.reviewed = false }
+                    set: { on in answer { $0.decorative = on; $0.reviewed = false } }
+                ))
+                    .toggleStyle(.squashCheckbox)
                 HStack {
                     // The Checked control says the state, so there is no second
                     // "Needs review" or "Done" badge beside it (say it once).
                     Spacer()
                     CheckedToggle(
-                        isChecked: decision.wrappedValue.reviewed,
-                        canCheck: decision.wrappedValue.decorative || !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                        isChecked: decision.reviewed,
+                        canCheck: decision.decorative || !decision.text.trimmingCharacters(in: .whitespaces).isEmpty,
                         what: String(localized: "alt text on slide \(image.slide)")
                     ) { checked in
-                        model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = checked; return d }()
+                        answer { $0.reviewed = checked }
                         model.buildPreviewSoon()
                     }
                 }
@@ -642,18 +661,30 @@ private struct AltTextEditor: View {
 
 private struct TitleEditor: View {
     @Environment(AppModel.self) private var model
+    @FocusState private var isTyping: Bool
     let slide: String
 
-    private var decision: Binding<TitleDecision> {
-        Binding(get: { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }, set: { model.titles[slide] = $0 })
+    private var decision: TitleDecision { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }
+    private var text: Binding<String> {
+        Binding(get: { decision.text }, set: { new in
+            let slide = slide, old = model.titles[slide]
+            // A text field can set the words it already shows.
+            guard new != decision.text else { return }
+            model.type(in: "slide-titles:\(slide)", name: model.name(of: "slide-titles"), putBack: { $0.titles[slide] = old }) {
+                // New words have not been checked yet.
+                model.titles[slide] = TitleDecision(text: new, reviewed: false)
+            }
+        })
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
-            TextField("Title for slide \(slide)", text: decision.text)
+            TextField("Title for slide \(slide)", text: text)
                 .textFieldStyle(.roundedBorder)
-                .onChange(of: decision.wrappedValue.text) { _, _ in model.titles[slide]?.reviewed = false }
+                .focused($isTyping)
+                .onChange(of: isTyping) { if !isTyping { model.finishTyping() } }
+                .onDisappear { model.finishTyping() }
             Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
             HStack {
@@ -661,11 +692,13 @@ private struct TitleEditor: View {
                 // "Needs review" or "Done" badge beside it (say it once).
                 Spacer()
                 CheckedToggle(
-                    isChecked: decision.wrappedValue.reviewed,
-                    canCheck: !decision.wrappedValue.text.trimmingCharacters(in: .whitespaces).isEmpty,
+                    isChecked: decision.reviewed,
+                    canCheck: !decision.text.trimmingCharacters(in: .whitespaces).isEmpty,
                     what: String(localized: "title on slide \(slide)")
                 ) { checked in
-                    model.titles[slide]?.reviewed = checked
+                    // Typing ends first, so ⌘Z is then about this tick.
+                    isTyping = false
+                    model.undoable(model.name(of: "slide-titles")) { model.titles[slide]?.reviewed = checked }
                     model.buildPreviewSoon()
                 }
             }

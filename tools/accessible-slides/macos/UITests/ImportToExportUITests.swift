@@ -91,6 +91,21 @@ struct ImportToExportUITests {
         let app = launch(mode: "pro", deck: deck, saveIn: saved, reports: "(html, csv)")
         defer { app.terminate() }
 
+        // ⌘Z puts a switch back, and ⇧⌘Z changes it again.
+        let fix = app.descendants(matching: .any)["fix-text-contrast"].firstMatch
+        #expect(fix.waitForExistence(timeout: Self.workTimeout), "Choose fixes did not show the text contrast switch.")
+        /// Does something, then waits for the switch to show something else.
+        func changesSwitch(_ act: () -> Void) -> Bool {
+            let old = "\(fix.value ?? "")", deadline = Date().addingTimeInterval(10)
+            act()
+            while "\(fix.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
+            return "\(fix.value ?? "")" != old
+        }
+        #expect(changesSwitch { fix.click() }, "The text contrast switch did not change.")
+        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
+        #expect(changesSwitch { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
+        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
+
         // Import: the deck is checked, then the app moves on to Choose fixes.
         pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
         // Preview: the fixed copy is made on the way in.

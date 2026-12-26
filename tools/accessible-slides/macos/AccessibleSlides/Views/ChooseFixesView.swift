@@ -200,6 +200,7 @@ private struct SettingRow: View {
                     .toggleStyle(.squashSwitch(labelHidden: true))
                     .accessibilityLabel(check.displayTitle)
                     .accessibilityHint(description)
+                    .accessibilityIdentifier("fix-\(check.id)")
             }
             if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
             // The background colour is its own choice, so it stays visible
@@ -229,18 +230,17 @@ private struct SettingRow: View {
     private var ieltsLimit: IELTSLimit? { model.catalogue?.ieltsLimits.first { $0.id == model.settings.readingLimit } }
 
     @ViewBuilder private var extraControl: some View {
-        @Bindable var model = model
         switch check.id {
         case "dyslexia-font":
             TitledMenu(title: "Font") {
-                Picker("Font", selection: $model.settings.font) {
+                Picker("Font", selection: model.binding(\.font, for: "dyslexia-font")) {
                     ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
                 }
             }
             .padding(.top, OUX.space2)
         case "larger-text":
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
+                Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: model.binding(\.minimumPointSize, for: "larger-text"), in: 18...40, step: 2)
                     .ouxFont(.body)
                 // Said where the numbers are set (moved from Settings).
                 Text("The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-word sentence threshold are defaults chosen for this tool, not published thresholds.")
@@ -251,8 +251,8 @@ private struct SettingRow: View {
             .padding(.top, OUX.space2)
         case "busy-slides":
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Stepper("Flag slides over \(model.settings.busySlideWords) words", value: $model.settings.busySlideWords, in: 20...150, step: 5)
-                Stepper("Flag slides over \(model.settings.busySlideObjects) objects", value: $model.settings.busySlideObjects, in: 3...20, step: 1)
+                Stepper("Flag slides over \(model.settings.busySlideWords) words", value: model.binding(\.busySlideWords, for: "busy-slides"), in: 20...150, step: 5)
+                Stepper("Flag slides over \(model.settings.busySlideObjects) objects", value: model.binding(\.busySlideObjects, for: "busy-slides"), in: 3...20, step: 1)
             }
             .ouxFont(.body)
             .padding(.top, OUX.space2)
@@ -262,14 +262,14 @@ private struct SettingRow: View {
             BackgroundColourControl()
                 .padding(.top, OUX.space2)
         case "long-sentences":
-            Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: EngineSettings.sentenceWords, step: 1)
+            Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: model.binding(\.longSentenceWords, for: "long-sentences"), in: EngineSettings.sentenceWords, step: 1)
                 .ouxFont(.body)
                 .padding(.top, OUX.space2)
         // At AAA the limit is WCAG's own, so there is nothing to choose.
         case "reading-level" where check.standard == .neurodivergent:
             VStack(alignment: .leading, spacing: OUX.space2) {
                 TitledMenu(title: "Reading level limit") {
-                    Picker("Reading level limit", selection: $model.settings.readingLimit) {
+                    Picker("Reading level limit", selection: model.binding(\.readingLimit, for: "reading-level")) {
                         ForEach(EngineSettings.readingYears, id: \.self) { years in
                             Text("\(years) years of schooling").menuText().tag(String(years))
                         }
