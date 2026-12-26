@@ -410,7 +410,7 @@ final class AppModel {
             limits = customLimits
             for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
         }
-        setProfile(values, settings: ownSettings, limits: limits)
+        undoable(String(localized: "Profile")) { setProfile(values, settings: ownSettings, limits: limits) }
         announce(String(localized: "For: \(profileLabel)"))
     }
 
@@ -458,7 +458,7 @@ final class AppModel {
         if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
         // A profile is about which changes to make. The level is this person's own setting.
         loaded.wcagLevel = settings.wcagLevel
-        setProfile(values, settings: loaded, limits: nil)
+        undoable(String(localized: "Profile")) { setProfile(values, settings: loaded, limits: nil) }
     }
 
     /// One saved profile for Settings, found by its id each time, so removing
@@ -507,7 +507,13 @@ final class AppModel {
     func isOn(_ id: String) -> Bool { enabled[id] ?? catalogue?.check(id)?.defaultOn ?? false }
 
     func binding(for id: String) -> Binding<Bool> {
-        Binding(get: { self.isOn(id) }, set: { self.enabled[id] = $0 })
+        Binding(get: { self.isOn(id) }, set: { on in self.undoable(self.name(of: id)) { self.enabled[id] = on } })
+    }
+
+    /// A number or menu beside the switch for `check` on Choose fixes.
+    func binding<Value: Sendable>(_ setting: WritableKeyPath<EngineSettings, Value> & Sendable, for check: String) -> Binding<Value> {
+        Binding(get: { self.settings[keyPath: setting] },
+                set: { value in self.undoable(self.name(of: check)) { self.settings[keyPath: setting] = value } })
     }
 
     // MARK: Opening files
@@ -722,6 +728,7 @@ final class AppModel {
     private func resetFileState() {
         // Work still running for the previous file must not change this one.
         fileGeneration += 1
+        forgetUndo()
         isAskingToStartAgain = false
         slideRequest += 1
         previewRequest += 1
@@ -1238,13 +1245,108 @@ final class AppModel {
     }
 
     func toggleExcluded(_ itemId: String) {
-        if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
+        undoable(name(ofItem: itemId)) {
+            if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
+        }
         buildPreviewSoon()
     }
 
     func confirm(_ itemId: String) {
-        reviewed.insert(itemId)
+        undoable(name(ofItem: itemId)) { reviewed.insert(itemId) }
         buildPreviewSoon()
+    }
+
+    private func name(ofItem id: String) -> String { name(of: preview?.items.first { $0.id == id }?.checkId ?? "") }
+
+    // MARK: Undo
+
+    /// The window's undo manager, set by RootView, so Undo and Redo in the
+    /// Edit menu (⌘Z and ⇧⌘Z) work on the deck as in any Mac app.
+    @ObservationIgnored weak var undoManager: UndoManager?
+    /// Typing in one of Preview's text boxes. While the box is in use, ⌘Z
+    /// undoes the typing itself; what was typed becomes one step afterwards.
+    @ObservationIgnored private var typing: (id: String, name: String, putBack: (inout DeckAnswers) -> Void)?
+
+    private var answers: DeckAnswers {
+        get {
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, readingOrder: readingOrder,
+                        enabled: enabled, settings: settings, limits: reviewLimits)
+        }
+        set {
+            excluded = newValue.undone
+            reviewed = newValue.kept
+            altText = newValue.altText
+            titles = newValue.titles
+            readingOrder = newValue.readingOrder
+            // Together, so a half-set profile is never kept as Custom.
+            isSettingProfile = true
+            if enabled != newValue.enabled { enabled = newValue.enabled }
+            if reviewLimits != newValue.limits { reviewLimits = newValue.limits }
+            if settings != newValue.settings { settings = newValue.settings }
+            isSettingProfile = false
+            keepCustom()
+        }
+    }
+
+    /// The name of a check, for the Edit menu.
+    func name(of check: String) -> String { catalogue?.check(check)?.displayTitle ?? check }
+
+    /// Makes a change to the deck that ⌘Z puts back. The name goes after Undo
+    /// or Redo in the Edit menu.
+    func undoable(_ name: String, _ change: () -> Void) {
+        finishTyping()
+        let before = answers
+        change()
+        remember(name, before: before, after: answers, step: step, slide: previewSlide)
+    }
+
+    /// Changes the words in a text box. `putBack` sets the old ones.
+    func type(in id: String, name: String, putBack: @escaping (inout DeckAnswers) -> Void, _ change: () -> Void) {
+        if typing?.id != id {
+            finishTyping()
+            typing = (id, name, putBack)
+        }
+        change()
+    }
+
+    /// Called when a text box is left, and before any other change.
+    func finishTyping() {
+        guard let typed = typing else { return }
+        typing = nil
+        var before = answers
+        typed.putBack(&before)
+        remember(typed.name, before: before, after: answers, step: step, slide: previewSlide)
+    }
+
+    private func remember(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
+        // Without a deck, these are choices for the next one, not changes to it.
+        guard fileURL != nil, !before.isSame(as: after) else { return }
+        undoManager?.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.putBack(name, before: before, after: after, step: step, slide: slide) }
+        }
+        undoManager?.setActionName(name)
+    }
+
+    private func putBack(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
+        let isRedo = undoManager?.isRedoing == true
+        answers.putBack(before, from: after)
+        // The preset is shared with Automatic, as in `choose`.
+        if before.enabled != after.enabled, let id = profileChoice.presetID { UserDefaults.standard.set(id, forKey: AutomaticChoices.presetKey) }
+        // Registered while undoing, this is the step that Redo takes.
+        remember(name, before: after, after: before, step: step, slide: slide)
+        announce("\(isRedo ? String(localized: "Redo") : String(localized: "Undo")), \(name)")
+        // Shows where the change was, so nothing is put back out of sight.
+        if mode == .pro {
+            if self.step != step { go(to: step) }
+            if step == .preview, previewSlide != slide { Task { await showSlide(slide) } }
+        }
+        if preview != nil, mode == .automatic || step != .chooseFixes { buildPreviewSoon() }
+    }
+
+    /// The steps belong to the deck and mode they were made in.
+    private func forgetUndo() {
+        typing = nil
+        undoManager?.removeAllActions(withTarget: self)
     }
 
     // MARK: Reading order
@@ -1276,20 +1378,21 @@ final class AppModel {
         var keys = readingItems.filter { !$0.skipped }.map(\.key)
         guard let from = keys.firstIndex(of: key), keys.indices.contains(from + step) else { return }
         keys.swapAt(from, from + step)
-        readingOrder["\(previewSlide)"] = keys
-        rebuildForReadingOrder()
+        setReadingOrder(keys)
     }
 
     func useAutomaticReadingOrder() {
-        readingOrder["\(previewSlide)"] = nil
-        rebuildForReadingOrder()
+        setReadingOrder(nil)
         announce(String(localized: "The automatic reading order is back."))
     }
 
-    private func rebuildForReadingOrder() {
-        // A new order has not been undone or checked yet.
-        excluded.remove(readingOrderItem)
-        reviewed.remove(readingOrderItem)
+    private func setReadingOrder(_ keys: [String]?) {
+        undoable(name(of: "reading-order")) {
+            readingOrder["\(previewSlide)"] = keys
+            // A new order has not been undone or checked yet.
+            excluded.remove(readingOrderItem)
+            reviewed.remove(readingOrderItem)
+        }
         buildPreviewSoon()
     }
 
@@ -1545,6 +1648,7 @@ final class AppModel {
     /// screens (Automatic's run setting its stage to ready inside Review Each
     /// Change, or an older preview replacing a newer one).
     private func stopWorkOnFile() {
+        forgetUndo()
         fileGeneration += 1
         previewRebuild.cancel()
         copyTask?.cancel()

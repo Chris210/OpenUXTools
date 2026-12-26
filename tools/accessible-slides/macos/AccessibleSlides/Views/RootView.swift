@@ -20,6 +20,8 @@ struct RootView: View {
     @State private var openedWhileNarrow = false
     private static let narrowWidth: CGFloat = 900
 
+    @Environment(\.undoManager) private var undoManager
+
     var body: some View {
         @Bindable var model = model
         NavigationSplitView(columnVisibility: $columns) {
@@ -108,6 +110,7 @@ struct RootView: View {
                 .onChange(of: geometry.size.width) { setNarrow(geometry.size.width < Self.narrowWidth) }
         })
         .onAppear { columns = visibility(for: model.mode) }
+        .onChange(of: undoManager, initial: true) { model.undoManager = undoManager }
         .onChange(of: model.mode) { columns = visibility(for: model.mode) }
         .onChange(of: columns) {
             let open = columns != .detailOnly

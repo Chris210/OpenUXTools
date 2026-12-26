@@ -328,7 +328,7 @@ struct BackgroundColourControl: View {
             TitledMenu(title: "Background colour") {
                 Picker("Background colour", selection: Binding(
                     get: { choice },
-                    set: { model.settings.backgroundColour = $0.rawValue }
+                    set: { model.binding(\.backgroundColour, for: "soft-background").wrappedValue = $0.rawValue }
                 )) {
                     ForEach(SlideBackground.allCases) { Text($0.label).menuText().tag($0) }
                 }
