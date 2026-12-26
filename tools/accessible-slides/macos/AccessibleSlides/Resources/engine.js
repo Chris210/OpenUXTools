@@ -10042,6 +10042,15 @@ var AccessibleSlidesEngine = (function(exports) {
 		if (names.length === 1) return `Slide 1 of the copy is ${names[0]} added by EverySlide.`;
 		return `Slides ${names.length === 2 ? "1 and 2" : `1 to ${names.length}`} of the copy were added by EverySlide: ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}.`;
 	}
+	/** Says how many slides the copy has when it has more than the deck did, and why. Empty when it has the same number. */
+	function growthNote({ slideParts, slidesAddedAtStart: start }) {
+		const before = slideParts.length;
+		const after = slideParts.reduce((n, parts) => n + parts, start);
+		const continued = after - before - start;
+		if (after === before) return "";
+		const why = [continued && `${continued} ${continued === 1 ? "continues" : "continue"} text that ran over`, start && `${start} ${start === 1 ? "was" : "were"} added at the start`].filter(Boolean).join(", and ");
+		return `Your ${before === 1 ? "1 slide" : `${before} slides`} became ${after}. ${why}.`;
+	}
 	/** Warns that the copy was made from a PDF, so its structure was guessed. */
 	var PDF_NOTE = `<div class="note" role="note">
 <p><strong>Converted from a PDF.</strong> This copy was made from a PDF, which LibreOffice turned into slides. A PDF has lost the slide titles, reading order and structure of the original presentation, so text may be split into separate boxes, the reading order may be wrong and the layout may have changed. Check every slide carefully. If you can get the original PowerPoint, Keynote or OpenDocument file, make the accessible copy from that instead.</p>
@@ -10113,6 +10122,10 @@ var AccessibleSlidesEngine = (function(exports) {
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
+		const grew = growthNote({
+			slideParts: input.slideParts ?? [],
+			slidesAddedAtStart: input.slideParts ? offset : 0
+		});
 		const at = inCopy(input);
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
@@ -10152,7 +10165,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <main>
 <h1>Accessibility report</h1>
 <p class="meta">${escape$2(input.outputName)}, made from ${escape$2(input.fileName)} on ${escape$2(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
-${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
+${grew ? `<p>${grew}</p>\n` : ""}${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
 
 ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="note">
 <p><strong>Before you share.</strong> This presentation was checked against WCAG 2.2 level ${level}. Automatic checks cannot prove that it meets that level. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
@@ -12084,20 +12097,32 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				continue;
 			}
 			if (!current.length) return null;
-			pages.push(trimmed(current.flat()));
+			pages.push(current);
 			heights.push(currentHeight);
 			current = [group];
 			currentHeight = heightOf(bodyWith(body, trimmed(group)));
 			if (currentHeight > limit) return null;
 		}
 		if (current.length) {
-			pages.push(trimmed(current.flat()));
+			pages.push(current);
 			heights.push(currentHeight);
 		}
-		return pages.length > 1 ? {
-			pages,
+		if (pages.length < 2) return null;
+		const last = pages.length - 1;
+		if (pages[last].length === 1 && pages[last - 1].length > 2) {
+			const fuller = [pages[last - 1].at(-1), ...pages[last]];
+			const height = heightOf(bodyWith(body, trimmed(fuller.flat())));
+			if (height <= limit) {
+				pages[last - 1] = pages[last - 1].slice(0, -1);
+				pages[last] = fuller;
+				heights[last - 1] = heightOf(bodyWith(body, trimmed(pages[last - 1].flat())));
+				heights[last] = height;
+			}
+		}
+		return {
+			pages: pages.map((page) => trimmed(page.flat())),
 			heights
-		} : null;
+		};
 	}
 	/** True when the slide can be copied: it uses nothing that a copy could not share. */
 	function canCopySlide(slide) {
@@ -15625,6 +15650,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			outputName: names.outputName,
 			slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
 			slidesAddedAtStart,
+			slideParts,
 			outputSlide: (slide) => slide + slidesAddedAtStart + addedBefore(slide),
 			addedSlides,
 			items,

@@ -24,6 +24,9 @@ async function saveReports(): Promise<void> {
   }
 }
 
+/** Said before and after the download, as a longer deck can overrun its time. */
+const grown = (words: string) => notice('info', words, 'Look at the new slides, and allow for them when you present.');
+
 export function downloadView(): View {
   const deck = app.deck!;
   const { found, on } = changeCounts(deck);
@@ -36,7 +39,9 @@ export function downloadView(): View {
 
   const row = (mark: IconName, title: string | Node, text: string) => h('li', { class: 'line' }, icon(mark), h('p', {}, h('span', { class: 'strong' }, title), h('span', { class: 'small muted' }, text)));
   const left = h('span', {}, 'Counting what is left to check');
-  void preview().then(({ needsReview }) => {
+  const growth = h('div', { role: 'status' });
+  void preview().then(({ needsReview, growth: words }) => {
+    if (words) growth.replaceChildren(grown(words));
     left.textContent = needsReview ? `${count(needsReview, 'item is', 'items are')} left for you to check` : 'Nothing is left on the list to check';
   }, () => { left.textContent = 'Some items may be left for you to check'; });
 
@@ -106,6 +111,7 @@ export function downloadView(): View {
           [slideWords(titles.map((t) => t.slide)), titles.length > checked && `${titles.length - checked} ${titles.length - checked === 1 ? 'is a suggestion' : 'are suggestions'} you have not checked`].filter(Boolean).join('. ')),
         orders.length && row('order', `The reading order is changed on ${count(orders.length, 'slide')}`, slideWords(orders)),
         row('eye', left, 'Listed after you download')),
+      growth,
       choices,
       notice('check', 'Check the layout before you share the copy.', 'This page can’t show the fixed slides. Open the copy in PowerPoint and look at each slide.'),
       problem,
@@ -147,7 +153,7 @@ function invitation(): HTMLElement | false {
 }
 
 export function doneView(): View {
-  const { counts, items, slideMap, name, reports, addedNote } = app.copy!;
+  const { counts, items, slideMap, name, reports, growth, addedNote } = app.copy!;
   const left = leftToCheck(items, slideMap);
   const title = needsChecking(items) ? 'Your copy still needs checking' : 'Your copy is ready';
   const total = (n: number, words: string) => h('li', { class: 'card total total--large' }, h('span', { class: 'h1' }, String(n)), h('span', { class: 'small strong muted' }, words));
@@ -165,6 +171,7 @@ export function doneView(): View {
         total(counts.changesApplied, counts.changesApplied === 1 ? 'change made' : 'changes made'),
         total(counts.slidesChanged, counts.slidesChanged === 1 ? 'slide changed' : 'slides changed'),
         total(counts.needsReview, counts.needsReview === 1 ? 'item to check' : 'items to check')),
+      growth && grown(growth),
       addedNote && notice('info', addedNote, 'Slide numbers below are the numbers in the copy. Delete a “Slides to review” slide before you present.'),
       left.length > 0 && h('section', { class: 'stack', 'aria-labelledby': 'left-title' },
         h('div', { class: 'heading' }, h('h2', { class: 'h2', id: 'left-title' }, 'Check these in PowerPoint'), h('p', { class: 'muted' }, `EverySlide can’t decide these for you.${reports.length ? ' They are in your report too.' : ''}`)),

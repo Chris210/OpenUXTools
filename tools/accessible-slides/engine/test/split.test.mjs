@@ -78,6 +78,20 @@ test('typed numbers become a list that carries on counting on the new slide', ()
   assert.equal(next, 7);
 });
 
+test('the last slide is not left with a single bullet when another can join it', () => {
+  // Shorter and shorter lists, so that some leave one bullet over.
+  for (let length = 4; length <= 12; length++) {
+    const { input } = deckWithList(Array.from({ length }, (_, n) => bullet(`Item ${n + 1} here`)).join(''));
+    const result = call('apply', input, '{}', names);
+    const parts = result.slideParts[4];
+    if (parts < 2) continue;
+    const slides = slidesInOrder(unzipSync(Buffer.from(result.fileBase64, 'base64')));
+    const items = slides.slice(result.slideMap[4] - 1, result.slideMap[4] - 1 + parts).map((s) => texts(s).filter((t) => t.startsWith('Item ')));
+    assert.deepEqual(items.flat(), Array.from({ length }, (_, n) => `Item ${n + 1} here`));
+    assert.ok(items.at(-1).length > 1, `${length} bullets: ${items.map((i) => i.length)}`);
+  }
+});
+
 test('slide numbers count the new slide', () => {
   const list = Array.from({ length: 6 }, (_, n) => bullet(`${n + 1}. ${LONG}`)).join('');
   const { input } = deckWithList(list);

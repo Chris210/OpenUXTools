@@ -41,6 +41,8 @@ struct SavedCopy: Identifiable {
     let counts: ApplyCounts
     /// What a person still has to look at, for the list on the saved sheet.
     let toCheck: [Item]
+    /// Set when the copy has more slides than the deck.
+    let growth: SlideGrowth?
     /// Which opened file it was made from (see `fileGeneration`).
     let generation: Int
 }
@@ -980,6 +982,9 @@ final class AppModel {
                    altTextOn: automaticActive || isOn("alt-text"), titlesOn: automaticActive || isOn("slide-titles"))
     }
 
+    /// How many slides were added, if any were.
+    var growth: SlideGrowth? { preview.flatMap(SlideGrowth.init) }
+
     /// The heading for a finished copy. It says ready only when no alt text
     /// is missing and no alt text or title is unchecked.
     var copyHeading: String {
@@ -1338,7 +1343,7 @@ final class AppModel {
                 alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
                 alert.runModal()
             }
-            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, generation: generation)
+            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, growth: SlideGrowth(preview), generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {

@@ -37,9 +37,9 @@ function pagesOf(result) {
 }
 
 for (const font of ['Helvetica Neue Light', 'Helvetica Neue']) {
-  test(`a list in ${font} that no longer fits moves its last bullet to a new slide`, () => {
+  test(`a list in ${font} that no longer fits moves its last two bullets to a new slide, so neither is alone`, () => {
     const pages = pagesOf(call('apply', deckIn(font), '{}', names));
-    assert.deepEqual(pages, [ITEMS.slice(0, 5), ITEMS.slice(5)]);
+    assert.deepEqual(pages, [ITEMS.slice(0, 4), ITEMS.slice(4)]);
   });
 }
 

@@ -89,6 +89,7 @@ struct PreviewView: View {
             // The lists under the slides keep the usual page width, so
             // their lines do not run the width of a wide window.
             VStack(alignment: .leading, spacing: OUX.space5) {
+                GrowthNote()
                 UncheckedNote { isChecking = true }
                 ReadingOrderPanel()
                 ReviewPanel()
@@ -472,6 +473,28 @@ private extension AppModel {
         return (preview?.items ?? []).filter { item in
             askedAbout.contains(item.id) && item.status != .off && item.checkId != "slide-titles"
                 && !(item.checkId == "alt-text" && slides.contains(item.slide))
+        }
+    }
+}
+
+/// Says that the copy is longer than the deck, with a way to each slide whose
+/// text goes on to a new one.
+private struct GrowthNote: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let growth = model.growth {
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Callout(symbol: "rectangle.stack.badge.plus", text: growth.sentence)
+                if !growth.splitSlides.isEmpty {
+                    Menu {
+                        ForEach(growth.splitSlides, id: \.self) { slide in
+                            Button("Slide \(slide)") { Task { await model.showSlide(slide) } }
+                        }
+                    } label: { Text("Go to a Split Slide").controlText() }
+                        .fixedSize()
+                }
+            }
         }
     }
 }
@@ -957,6 +980,7 @@ struct ExportView: View {
                 Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                 if let counts = model.preview?.counts {
                     row("wand.and.stars", String(localized: "Changes applied"), counts.changesApplied)
+                    if let growth = model.growth { row("rectangle.stack.badge.plus", String(localized: "Slides added"), growth.after - growth.before) }
                     row("photo", String(localized: "Alt text confirmed"), counts.altTextConfirmed)
                     row("textformat", String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
                     row("eye", String(localized: "Still need your review"), model.review.total)
@@ -1111,6 +1135,7 @@ struct SavedSheet: View {
                 StatTile(value: saved.counts.slidesChanged, label: String(localized: "Slides changed"))
                 StatTile(value: saved.counts.needsReview, label: String(localized: "Items to check"))
             }
+            if let growth = saved.growth { Callout(symbol: "rectangle.stack.badge.plus", text: growth.sentence) }
             if !toCheck.isEmpty { checkList }
         }
     }

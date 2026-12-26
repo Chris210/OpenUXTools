@@ -57,13 +57,14 @@ struct MakeSlidesAccessibleIntent: AppIntent {
         let output = try await AutomaticPipeline.makeAccessible(source)
         let file = IntentFile(fileURL: output.file, filename: output.file.lastPathComponent)
         let name = output.file.lastPathComponent
-        let dialog: IntentDialog
+        var spoken: String
         if output.needsReview == 0 {
-            dialog = IntentDialog("Saved \(name). Nothing needs your review.")
+            spoken = String(localized: "Saved \(name). Nothing needs your review.")
         } else {
-            dialog = IntentDialog("Saved \(name). Items to review: \(output.needsReview). Suggested alt text and slide titles are left as comments on their slides for you to check.")
+            spoken = String(localized: "Saved \(name). Items to review: \(output.needsReview). Suggested alt text and slide titles are left as comments on their slides for you to check.")
         }
-        return .result(value: file, dialog: dialog)
+        if let growth = output.growth { spoken += " " + growth.sentence }
+        return .result(value: file, dialog: IntentDialog(stringLiteral: spoken))
     }
 }
 

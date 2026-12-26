@@ -100,7 +100,7 @@ export function planSplit(body: Element, limit: number, heightOf: (body: Element
       else groups.push([paragraph]);
     }
   }
-  const pages: Element[][] = [];
+  const pages: Element[][][] = [];
   const heights: number[] = [];
   let current: Element[][] = [];
   let currentHeight = 0;
@@ -113,14 +113,28 @@ export function planSplit(body: Element, limit: number, heightOf: (body: Element
       continue;
     }
     if (!current.length) return null; // one bullet on its own is too long
-    pages.push(trimmed(current.flat()));
+    pages.push(current);
     heights.push(currentHeight);
     current = [group];
     currentHeight = heightOf(bodyWith(body, trimmed(group)));
     if (currentHeight > limit) return null;
   }
-  if (current.length) { pages.push(trimmed(current.flat())); heights.push(currentHeight); }
-  return pages.length > 1 ? { pages, heights } : null;
+  if (current.length) { pages.push(current); heights.push(currentHeight); }
+  if (pages.length < 2) return null;
+  // A last slide with one bullet looks like a mistake, so it takes one more
+  // from the slide before, if that slide keeps at least two.
+  const last = pages.length - 1;
+  if (pages[last]!.length === 1 && pages[last - 1]!.length > 2) {
+    const fuller = [pages[last - 1]!.at(-1)!, ...pages[last]!];
+    const height = heightOf(bodyWith(body, trimmed(fuller.flat())));
+    if (height <= limit) {
+      pages[last - 1] = pages[last - 1]!.slice(0, -1);
+      pages[last] = fuller;
+      heights[last - 1] = heightOf(bodyWith(body, trimmed(pages[last - 1]!.flat())));
+      heights[last] = height;
+    }
+  }
+  return { pages: pages.map((page) => trimmed(page.flat())), heights };
 }
 
 /** True when the slide can be copied: it uses nothing that a copy could not share. */

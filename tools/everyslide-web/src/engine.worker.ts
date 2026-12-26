@@ -6,7 +6,7 @@
 import { analyse, apply } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { RunOptions } from '@openuxtools/accessible-slides/engine/index.ts';
 import { OpenError } from '@openuxtools/accessible-slides/engine/pptx.ts';
-import { addedSlidesNote } from '@openuxtools/accessible-slides/engine/report.ts';
+import { addedSlidesNote, growthNote } from '@openuxtools/accessible-slides/engine/report.ts';
 import { SlideCopier } from '@openuxtools/accessible-slides/engine/slidecopy.ts';
 import type { ApplyNames } from '@openuxtools/accessible-slides/engine/index.ts';
 import { DeckFile, FileChanged } from './deck-file.ts';
@@ -16,16 +16,16 @@ const post = (message: unknown, transfer: Transferable[] = []) => (self as unkno
 /** What the page can ask for. The answer to each has the same key. */
 const tasks = {
   check: ({ light }: DeckFile, options: RunOptions) => analyse(light, options),
-  /** What the copy would hold, without the file: the reading order, and how much is left to check. */
+  /** What the copy would hold, without the file: the reading order, how much is left to check, and how many slides were added. */
   preview: ({ light }: DeckFile, options: RunOptions) => {
-    const { reading, counts } = apply(light, options);
-    return { reading, needsReview: counts.needsReview };
+    const copy = apply(light, options);
+    return { reading: copy.reading, needsReview: copy.counts.needsReview, growth: growthNote(copy) };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {
-    const { bytes: made, items, reportHtml, reportCsv, counts, slideMap, commentedSlides, slidesAddedAtStart } = apply(deck.light, options, names);
+    const { bytes: made, items, reportHtml, reportCsv, counts, slideMap, slideParts, commentedSlides, slidesAddedAtStart } = apply(deck.light, options, names);
     const review = commentedSlides.length ? (['review'] as const) : [];
     const added = slidesAddedAtStart > review.length ? [...review, 'overview' as const] : [...review];
-    return { file: await deck.filled(made as Uint8Array<ArrayBuffer>), items, reportHtml, reportCsv, counts, slideMap, addedNote: added.length ? addedSlidesNote(added) : '' };
+    return { file: await deck.filled(made as Uint8Array<ArrayBuffer>), items, reportHtml, reportCsv, counts, slideMap, growth: growthNote({ slideParts, slidesAddedAtStart }), addedNote: added.length ? addedSlidesNote(added) : '' };
   },
   picture: (deck: DeckFile, path: string) => deck.part(path),
   /** A deck that holds only this slide, for drawing it. Video and sound are left out. */

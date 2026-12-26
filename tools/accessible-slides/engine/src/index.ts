@@ -305,6 +305,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     outputName: names.outputName,
     slideCount: pkg.slides.length + copies.length + slidesAddedAtStart,
     slidesAddedAtStart,
+    slideParts,
     outputSlide: (slide) => slide + slidesAddedAtStart + addedBefore(slide),
     addedSlides,
     items,

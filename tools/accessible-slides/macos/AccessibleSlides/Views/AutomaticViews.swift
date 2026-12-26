@@ -241,6 +241,7 @@ private struct AutomaticReadyView: View {
                 intro: result
             )
             ConvertedFromPDFNote()
+            if let growth = model.growth { Callout(symbol: "rectangle.stack.badge.plus", text: growth.sentence) }
             Card {
                 // Numbers sit in their own left-aligned column, so they line
                 // up and stay close to their labels.
