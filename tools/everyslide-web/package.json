@@ -1,0 +1,24 @@
+{
+  "name": "@openuxtools/everyslide-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EverySlide on the web: checks and fixes PowerPoint decks in the browser, with the same engine as the Mac app.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "openuxtools": {
+    "name": "EverySlide on the web",
+    "description": "Check a PowerPoint deck, fix common accessibility problems and download a new copy. Your slides stay in your browser.",
+    "web": false
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@openuxtools/accessible-slides": "*",
+    "@openuxtools/common": "*"
+  }
+}

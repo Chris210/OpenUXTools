@@ -64,9 +64,10 @@ See the [Loughborough University publications record](https://publications.lboro
 | Tool | Status | Purpose |
 | --- | --- | --- |
 | [EverySlide](tools/accessible-slides/) | Native macOS beta | Presentation accessibility checks and supported fixes |
+| [EverySlide for the web](tools/everyslide-web/) | Built, not published yet | The same checks and fixes in a browser |
 | [Starter](tools/starter/) | Developer placeholder | Shared foundation for future tools; not an end-user product |
 
-The reusable foundation supports browser-based and future desktop tools, with offline operation, local processing and accessibility as design goals. EverySlide itself is currently a native Mac app, not a web app.
+The reusable foundation supports browser-based and future desktop tools, with offline operation, local processing and accessibility as design goals. EverySlide is released as a native Mac app. A web version that shares its engine is built but not published yet.
 
 **[Open UX Tools website](https://chris210.github.io/OpenUXTools/)**
 

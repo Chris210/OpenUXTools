@@ -12,6 +12,9 @@
     "platforms": "macOS",
     "link": "https://github.com/Chris210/OpenUXTools/tree/main/tools/accessible-slides"
   },
+  "exports": {
+    "./engine/*": "./engine/src/*"
+  },
   "scripts": {
     "build:engine": "vite build -c engine/vite.config.ts && node engine/scripts/copy-bundle.mjs",
     "test": "npm run build:engine && node --test engine/test/*.test.mjs",

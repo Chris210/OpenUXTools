@@ -19,6 +19,8 @@ export interface ToolInfo {
   shortName?: string;
   /** One-sentence description in UK English. */
   description: string;
+  /** The tool's own icon, as SVG source. Without it, the shared Open UX Tools icon is used. */
+  icon?: string;
 }
 
 const iconSvg = readFileSync(
@@ -56,16 +58,17 @@ export function offlinePlugin(tool: ToolInfo): Plugin {
         theme_color: '#1f56a8',
         icons: [
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-          {
+          // The shared maskable icon would show the wrong mark for a tool with its own.
+          ...(tool.icon ? [] : [{
             src: 'icon-maskable.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'maskable',
-          },
+          }]),
         ],
       };
 
-      this.emitFile({ type: 'asset', fileName: 'icon.svg', source: iconSvg });
+      this.emitFile({ type: 'asset', fileName: 'icon.svg', source: tool.icon ?? iconSvg });
       this.emitFile({
         type: 'asset',
         fileName: 'icon-maskable.svg',
@@ -85,6 +88,7 @@ export function offlinePlugin(tool: ToolInfo): Plugin {
         .sort();
       const hash = createHash('sha256');
       hash.update(JSON.stringify(manifest));
+      hash.update(tool.icon ?? '');
       for (const file of files) {
         const item = bundle[file];
         if (!item) continue;
@@ -130,7 +134,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(request, { ignoreSearch: request.mode === 'navigate' }).then(
+    // Hosts that send "Vary: Origin" would otherwise never match scripts, which
+    // the browser asks for with a different Origin from the one cached.
+    caches.match(request, { ignoreSearch: request.mode === 'navigate', ignoreVary: true }).then(
       (cached) => cached || fetch(request),
     ),
   );

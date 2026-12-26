@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
+import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
+import { CHECKS, helpForName, isMac, leftToCheck, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
+
+const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
+  ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
+const deck = (items: Item[]) => newDeck(1, 'Week 3.pptx', new Blob(), { slideCount: 13, items } as AnalysisResult);
+
+test('slide numbers are put into words', () => {
+  assert.equal(slideWords([3]), 'Slide 3');
+  assert.equal(slideWords([7, 3, 3]), 'Slides 3 and 7');
+  assert.equal(slideWords([2, 3, 4, 5, 8]), 'Slides 2 to 5 and 8');
+  assert.equal(slideWords([1, 2], 2), 'All 2 slides');
+  assert.equal(slideWords([1], 1), 'Slide 1');
+});
+
+test('a row says which slides are fixed and which need a person', () => {
+  const [contrast] = rows(deck([item('text-contrast', 3), item('text-contrast', 7), item('text-contrast', 12, { severity: 'review' })]), 'wcag');
+  assert.equal(contrast!.where, 'Slides 3 and 7. Look at slide 12 yourself.');
+});
+
+test('the check that needs a Mac is not offered, and is sent as off so the report lists it', () => {
+  assert.ok(!CHECKS.some((c) => c.id === 'text-pictures'));
+  assert.equal(runOptions(deck([])).enabled!['text-pictures'], false);
+});
+
+test('what is left to check uses the slide numbers of the copy', () => {
+  const left = leftToCheck([item('long-sentences', 5, { status: 'flag' }), item('text-contrast', 2, { status: 'fixed' })], [2, 3, 4, 5, 7]);
+  assert.deepEqual(left, [{ title: 'Long sentences', where: 'Slide 7', detail: 'Detail.' }]);
+});
+
+test('file names', () => {
+  assert.equal(outputName('Week 3.v2.pptx'), 'Week 3.v2 (accessible).pptx');
+  assert.equal(helpForName('WEEK.PPTX'), null);
+  assert.equal(helpForName('talk.key')!.keynote, true);
+  assert.match(helpForName('notes.docx')!.title, /not a PowerPoint/);
+});
+
+test('an iPad is not taken for a Mac', () => {
+  assert.ok(isMac({ platform: 'MacIntel', maxTouchPoints: 0 }));
+  assert.ok(!isMac({ platform: 'MacIntel', maxTouchPoints: 5 }));
+  assert.ok(!isMac({ platform: 'Win32', maxTouchPoints: 0 }));
+});

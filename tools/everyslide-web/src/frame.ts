@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// What is around every screen: the header, the four steps and the bar at the bottom.
+
+import logo from '../../../site/everyslide/app-icon.svg';
+import { app, go, onMac, startAgain } from './app.ts';
+import type { View } from './app.ts';
+import { button, h, icon, outsideLink } from './dom.ts';
+import { count, sizeWords } from './model.ts';
+
+export const GITHUB = 'https://github.com/Chris210/OpenUXTools';
+/** The page's own link, so Gumroad's totals show how many people came from here without any tracking on this page. */
+export const macApp = (place: string) =>
+  `https://openuxtools.gumroad.com/l/EverySlide?utm_source=everyslide-web&utm_medium=referral&utm_campaign=everyslide_web&utm_content=${place}`;
+
+export const STAYS_HERE = 'Your slides stay in this browser. They are not uploaded.';
+const STEPS = ['Open', 'Choose fixes', 'Your checks', 'Download'];
+
+function header(): HTMLElement {
+  return h('header', { class: 'top' },
+    h('p', { class: 'top__name h3' }, h('img', { src: logo, alt: '', width: 36, height: 36 }), 'EverySlide', h('span', { class: 'chip' }, 'Web')),
+    h('nav', { class: 'top__links', 'aria-label': 'EverySlide' },
+      button('quiet', 'Compare Web and Mac', () => go('compare')),
+      onMac
+        ? outsideLink('quiet', 'EverySlide for Mac', macApp('header'), 'monitor')
+        : outsideLink('quiet', 'Follow on GitHub', GITHUB)));
+}
+
+function side(current: number): HTMLElement {
+  const deck = app.deck;
+  return h('aside', { class: 'side', 'aria-label': 'Your deck' },
+    h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...STEPS.map((name, index) => {
+      const state = index + 1 < current ? 'done' : index + 1 === current ? 'current' : 'todo';
+      return h('li', { class: `step step--${state}`, 'aria-current': state === 'current' && 'step' },
+        h('span', { class: 'step__mark', 'aria-hidden': 'true' }, state === 'done' ? icon('check') : String(index + 1)),
+        h('span', { class: 'step__words' }, h('span', { class: 'strong' }, name), h('span', { class: 'small step__state' }, { done: 'Done', current: 'Current step', todo: 'To do' }[state])));
+    })),
+    h('div', { class: 'file' },
+      icon('file'),
+      h('p', { class: 'small file__name' },
+        h('span', { class: 'strong' }, deck?.name ?? app.opening),
+        deck && h('span', { class: 'muted' }, `${count(deck.result.slideCount, 'slide')} · ${sizeWords(deck.size)}`)),
+      button('quiet', 'Start Again', () => void startAgain())),
+    h('p', { class: 'small muted lock' }, icon('lock'), STAYS_HERE));
+}
+
+export function draw(view: View): void {
+  const main = h('main', { id: 'main', class: view.step ? 'work' : 'page', tabindex: -1 }, h('div', { class: 'column handoff' }, ...view.content));
+  document.querySelector('#app')!.replaceChildren(
+    header(),
+    view.step
+      ? h('div', { class: 'frame' }, side(view.step), h('div', { class: 'frame__main' }, main, view.actions && h('section', { class: 'actions', 'aria-label': 'Go back or continue' }, h('div', { class: 'actions__row' }, ...view.actions))))
+      : main,
+    h('footer', { class: 'foot small muted' },
+      h('p', {}, 'EverySlide on the web is free and open source (GPL 3.0). It cannot prove that a deck meets WCAG.'),
+      h('p', {}, h('a', { href: GITHUB }, 'Source code'), ' · ', h('a', { href: `${GITHUB}/issues` }, 'Report a problem'))));
+  document.title = `${view.title} · EverySlide on the web`;
+}
+
+/** The small line, heading and introduction at the top of a screen. */
+export function heading(over: string, title: string, lead = ''): HTMLElement {
+  return h('div', { class: 'heading' },
+    over && h('p', { class: 'small strong muted' }, over),
+    h('h1', { class: 'h1', tabindex: -1 }, title),
+    lead && h('p', { class: 'muted' }, lead));
+}

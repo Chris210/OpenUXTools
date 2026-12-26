@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// What the page is holding, and how it moves between screens.
+
+import { announce } from '@openuxtools/common';
+import { ask, EngineError, stop } from './engine.ts';
+import type { Answer } from './engine.ts';
+import { confirmChoice } from './dom.ts';
+import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck } from './model.ts';
+import type { Deck, FileHelp } from './model.ts';
+
+export type Screen = 'start' | 'help' | 'checking' | 'fixes' | 'images' | 'titles' | 'order' | 'download' | 'done' | 'compare';
+
+export interface View {
+  /** For the browser tab. */
+  title: string;
+  /** Which of the four steps is current. 5 means all are done. Without it, there is no side panel. */
+  step?: number;
+  content: Node[];
+  /** The bar at the bottom: the way back, then the way on. */
+  actions?: Node[];
+}
+
+export type Copy = Answer<'fix'> & { name: string; reports: ('html' | 'csv')[] };
+
+export const onMac = isMac(navigator);
+
+export const app = {
+  deck: null as Deck | null,
+  /** The file being opened, shown while it is checked. */
+  opening: '',
+  help: null as FileHelp | null,
+  copy: null as Copy | null,
+  /** True when there are choices that are not in a downloaded copy yet. */
+  unsaved: false,
+  image: 0,
+  reports: { html: true, csv: false },
+};
+
+/** Set by main.ts, which knows every screen. */
+let show: (screen: Screen) => void = () => {};
+export const onShow = (draw: typeof show) => { show = draw; };
+
+export function go(screen: Screen, how: 'push' | 'replace' = 'push'): void {
+  history[how === 'push' ? 'pushState' : 'replaceState']({ screen }, '', screen === 'start' ? location.pathname + location.search : `#${screen}`);
+  show(screen);
+}
+
+/** The person changed something that a copy made earlier does not have. */
+export function changed(): void {
+  app.unsaved = true;
+}
+
+const CHECKING_AT_LEAST = 500;
+let lastDeck = 0;
+
+/** Checks a file, or says what to do when the page cannot read it. */
+export async function openFile(file: File): Promise<void> {
+  if (app.deck && app.unsaved && !(await confirmChoice(
+    'Open a different deck?',
+    `Your choices for “${app.deck.name}” are not saved. Download your copy first if you want to keep them.`,
+    'Keep Working', 'Open New Deck'))) return;
+  stop();
+  Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: file.name });
+  app.help = helpForName(file.name);
+  if (app.help) return go('help', 'replace');
+  go('checking', 'replace');
+  const id = ++lastDeck;
+  try {
+    // The page's own copy, so nothing breaks if the file is moved or saved while the page is open.
+    const blob = new Blob([await file.arrayBuffer()]);
+    const [result] = await Promise.all([
+      ask({ id, file: blob }, 'check', [{}], (progress) => dispatchEvent(new CustomEvent('checking', { detail: progress }))),
+      // Most decks take a fraction of a second. A screen that flashes past is hard to follow.
+      new Promise((done) => setTimeout(done, CHECKING_AT_LEAST)),
+    ]);
+    if (id !== lastDeck) return;
+    app.deck = newDeck(id, file.name, blob, result);
+    announce('Your slides are checked.');
+    go('fixes', 'replace');
+  } catch (error) {
+    const { code, message } = error instanceof EngineError ? error : { code: 'damaged', message: (error as Error).message };
+    if (code === 'cancelled' || id !== lastDeck) return;
+    app.help = helpForError(code, message, file.name);
+    go('help', 'replace');
+  }
+}
+
+/** Forgets the deck and everything chosen for it. */
+export async function startAgain(ask = true): Promise<void> {
+  if (ask && !(await confirmChoice(
+    'Start again?',
+    'This page will forget this deck, your fix choices and your image descriptions. Your original file is safe.',
+    'Keep Working', 'Start Again'))) return;
+  lastDeck++;
+  stop();
+  Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: '' });
+  go('start', 'replace');
+}
+
+/** The screens for this deck, in order. Screens with nothing to do are left out. */
+export function path(): Screen[] {
+  const deck = app.deck!;
+  return [
+    'fixes',
+    ...(imagesToDescribe(deck).length ? ['images' as const] : []),
+    ...(titlesToCheck(deck).length ? ['titles' as const] : []),
+    'order', 'download',
+  ];
+}
+
+export function step(from: Screen, by: 1 | -1): Screen {
+  const screens = path();
+  return screens[screens.indexOf(from) + by]!;
+}
+
+let previewed: { key: string; answer: Promise<Answer<'preview'>> } | null = null;
+
+/** The reading order and what will be left to check, with the choices made so far. Worked out once for the same choices. */
+export function preview(): Promise<Answer<'preview'>> {
+  const deck = app.deck!;
+  const { commentDate: _, ...options } = runOptions(deck);
+  const key = JSON.stringify([deck.id, options]);
+  if (previewed?.key !== key) {
+    const answer = ask(deck, 'preview', [options]);
+    previewed = { key, answer };
+    answer.catch(() => { if (previewed?.answer === answer) previewed = null; });
+  }
+  return previewed.answer;
+}

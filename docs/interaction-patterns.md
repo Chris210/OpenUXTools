@@ -8,7 +8,8 @@ rather than force it.
 The Mac app's shared code is in
 `tools/accessible-slides/macos/AccessibleSlides/Design/Interactions.swift`.
 Web and Tauri tools should follow the same rules in CSS and TypeScript, and
-share timings through `packages/common` when a web tool first needs them.
+share the timings in `packages/common/src/tokens.css`. The first web tool to use
+them is `tools/everyslide-web`.
 
 ## The patterns
 
