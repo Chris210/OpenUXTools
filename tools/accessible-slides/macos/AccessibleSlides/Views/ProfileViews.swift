@@ -1,20 +1,60 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Fix profiles: a pop-up menu of built-in and saved profiles, a way to save
+// Fix profiles: a pop-up menu of built-in profiles, presets and saved
+// profiles, with the preset's audience beside it, a way to save
 // the current switches under a name, and the Settings list where saved
 // profiles are renamed, edited and removed. Saved profiles stay on this Mac.
 
 import SwiftUI
 
-/// Pop-up menu of profiles. Choosing one sets the switches; changing a switch
-/// by hand shows Custom.
+/// Pop-up menu of profiles, and one of audiences for the presets that have
+/// them. Choosing one sets the switches and the preset's limits; changing any
+/// of those by hand shows Custom.
 struct ProfilePicker: View {
     @Environment(AppModel.self) private var model
+    /// Remembered across profiles that have no audience.
+    @State private var audience = ""
+
+    private var presets: [Preset] { model.catalogue?.reviewPresets ?? [] }
 
     var body: some View {
+        WrapRow(spacing: OUX.space4) {
+            profiles
+            if let preset = model.reviewPreset, !preset.audience.isEmpty {
+                TitledMenu(title: "Audience") {
+                    Picker("Audience", selection: Binding(get: { preset.id }, set: { model.choose(.preset($0)) })) {
+                        ForEach(presets.filter { $0.need == preset.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.id) }
+                    }
+                }
+            }
+        }
+        // Whatever ends the preset, such as changing a switch by hand.
+        .onChange(of: model.reviewPreset?.audience, initial: true) { _, now in
+            if let now, !now.isEmpty { audience = now }
+        }
+    }
+
+    /// The menu has one line for each need, so the audience in use is kept
+    /// when the need changes, and is not part of the choice shown.
+    private var choice: Binding<AppModel.ProfileChoice> {
+        Binding(get: {
+            guard let need = model.reviewPreset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
+            return .preset(first.id)
+        }, set: { new in
+            guard case .preset(let id) = new, let need = presets.first(where: { $0.id == id })?.need,
+                  let preset = model.catalogue?.preset(need: need, audience: audience) else { return model.choose(new) }
+            model.choose(.preset(preset.id))
+        })
+    }
+
+    private var profiles: some View {
         TitledMenu(title: "Fix profile") {
-            Picker("Fix profile", selection: Binding(get: { model.profileChoice }, set: { model.choose($0) })) {
+            Picker("Fix profile", selection: choice) {
                 ForEach(AppModel.BuiltInProfile.allCases) { profile in
                     Text(profile.label).menuText().tag(AppModel.ProfileChoice.builtIn(profile))
+                }
+                Divider()
+                ForEach(presets.filter(\.first)) { preset in
+                    Text(verbatim: preset.need.fromCatalogue).menuText().tag(AppModel.ProfileChoice.preset(preset.id))
                 }
                 if !model.savedProfiles.isEmpty {
                     Divider()

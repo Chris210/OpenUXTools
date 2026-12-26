@@ -74,8 +74,6 @@ struct AutomaticPresetControl: View {
 
     var body: some View {
         if let catalogue = model.catalogue, let preset = catalogue.presets.first(where: { $0.id == presetID }) ?? catalogue.presets.first {
-            // Each text keeps its full height: a short window would otherwise cut
-            // a description to one line.
             VStack(alignment: .leading, spacing: OUX.space2) {
                 TitledMenu(title: "Preset") {
                     Picker("Preset", selection: Binding(get: { preset.need }, set: { need in
@@ -92,21 +90,7 @@ struct AutomaticPresetControl: View {
                         }
                     }
                 }
-                Text(verbatim: preset.description.fromCatalogue).fixedSize(horizontal: false, vertical: true).readableWidth()
-                // At AAA the reading level is always nine years, so the note would be wrong.
-                if !preset.note.isEmpty, catalogue.level != .aaa {
-                    Text(verbatim: preset.note.fromCatalogue).fixedSize(horizontal: false, vertical: true).readableWidth()
-                }
-                Group {
-                    if changed(in: catalogue) > 0 {
-                        Text("Changes you made yourself in the app’s settings still apply: \(changed(in: catalogue)).")
-                    }
-                    Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
-                }
-                .ouxFont(.small)
-                .foregroundStyle(OUX.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
-                .readableWidth()
+                PresetNotes(preset: preset, changed: changed(in: catalogue))
             }
             .ouxFont(.body)
             .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in version += 1 }
@@ -116,6 +100,37 @@ struct AutomaticPresetControl: View {
     private func changed(in catalogue: Catalogue) -> Int {
         _ = version
         return AutomaticChoices.changedCount(in: catalogue)
+    }
+}
+
+/// What a preset does. Used in Automatic and in Review Each Change.
+/// Each text keeps its full height: a short window would otherwise cut a
+/// description to one line.
+struct PresetNotes: View {
+    @Environment(AppModel.self) private var model
+    let preset: Preset
+    /// How many switches the person has set differently in Settings › Automatic.
+    var changed = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text(verbatim: preset.description.fromCatalogue)
+            // At AAA the reading level is always nine years, so the note would be wrong.
+            if !preset.note.isEmpty, model.catalogue?.level != .aaa {
+                Text(verbatim: preset.note.fromCatalogue)
+            }
+            Group {
+                if changed > 0 {
+                    Text("Changes you made yourself in the app’s settings still apply: \(changed).")
+                }
+                Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
+            }
+            .ouxFont(.small)
+            .foregroundStyle(OUX.textMuted)
+        }
+        .ouxFont(.body)
+        .fixedSize(horizontal: false, vertical: true)
+        .readableWidth()
     }
 }
 

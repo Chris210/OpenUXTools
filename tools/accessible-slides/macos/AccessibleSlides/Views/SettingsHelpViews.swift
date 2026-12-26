@@ -126,7 +126,7 @@ private struct AutomaticSettingsPane: View {
                     ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
                 }
                 .menuTextSize()
-                Stepper("Minimum size: \(model.settings.minimumPointSize) pt", value: $model.settings.minimumPointSize, in: 18...40, step: 2)
+                Stepper("Minimum size: \(model.ownMinimumPointSize) pt", value: $model.ownMinimumPointSize, in: 18...40, step: 2)
                 BackgroundColourControl()
                 Text("Review Each Change uses the same font, size and background colour.")
                     .noteStyle()
@@ -236,7 +236,7 @@ private struct GeneralSettingsPane: View {
             }
             Section {
                 Button {
-                    model.settings = .defaults
+                    model.restoreDefaultSettings()
                     model.defaultExportFormat = .pptx
                     model.defaultReportFormats = []
                     AutomaticChoices.restoreDefaults()

@@ -50,15 +50,9 @@ enum AutomaticChoices {
         return enabled
     }
 
-    /// The person's settings with the preset's limits. The text size is a
-    /// minimum, so a larger one in Settings wins.
+    /// The person's settings with the preset's limits.
     static func settings(_ settings: EngineSettings, in catalogue: Catalogue) -> EngineSettings {
-        guard let limits = preset(in: catalogue)?.settings else { return settings }
-        var settings = settings
-        settings.minimumPointSize = max(settings.minimumPointSize, limits.minimumPointSize ?? 0)
-        settings.longSentenceWords = limits.longSentenceWords ?? settings.longSentenceWords
-        settings.readingLimit = limits.readingLimit ?? settings.readingLimit
-        return settings
+        preset(in: catalogue).map { settings.applying($0.settings) } ?? settings
     }
 
     private static var overrides: [String: Bool] {
