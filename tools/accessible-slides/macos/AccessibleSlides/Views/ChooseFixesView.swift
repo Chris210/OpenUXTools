@@ -236,7 +236,7 @@ private struct SettingRow: View {
             BackgroundColourControl()
                 .padding(.top, OUX.space2)
         case "long-sentences":
-            Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: 12...40, step: 1)
+            Stepper("Flag sentences over \(model.settings.longSentenceWords) words", value: $model.settings.longSentenceWords, in: EngineSettings.sentenceWords, step: 1)
                 .ouxFont(.body)
                 .padding(.top, OUX.space2)
         // At AAA the limit is WCAG's own, so there is nothing to choose.
@@ -379,10 +379,8 @@ private struct ProfileBox: View {
     var body: some View {
         Card {
             VStack(alignment: .leading, spacing: OUX.space3) {
-                WrapRow(packing: .spread, spacing: OUX.space4, lineSpacing: OUX.space3) {
-                    picker
-                    buttons
-                }
+                picker
+                if let preset = model.reviewPreset { PresetNotes(preset: preset) }
                 Text(wcagOn == wcagTotal
                      ? String(localized: "All \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied.")
                      : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
@@ -390,6 +388,7 @@ private struct ProfileBox: View {
                     .foregroundStyle(OUX.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .readableWidth()
+                buttons
             }
             .padding(OUX.space5)
             .frame(maxWidth: .infinity, alignment: .leading)

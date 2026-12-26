@@ -94,7 +94,9 @@ struct EngineSettings: Codable, Equatable {
     var wcagLevel = WCAGLevel.aa
     /// How hard a slide may be before Reading level lists it, at A and AA: years of schooling, or an `IELTSLimit` id. AAA always uses nine years.
     var readingLimit = "9"
-    static let readingYears = 9...18
+    /// From the lowest limit a preset sets (primary school) to postgraduate study.
+    static let readingYears = 6...18
+    static let sentenceWords = 10...40
 
     init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20, backgroundColour: String = SlideBackground.deckDefault.rawValue) {
         self.font = font
@@ -128,12 +130,22 @@ struct EngineSettings: Codable, Equatable {
         value.minimumPointSize = min(max(minimumPointSize, 18), 40)
         value.busySlideWords = min(max(busySlideWords, 20), 150)
         value.busySlideObjects = min(max(busySlideObjects, 3), 20)
-        value.longSentenceWords = min(max(longSentenceWords, 12), 40)
+        value.longSentenceWords = min(max(longSentenceWords, Self.sentenceWords.lowerBound), Self.sentenceWords.upperBound)
         if let years = Int(readingLimit) {
             value.readingLimit = String(min(max(years, Self.readingYears.lowerBound), Self.readingYears.upperBound))
         } else if !IELTSLimit.ids.contains(readingLimit) {
             value.readingLimit = Self.defaults.readingLimit
         }
+        return value
+    }
+
+    /// These settings with a preset's limits. The text size is a minimum, so a
+    /// larger one of the person's own wins.
+    func applying(_ limits: Preset.Limits) -> EngineSettings {
+        var value = self
+        value.minimumPointSize = max(minimumPointSize, limits.minimumPointSize ?? 0)
+        value.longSentenceWords = limits.longSentenceWords ?? longSentenceWords
+        value.readingLimit = limits.readingLimit ?? readingLimit
         return value
     }
 
@@ -155,7 +167,7 @@ struct IELTSLimit: Codable, Hashable, Identifiable {
 /// One choice that decides which changes Automatic makes (engine/src/presets.ts).
 struct Preset: Decodable, Identifiable {
     /// The numbers a preset brings. Those it leaves out stay as they are in Settings.
-    struct Limits: Decodable {
+    struct Limits: Codable, Hashable {
         var minimumPointSize: Int?
         var longSentenceWords: Int?
         var readingLimit: String?
@@ -175,6 +187,37 @@ struct Preset: Decodable, Identifiable {
     let on: [String: Set<String>]
 
     static let recommended = "recommended"
+
+    /// Review Each Change makes every accessibility change, as its other
+    /// profiles do, because there a person sees each one.
+    func isOnInReview(_ check: CheckDefinition, at level: WCAGLevel) -> Bool {
+        check.standard == .wcag || on[level.rawValue]?.contains(check.id) ?? false
+    }
+}
+
+/// The limits a preset put into the settings in Review Each Change, and the
+/// settings as they were before it. The preset's numbers show in the fixes'
+/// own controls, but they must not become the person's settings: Automatic
+/// and the next profile use the person's own (`own`).
+struct ReviewLimits: Codable {
+    static let key = "reviewLimits"
+    var before: EngineSettings
+    let limits: Preset.Limits
+
+    /// The person's own settings. A number changed since the preset was
+    /// chosen is theirs, so it stays.
+    func own(_ now: EngineSettings) -> EngineSettings {
+        let preset = before.applying(limits)
+        var value = now
+        if now.minimumPointSize == preset.minimumPointSize { value.minimumPointSize = before.minimumPointSize }
+        if now.longSentenceWords == preset.longSentenceWords { value.longSentenceWords = before.longSentenceWords }
+        if now.readingLimit == preset.readingLimit { value.readingLimit = before.readingLimit }
+        return value
+    }
+
+    static func load() -> ReviewLimits? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(ReviewLimits.self, from: $0) }
+    }
 }
 
 struct Catalogue: Decodable {
@@ -216,6 +259,10 @@ struct Catalogue: Decodable {
     func checks(at level: WCAGLevel) -> [CheckDefinition] {
         (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
     }
+
+    /// The presets offered in Review Each Change, whose own profiles already
+    /// cover Recommended and Accessibility only.
+    var reviewPresets: [Preset] { presets.filter { $0.id != Preset.recommended && $0.id != "accessibility" } }
 
     /// The preset for a need: for the same audience as now if it has one.
     func preset(need: String, audience: String) -> Preset? {

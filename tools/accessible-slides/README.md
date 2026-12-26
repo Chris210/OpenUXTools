@@ -171,7 +171,7 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 ### Presets
 
-A preset is one choice that decides which changes are made. Automatic in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
+A preset is one choice that decides which changes are made. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
 
 A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The app and the page say so beside the menu, and every switch can still be changed.
 
@@ -225,7 +225,7 @@ At WCAG level AAA, the reading level limit is always nine years.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
 - **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 
-**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Switches you change in Settings › Automatic are kept when you choose another preset, and the app says how many there are. On the web, choosing a preset sets every switch.
+**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Switches you change in Settings › Automatic are kept when you choose another preset, and the app says how many there are. On the web and in Review Each Change, choosing a preset sets every switch.
 
 ### Large slides
 
@@ -357,7 +357,7 @@ When the app opens, the sidebar is hidden in Automatic and shown in Review Each 
 
 ## Fix profiles
 
-In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). Choose **Save as Profile…** to add the current switches to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
+In Review Each Change, the Fix profile menu at the top of the Choose fixes step sets which fixes are on. Changing any switch sets the menu to **Custom**. Built-in profiles: **Accessible + Neurodivergent** (every accessibility fix plus the recommended neurodivergent changes), **Accessible only** and **Neurodivergent only** (the recommended neurodivergent changes). The menu also has the [presets](#presets) for Dyslexia, Autism, ADHD, Low vision and International students, with an Audience menu beside it for the first three. Recommended and Accessibility only are left out, because the built-in profiles cover them. A preset here makes every accessibility change, including Panels behind text at AAA, because you see each one before you export. Its limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another profile brings back your own, and Automatic never uses them. Choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to the menu by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
 
 ## Languages
 

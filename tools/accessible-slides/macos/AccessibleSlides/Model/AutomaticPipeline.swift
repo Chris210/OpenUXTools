@@ -73,7 +73,8 @@ enum AutomaticPipeline {
         var settings = EngineSettings.defaults
         if let stored = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
-            settings = value
+            // Without the limits of a preset chosen in Review Each Change.
+            settings = ReviewLimits.load()?.own(value) ?? value
         }
         var catalogue = try await Engine.shared.catalogue()
         catalogue.level = settings.wcagLevel

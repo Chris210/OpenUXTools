@@ -196,6 +196,32 @@ final class AppModel {
             if settings.wcagLevel != oldValue.wcagLevel { changeLevel() } else if settings != oldValue { refreshFindings() }
         }
     }
+    /// Set while a preset's limits are in `settings` (Review Each Change).
+    private var reviewLimits = ReviewLimits.load() {
+        didSet { UserDefaults.standard.set(reviewLimits.flatMap { try? JSONEncoder().encode($0) }, forKey: ReviewLimits.key) }
+    }
+    /// The settings without those limits, for Automatic and Settings.
+    var ownSettings: EngineSettings { reviewLimits?.own(settings) ?? settings }
+    /// The smallest text size as the person set it. Settings changes this one.
+    var ownMinimumPointSize: Int {
+        get { ownSettings.minimumPointSize }
+        set {
+            guard var review = reviewLimits, settings.minimumPointSize == review.before.applying(review.limits).minimumPointSize else {
+                settings.minimumPointSize = newValue
+                return
+            }
+            review.before.minimumPointSize = newValue
+            reviewLimits = review
+            settings.minimumPointSize = review.before.applying(review.limits).minimumPointSize
+        }
+    }
+    func restoreDefaultSettings() {
+        reviewLimits = nil
+        settings = .defaults
+    }
+    /// True while a profile's switches and limits are being set, one after the
+    /// other, so a half-set profile is never kept as Custom.
+    private var isSettingProfile = false
     var excluded: Set<String> = []
     var reviewed: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
@@ -326,10 +352,15 @@ final class AppModel {
             let profile = BuiltInProfile.allCases.first { profile in
                 catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
             }
+            let preset = catalogue.reviewPresets.first { preset in
+                settings == settings.applying(preset.settings)
+                    && catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == preset.isOnInReview($0, at: catalogue.level) }
+            }
             // AAA has every check, so the switches of the other levels are kept too.
             var values = stored
             for check in catalogue.checks + catalogue.checks(at: .aaa) where values[check.id] == nil {
-                values[check.id] = stored.isEmpty ? check.defaultOn : profile?.isOn(check) ?? check.defaultOn
+                values[check.id] = stored.isEmpty ? check.defaultOn
+                    : profile?.isOn(check) ?? preset?.isOnInReview(check, at: catalogue.level) ?? check.defaultOn
             }
             enabled = values
         } catch {
@@ -348,6 +379,8 @@ final class AppModel {
         for check in new.checks {
             if case .builtIn(let builtIn) = profile {
                 values[check.id] = builtIn.isOn(check)
+            } else if case .preset(let id) = profile, let preset = new.presets.first(where: { $0.id == id }) {
+                values[check.id] = preset.isOnInReview(check, at: new.level)
             } else if let before = old.check(check.id), before.defaultOn != check.defaultOn, isOn(check.id) == before.defaultOn {
                 // Nobody chose this switch, so it follows the new level's default.
                 values[check.id] = check.defaultOn
@@ -389,10 +422,14 @@ final class AppModel {
         var id = UUID()
         var name: String
         var enabled: [String: Bool]
+        /// The limits of the preset it was saved from, if any.
+        var limits: Preset.Limits?
     }
 
     enum ProfileChoice: Hashable {
         case builtIn(BuiltInProfile)
+        /// The id of one of the catalogue's `reviewPresets`.
+        case preset(String)
         case saved(UUID)
         case custom
     }
@@ -424,13 +461,28 @@ final class AppModel {
         for builtIn in BuiltInProfile.allCases where catalogue.checks.allSatisfy({ builtIn.isOn($0) == isOn($0.id) }) {
             return .builtIn(builtIn)
         }
-        if let saved = savedProfiles.first(where: { matches($0.enabled) }) { return .saved(saved.id) }
+        // Audiences share their switches and differ only in their limits.
+        if let preset = catalogue.reviewPresets.first(where: { preset in
+            hasLimits(preset.settings) && catalogue.checks.allSatisfy { preset.isOnInReview($0, at: catalogue.level) == isOn($0.id) }
+        }) { return .preset(preset.id) }
+        if let saved = savedProfiles.first(where: { hasLimits($0.limits) && matches($0.enabled) }) { return .saved(saved.id) }
         return .custom
+    }
+
+    private func hasLimits(_ limits: Preset.Limits?) -> Bool {
+        limits.map { settings.applying($0) == settings } ?? true
+    }
+
+    /// The preset chosen in Review Each Change, if any.
+    var reviewPreset: Preset? {
+        guard case .preset(let id) = profileChoice else { return nil }
+        return catalogue?.presets.first { $0.id == id }
     }
 
     var profileLabel: String {
         switch profileChoice {
         case .builtIn(let builtIn): builtIn.label
+        case .preset: reviewPreset.map { [$0.need, $0.audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ") } ?? ""
         case .saved(let id): savedProfiles.first { $0.id == id }?.name ?? String(localized: "Custom")
         case .custom: String(localized: "Custom")
         }
@@ -439,46 +491,67 @@ final class AppModel {
     func choose(_ choice: ProfileChoice) {
         guard let catalogue else { return }
         var values: [String: Bool] = [:]
+        var limits: Preset.Limits?
         switch choice {
         case .builtIn(let builtIn):
             for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
+        case .preset(let id):
+            guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return }
+            for check in catalogue.checks { values[check.id] = preset.isOnInReview(check, at: catalogue.level) }
+            limits = preset.settings
         case .saved(let id):
             guard let saved = savedProfiles.first(where: { $0.id == id }) else { return }
+            limits = saved.limits
             for check in catalogue.checks { values[check.id] = saved.enabled[check.id] ?? check.defaultOn }
         case .custom:
             guard !customEnabled.isEmpty else { return }
             for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
         }
-        enabled = values
+        setProfile(values, settings: ownSettings, limits: limits)
         announce(String(localized: "Fix profile: \(profileLabel)"))
+    }
+
+    /// Sets the switches and the settings together.
+    private func setProfile(_ values: [String: Bool], settings own: EngineSettings, limits: Preset.Limits?) {
+        isSettingProfile = true
+        enabled = values
+        reviewLimits = limits.map { ReviewLimits(before: own, limits: $0) }
+        settings = limits.map { own.applying($0) } ?? own
+        isSettingProfile = false
+        keepCustom()
     }
 
     /// Saves the current switches under a name, or replaces a saved profile with the same name.
     func saveCurrentProfile(named rawName: String) {
         let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
+        // With a preset's limits, as they are now.
+        let limits = reviewLimits.map { review in
+            Preset.Limits(minimumPointSize: review.limits.minimumPointSize.map { _ in settings.minimumPointSize },
+                          longSentenceWords: review.limits.longSentenceWords.map { _ in settings.longSentenceWords },
+                          readingLimit: review.limits.readingLimit.map { _ in settings.readingLimit })
+        }
         if let index = savedProfiles.firstIndex(where: { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) {
             savedProfiles[index].enabled = enabled
+            savedProfiles[index].limits = limits
         } else {
-            savedProfiles.append(SavedProfile(name: name, enabled: enabled))
+            savedProfiles.append(SavedProfile(name: name, enabled: enabled, limits: limits))
         }
         announce(String(localized: "Profile saved: \(name)"))
     }
 
-    /// Sets the switches and settings from a profile file. All switches change
-    /// together, so a half-loaded profile is never kept as Custom.
+    /// Sets the switches and settings from a profile file.
     func loadProfile(from data: Data) throws {
         let file = try ProfileFile.read(data, current: settings)
         var values = enabled
         for (id, on) in file.enabled where catalogue?.check(id) != nil { values[id] = on }
-        enabled = values
         var loaded = file.settings.withinLimits
         // A font or background this version does not offer would leave its menu empty.
         if let fonts = catalogue?.fonts, !fonts.contains(loaded.font) { loaded.font = settings.font }
         if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
         // A profile is about which changes to make. The level is this person's own setting.
         loaded.wcagLevel = settings.wcagLevel
-        settings = loaded
+        setProfile(values, settings: loaded, limits: nil)
     }
 
     /// One saved profile for Settings, found by its id each time, so removing
@@ -501,10 +574,15 @@ final class AppModel {
 
     private func saveProfile() {
         UserDefaults.standard.set(enabled, forKey: "profile")
-        if catalogue != nil, profileChoice == .custom { customEnabled = enabled }
+        keepCustom()
+    }
+
+    private func keepCustom() {
+        if !isSettingProfile, catalogue != nil, profileChoice == .custom { customEnabled = enabled }
     }
 
     private func saveSettings() {
+        keepCustom()
         if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "settings") }
     }
 
@@ -857,7 +935,7 @@ final class AppModel {
         var settings = settings
         if automaticActive, let catalogue {
             effective.merge(AutomaticChoices.enabled(in: catalogue)) { _, automatic in automatic }
-            settings = AutomaticChoices.settings(settings, in: catalogue)
+            settings = AutomaticChoices.settings(ownSettings, in: catalogue)
         }
         var options = RunOptions(
             enabled: effective,
