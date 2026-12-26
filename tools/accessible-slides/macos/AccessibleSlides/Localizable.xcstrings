@@ -110796,6 +110796,1718 @@
           }
         }
       }
+    },
+    "The order is saved in the file, but each screen reader, such as VoiceOver, NVDA, JAWS or Narrator, may announce it differently." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُحفظ الترتيب في الملف، لكن قد ينطقه كل قارئ شاشة، مثل VoiceOver أو NVDA أو JAWS أو Narrator، بطريقة مختلفة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’ordre es desa al fitxer, però cada lector de pantalla, com ara VoiceOver, NVDA, JAWS o Narrator, el pot anunciar d’una manera diferent."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pořadí je uloženo v souboru, ale každá čtečka obrazovky, například VoiceOver, NVDA, JAWS nebo Narrator, ho může oznamovat jinak."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’r drefn wedi’i chadw yn y ffeil, ond gall pob darllenydd sgrin, fel VoiceOver, NVDA, JAWS neu Narrator, ei chyhoeddi’n wahanol."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rækkefølgen gemmes i filen, men hver skærmlæser, f.eks. VoiceOver, NVDA, JAWS eller Narrator, kan læse den op på sin egen måde."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Reihenfolge ist in der Datei gespeichert, aber jeder Screenreader, etwa VoiceOver, NVDA, JAWS oder Narrator, kann sie anders ansagen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η σειρά αποθηκεύεται στο αρχείο, αλλά κάθε αναγνώστης οθόνης, όπως το VoiceOver, το NVDA, το JAWS ή το Narrator, μπορεί να την εκφωνεί διαφορετικά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El orden se guarda en el archivo, pero cada lector de pantalla, como VoiceOver, NVDA, JAWS o Narrator, puede anunciarlo de forma distinta."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Järjestys on tallennettu tiedostoon, mutta jokainen ruudunlukija, kuten VoiceOver, NVDA, JAWS tai Narrator, voi ilmoittaa sen eri tavalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’ordre est enregistré dans le fichier, mais chaque lecteur d’écran, comme VoiceOver, NVDA, JAWS ou Narrator, peut l’annoncer différemment."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הסדר נשמר בקובץ, אבל כל קורא מסך, כגון VoiceOver,‏ NVDA,‏ JAWS או Narrator, עשוי להקריא אותו אחרת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्रम फ़ाइल में सहेजा जाता है, लेकिन VoiceOver, NVDA, JAWS या Narrator जैसा हर स्क्रीन रीडर इसे अलग तरह से बोल सकता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Redoslijed je spremljen u datoteci, ali svaki čitač zaslona, primjerice VoiceOver, NVDA, JAWS ili Narrator, može ga najaviti drukčije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sorrend a fájlban van elmentve, de minden képernyőolvasó, például a VoiceOver, az NVDA, a JAWS vagy a Narrator, másképp mondhatja be."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Urutan disimpan di dalam file, tetapi setiap pembaca layar, seperti VoiceOver, NVDA, JAWS, atau Narrator, mungkin membacakannya secara berbeda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’ordine è salvato nel file, ma ogni lettore di schermo, come VoiceOver, NVDA, JAWS o Narrator, può annunciarlo in modo diverso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "順序はファイルに保存されますが、VoiceOver、NVDA、JAWS、Narratorなど、スクリーンリーダーによって読み上げ方が異なることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "순서는 파일에 저장되지만 VoiceOver, NVDA, JAWS, Narrator 같은 화면 읽기 프로그램마다 다르게 읽을 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Susunan disimpan dalam fail, tetapi setiap pembaca skrin, seperti VoiceOver, NVDA, JAWS atau Narrator, mungkin menyebutnya secara berbeza."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rekkefølgen er lagret i filen, men hver skjermleser, for eksempel VoiceOver, NVDA, JAWS eller Narrator, kan lese den opp på sin egen måte."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De volgorde staat in het bestand, maar elke schermlezer, zoals VoiceOver, NVDA, JAWS of Narrator, kan die anders voorlezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kolejność jest zapisana w pliku, ale każdy czytnik ekranu, na przykład VoiceOver, NVDA, JAWS lub Narrator, może ją odczytywać inaczej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ordem fica salva no arquivo, mas cada leitor de tela, como VoiceOver, NVDA, JAWS ou Narrator, pode anunciá-la de forma diferente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ordem fica guardada no ficheiro, mas cada leitor de ecrã, como o VoiceOver, o NVDA, o JAWS ou o Narrator, pode anunciá-la de forma diferente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ordinea este salvată în fișier, dar fiecare cititor de ecran, cum ar fi VoiceOver, NVDA, JAWS sau Narrator, o poate anunța diferit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Порядок сохраняется в файле, но каждая программа чтения с экрана, например VoiceOver, NVDA, JAWS или Narrator, может озвучивать его по-своему."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poradie je uložené v súbore, ale každá čítačka obrazovky, napríklad VoiceOver, NVDA, JAWS alebo Narrator, ho môže oznamovať inak."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vrstni red je shranjen v datoteki, vendar ga lahko vsak bralnik zaslona, na primer VoiceOver, NVDA, JAWS ali Narrator, napove drugače."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ordningen sparas i filen, men varje skärmläsare, till exempel VoiceOver, NVDA, JAWS eller Narrator, kan läsa upp den på sitt eget sätt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ลำดับถูกบันทึกไว้ในไฟล์ แต่โปรแกรมอ่านหน้าจอแต่ละโปรแกรม เช่น VoiceOver, NVDA, JAWS หรือ Narrator อาจอ่านออกเสียงต่างกัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sıra dosyada kayıtlıdır, ancak VoiceOver, NVDA, JAWS veya Narrator gibi her ekran okuyucu onu farklı şekilde seslendirebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Порядок збережено у файлі, але кожна програма читання з екрана, наприклад VoiceOver, NVDA, JAWS або Narrator, може озвучувати його по-своєму."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thứ tự được lưu trong tệp, nhưng mỗi trình đọc màn hình, như VoiceOver, NVDA, JAWS hoặc Narrator, có thể đọc theo cách khác nhau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "顺序保存在文件中，但 VoiceOver、NVDA、JAWS 或 Narrator 等屏幕阅读器的播报方式可能各不相同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "順序儲存在檔案中，但 VoiceOver、NVDA、JAWS 或 Narrator 等螢幕閱讀器的播報方式可能各不相同。"
+          }
+        }
+      }
+    },
+    "Lists slides in English that need more than %lld years of schooling to read. This is an estimate. Wording is never changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسرد الشرائح المكتوبة بالإنجليزية التي تتطلب قراءتها أكثر من %lld من سنوات الدراسة. هذا تقدير. لا تُغيَّر الصياغة أبدًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les diapositives en anglès que demanen més de %lld anys d’escolarització per llegir-les. És una estimació. La redacció no es canvia mai."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše snímky v angličtině, jejichž čtení vyžaduje více let školní docházky než %lld. Jde o odhad. Znění se nikdy nemění."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’n rhestru sleidiau Saesneg y mae angen mwy na %lld blynedd o addysg i’w darllen. Amcangyfrif yw hwn. Ni chaiff y geiriad ei newid byth."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser dias på engelsk, der kræver mere end %lld års skolegang at læse. Det er et skøn. Ordlyden ændres aldrig."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet englische Folien auf, für die mehr als %lld Schuljahre nötig sind. Das ist eine Schätzung. Der Wortlaut wird nie geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει διαφάνειες στα αγγλικά που απαιτούν πάνω από %lld έτη εκπαίδευσης για να διαβαστούν. Πρόκειται για εκτίμηση. Η διατύπωση δεν αλλάζει ποτέ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muestra las diapositivas en inglés que requieren más de %lld años de escolarización para leerlas. Es una estimación. La redacción nunca se cambia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee englanninkieliset diat, joiden lukeminen vaatii yli %lld vuoden koulunkäynnin. Tämä on arvio. Sanamuotoa ei koskaan muuteta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les diapositives en anglais dont la lecture demande plus de %lld années de scolarité. C’est une estimation. Le texte n’est jamais modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג שקופיות באנגלית שקריאתן דורשת יותר מ־%lld שנות לימוד. זוהי הערכה. הניסוח לעולם לא משתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अंग्रेज़ी की वे स्लाइड दिखाता है जिन्हें पढ़ने के लिए %lld से अधिक वर्षों की स्कूली शिक्षा चाहिए। यह एक अनुमान है। शब्द कभी नहीं बदले जाते।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi slajdove na engleskom za čije je čitanje potrebno više godina školovanja od %lld. To je procjena. Tekst se nikad ne mijenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja azokat az angol nyelvű diákat, amelyek elolvasásához %lld évnél több iskola kell. Ez becslés. A szöveg soha nem változik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan slide berbahasa Inggris yang memerlukan lebih dari %lld tahun sekolah untuk dibaca. Ini perkiraan. Kata-kata tidak pernah diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le slide in inglese che richiedono più di %lld anni di scuola per essere lette. È una stima. Il testo non viene mai modificato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読むのに %lld 年を超える学校教育が必要な英語のスライドを一覧にします。これは推定です。文言は変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽는 데 %lld년이 넘는 학교 교육이 필요한 영어 슬라이드를 나열합니다. 추정치입니다. 문구는 절대 바꾸지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan slaid bahasa Inggeris yang memerlukan lebih daripada %lld tahun persekolahan untuk dibaca. Ini ialah anggaran. Perkataan tidak sekali-kali diubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser lysbilder på engelsk som krever mer enn %lld års skolegang å lese. Dette er et anslag. Ordlyden endres aldri."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont Engelstalige dia’s waarvoor meer dan %lld jaar onderwijs nodig is om ze te lezen. Dit is een schatting. De tekst wordt nooit gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia slajdy po angielsku, których przeczytanie wymaga więcej lat nauki szkolnej niż %lld. To szacunek. Treść nigdy nie jest zmieniana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os slides em inglês que exigem mais de %lld anos de escolaridade para serem lidos. É uma estimativa. O texto nunca é alterado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os diapositivos em inglês que exigem mais de %lld anos de escolaridade para serem lidos. É uma estimativa. O texto nunca é alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează diapozitivele în engleză care cer mai mulți ani de școală decât %lld pentru a fi citite. Este o estimare. Formularea nu se schimbă niciodată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет слайды на английском, для чтения которых нужно больше лет обучения в школе, чем %lld. Это оценка. Формулировки никогда не меняются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvádza snímky v angličtine, ktorých čítanie vyžaduje viac rokov školskej dochádzky než %lld. Je to odhad. Znenie sa nikdy nemení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede diapozitive v angleščini, za branje katerih je potrebnih več let šolanja kot %lld. To je ocena. Besedilo se nikoli ne spremeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bilder på engelska som kräver mer än %lld års skolgång att läsa. Det är en uppskattning. Ordalydelsen ändras aldrig."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการสไลด์ภาษาอังกฤษที่ต้องใช้การศึกษาในโรงเรียนมากกว่า %lld ปีจึงจะอ่านได้ นี่เป็นค่าประมาณ ไม่มีการเปลี่ยนถ้อยคำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Okunması için %lld yıldan fazla okul eğitimi gereken İngilizce slaytları listeler. Bu bir tahmindir. İfadeler hiçbir zaman değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує слайди англійською, для читання яких потрібно більше років навчання в школі, ніж %lld. Це оцінка. Формулювання ніколи не змінюються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các trang chiếu tiếng Anh cần hơn %lld năm học ở trường để đọc được. Đây là ước tính. Câu chữ không bao giờ bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出需要超过 %lld 年学校教育才能读懂的英文幻灯片。这是估算值。绝不更改措辞。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出需要超過 %lld 年學校教育才能讀懂的英文投影片。這是估算值。絕不更改用詞。"
+          }
+        }
+      }
+    },
+    "Nine years is the limit WCAG uses at level AAA. University teaching may need a higher limit, because subject terms raise the estimate." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسع سنوات هي الحد الذي تستخدمه WCAG في المستوى AAA. قد يحتاج التدريس الجامعي إلى حد أعلى، لأن مصطلحات التخصص ترفع التقدير."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nou anys és el límit que fan servir les WCAG al nivell AAA. La docència universitària pot necessitar un límit més alt, perquè els termes de la matèria fan pujar l’estimació."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Devět let je hranice, kterou WCAG používá na úrovni AAA. Vysokoškolská výuka může potřebovat vyšší hranici, protože odborné termíny odhad zvyšují."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naw mlynedd yw’r terfyn y mae WCAG yn ei ddefnyddio ar lefel AAA. Efallai y bydd angen terfyn uwch ar gyfer addysgu prifysgol, gan fod termau pwnc yn codi’r amcangyfrif."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni år er den grænse, WCAG bruger på niveau AAA. Universitetsundervisning kan have brug for en højere grænse, fordi fagudtryk hæver skønnet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neun Jahre sind die Grenze, die WCAG auf Stufe AAA verwendet. Für die Hochschullehre kann eine höhere Grenze nötig sein, weil Fachbegriffe die Schätzung erhöhen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα εννέα έτη είναι το όριο που χρησιμοποιούν οι WCAG στο επίπεδο AAA. Η πανεπιστημιακή διδασκαλία μπορεί να χρειάζεται υψηλότερο όριο, επειδή οι όροι του αντικειμένου ανεβάζουν την εκτίμηση."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueve años es el límite que usan las WCAG en el nivel AAA. La docencia universitaria puede necesitar un límite más alto, porque los términos de la materia elevan la estimación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yhdeksän vuotta on raja, jota WCAG käyttää tasolla AAA. Yliopisto-opetus voi tarvita korkeamman rajan, koska alan termit nostavat arviota."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neuf ans est la limite utilisée par les WCAG au niveau AAA. L’enseignement universitaire peut demander une limite plus élevée, car les termes de la discipline font monter l’estimation."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תשע שנים הן הגבול ש־WCAG משתמש בו ברמה AAA. הוראה באוניברסיטה עשויה להזדקק לגבול גבוה יותר, כי מונחים מקצועיים מעלים את ההערכה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नौ वर्ष वह सीमा है जिसका उपयोग WCAG स्तर AAA पर करता है। विश्वविद्यालय के शिक्षण के लिए ऊँची सीमा की ज़रूरत हो सकती है, क्योंकि विषय के शब्द अनुमान को बढ़ाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Devet godina granica je koju WCAG koristi na razini AAA. Sveučilišna nastava može trebati višu granicu jer stručni pojmovi povećavaju procjenu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A WCAG az AAA szinten kilenc évet használ határként. Az egyetemi oktatáshoz magasabb határ kellhet, mert a szakkifejezések növelik a becslést."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sembilan tahun adalah batas yang digunakan WCAG pada level AAA. Pengajaran di universitas mungkin memerlukan batas lebih tinggi, karena istilah bidang studi menaikkan perkiraan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nove anni è il limite usato dalle WCAG al livello AAA. La didattica universitaria può richiedere un limite più alto, perché i termini della materia fanno salire la stima."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "9 年は、WCAG がレベル AAA で使う上限です。専門用語によって推定値が上がるため、大学の授業ではより高い上限が必要な場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "9년은 WCAG가 AAA 수준에서 사용하는 한도입니다. 전공 용어가 추정치를 높이므로 대학 강의에는 더 높은 한도가 필요할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sembilan tahun ialah had yang digunakan oleh WCAG pada tahap AAA. Pengajaran universiti mungkin memerlukan had yang lebih tinggi, kerana istilah subjek menaikkan anggaran."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni år er grensen WCAG bruker på nivå AAA. Universitetsundervisning kan trenge en høyere grense, fordi fagord øker anslaget."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Negen jaar is de grens die WCAG op niveau AAA gebruikt. Voor universitair onderwijs kan een hogere grens nodig zijn, omdat vaktermen de schatting verhogen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dziewięć lat to limit, którego WCAG używa na poziomie AAA. Nauczanie uniwersyteckie może wymagać wyższego limitu, ponieważ terminy specjalistyczne podnoszą szacunek."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nove anos é o limite que as WCAG usam no nível AAA. O ensino universitário pode precisar de um limite maior, porque os termos da disciplina aumentam a estimativa."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nove anos é o limite que as WCAG usam no nível AAA. O ensino universitário pode precisar de um limite mais alto, porque os termos da disciplina aumentam a estimativa."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouă ani este limita folosită de WCAG la nivelul AAA. Predarea universitară poate avea nevoie de o limită mai mare, deoarece termenii de specialitate cresc estimarea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Девять лет — предел, который WCAG использует на уровне AAA. Для преподавания в университете может понадобиться более высокий предел, потому что термины предмета повышают оценку."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deväť rokov je hranica, ktorú WCAG používa na úrovni AAA. Vysokoškolská výučba môže potrebovať vyššiu hranicu, pretože odborné termíny odhad zvyšujú."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Devet let je meja, ki jo WCAG uporablja na ravni AAA. Univerzitetno poučevanje morda potrebuje višjo mejo, ker strokovni izrazi zvišajo oceno."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nio år är gränsen som WCAG använder på nivå AAA. Universitetsundervisning kan behöva en högre gräns, eftersom facktermer höjer uppskattningen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เก้าปีคือเกณฑ์ที่ WCAG ใช้ในระดับ AAA การสอนในมหาวิทยาลัยอาจต้องใช้เกณฑ์ที่สูงกว่า เพราะคำศัพท์เฉพาะวิชาทำให้ค่าประมาณสูงขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dokuz yıl, WCAG’nin AAA düzeyinde kullandığı sınırdır. Konu terimleri tahmini yükselttiği için üniversite öğretimi daha yüksek bir sınır gerektirebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дев’ять років — це межа, яку WCAG використовує на рівні AAA. Для викладання в університеті може знадобитися вища межа, бо терміни предмета підвищують оцінку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chín năm là giới hạn WCAG dùng ở cấp AAA. Giảng dạy đại học có thể cần giới hạn cao hơn, vì thuật ngữ chuyên ngành làm tăng ước tính."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "九年是 WCAG 在 AAA 级使用的上限。大学教学可能需要更高的上限，因为学科术语会提高估算值。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "九年是 WCAG 在 AAA 級使用的上限。大學教學可能需要更高的上限，因為學科術語會提高估算值。"
+          }
+        }
+      }
+    },
+    "Reading level limit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حد مستوى القراءة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Límit del nivell de lectura"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limit úrovně čtení"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terfyn lefel darllen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grænse for læseniveau"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grenze für das Leseniveau"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όριο επιπέδου ανάγνωσης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Límite del nivel de lectura"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lukutason raja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite du niveau de lecture"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מגבלת רמת קריאה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पठन स्तर की सीमा"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Granica razine čitanja"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olvasási szint határa"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Batas tingkat keterbacaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite del livello di lettura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読みやすさレベルの上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "읽기 수준 한도"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Had tahap bacaan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grense for lesenivå"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grens voor leesniveau"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limit poziomu czytania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite do nível de leitura"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limite do nível de leitura"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limita nivelului de citire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предел уровня чтения"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limit úrovne čítania"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meja ravni branja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gräns för läsnivå"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เกณฑ์ระดับการอ่าน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Okuma düzeyi sınırı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Межа рівня читання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giới hạn mức độ đọc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "阅读水平上限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "閱讀程度上限"
+          }
+        }
+      }
+    },
+    "%lld years of schooling" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سنوات الدراسة: %lld"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld anys d’escolarització"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld let školní docházky"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld blynedd o addysg"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld års skolegang"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld Schuljahre"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld έτη εκπαίδευσης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld años de escolarización"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld kouluvuotta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld années de scolarité"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld שנות לימוד"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld वर्ष की स्कूली शिक्षा"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld godina školovanja"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld iskolaév"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld tahun sekolah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld anni di scuola"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校教育 %lld 年"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "학교 교육 %lld년"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld tahun persekolahan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld års skolegang"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld jaar onderwijs"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld lat nauki szkolnej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld anos de escolaridade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld anos de escolaridade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ani de școală"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld лет обучения в школе"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld rokov školskej dochádzky"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld let šolanja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld års skolgång"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "การศึกษาในโรงเรียน %lld ปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld yıl okul eğitimi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld років навчання в школі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld năm học ở trường"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 年学校教育"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 年學校教育"
+          }
+        }
+      }
+    },
+    "IELTS %@ (CEFR %@), about %@ years" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@)، نحو %@ من السنوات"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), uns %@ anys"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), přibližně %@ roku"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), tua %@ blynedd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), ca. %@ år"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), etwa %@ Jahre"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), περίπου %@ έτη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), unos %@ años"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), noin %@ vuotta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), environ %@ ans"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), כ־%@ שנים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), लगभग %@ वर्ष"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), oko %@ godina"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), körülbelül %@ év"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), sekitar %@ tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), circa %@ anni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@（CEFR %@）、約 %@ 年"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@(CEFR %@), 약 %@년"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), kira-kira %@ tahun"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), ca. %@ år"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), ongeveer %@ jaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), około %@ roku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), cerca de %@ anos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), cerca de %@ anos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), circa %@ ani"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), около %@ года"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), približne %@ roka"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), približno %@ leta"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), cirka %@ år"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@) ประมาณ %@ ปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), yaklaşık %@ yıl"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), приблизно %@ року"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ (CEFR %@), khoảng %@ năm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@（CEFR %@），约 %@ 年"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@（CEFR %@），約 %@ 年"
+          }
+        }
+      }
+    },
+    "Lists slides in English that are harder to read than the average exam text for IELTS %@. This is an estimate. Wording is never changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسرد الشرائح المكتوبة بالإنجليزية التي تكون قراءتها أصعب من متوسط نصوص الامتحانات لمستوى IELTS %@. هذا تقدير. لا تُغيَّر الصياغة أبدًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les diapositives en anglès més difícils de llegir que el text d’examen mitjà per a IELTS %@. És una estimació. La redacció no es canvia mai."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše snímky v angličtině, které se čtou hůře než průměrný zkouškový text pro IELTS %@. Jde o odhad. Znění se nikdy nemění."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae’n rhestru sleidiau Saesneg sy’n anoddach eu darllen na’r testun arholiad cyfartalog ar gyfer IELTS %@. Amcangyfrif yw hwn. Ni chaiff y geiriad ei newid byth."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser dias på engelsk, der er sværere at læse end den gennemsnitlige eksamenstekst for IELTS %@. Det er et skøn. Ordlyden ændres aldrig."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet englische Folien auf, die schwerer zu lesen sind als der durchschnittliche Prüfungstext für IELTS %@. Das ist eine Schätzung. Der Wortlaut wird nie geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει διαφάνειες στα αγγλικά που διαβάζονται δυσκολότερα από το μέσο κείμενο εξετάσεων για IELTS %@. Πρόκειται για εκτίμηση. Η διατύπωση δεν αλλάζει ποτέ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muestra las diapositivas en inglés más difíciles de leer que el texto de examen medio para IELTS %@. Es una estimación. La redacción nunca se cambia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee englanninkieliset diat, joita on vaikeampi lukea kuin keskimääräistä koetekstiä tasolla IELTS %@. Tämä on arvio. Sanamuotoa ei koskaan muuteta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste les diapositives en anglais plus difficiles à lire que le texte d’examen moyen pour IELTS %@. C’est une estimation. Le texte n’est jamais modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג שקופיות באנגלית שקשה יותר לקרוא מטקסט הבחינה הממוצע עבור IELTS %@. זוהי הערכה. הניסוח לעולם לא משתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अंग्रेज़ी की वे स्लाइड दिखाता है जिन्हें पढ़ना IELTS %@ के औसत परीक्षा पाठ से कठिन है। यह एक अनुमान है। शब्द कभी नहीं बदले जाते।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi slajdove na engleskom koji su teži za čitanje od prosječnog ispitnog teksta za IELTS %@. To je procjena. Tekst se nikad ne mijenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja azokat az angol nyelvű diákat, amelyek nehezebben olvashatók, mint az IELTS %@ szinthez tartozó átlagos vizsgaszöveg. Ez becslés. A szöveg soha nem változik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan slide berbahasa Inggris yang lebih sulit dibaca daripada rata-rata teks ujian untuk IELTS %@. Ini perkiraan. Kata-kata tidak pernah diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le slide in inglese più difficili da leggere del testo d’esame medio per IELTS %@. È una stima. Il testo non viene mai modificato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ に相当する試験の平均的な文章より読みにくい英語のスライドを一覧にします。これは推定です。文言は変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@에 해당하는 평균적인 시험 지문보다 읽기 어려운 영어 슬라이드를 나열합니다. 추정치입니다. 문구는 절대 바꾸지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan slaid bahasa Inggeris yang lebih sukar dibaca daripada purata teks peperiksaan untuk IELTS %@. Ini ialah anggaran. Perkataan tidak sekali-kali diubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser lysbilder på engelsk som er vanskeligere å lese enn den gjennomsnittlige eksamensteksten for IELTS %@. Dette er et anslag. Ordlyden endres aldri."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont Engelstalige dia’s die moeilijker te lezen zijn dan de gemiddelde examentekst voor IELTS %@. Dit is een schatting. De tekst wordt nooit gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia slajdy po angielsku, które czyta się trudniej niż przeciętny tekst egzaminacyjny dla IELTS %@. To szacunek. Treść nigdy nie jest zmieniana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os slides em inglês mais difíceis de ler do que o texto médio de exame para IELTS %@. É uma estimativa. O texto nunca é alterado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os diapositivos em inglês mais difíceis de ler do que o texto médio de exame para IELTS %@. É uma estimativa. O texto nunca é alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează diapozitivele în engleză mai greu de citit decât textul mediu de examen pentru IELTS %@. Este o estimare. Formularea nu se schimbă niciodată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет слайды на английском, которые читать труднее, чем средний экзаменационный текст для IELTS %@. Это оценка. Формулировки никогда не меняются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvádza snímky v angličtine, ktoré sa čítajú ťažšie než priemerný skúškový text pre IELTS %@. Je to odhad. Znenie sa nikdy nemení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede diapozitive v angleščini, ki so težji za branje od povprečnega izpitnega besedila za IELTS %@. To je ocena. Besedilo se nikoli ne spremeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar bilder på engelska som är svårare att läsa än den genomsnittliga provtexten för IELTS %@. Det är en uppskattning. Ordalydelsen ändras aldrig."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการสไลด์ภาษาอังกฤษที่อ่านยากกว่าข้อความสอบโดยเฉลี่ยสำหรับ IELTS %@ นี่เป็นค่าประมาณ ไม่มีการเปลี่ยนถ้อยคำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS %@ için ortalama sınav metninden daha zor okunan İngilizce slaytları listeler. Bu bir tahmindir. İfadeler hiçbir zaman değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує слайди англійською, які читати важче, ніж середній екзаменаційний текст для IELTS %@. Це оцінка. Формулювання ніколи не змінюються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các trang chiếu tiếng Anh khó đọc hơn văn bản thi trung bình dành cho IELTS %@. Đây là ước tính. Câu chữ không bao giờ bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出比 IELTS %@ 对应的平均考试文章更难读的英文幻灯片。这是估算值。绝不更改措辞。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出比 IELTS %@ 對應的平均考試文章更難讀的英文投影片。這是估算值。絕不更改用詞。"
+          }
+        }
+      }
+    },
+    "IELTS scores people, not texts, and we found no published way to give a text an IELTS band. These limits are the average for Cambridge English exam texts at the matching CEFR level, so treat them as a rough guide." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يقيس IELTS مستوى الأشخاص لا النصوص، ولم نجد طريقة منشورة لمنح نص درجة IELTS. هذه الحدود هي متوسط نصوص امتحانات Cambridge English في مستوى CEFR المقابل، لذا اعتبرها دليلًا تقريبيًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’IELTS puntua persones, no textos, i no hem trobat cap manera publicada d’assignar una banda IELTS a un text. Aquests límits són la mitjana dels textos d’examen de Cambridge English al nivell CEFR corresponent; preneu-los com una guia aproximada."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS hodnotí lidi, ne texty, a nenašli jsme žádný publikovaný způsob, jak textu přiřadit pásmo IELTS. Tyto limity jsou průměrem zkouškových textů Cambridge English na odpovídající úrovni CEFR, berte je proto jen jako hrubé vodítko."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae IELTS yn sgorio pobl, nid testunau, ac ni ddaethom o hyd i ffordd gyhoeddedig o roi band IELTS i destun. Cyfartaledd testunau arholiad Cambridge English ar y lefel CEFR gyfatebol yw’r terfynau hyn, felly canllaw bras ydynt."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS bedømmer mennesker, ikke tekster, og vi fandt ingen offentliggjort metode til at give en tekst et IELTS-niveau. Grænserne er gennemsnittet for eksamenstekster fra Cambridge English på det tilsvarende CEFR-niveau, så brug dem kun som en grov rettesnor."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS bewertet Menschen, nicht Texte, und wir haben kein veröffentlichtes Verfahren gefunden, das einem Text einen IELTS-Wert zuordnet. Diese Grenzen sind der Durchschnitt der Prüfungstexte von Cambridge English auf der entsprechenden CEFR-Stufe und daher nur ein grober Anhaltspunkt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το IELTS βαθμολογεί ανθρώπους, όχι κείμενα, και δεν βρήκαμε δημοσιευμένο τρόπο να δοθεί βαθμός IELTS σε κείμενο. Τα όρια αυτά είναι ο μέσος όρος των κειμένων εξετάσεων Cambridge English στο αντίστοιχο επίπεδο CEFR, γι’ αυτό θεωρήστε τα πρόχειρο οδηγό."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS puntúa a personas, no textos, y no encontramos ningún método publicado para asignar una banda IELTS a un texto. Estos límites son la media de los textos de examen de Cambridge English en el nivel CEFR correspondiente, así que tómalos como una guía aproximada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS arvioi ihmisiä, ei tekstejä, emmekä löytäneet julkaistua tapaa antaa tekstille IELTS-tasoa. Rajat ovat Cambridge English -kokeiden tekstien keskiarvoja vastaavalla CEFR-tasolla, joten pidä niitä vain karkeana ohjeena."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’IELTS note des personnes, pas des textes, et nous n’avons trouvé aucune méthode publiée pour attribuer un niveau IELTS à un texte. Ces limites sont la moyenne des textes d’examen de Cambridge English au niveau CEFR correspondant : considérez-les comme un repère approximatif."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS מדרג אנשים, לא טקסטים, ולא מצאנו דרך שפורסמה לתת לטקסט ציון IELTS. המגבלות האלה הן הממוצע של טקסטי הבחינות של Cambridge English ברמת CEFR המתאימה, ולכן יש לראות בהן קו מנחה גס בלבד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS लोगों को अंक देता है, पाठों को नहीं, और हमें किसी पाठ को IELTS बैंड देने का कोई प्रकाशित तरीका नहीं मिला। ये सीमाएँ संबंधित CEFR स्तर पर Cambridge English परीक्षा पाठों का औसत हैं, इसलिए इन्हें मोटे तौर पर मार्गदर्शक मानें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS ocjenjuje ljude, a ne tekstove, i nismo našli objavljen način da se tekstu dodijeli IELTS razina. Ove su granice prosjek ispitnih tekstova Cambridge English na odgovarajućoj razini CEFR, pa ih smatrajte samo okvirnim vodičem."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az IELTS embereket értékel, nem szövegeket, és nem találtunk közzétett módszert arra, hogy egy szöveg IELTS-sávot kapjon. Ezek a határok a Cambridge English vizsgaszövegek átlagai a megfelelő CEFR-szinten, ezért csak hozzávetőleges útmutatónak tekintsd őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS menilai orang, bukan teks, dan kami tidak menemukan cara yang dipublikasikan untuk memberi teks skor IELTS. Batas ini adalah rata-rata teks ujian Cambridge English pada level CEFR yang sesuai, jadi anggaplah sebagai panduan kasar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS valuta le persone, non i testi, e non abbiamo trovato un metodo pubblicato per assegnare una banda IELTS a un testo. Questi limiti sono la media dei testi d’esame Cambridge English al livello CEFR corrispondente: considerali una guida approssimativa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS は人の英語力を測るもので、文章を測るものではありません。文章に IELTS のバンドを付ける公表された方法は見つかりませんでした。これらの上限は、対応する CEFR レベルの Cambridge English 試験の文章の平均値なので、大まかな目安としてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS는 글이 아니라 사람을 평가하며, 글에 IELTS 점수를 매기는 공표된 방법은 찾지 못했습니다. 이 한도는 해당 CEFR 수준의 Cambridge English 시험 지문 평균이므로 대략적인 참고로만 사용하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS menilai orang, bukan teks, dan kami tidak menemui cara yang diterbitkan untuk memberi teks skor IELTS. Had ini ialah purata teks peperiksaan Cambridge English pada tahap CEFR yang sepadan, jadi anggaplah sebagai panduan kasar."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS vurderer mennesker, ikke tekster, og vi fant ingen publisert måte å gi en tekst et IELTS-nivå på. Grensene er gjennomsnittet for eksamenstekster fra Cambridge English på tilsvarende CEFR-nivå, så bruk dem bare som en grov rettesnor."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS beoordeelt mensen, geen teksten, en we vonden geen gepubliceerde manier om een tekst een IELTS-score te geven. Deze grenzen zijn het gemiddelde van examenteksten van Cambridge English op het bijbehorende CEFR-niveau. Zie ze als een grove richtlijn."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS ocenia ludzi, a nie teksty, i nie znaleźliśmy opublikowanego sposobu przypisania tekstowi wyniku IELTS. Te limity to średnia tekstów egzaminacyjnych Cambridge English na odpowiednim poziomie CEFR, więc traktuj je jako przybliżoną wskazówkę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O IELTS avalia pessoas, não textos, e não encontramos nenhuma forma publicada de atribuir uma nota IELTS a um texto. Esses limites são a média dos textos de exames Cambridge English no nível CEFR correspondente, então considere-os um guia aproximado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O IELTS avalia pessoas, não textos, e não encontrámos nenhuma forma publicada de atribuir uma classificação IELTS a um texto. Estes limites são a média dos textos de exames Cambridge English no nível CEFR correspondente, por isso considere-os um guia aproximado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS evaluează oameni, nu texte, și nu am găsit nicio metodă publicată de a atribui unui text un scor IELTS. Aceste limite sunt media textelor de examen Cambridge English la nivelul CEFR corespunzător, deci tratează-le ca pe un reper aproximativ."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS оценивает людей, а не тексты, и мы не нашли опубликованного способа присвоить тексту балл IELTS. Эти пределы — среднее для экзаменационных текстов Cambridge English на соответствующем уровне CEFR, поэтому считайте их приблизительным ориентиром."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS hodnotí ľudí, nie texty, a nenašli sme žiadny publikovaný spôsob, ako textu priradiť pásmo IELTS. Tieto limity sú priemerom skúškových textov Cambridge English na zodpovedajúcej úrovni CEFR, preto ich berte len ako hrubé vodidlo."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS ocenjuje ljudi, ne besedil, in nismo našli objavljenega načina, kako besedilu dodeliti oceno IELTS. Te meje so povprečje izpitnih besedil Cambridge English na ustrezni ravni CEFR, zato naj bodo le grobo vodilo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS bedömer människor, inte texter, och vi hittade inget publicerat sätt att ge en text en IELTS-nivå. Gränserna är genomsnittet för provtexter från Cambridge English på motsvarande CEFR-nivå, så se dem som en grov vägledning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS ให้คะแนนคน ไม่ใช่ข้อความ และเราไม่พบวิธีที่เผยแพร่สำหรับให้คะแนน IELTS แก่ข้อความ เกณฑ์เหล่านี้คือค่าเฉลี่ยของข้อความสอบ Cambridge English ในระดับ CEFR ที่ตรงกัน จึงควรใช้เป็นแนวทางคร่าว ๆ เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS metinleri değil insanları puanlar ve bir metne IELTS puanı vermenin yayımlanmış bir yolunu bulamadık. Bu sınırlar, karşılık gelen CEFR düzeyindeki Cambridge English sınav metinlerinin ortalamasıdır; bu nedenle yalnızca kaba bir kılavuz sayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS оцінює людей, а не тексти, і ми не знайшли опублікованого способу надати тексту бал IELTS. Ці межі — середнє для екзаменаційних текстів Cambridge English на відповідному рівні CEFR, тому вважайте їх приблизним орієнтиром."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS chấm điểm người, không chấm văn bản, và chúng tôi không tìm thấy cách nào đã công bố để cho một văn bản điểm IELTS. Các giới hạn này là mức trung bình của văn bản thi Cambridge English ở cấp CEFR tương ứng, nên chỉ xem là hướng dẫn sơ bộ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS 评估的是人，不是文章，我们没有找到已发表的方法来给文章评定 IELTS 分数。这些上限是对应 CEFR 级别的 Cambridge English 考试文章的平均值，因此请仅作粗略参考。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IELTS 評估的是人，不是文章，我們沒有找到已發表的方法來為文章評定 IELTS 分數。這些上限是對應 CEFR 級別的 Cambridge English 考試文章的平均值，因此請僅作粗略參考。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

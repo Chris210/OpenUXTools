@@ -92,6 +92,9 @@ struct EngineSettings: Codable, Equatable {
     /// The background colour every slide gets (`SlideBackground` raw value); "default" keeps the deck's own.
     var backgroundColour: String
     var wcagLevel = WCAGLevel.aa
+    /// How hard a slide may be before Reading level lists it, at A and AA: years of schooling, or an `IELTSLimit` id. AAA always uses nine years.
+    var readingLimit = "9"
+    static let readingYears = 9...18
 
     init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20, backgroundColour: String = SlideBackground.deckDefault.rawValue) {
         self.font = font
@@ -113,6 +116,7 @@ struct EngineSettings: Codable, Equatable {
         busySlideObjects = try c.decodeIfPresent(Int.self, forKey: .busySlideObjects) ?? d.busySlideObjects
         longSentenceWords = try c.decodeIfPresent(Int.self, forKey: .longSentenceWords) ?? d.longSentenceWords
         backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
+        readingLimit = try c.decodeIfPresent(String.self, forKey: .readingLimit) ?? d.readingLimit
         // A level this version does not know must not lose the other settings.
         wcagLevel = (try? c.decodeIfPresent(WCAGLevel.self, forKey: .wcagLevel)) ?? d.wcagLevel
     }
@@ -125,10 +129,27 @@ struct EngineSettings: Codable, Equatable {
         value.busySlideWords = min(max(busySlideWords, 20), 150)
         value.busySlideObjects = min(max(busySlideObjects, 3), 20)
         value.longSentenceWords = min(max(longSentenceWords, 12), 40)
+        if let years = Int(readingLimit) {
+            value.readingLimit = String(min(max(years, Self.readingYears.lowerBound), Self.readingYears.upperBound))
+        } else if !IELTSLimit.ids.contains(readingLimit) {
+            value.readingLimit = Self.defaults.readingLimit
+        }
         return value
     }
 
     static let defaults = EngineSettings(font: "Atkinson Hyperlegible Next", minimumPointSize: 24, busySlideWords: 40, busySlideObjects: 6, longSentenceWords: 20)
+}
+
+/// An IELTS band offered as a reading level limit. The engine's IELTS_LIMITS
+/// says where the years come from and why they are only a rough guide.
+struct IELTSLimit: Codable, Hashable, Identifiable {
+    let id: String
+    let bands: String
+    let cefr: String
+    let years: Double
+
+    /// For checking a profile file, which can hold anything.
+    static let ids: Set<String> = ["ielts-b1", "ielts-b2", "ielts-c1", "ielts-c2"]
 }
 
 struct Catalogue: Decodable {
@@ -147,11 +168,12 @@ struct Catalogue: Decodable {
     /// FONT_CHOICES. Text already in one of them is left as it is, so the
     /// menus and that rule always use the same list.
     let fonts: [String]?
+    let ieltsLimits: [IELTSLimit]
 
     /// Changes controlled only from Settings, not switched on Choose fixes.
     static let settingsOnly: Set<String> = ["background-colour"]
 
-    private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts }
+    private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts, ieltsLimits }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -160,6 +182,7 @@ struct Catalogue: Decodable {
         sources = try c.decode([Source].self, forKey: .sources)
         settings = try c.decode(EngineSettings.self, forKey: .settings)
         fonts = try c.decodeIfPresent([String].self, forKey: .fonts)
+        ieltsLimits = try c.decodeIfPresent([IELTSLimit].self, forKey: .ieltsLimits) ?? []
     }
 
     func checks(at level: WCAGLevel) -> [CheckDefinition] {
