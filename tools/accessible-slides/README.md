@@ -46,7 +46,7 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time.
 
-- **Automatic:** add a deck and the app makes every change it can. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Check Suggestions…**, or **Add Alt Text…** when some images have none) or **Save Without Checking…**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Automatic:** choose a [preset](#presets), add a deck, and the app makes that preset's changes. Before saving, one screen shows the alt text and slide titles it wrote: check them now (**Check Suggestions…**, or **Add Alt Text…** when some images have none) or **Save Without Checking…**. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
 - **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export.
 
 Alt text and slide titles written by the app are marked **Needs your review** in the app and in the report until a person checks them. The saved presentation is different: if you save without checking, they are written into it as they are, with nothing to mark them. To leave them as comments on their slides instead, change Settings › Automatic.
@@ -133,7 +133,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
 | Focus and orientation | Speaker notes | Lists slides with no speaker notes, once for the whole deck. Good practice, not a WCAG criterion. The first slide, other title slides and slides EverySlide added are skipped, and notes are never written for you | |
 
-Automatic mode makes every change except calmer colours, the overview slide, speaker notes and, at A and AA, reading level. Calmer colours changes how the deck looks and the overview slide adds a slide, so both are only made in Review Each Change. Speaker notes are left to Review Each Change because many decks have none, and reading level because subject terms alone can raise it. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
+Automatic makes the changes in the chosen [preset](#presets). The first one, Recommended, leaves out calmer colours, the overview slide, speaker notes and, at A and AA, reading level. Calmer colours changes how the deck looks and the overview slide adds a slide, so both wait for a choice. Speaker notes are left out because many decks have none, and reading level because subject terms alone can raise it. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
 
 Where the tags come from: dyslexic tags follow the British Dyslexia Association style guide; autistic tags follow the Home Office posters on designing for autistic users (simple colours, plain English, simple sentences, simple and consistent layouts; avoid bright contrasting colours, figures of speech and idioms, and cluttered layouts); the motion and sound tags also rest on the sensory reactivity described in DSM-5; ADHD tags follow the W3C COGA patterns on helping users focus and orient (limit interruptions, avoid too much content, a summary of long content, consistent design). Matching a change to a group is this tool’s judgement from those sources, not a published classification.
 
@@ -169,13 +169,69 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 **Review issues** opens with one plain sentence: whether accessibility issues were found, and how many of its slides have issues. A short table shows how serious each kind of issue is (accessibility failures, items to check, suggestions; the only use of colour). Each issue in the list says who fixes it.
 
+### Presets
+
+A preset is one choice that decides which changes are made. Automatic in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
+
+A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The app and the page say so beside the menu, and every switch can still be changed.
+
+Every preset makes every accessibility (WCAG) change, except **Panels behind text** at level AAA, which stays off because it may change brand colours. This table shows the neurodivergent-friendly changes. School and University versions of a preset make the same changes and differ only in the limits below.
+
+| Change | Recommended | Accessibility only | Dyslexia | Autism | ADHD | Low vision | International students |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Dyslexia-friendly font | Yes | – | Yes | – | – | Yes | – |
+| Larger text | Yes | – | Yes | – | – | Yes | – |
+| Line spacing 1.5 | Yes | – | Yes | – | – | Yes | – |
+| Left-aligned text | Yes | – | Yes | – | – | Yes | – |
+| Bold for emphasis | Yes | – | Yes | – | – | Yes | – |
+| No continuous capitals | Yes | – | Yes | – | – | Yes | – |
+| Soft background | Yes | – | Yes | – | – | – | – |
+| Plain backgrounds behind text | Yes | – | Yes | Yes | – | Yes | – |
+| Reduce motion | Yes | – | – | Yes | Yes | – | – |
+| Busy slides | Yes | – | Yes | Yes | Yes | – | – |
+| Slide numbers | Yes | – | – | – | Yes | – | – |
+| Plain fills instead of patterns | Yes | – | – | Yes | – | Yes | – |
+| Calmer colours | – | – | – | Yes | – | – | – |
+| No sound effects | Yes | – | – | Yes | Yes | – | – |
+| Long sentences | Yes | – | Yes | Yes | Yes | – | Yes |
+| Reading level | – | – | Yes | Yes | Yes | – | Yes |
+| Figures of speech | Yes | – | – | Yes | – | – | Yes |
+| Consistent layout | Yes | – | Yes | Yes | – | – | – |
+| Overview slide | – | – | – | – | Yes | – | – |
+| Paragraphs as bullet points | Yes | – | Yes | Yes | Yes | – | Yes |
+| Reward symbols | Yes | – | Yes | Yes | Yes | – | – |
+| Leftover text | Yes | – | Yes | Yes | Yes | Yes | Yes |
+| Speaker notes | – | – | – | – | – | – | – |
+
+This is what Automatic does. On the web, Recommended starts with the switches the page always started with: Busy slides and Slide numbers off, Reading level and Speaker notes on. The person sees and can change that list before anything is made.
+
+| Preset | Long sentences: lists more than | Reading level: lists more than | Smallest body text |
+| --- | --- | --- | --- |
+| Recommended, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
+| School (Dyslexia, Autism, ADHD) | 15 words | 9 years of schooling | Your setting |
+| University (Dyslexia, Autism, ADHD) | 25 words | 13 years of schooling | Your setting |
+| Low vision | Not listed | Not listed | 32 pt, or your setting if larger |
+| International students | 20 words | IELTS 5.5–6.5 | Your setting |
+
+At WCAG level AAA, the reading level limit is always nine years.
+
+**Where these come from**
+
+- **Dyslexia, Autism and ADHD** make the changes with that tag in the table [above](#neurodivergent-friendly-changes-23-plus-background-colour-in-settings), plus Leftover text, Long sentences and Reading level. A new change joins the right presets when it is given its tags.
+- **25 words** is the GOV.UK limit for a sentence (Vincent, 2014). **15 words** for schools is our choice.
+- **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
+- **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
+- **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
+
+**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Switches you change in Settings › Automatic are kept when you choose another preset, and the app says how many there are. On the web, choosing a preset sets every switch.
+
 ### Large slides
 
 A slide is shown at the size of the screen, whatever its own size, so 24 pt on a slide twice the standard height looks like 12 pt. PowerPoint's standard slide is 7.5 inches (19.05 cm) high. On taller landscape slides, the 24 pt minimum and the sizes that count as large text for contrast (18 pt, or 14 pt bold) are scaled up to match, and so are the slide numbers and slides the app adds. Scaling WCAG's sizes this way is our reading, not something WCAG states. Smaller slides and portrait pages keep the plain point sizes. A landscape poster is judged as if it were shown on a screen; turn Larger text off for one if you do not want its text enlarged.
 
 ## Shortcuts, Siri, Spotlight and Finder
 
-The **Make Slides Accessible** action applies every Automatic Mode fix to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Because no one checks the copy before it is saved, suggested alt text and slide titles are never written into the file: each is left as a comment on its slide, for you to check and add yourself. Label-only image guesses are left out.
+The **Make Slides Accessible** action applies the changes in your Automatic [preset](#presets) to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Because no one checks the copy before it is saved, suggested alt text and slide titles are never written into the file: each is left as a comment on its slide, for you to check and add yourself. Label-only image guesses are left out.
 
 Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
 
@@ -277,6 +333,9 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - Kincaid, J.P., Fishburne, R.P., Rogers, R.L. and Chissom, B.S. (1975) Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. Research Branch Report 8-75. Available at: [https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1055&context=istlibrary) (Accessed: 24 December 2026).
 - Taylor, L. and Weir, C.J. (2012) Automated approaches to establishing context validity in reading tests. 9th EALTA Conference, Innsbruck, 31 May–3 June. Available at: [https://researchportal.beds.ac.uk/p/en/research-outputs/automated-approaches-to-establishing-context-validity-in-reading--3](https://researchportal.beds.ac.uk/p/en/research-outputs/automated-approaches-to-establishing-context-validity-in-reading--3) (Accessed: 26 December 2026).
 - IDP IELTS (2026) IELTS and CEFR Levels: In-Depth Score Comparison. Available at: [https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels](https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels) (Accessed: 26 December 2026).
+- Vincent, S. (2014) ‘Sentence length: why 25 words is our limit’, Inside GOV.UK, 4 August. Available at: [https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/) (Accessed: 26 December 2026).
+- UK Association for Accessible Formats (2023) Creating clear print and large print documents. Available at: [https://www.ukaaf.org/wp-content/uploads/2024/12/G003-UKAAF-Creating-clear-print-and-large-print-documents-v4.pdf](https://www.ukaaf.org/wp-content/uploads/2024/12/G003-UKAAF-Creating-clear-print-and-large-print-documents-v4.pdf) (Accessed: 26 December 2026).
+- Littlemore, J., Chen, P.T., Koester, A. and Barnden, J. (2011) ‘Difficulties in metaphor comprehension faced by international students whose first language is not English’, Applied Linguistics, 32(4), pp. 408–429. Available at: [https://doi.org/10.1093/applin/amr009](https://doi.org/10.1093/applin/amr009) (Accessed: 26 December 2026).
 
 ## Sidebar
 
@@ -300,7 +359,7 @@ In Review Each Change, the Fix profile menu at the top of the Choose fixes step 
 
 ## Languages
 
-- **Interface:** the app follows the Mac's language automatically (System Settings › General › Language & Region), and switches when that changes. Regional variants use the nearest translation (for example, Canadian French uses French and Hong Kong Chinese uses Traditional Chinese); any language without a translation falls back to English (UK). Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Welsh, Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026), used because Apple publishes no figures on which languages Mac users choose, plus Traditional Chinese, and Welsh for use in Wales and UK universities. The interface is also translated into every other language macOS offers: Catalan, Croatian, Czech, Danish, Dutch, Finnish, Greek, Hebrew, Hindi, Hungarian, Italian, Korean, Malay, Norwegian (Bokmål), Polish, Portuguese (Portugal), Romanian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese. All translations are machine-written and marked “needs review” in the catalogue. Counts use the catalogue's plural forms (for example “1 item” and “2 items”), not separate sentences chosen in code, and percentages are formatted by macOS for each language (such as “45 %” in French and “%45” in Turkish). Each must be checked by a native speaker before release. Check names and descriptions come from the engine (`engine/src/catalogue.ts`); their translations are in `macos/AccessibleSlides/Checks.xcstrings`, with the English wording as the key, and `engine/test/check-translations.test.mjs` fails if the two do not match. What a check found on a slide (its detail line), the report and text written into the presentation are English for now. English has four variants: English (UK) is the source; English (US) shows US spelling (for example “color”, “License”); English (Canada) uses -ize endings; English (Australia) and English (India) use UK spelling. The engine’s check names and descriptions are written in UK English and are respelled for US and Canadian English when shown; saved files are not changed.
+- **Interface:** the app follows the Mac's language automatically (System Settings › General › Language & Region), and switches when that changes. Regional variants use the nearest translation (for example, Canadian French uses French and Hong Kong Chinese uses Traditional Chinese); any language without a translation falls back to English (UK). Text lives in `macos/AccessibleSlides/Localizable.xcstrings` (source language English, UK). The interface is also translated into Welsh, Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Japanese, Portuguese (Brazil), Russian and Spanish. These are the nine most-used languages online (the “Internet users by language” table in Wikipedia’s “Languages used on the internet” article, excluding English, read on 9 December 2026), used because Apple publishes no figures on which languages Mac users choose, plus Traditional Chinese, and Welsh for use in Wales and UK universities. The interface is also translated into every other language macOS offers: Catalan, Croatian, Czech, Danish, Dutch, Finnish, Greek, Hebrew, Hindi, Hungarian, Italian, Korean, Malay, Norwegian (Bokmål), Polish, Portuguese (Portugal), Romanian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese. All translations are machine-written and marked “needs review” in the catalogue. Counts use the catalogue's plural forms (for example “1 item” and “2 items”), not separate sentences chosen in code, and percentages are formatted by macOS for each language (such as “45 %” in French and “%45” in Turkish). Each must be checked by a native speaker before release. Check and preset names and descriptions come from the engine (`engine/src/catalogue.ts` and `presets.ts`); their translations are in `macos/AccessibleSlides/Checks.xcstrings`, with the English wording as the key, and `engine/test/check-translations.test.mjs` fails if the two do not match. What a check found on a slide (its detail line), the report and text written into the presentation are English for now. English has four variants: English (UK) is the source; English (US) shows US spelling (for example “color”, “License”); English (Canada) uses -ize endings; English (Australia) and English (India) use UK spelling. The engine’s check names and descriptions are written in UK English and are respelled for US and Canadian English when shown; saved files are not changed.
 - **Presentations:** there is no language setting. Exported files keep the languages of the original: English stays English, Traditional Chinese stays Traditional Chinese, and mixed-language decks stay mixed. Text the app adds itself (slide numbers and the review slide) is in English and marked as English (UK).
 
 ## Tests

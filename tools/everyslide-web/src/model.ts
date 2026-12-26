@@ -4,6 +4,8 @@
 
 import { checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
 import type { CheckDefinition, CheckId, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
+import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { AltTextDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 
@@ -23,7 +25,7 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   commentDate: 'used',
   pictureText: 'needs the Mac', // Apple's Vision reads the words
   languageHints: 'needs the Mac', // Apple's Natural Language guesses the language
-  settings: 'not offered',
+  settings: 'used', // the limits that come with a preset
   excluded: 'not offered', // undoing one slide's change needs a picture of the slide
   reviewed: 'not offered',
   suggestAsComments: 'not offered',
@@ -43,19 +45,37 @@ export interface Deck {
   size: number;
   file: Blob;
   result: AnalysisResult;
+  preset: Preset;
   enabled: Partial<Record<CheckId, boolean>>;
   altText: Record<string, AltTextDecision>;
   titles: Record<string, TitleDecision>;
   readingOrder: Record<string, string[]>;
 }
 
-export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult): Deck {
+/**
+ * Whether a preset makes a change. Recommended keeps each change as it starts
+ * in Choose Fixes, because the person sees and confirms the list here. In
+ * Automatic, nobody does, so it leaves out changes that need a decision.
+ */
+const isOn = (preset: Preset, check: CheckDefinition) => (preset.id === 'recommended' ? check.defaultOn : preset.on[LEVEL].includes(check.id));
+const switches = (preset: Preset): Deck['enabled'] => Object.fromEntries(CHECKS.map((c) => [c.id, isOn(preset, c)]));
+
+export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult, preset = PRESETS[0]!): Deck {
   return {
-    id, name, file, result, size: file.size,
-    enabled: Object.fromEntries(CHECKS.map((c) => [c.id, c.defaultOn])),
+    id, name, file, result, preset, size: file.size,
+    enabled: switches(preset),
     altText: {}, titles: {}, readingOrder: {},
   };
 }
+
+/** Sets every switch to the preset's, including any the person changed. */
+export function choosePreset(deck: Deck, preset: Preset): void {
+  deck.preset = preset;
+  deck.enabled = switches(preset);
+}
+
+/** How many switches the person changed after choosing the preset. */
+export const changedSwitches = (deck: Deck) => CHECKS.filter((c) => deck.enabled[c.id] !== isOn(deck.preset, c)).length;
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -63,6 +83,7 @@ export function runOptions(deck: Deck, now = new Date()): RunOptions {
   return {
     // Off, not left out, so the report lists these checks as not made.
     enabled: { ...deck.enabled, ...Object.fromEntries(NEEDS_MAC.map((id) => [id, false])) },
+    settings: deck.preset.settings,
     altText: deck.altText,
     titles: deck.titles,
     readingOrder: deck.readingOrder,

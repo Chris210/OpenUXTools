@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The Mac app shows the names and descriptions in catalogue.ts through
+// The Mac app shows the names and descriptions in catalogue.ts and presets.ts through
 // Checks.xcstrings, with the English wording as the key. A wording changed in
 // only one of the two would quietly show in English in every language, so
 // this checks that they match. Run with: npm test
@@ -11,7 +11,7 @@ import { loadEngine } from './harness.mjs';
 const app = new URL('../../macos/AccessibleSlides/', import.meta.url);
 const table = (name) => JSON.parse(readFileSync(new URL(`${name}.xcstrings`, app), 'utf8')).strings;
 const checks = table('Checks');
-const { levels, groups } = loadEngine().call('catalogue');
+const { levels, groups, presets } = loadEngine().call('catalogue');
 const definitions = Object.values(levels).flat();
 
 const shown = new Set([
@@ -21,11 +21,12 @@ const shown = new Set([
   ...groups.map((g) => g.name),
   // The app shows the notes of the neurodivergent-friendly groups only.
   ...groups.filter((g) => g.standard === 'neurodivergent' && g.note).map((g) => g.note),
+  ...presets.flatMap((p) => [p.need, p.audience, p.description, p.note]).filter(Boolean),
 ]);
 /** The languages of the interface, taken from a string every one of them has. */
 const languages = Object.keys(table('Localizable')['Choose fixes'].localizations).filter((l) => !l.startsWith('en'));
 
-test('every check name, description, group and adjustable limit is in Checks.xcstrings, and nothing else is', () => {
+test('every check name, description, group, adjustable limit and preset is in Checks.xcstrings, and nothing else is', () => {
   assert.deepEqual([...shown].filter((text) => !(text in checks)), []);
   assert.deepEqual(Object.keys(checks).filter((text) => !shown.has(text)), []);
 });

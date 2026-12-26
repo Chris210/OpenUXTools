@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
-import { CHECKS, helpForName, isMac, leftToCheck, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
+import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
+import { CHECKS, changedSwitches, choosePreset, helpForName, isMac, leftToCheck, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -43,4 +44,24 @@ test('an iPad is not taken for a Mac', () => {
   assert.ok(isMac({ platform: 'MacIntel', maxTouchPoints: 0 }));
   assert.ok(!isMac({ platform: 'MacIntel', maxTouchPoints: 5 }));
   assert.ok(!isMac({ platform: 'Win32', maxTouchPoints: 0 }));
+});
+
+test('the first preset leaves every switch as it starts, and sends no limits', () => {
+  const start = deck([]);
+  assert.equal(start.preset.id, 'recommended');
+  for (const check of CHECKS) assert.equal(start.enabled[check.id], check.defaultOn, check.id);
+  assert.deepEqual(runOptions(start).settings, {});
+});
+
+test('choosing a preset sets every switch and its limits, and counts later changes', () => {
+  const chosen = deck([]);
+  chosen.enabled['text-contrast'] = false;
+  choosePreset(chosen, PRESETS.find((p) => p.id === 'dyslexia-university')!);
+  assert.equal(chosen.enabled['text-contrast'], true);
+  assert.equal(chosen.enabled['larger-text'], true);
+  assert.equal(chosen.enabled['overview-slide'], false);
+  assert.equal(runOptions(chosen).settings!.longSentenceWords, 25);
+  assert.equal(changedSwitches(chosen), 0);
+  chosen.enabled['larger-text'] = false;
+  assert.equal(changedSwitches(chosen), 1);
 });

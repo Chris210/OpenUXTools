@@ -848,15 +848,17 @@ final class AppModel {
         if let previous = ProStep(rawValue: step.rawValue - 1) { go(to: previous) }
     }
 
-    /// True while Automatic mode is processing: every change is on, except
-    /// those the catalogue keeps out of Automatic mode (adding an overview
-    /// slide, softening brand colours), which need the person's choice.
+    /// True while Automatic mode is processing. The preset and the switches in
+    /// Settings › Automatic then decide which changes are made.
     var automaticActive = false
 
     var options: RunOptions {
         var effective = enabled
-        // Settings › Automatic decides which changes Automatic makes.
-        if automaticActive, let catalogue { for check in catalogue.checks { effective[check.id] = AutomaticChoices.isOn(check) } }
+        var settings = settings
+        if automaticActive, let catalogue {
+            effective.merge(AutomaticChoices.enabled(in: catalogue)) { _, automatic in automatic }
+            settings = AutomaticChoices.settings(settings, in: catalogue)
+        }
         var options = RunOptions(
             enabled: effective,
             settings: settings,
@@ -1582,7 +1584,7 @@ final class AppModel {
         beginBusy()
         defer { endBusy() }
         let generation = fileGeneration
-        // Automatic applies every change, including those Pro leaves off by default.
+        // The preset decides the changes, not the switches on Choose fixes.
         automaticActive = true
         do {
             automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))

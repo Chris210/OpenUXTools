@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The presets: what each one changes. Run with: npm test
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { box, deckFiles, engine, para, run, slideXml } from './deck.mjs';
+
+const { call, apply } = engine();
+const { levels, presets } = call('catalogue');
+const preset = (id) => presets.find((p) => p.id === id);
+const on = (id, level = 'AA') => preset(id).on[level];
+/** Run options for a preset, as the web version and Automatic send them. */
+const options = (p) => ({ enabled: Object.fromEntries(levels.AA.map((c) => [c.id, p.on.AA.includes(c.id)])), settings: p.settings });
+
+test('the presets, in menu order, each with its own id and words', () => {
+  assert.deepEqual(presets.map((p) => p.id), [
+    'recommended', 'accessibility', 'dyslexia-school', 'dyslexia-university', 'autism-school', 'autism-university',
+    'adhd-school', 'adhd-university', 'low-vision', 'international-students']);
+  for (const p of presets) assert.ok(p.need && p.description, p.id);
+  assert.equal(new Set(presets.map((p) => `${p.need} ${p.audience}`)).size, presets.length);
+});
+
+test('Recommended is exactly what Automatic did before there were presets', () => {
+  for (const level of ['A', 'AA', 'AAA']) assert.deepEqual(on('recommended', level), levels[level].filter((c) => c.automatic).map((c) => c.id));
+  assert.deepEqual(preset('recommended').settings, {});
+});
+
+test('every preset makes every WCAG check, apart from changing panel colours at AAA', () => {
+  for (const p of presets) {
+    for (const level of ['A', 'AA', 'AAA']) {
+      const missing = levels[level].filter((c) => c.standard === 'wcag' && !p.on[level].includes(c.id)).map((c) => c.id);
+      assert.deepEqual(missing, level === 'AAA' ? ['panel-colour'] : [], `${p.id} ${level}`);
+    }
+  }
+});
+
+test('dyslexia, autism and ADHD make every change tagged as helping, and none tagged only for others', () => {
+  for (const [id, helps] of [['dyslexia', 'dyslexic'], ['autism', 'autistic'], ['adhd', 'adhd']]) {
+    for (const audience of ['school', 'university']) {
+      for (const c of levels.AA.filter((c) => c.helps.length && c.id !== 'long-sentences' && c.id !== 'leftover-text')) {
+        assert.equal(on(`${id}-${audience}`).includes(c.id), c.helps.includes(helps), `${id} ${c.id}`);
+      }
+    }
+  }
+});
+
+test('the words match the changes', () => {
+  assert.ok(on('autism-school').includes('calm-colours') && !on('autism-school').includes('dyslexia-font'));
+  assert.ok(['overview-slide', 'slide-numbers', 'busy-slides'].every((id) => on('adhd-school').includes(id)) && !on('adhd-school').includes('dyslexia-font'));
+  assert.ok(!['dyslexia-font', 'larger-text', 'soft-background', 'plain-backgrounds', 'background-colour'].some((id) => on('accessibility').includes(id)));
+  for (const p of presets) {
+    const words = `${p.description} ${p.note}`;
+    const { longSentenceWords, minimumPointSize, readingLimit } = p.settings;
+    if (longSentenceWords) assert.match(words, new RegExp(`more than ${longSentenceWords} words`), p.id);
+    if (minimumPointSize) assert.match(words, new RegExp(`at least ${minimumPointSize} pt`), p.id);
+    if (Number(readingLimit)) assert.match(words, new RegExp(`more than ${readingLimit} years`), p.id);
+    if (readingLimit === 'ielts-b2') assert.match(words, /IELTS 5\.5 to 6\.5/);
+  }
+});
+
+test('the same slide comes out differently for each audience', () => {
+  const words = (n) => `${Array.from({ length: n }, () => 'we').join(' ')}.`;
+  const files = { ...deckFiles(), 'ppt/slides/slide1.xml': slideXml(
+    box({ id: 2, name: 'Title', ph: '<p:ph type="title"/>', paras: para(run('A title')) }) +
+    box({ id: 3, name: 'Body', y: 1700000, cx: 11000000, cy: 4000000, paras: para(run(words(18), { sz: 1800, attrs: ' i="1"' })) })) };
+  const made = (id) => {
+    const { slide, result } = apply(files, options(preset(id)), 1);
+    return { size: Math.max(...[...slide.slice(slide.indexOf('name="Body"')).matchAll(/ sz="(\d+)"/g)].map((m) => Number(m[1]))), italic: / i="1"/.test(slide), long: result.items.some((i) => i.id === 'long-sentences:1' && i.status === 'flag') };
+  };
+  assert.deepEqual(made('accessibility'), { size: 1800, italic: true, long: false });
+  assert.deepEqual(made('dyslexia-school'), { size: 2400, italic: false, long: true });
+  assert.deepEqual(made('dyslexia-university'), { size: 2400, italic: false, long: false });
+  assert.deepEqual(made('autism-school'), { size: 1800, italic: true, long: true });
+  assert.deepEqual(made('low-vision'), { size: 3200, italic: false, long: false });
+});

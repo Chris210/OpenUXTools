@@ -565,4 +565,16 @@ export const SOURCES = [
     id: 'otermans2026',
     ...harvard({ lead: 'Otermans, P.C.J., Seon, J., Cooper, E.E., Roomi, A., Baines, S. and Aditya, D. (2026) ‘How do adults with neurodevelopmental disorders prefer information being presented?’,', title: 'Educational Media International', rest: ', 63(1), pp. 6–27', url: 'https://doi.org/10.1080/09523987.2025.2544118', accessed: '16 December 2026' }),
   },
+  {
+    id: 'govuk2014',
+    ...harvard({ lead: 'Vincent, S. (2014) ‘Sentence length: why 25 words is our limit’,', title: 'Inside GOV.UK', rest: ', 4 August', url: 'https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/', accessed: '26 December 2026' }),
+  },
+  {
+    id: 'ukaaf2023',
+    ...harvard({ lead: 'UK Association for Accessible Formats (2023)', title: 'Creating clear print and large print documents', url: 'https://www.ukaaf.org/wp-content/uploads/2024/12/G003-UKAAF-Creating-clear-print-and-large-print-documents-v4.pdf', accessed: '26 December 2026' }),
+  },
+  {
+    id: 'littlemore2011',
+    ...harvard({ lead: 'Littlemore, J., Chen, P.T., Koester, A. and Barnden, J. (2011) ‘Difficulties in metaphor comprehension faced by international students whose first language is not English’,', title: 'Applied Linguistics', rest: ', 32(4), pp. 408–429', url: 'https://doi.org/10.1093/applin/amr009', accessed: '26 December 2026' }),
+  },
 ];
