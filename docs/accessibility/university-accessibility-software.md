@@ -1,10 +1,12 @@
 # Presentation accessibility software for universities
 
-A selection and pilot guide for learning technologists, teaching teams and university accessibility leads.
+Choose and pilot presentation accessibility software for your university, with questions for teaching, IT and procurement.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
-A university choosing presentation accessibility software should evaluate the complete teaching workflow: authoring, remediation of older materials, accessible delivery and ongoing support. EverySlide is one option for Mac-using staff who need a free standalone PowerPoint checker and supported local fixes. PowerPoint's built-in checker helps authors as they create materials; other platforms or institutional tools may be more appropriate for wider deployment.
+Choose software around the whole teaching job: writing slides, repairing older ones, delivering them and supporting staff. No single tool covers all four.
+
+PowerPoint’s built-in checker helps staff as they write. EverySlide is a free option for Mac users who need to improve existing decks. It is signed and notarised, its code is public, and it has no service agreement. For Windows, Word or contracted support, look at a commercial tool such as Grackle Office. See [the three compared](https://everyslide.co.uk/compare/).
 
 ## Choose against real teaching needs
 | Requirement | What to examine |
@@ -19,6 +21,19 @@ A university choosing presentation accessibility software should evaluate the co
 Choose five non-sensitive decks from different disciplines (text-heavy, diagrams, data charts, tables, media). Prepare a baseline assessment against your institution's requirements. Let staff try the tools on copies and record missed findings, accepted and rejected fixes, review time and usability. Ask learners with different access needs to evaluate the actual files, with appropriate consent.
 
 Compare the results in a documented pilot rather than assuming a particular product or one number is sufficient. Avoid asking staff to remove disciplinary detail; provide accessible equivalents while retaining the original learning outcomes.
+
+## EverySlide facts for IT and procurement
+| Question | Answer |
+| --- | --- |
+| Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
+| Version described | EverySlide 1.0.15, for macOS 14 or later |
+| Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. The app does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
+| Accounts and tracking | No account, analytics or tracking |
+| Network use | Contacts GitHub to look for updates. Help, download and feedback links open online pages. Slides are not sent. |
+| Optional features that need a decision | Apple Intelligence is off by default and uses only the on-device model. Apple’s Writing Tools are off by default and may send selected text to Apple or ChatGPT if someone turns them on. |
+| Licence | GPL-3.0-or-later, with public source code |
+| Support | Public issue list. No service agreement or guaranteed response time. |
+| Not available | No independent accessibility or security audit, conformance report (VPAT) or managed deployment guide has been published. |
 
 ## Recommended rollout
 Train authors in the built-in accessibility checker and presentation design. Offer optional tools for repairing existing decks and a shared review checklist. Assign ownership for unresolved issues and arrange specialist help when necessary. Follow local policies about document accessibility, approved software and alternatives.

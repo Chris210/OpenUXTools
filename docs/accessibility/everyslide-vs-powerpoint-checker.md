@@ -1,17 +1,21 @@
 # EverySlide vs Microsoft PowerPoint Accessibility Checker
 
-Understand when to use PowerPoint’s own checker, when EverySlide complements it, and when to use both.
+PowerPoint’s checker helps while you write. EverySlide improves a finished deck. See what each one does, and when to use both.
 
 Open UX Tools · Updated 26 December 2026
 
-PowerPoint's Accessibility Checker is an integrated authoring aid. EverySlide is a separate, free native macOS application for reviewing and improving existing PowerPoint files. Use PowerPoint for precise editing; consider EverySlide for supported automated remediation and configurable neuroinclusive changes to an existing deck.
+Use both. PowerPoint’s Accessibility Checker is built in, works while you write and recommends an action for each issue. EverySlide is a separate, free Mac app for a deck that already exists. It applies its supported fixes across the presentation, changes type and spacing for easier reading, and shows each slide before and after.
+
+PowerPoint’s checker is ahead on contrast over pictures and gradients. EverySlide lists that text for you but does not measure it. If you are also considering Grackle Office, see [all three compared](https://everyslide.co.uk/compare/).
 
 ## What is different?
 | Question | PowerPoint Accessibility Checker | EverySlide |
 | --- | --- | --- |
-| Where is it used? | Inside supported versions of PowerPoint | Standalone app on macOS 14 or later |
-| How do I fix problems? | Review issues and recommended actions while editing | Automatic and Review Each Change modes |
+| Where is it used? | Inside PowerPoint on Windows, Mac and the web | Standalone app on macOS 14 or later, with a web version for .pptx files |
+| When does it help most? | While you write | When the deck already exists |
+| How do I fix problems? | Review issues and recommended actions while editing | Apply every supported fix with Automatic, or decide one at a time with Review Each Change |
 | Does it preserve my original? | Save a working copy yourself before editing | Saves a separate improved file |
+| What about contrast over pictures? | Checked in current versions | Listed for you to check, not measured |
 | What about readability? | Change design and formatting using PowerPoint authoring tools | Offers 22 configurable neuroinclusive adjustments and flags |
 | Does it guarantee accessibility? | No; issues still need manual review | No; selected checks and conversions still need review |
 
@@ -29,6 +33,7 @@ This comparison uses the vendors’ published documentation rather than independ
 ## Sources and further reading
 
 - [Microsoft: Make PowerPoint presentations accessible](https://support.microsoft.com/en-gb/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities)
+- [Microsoft 365 Insider: Better contrast checking for slides in PowerPoint](https://techcommunity.microsoft.com/blog/microsoft365insiderblog/better-contrast-checking-for-slides-in-powerpoint/4504713)
 - [EverySlide: documented capabilities, source and limitations](https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md)
 - [WebAIM: PowerPoint accessibility](https://webaim.org/techniques/powerpoint/)
 

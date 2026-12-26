@@ -1,6 +1,6 @@
 # Check PowerPoint accessibility without uploading confidential slides
 
-How to assess sensitive presentation files locally on Mac, including EverySlide’s optional features and privacy boundaries.
+Check a confidential PowerPoint deck on your own Mac, without uploading it, and know which optional features go online.
 
 Open UX Tools · Published 21 December 2026
 

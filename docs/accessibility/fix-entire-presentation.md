@@ -1,10 +1,12 @@
 # How to fix accessibility issues across an entire PowerPoint presentation
 
-A whole-deck review workflow for existing presentations, including prioritisation, consistency and export checks.
+Improve a whole PowerPoint deck in one working session: fix repeated problems first, then review the slides that need you.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
-Fixing a presentation one object at a time can obscure repeated problems. Start by inspecting representative slides and their layout templates, then review the whole deck. EverySlide can process the supported elements of an individual existing PowerPoint deck on a Mac; it is not a promise to process a folder of decks automatically.
+Fix repeated problems before single ones. Small text or a poor template colour may affect most of a deck, and correcting it slide by slide wastes time. Look at a few typical slides and their layouts first, then review the whole presentation.
+
+EverySlide applies its supported fixes to every slide in one PowerPoint deck on a Mac. The app opens one presentation at a time. It does not process a folder.
 
 ## Diagnose repeatable problems first
 1. Keep the original deck. Record the target file format, deck version and intended audience.
@@ -30,7 +32,7 @@ For example, EverySlide flagged all 63 slides in one real lecture. The findings 
 
 ![Export summary headed What will change. Changes applied: 526. Alt text confirmed: 0. Slide titles confirmed: 0. Still need your review: 93. Turned off: 4.](https://everyslide.co.uk/screenshots/case-study/export-totals.webp)
 
-*The totals for the same lecture before export. EverySlide applied 526 changes and left 93 items for a person to check.*
+*The totals for the same lecture before export. This is version 1.0.13 with the Accessible + Neurodivergent profile. It applied 526 changes and left 93 items for a person to check. Totals depend on the version and settings: version 1.0.15 with default Automatic settings made 389 changes to the same lecture and left 146 items.*
 
 ## Verify the result systematically
 Reopen the saved copy, compare slide count and meaning with the source, and inspect a representative sample for clipping, fonts and layout. Then check every slide requiring interpretation, descriptions or unusual navigation. Test the actual distribution format. Log anything outstanding and assign an owner. If the deck is edited again, repeat the review.

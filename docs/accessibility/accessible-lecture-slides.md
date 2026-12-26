@@ -1,6 +1,6 @@
 # How to make lecture slides accessible
 
-An inclusive teaching workflow for lecturers, learning technologists and university teams preparing presentations.
+You do not need to rebuild last year’s lectures. Fix the repeated problems first, such as small text and missing titles, then spend your time on the slides where meaning matters: diagrams, data and media.
 
 ## Before a teaching session
 
