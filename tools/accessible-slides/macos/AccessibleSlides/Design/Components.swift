@@ -315,8 +315,8 @@ struct StepActions: View {
     var workingTitle: String? = nil
     /// Said beside the buttons, such as what is still to do.
     var note: String? = nil
-    var back: (() -> Void)?
-    let next: () -> Void
+    var back: (@MainActor () -> Void)?
+    let next: @MainActor () -> Void
 
     private var spec: StepActionsSpec {
         StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, note: note, back: back, next: next)
@@ -343,8 +343,8 @@ struct StepActionsSpec: Equatable {
     let isWorking: Bool
     let workingTitle: String?
     let note: String?
-    let back: (() -> Void)?
-    let next: () -> Void
+    let back: (@MainActor () -> Void)?
+    let next: @MainActor () -> Void
 
     // The actions always call the same model methods for a given step, so
     // the titles and state are enough to tell two specs apart.
@@ -452,7 +452,7 @@ private struct PinnedStepActions: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onPreferenceChange(StepActionsKey.self) { spec = $0 }
+            .onPreferenceChange(StepActionsKey.self) { [$spec] in $spec.wrappedValue = $0 }
             .safeAreaBar(edge: .bottom) {
                 if let spec {
                     StepActionButtons(spec: spec, floating: true)

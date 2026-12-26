@@ -130,7 +130,8 @@ final class AppModel {
     }
     var beforeSlideURL: URL?
     var afterSlideURL: URL?
-    @ObservationIgnored private let slideCopies = SlideCopies(in: TemporaryFiles.slides) { deck, number in
+    @ObservationIgnored private let slideCopies = SlideCopies(in: TemporaryFiles.slides, make: AppModel.oneSlide)
+    private nonisolated static func oneSlide(_ deck: DeckVersion, _ number: Int) async throws -> Data {
         try await Engine.shared.slide(deck.data, number: number, slot: deck.slot, version: deck.version)
     }
     /// The open file and its accessible copy, as the previews use them.

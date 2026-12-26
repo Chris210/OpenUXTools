@@ -7,6 +7,7 @@
 #if DEBUG
 import AppKit
 
+@MainActor
 enum Diagnostics {
     static var isRequested: Bool { CommandLine.arguments.contains("-OUXDiagnose") }
 

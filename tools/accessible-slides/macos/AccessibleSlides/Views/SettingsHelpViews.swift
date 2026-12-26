@@ -405,7 +405,7 @@ final class HelpNavigator {
 /// AppKit may search on a background thread, so it searches a copy of the
 /// topics made on the main thread when the app starts.
 final class HelpSearch: NSObject, NSUserInterfaceItemSearching {
-    private static var shared: HelpSearch?
+    @MainActor private static var shared: HelpSearch?
     private let topics: [HelpTopic]
 
     private init(topics: [HelpTopic]) { self.topics = topics }
@@ -416,16 +416,16 @@ final class HelpSearch: NSObject, NSUserInterfaceItemSearching {
         NSApp.registerUserInterfaceItemSearchHandler(search)
     }
 
-    func searchForItems(withSearch searchString: String, resultLimit: Int, matchedItemHandler handleMatchedItems: @escaping ([Any]) -> Void) {
+    nonisolated func searchForItems(withSearch searchString: String, resultLimit: Int, matchedItemHandler handleMatchedItems: @escaping ([Any]) -> Void) {
         handleMatchedItems(topics.filter { $0.matches(searchString) }.prefix(resultLimit).map(\.id))
     }
 
-    func localizedTitles(forItem item: Any) -> [String] {
+    nonisolated func localizedTitles(forItem item: Any) -> [String] {
         guard let id = item as? String, let topic = topics.first(where: { $0.id == id }) else { return [] }
         return [topic.title]
     }
 
-    func performAction(forItem item: Any) {
+    nonisolated func performAction(forItem item: Any) {
         guard let id = item as? String else { return }
         DispatchQueue.main.async {
             MainActor.assumeIsolated { HelpNavigator.shared.requestedTopic = id }
