@@ -108,8 +108,10 @@ struct ChecksSheet: View {
             Divider()
             buttons.padding(OUX.space4)
         }
-        .frame(minWidth: 760, idealWidth: 860, minHeight: 600, idealHeight: 700)
+        .frame(minWidth: 860, idealWidth: 1040, minHeight: 600, idealHeight: 700)
         .onAppear { textFocused = true }
+        // The next slide is made ready while this one is checked.
+        .task(id: current) { if let nextToDo { _ = await model.originalSlide(nextToDo.slide) } }
     }
 
     /// Large text needs the height for the field, so the introduction goes
@@ -207,7 +209,7 @@ struct ChecksSheet: View {
     private func imageDetail(_ image: ImageInfo) -> some View {
         let key = image.key
         let value = alt[key] ?? AltTextDecision(text: "", decorative: false, reviewed: false)
-        LargePicture(image: image, height: pictureHeight)
+        PictureOnSlide(image: image, height: pictureHeight)
         TextField("Alt text for slide \(image.slide), \(image.name)", text: Binding(
             get: { value.text },
             // New words have not been checked yet.
@@ -307,10 +309,10 @@ private extension String {
     var isBlank: Bool { trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 }
 
-/// The picture, sharp at this size. The small copy from the lists shows until
-/// it has been read from the deck. A chart or diagram is not a picture in the
-/// file, so its whole slide shows instead.
-private struct LargePicture: View {
+/// The picture beside the slide it is on, as in the web version, because alt
+/// text says what a picture is for there. A chart or diagram is not a picture
+/// in the file, so only its slide shows, larger.
+private struct PictureOnSlide: View {
     @Environment(AppModel.self) private var model
     let image: ImageInfo
     let height: CGFloat
@@ -321,17 +323,28 @@ private struct LargePicture: View {
         if isMissing || image.mediaPath == nil {
             WholeSlide(number: image.slide, height: height)
         } else {
-            Group {
-                if let shown = picture ?? model.thumbnails[image.key] {
-                    Image(nsImage: shown).resizable().scaledToFit()
-                } else {
-                    Color.clear
+            HStack(alignment: .top, spacing: OUX.space4) {
+                captioned(String(localized: "The image")) {
+                    Group {
+                        // The small copy from the lists shows until the sharp
+                        // one has been read from the deck.
+                        if let shown = picture ?? model.thumbnails[image.key] {
+                            Image(nsImage: shown).resizable().scaledToFit()
+                        } else {
+                            Color.clear
+                        }
+                    }
+                    .padding(OUX.space3)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: height)
+                    .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
                 }
+                captioned(String(localized: "Slide \(image.slide)")) {
+                    WholeSlide(number: image.slide, height: height)
+                }
+                // The slide holds more, so it gets the room it needs first.
+                .layoutPriority(1)
             }
-            .padding(OUX.space3)
-            .frame(maxWidth: .infinity)
-            .frame(height: height)
-            .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
             .accessibilityHidden(true)
             .task {
                 picture = await model.largePicture(for: image)
@@ -339,9 +352,16 @@ private struct LargePicture: View {
             }
         }
     }
+
+    private func captioned(_ caption: String, @ViewBuilder _ content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space1) {
+            content()
+            Text(verbatim: caption).ouxFont(.small).foregroundStyle(OUX.textMuted)
+        }
+    }
 }
 
-/// The original slide, so its title can be written from what is on it.
+/// The original slide, as large as fits the width and height it is given.
 private struct WholeSlide: View {
     @Environment(AppModel.self) private var model
     let number: Int
@@ -353,7 +373,9 @@ private struct WholeSlide: View {
         // The box has the slide's own shape, so its edge is the slide's edge.
         let shape = RoundedRectangle(cornerRadius: OUX.radiusMedium)
         QuickLookView(url: url)
-            .frame(width: height * aspect, height: height)
+            .aspectRatio(aspect, contentMode: .fit)
+            .frame(maxWidth: height * aspect, maxHeight: height)
+            .background(OUX.surfaceSunken)
             .clipShape(shape)
             .overlay(shape.strokeBorder(OUX.border))
             .accessibilityHidden(true)

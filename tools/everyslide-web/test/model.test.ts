@@ -4,10 +4,10 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { CHECKS, changedSwitches, choosePreset, helpForName, isMac, leftToCheck, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
+import { CHECKS, changedSwitches, choosePreset, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
-  ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
+  ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
 const deck = (items: Item[]) => newDeck(1, 'Week 3.pptx', new Blob(), { slideCount: 13, items } as AnalysisResult);
 
 test('slide numbers are put into words', () => {
@@ -31,6 +31,13 @@ test('the check that needs a Mac is not offered, and is sent as off so the repor
 test('what is left to check uses the slide numbers of the copy', () => {
   const left = leftToCheck([item('long-sentences', 5, { status: 'flag' }), item('text-contrast', 2, { status: 'fixed' })], [2, 3, 4, 5, 7]);
   assert.deepEqual(left, [{ title: 'Long sentences', where: 'Slide 7', detail: 'Detail.' }]);
+});
+
+test('the copy is not called ready while alt text is missing, or alt text or a title is unchecked', () => {
+  assert.equal(needsChecking([item('alt-text', 2, { status: 'fixed' }), item('busy-slides', 3, { status: 'flag', left: 1 })]), false);
+  assert.equal(needsChecking([item('alt-text', 2, { status: 'flag', left: 2 })]), true);
+  assert.equal(needsChecking([item('slide-titles', 2, { status: 'needs-review', left: 1 })]), true);
+  assert.equal(needsChecking([item('alt-text', 2, { status: 'off' })]), true);
 });
 
 test('file names', () => {

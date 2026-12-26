@@ -306,7 +306,7 @@ private struct Aside: View {
                     Text("Summary").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                     row(standard == .wcag ? String(localized: "Accessibility checks on") : String(localized: "Changes on"), String(localized: "\(on.count) of \(checks.count)"))
                     row(String(localized: "Fix automatically"), String(localized: "\(on.filter { $0.behaviour == .auto }.count)"))
-                    row(String(localized: "Need your review"), String(localized: "\(on.filter { $0.behaviour == .review }.count)"))
+                    row(String(localized: "Ask you to confirm"), String(localized: "\(on.filter { $0.behaviour == .review }.count)"))
                     row(String(localized: "Flag only"), String(localized: "\(on.filter { $0.behaviour == .flag }.count)"))
                     Callout(text: standard == .wcag
                         ? String(localized: "Full accessibility needs every applicable check. If you turn a check off, the export report says so.")

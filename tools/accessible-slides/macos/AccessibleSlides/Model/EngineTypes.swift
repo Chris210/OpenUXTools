@@ -274,6 +274,8 @@ struct Item: Codable, Identifiable, Hashable {
     let checkId: String
     let slide: Int
     let count: Int
+    /// How many are left for a person to check (see `ReviewList`).
+    let left: Int
     let severity: Severity
     let detail: String
     let status: ItemStatus

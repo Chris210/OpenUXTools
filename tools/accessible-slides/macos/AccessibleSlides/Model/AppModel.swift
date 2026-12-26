@@ -196,6 +196,9 @@ final class AppModel {
     private var isSettingProfile = false
     var excluded: Set<String> = []
     var reviewed: Set<String> = []
+    /// Every change this deck has asked a person about, so it stays in Needs
+    /// your review after it is kept or undone.
+    private(set) var askedAbout: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
@@ -720,6 +723,7 @@ final class AppModel {
         thumbnails = [:]
         excluded = []
         reviewed = []
+        askedAbout = []
         altText = [:]
         titles = [:]
         readingOrder = [:]
@@ -932,7 +936,7 @@ final class AppModel {
             step = .chooseFixes
             furthestStep = .chooseFixes
             announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
-            addRecent(note: String(localized: "Checked \(Self.displayDate) · \(result.items.count) items found"))
+            addRecent(note: String(localized: "Checked \(Self.displayDate) · Types of issue: \(issueCount(result))"))
             startAltTextSuggestions()
         } catch {
             guard generation == fileGeneration else { return }
@@ -967,6 +971,22 @@ final class AppModel {
         }
     }
 
+    /// What is left to check, counted the same way for every screen.
+    var review: ReviewList {
+        // In Automatic the preset decides which checks are on, and the copy
+        // says which were off.
+        ReviewList(images: analysis?.images ?? [], titles: titles, altText: altText, items: preview?.items ?? [],
+                   kept: reviewed, undone: automaticActive ? [] : excluded,
+                   altTextOn: automaticActive || isOn("alt-text"), titlesOn: automaticActive || isOn("slide-titles"))
+    }
+
+    /// The heading for a finished copy. It says ready only when no alt text
+    /// is missing and no alt text or title is unchecked.
+    var copyHeading: String {
+        review.isReady ? String(localized: "Your accessible copy is ready") : String(localized: "Your copy still needs checking")
+    }
+
+    /// Kinds of issue, the number Choose fixes shows, not places on slides.
     func issueCount(_ result: AnalysisResult) -> Int {
         Set(result.items.map(\.checkId)).count
     }
@@ -1112,6 +1132,7 @@ final class AppModel {
             // An error from an earlier try no longer applies.
             errorMessage = nil
             preview = result
+            askedAbout.formUnion(result.items.filter { $0.left > 0 }.map(\.id))
             builtFingerprint = fingerprint
             let oldDeck = afterDeck
             afterDeck = DeckVersion(slot: "after", data: result.fileData)
@@ -1317,7 +1338,7 @@ final class AppModel {
                 alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
                 alert.runModal()
             }
-            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.status == .needsReview || $0.status == .flag }, generation: generation)
+            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {
@@ -1427,7 +1448,7 @@ final class AppModel {
             }
             exportFormat = ExportFormat.automatic(for: fileURL)
             automaticStage = .ready
-            announce(String(localized: "Your accessible copy is ready."))
+            announce(copyHeading)
         } catch {
             guard generation == fileGeneration else { return }
             abandonFile(error.localizedDescription)
@@ -1473,6 +1494,7 @@ final class AppModel {
             step = .importFile
             furthestStep = .importFile
             preview = nil
+            askedAbout = []
             exportFormat = defaultExportFormat.orPowerPointIfUnavailable
             Task { await analyse() }
         } else {

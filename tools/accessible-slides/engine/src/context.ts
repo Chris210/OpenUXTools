@@ -89,6 +89,12 @@ export interface Item {
   count: number;
   /** How many of them were changed in the copy; the rest are listed for the person. */
   changed: number;
+  /**
+   * How many are left for a person to check: each picture without checked alt
+   * text, or one for anything else on a slide. Every total of what is left to
+   * check adds these up, so they agree.
+   */
+  left: number;
   severity: Severity;
   detail: string;
   status: ItemStatus;
@@ -165,17 +171,24 @@ export class Context {
     return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
   }
 
+  /** Marks a change that was taken back: nothing was fixed, so a person has to look. */
+  flag(item: Item): void {
+    item.status = 'flag';
+    item.left = Math.max(item.left, 1);
+  }
+
   /**
    * Records a finding and says whether the caller should change the file.
    * `reviewed` overrides the default review state for checks whose changes
    * need a person to confirm them. `changes` is how many of the things found
    * the caller will change, when that is not all of them. `chosen` marks what
-   * a person asked for themselves, which is done even if the check is off.
+   * a person asked for themselves, which is done even if the check is off. `left` is how many are
+   * left to check, when that can be more than one.
    */
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean; left?: number },
   ): boolean {
     const check = this.checks.get(checkId);
     if (!check) return false;
@@ -200,6 +213,7 @@ export class Context {
       status = reviewed ? 'fixed' : 'needs-review';
     }
     const changed = fix ? finding.changes ?? finding.count : 0;
+    const left = status === 'needs-review' || status === 'flag' ? finding.left ?? 1 : 0;
     const existing = this.items.find((i) => i.id === id);
     if (existing) {
       // A second finding for the same place, such as another slide master:
@@ -208,6 +222,7 @@ export class Context {
       existing.changed += changed;
       if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
       if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
+      existing.left = existing.status === 'needs-review' || existing.status === 'flag' ? Math.max(existing.left, left, 1) : 0;
     } else {
       this.items.push({
         id,
@@ -215,6 +230,7 @@ export class Context {
         slide,
         count: finding.count,
         changed,
+        left,
         severity,
         detail: finding.detail,
         status,

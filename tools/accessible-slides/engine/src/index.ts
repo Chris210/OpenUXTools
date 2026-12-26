@@ -19,7 +19,7 @@ import { Context } from './context.ts';
 import type { Item, RunOptions } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
-import { buildCsv, buildReport } from './report.ts';
+import { buildCsv, buildReport, leftToCheck } from './report.ts';
 import type { AddedSlide, ReportInput } from './report.ts';
 import { applyChosenOrder, readingKeys, readingList } from './reading.ts';
 import type { ReadingItem } from './reading.ts';
@@ -329,7 +329,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
       changesApplied: items.reduce((n, i) => n + i.changed, 0),
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
       titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
-      needsReview: items.filter((i) => i.status === 'needs-review' || i.status === 'flag').length,
+      needsReview: leftToCheck(items),
       turnedOff: [...ctx.checks.values()].filter((c) => !ctx.enabled(c.id)).length,
       slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size,
     },

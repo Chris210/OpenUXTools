@@ -9405,12 +9405,18 @@ var AccessibleSlidesEngine = (function(exports) {
 			const check = this.checks.get(checkId);
 			return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
 		}
+		/** Marks a change that was taken back: nothing was fixed, so a person has to look. */
+		flag(item) {
+			item.status = "flag";
+			item.left = Math.max(item.left, 1);
+		}
 		/**
 		* Records a finding and says whether the caller should change the file.
 		* `reviewed` overrides the default review state for checks whose changes
 		* need a person to confirm them. `changes` is how many of the things found
 		* the caller will change, when that is not all of them. `chosen` marks what
-		* a person asked for themselves, which is done even if the check is off.
+		* a person asked for themselves, which is done even if the check is off. `left` is how many are
+		* left to check, when that can be more than one.
 		*/
 		report(checkId, slide, finding) {
 			const check = this.checks.get(checkId);
@@ -9430,18 +9436,21 @@ var AccessibleSlidesEngine = (function(exports) {
 				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
 			}
 			const changed = fix ? finding.changes ?? finding.count : 0;
+			const left = status === "needs-review" || status === "flag" ? finding.left ?? 1 : 0;
 			const existing = this.items.find((i) => i.id === id);
 			if (existing) {
 				existing.count += finding.count;
 				existing.changed += changed;
 				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
 				if (existing.status === "flag" || status === "needs-review") existing.status = status;
+				existing.left = existing.status === "needs-review" || existing.status === "flag" ? Math.max(existing.left, left, 1) : 0;
 			} else this.items.push({
 				id,
 				checkId,
 				slide,
 				count: finding.count,
 				changed,
+				left,
 				severity,
 				detail: finding.detail,
 				status,
@@ -10099,6 +10108,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			...off.map((c) => row(c.id, 0, RESULTS.off, 0, 0, ""))
 		].map((cells) => cells.map(cell).join(",")).join("\r\n")}\r\n`;
 	}
+	/** Everything left for a person to check. The one total that every screen and report shows. */
+	var leftToCheck = (items) => items.reduce((n, i) => n + i.left, 0);
 	function buildReport(input) {
 		const { items } = input;
 		const offset = input.slidesAddedAtStart ?? 0;
@@ -10147,7 +10158,7 @@ ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="n
 <p><strong>Before you share.</strong> This presentation was checked against WCAG 2.2 level ${level}. Automatic checks cannot prove that it meets that level. Check the items under “Still needs your review” yourself, ideally with a screen reader, and confirm that charts make sense without colour.</p>
 ${level === "AAA" ? "<p>W3C’s guidance on documents does not cover level AAA, so how AAA is applied to slides here is EverySlide’s own reading.</p>\n" : ""}</div>
 
-<h2>Still needs your review (${review.length})</h2>
+<h2>Still needs your review (${leftToCheck(review)})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, "Nothing is waiting for review.", at, checks)}
 
@@ -13935,7 +13946,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				if (!item || !item.changed || !gaveBack) continue;
 				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
 				item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
-				if (!item.changed) item.status = "flag";
+				if (!item.changed) ctx.flag(item);
 			}
 		}
 		return flagged;
@@ -14086,7 +14097,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					if (old) cSld.insertBefore(old, cSld.firstChild);
 					const item = ctx.items.find((i) => i.id === `plain-backgrounds:${slideId}`);
 					item.detail += ` Slide ${slide.number} keeps its background, because its text would be hard to read on a plain one and text contrast is not checked.`;
-					if (!--item.changed) item.status = "flag";
+					if (!--item.changed) ctx.flag(item);
 					continue;
 				}
 				ctx.pkg.touch(slide.path);
@@ -14566,13 +14577,15 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			});
 			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
 			const allReviewed = decisions.every((d) => d?.reviewed);
+			const left = decisions.filter((d) => !d?.reviewed || !(d.decorative || d.text.trim())).length;
 			const fix = ctx.report("alt-text", slide.number, {
 				count: missing.length,
 				severity: "fail",
 				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				canFix: answered.length > 0,
 				changes: answered.length,
-				reviewed: allReviewed && answered.length === missing.length
+				reviewed: !left,
+				left
 			});
 			if (commentOnly && ctx.mode === "apply" && ctx.enabled("alt-text") && !ctx.options.excluded?.includes(`alt-text:${slide.number}`)) {
 				const unchecked = missing.filter((i) => {
@@ -14871,7 +14884,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				if (item) {
 					item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(", ")}`} kept ${kept.length === 1 ? "its" : "their"} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
 					item.changed -= kept.length;
-					if (!item.changed) item.status = "flag";
+					if (!item.changed) ctx.flag(item);
 				}
 			}
 		}
@@ -15639,7 +15652,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				changesApplied: items.reduce((n, i) => n + i.changed, 0),
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
 				titlesConfirmed: titleDecisions.filter((d) => d.reviewed).length,
-				needsReview: items.filter((i) => i.status === "needs-review" || i.status === "flag").length,
+				needsReview: leftToCheck(items),
 				turnedOff: [...ctx.checks.values()].filter((c) => !ctx.enabled(c.id)).length,
 				slidesChanged: new Set(items.filter((i) => i.changed > 0 && i.slide > 0).map((i) => i.slide)).size
 			}

@@ -61,13 +61,12 @@ struct PreviewView: View {
     @State private var hasTrackpad = false
     @State private var isChecking = false
 
-    /// The slides left to review, as the lists show one slide at a time. No
-    /// number, as Export counts items, not slides. Only what can be ticked or kept here
-    /// is counted, so it can reach nothing left.
+    /// The same total as every other screen, with the slides it is on, as the
+    /// lists show one slide at a time.
     private var stillToReview: String? {
-        let toKeep = (model.preview?.items ?? []).filter { $0.status == .needsReview && !["alt-text", "slide-titles"].contains($0.checkId) }
-        let slides = model.uncheckedSlides + toKeep.map { max($0.slide, 1) }
-        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slideList(slides))"
+        let review = model.review
+        guard review.total > 0 else { return nil }
+        return "\(String(localized: "Still need your review")): \(review.total.formatted()) (\(slideList(review.slides)))"
     }
 
     var body: some View {
@@ -101,7 +100,7 @@ struct PreviewView: View {
             StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
         }
         .sheet(isPresented: $isChecking) {
-            ChecksSheet(images: model.uncheckedImages, titleSlides: model.uncheckedTitles, alt: model.altText, titles: model.titles)
+            ChecksSheet(images: model.review.images, titleSlides: model.review.titles.map(String.init), alt: model.altText, titles: model.titles)
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
         .task {
@@ -466,11 +465,15 @@ private extension AppModel {
     /// Everything in the deck that a person ticks as checked, ticked or not.
     var imagesToReview: [ImageInfo] { isOn("alt-text") ? analysis?.images.filter(\.needsAltText) ?? [] : [] }
     var titlesToReview: [String] { isOn("slide-titles") ? Array(titles.keys) : [] }
-    /// The ones not ticked yet.
-    var uncheckedImages: [ImageInfo] { imagesToReview.filter { altText[$0.key]?.reviewed != true } }
-    var uncheckedTitles: [String] { titlesToReview.filter { titles[$0]?.reviewed != true } }
-    /// The slide of each one not ticked yet, once for each.
-    var uncheckedSlides: [Int] { uncheckedImages.map(\.slide) + uncheckedTitles.compactMap { Int($0) } }
+    /// Everything else a person is asked about, answered or not. Alt text and
+    /// titles are answered in their own editors.
+    var otherToReview: [Item] {
+        let slides = Set(imagesToReview.map(\.slide))
+        return (preview?.items ?? []).filter { item in
+            askedAbout.contains(item.id) && item.status != .off && item.checkId != "slide-titles"
+                && !(item.checkId == "alt-text" && slides.contains(item.slide))
+        }
+    }
 }
 
 /// What is left to check in the whole deck, with a way to go through it one
@@ -481,12 +484,8 @@ private struct UncheckedNote: View {
     let check: () -> Void
 
     var body: some View {
-        let images = model.uncheckedImages
-        let missing = images.filter { image in
-            guard let decision = model.altText[image.key] else { return true }
-            return !decision.decorative && decision.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        }.count
-        let suggested = images.count - missing + model.uncheckedTitles.count
+        let review = model.review
+        let missing = review.missingAltText, suggested = review.suggestions
         if missing + suggested > 0 {
             TextWithControls(scale: scale, centred: true) {
                 HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
@@ -494,6 +493,7 @@ private struct UncheckedNote: View {
                     VStack(alignment: .leading, spacing: 0) {
                         if missing > 0 { Text("Images with no alt text: \(missing).") }
                         if suggested > 0 { Text("Suggested alt text and titles not yet checked: \(suggested).") }
+                        if review.otherCount > 0 { Text("Other items to check: \(review.otherCount).") }
                     }
                     .ouxFont(.body, weight: .semibold)
                 }
@@ -516,23 +516,34 @@ private struct ReviewPanel: View {
 
     private var images: [ImageInfo] { model.imagesToReview.filter { $0.slide == model.previewSlide } }
     private var titleSlides: [String] { model.titlesToReview.filter { $0 == "\(model.previewSlide)" } }
+    /// Changes to the whole deck are listed with slide 1.
+    private var others: [Item] { model.otherToReview.filter { max($0.slide, 1) == model.previewSlide }.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) } }
     /// Counts down as things are ticked, so the closed heading says what is left.
-    private var unchecked: Int { model.uncheckedSlides.filter { $0 == model.previewSlide }.count }
+    private var unchecked: Int { model.review.count(onSlide: model.previewSlide) }
 
     var body: some View {
-        if !model.imagesToReview.isEmpty || !model.titlesToReview.isEmpty {
-            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked, isEmpty: images.isEmpty && titleSlides.isEmpty) {
-                Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
+        if !model.imagesToReview.isEmpty || !model.titlesToReview.isEmpty || !model.otherToReview.isEmpty {
+            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked, isEmpty: images.isEmpty && titleSlides.isEmpty && others.isEmpty) {
+                if !images.isEmpty || !titleSlides.isEmpty {
+                    Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
                 Card {
                     // Dividers only between rows, never under the last one,
                     // so the card's own edge closes the list.
                     ForEach(images) { image in
                         AltTextEditor(image: image)
-                        if image.id != images.last?.id || !titleSlides.isEmpty { CardDivider() }
+                        if image.id != images.last?.id || !titleSlides.isEmpty || !others.isEmpty { CardDivider() }
                     }
                     // At most one, but ForEach gives each slide its own
                     // editor, so changing slide does not clear a tick.
-                    ForEach(titleSlides, id: \.self) { TitleEditor(slide: $0) }
+                    ForEach(titleSlides, id: \.self) { slide in
+                        TitleEditor(slide: slide)
+                        if !others.isEmpty { CardDivider() }
+                    }
+                    ForEach(others) { item in
+                        ChangeRow(item: item)
+                        if item.id != others.last?.id { CardDivider() }
+                    }
                 }
             }
         }
@@ -669,10 +680,11 @@ private struct ChangesList: View {
     @Environment(AppModel.self) private var model
 
     /// Changes to the whole deck (slide 0) are listed with slide 1, so they
-    /// are reviewed once.
+    /// are reviewed once. What a person is asked about is in Needs your review.
     private var items: [Item] {
-        (model.preview?.items ?? [])
-            .filter { $0.status != .off && max($0.slide, 1) == model.previewSlide }
+        let asked = Set(model.otherToReview.map(\.id))
+        return (model.preview?.items ?? [])
+            .filter { $0.status != .off && !asked.contains($0.id) && max($0.slide, 1) == model.previewSlide }
             .sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
     }
 
@@ -947,7 +959,7 @@ struct ExportView: View {
                     row("wand.and.stars", String(localized: "Changes applied"), counts.changesApplied)
                     row("photo", String(localized: "Alt text confirmed"), counts.altTextConfirmed)
                     row("textformat", String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
-                    row("eye", String(localized: "Still need your review"), counts.needsReview)
+                    row("eye", String(localized: "Still need your review"), model.review.total)
                     row("minus.circle", String(localized: "Turned off"), counts.turnedOff)
                     // Differentiate Without Colour: the link is underlined too.
                     Button { showingReport = true } label: {
@@ -1097,7 +1109,7 @@ struct SavedSheet: View {
             StatTiles {
                 StatTile(value: saved.counts.changesApplied, label: String(localized: "Changes applied"))
                 StatTile(value: saved.counts.slidesChanged, label: String(localized: "Slides changed"))
-                StatTile(value: saved.toCheck.count, label: String(localized: "Items to check"))
+                StatTile(value: saved.counts.needsReview, label: String(localized: "Items to check"))
             }
             if !toCheck.isEmpty { checkList }
         }

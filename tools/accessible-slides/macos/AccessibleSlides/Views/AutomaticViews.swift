@@ -203,30 +203,9 @@ private struct AutomaticReadyView: View {
     @State private var fixing = false
     /// Read so that the warning changes with Settings › Automatic.
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
-    private var autoAltCount: Int { model.altText.values.filter { !$0.reviewed && !$0.text.isEmpty }.count }
-    private var autoTitleCount: Int { model.titles.values.filter { !$0.reviewed }.count }
-    /// Images that still have no alt text, because no suggestion could be made on this Mac.
-    private var missingAltCount: Int {
-        (model.analysis?.images ?? []).filter { image in
-            guard image.needsAltText else { return false }
-            guard let decision = model.altText[image.key] else { return true }
-            return !decision.decorative && decision.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        }.count
-    }
-
-    /// Alt text and titles the app wrote that no one has checked.
-    private var suggestionCount: Int { autoAltCount + autoTitleCount }
-    /// What is still to do before the copy can be trusted: missing alt text
-    /// and unchecked suggestions.
-    private var uncheckedCount: Int { missingAltCount + suggestionCount }
-
-    /// Items the app listed for the person to check, other than alt text and
-    /// titles (those are counted above).
-    private var otherReviewCount: Int {
-        (model.preview?.items ?? []).filter {
-            ($0.status == .needsReview || $0.status == .flag) && $0.checkId != "alt-text" && $0.checkId != "slide-titles"
-        }.count
-    }
+    private var review: ReviewList { model.review }
+    /// Alt text and titles this screen can still ask for.
+    private var uncheckedCount: Int { review.images.count + review.titles.count }
 
     /// The result, in one sentence.
     private var result: String {
@@ -238,6 +217,8 @@ private struct AutomaticReadyView: View {
     /// saving now does. Whole sentences, so each language words its own.
     private var warning: String {
         var sentences: [String] = []
+        let missingAltCount = review.missingAltText, suggestionCount = review.suggestions, otherReviewCount = review.otherCount
+        if review.altTextIsOff { sentences.append(String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are.")) }
         if missingAltCount > 0 { sentences.append(String(localized: "Images with no alt text: \(missingAltCount).")) }
         if suggestionCount > 0 { sentences.append(String(localized: "Suggested alt text and titles not yet checked: \(suggestionCount).")) }
         if otherReviewCount > 0 { sentences.append(String(localized: "Other items to check: \(otherReviewCount).")) }
@@ -256,7 +237,7 @@ private struct AutomaticReadyView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             // One result.
             PageHeading(
-                title: String(localized: "Your accessible copy is ready"),
+                title: model.copyHeading,
                 intro: result
             )
             ConvertedFromPDFNote()
@@ -288,7 +269,7 @@ private struct AutomaticReadyView: View {
             StepActions(
                 backTitle: String(localized: "Start Again"),
                 nextTitle: uncheckedCount > 0
-                    ? (missingAltCount > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…"))
+                    ? (review.missingAltText > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…"))
                     : String(localized: "Save Accessible Copy…"),
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
@@ -301,8 +282,8 @@ private struct AutomaticReadyView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .sheet(isPresented: $fixing) {
             ChecksSheet(
-                images: (model.analysis?.images ?? []).filter { $0.needsAltText && model.altText[$0.key]?.reviewed != true },
-                titleSlides: model.titles.keys.filter { model.titles[$0]?.reviewed == false },
+                images: review.images,
+                titleSlides: review.titles.map(String.init),
                 alt: model.altText,
                 titles: model.titles
             )

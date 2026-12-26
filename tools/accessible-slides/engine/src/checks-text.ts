@@ -1144,7 +1144,7 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
       // When every change of this kind on the slide was given back, the item
       // is listed for the person instead.
-      if (!item.changed) item.status = 'flag';
+      if (!item.changed) ctx.flag(item);
     }
   }
   return flagged;

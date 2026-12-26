@@ -69,7 +69,7 @@ export function checkBackgroundColour(ctx: Context): void {
       if (item) {
         item.detail += ` ${kept.length === 1 ? `Slide ${kept[0]}` : `Slides ${kept.join(', ')}`} kept ${kept.length === 1 ? 'its' : 'their'} background, because text would be hard to read on ${choice.name} and Text contrast is off.`;
         item.changed -= kept.length;
-        if (!item.changed) item.status = 'flag';
+        if (!item.changed) ctx.flag(item);
       }
     }
   }
