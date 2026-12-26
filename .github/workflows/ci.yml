@@ -1,5 +1,6 @@
-# Runs on every pull request: type checks, colour contrast checks and a full
-# web build. A pull request should not be merged unless this passes.
+# Runs on every pull request: type checks, colour contrast checks, the
+# EverySlide engine and web tests, and a full web build. A pull request should
+# not be merged unless this passes. The Mac app has its own checks (mac.yml).
 name: Checks
 
 on:
@@ -21,5 +22,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm test --workspace tools/accessible-slides
+      - name: The Mac app's engine.js matches the engine source
+        run: |
+          if ! git diff --exit-code --stat -- tools/accessible-slides/macos/AccessibleSlides/Resources/engine.js; then
+            echo '::error::engine.js is out of date. Run "npm test -w @openuxtools/accessible-slides" and commit the engine.js it makes.'
+            exit 1
+          fi
       - run: npm test --workspace tools/everyslide-web
       - run: npm run build:pages

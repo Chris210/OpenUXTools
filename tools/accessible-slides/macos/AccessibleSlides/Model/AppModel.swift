@@ -34,36 +34,6 @@ enum AutomaticStage: Equatable {
     case ready
 }
 
-/// File formats the accessible copy can be saved in.
-enum ExportFormat: String, CaseIterable, Identifiable, Codable {
-    case pptx, key, pdf, odp
-    var id: String { rawValue }
-    var fileExtension: String { rawValue }
-    /// The file type, for the Save dialog.
-    var contentType: UTType { UTType(filenameExtension: rawValue) ?? .data }
-    var label: String {
-        switch self {
-        case .pptx: String(localized: "PowerPoint (.pptx)")
-        case .key: String(localized: "Keynote (.key)")
-        case .pdf: String(localized: "PDF (tagged)")
-        case .odp: String(localized: "OpenDocument (.odp)")
-        }
-    }
-    /// PDF and ODP are made from the fixed PowerPoint file by LibreOffice.
-    var needsLibreOffice: Bool { self == .pdf || self == .odp }
-    /// Keynote copies are made from the fixed PowerPoint file by Keynote.
-    var needsKeynote: Bool { self == .key }
-    var isAvailable: Bool {
-        if needsLibreOffice { return OfficeConverter.isAvailable }
-        if needsKeynote { return KeynoteConverter.isAvailable }
-        return true
-    }
-    /// This format, or PowerPoint when the app it needs is not on this Mac
-    /// (for example LibreOffice was removed after PDF was made the default),
-    /// so Export never starts on a format that is greyed out and would fail.
-    var orPowerPointIfUnavailable: ExportFormat { isAvailable ? self : .pptx }
-}
-
 struct SavedCopy: Identifiable {
     let id = UUID()
     let file: URL
@@ -160,11 +130,12 @@ final class AppModel {
     }
     var beforeSlideURL: URL?
     var afterSlideURL: URL?
-    /// One-slide copies, made once and reused, keyed by deck version and slide.
-    private var slideCopies: [String: Task<URL, Error>] = [:]
-    private var beforeVersion = UUID().uuidString
-    private var afterVersion: String?
-    private var afterData: Data?
+    @ObservationIgnored private let slideCopies = SlideCopies(in: TemporaryFiles.slides) { deck, number in
+        try await Engine.shared.slide(deck.data, number: number, slot: deck.slot, version: deck.version)
+    }
+    /// The open file and its accessible copy, as the previews use them.
+    private var beforeDeck: DeckVersion?
+    private var afterDeck: DeckVersion?
     private var slideRequest = 0
     private var previewRequest = 0
     /// Changes whenever another file is opened or the file is closed.
@@ -228,7 +199,6 @@ final class AppModel {
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
-    private var readingOrderTask: Task<Void, Never>?
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
     /// The words Vision reads in each picture, sent to the engine.
@@ -272,7 +242,7 @@ final class AppModel {
         }
     }
     var exportFormat: ExportFormat = (ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx).orPowerPointIfUnavailable {
-        didSet { outputName = Self.baseName(outputName) + "." + exportFormat.fileExtension }
+        didSet { outputName = CopyNames.base(outputName) + "." + exportFormat.fileExtension }
     }
     var reportFormats: Set<ReportFormat> = ReportFormat.saved
     var includeProfile = false
@@ -322,7 +292,7 @@ final class AppModel {
             recentDocuments = NSDocumentController.shared.recentDocumentURLs
         }
         catalogueTask = Task { await loadCatalogue() }
-        Self.removeLeftoverTemporaryFiles()
+        TemporaryFiles.removeLeftovers()
     }
 
     /// Loads the list of changes at launch. Checking a deck waits for it: a
@@ -337,32 +307,12 @@ final class AppModel {
             catalogue.level = settings.wcagLevel
             self.catalogue = catalogue
             var stored = (UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool]) ?? [:]
-            // Reading level was made only at AAA until it joined A and AA as good
-            // practice. The switch saved for AAA must not turn a built-in profile
-            // into Custom, so once, at A or AA, it follows the profile in use.
             let readingLevelKey = "readingLevelBelowAAA"
             if catalogue.level != .aaa, !UserDefaults.standard.bool(forKey: readingLevelKey) {
-                if let check = catalogue.check("reading-level"), let profile = BuiltInProfile.allCases.first(where: { profile in
-                    catalogue.checks.allSatisfy { $0.id == check.id || stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
-                }), !stored.isEmpty { stored[check.id] = profile.isOn(check) }
+                stored = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).withReadingLevelFromProfile()
                 UserDefaults.standard.set(true, forKey: readingLevelKey)
             }
-            // Checks added since the switches were saved follow the built-in
-            // profile in use, so an update does not turn it into Custom.
-            let profile = BuiltInProfile.allCases.first { profile in
-                catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == profile.isOn($0) }
-            }
-            let preset = catalogue.reviewPresets.first { preset in
-                settings == settings.applying(preset.settings)
-                    && catalogue.checks.allSatisfy { stored[$0.id] == nil || stored[$0.id] == preset.isOnInReview($0, at: catalogue.level) }
-            }
-            // AAA has every check, so the switches of the other levels are kept too.
-            var values = stored
-            for check in catalogue.checks + catalogue.checks(at: .aaa) where values[check.id] == nil {
-                values[check.id] = stored.isEmpty ? check.defaultOn
-                    : profile?.isOn(check) ?? preset?.isOnInReview(check, at: catalogue.level) ?? check.defaultOn
-            }
-            enabled = values
+            enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -370,23 +320,10 @@ final class AppModel {
 
     /// Moves to the WCAG level chosen in Settings, and checks the open deck again.
     private func changeLevel() {
-        guard let old = catalogue else { return }
-        let profile = profileChoice
-        var new = old
-        new.level = settings.wcagLevel
-        catalogue = new
-        var values = enabled
-        for check in new.checks {
-            if case .builtIn(let builtIn) = profile {
-                values[check.id] = builtIn.isOn(check)
-            } else if case .preset(let id) = profile, let preset = new.presets.first(where: { $0.id == id }) {
-                values[check.id] = preset.isOnInReview(check, at: new.level)
-            } else if let before = old.check(check.id), before.defaultOn != check.defaultOn, isOn(check.id) == before.defaultOn {
-                // Nobody chose this switch, so it follows the new level's default.
-                values[check.id] = check.defaultOn
-            }
-        }
-        enabled = values
+        guard let switches else { return }
+        let moved = switches.moved(to: settings.wcagLevel, choice: profileChoice)
+        catalogue = moved.catalogue
+        enabled = moved.enabled
         // Automatic makes its copy again when it is saved, as for any setting.
         guard mode == .pro, fileData != nil else { return }
         stopWorkOnFile()
@@ -394,45 +331,6 @@ final class AppModel {
     }
 
     // MARK: Profiles
-
-    /// The profiles built into the app. rawValue is stored, so it stays English.
-    enum BuiltInProfile: String, CaseIterable, Identifiable {
-        case both, accessibleOnly, neurodivergentOnly
-        var id: String { rawValue }
-        var label: String {
-            switch self {
-            case .both: String(localized: "Accessible + Neurodivergent")
-            case .accessibleOnly: String(localized: "Accessible only")
-            case .neurodivergentOnly: String(localized: "Neurodivergent only")
-            }
-        }
-        /// Every accessibility check is on unless the profile leaves them out.
-        /// Neurodivergent changes follow their recommended defaults.
-        func isOn(_ check: CheckDefinition) -> Bool {
-            switch self {
-            case .both: check.standard == .wcag || check.defaultOn
-            case .accessibleOnly: check.standard == .wcag
-            case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
-            }
-        }
-    }
-
-    /// A profile the person saved by name. Kept in this Mac's user defaults only.
-    struct SavedProfile: Codable, Identifiable, Hashable {
-        var id = UUID()
-        var name: String
-        var enabled: [String: Bool]
-        /// The limits of the preset it was saved from, if any.
-        var limits: Preset.Limits?
-    }
-
-    enum ProfileChoice: Hashable {
-        case builtIn(BuiltInProfile)
-        /// The id of one of the catalogue's `reviewPresets`.
-        case preset(String)
-        case saved(UUID)
-        case custom
-    }
 
     var savedProfiles: [SavedProfile] = AppModel.loadSavedProfiles() {
         didSet {
@@ -454,29 +352,10 @@ final class AppModel {
         return (try? JSONDecoder().decode([SavedProfile].self, from: data)) ?? []
     }
 
-    private func matches(_ values: [String: Bool]) -> Bool {
-        guard let catalogue else { return false }
-        return catalogue.checks.allSatisfy { (values[$0.id] ?? $0.defaultOn) == isOn($0.id) }
-    }
+    private var switches: ProfileSwitches? { catalogue.map { ProfileSwitches(catalogue: $0, enabled: enabled, settings: settings) } }
 
-    /// Which profile the switches match now. Changing a switch by hand moves
-    /// this to Custom.
-    var profileChoice: ProfileChoice {
-        guard let catalogue else { return .builtIn(.both) }
-        for builtIn in BuiltInProfile.allCases where catalogue.checks.allSatisfy({ builtIn.isOn($0) == isOn($0.id) }) {
-            return .builtIn(builtIn)
-        }
-        // Audiences share their switches and differ only in their limits.
-        if let preset = catalogue.reviewPresets.first(where: { preset in
-            hasLimits(preset.settings) && catalogue.checks.allSatisfy { preset.isOnInReview($0, at: catalogue.level) == isOn($0.id) }
-        }) { return .preset(preset.id) }
-        if let saved = savedProfiles.first(where: { hasLimits($0.limits) && matches($0.enabled) }) { return .saved(saved.id) }
-        return .custom
-    }
-
-    private func hasLimits(_ limits: Preset.Limits?) -> Bool {
-        limits.map { settings.applying($0) == settings } ?? true
-    }
+    /// Which profile the switches match now.
+    var profileChoice: ProfileChoice { switches?.choice(saved: savedProfiles) ?? .builtIn(.both) }
 
     /// The preset chosen in Review Each Change, if any.
     var reviewPreset: Preset? {
@@ -670,32 +549,16 @@ final class AppModel {
         openRequest += 1
         openTask?.cancel()
         let name = url.lastPathComponent
-        switch url.pathExtension.lowercased() {
-        case "key":
-            startOpening { await self.convertAndLoad(url, withKeynote: true, request: $0) }
-            return
-        case "ppt", "odp", "dps", "dpt":
-            startOpening { await self.convertAndLoad(url, request: $0) }
-            return
-        case "pdf":
-            // A PDF has lost the slide structure (titles, reading order, alt
-            // text) that the checks depend on, so ask for the original deck.
-            // The Import screen then offers to convert it anyway, with a
-            // warning; the original deck stays the recommended choice.
-            failToOpen(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."), pdf: url)
-            return
-        case "pptx", "ppsx", "potx":
-            // A PowerPoint show or template is the same kind of file; the
-            // copy is saved as an ordinary presentation (.pptx).
-            break
-        case "pptm", "ppsm", "potm":
-            failToOpen(String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
-            return
-        default:
-            failToOpen(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
-            return
+        switch DeckOpening.route(for: url) {
+        case .read: startOpening { await self.load(url, request: $0) }
+        case .convertWithKeynote: startOpening { await self.convertAndLoad(url, withKeynote: true, request: $0) }
+        case .convertWithLibreOffice: startOpening { await self.convertAndLoad(url, request: $0) }
+        // The Import screen then offers to convert the PDF anyway, with a
+        // warning; the original deck stays the recommended choice.
+        case .pdf: failToOpen(DeckOpening.Problem.pdf.message(for: name), pdf: url)
+        case .macros: failToOpen(DeckOpening.Problem.macros.message(for: name))
+        case .notAPresentation: failToOpen(DeckOpening.Problem.notAPresentation.message(for: name))
         }
-        startOpening { await self.load(url, request: $0) }
     }
 
     /// Converts the PDF on the Import screen with LibreOffice, after the
@@ -768,32 +631,15 @@ final class AppModel {
     private func load(_ url: URL, presentedAs original: URL? = nil, fromPDF: Bool = false, request: Int) async {
         let name = (original ?? url).lastPathComponent
         beginBusy()
-        let read = await Task.detached(priority: .userInitiated) { () -> Data? in
-            var data: Data?
-            var coordinationError: NSError?
-            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
-                data = try? DeckFile.read(readable)
-            }
-            return data ?? (try? DeckFile.read(url))
-        }.value
+        let read = await DeckOpening.read(url)
         endBusy()
         // A newer open or close came while this file was being read.
         guard request == openRequest else { return }
-        guard let data = read else {
-            failToOpen(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+        if let problem = DeckOpening.problem(with: read) {
+            failToOpen(problem.message(for: name))
             return
         }
-        // Check the contents, not just the name: a .pptx file is a ZIP
-        // package; old .ppt and password-protected files are not.
-        let signature = [UInt8](data.prefix(4))
-        if signature == [0xD0, 0xCF, 0x11, 0xE0] {
-            failToOpen(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
-            return
-        }
-        guard signature == [0x50, 0x4B, 0x03, 0x04] else {
-            failToOpen(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
-            return
-        }
+        guard let data = read else { return }
         resetFileState()
         errorMessage = nil
         // The last file's step has nothing to show for this one yet.
@@ -804,9 +650,10 @@ final class AppModel {
         noteRecentDocument(original ?? url)
         fileURL = original ?? url
         fileData = data
+        beforeDeck = DeckVersion(slot: "before", data: data)
         exportFormat = defaultExportFormat.orPowerPointIfUnavailable
         reportFormats = defaultReportFormats
-        outputName = Self.defaultOutputName(for: original ?? url, format: exportFormat)
+        outputName = CopyNames.suggested(for: original ?? url, ending: exportFormat.fileExtension)
         switch mode {
         case .pro: Task { await analyse() }
         case .automatic: Task { await runAutomatic() }
@@ -860,24 +707,23 @@ final class AppModel {
         isAskingToStartAgain = false
         slideRequest += 1
         previewRequest += 1
-        removePreviewFiles()
+        slideCopies.discardAll()
         analysis = nil
         preview = nil
         previewSlide = 1
         previewPart = 1
         beforeSlideURL = nil
         afterSlideURL = nil
-        slideCopies = [:]
-        beforeVersion = UUID().uuidString
-        afterVersion = nil
-        afterData = nil
+        beforeDeck = nil
+        afterDeck = nil
         thumbnails = [:]
         excluded = []
         reviewed = []
         altText = [:]
         titles = [:]
         readingOrder = [:]
-        readingOrderTask?.cancel()
+        previewRebuild.cancel()
+        copyTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()
@@ -888,30 +734,7 @@ final class AppModel {
         saved = nil
     }
 
-    static func defaultOutputName(for url: URL, format: ExportFormat = .pptx) -> String {
-        url.deletingPathExtension().lastPathComponent + "-accessible." + format.fileExtension
-    }
-
-    /// The file name without a .pptx, .pdf or .odp extension.
-    static func baseName(_ name: String) -> String {
-        let lower = name.lowercased()
-        for format in ExportFormat.allCases where lower.hasSuffix("." + format.fileExtension) {
-            return String(name.dropLast(format.fileExtension.count + 1))
-        }
-        return name
-    }
-
-    /// The name typed for the copy, made safe as a file name: no folder
-    /// separators, no leading dot (which would hide the file), never empty.
-    private var safeBaseName: String {
-        var base = Self.baseName(outputName)
-            .replacingOccurrences(of: "/", with: "-")
-            .replacingOccurrences(of: ":", with: "-")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        while base.hasPrefix(".") { base.removeFirst() }
-        if base.isEmpty, let fileURL { base = Self.baseName(Self.defaultOutputName(for: fileURL)) }
-        return base.isEmpty ? "presentation-accessible" : base
-    }
+    private var safeBaseName: String { CopyNames.safeBase(outputName, original: fileURL) }
 
     /// The PowerPoint name, used for the preview and the report.
     private var pptxName: String { safeBaseName + ".pptx" }
@@ -959,7 +782,7 @@ final class AppModel {
             reviewed: Array(reviewed),
             altText: altText,
             titles: titles,
-            commentDate: Self.commentDate(),
+            commentDate: RunOptions.commentDate(Date()),
             languageHints: languageHints.isEmpty ? nil : languageHints,
             pictureText: pictureText.isEmpty ? nil : pictureText
         )
@@ -1216,8 +1039,8 @@ final class AppModel {
 
     /// One slide of the original deck, for Quick Look.
     func originalSlide(_ number: Int) async -> URL? {
-        guard let fileData, (1...max(slideCount, 1)).contains(number) else { return nil }
-        return try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
+        guard let beforeDeck, (1...max(slideCount, 1)).contains(number) else { return nil }
+        return try? await slideCopies.url(of: number, in: beforeDeck)
     }
 
     /// What the preview on hand was made from (see `buildFingerprint`).
@@ -1243,8 +1066,18 @@ final class AppModel {
     /// bytes, so the preview always matches what is saved.
     @discardableResult
     func ensurePreview() async -> Bool {
-        if preview != nil, afterData != nil, let built = builtFingerprint, built == buildFingerprint { return true }
+        if preview != nil, afterDeck != nil, let built = builtFingerprint, built == buildFingerprint { return true }
         return await buildPreview()
+    }
+
+    @ObservationIgnored private let previewRebuild = DelayedWork(after: .milliseconds(500))
+    /// The engine making the copy. Cancelled when a newer copy is asked for.
+    @ObservationIgnored private var copyTask: Task<ApplyResult, Error>?
+
+    /// Makes the copy again after a choice changes in Preview. Several quick
+    /// changes make one new copy, not one each.
+    func buildPreviewSoon() {
+        previewRebuild.schedule { [weak self] in _ = await self?.ensurePreview() }
     }
 
     /// Makes the accessible copy with the current choices. Returns false if
@@ -1254,6 +1087,10 @@ final class AppModel {
         guard let fileData, let fileURL else { return false }
         beginBusy()
         defer { endBusy() }
+        // This copy has every choice made so far, so none is waiting, and an
+        // older copy the engine has not started on is not needed.
+        previewRebuild.cancel()
+        copyTask?.cancel()
         previewRequest += 1
         let request = previewRequest
         let generation = fileGeneration
@@ -1262,7 +1099,12 @@ final class AppModel {
         // Taken after the suggestions, which are part of the choices.
         let fingerprint = buildFingerprint
         do {
-            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, convertedFrom: convertedFromPDF ? "pdf" : nil, progress: progressHandler())
+            let options = options, name = pptxName, source = convertedFromPDF ? "pdf" : nil, progress = progressHandler()
+            let work = Task {
+                try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progress)
+            }
+            copyTask = work
+            let result = try await work.value
             // Only the newest request for the file still open may change the
             // preview; an older, slower one would show out-of-date choices.
             guard request == previewRequest, generation == fileGeneration else { return false }
@@ -1270,11 +1112,10 @@ final class AppModel {
             errorMessage = nil
             preview = result
             builtFingerprint = fingerprint
-            afterData = result.fileData
-            let oldVersion = afterVersion
-            afterVersion = UUID().uuidString
+            let oldDeck = afterDeck
+            afterDeck = DeckVersion(slot: "after", data: result.fileData)
             await showSlide(previewSlide, part: previewPart, announcing: false)
-            if let oldVersion { discardSlideCopies(version: oldVersion) }
+            if let oldDeck { slideCopies.discard(oldDeck) }
             return true
         } catch {
             guard request == previewRequest, generation == fileGeneration else { return false }
@@ -1283,69 +1124,16 @@ final class AppModel {
         }
     }
 
-    // MARK: Temporary files
-
-    /// Deletes the one-slide copies of an out-of-date version of a deck.
-    private func discardSlideCopies(version: String) {
-        for (key, task) in slideCopies where key.contains("-\(version)-") {
-            slideCopies[key] = nil
-            Task { if let url = try? await task.value { try? FileManager.default.removeItem(at: url) } }
-        }
-    }
-
-    /// Deletes every preview file made for the open file.
-    private func removePreviewFiles() {
-        for task in slideCopies.values {
-            Task { if let url = try? await task.value { try? FileManager.default.removeItem(at: url) } }
-        }
-    }
-
-    /// Preview, slide, import and export files left in the temporary folder
-    /// by an earlier run (for example one that quit unexpectedly). They are
-    /// listed now, before any file is opened, so files this run is about to
-    /// make (a file opened from Finder at launch) are never in the list.
-    private static func removeLeftoverTemporaryFiles() {
-        let manager = FileManager.default
-        let temporary = manager.temporaryDirectory
-        var leftovers: [URL] = []
-        for folder in ["AccessibleSlidesSlides", "AccessibleSlidesImport"] {
-            let url = temporary.appendingPathComponent(folder, isDirectory: true)
-            leftovers += ((try? manager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? [])
-        }
-        let names = (try? manager.contentsOfDirectory(atPath: temporary.path)) ?? []
-        for name in names where name.hasPrefix("AccessibleSlidesPreview-") || name.hasPrefix("AccessibleSlidesExport-")
-            || name.hasPrefix(DeckFile.temporaryPrefix) {
-            leftovers.append(temporary.appendingPathComponent(name))
-        }
-        // Decks another app passed to the Make Slides Accessible action. The
-        // shortcut may still be using a recent one.
-        for name in names where name.hasPrefix("AccessibleSlidesShortcut-") {
-            let url = temporary.appendingPathComponent(name)
-            let made = (try? url.resourceValues(forKeys: [.creationDateKey]))?.creationDate ?? Date()
-            if made < Date().addingTimeInterval(-24 * 60 * 60) { leftovers.append(url) }
-        }
-        guard !leftovers.isEmpty else { return }
-        Task.detached(priority: .utility) {
-            for url in leftovers { try? FileManager.default.removeItem(at: url) }
-        }
-    }
+    // MARK: Slides shown in Preview
 
     var slideCount: Int { analysis?.slideCount ?? 0 }
-
-    /// Now, in the form PowerPoint uses for comment dates.
-    private static func commentDate() -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
-        return formatter.string(from: Date())
-    }
 
     /// Shows the same slide in both preview panes. Quick Look cannot be told
     /// which page to show, so each pane gets a one-slide copy of its deck.
     /// Both copies are ready before either pane changes, so Before and After
     /// always move together.
     func showSlide(_ number: Int, part: Int = 1, announcing: Bool = true) async {
-        guard let fileData, slideCount > 0 else { return }
+        guard let beforeDeck, slideCount > 0 else { return }
         let number = min(max(number, 1), slideCount)
         previewSlide = number
         previewPart = min(max(part, 1), previewParts)
@@ -1354,11 +1142,11 @@ final class AppModel {
         let request = slideRequest
         do {
             // Taken before waiting, so both panes come from the same deck.
-            let afterData = self.afterData, afterVersion = self.afterVersion
-            let beforeURL = try await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
+            let afterDeck = self.afterDeck
+            let beforeURL = try await slideCopies.url(of: number, in: beforeDeck)
             var after: URL?
-            if let afterData, let afterVersion {
-                after = try await slideCopy(slot: "after", version: afterVersion, data: afterData, number: afterSlideNumber(number, part: shownPart))
+            if let afterDeck {
+                after = try await slideCopies.url(of: afterSlideNumber(number, part: shownPart), in: afterDeck)
             }
             // A quicker, later click wins; an older request never overwrites it.
             guard request == slideRequest else { return }
@@ -1379,53 +1167,29 @@ final class AppModel {
     /// Makes the neighbouring slides ready in the background, so Next and
     /// Previous are instant.
     private func prefetchSlides(around number: Int) {
-        guard let fileData else { return }
         // Taken now, together: by the time the work below runs, another file
         // may be open, and this deck must not be kept as that one's.
-        let beforeVersion = self.beforeVersion, afterData = self.afterData, afterVersion = self.afterVersion
+        guard let beforeDeck else { return }
+        let afterDeck = self.afterDeck
         for neighbour in [number + 1, number - 1] where neighbour >= 1 && neighbour <= slideCount {
             Task {
-                guard beforeVersion == self.beforeVersion else { return }
-                _ = try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: neighbour)
-                if let afterData, let afterVersion, afterVersion == self.afterVersion {
-                    _ = try? await slideCopy(slot: "after", version: afterVersion, data: afterData, number: afterSlideNumber(neighbour))
+                guard beforeDeck == self.beforeDeck else { return }
+                _ = try? await slideCopies.url(of: neighbour, in: beforeDeck)
+                if let afterDeck, afterDeck == self.afterDeck {
+                    _ = try? await slideCopies.url(of: afterSlideNumber(neighbour), in: afterDeck)
                 }
             }
         }
     }
 
-    private func slideCopy(slot: String, version: String, data: Data, number: Int) async throws -> URL {
-        let key = "\(slot)-\(version)-\(number)"
-        if let task = slideCopies[key] { return try await task.value }
-        let task = Task { () throws -> URL in
-            let copy = try await Engine.shared.slide(data, number: number, slot: slot, version: version)
-            return try Self.writeSlide(copy, name: "\(slot)-\(number)-\(UUID().uuidString)")
-        }
-        slideCopies[key] = task
-        do {
-            return try await task.value
-        } catch {
-            slideCopies[key] = nil
-            throw error
-        }
-    }
-
-    private nonisolated static func writeSlide(_ data: Data, name: String) throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesSlides", isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appendingPathComponent("\(name).pptx")
-        try data.write(to: url, options: .atomic)
-        return url
-    }
-
     func toggleExcluded(_ itemId: String) {
         if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
-        Task { await buildPreview() }
+        buildPreviewSoon()
     }
 
     func confirm(_ itemId: String) {
         reviewed.insert(itemId)
-        Task { await buildPreview() }
+        buildPreviewSoon()
     }
 
     // MARK: Reading order
@@ -1467,16 +1231,11 @@ final class AppModel {
         announce(String(localized: "The automatic reading order is back."))
     }
 
-    /// Several quick moves make one new copy, not one each.
     private func rebuildForReadingOrder() {
         // A new order has not been undone or checked yet.
         excluded.remove(readingOrderItem)
         reviewed.remove(readingOrderItem)
-        readingOrderTask?.cancel()
-        readingOrderTask = Task {
-            try? await Task.sleep(for: .milliseconds(500))
-            if !Task.isCancelled { await ensurePreview() }
-        }
+        buildPreviewSoon()
     }
 
     // MARK: Export
@@ -1493,7 +1252,7 @@ final class AppModel {
         errorMessage = nil
         let generation = fileGeneration
         guard let destination = chooseDestination(for: fileURL, chooseFormat: chooseFormat), generation == fileGeneration else { return }
-        if Self.isSameFile(destination, fileURL) {
+        if CopyNames.isSameFile(destination, fileURL) {
             fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
             return
         }
@@ -1513,29 +1272,24 @@ final class AppModel {
             if format.needsLibreOffice || format.needsKeynote {
                 // LibreOffice or Keynote converts the fixed PowerPoint file in a private
                 // temporary folder; only the finished file is moved to the selected folder.
-                let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
-                try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-                defer { try? FileManager.default.removeItem(at: work) }
-                let pptx = work.appendingPathComponent(name)
                 beginBusy()
                 defer { endBusy() }
-                try await Self.write(data, to: pptx)
-                let converted: URL
                 if format.needsKeynote {
                     announce(String(localized: "Saving a Keynote copy with Keynote."))
-                    converted = try await KeynoteConverter.convertToKeynote(pptx)
                 } else {
                     announce(String(localized: "Converting to \(format.label) with LibreOffice."))
-                    converted = try await OfficeConverter.convert(pptx, to: format)
                 }
-                try await Self.save(to: destination) { try FileManager.default.moveItem(at: converted, to: $0) }
+                try await TemporaryFiles.withExportFolder { work in
+                    let converted = try await format.convert(data, named: name, in: work)
+                    try await Self.save(to: destination) { try FileManager.default.moveItem(at: converted, to: $0) }
+                }
             } else {
                 try await Self.save(to: destination) { try data.write(to: $0, options: .withoutOverwriting) }
             }
             var reportURL: URL?
             do {
                 func unused(_ ending: String) -> URL {
-                    Self.unusedURL(destination.deletingPathExtension().appendingPathExtension(ending))
+                    CopyNames.unused(destination.deletingPathExtension().appendingPathExtension(ending))
                 }
                 for (format, text) in [(ReportFormat.html, preview.reportHtml), (.csv, preview.reportCsv)] where reports.contains(format) {
                     let url = unused("report.\(format.rawValue)")
@@ -1547,14 +1301,14 @@ final class AppModel {
                 }
                 // Last, as LibreOffice can fail and the others must not be lost.
                 if reports.contains(.pdf) {
-                    let work = FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true)
-                    try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-                    defer { try? FileManager.default.removeItem(at: work) }
                     beginBusy()
                     defer { endBusy() }
-                    let made = try await OfficeConverter.reportPDF(from: preview.reportHtml, named: "report", in: work)
-                    let url = unused("report.pdf")
-                    try FileManager.default.moveItem(at: made, to: url)
+                    let url = try await TemporaryFiles.withExportFolder { work in
+                        let made = try await OfficeConverter.reportPDF(from: preview.reportHtml, named: "report", in: work)
+                        let url = unused("report.pdf")
+                        try FileManager.default.moveItem(at: made, to: url)
+                        return url
+                    }
                     reportURL = reportURL ?? url
                 }
             } catch {
@@ -1595,39 +1349,6 @@ final class AppModel {
         }.value
     }
 
-    /// True when both URLs name the same file. APFS is usually not case
-    /// sensitive, so "Talk.pptx" and "talk.pptx" can be one file: compare
-    /// the file system's own identity, or the paths ignoring case when the
-    /// destination does not exist yet.
-    static func isSameFile(_ a: URL, _ b: URL) -> Bool {
-        let key: Set<URLResourceKey> = [.fileResourceIdentifierKey]
-        if let idA = try? a.resourceValues(forKeys: key).fileResourceIdentifier,
-           let idB = try? b.resourceValues(forKeys: key).fileResourceIdentifier {
-            return idA.isEqual(idB)
-        }
-        return a.standardizedFileURL.path.lowercased() == b.standardizedFileURL.path.lowercased()
-    }
-
-    /// Writes a deck away from the main thread, so the window keeps
-    /// responding while a large one is saved. Never replaces a file.
-    private nonisolated static func write(_ data: Data, to url: URL) async throws {
-        try await Task.detached(priority: .userInitiated) {
-            try data.write(to: url, options: .withoutOverwriting)
-        }.value
-    }
-
-    static func unusedURL(_ url: URL) -> URL {
-        var candidate = url
-        var n = 2
-        let base = url.deletingPathExtension().lastPathComponent
-        let ext = url.pathExtension
-        while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)").appendingPathExtension(ext)
-            n += 1
-        }
-        return candidate
-    }
-
     /// The standard Save dialog, opened in the original's folder with the
     /// suggested name. Returns the chosen file, with the format's extension,
     /// and keeps the name for the report. Not sandboxed, so the report and
@@ -1662,7 +1383,7 @@ final class AppModel {
         }
         if url.pathExtension.lowercased() != exportFormat.fileExtension {
             // The dialog has not asked about replacing a file with this name.
-            url = Self.unusedURL(url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension))
+            url = CopyNames.unused(url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension))
         }
         outputName = url.lastPathComponent
         return url
@@ -1703,7 +1424,7 @@ final class AppModel {
                 if generation == fileGeneration { automaticStage = .upload }
                 return
             }
-            exportFormat = Self.automaticFormat(for: fileURL)
+            exportFormat = ExportFormat.automatic(for: fileURL)
             automaticStage = .ready
             announce(String(localized: "Your accessible copy is ready."))
         } catch {
@@ -1712,24 +1433,12 @@ final class AppModel {
         }
     }
 
-    /// Automatic saves in the format the file came in, where it can: .pptx stays
-    /// .pptx, .odp stays .odp and .key stays .key (made by Keynote). Old .ppt
-    /// and WPS (.dps, .dpt) files are saved as .pptx, the closest current
-    /// format, because writing the old format back would lose more.
-    static func automaticFormat(for url: URL?) -> ExportFormat {
-        switch url?.pathExtension.lowercased() {
-        case "odp": OfficeConverter.isAvailable ? .odp : .pptx
-        case "key": KeynoteConverter.isAvailable ? .key : .pptx
-        default: .pptx
-        }
-    }
-
     /// Explains on the Automatic ready screen when the copy is not saved in the
     /// same format as the original.
     var automaticFormatNote: String? {
         guard let fileURL else { return nil }
         let ext = "." + fileURL.pathExtension.lowercased()
-        guard Self.automaticFormat(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
+        guard ExportFormat.automatic(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
         // A deck converted from a PDF is saved as an editable .pptx; the
         // "Converted from a PDF" note already explains where it came from.
         if fileURL.pathExtension.lowercased() == "pdf" { return nil }
@@ -1776,6 +1485,8 @@ final class AppModel {
     /// Change, or an older preview replacing a newer one).
     private func stopWorkOnFile() {
         fileGeneration += 1
+        previewRebuild.cancel()
+        copyTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()

@@ -274,7 +274,7 @@ tools/accessible-slides/
 
 The checks and fixes live in one TypeScript engine. The Mac app runs it inside JavaScriptCore, which is built into macOS. The Tauri version will import the same TypeScript directly, so the rules, wording and fixes stay identical across platforms.
 
-**Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. CI checks that.
+**Trade-off.** Writing the engine in Swift would have made the Mac app slightly simpler, but the engine would then have to be rewritten for Tauri. TypeScript keeps one engine for both, can be tested without a Mac, and matches the project's web stack. The cost is a small bridge (`Model/Engine.swift`) and a built `engine.js` that must be kept in step with the source. The checks on GitHub fail when it is not, and `mac.yml` builds the app and runs its tests there too.
 
 **Large decks.** The engine reads only a deck's XML parts, but a file has to cross into JavaScriptCore as text. `Model/DeckPackage.swift` therefore gives the engine a copy in which pictures, video and sound are present but empty, and puts the original bytes back, unchanged, into the result. GIFs are sent whole, because the engine looks inside them for animation. If a check ever needs another kind of file, add it to `engineReads` there and in `engine/test/large-media.test.mjs`. One-slide previews show a video as its poster picture, without the video itself; the saved copy keeps it.
 
@@ -366,7 +366,7 @@ In Review Each Change, the Fix profile menu at the top of the Choose fixes step 
 
 ## Tests
 
-- **Rules** (`macos/Tests`): the alt text and title rules that use Foundation only. Run `sh Tests/run.sh` from `macos`, on a Mac or on Linux.
+- **Rules** (`macos/Tests`): the parts of the Mac app that use Foundation only, such as file opening, copy names, fix profiles, alt text rules and the one-slide previews. `EngineTypesTests` also compares the app's Swift copy of the engine's data (`Model/EngineTypes.swift`) with what `engine.js` really sends, so the two cannot drift apart unnoticed. Run `sh Tests/run.sh` from `macos`, on a Mac or on Linux (with Node.js).
 - **UI tests** (`macos/UITests`, Xcode 27.3 or later): Swift Testing with XCUIAutomation. They open `UITests/Fixtures/problem-deck.pptx` (a copy of the engine's test deck) and go all the way to a saved copy, once in Review Each Change (import, choose fixes, preview, export, with the report) and once in Automatic. They check that the copy is a real .pptx file, that it differs from the original, and that the original is unchanged. Run them in Xcode with Product › Test (⌘U), or from `macos`:
   `xcodebuild test -project EverySlide.xcodeproj -scheme AccessibleSlides -destination 'platform=macOS' -only-testing:EverySlideUITests`
   macOS asks once for permission for Xcode to control the computer (Accessibility). Debug builds read the test deck and the save folder from environment variables (`UITestSupport.swift`), because a UI test cannot use the folder picker; Release builds contain none of this.

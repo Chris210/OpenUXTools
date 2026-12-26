@@ -10,11 +10,14 @@ sample="$here/../../engine/test/fixtures/problem-deck.pptx"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 
-# Each test file is a script, so it is compiled as main.swift in its own folder.
+# Each test file is a script, so it is compiled as main.swift in its own
+# folder. Name first the file being tested, then any others it needs.
 build() {
-  mkdir "$out/$1"
-  cp "$here/$1Tests.swift" "$out/$1/main.swift"
-  swiftc -o "$out/$1/tests" "$model/$1.swift" "$out/$1/main.swift"
+  name=$1
+  mkdir "$out/$name"
+  cp "$here/${name}Tests.swift" "$out/$name/main.swift"
+  for file; do set -- "$@" "$model/$file.swift"; shift; done
+  swiftc -o "$out/$name/tests" "$@" "$here/LinuxShims.swift" "$out/$name/main.swift"
 }
 
 build DocumentReading
@@ -43,3 +46,28 @@ mkdir "$out/command"
 
 build ProfileFile
 "$out/ProfileFile/tests"
+
+build DelayedWork
+"$out/DelayedWork/tests"
+
+# DeckOpening reads files through DeckFile on a Mac.
+build DeckOpening DeckFile
+"$out/DeckOpening/tests" "$sample"
+
+build CopyNames
+mkdir "$out/names"
+"$out/CopyNames/tests" "$out/names"
+
+build SlideCopies
+"$out/SlideCopies/tests" "$out"
+
+# What the engine really sends, made by the engine.js inside the app. Without
+# Node.js, ENGINE_SAMPLES can name a folder of samples made earlier.
+samples=${ENGINE_SAMPLES:-$out/samples}
+[ -n "$ENGINE_SAMPLES" ] || node "$here/engine-samples.mjs" "$samples"
+
+build FixProfiles EngineTypes
+"$out/FixProfiles/tests" "$samples"
+
+build EngineTypes
+"$out/EngineTypes/tests" "$samples"

@@ -186,7 +186,7 @@ test('an IELTS band can be the reading level limit, except at AAA', () => {
   const { ieltsLimits } = call('catalogue');
   assert.deepEqual(ieltsLimits.map((l) => [l.bands, l.cefr, l.years]), [['4–5', 'B1', 7.9], ['5.5–6.5', 'B2', 8.4], ['7–8', 'C1', 9.6], ['8.5–9', 'C2', 9.9]]);
   // The Mac app checks profile files against its own copy of the ids.
-  const swift = readFileSync(new URL('../../macos/AccessibleSlides/Model/Engine.swift', import.meta.url), 'utf8');
+  const swift = readFileSync(new URL('../../macos/AccessibleSlides/Model/EngineTypes.swift', import.meta.url), 'utf8');
   assert.deepEqual(/static let ids: Set<String> = \[(.*)\]/.exec(swift)[1].match(/[\w-]+/g), ieltsLimits.map((l) => l.id));
 
   // About 9.5 years: over the limit for IELTS 5.5–6.5 and the default nine, under the one for IELTS 7–8.

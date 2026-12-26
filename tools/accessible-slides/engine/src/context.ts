@@ -53,6 +53,24 @@ export interface RunOptions {
   readingOrder?: Record<string, string[]>;
 }
 
+/**
+ * The name of every option. The type makes sure none is missing, and
+ * macos/Tests/EngineTypesTests.swift checks that the Mac app sends the same ones.
+ */
+export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
+  enabled: true,
+  settings: true,
+  excluded: true,
+  reviewed: true,
+  altText: true,
+  titles: true,
+  commentDate: true,
+  languageHints: true,
+  pictureText: true,
+  suggestAsComments: true,
+  readingOrder: true,
+};
+
 export type Severity = 'fail' | 'review' | 'suggestion';
 
 export type ItemStatus =

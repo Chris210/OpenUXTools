@@ -35,7 +35,7 @@ struct ProfilePicker: View {
 
     /// The menu has one line for each need, so the audience in use is kept
     /// when the need changes, and is not part of the choice shown.
-    private var choice: Binding<AppModel.ProfileChoice> {
+    private var choice: Binding<ProfileChoice> {
         Binding(get: {
             guard let need = model.reviewPreset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
             return .preset(first.id)
@@ -49,21 +49,21 @@ struct ProfilePicker: View {
     private var profiles: some View {
         TitledMenu(title: "Fix profile") {
             Picker("Fix profile", selection: choice) {
-                ForEach(AppModel.BuiltInProfile.allCases) { profile in
-                    Text(profile.label).menuText().tag(AppModel.ProfileChoice.builtIn(profile))
+                ForEach(BuiltInProfile.allCases) { profile in
+                    Text(profile.label).menuText().tag(ProfileChoice.builtIn(profile))
                 }
                 Divider()
                 ForEach(presets.filter(\.first)) { preset in
-                    Text(verbatim: preset.need.fromCatalogue).menuText().tag(AppModel.ProfileChoice.preset(preset.id))
+                    Text(verbatim: preset.need.fromCatalogue).menuText().tag(ProfileChoice.preset(preset.id))
                 }
                 if !model.savedProfiles.isEmpty {
                     Divider()
                     ForEach(model.savedProfiles) { profile in
-                        Text(profile.name).menuText().tag(AppModel.ProfileChoice.saved(profile.id))
+                        Text(profile.name).menuText().tag(ProfileChoice.saved(profile.id))
                     }
                 }
                 Divider()
-                Text("Custom").menuText().tag(AppModel.ProfileChoice.custom)
+                Text("Custom").menuText().tag(ProfileChoice.custom)
                     .disabled(!model.hasCustomProfile && model.profileChoice != .custom)
             }
         }
@@ -99,7 +99,7 @@ struct SaveProfileButton: View {
 /// asks first in a dialogue instead (HIG, Alerts).
 private struct RemoveProfileButton: View {
     @Environment(AppModel.self) private var model
-    let profile: AppModel.SavedProfile
+    let profile: SavedProfile
 
     var body: some View {
         HoldToConfirmButton(
