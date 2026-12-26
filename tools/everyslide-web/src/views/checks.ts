@@ -112,6 +112,14 @@ export function imagesView(): View {
     next.replaceChildren(last ? onward('images') : button(wanted === 'next' ? 'primary' : 'secondary', wanted === 'next' ? 'Next Image' : 'Skip for Now', () => select(app.image + 1), undefined, 'arrow'));
   };
 
+  /** Keeps the open image in sight in a long list, without moving the page. */
+  const reveal = () => {
+    const [item, box] = [items[app.image]!.getBoundingClientRect(), list.getBoundingClientRect()];
+    // The bar with Back and Next covers the end of the list in a low window.
+    const bottom = Math.min(box.bottom, document.querySelector('.actions')!.getBoundingClientRect().top);
+    if (item.top < box.top) list.scrollTop += item.top - box.top - 8;
+    else if (item.bottom > bottom) list.scrollTop += item.bottom - bottom + 8;
+  };
   const select = (index: number, focus = true) => {
     app.image = index;
     const image = images[index]!;
@@ -145,15 +153,18 @@ export function imagesView(): View {
       field, added);
     save();
     if (focus) {
+      reveal();
       title.focus({ preventScroll: true });
-      detail.scrollIntoView({ block: 'nearest' });
+      // Beside the list it is in view already, and the page stays still.
+      const { top } = title.getBoundingClientRect();
+      if (top < 0 || top > innerHeight * 0.75) detail.scrollIntoView({ block: 'nearest' });
     }
   };
-  select(app.image, false);
-
   // On a phone the list folds away, so the open image comes first.
   const list = h('details', { class: 'images__list' }, h('summary', { class: 'strong' }, 'All images'), h('ul', {}, ...items.map((item) => h('li', {}, item))));
   list.open = matchMedia('(min-width: 60rem)').matches;
+  select(app.image, false);
+  requestAnimationFrame(reveal); // once the list is on the page
 
   return {
     title: 'Describe your images',
@@ -161,7 +172,7 @@ export function imagesView(): View {
     content: [
       heading('Step 3 of 4 · Images', 'Describe your images', 'A description tells people who can’t see the image what it shows.'),
       h('div', { class: 'images' },
-        h('div', {}, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'The Mac app'), ' can draft these for you to check.')),
+        h('div', { class: 'images__side' }, h('div', { class: 'images__fit' }, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'The Mac app'), ' can draft these for you to check.'))),
         detail),
       drawnNote(),
     ],
