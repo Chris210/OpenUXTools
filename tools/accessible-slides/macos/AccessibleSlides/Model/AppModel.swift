@@ -444,6 +444,11 @@ final class AppModel {
         didSet { UserDefaults.standard.set(customEnabled, forKey: "customProfile") }
     }
 
+    /// The preset's limits that went with them, if any.
+    private var customLimits = UserDefaults.standard.data(forKey: "customLimits").flatMap({ try? JSONDecoder().decode(Preset.Limits.self, from: $0) }) {
+        didSet { UserDefaults.standard.set(customLimits.flatMap { try? JSONEncoder().encode($0) }, forKey: "customLimits") }
+    }
+
     private static func loadSavedProfiles() -> [SavedProfile] {
         guard let data = UserDefaults.standard.data(forKey: "savedProfiles") else { return [] }
         return (try? JSONDecoder().decode([SavedProfile].self, from: data)) ?? []
@@ -505,6 +510,7 @@ final class AppModel {
             for check in catalogue.checks { values[check.id] = saved.enabled[check.id] ?? check.defaultOn }
         case .custom:
             guard !customEnabled.isEmpty else { return }
+            limits = customLimits
             for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
         }
         setProfile(values, settings: ownSettings, limits: limits)
@@ -521,16 +527,20 @@ final class AppModel {
         keepCustom()
     }
 
-    /// Saves the current switches under a name, or replaces a saved profile with the same name.
-    func saveCurrentProfile(named rawName: String) {
-        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        // With a preset's limits, as they are now.
-        let limits = reviewLimits.map { review in
+    /// The limits of the preset the switches came from, as they are now.
+    private var currentLimits: Preset.Limits? {
+        reviewLimits.map { review in
             Preset.Limits(minimumPointSize: review.limits.minimumPointSize.map { _ in settings.minimumPointSize },
                           longSentenceWords: review.limits.longSentenceWords.map { _ in settings.longSentenceWords },
                           readingLimit: review.limits.readingLimit.map { _ in settings.readingLimit })
         }
+    }
+
+    /// Saves the current switches under a name, or replaces a saved profile with the same name.
+    func saveCurrentProfile(named rawName: String) {
+        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        let limits = currentLimits
         if let index = savedProfiles.firstIndex(where: { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) {
             savedProfiles[index].enabled = enabled
             savedProfiles[index].limits = limits
@@ -578,7 +588,10 @@ final class AppModel {
     }
 
     private func keepCustom() {
-        if !isSettingProfile, catalogue != nil, profileChoice == .custom { customEnabled = enabled }
+        if !isSettingProfile, catalogue != nil, profileChoice == .custom {
+            customEnabled = enabled
+            customLimits = currentLimits
+        }
     }
 
     private func saveSettings() {

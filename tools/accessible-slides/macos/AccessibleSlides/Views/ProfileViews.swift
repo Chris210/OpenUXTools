@@ -27,6 +27,10 @@ struct ProfilePicker: View {
                 }
             }
         }
+        // Whatever ends the preset, such as changing a switch by hand.
+        .onChange(of: model.reviewPreset?.audience, initial: true) { _, now in
+            if let now, !now.isEmpty { audience = now }
+        }
     }
 
     /// The menu has one line for each need, so the audience in use is kept
@@ -36,7 +40,6 @@ struct ProfilePicker: View {
             guard let need = model.reviewPreset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
             return .preset(first.id)
         }, set: { new in
-            if let now = model.reviewPreset?.audience, !now.isEmpty { audience = now }
             guard case .preset(let id) = new, let need = presets.first(where: { $0.id == id })?.need,
                   let preset = model.catalogue?.preset(need: need, audience: audience) else { return model.choose(new) }
             model.choose(.preset(preset.id))
