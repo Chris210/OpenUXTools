@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return menu
     }
 
-    @objc private func chooseFromDock() {
+    @MainActor @objc private func chooseFromDock() {
         NSApp.activate()
         chooseFile?()
     }

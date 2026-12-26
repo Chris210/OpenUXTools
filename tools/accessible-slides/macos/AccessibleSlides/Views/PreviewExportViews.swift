@@ -418,7 +418,7 @@ private struct CheckedToggle: View {
     let isChecked: Bool
     let canCheck: Bool
     let what: String
-    let set: (Bool) -> Void
+    let set: @MainActor (Bool) -> Void
 
     var body: some View {
         Toggle(isOn: Binding(get: { isChecked }, set: set)) {
