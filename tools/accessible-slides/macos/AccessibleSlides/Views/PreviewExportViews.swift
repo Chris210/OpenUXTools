@@ -583,7 +583,7 @@ private struct AltTextEditor: View {
                         what: String(localized: "alt text on slide \(image.slide)")
                     ) { checked in
                         model.altText[image.key] = { var d = decision.wrappedValue; d.reviewed = checked; return d }()
-                        Task { await model.buildPreview() }
+                        model.buildPreviewSoon()
                     }
                 }
             }
@@ -618,7 +618,7 @@ private struct TitleEditor: View {
                     what: String(localized: "title on slide \(slide)")
                 ) { checked in
                     model.titles[slide]?.reviewed = checked
-                    Task { await model.buildPreview() }
+                    model.buildPreviewSoon()
                 }
             }
         }

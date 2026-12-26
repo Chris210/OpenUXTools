@@ -43,3 +43,6 @@ mkdir "$out/command"
 
 build ProfileFile
 "$out/ProfileFile/tests"
+
+build DelayedWork
+"$out/DelayedWork/tests"

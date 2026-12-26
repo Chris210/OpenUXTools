@@ -228,7 +228,6 @@ final class AppModel {
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
-    private var readingOrderTask: Task<Void, Never>?
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
     /// The words Vision reads in each picture, sent to the engine.
@@ -877,7 +876,8 @@ final class AppModel {
         altText = [:]
         titles = [:]
         readingOrder = [:]
-        readingOrderTask?.cancel()
+        previewRebuild.cancel()
+        copyTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()
@@ -1247,6 +1247,16 @@ final class AppModel {
         return await buildPreview()
     }
 
+    @ObservationIgnored private let previewRebuild = DelayedWork(after: .milliseconds(500))
+    /// The engine making the copy. Cancelled when a newer copy is asked for.
+    @ObservationIgnored private var copyTask: Task<ApplyResult, Error>?
+
+    /// Makes the copy again after a choice changes in Preview. Several quick
+    /// changes make one new copy, not one each.
+    func buildPreviewSoon() {
+        previewRebuild.schedule { [weak self] in _ = await self?.ensurePreview() }
+    }
+
     /// Makes the accessible copy with the current choices. Returns false if
     /// it failed (the error is shown) or a newer request replaced it.
     @discardableResult
@@ -1254,6 +1264,10 @@ final class AppModel {
         guard let fileData, let fileURL else { return false }
         beginBusy()
         defer { endBusy() }
+        // This copy has every choice made so far, so none is waiting, and an
+        // older copy the engine has not started on is not needed.
+        previewRebuild.cancel()
+        copyTask?.cancel()
         previewRequest += 1
         let request = previewRequest
         let generation = fileGeneration
@@ -1262,7 +1276,12 @@ final class AppModel {
         // Taken after the suggestions, which are part of the choices.
         let fingerprint = buildFingerprint
         do {
-            let result = try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: pptxName, date: Self.today, convertedFrom: convertedFromPDF ? "pdf" : nil, progress: progressHandler())
+            let options = options, name = pptxName, source = convertedFromPDF ? "pdf" : nil, progress = progressHandler()
+            let work = Task {
+                try await Engine.shared.apply(fileData, options: options, fileName: fileURL.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progress)
+            }
+            copyTask = work
+            let result = try await work.value
             // Only the newest request for the file still open may change the
             // preview; an older, slower one would show out-of-date choices.
             guard request == previewRequest, generation == fileGeneration else { return false }
@@ -1420,12 +1439,12 @@ final class AppModel {
 
     func toggleExcluded(_ itemId: String) {
         if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
-        Task { await buildPreview() }
+        buildPreviewSoon()
     }
 
     func confirm(_ itemId: String) {
         reviewed.insert(itemId)
-        Task { await buildPreview() }
+        buildPreviewSoon()
     }
 
     // MARK: Reading order
@@ -1467,16 +1486,11 @@ final class AppModel {
         announce(String(localized: "The automatic reading order is back."))
     }
 
-    /// Several quick moves make one new copy, not one each.
     private func rebuildForReadingOrder() {
         // A new order has not been undone or checked yet.
         excluded.remove(readingOrderItem)
         reviewed.remove(readingOrderItem)
-        readingOrderTask?.cancel()
-        readingOrderTask = Task {
-            try? await Task.sleep(for: .milliseconds(500))
-            if !Task.isCancelled { await ensurePreview() }
-        }
+        buildPreviewSoon()
     }
 
     // MARK: Export
@@ -1776,6 +1790,8 @@ final class AppModel {
     /// Change, or an older preview replacing a newer one).
     private func stopWorkOnFile() {
         fileGeneration += 1
+        previewRebuild.cancel()
+        copyTask?.cancel()
         suggestionTask?.cancel()
         suggestionTask = nil
         stopTitleSuggestions()

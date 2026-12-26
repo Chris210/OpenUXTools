@@ -536,7 +536,9 @@ actor Engine {
 
     /// `convertedFrom` is "pdf" when the deck was made from a PDF, so the
     /// report warns that its structure was guessed.
+    /// A call cancelled while it waited for the engine is not started.
     func apply(_ file: Data, options: RunOptions, fileName: String, outputName: String, date: String, convertedFrom: String? = nil, progress: ProgressHandler? = nil) throws -> ApplyResult {
+        try Task.checkCancellation()
         try installProgress(progress)
         defer { context?.globalObject.deleteProperty("reportSlide") }
         var names = ["fileName": fileName, "outputName": outputName, "date": date]
