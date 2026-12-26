@@ -106,20 +106,51 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) { content }
             .background(OUX.surface)
             .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-            // macOS 26 and later: no hairline. The card is told apart from
-            // the window by its fill alone, as grouped boxes are in macOS 27
-            // (design polish, 17 December 2026). Earlier systems keep the
-            // separator line. Increase Contrast always adds the 3:1 border.
-            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(CardEdge()))
+            // A fine line on every macOS, as in the web version's design,
+            // which Chris preferred to no line (26 December 2026).
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
     }
 }
 
-/// A card's edge: none on macOS 26 and later, the separator before that,
-/// the 3:1 border with Increase Contrast everywhere.
-private struct CardEdge: ShapeStyle {
-    func resolve(in environment: EnvironmentValues) -> Color {
-        if environment.colorSchemeContrast == .increased { return OUX.border }
-        return OUXGlassAvailability.isAvailable ? .clear : OUX.borderSubtle
+/// One count, large, with what it counts. Put a few in a `StatTiles` row.
+struct StatTile: View {
+    let value: Int
+    let label: String
+    var symbol: String?
+    var colour = OUX.textMuted
+
+    var body: some View {
+        HStack(spacing: OUX.space3) {
+            if let symbol {
+                Image(systemName: symbol).ouxFont(.heading).foregroundStyle(colour).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(value.formatted()).ouxFont(.title).monospacedDigit()
+                Text(label).ouxFont(.small, weight: .semibold).foregroundStyle(OUX.textMuted)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, OUX.space4)
+        .padding(.vertical, OUX.space3)
+        // As tall as the tallest tile in the row, with the numbers in line.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusLarge).strokeBorder(OUX.edge))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "\(label): \(value)"))
+    }
+}
+
+/// Equal tiles side by side, or one above the other where they do not fit.
+struct StatTiles<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: OUX.space3) { content }
+            VStack(spacing: OUX.space3) { content }
+        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -194,15 +225,16 @@ struct Callout: View {
     let text: String
 
     /// A warning (a triangle symbol) gets an orange symbol and edge, so it
-    /// stands apart from ordinary notes. The shape and title carry the
-    /// meaning too, not the colour alone (WCAG 1.4.1); both colours reach
-    /// 4.5:1 against the background, above the 3:1 WCAG 1.4.11 asks.
+    /// stands apart from ordinary notes, which are blue, and good news, which
+    /// is green. The symbol and words carry the meaning too, not the colour
+    /// alone (WCAG 1.4.1).
     private var isWarning: Bool { symbol.hasPrefix("exclamationmark") }
+    private var isGood: Bool { symbol.hasPrefix("checkmark") }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
             Image(systemName: symbol)
-                .foregroundStyle(isWarning ? OUX.warning : OUX.text)
+                .foregroundStyle(isWarning ? OUX.warning : isGood ? OUX.success : OUX.accentText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: OUX.space1) {
                 if let title { Text(title).ouxFont(.bodyLarge, weight: .bold) }
@@ -216,8 +248,9 @@ struct Callout: View {
         .foregroundStyle(OUX.text)
         .padding(OUX.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(OUX.surfaceSunken)
+        .background(isWarning ? OUX.warningTint : isGood ? OUX.successTint : OUX.accentTint)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium), when: !isWarning)
         .overlay {
             if isWarning {
                 RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.warning, lineWidth: 1.5)
@@ -388,7 +421,7 @@ private struct FloatingIf: ViewModifier {
         if floating {
             content.ouxFloatingButton(prominent: prominent)
         } else if prominent {
-            content.buttonStyle(.borderedProminent)
+            content.prominentButton()
         } else {
             content
         }
@@ -506,7 +539,7 @@ struct DropZone: View {
     private var chooseButton: some View {
         WrapRow(packing: .center) {
             Button(action: onChoose) { Text("Choose File…").controlText() }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .fixedSize()
             Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -559,7 +592,7 @@ struct DropZone: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .background(isTargeted ? Color.accentColor.opacity(0.08) : OUX.surface)
+        .background(isTargeted ? OUX.accentTint : OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)
@@ -574,7 +607,37 @@ struct DropZone: View {
     }
 }
 
+// MARK: - Scrolling
+
+/// As tall as its content, up to `maxHeight`; then it scrolls. For sheets,
+/// where large text must not push the buttons off the screen.
+struct FittedScroll<Content: View>: View {
+    let maxHeight: CGFloat
+    @ViewBuilder var content: Content
+    @State private var height: CGFloat = 0
+
+    var body: some View {
+        ScrollView {
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        // Shows for a moment that there is more to scroll to.
+        .scrollIndicatorsFlash(onAppear: true)
+        .frame(height: min(max(height, 80), maxHeight))
+    }
+}
+
 // MARK: - Helpers
+
+extension View {
+    /// The one main button on a screen: white text on the accent colour,
+    /// darkened where that is needed for 4.5:1. The tint is set here and not
+    /// for the whole window, as macOS also uses a window's tint for the text
+    /// of ordinary buttons, where it was too pale (WCAG 2.2 SC 1.4.3).
+    func prominentButton() -> some View { buttonStyle(.borderedProminent).tint(OUX.accentFill) }
+}
 
 /// Chris's choice (16 December 2026): wherever the interface names
 /// LibreOffice, the name links to its download page. The text is localised

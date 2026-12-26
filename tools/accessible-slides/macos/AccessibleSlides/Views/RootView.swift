@@ -119,6 +119,11 @@ struct RootView: View {
             }
         }
         .navigationTitle(model.windowTitle)
+        // Above the text size and Reduce Motion, so the sheets follow them too.
+        .sheet(item: $model.saved) { saved in
+            SavedSheet(saved: saved)
+        }
+        .sheet(isPresented: $model.isAskingToStartAgain) { StartAgainSheet() }
         .followsAppTextSize()
         // Reduce Motion: no animation anywhere in the window.
         .respectsReduceMotion()
@@ -150,9 +155,6 @@ struct RootView: View {
                 Text(verbatim: problem.message)
             }
         }
-        .sheet(item: $model.saved) { saved in
-            SavedSheet(saved: saved)
-        }
     }
 
     private func setNarrow(_ narrow: Bool) {
@@ -171,6 +173,7 @@ struct RootView: View {
 
 struct ModeSwitch: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
         HStack(spacing: OUX.space2) {
@@ -182,6 +185,9 @@ struct ModeSwitch: View {
                 options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) },
                 inToolbar: true
             )
+            // The toolbar has a fixed height, so larger text is cut off. The
+            // View menu has the same two choices.
+            .environment(\.ouxTextScale, min(scale, 1.3))
             .help("Automatic makes every change it can for you. Review Each Change lets you check each one.")
         }
     }
@@ -213,6 +219,7 @@ struct Sidebar: View {
                 ForEach(ProStep.allCases) { step in
                     StepRow(step: step, highlight: highlight)
                 }
+                if model.fileURL != nil { DeckCard().padding(.top, OUX.space4) }
             }
 
             Spacer(minLength: OUX.space5)
@@ -245,6 +252,38 @@ struct Sidebar: View {
     }
 }
 
+/// The open deck, under the steps, with the way to start again.
+private struct DeckCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space1) {
+            HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+                Image(systemName: "doc.text").foregroundStyle(OUX.accentText).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: model.windowTitle).ouxFont(.small, weight: .bold)
+                        .lineLimit(3).truncationMode(.middle)
+                        .help(Text(verbatim: model.windowTitle))
+                    if model.slideCount > 0 {
+                        Text("\(model.slideCount) slides").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    }
+                }
+            }
+            .accessibilityElement(children: .combine)
+            Button { model.askToStartAgain() } label: { Text("Start Again").controlText() }
+                .buttonStyle(.link)
+                .foregroundStyle(OUX.accentText)
+                // At least 24 pt to click (WCAG 2.2 SC 2.5.8).
+                .frame(minHeight: 28)
+                .accessibilityIdentifier("sidebar-start-again")
+        }
+        .padding(OUX.space3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
+    }
+}
+
 private struct StepRow: View {
     @Environment(AppModel.self) private var model
     let step: ProStep
@@ -264,14 +303,13 @@ private struct StepRowContent: View {
     let windowActive: Bool
     let highlight: Namespace.ID
     @Environment(\.ouxTextScale) private var textScale
-    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
 
     private var isDone: Bool { step != model.step && (step < model.furthestStep || step < model.step) }
 
     private var state: (label: String, colour: Color) {
         if step == model.step { return (String(localized: "Current step"), windowActive ? OUX.accentText : OUX.textMuted) }
         if isDone { return (String(localized: "Done"), OUX.success) }
-        return ("", OUX.textMuted)
+        return (String(localized: "To do"), OUX.textMuted)
     }
 
     private var reachable: Bool { model.fileURL != nil && step <= model.furthestStep }
@@ -289,11 +327,9 @@ private struct StepRowContent: View {
                     } else {
                         Circle().strokeBorder(OUX.border, lineWidth: 1.5)
                     }
-                    // Differentiate Without Colour: a finished step shows a
-                    // tick instead of its number, so current (filled, number),
-                    // done (filled, tick) and to do (outline, number) differ
-                    // in shape as well as colour.
-                    if isDone && differentiateWithoutColour {
+                    // Current (filled, number), done (filled, tick) and to do
+                    // (outline, number) differ in shape as well as colour.
+                    if isDone {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12 * textScale, weight: .bold))
                             .foregroundStyle(Color.white)
@@ -301,7 +337,7 @@ private struct StepRowContent: View {
                     } else {
                         Text("\(step.rawValue + 1)")
                             .ouxFont(.small, weight: .bold)
-                            .foregroundStyle(step == model.step || isDone ? Color.white : OUX.text)
+                            .foregroundStyle(step == model.step ? Color.white : OUX.text)
                     }
                 }
                 // Grows with the app's text size, so the number still fits at 200%.
@@ -309,13 +345,12 @@ private struct StepRowContent: View {
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(step.title).ouxFont(.body, weight: .semibold)
-                    if !state.label.isEmpty {
-                        Text(state.label).ouxFont(.small).foregroundStyle(state.colour)
-                    }
+                    Text(state.label).ouxFont(.small).foregroundStyle(state.colour)
                 }
                 Spacer()
             }
             .padding(.horizontal, OUX.space2)
+            .padding(.vertical, OUX.space1)
             .frame(minHeight: OUX.targetMinimum)
             .background {
                 if step == model.step {

@@ -68,7 +68,9 @@ struct SavedCopy: Identifiable {
     let id = UUID()
     let file: URL
     let report: URL?
-    let reviewCount: Int
+    let counts: ApplyCounts
+    /// What a person still has to look at, for the list on the saved sheet.
+    let toCheck: [Item]
     /// Which opened file it was made from (see `fileGeneration`).
     let generation: Int
 }
@@ -191,7 +193,7 @@ final class AppModel {
     var settings: EngineSettings = .defaults {
         didSet {
             saveSettings()
-            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() }
+            if settings.wcagLevel != oldValue.wcagLevel { changeLevel() } else if settings != oldValue { refreshFindings() }
         }
     }
     var excluded: Set<String> = []
@@ -725,6 +727,16 @@ final class AppModel {
         announce(message)
     }
 
+    /// The Start Again box is showing (see StartAgainSheet).
+    var isAskingToStartAgain = false
+
+    /// Closing the deck loses the alt text, titles and other choices made for
+    /// it, so the person is asked first. Done on the saved sheet does not ask.
+    func askToStartAgain() {
+        guard fileURL != nil, saved == nil else { return }
+        isAskingToStartAgain = true
+    }
+
     func closeFile() {
         openRequest += 1
         openTask?.cancel()
@@ -754,6 +766,7 @@ final class AppModel {
     private func resetFileState() {
         // Work still running for the previous file must not change this one.
         fileGeneration += 1
+        isAskingToStartAgain = false
         slideRequest += 1
         previewRequest += 1
         removePreviewFiles()
@@ -1010,6 +1023,25 @@ final class AppModel {
         }
     }
 
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
+
+    /// Checks the deck again after a limit changes on Choose Fixes, so the
+    /// slides listed beside each fix match it. Quiet: the step, titles, alt
+    /// text and the page all stay as they are.
+    private func refreshFindings() {
+        refreshTask?.cancel()
+        guard mode == .pro, analysis != nil, let fileData else { return }
+        let generation = fileGeneration
+        refreshTask = Task {
+            // Several clicks on a stepper make one check.
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled, generation == fileGeneration,
+                  let result = try? await Engine.shared.analyse(fileData, options: options, progress: nil),
+                  !Task.isCancelled, generation == fileGeneration else { return }
+            analysis = result
+        }
+    }
+
     /// The engine's title suggestions, for slides with no answer yet. After a
     /// mode switch, titles the person wrote or checked are still there.
     private func addTitleSuggestions(_ result: AnalysisResult) {
@@ -1080,6 +1112,19 @@ final class AppModel {
             suggested += 1
             if showProgress { altTextProgress = (min(suggested, toSuggest), toSuggest) }
         }
+    }
+
+    /// A picture from the deck, large enough for the sheet that checks alt text.
+    func largePicture(for image: ImageInfo) async -> NSImage? {
+        guard let fileData, let path = image.mediaPath,
+              let data = await Engine.shared.pictures(fileData, paths: [path]).data(path) else { return nil }
+        return await Thumbnail.make(from: data, longestSide: 1200)
+    }
+
+    /// One slide of the original deck, for Quick Look.
+    func originalSlide(_ number: Int) async -> URL? {
+        guard let fileData, (1...max(slideCount, 1)).contains(number) else { return nil }
+        return try? await slideCopy(slot: "before", version: beforeVersion, data: fileData, number: number)
     }
 
     /// What the preview on hand was made from (see `buildFingerprint`).
@@ -1424,7 +1469,7 @@ final class AppModel {
                 alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
                 alert.runModal()
             }
-            saved = SavedCopy(file: destination, report: reportURL, reviewCount: preview.counts.needsReview, generation: generation)
+            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.status == .needsReview || $0.status == .flag }, generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {

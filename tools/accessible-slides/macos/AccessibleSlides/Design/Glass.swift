@@ -114,9 +114,9 @@ private struct FloatingButtonStyle: ViewModifier {
         if #available(macOS 26.0, *) {
             if prominent {
                 if reduceTransparency || contrast == .increased {
-                    content.buttonStyle(.borderedProminent)
+                    content.prominentButton()
                 } else {
-                    content.buttonStyle(.glassProminent)
+                    content.buttonStyle(.glassProminent).tint(OUX.accentFill)
                 }
             } else if reduceTransparency {
                 content.buttonStyle(.bordered)
@@ -124,7 +124,7 @@ private struct FloatingButtonStyle: ViewModifier {
                 content.buttonStyle(.glass)
             }
         } else if prominent {
-            content.buttonStyle(.borderedProminent)
+            content.prominentButton()
         } else {
             content.buttonStyle(.bordered)
         }

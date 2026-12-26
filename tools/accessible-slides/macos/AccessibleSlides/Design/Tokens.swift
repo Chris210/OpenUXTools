@@ -30,12 +30,17 @@ enum OUX {
     static let borderSubtle = Color(nsColor: .separatorColor)
     /// The user's accent colour for text and icons, at 4.5:1 or more.
     static let accentText = Contrast.readable(.controlAccentColor)
-    /// The user's accent colour as a fill behind white text, at 4.5:1 or more.
+    /// The user's accent colour as a fill behind white text, at 5:1 or more.
     static let accentFill = Contrast.fillBehindWhite(.controlAccentColor)
     static let success = Contrast.readable(.systemGreen)
     static let successFill = Contrast.fillBehindWhite(.systemGreen)
     static let warning = Contrast.readable(.systemOrange)
     static let danger = Contrast.readable(.systemRed)
+    /// Pale backgrounds for notes: information, something to check, good news.
+    /// Solid, so they look the same on a card and on the page.
+    static let accentTint = Contrast.solid(.controlAccentColor, alpha: 0.10)
+    static let warningTint = Contrast.solid(.systemOrange, alpha: 0.10)
+    static let successTint = Contrast.solid(.systemGreen, alpha: 0.12)
     /// The logo tile and current-step number when the window is not in use.
     static let inactiveFill = Contrast.fillBehindWhite(.systemGray)
     /// The current-step highlight when the window is not in use: the
@@ -103,16 +108,17 @@ enum Contrast {
     }
 
     /// A system colour used as a fill behind white text or symbols. It is
-    /// returned unchanged when white on it reaches 4.5:1; otherwise it is
-    /// darkened just far enough.
+    /// returned unchanged when white on it reaches 5:1; otherwise it is
+    /// darkened just far enough. That is above the 4.5:1 WCAG asks for,
+    /// because Liquid Glass lightens the main button's fill a little.
     static func fillBehindWhite(_ base: NSColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             var result = base
             appearance.performAsCurrentDrawingAppearance {
                 let white = RGB(r: 1, g: 1, b: 1)
                 guard let colour = rgb(base, over: white) else { return }
-                if contrast(colour, white) >= 4.5 { return }
-                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= 4.5 }))
+                if contrast(colour, white) >= 5 { return }
+                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= 5 }))
             }
             return result
         })

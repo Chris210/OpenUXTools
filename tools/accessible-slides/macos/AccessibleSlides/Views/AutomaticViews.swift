@@ -215,14 +215,19 @@ private struct AutomaticReadyView: View {
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Saving…"),
-                back: { model.closeFile() }
+                back: { model.askToStartAgain() }
             ) {
                 if uncheckedCount > 0 { fixing = true } else { Task { await model.export(chooseFormat: true) } }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .sheet(isPresented: $fixing) {
-            AutomaticFixSheet(alt: model.altText, titles: model.titles)
+            ChecksSheet(
+                images: (model.analysis?.images ?? []).filter { $0.needsAltText && model.altText[$0.key]?.reviewed != true },
+                titleSlides: model.titles.keys.filter { model.titles[$0]?.reviewed == false },
+                alt: model.altText,
+                titles: model.titles
+            )
         }
     }
 
@@ -234,102 +239,6 @@ private struct AutomaticReadyView: View {
                 .accessibilityLabel(Text(verbatim: "\(label), \(value)"))
             Text(value).ouxFont(.body, weight: .bold)
                 .accessibilityHidden(true)
-        }
-    }
-}
-
-// Stage edits locally so Cancel leaves both the preview and export unchanged.
-private struct AutomaticFixSheet: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
-    @State var alt: [String: AltTextDecision]
-    @State var titles: [String: TitleDecision]
-
-    private func missing(_ image: ImageInfo) -> Bool {
-        guard let value = model.altText[image.key] else { return true }
-        return !value.decorative && value.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    var body: some View {
-        let images = (model.analysis?.images ?? []).filter { $0.needsAltText && model.altText[$0.key]?.reviewed != true }
-        VStack(alignment: .leading, spacing: OUX.space3) {
-            Text("Alt text and slide titles").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-            Text("Add missing descriptions or check the suggestions. You can leave items for later.").ouxFont(.body)
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: OUX.space4) {
-                    ForEach(images.filter(missing) + images.filter { !missing($0) }) { image in
-                        imageRow(image)
-                        Divider()
-                    }
-                    ForEach(model.titles.keys.filter { model.titles[$0]?.reviewed == false }.sorted { (Int($0) ?? 0) < (Int($1) ?? 0) }, id: \.self) { key in
-                        let title = Binding(get: { titles[key]?.text ?? "" }, set: { text in
-                            titles[key] = TitleDecision(text: text, reviewed: false)
-                        })
-                        Text("Slide \(key) title").ouxFont(.body, weight: .semibold)
-                        TextField("Title for slide \(key)", text: title).textFieldStyle(.roundedBorder)
-                        Toggle("Mark title as checked", isOn: Binding(get: { titles[key]?.reviewed == true }, set: { titles[key]?.reviewed = $0 }))
-                            .toggleStyle(.squashCheckbox)
-                            .disabled(title.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        Divider()
-                    }
-                }.padding(OUX.space2)
-            }
-            HStack {
-                Button { dismiss() } label: { Text("Cancel").controlText() }.keyboardShortcut(.cancelAction)
-                Spacer()
-                Button {
-                    for image in images {
-                        guard var value = alt[image.key] else { continue }
-                        value.text = value.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                        if value.decorative { value.text = "" }
-                        // Emptied on purpose: the suggestion was wrong, so it
-                        // must not be saved. The image counts as missing alt text.
-                        model.altText[image.key] = value.decorative || !value.text.isEmpty ? value : nil
-                    }
-                    for (key, value) in titles {
-                        if value.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                            // Every slide needs a title, so the app's own one returns.
-                            let own = model.analysis?.titles.first { String($0.slide) == key }?.suggestion ?? ""
-                            model.titles[key] = TitleDecision(text: own, reviewed: false)
-                        } else {
-                            model.titles[key] = value
-                        }
-                    }
-                    dismiss()
-                    Task { await model.buildPreview() }
-                } label: {
-                    Text("Apply and Return to Export").controlText()
-                }
-                .buttonStyle(.borderedProminent)
-            }.controlSize(.large)
-        }
-        .padding(OUX.space5)
-        .frame(minWidth: 560, idealWidth: 720, minHeight: 360, idealHeight: 540)
-    }
-
-    private func imageRow(_ image: ImageInfo) -> some View {
-        let key = image.key
-        let value = Binding(get: { alt[key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) },
-                            set: { alt[key] = $0 })
-        return HStack(alignment: .top, spacing: OUX.space4) {
-            if let thumbnail = model.thumbnails[key] {
-                Image(nsImage: thumbnail).resizable().scaledToFit().frame(width: 130, height: 100).accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: OUX.space2) {
-                Text("Slide \(image.slide) · \(image.name)").ouxFont(.body, weight: .semibold)
-                TextField("Alt text for slide \(image.slide), \(image.name)", text: Binding(get: { value.wrappedValue.text }, set: { text in
-                    value.wrappedValue = AltTextDecision(text: text, decorative: false, reviewed: false)
-                }), axis: .vertical)
-                .lineLimit(2...5).textFieldStyle(.roundedBorder).disabled(value.wrappedValue.decorative)
-                Toggle("Decorative image (screen readers skip it)", isOn: Binding(get: { value.wrappedValue.decorative }, set: { flag in
-                    value.wrappedValue = AltTextDecision(text: value.wrappedValue.text, decorative: flag, reviewed: flag)
-                }))
-                .toggleStyle(.squashCheckbox)
-                if !value.wrappedValue.decorative && !value.wrappedValue.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    Toggle("Mark alt text as checked", isOn: value.reviewed)
-                        .toggleStyle(.squashCheckbox)
-                }
-            }
         }
     }
 }

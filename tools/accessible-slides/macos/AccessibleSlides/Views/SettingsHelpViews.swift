@@ -544,7 +544,7 @@ struct PrivacySheet: View {
                 .readableLinks()
                 .accessibilityHint(Text("Opens the project on GitHub in your web browser"))
                 Button { dismiss() } label: { Text("Done").controlText() }
-                    .buttonStyle(.borderedProminent)
+                    .prominentButton()
                     .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)

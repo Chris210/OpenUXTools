@@ -59,14 +59,15 @@ struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.previewSlidesPinned) private var slidesPinned
     @State private var hasTrackpad = false
+    @State private var isChecking = false
 
-    /// How much of the deck is left to review and on which slides, as the
-    /// lists show one slide at a time. Only what can be ticked or kept here
+    /// The slides left to review, as the lists show one slide at a time. No
+    /// number, as Export counts items, not slides. Only what can be ticked or kept here
     /// is counted, so it can reach nothing left.
     private var stillToReview: String? {
         let toKeep = (model.preview?.items ?? []).filter { $0.status == .needsReview && !["alt-text", "slide-titles"].contains($0.checkId) }
         let slides = model.uncheckedSlides + toKeep.map { max($0.slide, 1) }
-        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slides.count.formatted()) · \(slideList(slides))"
+        return slides.isEmpty ? nil : "\(String(localized: "Still need your review")): \(slideList(slides))"
     }
 
     var body: some View {
@@ -89,6 +90,7 @@ struct PreviewView: View {
             // The lists under the slides keep the usual page width, so
             // their lines do not run the width of a wide window.
             VStack(alignment: .leading, spacing: OUX.space5) {
+                UncheckedNote { isChecking = true }
                 ReadingOrderPanel()
                 ReviewPanel()
                 PlainEnglishPanel()
@@ -97,6 +99,9 @@ struct PreviewView: View {
             .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
 
             StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
+        }
+        .sheet(isPresented: $isChecking) {
+            ChecksSheet(images: model.uncheckedImages, titleSlides: model.uncheckedTitles, alt: model.altText, titles: model.titles)
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
         .task {
@@ -461,10 +466,47 @@ private extension AppModel {
     /// Everything in the deck that a person ticks as checked, ticked or not.
     var imagesToReview: [ImageInfo] { isOn("alt-text") ? analysis?.images.filter(\.needsAltText) ?? [] : [] }
     var titlesToReview: [String] { isOn("slide-titles") ? Array(titles.keys) : [] }
+    /// The ones not ticked yet.
+    var uncheckedImages: [ImageInfo] { imagesToReview.filter { altText[$0.key]?.reviewed != true } }
+    var uncheckedTitles: [String] { titlesToReview.filter { titles[$0]?.reviewed != true } }
     /// The slide of each one not ticked yet, once for each.
-    var uncheckedSlides: [Int] {
-        imagesToReview.filter { altText[$0.key]?.reviewed != true }.map(\.slide)
-            + titlesToReview.filter { titles[$0]?.reviewed != true }.compactMap { Int($0) }
+    var uncheckedSlides: [Int] { uncheckedImages.map(\.slide) + uncheckedTitles.compactMap { Int($0) } }
+}
+
+/// What is left to check in the whole deck, with a way to go through it one
+/// at a time. The list below shows the same things slide by slide.
+private struct UncheckedNote: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
+    let check: () -> Void
+
+    var body: some View {
+        let images = model.uncheckedImages
+        let missing = images.filter { image in
+            guard let decision = model.altText[image.key] else { return true }
+            return !decision.decorative && decision.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }.count
+        let suggested = images.count - missing + model.uncheckedTitles.count
+        if missing + suggested > 0 {
+            TextWithControls(scale: scale, centred: true) {
+                HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                    Image(systemName: "eye").foregroundStyle(OUX.warning).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 0) {
+                        if missing > 0 { Text("Images with no alt text: \(missing).") }
+                        if suggested > 0 { Text("Suggested alt text and titles not yet checked: \(suggested).") }
+                    }
+                    .ouxFont(.body, weight: .semibold)
+                }
+                Button(action: check) {
+                    Text(missing > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…")).controlText()
+                }
+                .controlSize(.large)
+                .accessibilityIdentifier("check-one-by-one")
+            }
+            .padding(OUX.space4)
+            .background(OUX.warningTint, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+        }
     }
 }
 
@@ -798,7 +840,7 @@ struct ExportView: View {
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: OUX.space6) {
-                    options.frame(minWidth: 420)
+                    options.frame(minWidth: 420, idealWidth: 420, maxWidth: .infinity)
                     summary.frame(width: 320)
                 }
                 VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
@@ -884,6 +926,7 @@ struct ExportView: View {
                         .foregroundStyle(available ? OUX.text : OUX.textMuted)
                     Text(available ? detail(for: format) : (format.needsKeynote ? String(localized: "Needs Keynote on this Mac.") : String(localized: "Needs LibreOffice, which is free. See the link below.")))
                         .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
             }
@@ -901,11 +944,11 @@ struct ExportView: View {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
                 if let counts = model.preview?.counts {
-                    row(String(localized: "Changes applied"), counts.changesApplied)
-                    row(String(localized: "Alt text confirmed"), counts.altTextConfirmed)
-                    row(String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
-                    row(String(localized: "Still need your review"), counts.needsReview)
-                    row(String(localized: "Turned off"), counts.turnedOff)
+                    row("wand.and.stars", String(localized: "Changes applied"), counts.changesApplied)
+                    row("photo", String(localized: "Alt text confirmed"), counts.altTextConfirmed)
+                    row("textformat", String(localized: "Slide titles confirmed"), counts.titlesConfirmed)
+                    row("eye", String(localized: "Still need your review"), counts.needsReview)
+                    row("minus.circle", String(localized: "Turned off"), counts.turnedOff)
                     // Differentiate Without Colour: the link is underlined too.
                     Button { showingReport = true } label: {
                         Text("View Report").underline(differentiateWithoutColour)
@@ -926,9 +969,10 @@ struct ExportView: View {
         }
     }
 
-    private func row(_ label: String, _ value: Int) -> some View {
-        HStack {
-            Text(label).ouxFont(.body)
+    private func row(_ symbol: String, _ label: String, _ value: Int) -> some View {
+        HStack(spacing: OUX.space3) {
+            Image(systemName: symbol).foregroundStyle(OUX.textMuted).frame(width: 20).accessibilityHidden(true)
+            Text(label).ouxFont(.body).fixedSize(horizontal: false, vertical: true)
             Spacer()
             Text("\(value)").ouxFont(.body, weight: .bold)
                 .monospacedDigit()
@@ -1001,11 +1045,10 @@ private struct ReportWebView: NSViewRepresentable {
 struct SavedSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.ouxTextScale) private var scale
     let saved: SavedCopy
 
-    /// Whole sentences, so each language can word them its own way. The
-    /// count of items to check was given before saving, so it is not
-    /// repeated here (say each thing once).
+    /// Whole sentences, so each language can word them its own way.
     private var savedMessage: String {
         let name = saved.file.lastPathComponent
         return saved.report != nil
@@ -1014,43 +1057,99 @@ struct SavedSheet: View {
     }
 
     var body: some View {
-        VStack(spacing: OUX.space4) {
-            SavedTick()
-            Text("Accessible copy saved").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("saved-heading")
-            // A path always reads left to right, in Arabic and Hebrew too.
-            Text(saved.file.path(percentEncoded: false))
-                .environment(\.layoutDirection, .leftToRight)
-                .ouxFont(.small).textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 440)
-            Text(savedMessage)
-                .textSelection(.enabled)
-                .ouxFont(.body)
-                .frame(maxWidth: 440)
-            WrapRow(packing: .center) {
-                Button { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) } label: { Text("Show in Finder").controlText() }
-                if let report = saved.report {
-                    Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
-                }
-                Button(action: openCopy) { Text("Open").controlText() }
-                    .accessibilityLabel(Text("Open the accessible copy"))
-                Button(action: finish) { Text("Done").controlText() }
-                    .accessibilityIdentifier("saved-done")
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.defaultAction)
-            }
-            .controlSize(.large)
+        VStack(spacing: 0) {
+            FittedScroll(maxHeight: 520) { result.padding(OUX.space5) }
+            Divider()
+            actions.padding(OUX.space4)
         }
-        .multilineTextAlignment(.center)
-        .padding(OUX.space6)
-        .frame(width: 520)
+        .frame(width: 600 * min(scale, 1.3))
         .onExitCommand(perform: finish)
         .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
             Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
             Button("OK", role: .cancel) {}
         } message: {
             Text(openFailureMessage)
+        }
+    }
+
+    private var result: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            Text("Accessible copy saved").ouxFont(.title).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("saved-heading")
+            HStack(spacing: OUX.space3) {
+                SavedTick()
+                VStack(alignment: .leading, spacing: OUX.space1) {
+                    Text(savedMessage).ouxFont(.body, weight: .semibold)
+                    // A path always reads left to right, in Arabic and Hebrew too.
+                    Text(saved.file.path(percentEncoded: false))
+                        .environment(\.layoutDirection, .leftToRight)
+                        .ouxFont(.small)
+                }
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(OUX.space4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(OUX.successTint, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            StatTiles {
+                StatTile(value: saved.counts.changesApplied, label: String(localized: "Changes applied"))
+                StatTile(value: saved.counts.slidesChanged, label: String(localized: "Slides changed"))
+                StatTile(value: saved.toCheck.count, label: String(localized: "Items to check"))
+            }
+            if !toCheck.isEmpty { checkList }
+        }
+    }
+
+    private var actions: some View {
+        WrapRow(packing: .trailing) {
+            Button { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) } label: { Text("Show in Finder").controlText() }
+            if let report = saved.report {
+                Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
+            }
+            Button(action: openCopy) { Text("Open").controlText() }
+                .accessibilityLabel(Text("Open the accessible copy"))
+            Button(action: finish) { Text("Done").controlText() }
+                .accessibilityIdentifier("saved-done")
+                .prominentButton()
+                .keyboardShortcut(.defaultAction)
+        }
+        .controlSize(.large)
+    }
+
+    /// One line for each kind of thing to check, with all its slides.
+    private var toCheck: [(id: String, title: String, slides: [Int])] {
+        var order: [String] = []
+        var slides: [String: [Int]] = [:]
+        for item in saved.toCheck {
+            if slides[item.checkId] == nil { order.append(item.checkId) }
+            slides[item.checkId, default: []].append(item.slide)
+        }
+        return order.map { (id: $0, title: model.catalogue?.check($0)?.displayTitle ?? $0, slides: slides[$0] ?? []) }
+    }
+
+    private var checkList: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text("Still need your review").ouxFont(.bodyLarge, weight: .bold).accessibilityAddTraits(.isHeader)
+            Card { checkRows }
+        }
+    }
+
+    private var checkRows: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(toCheck, id: \.id) { row in
+                HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                    Image(systemName: "eye").foregroundStyle(OUX.warning).accessibilityHidden(true)
+                    Text(row.title).ouxFont(.body, weight: .semibold)
+                    Spacer(minLength: OUX.space3)
+                    Text(slideList(row.slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        .multilineTextAlignment(.trailing)
+                }
+                .padding(.horizontal, OUX.space4)
+                .padding(.vertical, OUX.space3)
+                .accessibilityElement(children: .combine)
+                if row.id != toCheck.last?.id { CardDivider() }
+            }
         }
     }
 

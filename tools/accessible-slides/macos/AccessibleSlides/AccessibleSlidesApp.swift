@@ -83,12 +83,10 @@ struct AccessibleSlidesApp: App {
 
     var body: some Scene {
         Window("EverySlide", id: "main") {
-            // Buttons and controls take the user's accent colour, darkened
-            // only when white text on it would fall below 4.5:1. The focus
-            // ring keeps the system's own accent colour.
+            // Controls take the user's accent colour. The main button darkens it
+            // where white text needs that (see `prominentButton`).
             RootView()
                 .writingToolsSetting()
-                .tint(OUX.accentFill)
                 .environment(model)
                 .opensHelpWhenRequested()
                 .onAppear {
@@ -156,11 +154,11 @@ struct AccessibleSlidesApp: App {
                 } label: {
                     MenuItemLabel("Open Recent", systemImage: "clock")
                 }
-                Button { model.closeFile() } label: {
+                Button { model.askToStartAgain() } label: {
                     MenuItemLabel("Close File", systemImage: "xmark")
                 }
                 .keyboardShortcut("w", modifiers: [.command, .shift])
-                .disabled(model.fileURL == nil)
+                .disabled(model.fileURL == nil || model.saved != nil)
             }
             // View menu: Show/Hide Sidebar (⌃⌘S), as the HIG's standard View
             // menu has, then the two modes with ⌘1 and ⌘2.
@@ -208,7 +206,6 @@ struct AccessibleSlidesApp: App {
         Window("Help and Sources", id: "help") {
             HelpView()
                 .followsAppTextSize()
-                .tint(OUX.accentFill)
                 .respectsReduceMotion()
                 .environment(model)
         }
@@ -218,7 +215,6 @@ struct AccessibleSlidesApp: App {
             SettingsView()
                 .followsAppTextSize()
                 .writingToolsSetting()
-                .tint(OUX.accentFill)
                 .respectsReduceMotion()
                 .environment(model)
         }

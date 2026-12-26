@@ -7,11 +7,11 @@ import ImageIO
 enum Thumbnail {
     /// The lists show pictures at up to 130 by 100 points, which is 260 by
     /// 200 pixels on a Retina display.
-    private static let longestSide = 320
+    static let longestSide = 320
 
     /// A small copy of a picture, made away from the main thread. A photo
     /// takes about 48 MB of memory at 12 megapixels and under 0.5 MB here.
-    static func make(from data: Data) async -> NSImage? {
+    static func make(from data: Data, longestSide: Int = Thumbnail.longestSide) async -> NSImage? {
         let small = await Task.detached(priority: .userInitiated) {
             autoreleasepool { reduced(data, longestSide: longestSide) }
         }.value
