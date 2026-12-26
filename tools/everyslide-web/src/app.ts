@@ -55,6 +55,7 @@ export function changed(): void {
 }
 
 const CHECKING_AT_LEAST = 500;
+const COPY_UP_TO = 100_000_000;
 let lastDeck = 0;
 
 /** Checks a file, or says what to do when the page cannot read it. */
@@ -73,7 +74,8 @@ export async function openFile(file: File): Promise<void> {
   const { preset } = app;
   try {
     // The page's own copy, so nothing breaks if the file is moved or saved while the page is open.
-    const blob = new Blob([await file.arrayBuffer()]);
+    // A large deck is read from the disk as it is needed instead, and the engine checks it is still the same file.
+    const blob = file.size > COPY_UP_TO ? file : new Blob([await file.arrayBuffer()]);
     const [result] = await Promise.all([
       ask({ id, file: blob }, 'check', [{ settings: preset.settings }], (progress) => dispatchEvent(new CustomEvent('checking', { detail: progress }))),
       // Most decks take a fraction of a second. A screen that flashes past is hard to follow.
@@ -84,7 +86,7 @@ export async function openFile(file: File): Promise<void> {
     announce('Your slides are checked.');
     go('fixes', 'replace');
   } catch (error) {
-    const { code, message } = error instanceof EngineError ? error : { code: 'damaged', message: (error as Error).message };
+    const { code, message } = error instanceof EngineError ? error : { code: 'moved', message: (error as Error).message };
     if (code === 'cancelled' || id !== lastDeck) return;
     app.help = helpForError(code, message, file.name);
     go('help', 'replace');

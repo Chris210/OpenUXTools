@@ -2,60 +2,45 @@
 // Draws a slide from the opened deck, so people can see what a question is
 // about. It is drawn in the browser: nothing is uploaded.
 
-import type { PptxViewer } from '@aiden0z/pptx-renderer';
 import { button, h, icon, openDialog } from './dom.ts';
+import { ask } from './engine.ts';
 import type { Deck } from './model.ts';
 
 /** Slides are drawn at this width, then scaled to fit, so a resized window needs no new drawing. */
 const WIDTH = 960;
 
 type Drawn = { frame: HTMLElement; dispose: () => void };
-let open: { deck: number; viewer: Promise<PptxViewer>; ratio: number; drawn: Drawn[] } | null = null;
+let drawn: Drawn[] = [];
+/** The shape of the last slide drawn. Every slide in a deck has the same. */
+let ratio = 16 / 9;
 
-/** Lets go of the deck and its pictures. */
+/** Lets go of every picture. */
 export function forgetSlides(): void {
-  const old = open;
-  open = null;
-  if (!old) return;
-  for (const { dispose } of old.drawn) dispose();
-  old.viewer.then((viewer) => viewer.destroy(), () => {});
-}
-
-async function read(deck: Deck): Promise<PptxViewer> {
-  // Loaded only when a slide is about to be shown: it is larger than the rest of the page.
-  const { PptxViewer, parseZipLazyMedia, buildPresentation } = await import('@aiden0z/pptx-renderer');
-  const files = await parseZipLazyMedia(await deck.file.arrayBuffer());
-  const viewer = new PptxViewer(document.createElement('div'), { pdfjs: false, externalMedia: 'block' });
-  viewer.load(buildPresentation(files, { lazySlides: true }));
-  return viewer;
-}
-
-/** The deck, opened for drawing once. */
-function opened(deck: Deck) {
-  if (open?.deck !== deck.id) {
-    forgetSlides();
-    open = { deck: deck.id, viewer: read(deck), ratio: 16 / 9, drawn: [] };
-  }
-  return open!;
+  for (const { dispose } of drawn) dispose();
+  drawn = [];
 }
 
 async function draw(deck: Deck, slide: number, frame: HTMLElement): Promise<void> {
-  const deckOpen = opened(deck);
-  const viewer = await deckOpen.viewer;
-  if (open !== deckOpen || !frame.isConnected) return;
+  // The library is loaded only when a slide is about to be shown: it is larger than the rest of the page.
+  // It gets a deck that holds only this slide, so a large deck is never opened whole.
+  const [{ PptxViewer, parseZipLazyMedia, buildPresentation }, file] = await Promise.all([import('@aiden0z/pptx-renderer'), ask(deck, 'slide', [slide])]);
+  const presentation = buildPresentation(await parseZipLazyMedia(file), { lazySlides: true });
+  if (!frame.isConnected) return;
   // Drawings that have left the page are let go here, so looking through a long deck does not fill the memory.
-  deckOpen.drawn = deckOpen.drawn.filter((old) => old.frame.isConnected || void old.dispose());
-  deckOpen.ratio = viewer.slideWidth / viewer.slideHeight;
-  frame.style.aspectRatio = String(deckOpen.ratio);
+  drawn = drawn.filter((old) => old.frame.isConnected || void old.dispose());
 
+  const viewer = new PptxViewer(document.createElement('div'), { pdfjs: false, externalMedia: 'block' });
+  viewer.load(presentation);
+  ratio = viewer.slideWidth / viewer.slideHeight;
+  frame.style.aspectRatio = String(ratio);
   const sheet = h('span', { class: 'slide__sheet' });
   sheet.style.width = `${WIDTH}px`;
   frame.append(sheet);
-  const handle = viewer.renderThumbnailToContainer(slide - 1, sheet, { width: WIDTH });
+  const handle = viewer.renderThumbnailToContainer(0, sheet, { width: WIDTH });
   if (!handle) throw new Error('the deck has no such slide');
   const resize = new ResizeObserver(() => { sheet.style.transform = `scale(${frame.clientWidth / WIDTH})`; });
   resize.observe(frame);
-  deckOpen.drawn.push({ frame, dispose: () => { resize.disconnect(); handle.dispose(); } });
+  drawn.push({ frame, dispose: () => { resize.disconnect(); handle.dispose(); viewer.destroy(); } });
   await handle.ready;
 
   for (const el of sheet.querySelectorAll<HTMLElement>('[style*="font-family"]')) {
@@ -70,7 +55,7 @@ async function draw(deck: Deck, slide: number, frame: HTMLElement): Promise<void
 /** The slide itself, with a placeholder until it is drawn. It waits until it is nearly in view. */
 function drawing(deck: Deck, slide: number, failed: () => void): HTMLElement {
   const frame = h('span', { class: 'slide__frame', inert: true });
-  frame.style.aspectRatio = String(open?.deck === deck.id ? open.ratio : 16 / 9);
+  frame.style.aspectRatio = String(ratio);
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     seen.disconnect();
