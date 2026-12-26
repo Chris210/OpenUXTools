@@ -669,32 +669,16 @@ final class AppModel {
         openRequest += 1
         openTask?.cancel()
         let name = url.lastPathComponent
-        switch url.pathExtension.lowercased() {
-        case "key":
-            startOpening { await self.convertAndLoad(url, withKeynote: true, request: $0) }
-            return
-        case "ppt", "odp", "dps", "dpt":
-            startOpening { await self.convertAndLoad(url, request: $0) }
-            return
-        case "pdf":
-            // A PDF has lost the slide structure (titles, reading order, alt
-            // text) that the checks depend on, so ask for the original deck.
-            // The Import screen then offers to convert it anyway, with a
-            // warning; the original deck stays the recommended choice.
-            failToOpen(String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead."), pdf: url)
-            return
-        case "pptx", "ppsx", "potx":
-            // A PowerPoint show or template is the same kind of file; the
-            // copy is saved as an ordinary presentation (.pptx).
-            break
-        case "pptm", "ppsm", "potm":
-            failToOpen(String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here."))
-            return
-        default:
-            failToOpen(String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file."))
-            return
+        switch DeckOpening.route(for: url) {
+        case .read: startOpening { await self.load(url, request: $0) }
+        case .convertWithKeynote: startOpening { await self.convertAndLoad(url, withKeynote: true, request: $0) }
+        case .convertWithLibreOffice: startOpening { await self.convertAndLoad(url, request: $0) }
+        // The Import screen then offers to convert the PDF anyway, with a
+        // warning; the original deck stays the recommended choice.
+        case .pdf: failToOpen(DeckOpening.Problem.pdf.message(for: name), pdf: url)
+        case .macros: failToOpen(DeckOpening.Problem.macros.message(for: name))
+        case .notAPresentation: failToOpen(DeckOpening.Problem.notAPresentation.message(for: name))
         }
-        startOpening { await self.load(url, request: $0) }
     }
 
     /// Converts the PDF on the Import screen with LibreOffice, after the
@@ -767,32 +751,15 @@ final class AppModel {
     private func load(_ url: URL, presentedAs original: URL? = nil, fromPDF: Bool = false, request: Int) async {
         let name = (original ?? url).lastPathComponent
         beginBusy()
-        let read = await Task.detached(priority: .userInitiated) { () -> Data? in
-            var data: Data?
-            var coordinationError: NSError?
-            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordinationError) { readable in
-                data = try? DeckFile.read(readable)
-            }
-            return data ?? (try? DeckFile.read(url))
-        }.value
+        let read = await DeckOpening.read(url)
         endBusy()
         // A newer open or close came while this file was being read.
         guard request == openRequest else { return }
-        guard let data = read else {
-            failToOpen(String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive."))
+        if let problem = DeckOpening.problem(with: read) {
+            failToOpen(problem.message(for: name))
             return
         }
-        // Check the contents, not just the name: a .pptx file is a ZIP
-        // package; old .ppt and password-protected files are not.
-        let signature = [UInt8](data.prefix(4))
-        if signature == [0xD0, 0xCF, 0x11, 0xE0] {
-            failToOpen(String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here."))
-            return
-        }
-        guard signature == [0x50, 0x4B, 0x03, 0x04] else {
-            failToOpen(String(localized: "\(name) does not look like a PowerPoint (.pptx) file. It may be damaged. Try opening it in PowerPoint and saving it again."))
-            return
-        }
+        guard let data = read else { return }
         resetFileState()
         errorMessage = nil
         // The last file's step has nothing to show for this one yet.
