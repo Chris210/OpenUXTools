@@ -158,6 +158,30 @@ test('reading level lists hard English text, and leaves short, plain or other-la
   assert.equal(found(german, 'AAA', 'reading-level'), undefined);
 });
 
+test('below AAA, reading level is good practice with a limit people can change', () => {
+  const definition = (level) => levels[level].find((c) => c.id === 'reading-level');
+  for (const level of ['A', 'AA']) {
+    const { standard, group, automatic, behaviour } = definition(level);
+    assert.deepEqual({ standard, group, automatic, behaviour }, { standard: 'neurodivergent', group: 'Language', automatic: false, behaviour: 'flag' });
+  }
+  const aaa = definition('AAA');
+  assert.deepEqual([aaa.standard, aaa.group, aaa.automatic, aaa.reference], ['wcag', 'Understandable', true, 'SC 3.1.5 Reading Level · AAA']);
+
+  // About 15 years: over the default nine, under a limit of 18.
+  const files = deck(text('Students compare several interface patterns and explain which design supports the intended activity. They record observational evidence from each evaluation session and discuss the implications with another group. Every team then presents a considered summary of the principal usability problems.'));
+  const years = (level, readingYears) => found(files, level, 'reading-level', readingYears ? { settings: { readingYears } } : {});
+  for (const level of ['A', 'AA']) {
+    assert.match(years(level)?.detail ?? '', /years of schooling/, level);
+    assert.equal(years(level, 18), undefined, level);
+  }
+  assert.ok(years('AAA', 18), 'AAA always uses nine years');
+  // It never counts as a WCAG problem, and never changes the slide.
+  const only = { enabled: Object.fromEntries(levels.AA.map((c) => [c.id, c.id === 'reading-level'])) };
+  const { summary } = call('analyse', b64(files), JSON.stringify(at('AA', only)));
+  assert.deepEqual([summary.wcagFail, summary.wcagReview, summary.neurodivergent], [0, 0, 1]);
+  assert.equal(apply(files, at('AA', only), 1).result.items.find((i) => i.checkId === 'reading-level').status, 'flag');
+});
+
 test('the same link words for different places are listed at AAA only', () => {
   const link = (id) => run('Course guide', { fill: `<a:hlinkClick r:id="${id}"/>` });
   const rels = (files) => edit(files, 'ppt/slides/_rels/slide1.xml.rels', (x) => x.replace('</Relationships>', ['a', 'b'].map((n) => `<Relationship Id="rId${n}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/${n}" TargetMode="External"/>`).join('') + '</Relationships>'));

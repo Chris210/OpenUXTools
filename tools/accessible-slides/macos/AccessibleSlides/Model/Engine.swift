@@ -92,6 +92,8 @@ struct EngineSettings: Codable, Equatable {
     /// The background colour every slide gets (`SlideBackground` raw value); "default" keeps the deck's own.
     var backgroundColour: String
     var wcagLevel = WCAGLevel.aa
+    /// Years of schooling a slide may need before Reading level lists it, at A and AA. AAA always uses nine.
+    var readingYears = 9
 
     init(font: String, minimumPointSize: Int, busySlideWords: Int, busySlideObjects: Int = 6, longSentenceWords: Int = 20, backgroundColour: String = SlideBackground.deckDefault.rawValue) {
         self.font = font
@@ -113,6 +115,7 @@ struct EngineSettings: Codable, Equatable {
         busySlideObjects = try c.decodeIfPresent(Int.self, forKey: .busySlideObjects) ?? d.busySlideObjects
         longSentenceWords = try c.decodeIfPresent(Int.self, forKey: .longSentenceWords) ?? d.longSentenceWords
         backgroundColour = try c.decodeIfPresent(String.self, forKey: .backgroundColour) ?? d.backgroundColour
+        readingYears = try c.decodeIfPresent(Int.self, forKey: .readingYears) ?? d.readingYears
         // A level this version does not know must not lose the other settings.
         wcagLevel = (try? c.decodeIfPresent(WCAGLevel.self, forKey: .wcagLevel)) ?? d.wcagLevel
     }
@@ -125,6 +128,7 @@ struct EngineSettings: Codable, Equatable {
         value.busySlideWords = min(max(busySlideWords, 20), 150)
         value.busySlideObjects = min(max(busySlideObjects, 3), 20)
         value.longSentenceWords = min(max(longSentenceWords, 12), 40)
+        value.readingYears = min(max(readingYears, 9), 18)
         return value
     }
 

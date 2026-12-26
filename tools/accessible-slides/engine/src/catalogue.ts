@@ -223,11 +223,6 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
     reference: 'SC 3.1.4 Abbreviations · AAA', behaviour: 'flag', defaultOn: true,
   },
   {
-    id: 'reading-level', standard: 'wcag', level: 'AAA', group: 'Understandable', title: 'Reading level',
-    description: 'Lists slides in English that need more than nine years of schooling to read.',
-    reference: 'SC 3.1.5 Reading Level · AAA', behaviour: 'flag', defaultOn: true,
-  },
-  {
     id: 'dyslexia-font', standard: 'neurodivergent', group: 'Text and type', title: 'Dyslexia-friendly font',
     description: `Replaces other fonts with the clear sans-serif you choose (default: ${FONT_CHOICES[0]}). Text already in ${listed(FONT_CHOICES)} is left as it is.`,
     reference: BDA, behaviour: 'auto', defaultOn: true,
@@ -303,6 +298,12 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
     reference: `${COGA} · threshold adjustable`, behaviour: 'flag', defaultOn: true,
   },
   {
+    // Good practice below AAA, where WCAG has no reading level. AT_LEVEL makes it a WCAG check at AAA.
+    id: 'reading-level', standard: 'neurodivergent', group: 'Language', title: 'Reading level',
+    description: 'Lists slides in English that need more than nine years of schooling to read.',
+    reference: `${COGA} · threshold adjustable`, behaviour: 'flag', defaultOn: true,
+  },
+  {
     id: 'figurative-language', standard: 'neurodivergent', group: 'Language', title: 'Figures of speech',
     description: 'Lists idioms and figures of speech, such as “piece of cake”, that may be read literally, with a plainer alternative. Wording is never changed automatically.',
     reference: `${HOME_OFFICE}; ${COGA}`, behaviour: 'flag', defaultOn: true,
@@ -371,7 +372,7 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
 };
 
 /** Changes Automatic mode leaves off. */
-const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour', 'speaker-notes'];
+const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour', 'speaker-notes', 'reading-level'];
 
 export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [], automatic: !NOT_AUTOMATIC.includes(c.id) }));
 
@@ -410,6 +411,7 @@ const AT_LEVEL: Partial<Record<Level, Partial<Record<CheckId, Partial<CheckDefin
     'reduce-motion': { standard: 'wcag', group: 'Operable', reference: 'SC 2.3.3 Animation from Interactions · AAA' },
     'sound-effects': { standard: 'wcag', group: 'Operable', reference: 'SC 2.2.4 Interruptions · AAA' },
     'slide-numbers': { standard: 'wcag', group: 'Operable', reference: 'SC 2.4.8 Location · AAA', defaultOn: true },
+    'reading-level': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.5 Reading Level · AAA', automatic: true },
     'figurative-language': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.3 Unusual Words · AAA' },
   },
 };
@@ -426,11 +428,16 @@ export interface Settings {
   busySlideWords: number;
   busySlideObjects: number;
   longSentenceWords: number;
+  /** Years of schooling a slide may need before it is listed. Used at A and AA; AAA always uses WCAG's nine. */
+  readingYears: number;
   /** The colour every slide's background gets, applied before contrast is checked. 'default' keeps the deck's own backgrounds. */
   backgroundColour: BackgroundChoice;
   /** The WCAG 2.2 level the deck is checked against. */
   wcagLevel: Level;
 }
+
+/** Lower secondary education ends after nine years of school (WCAG 3.1.5). */
+export const WCAG_READING_YEARS = 9;
 
 /** Language of text the engine writes itself (slide numbers, review notes), which is English for now. */
 export const ENGINE_TEXT_LANGUAGE = 'en-GB';
@@ -441,6 +448,7 @@ export const DEFAULT_SETTINGS: Settings = {
   busySlideWords: 40,
   busySlideObjects: 6,
   longSentenceWords: 20,
+  readingYears: WCAG_READING_YEARS,
   backgroundColour: 'default',
   wcagLevel: 'AA',
 };

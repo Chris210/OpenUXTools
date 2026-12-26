@@ -280,17 +280,6 @@ var AccessibleSlidesEngine = (function(exports) {
 			defaultOn: true
 		},
 		{
-			id: "reading-level",
-			standard: "wcag",
-			level: "AAA",
-			group: "Understandable",
-			title: "Reading level",
-			description: "Lists slides in English that need more than nine years of schooling to read.",
-			reference: "SC 3.1.5 Reading Level · AAA",
-			behaviour: "flag",
-			defaultOn: true
-		},
-		{
 			id: "dyslexia-font",
 			standard: "neurodivergent",
 			group: "Text and type",
@@ -441,6 +430,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			defaultOn: true
 		},
 		{
+			id: "reading-level",
+			standard: "neurodivergent",
+			group: "Language",
+			title: "Reading level",
+			description: "Lists slides in English that need more than nine years of schooling to read.",
+			reference: `${COGA} · threshold adjustable`,
+			behaviour: "flag",
+			defaultOn: true
+		},
+		{
 			id: "figurative-language",
 			standard: "neurodivergent",
 			group: "Language",
@@ -567,7 +566,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		"calm-colours",
 		"overview-slide",
 		"panel-colour",
-		"speaker-notes"
+		"speaker-notes",
+		"reading-level"
 	];
 	var CHECKS = DEFINITIONS.map((c) => ({
 		...c,
@@ -630,6 +630,12 @@ var AccessibleSlidesEngine = (function(exports) {
 				reference: "SC 2.4.8 Location · AAA",
 				defaultOn: true
 			},
+			"reading-level": {
+				standard: "wcag",
+				group: "Understandable",
+				reference: "SC 3.1.5 Reading Level · AAA",
+				automatic: true
+			},
 			"figurative-language": {
 				standard: "wcag",
 				group: "Understandable",
@@ -651,6 +657,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		busySlideWords: 40,
 		busySlideObjects: 6,
 		longSentenceWords: 20,
+		readingYears: 9,
 		backgroundColour: "default",
 		wcagLevel: "AA"
 	};
@@ -9948,7 +9955,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-<li>Language: the languages already set in the deck are kept.</li>
+${level === "AAA" ? "" : `<li>Reading level limit: ${input.settings.readingYears} years of schooling (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -15217,8 +15224,6 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 	}
 	/** Too few words give a meaningless score. */
 	var READING_WORDS = 30;
-	/** Lower secondary education ends after nine years of school (WCAG 3.1.5). */
-	var READING_YEARS = 9;
 	function syllables(word) {
 		const w = word.toLowerCase().replace(/[^a-z]/g, "").replace(/(?:[^laeiouy]es|[^aeiouytd]ed|[^laeiouy]e)$/, (end) => end[0]);
 		return Math.max(1, w.match(/[aeiouy]+/g)?.length ?? 1);
@@ -15231,14 +15236,15 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 		return .39 * (words.length / lines.length) + 11.8 * (words.reduce((n, w) => n + syllables(w), 0) / words.length) - 15.59;
 	}
 	function checkReadingLevel(ctx) {
+		const limit = ctx.settings.wcagLevel === "AAA" ? 9 : ctx.settings.readingYears;
 		const languages = slideLanguages(ctx);
 		for (const slide of ownSlides(ctx)) {
 			if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || "")) continue;
 			const years = readingYears(slideParagraphs$1(slide));
-			if (years === null || years <= READING_YEARS) continue;
+			if (years === null || years <= limit) continue;
 			ctx.report("reading-level", slide.number, {
 				count: 1,
-				severity: "review",
+				severity: "suggestion",
 				canFix: false,
 				detail: `Needs about ${Math.round(years)} years of schooling to read (estimate, Flesch–Kincaid). Use shorter sentences and words, or add a plain summary.`
 			});

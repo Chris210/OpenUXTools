@@ -93,6 +93,8 @@ struct ReadingOrderPanel: View {
                 if isExpanded {
                     Text("This is what screen readers find on the After slide, from first to last. Listen uses VoiceOver when it is on, and the Mac’s own voice when it is off. PowerPoint and Keynote may word things differently.")
                         .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                    Text("The order is saved in the file, but each screen reader, such as VoiceOver, NVDA, JAWS or Narrator, may announce it differently.")
+                        .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                     if !canMove {
                         Text("This slide continues from part 1. Change the order on part 1.")
                             .ouxFont(.small).readableWidth()

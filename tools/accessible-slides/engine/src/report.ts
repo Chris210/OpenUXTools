@@ -176,7 +176,7 @@ ${off.some((c) => c.standard === 'wcag') ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-<li>Language: the languages already set in the deck are kept.</li>
+${level === 'AAA' ? '' : `<li>Reading level limit: ${input.settings.readingYears} years of schooling (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
 </ul>
 
 <h2>Sources</h2>
