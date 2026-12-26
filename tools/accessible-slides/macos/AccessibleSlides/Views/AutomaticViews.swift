@@ -160,7 +160,7 @@ private struct AutomaticReadyView: View {
     }
 
     @State private var fixing = false
-    /// Read so that the warning changes with Settings › Automatic.
+    /// Read so that the note changes with Settings › Automatic.
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
     private var review: ReviewList { model.review }
     /// Alt text and titles this screen can still ask for.
@@ -172,24 +172,84 @@ private struct AutomaticReadyView: View {
         return String(localized: "\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides. Your original file has not changed.")
     }
 
-    /// The one warning: what is still to do, each count said once, and what
-    /// saving now does. Whole sentences, so each language words its own.
-    private var warning: String {
-        var sentences: [String] = []
-        let missingAltCount = review.missingAltText, suggestionCount = review.suggestions, otherReviewCount = review.otherCount
-        if review.altTextIsOff { sentences.append(String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are.")) }
-        if missingAltCount > 0 { sentences.append(String(localized: "Images with no alt text: \(missingAltCount).")) }
-        if suggestionCount > 0 { sentences.append(String(localized: "Suggested alt text and titles not yet checked: \(suggestionCount).")) }
-        if otherReviewCount > 0 { sentences.append(String(localized: "Other items to check: \(otherReviewCount).")) }
-        if suggestionCount > 0 {
-            // Says what Settings › Automatic chose to do with them.
-            sentences.append(unchecked == "comments"
-                ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
-                : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
-        } else {
-            sentences.append(String(localized: "Automatic fixes cannot prove that a presentation is fully accessible. Check the file with a screen reader before you share it."))
+    /// What was left when this screen opened, so a line is ticked off when it
+    /// is done instead of going away.
+    @State private var listed: Set<Line> = []
+
+    private enum Line: Hashable, CaseIterable { case missing, suggestions, others }
+
+    private func left(_ kind: Line) -> Int {
+        switch kind {
+        case .missing: review.missingAltText
+        case .suggestions: review.suggestions
+        case .others: review.otherCount
         }
-        return sentences.joined(separator: " ")
+    }
+
+    private func words(_ kind: Line) -> String {
+        switch kind {
+        case .missing: String(localized: "Images with no alt text: \(left(.missing)).")
+        case .suggestions: String(localized: "Suggested alt text and titles not yet checked: \(left(.suggestions)).")
+        case .others: String(localized: "Other items to check: \(left(.others)).")
+        }
+    }
+
+    private func noteWhatIsLeft() { listed.formUnion(Line.allCases.filter { left($0) > 0 }) }
+
+    /// The one thing to know under the list. While suggestions are unchecked,
+    /// it says what Settings › Automatic chose to do with them.
+    private var note: String {
+        if review.suggestions == 0 { return String(localized: "Automatic fixes cannot prove that a presentation is fully accessible.") }
+        return unchecked == "comments"
+            ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
+            : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them.")
+    }
+
+    /// What to do before sharing the copy: one short line for each thing.
+    private var checklist: some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            GroupHeading(title: String(localized: "Before you share"))
+            Card {
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    if review.altTextIsOff {
+                        line(String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are."))
+                    }
+                    ForEach(Line.allCases.filter { listed.contains($0) || left($0) > 0 }, id: \.self) { kind in
+                        // These have no button here, so the line says where they are.
+                        line(words(kind), slides: kind == .others ? review.others.map { max($0.slide, 1) } : [], isDone: left(kind) == 0)
+                    }
+                    line(String(localized: "Check the file with a screen reader before you share it."))
+                }
+                .padding(OUX.space5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Text(note)
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .onAppear(perform: noteWhatIsLeft)
+        .onChange(of: review.total) { noteWhatIsLeft() }
+    }
+
+    /// A circle to do, a tick when done: the shape and the words say which,
+    /// not the colour alone (WCAG 1.4.1).
+    private func line(_ words: String, slides: [Int] = [], isDone: Bool = false) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                .foregroundStyle(isDone ? OUX.success : OUX.textMuted)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: words).ouxFont(.body)
+                if isDone {
+                    Text("Done").ouxFont(.small).foregroundStyle(OUX.success)
+                } else if !slides.isEmpty {
+                    Text(verbatim: slideList(slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(isDone ? Text(verbatim: "") : Text("To do"))
     }
 
     var body: some View {
@@ -200,8 +260,7 @@ private struct AutomaticReadyView: View {
                 intro: result
             )
             ConvertedFromPDFNote()
-            // One warning, drawn as a warning.
-            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"), text: warning)
+            checklist
             if uncheckedCount > 0 {
                 // Saving without checking stays possible, but it is not the
                 // highlighted way on.

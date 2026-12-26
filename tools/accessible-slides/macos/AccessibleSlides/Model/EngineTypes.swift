@@ -193,7 +193,7 @@ struct Preset: Codable, Identifiable {
 /// settings as they were before it. The preset's numbers show in the fixes'
 /// own controls, but they must not become the person's settings: Automatic
 /// and the next profile use the person's own (`own`).
-struct ReviewLimits: Codable {
+struct ReviewLimits: Codable, Equatable {
     static let key = "reviewLimits"
     var before: EngineSettings
     let limits: Preset.Limits

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Everything a person decides about a deck, so that Edit > Undo and Redo can
+// put one decision back (see `AppModel.undoable`).
+//
+// Foundation only, so it can be tested without a Mac (macos/Tests).
+
+import Foundation
+
+struct DeckAnswers {
+    /// Changes undone and kept in Preview, by item id.
+    var undone: Set<String> = []
+    var kept: Set<String> = []
+    var altText: [String: AltTextDecision] = [:]
+    var titles: [String: TitleDecision] = [:]
+    /// The reading order chosen for a slide, by slide number.
+    var readingOrder: [String: [String]] = [:]
+    /// The switches on Choose fixes, and the numbers and menus beside them.
+    var enabled: [String: Bool] = [:]
+    var settings: EngineSettings = .defaults
+    var limits: ReviewLimits?
+
+    /// Puts back what one step changed, from `after` to `before`, and nothing
+    /// else: suggestions still being written may have arrived since, and
+    /// undoing something else must not take them away.
+    mutating func putBack(_ before: DeckAnswers, from after: DeckAnswers) {
+        Self.putBack(&undone, before.undone, after.undone)
+        Self.putBack(&kept, before.kept, after.kept)
+        Self.putBack(&altText, before.altText, after.altText)
+        Self.putBack(&titles, before.titles, after.titles)
+        Self.putBack(&readingOrder, before.readingOrder, after.readingOrder)
+        Self.putBack(&enabled, before.enabled, after.enabled)
+        if before.limits != after.limits { limits = before.limits }
+        func setting<Value: Equatable>(_ path: WritableKeyPath<EngineSettings, Value>) {
+            if before.settings[keyPath: path] != after.settings[keyPath: path] { settings[keyPath: path] = before.settings[keyPath: path] }
+        }
+        // Not the WCAG level: that is set in Settings, not for one deck.
+        setting(\.font)
+        setting(\.minimumPointSize)
+        setting(\.busySlideWords)
+        setting(\.busySlideObjects)
+        setting(\.longSentenceWords)
+        setting(\.backgroundColour)
+        setting(\.readingLimit)
+    }
+
+    /// True when a step changed nothing, so there is nothing to undo.
+    func isSame(as other: DeckAnswers) -> Bool {
+        undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles
+            && readingOrder == other.readingOrder && enabled == other.enabled && settings == other.settings && limits == other.limits
+    }
+
+    private static func putBack(_ now: inout Set<String>, _ before: Set<String>, _ after: Set<String>) {
+        now.subtract(after.subtracting(before))
+        now.formUnion(before.subtracting(after))
+    }
+
+    private static func putBack<Value: Equatable>(_ now: inout [String: Value], _ before: [String: Value], _ after: [String: Value]) {
+        for key in Set(before.keys).union(after.keys) where before[key] != after[key] { now[key] = before[key] }
+    }
+}

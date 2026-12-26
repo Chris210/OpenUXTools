@@ -304,6 +304,12 @@ struct ChecksSheet: View {
     }
 
     private func saveAndClose() {
+        model.undoable(String(localized: "Alt text and slide titles")) { save() }
+        dismiss()
+        Task { await model.buildPreview() }
+    }
+
+    private func save() {
         for check in checks where touched.contains(check.id) {
             switch check {
             case .image(let image):
@@ -323,8 +329,6 @@ struct ChecksSheet: View {
                 }
             }
         }
-        dismiss()
-        Task { await model.buildPreview() }
     }
 }
 
