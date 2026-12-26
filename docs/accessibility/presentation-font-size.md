@@ -2,7 +2,7 @@
 
 Distinguish WCAG contrast thresholds from practical slide typography and room-size recommendations.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
 There is no universal WCAG minimum font size for PowerPoint slides. Choose size according to viewing distance, screen dimensions, typeface and the information's importance. A 24 pt body-text starting point and larger titles can be useful, but a large lecture theatre may need much bigger type. A handout has different viewing conditions.
 
@@ -24,7 +24,7 @@ These are proposed design starting points, not standards or a guarantee. Avoid s
 
 WCAG's large-text contrast definition (18 pt normal or 14 pt bold or equivalent) determines which contrast ratio applies; it is not a slide readability recommendation.
 
-EverySlide's adjustable larger-text default is 24 pt. It may retain a smaller size and flag it instead if enlarging might cause overflow. Review labels in grouped objects, tables and footers individually.
+EverySlide's adjustable larger-text default is 24 pt. On landscape slides taller than PowerPoint's standard 7.5 inches, it raises that figure to match, because the whole slide is scaled to fit the screen. It may retain a smaller size and flag it instead if enlarging might cause overflow. Review labels in grouped objects, tables and footers individually.
 
 ## Sources and further reading
 

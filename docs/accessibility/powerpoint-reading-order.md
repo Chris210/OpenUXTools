@@ -2,7 +2,7 @@
 
 Check and correct the order that slide objects are exposed to assistive technologies.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
 Reading order is the sequence in which a screen reader encounters content. It should convey the same intended meaning as the visual layout. Moving an object visually does not necessarily change that sequence.
 
@@ -16,7 +16,7 @@ Reading order is the sequence in which a screen reader encounters content. It sh
 ## Example: two-column slide
 A slide titled "Two approaches to prototyping" has the left column explaining paper prototypes and the right explaining digital prototypes. The intended order is title, complete paper example, then complete digital example. A naive alternating sequence between columns will jumble the comparison, even if it looks correct on screen.
 
-EverySlide can propose supported order changes based on spatial arrangement and preserve overlap where needed. In unusual layouts, a person needs to decide the intended meaning; inspect the proposed order and do not rely on geometric sorting alone.
+EverySlide keeps an order that already reads sensibly, down each column or across each row. Otherwise it proposes one from the layout and lists unclear slides for you to check. In Review Each Change, the Preview step lists what the file gives a screen reader on each slide, in order. Use Move Up and Move Down to change it. A person still needs to decide the intended meaning, so do not rely on the proposed order alone.
 
 If you convert to Keynote or PDF, recheck the result. Reading-order corrections may not survive conversions.
 

@@ -2,7 +2,7 @@
 
 Decide which images need descriptions, write contextual alternatives and review automated suggestions.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
 Alternative text gives someone who cannot perceive an image access to the information the author intended it to communicate. Write for the purpose of the image on this slide, not just what appears in it.
 
@@ -21,7 +21,7 @@ Alternative text gives someone who cannot perceive an image access to the inform
 
 In PowerPoint, select an object and use its alt-text editing action (the available menu wording depends on version). Review the resulting text, ensure complex data has an accessible equivalent, and run the checker again.
 
-EverySlide flags supported images lacking descriptions and may suggest alt text using on-device facilities. Suggested descriptions can be incomplete or wrong. Correct them against the original image and mark review complete only after checking. If an image communicates something essential, never treat the mere presence of text as a pass.
+EverySlide flags supported images lacking descriptions and may suggest alt text using on-device facilities. It also lists drawings with no description, grouped shapes that look like a diagram, and descriptions that PowerPoint marks as AI-generated. It does not find a diagram whose shapes are not grouped. Suggested descriptions can be incomplete or wrong. Correct them against the original image and mark review complete only after checking. If an image communicates something essential, never treat the mere presence of text as a pass.
 
 ## Example: a suggestion that needs editing
 

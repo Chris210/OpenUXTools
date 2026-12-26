@@ -22,7 +22,7 @@ Use this as a practical review aid for slide decks rather than a certification o
 
 For each problem, note the slide number, the issue, the action you took, and whether the exported file was tested. Where an automatic correction is suggested, check the actual presentation and record any remaining issues. Recheck after conversions or significant edits.
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=wcag-presentation-checklist) can check a selected set of 13 criteria and apply supported fixes on a Mac. The optional report can aid review, but does not prove conformance. In particular, a person must assess the correctness of descriptions, meaningful reading order, media alternatives and the result in the final file.
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=wcag-presentation-checklist) can make 16 selected checks at level AA and apply supported fixes on a Mac. The optional report, saved as HTML, CSV or PDF, can aid review, but does not prove conformance. In particular, a person must assess the correctness of descriptions, meaningful reading order, media alternatives and the result in the final file.
 
 ## References
 
