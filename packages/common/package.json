@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens.css",
     "./base.css": "./src/base.css",
+    "./everyslide.css": "./src/everyslide.css",
     "./vite": "./vite/index.ts",
     "./icons/*": "./icons/*"
   },

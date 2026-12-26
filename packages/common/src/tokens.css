@@ -53,6 +53,11 @@
   --oux-duration-fast: 120ms;
   --oux-duration-base: 200ms;
   --oux-easing: cubic-bezier(0.2, 0, 0, 1);
+  /* The motion budget in docs/interaction-patterns.md. */
+  --oux-duration-press: 220ms;
+  --oux-duration-glide: 320ms;
+  --oux-duration-handoff: 250ms;
+  --oux-easing-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* Colour: light (default) ------------------------------------------ */
   /* Off-white rather than pure white to reduce glare. */
@@ -121,5 +126,8 @@
   :root {
     --oux-duration-fast: 0ms;
     --oux-duration-base: 0ms;
+    --oux-duration-press: 0ms;
+    --oux-duration-glide: 0ms;
+    --oux-duration-handoff: 0ms;
   }
 }

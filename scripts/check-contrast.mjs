@@ -6,10 +6,11 @@
 
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync('packages/common/src/tokens.css', 'utf8');
+const shared = readFileSync('packages/common/src/tokens.css', 'utf8');
+const everySlide = readFileSync('packages/common/src/everyslide.css', 'utf8');
 
 /** Pull the custom properties out of the first block that matches. */
-function tokens(blockStart) {
+function tokens(css, blockStart) {
   const start = css.indexOf(blockStart);
   if (start === -1) throw new Error(`Block not found: ${blockStart}`);
   const end = css.indexOf('}', start);
@@ -54,23 +55,44 @@ const pairs = [
   ['border', 'surface', NON_TEXT],
 ];
 
+// Colours only EverySlide has: filled buttons, and text on tinted panels.
+const everySlidePairs = [
+  ...pairs.filter(([fg]) => fg !== 'on-accent'),
+  ['on-accent', 'accent-fill', TEXT],
+  ['on-accent', 'accent-fill-hover', TEXT],
+  ['on-success', 'success', TEXT],
+  ['text-muted', 'surface-sunken', TEXT],
+  ['accent', 'surface-sunken', TEXT],
+  ['success', 'surface-sunken', TEXT],
+  ['success', 'success-tint', TEXT],
+  ['warning', 'warning-tint', TEXT],
+  ['danger', 'danger-tint', TEXT],
+  ...['accent-tint', 'success-tint', 'warning-tint', 'danger-tint'].flatMap((bg) => [['text', bg, TEXT], ['text-muted', bg, TEXT]]),
+  ['accent', 'accent-tint', TEXT],
+  ['focus', 'accent-tint', NON_TEXT],
+  ['focus', 'surface-sunken', NON_TEXT],
+  ['accent-fill', 'bg', NON_TEXT],
+];
+
 const schemes = {
-  light: tokens(':root {'),
-  dark: tokens(':root[data-theme="dark"] {'),
+  light: [tokens(shared, ':root {'), pairs],
+  dark: [tokens(shared, ':root[data-theme="dark"] {'), pairs],
+  'EverySlide light': [tokens(everySlide, ':root {'), everySlidePairs],
+  'EverySlide dark': [tokens(everySlide, '@media (prefers-color-scheme: dark)'), everySlidePairs],
 };
 
 let failures = 0;
 
 // The dark values appear twice (system setting and manual choice): keep them identical.
-const systemDark = tokens('@media (prefers-color-scheme: dark)');
-if (JSON.stringify(systemDark) !== JSON.stringify(schemes.dark)) {
+const systemDark = tokens(shared, '@media (prefers-color-scheme: dark)');
+if (JSON.stringify(systemDark) !== JSON.stringify(schemes.dark[0])) {
   console.error('The two dark colour blocks in tokens.css differ. Keep them identical.');
   failures += 1;
 }
 
-for (const [scheme, colours] of Object.entries(schemes)) {
+for (const [scheme, [colours, wanted]] of Object.entries(schemes)) {
   console.log(`\n${scheme} scheme`);
-  for (const [fg, bg, min] of pairs) {
+  for (const [fg, bg, min] of wanted) {
     const value = ratio(colours[fg], colours[bg]);
     const pass = value >= min;
     if (!pass) failures += 1;
