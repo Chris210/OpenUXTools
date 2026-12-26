@@ -31,6 +31,20 @@ const licences: Plugin = {
       ['EverySlide on the web', 'Copyright Open UX Tools. GPL-3.0-or-later: https://www.gnu.org/licenses/gpl-3.0.html\nSource code: https://github.com/Chris210/OpenUXTools'],
       ['fflate', text('../../node_modules/fflate/LICENSE')],
       ['@xmldom/xmldom', text('../../node_modules/@xmldom/xmldom/LICENSE')],
+      ...(() => {
+        // The slide pictures. The last four are inside the first one's package or are loaded by it.
+        const module = '../../node_modules/';
+        const drawing = `${module}@aiden0z/pptx-renderer/`;
+        return [
+          ['@aiden0z/pptx-renderer', text(`${drawing}LICENSE`)],
+          ['Third-party software in @aiden0z/pptx-renderer', ['THIRD_PARTY_NOTICES.md', 'licenses/mtx-decompressor-MPL-2.0.txt', 'licenses/ECMA-text-copyright-notice.txt'].map((file) => text(drawing + file)).join('\n\n')],
+          ['Apache ECharts', `${text(`${module}echarts/NOTICE`)}\n\n${text(`${module}echarts/LICENSE`)}`],
+          ['zrender', text(`${module}zrender/LICENSE`)],
+          ['JSZip', text(`${module}jszip/LICENSE.markdown`)],
+          ['pako', text(`${module}pako/LICENSE`)],
+          ['tslib', text(`${module}tslib/LICENSE.txt`)],
+        ];
+      })(),
       ['Atkinson Hyperlegible Next', text('../../node_modules/@fontsource/atkinson-hyperlegible-next/LICENSE')],
       ['Lucide icons', text('./LICENSE-ICONS')],
     ];

@@ -10,6 +10,7 @@ import type { Screen, View } from '../app.ts';
 import { button, h, icon, notice } from '../dom.ts';
 import { ask } from '../engine.ts';
 import { heading, macApp } from '../frame.ts';
+import { drawnNote, slidePicture } from '../slide.ts';
 import { imagesToDescribe, numberWord, placeWord, titleReason, titlesToCheck } from '../model.ts';
 import type { Deck } from '../model.ts';
 
@@ -42,22 +43,39 @@ function pictureUrl(deck: Deck, path: string): Promise<string | null> {
 
 const KINDS = { picture: 'picture', chart: 'chart', diagram: 'diagram', video: 'video' };
 
-/** The picture itself, or an icon and words when the browser cannot draw it (charts, diagrams, WMF and EMF drawings). */
-function picture(deck: Deck, image: ImageInfo, large: boolean): HTMLElement {
+/** The picture itself. `missing` runs when the browser cannot draw it (charts, diagrams, WMF and EMF drawings). */
+function picture(deck: Deck, image: ImageInfo, large: boolean, missing = () => {}): HTMLElement {
   const holder = h('span', { class: large ? 'picture' : 'thumb' });
-  const words = () => {
-    holder.classList.add('picture--none');
-    holder.replaceChildren(icon('image'), ...(large ? [h('span', {}, `This page can’t show this ${KINDS[image.kind]}. It is ${image.chartTitle ? `“${image.chartTitle}”` : `“${image.name}”`} on slide ${image.slide}. Open the deck beside this page to see it.`)] : []));
+  const none = () => {
+    holder.replaceChildren(icon('image'));
+    missing();
   };
-  if (!image.mediaPath) words();
+  if (!image.mediaPath) none();
   else {
     void pictureUrl(deck, image.mediaPath).then((url) => {
-      if (!url) return words();
+      if (!url) return none();
       // Described by the words around it: this is the picture that has no description yet.
-      holder.replaceChildren(h('img', { src: url, alt: large ? `The image to describe, from slide ${image.slide}` : '', onerror: words }));
+      holder.replaceChildren(h('img', { src: url, alt: large ? `The image to describe, from slide ${image.slide}` : '', onerror: none }));
     });
   }
   return holder;
+}
+
+/** The image to describe beside the slide it is on, or only the slide when the image cannot be shown by itself. */
+function imageOnSlide(deck: Deck, image: ImageInfo): HTMLElement {
+  const alone = h('figure', { class: 'describe__image' });
+  const both = h('div', { class: 'describe__see' }, alone, slidePicture(deck, image.slide, `On slide ${image.slide}`));
+  alone.append(
+    picture(deck, image, true, () => {
+      both.classList.add('describe__see--slide');
+      const name = `“${image.chartTitle || image.name}”`;
+      // Without a media file it is a chart or diagram, which the slide shows. A file type the browser cannot draw is blank on the slide too.
+      alone.replaceChildren(h('p', {}, image.mediaPath
+        ? `Your browser can’t draw ${name}, so it may be missing from this slide. Open the deck beside this page to see it.`
+        : `This page can’t show this ${KINDS[image.kind]} by itself. Look for ${name} on the slide.`));
+    }),
+    h('figcaption', { class: 'small muted' }, 'The image'));
+  return both;
 }
 
 export function imagesView(): View {
@@ -120,7 +138,7 @@ export function imagesView(): View {
     const title = h('h2', { class: 'h3 describe__title', tabindex: -1 }, `${label(image)}`, h('span', { class: 'small muted' }, `Image ${index + 1} of ${images.length}`));
     detail.replaceChildren(
       title,
-      picture(deck, image, true),
+      imageOnSlide(deck, image),
       h('div', {},
         h('div', { class: 'tick' }, decorative, h('label', { for: 'decorative', class: 'strong' }, 'This image is decorative')),
         h('p', { id: 'decorative-help', class: 'small muted' }, 'Screen readers will skip it. Use this for backgrounds and patterns.')),
@@ -145,6 +163,7 @@ export function imagesView(): View {
       h('div', { class: 'images' },
         h('div', {}, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'The Mac app'), ' can draft these for you to check.')),
         detail),
+      drawnNote(),
     ],
     actions: [
       button('quiet', 'Back', () => (app.image > 0 ? select(app.image - 1) : go(step('images', -1)))),
@@ -198,9 +217,9 @@ export function titlesView(): View {
       use.replaceChildren(h('span', {}, added ? 'Change Title' : 'Use This Title'), h('span', { class: 'oux-visually-hidden' }, ` for slide ${slide}`));
       countAdded();
     };
-    const card = h('li', { class: 'card title' },
+    const card = h('li', { class: 'card title' }, slidePicture(deck, slide), h('div', { class: 'title__form' },
       h('div', { class: 'title__top' }, h('h2', { class: 'h3' }, h('label', { for: input.id }, `Slide ${slide}`)), state),
-      input, h('p', { id: `reason-${slide}`, class: 'small muted' }, titleReason(deck, slide)), error, use);
+      input, h('p', { id: `reason-${slide}`, class: 'small muted' }, titleReason(deck, slide)), error, use));
     update();
     return card;
   });
@@ -212,6 +231,7 @@ export function titlesView(): View {
       heading('Step 3 of 4 · Titles', `Check ${numberWord(titles.length)} slide ${titles.length === 1 ? 'title' : 'titles'}`,
         'Screen reader users move through a deck by its titles. Edit a suggestion, or use it as it is. If you skip one, the suggestion is added and listed for you to check.'),
       h('ul', { class: 'stack' }, ...cards),
+      drawnNote(),
     ],
     actions: [back('titles'), progress, onward('titles')],
   };
@@ -256,6 +276,7 @@ function orderList(deck: Deck, reading: ReadingItem[][][], onChange: () => void)
   let moved = '';
 
   const list = h('ol', { class: 'stack order' });
+  const shown = h('div', { class: 'order__slide' });
   const message = h('div', { role: 'status' });
   const reset = button('quiet', 'Use the Automatic Order', () => {
     delete deck.readingOrder[slide + 1];
@@ -272,10 +293,12 @@ function orderList(deck: Deck, reading: ReadingItem[][][], onChange: () => void)
     ...slides.map((_, index) => h('option', { value: index }, `Slide ${index + 1} of ${slides.length}${title(index) ? `: ${title(index)}` : ''}`)));
   const previous = h('button', { type: 'button', class: 'round', 'aria-label': 'Previous slide', onclick: () => choose(slide - 1) }, icon('left'));
   const following = h('button', { type: 'button', class: 'round', 'aria-label': 'Next slide', onclick: () => choose(slide + 1) }, icon('right'));
+  const showSlide = () => shown.replaceChildren(slidePicture(deck, slide + 1), drawnNote());
   const choose = (index: number) => {
     slide = index;
     moved = '';
     show();
+    showSlide();
     // The button pressed is unavailable at either end, so the keyboard moves on.
     if (document.activeElement === document.body) picker.focus();
   };
@@ -319,5 +342,6 @@ function orderList(deck: Deck, reading: ReadingItem[][][], onChange: () => void)
     onChange();
   };
   show();
-  return [h('div', { class: 'order__pick' }, previous, picker, following), list, reset, message];
+  showSlide();
+  return [h('div', { class: 'order__pick' }, previous, picker, following), h('div', { class: 'order__both' }, shown, h('div', { class: 'stack' }, list, reset, message))];
 }
