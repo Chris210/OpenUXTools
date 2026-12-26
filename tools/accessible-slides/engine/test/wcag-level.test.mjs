@@ -175,10 +175,9 @@ test('below AAA, reading level is good practice with a limit people can change',
     assert.equal(years(level, 18), undefined, level);
   }
   assert.ok(years('AAA', 18), 'AAA always uses nine years');
-  // It never counts as a WCAG problem, and never changes the slide.
+  // Below AAA it is a suggestion, not a WCAG item, and it never changes the slide.
   const only = { enabled: Object.fromEntries(levels.AA.map((c) => [c.id, c.id === 'reading-level'])) };
-  const { summary } = call('analyse', b64(files), JSON.stringify(at('AA', only)));
-  assert.deepEqual([summary.wcagFail, summary.wcagReview, summary.neurodivergent], [0, 0, 1]);
+  assert.deepEqual([years('A').severity, years('AA').severity, years('AAA').severity], ['suggestion', 'suggestion', 'review']);
   assert.equal(apply(files, at('AA', only), 1).result.items.find((i) => i.checkId === 'reading-level').status, 'flag');
 });
 
