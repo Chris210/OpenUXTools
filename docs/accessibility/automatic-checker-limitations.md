@@ -2,7 +2,7 @@
 
 Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 26 December 2026
 
 An automated accessibility checker can inspect properties of a presentation, identify common patterns and sometimes change those properties. It cannot decide whether every learner can understand the presentation or whether every criterion is met. A report with no findings is not proof of accessibility.
 
@@ -16,7 +16,7 @@ An automated accessibility checker can inspect properties of a presentation, ide
 ## Common false reassurance
 A populated alt text field can contain the wrong description. A text box can be visually first but read last. A large font on a crowded slide can still be unreadable. A tagged PDF can still have incorrect reading order. A checklist measures parts of the task, not the total experience.
 
-EverySlide implements 13 selected WCAG A/AA checks and 20 neuroinclusive adjustments; some findings are flags rather than automatic fixes. It leaves some uncertain values alone, for example when contrast cannot be reliably derived. Check the documentation for limitations.
+At level AA, its default, EverySlide makes 16 selected WCAG checks and offers 22 neuroinclusive adjustments; some findings are flags rather than automatic fixes. When it cannot measure something reliably, such as the contrast of text over a picture, it leaves it alone and lists it for you to check. Check the documentation for limitations.
 
 ## Manual checks to retain
 - Listen to the slide sequence in the program your audience will use.
