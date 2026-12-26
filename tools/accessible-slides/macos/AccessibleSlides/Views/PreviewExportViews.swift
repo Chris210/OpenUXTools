@@ -972,7 +972,7 @@ struct ExportView: View {
     private func row(_ symbol: String, _ label: String, _ value: Int) -> some View {
         HStack(spacing: OUX.space3) {
             Image(systemName: symbol).foregroundStyle(OUX.textMuted).frame(width: 20).accessibilityHidden(true)
-            Text(label).ouxFont(.body)
+            Text(label).ouxFont(.body).fixedSize(horizontal: false, vertical: true)
             Spacer()
             Text("\(value)").ouxFont(.body, weight: .bold)
                 .monospacedDigit()
