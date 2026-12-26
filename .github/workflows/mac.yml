@@ -1,0 +1,55 @@
+# Builds the EverySlide Mac app and runs its tests on GitHub's own Macs, for
+# every change to the app or its engine. Nothing is signed or published.
+name: Mac app
+
+on:
+  pull_request:
+    paths:
+      - tools/accessible-slides/**
+      - .github/workflows/mac.yml
+  push:
+    branches: [main]
+    paths:
+      - tools/accessible-slides/**
+      - .github/workflows/mac.yml
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces the run in progress.
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: tools/accessible-slides/macos
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tests that need no window
+        run: sh Tests/run.sh
+      - name: Build the app and its on-screen tests
+        run: |
+          xcodebuild build-for-testing -project EverySlide.xcodeproj -scheme AccessibleSlides \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGN_IDENTITY=- 'CODE_SIGN_IDENTITY[sdk=macosx*]=-' CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            -quiet
+      - name: On-screen tests, from opening a deck to saving the copy
+        run: |
+          xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            -resultBundlePath "$RUNNER_TEMP/results.xcresult"
+      - name: Keep the results of failed on-screen tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: on-screen-test-results
+          path: ${{ runner.temp }}/results.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
