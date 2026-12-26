@@ -358,6 +358,7 @@ extension View {
     }
 }
 
+@MainActor
 extension Text {
     /// Text inside a button, at the app's text size.
     func controlText() -> some View { ControlText(text: self).wrapsInButton() }

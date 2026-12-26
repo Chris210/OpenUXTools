@@ -242,7 +242,7 @@ private struct SquashCheckbox: View {
             .opacity(isEnabled ? 1 : 0.45)
             .animation(reduceMotion ? nil : OUXMotion.press, value: isPressed)
             // Sits on the baseline of the label's first line, as a Mac checkbox does.
-            .alignmentGuide(.firstTextBaseline) { d in d[.bottom] - 2 * scale }
+            .alignmentGuide(.firstTextBaseline) { [scale] d in d[.bottom] - 2 * scale }
     }
 }
 
