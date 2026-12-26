@@ -405,7 +405,7 @@ final class HelpNavigator {
 /// AppKit may search on a background thread, so it searches a copy of the
 /// topics made on the main thread when the app starts.
 final class HelpSearch: NSObject, NSUserInterfaceItemSearching {
-    private static var shared: HelpSearch?
+    @MainActor private static var shared: HelpSearch?
     private let topics: [HelpTopic]
 
     private init(topics: [HelpTopic]) { self.topics = topics }
