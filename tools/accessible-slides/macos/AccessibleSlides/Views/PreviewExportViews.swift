@@ -1131,7 +1131,11 @@ struct SavedSheet: View {
         VStack(spacing: 0) {
             FittedScroll(maxHeight: 520) { result.padding(OUX.space5) }
             Divider()
-            actions.padding(OUX.space4)
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                actions
+                support
+            }
+            .padding(OUX.space4)
         }
         .frame(width: 600 * min(scale, 1.3))
         .onExitCommand(perform: finish)
@@ -1187,6 +1191,20 @@ struct SavedSheet: View {
                 .keyboardShortcut(.defaultAction)
         }
         .controlSize(.large)
+    }
+
+    /// One quiet line under the buttons, so it never comes between the person
+    /// and their file (Chris, 26 December 2026).
+    private var support: some View {
+        WrapRow(spacing: OUX.space1, lineSpacing: 0) {
+            Text("EverySlide is free.").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
+            Link(destination: AppInfo.supportPage) { Text("Help support it").underline() }
+                .readableLinks()
+                .frame(minHeight: OUX.targetMinimum)
+                // The whole line, so the link makes sense on its own.
+                .accessibilityLabel(Text(verbatim: "\(String(localized: "EverySlide is free.")) \(String(localized: "Help support it"))"))
+        }
+        .ouxFont(.small)
     }
 
     /// One line for each kind of thing to check, with all its slides.

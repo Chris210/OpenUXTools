@@ -34,14 +34,16 @@ enum AppInfo {
     /// the website. The web browser downloads it.
     static let slideTemplates = URL(string: "https://everyslide.co.uk/downloads/everyslide-templates.zip")!
 
-    /// The public download page, where people can pay what they like
-    /// (Chris's Gumroad page). Free remains the default.
+    /// The public download page (Chris's Gumroad page).
     static let downloadPage = URL(string: "https://openuxtools.gumroad.com/l/EverySlide")!
 
-    /// Opens the download page in the default web browser.
+    /// Where people can pay what they like towards Open UX Tools.
+    static let supportPage = URL(string: "https://openuxtools.gumroad.com/coffee")!
+
+    /// Opens the support page in the default web browser.
     @MainActor
     static func openSupportPage() {
-        NSWorkspace.shared.open(downloadPage)
+        NSWorkspace.shared.open(supportPage)
     }
 
     /// Opens a new email, with no recipient, that the person can send to
