@@ -38,7 +38,7 @@ jobs:
         run: |
           xcodebuild build-for-testing -project EverySlide.xcodeproj -scheme AccessibleSlides \
             -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
-            CODE_SIGN_IDENTITY=- 'CODE_SIGN_IDENTITY[sdk=macosx*]=-' CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
             -quiet
       - name: On-screen tests, from opening a deck to saving the copy
         run: |
@@ -47,7 +47,7 @@ jobs:
             -resultBundlePath "$RUNNER_TEMP/results.xcresult"
       - name: Keep the results of failed on-screen tests
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: on-screen-test-results
           path: ${{ runner.temp }}/results.xcresult
