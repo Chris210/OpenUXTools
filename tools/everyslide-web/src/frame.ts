@@ -4,7 +4,7 @@
 import logo from '../../../site/everyslide/app-icon.svg';
 import { app, go, onMac, startAgain } from './app.ts';
 import type { View } from './app.ts';
-import { button, h, icon, outsideLink } from './dom.ts';
+import { button, confirmChoice, h, icon, outsideLink } from './dom.ts';
 import { count, sizeWords } from './model.ts';
 
 export const GITHUB = 'https://github.com/Chris210/OpenUXTools';
@@ -15,9 +15,29 @@ export const macApp = (place: string) =>
 export const STAYS_HERE = 'Your slides stay in this browser. They are not uploaded.';
 const STEPS = ['Open', 'Choose fixes', 'Your checks', 'Download'];
 
+const HOME = 'https://everyslide.co.uk/';
+
+/** Going to the home page closes the deck, so ask first unless its copy is already downloaded. */
+async function leave(event: MouseEvent): Promise<void> {
+  // These open a new tab or window, so the deck stays open here.
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!app.deck || (app.copy && !app.unsaved)) return;
+  event.preventDefault();
+  if (!(await confirmChoice(
+    'Leave this deck?',
+    'The EverySlide home page will open, and this page will forget your deck and your changes. Your original file is safe.',
+    'Keep Working', 'Leave'))) return;
+  // They have answered, so the browser should not ask again.
+  app.unsaved = false;
+  location.assign(HOME);
+}
+
 function header(): HTMLElement {
   return h('header', { class: 'top' },
-    h('p', { class: 'top__name h3' }, h('img', { src: logo, alt: '', width: 36, height: 36 }), 'EverySlide', h('span', { class: 'chip' }, 'Web')),
+    h('p', { class: 'top__name h3' },
+      h('a', { class: 'top__home', href: HOME, 'aria-label': 'EverySlide home page', onclick: (event: MouseEvent) => void leave(event) },
+        h('img', { src: logo, alt: '', width: 36, height: 36 }), 'EverySlide'),
+      h('span', { class: 'chip' }, 'Web')),
     h('nav', { class: 'top__links', 'aria-label': 'EverySlide' },
       button('quiet', 'Compare Web and Mac', () => go('compare')),
       onMac
@@ -53,7 +73,7 @@ export function draw(view: View): void {
     h('footer', { class: 'foot small muted' },
       h('p', {}, 'EverySlide on the web is free and open source (GPL 3.0). It cannot prove that a deck meets WCAG.'),
       h('p', {}, h('a', { href: GITHUB }, 'Source code'), ' · ',
-        h('a', { href: 'https://everyslide.co.uk/privacy/' }, 'Privacy'), ' · ',
+        h('a', { href: `${HOME}privacy/` }, 'Privacy'), ' · ',
         h('a', { href: './licences.txt' }, 'Licences'), ' · ',
         h('a', { href: `${GITHUB}/issues` }, 'Report a problem'))));
   document.title = `${view.title} · EverySlide on the web`;
