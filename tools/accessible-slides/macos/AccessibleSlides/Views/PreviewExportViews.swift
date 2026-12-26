@@ -840,7 +840,7 @@ struct ExportView: View {
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: OUX.space6) {
-                    options.frame(minWidth: 420)
+                    options.frame(minWidth: 420, idealWidth: 420, maxWidth: .infinity)
                     summary.frame(width: 320)
                 }
                 VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
@@ -926,6 +926,7 @@ struct ExportView: View {
                         .foregroundStyle(available ? OUX.text : OUX.textMuted)
                     Text(available ? detail(for: format) : (format.needsKeynote ? String(localized: "Needs Keynote on this Mac.") : String(localized: "Needs LibreOffice, which is free. See the link below.")))
                         .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
             }
@@ -1044,6 +1045,7 @@ private struct ReportWebView: NSViewRepresentable {
 struct SavedSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.ouxTextScale) private var scale
     let saved: SavedCopy
 
     /// Whole sentences, so each language can word them its own way.
@@ -1055,6 +1057,22 @@ struct SavedSheet: View {
     }
 
     var body: some View {
+        VStack(spacing: 0) {
+            FittedScroll(maxHeight: 520) { result.padding(OUX.space5) }
+            Divider()
+            actions.padding(OUX.space4)
+        }
+        .frame(width: 600 * min(scale, 1.3))
+        .onExitCommand(perform: finish)
+        .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(openFailureMessage)
+        }
+    }
+
+    private var result: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             Text("Accessible copy saved").ouxFont(.title).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("saved-heading")
@@ -1080,29 +1098,23 @@ struct SavedSheet: View {
                 StatTile(value: toCheck.count, label: String(localized: "Items to check"))
             }
             if !toCheck.isEmpty { checkList }
-            WrapRow(packing: .trailing) {
-                Button { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) } label: { Text("Show in Finder").controlText() }
-                if let report = saved.report {
-                    Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
-                }
-                Button(action: openCopy) { Text("Open").controlText() }
-                    .accessibilityLabel(Text("Open the accessible copy"))
-                Button(action: finish) { Text("Done").controlText() }
-                    .accessibilityIdentifier("saved-done")
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.defaultAction)
+        }
+    }
+
+    private var actions: some View {
+        WrapRow(packing: .trailing) {
+            Button { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) } label: { Text("Show in Finder").controlText() }
+            if let report = saved.report {
+                Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
             }
-            .controlSize(.large)
+            Button(action: openCopy) { Text("Open").controlText() }
+                .accessibilityLabel(Text("Open the accessible copy"))
+            Button(action: finish) { Text("Done").controlText() }
+                .accessibilityIdentifier("saved-done")
+                .prominentButton()
+                .keyboardShortcut(.defaultAction)
         }
-        .padding(OUX.space5)
-        .frame(width: 600)
-        .onExitCommand(perform: finish)
-        .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
-            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(openFailureMessage)
-        }
+        .controlSize(.large)
     }
 
     /// One line for each kind of thing to check, with all its slides.
@@ -1119,15 +1131,7 @@ struct SavedSheet: View {
     private var checkList: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             Text("Still need your review").ouxFont(.bodyLarge, weight: .bold).accessibilityAddTraits(.isHeader)
-            Card {
-                // As tall as its rows, up to a limit; then it scrolls.
-                ViewThatFits(in: .vertical) {
-                    checkRows
-                    ScrollView { checkRows }
-                }
-                .frame(maxHeight: 220)
-            }
-            .fixedSize(horizontal: false, vertical: true)
+            Card { checkRows }
         }
     }
 

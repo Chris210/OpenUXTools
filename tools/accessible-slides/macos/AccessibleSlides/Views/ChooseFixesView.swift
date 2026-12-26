@@ -56,7 +56,7 @@ struct ChooseFixesView: View {
 
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: OUX.space6) {
-                        settingsList(catalogue: catalogue).frame(minWidth: 460 * scale)
+                        settingsList(catalogue: catalogue).frame(minWidth: 460 * scale, idealWidth: 460 * scale, maxWidth: .infinity)
                         Aside(checks: checks, standard: tab).frame(width: 320 * scale)
                     }
                     VStack(alignment: .leading, spacing: OUX.space6) {
@@ -353,6 +353,7 @@ private struct ProfileBox: View {
                      : String(localized: "\(wcagOn) of \(wcagTotal) accessibility checks and \(ndOn) of \(ndTotal) neurodivergent changes are on. You can change this before anything is applied."))
                     .ouxFont(.small)
                     .foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
                     .readableWidth()
             }
             .padding(OUX.space5)

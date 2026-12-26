@@ -6,6 +6,7 @@ import SwiftUI
 
 struct StartAgainSheet: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
@@ -23,12 +24,12 @@ struct StartAgainSheet: View {
                     .keyboardShortcut(.cancelAction)
                     .accessibilityIdentifier("start-again-cancel")
                 Button { model.closeFile() } label: { Text("Start Again").controlText() }
-                    .buttonStyle(.borderedProminent)
+                    .prominentButton()
                     .accessibilityIdentifier("start-again-confirm")
             }
             .controlSize(.large)
         }
         .padding(OUX.space5)
-        .frame(width: 480)
+        .frame(width: 480 * min(scale, 1.4))
     }
 }

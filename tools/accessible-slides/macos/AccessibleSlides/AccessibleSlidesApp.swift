@@ -83,12 +83,10 @@ struct AccessibleSlidesApp: App {
 
     var body: some Scene {
         Window("EverySlide", id: "main") {
-            // Buttons and controls take the user's accent colour, darkened
-            // only when white text on it would fall below 4.5:1. The focus
-            // ring keeps the system's own accent colour.
+            // Controls take the user's accent colour. The main button darkens it
+            // where white text needs that (see `prominentButton`).
             RootView()
                 .writingToolsSetting()
-                .tint(OUX.accentFill)
                 .environment(model)
                 .opensHelpWhenRequested()
                 .onAppear {
@@ -208,7 +206,6 @@ struct AccessibleSlidesApp: App {
         Window("Help and Sources", id: "help") {
             HelpView()
                 .followsAppTextSize()
-                .tint(OUX.accentFill)
                 .respectsReduceMotion()
                 .environment(model)
         }
@@ -218,7 +215,6 @@ struct AccessibleSlidesApp: App {
             SettingsView()
                 .followsAppTextSize()
                 .writingToolsSetting()
-                .tint(OUX.accentFill)
                 .respectsReduceMotion()
                 .environment(model)
         }

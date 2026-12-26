@@ -419,7 +419,7 @@ private struct FloatingIf: ViewModifier {
         if floating {
             content.ouxFloatingButton(prominent: prominent)
         } else if prominent {
-            content.buttonStyle(.borderedProminent)
+            content.prominentButton()
         } else {
             content
         }
@@ -537,7 +537,7 @@ struct DropZone: View {
     private var chooseButton: some View {
         WrapRow(packing: .center) {
             Button(action: onChoose) { Text("Choose File…").controlText() }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .fixedSize()
             Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -605,7 +605,35 @@ struct DropZone: View {
     }
 }
 
+// MARK: - Scrolling
+
+/// As tall as its content, up to `maxHeight`; then it scrolls. For sheets,
+/// where large text must not push the buttons off the screen.
+struct FittedScroll<Content: View>: View {
+    let maxHeight: CGFloat
+    @ViewBuilder var content: Content
+    @State private var height: CGFloat = 0
+
+    var body: some View {
+        ScrollView {
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(height: min(max(height, 80), maxHeight))
+    }
+}
+
 // MARK: - Helpers
+
+extension View {
+    /// The one main button on a screen: white text on the accent colour,
+    /// darkened where that is needed for 4.5:1. The tint is set here and not
+    /// for the whole window, as macOS also uses a window's tint for the text
+    /// of ordinary buttons, where it was too pale (WCAG 2.2 SC 1.4.3).
+    func prominentButton() -> some View { buttonStyle(.borderedProminent).tint(OUX.accentFill) }
+}
 
 /// Chris's choice (16 December 2026): wherever the interface names
 /// LibreOffice, the name links to its download page. The text is localised

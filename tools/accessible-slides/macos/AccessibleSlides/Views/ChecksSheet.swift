@@ -32,6 +32,12 @@ struct ChecksSheet: View {
             case .title(let slide): Int(slide) ?? 0
             }
         }
+        var shortName: String {
+            switch self {
+            case .image(let image): String(localized: "Slide \(image.slide)")
+            case .title: name
+            }
+        }
         var name: String {
             switch self {
             case .image(let image): String(localized: "Slide \(image.slide) · \(image.name)")
@@ -79,9 +85,7 @@ struct ChecksSheet: View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Text("Alt text and slide titles").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                Text("Add missing descriptions or check the suggestions. You can leave items for later.")
-                    .ouxFont(.body).foregroundStyle(OUX.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
+                if !isLargeText { intro }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(OUX.space5)
@@ -91,18 +95,32 @@ struct ChecksSheet: View {
                 Divider()
                 ScrollView {
                     if checks.indices.contains(index) {
-                        detail(checks[index])
-                            .id(current)
-                            .padding(OUX.space5)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        VStack(alignment: .leading, spacing: OUX.space5) {
+                            detail(checks[index])
+                            if isLargeText { intro }
+                        }
+                        .id(current)
+                        .padding(OUX.space5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }
             Divider()
             buttons.padding(OUX.space4)
         }
-        .frame(minWidth: 680, idealWidth: 860, minHeight: 480, idealHeight: 660)
+        .frame(minWidth: 760, idealWidth: 860, minHeight: 600, idealHeight: 700)
         .onAppear { textFocused = true }
+    }
+
+    /// Large text needs the height for the field, so the introduction goes
+    /// under it and the picture is smaller.
+    private var isLargeText: Bool { scale > 1.3 }
+    private var pictureHeight: CGFloat { isLargeText ? 160 : 250 }
+
+    private var intro: some View {
+        Text("Add missing descriptions or check the suggestions. You can leave items for later.")
+            .ouxFont(.body).foregroundStyle(OUX.textMuted)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: The list
@@ -115,7 +133,7 @@ struct ChecksSheet: View {
                 }
                 .padding(OUX.space4)
             }
-            .onChange(of: current) { proxy.scrollTo(current) }
+            .onChange(of: current, initial: true) { proxy.scrollTo(current) }
         }
     }
 
@@ -128,7 +146,7 @@ struct ChecksSheet: View {
                     .frame(width: 56, height: 40)
                     .clipShape(RoundedRectangle(cornerRadius: OUX.radiusSmall))
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Slide \(check.slide)").ouxFont(.body, weight: .semibold)
+                    Text(verbatim: check.shortName).ouxFont(.body, weight: .semibold)
                     // A tick as well as green, so colour is not the only sign.
                     if isDone(check) {
                         Label("Done", systemImage: "checkmark").foregroundStyle(OUX.success)
@@ -189,7 +207,7 @@ struct ChecksSheet: View {
     private func imageDetail(_ image: ImageInfo) -> some View {
         let key = image.key
         let value = alt[key] ?? AltTextDecision(text: "", decorative: false, reviewed: false)
-        LargePicture(image: image)
+        LargePicture(image: image, height: pictureHeight)
         TextField("Alt text for slide \(image.slide), \(image.name)", text: Binding(
             get: { value.text },
             // New words have not been checked yet.
@@ -209,7 +227,7 @@ struct ChecksSheet: View {
 
     @ViewBuilder
     private func titleDetail(_ slide: String) -> some View {
-        WholeSlide(number: Int(slide) ?? 1)
+        WholeSlide(number: Int(slide) ?? 1, height: pictureHeight)
         TextField("Title for slide \(slide)", text: Binding(
             get: { titles[slide]?.text ?? "" },
             set: { titles[slide] = TitleDecision(text: $0, reviewed: false) }
@@ -236,7 +254,7 @@ struct ChecksSheet: View {
             Button(action: use) {
                 Text(nextToDo == nil ? String(localized: "Use and Finish") : String(localized: "Use and Go to Next")).controlText()
             }
-            .buttonStyle(.borderedProminent)
+            .prominentButton()
             .keyboardShortcut(.defaultAction)
             .disabled(!checks.indices.contains(index) || !canUse(checks[index]))
         }
@@ -290,27 +308,36 @@ private extension String {
 }
 
 /// The picture, sharp at this size. The small copy from the lists shows until
-/// it has been read from the deck.
+/// it has been read from the deck. A chart or diagram is not a picture in the
+/// file, so its whole slide shows instead.
 private struct LargePicture: View {
     @Environment(AppModel.self) private var model
     let image: ImageInfo
+    let height: CGFloat
     @State private var picture: NSImage?
+    @State private var isMissing = false
 
     var body: some View {
-        Group {
-            if let shown = picture ?? model.thumbnails[image.key] {
-                Image(nsImage: shown).resizable().scaledToFit()
-            } else {
-                Image(systemName: image.kind == "chart" ? "chart.bar" : "photo")
-                    .font(.system(size: 44)).foregroundStyle(OUX.textMuted)
+        if isMissing || image.mediaPath == nil {
+            WholeSlide(number: image.slide, height: height)
+        } else {
+            Group {
+                if let shown = picture ?? model.thumbnails[image.key] {
+                    Image(nsImage: shown).resizable().scaledToFit()
+                } else {
+                    Color.clear
+                }
+            }
+            .padding(OUX.space3)
+            .frame(maxWidth: .infinity)
+            .frame(height: height)
+            .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            .accessibilityHidden(true)
+            .task {
+                picture = await model.largePicture(for: image)
+                isMissing = picture == nil && model.thumbnails[image.key] == nil
             }
         }
-        .padding(OUX.space3)
-        .frame(maxWidth: .infinity)
-        .frame(height: 260)
-        .background(OUX.surfaceSunken, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
-        .accessibilityHidden(true)
-        .task { picture = await model.largePicture(for: image) }
     }
 }
 
@@ -318,14 +345,22 @@ private struct LargePicture: View {
 private struct WholeSlide: View {
     @Environment(AppModel.self) private var model
     let number: Int
+    let height: CGFloat
     @State private var url: URL?
+    @State private var aspect: CGFloat = 16.0 / 9.0
 
     var body: some View {
+        // The box has the slide's own shape, so its edge is the slide's edge.
+        let shape = RoundedRectangle(cornerRadius: OUX.radiusMedium)
         QuickLookView(url: url)
-            .frame(maxWidth: .infinity)
-            .frame(height: 260)
-            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
+            .frame(width: height * aspect, height: height)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(OUX.border))
             .accessibilityHidden(true)
-            .task { url = await model.originalSlide(number) }
+            .task {
+                guard let slide = await model.originalSlide(number) else { return }
+                if let own = await Task.detached(operation: { SlideSize.aspect(ofPresentationAt: slide) }).value { aspect = own }
+                url = slide
+            }
     }
 }

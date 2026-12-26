@@ -119,6 +119,11 @@ struct RootView: View {
             }
         }
         .navigationTitle(model.windowTitle)
+        // Above the text size and Reduce Motion, so the sheets follow them too.
+        .sheet(item: $model.saved) { saved in
+            SavedSheet(saved: saved)
+        }
+        .sheet(isPresented: $model.isAskingToStartAgain) { StartAgainSheet() }
         .followsAppTextSize()
         // Reduce Motion: no animation anywhere in the window.
         .respectsReduceMotion()
@@ -150,10 +155,6 @@ struct RootView: View {
                 Text(verbatim: problem.message)
             }
         }
-        .sheet(item: $model.saved) { saved in
-            SavedSheet(saved: saved)
-        }
-        .sheet(isPresented: $model.isAskingToStartAgain) { StartAgainSheet() }
     }
 
     private func setNarrow(_ narrow: Bool) {
@@ -345,6 +346,7 @@ private struct StepRowContent: View {
                 Spacer()
             }
             .padding(.horizontal, OUX.space2)
+            .padding(.vertical, OUX.space1)
             .frame(minHeight: OUX.targetMinimum)
             .background {
                 if step == model.step {
