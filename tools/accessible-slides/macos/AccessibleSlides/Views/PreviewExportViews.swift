@@ -962,6 +962,8 @@ struct ExportView: View {
                     Text("Preparing…").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }
             }
+            // Large text wraps and makes the card taller; it is never cut short.
+            .fixedSize(horizontal: false, vertical: true)
             .padding(OUX.space5)
         }
         .sheet(isPresented: $showingReport) {
@@ -972,7 +974,7 @@ struct ExportView: View {
     private func row(_ symbol: String, _ label: String, _ value: Int) -> some View {
         HStack(spacing: OUX.space3) {
             Image(systemName: symbol).foregroundStyle(OUX.textMuted).frame(width: 20).accessibilityHidden(true)
-            Text(label).ouxFont(.body).fixedSize(horizontal: false, vertical: true)
+            Text(label).ouxFont(.body)
             Spacer()
             Text("\(value)").ouxFont(.body, weight: .bold)
                 .monospacedDigit()
