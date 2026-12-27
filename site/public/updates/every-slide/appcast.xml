@@ -3,6 +3,25 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>1.1.0</title>
+            <pubDate>Sun, 27 Dec 2026 17:33:14 +0000</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/Chris210/OpenUXTools/releases/download/every-slide-1.1.0-17/EverySlide-1.1.0-17.zip" length="7087607" type="application/octet-stream" sparkle:edSignature="KXKwd/OjygqUSUzCtmhOyiOdlu0MBfRAHo4G1iAp4bUScMs5xTd7pMOKv5CLKJOStc1aTByo+va6x7jSCohUBw==" />
+            <description sparkle:format="plain-text">EverySlide now asks one main question: who is this for? Choose Anyone, Accessibility only, Dyslexia, Autism, ADHD, Low vision or International students, and it sets the changes for you. You can still turn each one on or off.
+
+Automatic asks for much less. You see slides before and after, then press Review Items to check anything that needs a person. Other choices are in Settings &gt; Automatic.
+
+Automatic and Review Each Change now share the same profiles and choices, so you can switch between them without losing your work. For Anyone, Automatic now also lists reading level and speaker notes. It no longer lists busy slides or adds slide numbers.
+
+Undo works with Command-Z, for your choices, alt text, titles and reading order. Alt text and slide titles are checked one at a time, with the slide beside them. Preview opens while alt text is still being written.
+
+Choose fixes shows only the fixes your presentation needs. EverySlide says "ready" only when no alt text is missing and no suggested alt text or title is unchecked, and it tells you when the copy has more slides than the original.
+
+Slides with very many text boxes are checked much faster. EverySlide now gives Keynote a temporary copy, so a presentation you already have open there should stay open. The Shortcuts action uses the default format from Settings, and EverySlide tells you if a copy was not saved.</description>
+        </item>
+        <item>
             <title>1.0.15</title>
             <pubDate>Sat, 26 Dec 2026 07:24:41 +0000</pubDate>
             <sparkle:version>16</sparkle:version>
