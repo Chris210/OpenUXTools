@@ -370,7 +370,7 @@ export function writeOutSizes(body: Element, shape: ShapeInfo, slide: Slide, pre
   for (const paragraph of kids(body, NS.a, 'p')) {
     for (const part of sizedParts(paragraph)) {
       // runStyle applies the scale; with no size anywhere, PowerPoint uses 18 pt.
-      const size = runStyle(part, paragraph, shape, slide, presentation).sizeHundredths ?? Math.round((1800 * Number(scale)) / 100000);
+      const size = runStyle(part, paragraph, shape, slide, presentation).sizeToWrite ?? Math.round((1800 * Number(scale)) / 100000);
       (sizeHolder(part) ?? ensureRunProps(part)).setAttribute('sz', String(Math.max(100, size)));
     }
   }

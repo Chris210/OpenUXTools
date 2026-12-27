@@ -60,6 +60,34 @@ test('text sizes set in a list style are read, so text is measured at its real s
   assert.match(items.find((i) => i.checkId === 'larger-text' && i.slide === 5).detail, /Smallest body text is 13 pt/);
 });
 
+/** Slide 5 where paragraphs name `own` as their default size, the list style gives 30 pt and the runs name none. */
+function deckWithTwoSizes(own, bodyPr = '<a:bodyPr/>') {
+  const files = unzipSync(Buffer.from(deckIn('Arial'), 'base64'));
+  const slide = 'ppt/slides/slide5.xml';
+  files[slide] = strToU8(strFromU8(files[slide]).replaceAll(' sz="2500"', '').replaceAll('</a:spcAft></a:pPr>', `</a:spcAft><a:defRPr sz="${own}"/></a:pPr>`)
+    .replace(/(name="Headers"[\s\S]*?)<a:bodyPr\/><a:lstStyle\/>/, `$1${bodyPr}<a:lstStyle><a:lvl1pPr><a:defRPr sz="3000"/></a:lvl1pPr></a:lstStyle>`));
+  return Buffer.from(zipSync(files)).toString('base64');
+}
+/** The sizes written on the runs of the list, on every slide it became. */
+function sizesOf(result) {
+  const files = unzipSync(Buffer.from(result.fileBase64, 'base64'));
+  return new Set(Object.keys(files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n)).flatMap((n) =>
+    [...strFromU8(files[n]).matchAll(/<a:r>(?:(?!<\/a:r>)[\s\S])*<a:t>([^<]*)<\/a:t><\/a:r>/g)].filter(([, t]) => ITEMS.includes(t)).map(([r]) => r.match(/ sz="(\d+)"/)?.[1])));
+}
+
+// PowerPoint may ignore a paragraph's own default size, and draw the template's.
+// Slide 42 of the User Interface Design lecture went from 50 pt to 48 pt (27 December 2026).
+test('larger text is never set below the size the template gives', () => {
+  const only = JSON.stringify({ enabled: { 'line-spacing': false } });
+  assert.deepEqual([...sizesOf(call('apply', deckWithTwoSizes(2000), only, names))], ['3000']);
+});
+
+test('text that PowerPoint shrinks to fit is written out at the template size, scaled', () => {
+  const off = Object.fromEntries(call('catalogue').checks.map((c) => [c.id, false]));
+  const deck = deckWithTwoSizes(2000, '<a:bodyPr><a:normAutofit fontScale="90000"/></a:bodyPr>');
+  assert.deepEqual([...sizesOf(call('apply', deck, JSON.stringify({ enabled: off }), names))], ['2700']);
+});
+
 /** Slide 5 with the list as a placeholder and, beside it, `other` items in a plain text box. */
 function deckWithColumns(other, { top = 1562100 } = {}) {
   const files = unzipSync(Buffer.from(deckIn('Arial'), 'base64'));
