@@ -259,14 +259,14 @@ export function helpForName(name: string): FileHelp | null {
         title: 'This page can’t open PDF files',
         why: 'A PDF has lost the slide titles and reading order that EverySlide fixes.',
         stepsTitle: 'Use the original presentation',
-        steps: ['Find the PowerPoint or Keynote file the PDF was made from.', 'If it is not a .pptx file, save or export a copy as PowerPoint.', 'Add the .pptx file here.'],
+        steps: ['Find the presentation the PDF was made from.', 'If it is not a .pptx, .ppsx or .potx file, save or export a copy as PowerPoint (.pptx).', 'Add that file here.'],
       };
     default:
       return {
-        title: 'This file is not a PowerPoint presentation',
-        why: `“${name}” does not end in .pptx.`,
-        stepsTitle: 'Choose a PowerPoint file',
-        steps: ['Find your presentation. Its name ends in .pptx.', 'If you use another app, export a copy as PowerPoint.', 'Add the .pptx file here.'],
+        title: 'This page can’t open this type of file',
+        why: `“${name}” does not end in .pptx, .ppsx or .potx.`,
+        stepsTitle: 'Choose a presentation',
+        steps: ['Find your presentation. Its name ends in .pptx, .ppsx or .potx.', 'If it was made in another app, export a copy as PowerPoint (.pptx).', 'Add that file here.'],
       };
   }
 }
@@ -286,7 +286,7 @@ export function helpForError(code: string, message: string, name: string): FileH
         title: 'This file could not be read',
         why: message.includes('Strict Open XML')
           ? 'It is saved as Strict Open XML, which EverySlide cannot read.'
-          : 'It may be damaged, not fully downloaded, or a different kind of file with a .pptx name.',
+          : 'It may be damaged, not fully downloaded, or a different kind of file that was renamed.',
         stepsTitle: 'Save a new copy first',
         steps: [`Open “${name}” in PowerPoint. If it does not open there, find another copy.`, 'Choose File › Save As and pick PowerPoint Presentation (.pptx).', 'Add the new copy here.'],
       };

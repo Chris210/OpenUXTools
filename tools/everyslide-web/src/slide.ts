@@ -72,7 +72,7 @@ function drawing(deck: Deck, slide: number, source: Source, failed: () => void):
   return frame;
 }
 
-const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw ${name}. ${source === original ? 'Open the presentation beside this page to see it.' : 'Look at it in PowerPoint after you download.'}`);
+const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw ${name}. ${source === original ? 'Open the presentation beside this page to see it.' : 'Look at it in the copy after you download.'}`);
 
 /** A picture of a slide that opens larger. With a `source` of its own, the slide is one of the copy's. */
 export function slidePicture(deck: Deck, slide: number, caption = '', source = original): HTMLElement {
@@ -98,4 +98,4 @@ function showLarger(deck: Deck, slide: number, source: Source, name: string, fro
 }
 
 /** Says what the pictures are. Shown once on each screen that has them. */
-export const drawnNote = (both = false) => h('p', { class: 'small muted' }, `${both ? '' : 'The slides are shown as they were before any fixes. '}Your browser draws ${both ? 'these slides' : 'them'}, so they can look a little different in PowerPoint.`);
+export const drawnNote = (both = false) => h('p', { class: 'small muted' }, `${both ? '' : 'The slides are shown as they were before any fixes. '}Your browser draws ${both ? 'these slides' : 'them'}, so they can look a little different in your presentation app.`);

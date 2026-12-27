@@ -28,15 +28,15 @@ export function startView(): View {
     content: [
       h('div', { class: 'hero' },
         h('h1', { class: 'display', tabindex: -1 }, 'Clarity on', h('br'), ' every slide.'),
-        h('p', { class: 'lead' }, 'Check a PowerPoint presentation, fix common accessibility problems and download a new copy. Free, with no account.')),
+        h('p', { class: 'lead' }, 'Check a presentation, fix common accessibility problems and download a new copy. Free, with no account.')),
       // Before the file, because the deck is checked with this answer as soon as it is added.
       h('section', { class: 'card asks', 'aria-label': 'Who is this for?' }, audienceQuestion(app.preset, (preset) => { app.preset = preset; }, false).content),
       h('div', { class: 'drop' },
         h('span', { class: 'drop__mark' }, icon('file')),
-        h('p', { class: 'h2 drop__ask' }, 'Drop a PowerPoint file here'),
+        h('p', { class: 'h2 drop__ask' }, 'Drop a presentation here'),
         h('p', { class: 'h2 drop__over' }, 'Let go to open this file'),
         chooseFile('Choose a File'),
-        h('p', { class: 'small muted' }, 'Opens PowerPoint (.pptx) files'),
+        h('p', { class: 'small muted' }, 'Opens .pptx, .ppsx and .potx files'),
         h('p', { class: 'small muted lock' }, icon('lock'), STAYS_HERE)),
       h('ul', { class: 'features' },
         feature(count(checksIn('wcag').length, 'accessibility check'), 'Contrast, titles, reading order, image descriptions and more, at WCAG 2.2 level AA.'),
