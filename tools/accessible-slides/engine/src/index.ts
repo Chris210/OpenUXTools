@@ -54,6 +54,7 @@ import {
   checkTableHeaders,
   keepTextOnSlide,
   recheckContrast,
+  replaceWording,
   snapshotText,
 } from './checks-text.ts';
 import { checkAbbreviations, checkLineLength, checkMediaAlternatives, checkReadingLevel, checkTargetSize, checkTextPictures } from './checks-level.ts';
@@ -254,6 +255,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   rememberImageKeys(ctx);
   for (const slide of pkg.slides) readingKeys(ctx, slide);
   const before = snapshotText(ctx);
+  // First, so every other change is made to the new words.
+  replaceWording(ctx);
   PIPELINE.forEach((step, index) => {
     ctx.step = index + 1;
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
@@ -310,6 +313,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     addedSlides,
     items,
     enabled: (id) => ctx.enabled(id),
+    lists: (id) => ctx.lists(id),
     settings: ctx.settings,
     date: names.date,
     convertedFrom: names.convertedFrom,

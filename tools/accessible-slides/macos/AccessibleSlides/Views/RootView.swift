@@ -96,10 +96,15 @@ struct RootView: View {
             }
             .background(OUX.background)
             .overlay(alignment: .top) {
-                // Other work (opening a file, building a preview) shows the
-                // system's thin bar along the top edge, as before.
-                if model.isBusy, !(model.mode == .pro && (model.conversionProgress != nil || model.altTextProgress != nil || model.titleProgress != nil)) {
-                    ProgressView().progressViewStyle(.linear).accessibilityLabel("Working")
+                // One bar for all work in both modes (Chris, 27 December
+                // 2026). It fills where the app knows how far it has got.
+                if model.isBusy || (model.mode == .pro && model.writing != nil) {
+                    ProgressView(value: barProgress)
+                        .progressViewStyle(.linear)
+                        .animation(OUXMotion.glide, value: barProgress)
+                        .accessibilityLabel("Working")
+                        // The words on the page say how far already.
+                        .accessibilityHidden(barProgress != nil)
                 }
             }
         }
@@ -157,6 +162,14 @@ struct RootView: View {
                 Text(verbatim: problem.message)
             }
         }
+    }
+
+    /// How far the work in Review Each Change has got, from 0 to 1. Nil when
+    /// that is not known, and in Automatic, whose list says it in words.
+    private var barProgress: Double? {
+        guard model.mode == .pro else { return nil }
+        if model.isBusy { return model.conversionProgress }
+        return model.writing.map { Double($0.done) / Double(max($0.total, 1)) }
     }
 
     private func setNarrow(_ narrow: Bool) {
@@ -262,27 +275,32 @@ private struct DeckCard: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space1) {
-            HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
-                Image(systemName: "doc.text").foregroundStyle(OUX.accentText).accessibilityHidden(true)
+        // As on the web version: the icon in a column of its own, with the
+        // name, the size and Start Again on one line down beside it.
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: "doc.text").foregroundStyle(OUX.accentText).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space2) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: model.windowTitle).ouxFont(.small, weight: .bold)
                         .lineLimit(3).truncationMode(.middle)
                         .help(Text(verbatim: model.windowTitle))
-                    if model.slideCount > 0 {
-                        Text("\(model.slideCount) slides").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    if model.slideCount > 0, let bytes = model.fileData?.count {
+                        Text(verbatim: "\(String(localized: "\(model.slideCount) slides")) · \(bytes.formatted(.byteCount(style: .file)))")
+                            .ouxFont(.small).foregroundStyle(OUX.textMuted)
                     }
                 }
+                .accessibilityElement(children: .combine)
+                Button { model.askToStartAgain() } label: { Text("Start Again").ouxFont(.body, weight: .bold) }
+                    .buttonStyle(.link)
+                    .foregroundStyle(OUX.accentText)
+                    // At least 24 pt to click (WCAG 2.2 SC 2.5.8).
+                    .frame(minHeight: 28)
+                    .accessibilityIdentifier("sidebar-start-again")
             }
-            .accessibilityElement(children: .combine)
-            Button { model.askToStartAgain() } label: { Text("Start Again").controlText() }
-                .buttonStyle(.link)
-                .foregroundStyle(OUX.accentText)
-                // At least 24 pt to click (WCAG 2.2 SC 2.5.8).
-                .frame(minHeight: 28)
-                .accessibilityIdentifier("sidebar-start-again")
         }
-        .padding(OUX.space3)
+        .padding(.horizontal, OUX.space3)
+        .padding(.top, OUX.space4)
+        .padding(.bottom, OUX.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
@@ -431,9 +449,6 @@ struct SuggestionProgress: View {
                     .contentTransition(.numericText(value: Double(done)))
                     .animation(OUXMotion.handoff, value: done)
             }
-            ProgressView(value: Double(done), total: Double(max(total, 1)))
-                .progressViewStyle(.linear)
-                .animation(OUXMotion.glide, value: done)
             // Hidden, not removed, once finished: the box keeps its height,
             // so nothing under it moves.
             Text("You do not have to wait. Each suggestion is added when it is ready.")
@@ -457,8 +472,7 @@ struct SuggestionProgress: View {
 
 /// How far the engine has got with the deck in Review Each Change, from 0 to
 /// 100%, so a long wait shows that it is moving and why it takes time.
-/// The bar only fills; it never sweeps back and forth, so it has no motion to
-/// reduce. VoiceOver reads the title of the job, with the percentage
+/// VoiceOver reads the title of the job, with the percentage
 /// and the slide being worked on.
 struct ConversionProgress: View {
     /// The job being done: checking the deck, or making the copy.
@@ -472,8 +486,8 @@ struct ConversionProgress: View {
     private var percentText: String { (Double(percent) / 100).formatted(.percent) }
 
     var body: some View {
-        // Read top to bottom: what is happening and how far, the bar, then
-        // the detail in a quieter colour.
+        // What is happening and how far, then the detail in a quieter colour.
+        // The bar itself is along the top of the window.
         VStack(alignment: .leading, spacing: OUX.space2) {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
                 Text(title).ouxFont(.body, weight: .semibold)
@@ -482,9 +496,6 @@ struct ConversionProgress: View {
                     .contentTransition(.numericText(value: Double(percent)))
                     .animation(OUXMotion.handoff, value: percent)
             }
-            ProgressView(value: done, total: 1)
-                .progressViewStyle(.linear)
-                .animation(OUXMotion.glide, value: done)
             if let detail {
                 Text(detail).ouxFont(.small).foregroundStyle(OUX.textMuted).lineLimit(1).truncationMode(.tail)
             }

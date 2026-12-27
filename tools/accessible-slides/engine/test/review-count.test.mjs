@@ -51,3 +51,18 @@ test('the total, the items and the report agree', () => {
     for (const item of items) assert.equal(item.left > 0, item.status === 'needs-review' || item.status === 'flag', item.id);
   }
 });
+
+test('only the listed checks are left for a person, and the report still names the others', () => {
+  const all = run({});
+  const flags = all.items.filter((i) => i.left > 0 && !['alt-text', 'slide-titles'].includes(i.checkId));
+  const listed = [flags[0].checkId];
+  const outside = flags.filter((i) => i.checkId !== flags[0].checkId);
+  assert.ok(outside.length);
+  const some = run({ listed });
+  assert.equal(some.counts.needsReview, all.counts.needsReview - outside.reduce((n, i) => n + i.left, 0));
+  assert.equal(altText(some).left, 2, 'alt text is always asked about');
+  assert.equal(some.counts.changesApplied, all.counts.changesApplied);
+  assert.ok(some.reportHtml.includes(`Outside the profile you chose, not checked by a person (${outside.length})`));
+  assert.ok(some.reportHtml.includes(`Still needs your review (${some.counts.needsReview})`));
+  assert.ok(!all.reportHtml.includes('Outside the profile'));
+});

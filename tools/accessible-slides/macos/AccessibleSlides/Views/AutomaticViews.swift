@@ -168,15 +168,13 @@ private struct AutomaticReadyView: View {
         Set((model.preview?.items ?? []).filter { checks.contains($0.checkId) && $0.slide > 0 && ($0.status == .fixed || $0.status == .needsReview) }.map(\.slide)).count
     }
 
-    @State private var fixing = false
-    @State private var checkingOthers = false
+    /// The line whose list is open.
+    @State private var open: Line?
     /// Ticked by hand: the app can't tell.
     @State private var triedScreenReader = false
     /// Read so that the note changes with Settings › Automatic.
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
     private var review: ReviewList { model.review }
-    /// Alt text and titles this screen can still ask for.
-    private var uncheckedCount: Int { review.images.count + review.titles.count }
 
     /// The result, in one sentence.
     private var result: String {
@@ -188,21 +186,26 @@ private struct AutomaticReadyView: View {
     /// is done instead of going away.
     @State private var listed: Set<Line> = []
 
-    private enum Line: Hashable, CaseIterable { case missing, suggestions, others }
+    private enum Line: Identifiable, CaseIterable {
+        case missing, altText, titles, others
+        var id: Self { self }
+    }
 
     private func left(_ kind: Line) -> Int {
         switch kind {
         case .missing: review.missingAltText
-        case .suggestions: review.suggestions
+        case .altText: review.suggested.count
+        case .titles: review.titles.count
         case .others: review.otherCount
         }
     }
 
     private func words(_ kind: Line) -> String {
         switch kind {
-        case .missing: String(localized: "Images with no alt text: \(left(.missing)).")
-        case .suggestions: String(localized: "Suggested alt text and titles not yet checked: \(left(.suggestions)).")
-        case .others: String(localized: "Other items to check: \(left(.others)).")
+        case .missing: String(localized: "Add missing alt text: \(left(.missing))")
+        case .altText: String(localized: "Check suggested alt text: \(left(.altText))")
+        case .titles: String(localized: "Check suggested slide titles: \(left(.titles))")
+        case .others: String(localized: "Check other items: \(left(.others))")
         }
     }
 
@@ -233,7 +236,7 @@ private struct AutomaticReadyView: View {
                             detail: kind == .others && left(kind) > 0 ? slideList(review.others.map { max($0.slide, 1) }) : "",
                             isDone: left(kind) == 0
                         ) {
-                            if kind == .others { checkingOthers = true } else { fixing = true }
+                            open = kind
                         }
                         .disabled(model.isBusy)
                         .accessibilityIdentifier("checklist-\(kind)")
@@ -247,9 +250,14 @@ private struct AutomaticReadyView: View {
                 .padding(OUX.space2)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text(note)
-                .ouxFont(.small).foregroundStyle(OUX.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
+            Group {
+                Text(note)
+                if model.hasItemsOutsideProfile {
+                    Text("Other items are only those for the profile you chose. An accessibility report also lists problems outside it.")
+                }
+            }
+            .ouxFont(.small).foregroundStyle(OUX.textMuted)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .onAppear(perform: noteWhatIsLeft)
         .onChange(of: review.total) { noteWhatIsLeft() }
@@ -264,46 +272,37 @@ private struct AutomaticReadyView: View {
             )
             ConvertedFromPDFNote()
             checklist
-            if uncheckedCount > 0 {
-                // Saving without checking stays possible, but it is not the
-                // highlighted way on.
-                Button { Task { await model.export(chooseFormat: true) } } label: { Text("Save Without Checking…").controlText() }
-                    .controlSize(.large)
-                    .disabled(model.isBusy || model.isExporting)
-                    // For the UI tests (PR 37), which press it on a deck with suggestions.
-                    .accessibilityIdentifier("save-without-checking")
-            }
             ExportError()
             // Shorter than in Preview, so the warning and these stay in view together.
             PreviewSlides(maxSlideHeight: 280, isStep: false)
             GrowthNote()
             card
-            // One next step: check the suggestions while any are unchecked,
-            // then save. Start Again and the next step sit in the same pinned
-            // bar as Back and Continue in Review Each Change.
+            // One next step, whatever is left on the list. It sits with Start
+            // Again in the same pinned bar as in Review Each Change.
             StepActions(
                 backTitle: String(localized: "Start Again"),
-                nextTitle: uncheckedCount > 0
-                    ? (review.missingAltText > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…"))
-                    : String(localized: "Save Accessible Copy…"),
+                nextTitle: String(localized: "Export Accessible Copy…"),
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Saving…"),
                 back: { model.askToStartAgain() }
             ) {
-                if uncheckedCount > 0 { fixing = true } else { Task { await model.export(chooseFormat: true) } }
+                Task { await model.export(chooseFormat: true) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .sheet(isPresented: $fixing) {
-            ChecksSheet(
-                images: review.images,
-                titleSlides: review.titles.map(String.init),
-                alt: model.altText,
-                titles: model.titles
-            )
+        .sheet(item: $open) { kind in
+            if kind == .others {
+                OtherChecksSheet(items: review.others)
+            } else {
+                ChecksSheet(
+                    images: kind == .missing ? review.missing : kind == .altText ? review.suggested : [],
+                    titleSlides: kind == .titles ? review.titles.map(String.init) : [],
+                    alt: model.altText,
+                    titles: model.titles
+                )
+            }
         }
-        .sheet(isPresented: $checkingOthers) { OtherChecksSheet(items: review.others) }
     }
 
     private var card: some View {

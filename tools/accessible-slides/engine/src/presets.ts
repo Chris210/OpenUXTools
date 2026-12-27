@@ -10,7 +10,7 @@
 // check. None changes the font, the background colour or the WCAG level
 // chosen in Settings, because those are the person's own.
 
-import { LEVELS, checksAt } from './catalogue.ts';
+import { CHECKS, LEVELS, checksAt } from './catalogue.ts';
 import type { CheckDefinition, CheckId, Helps, Level, Settings } from './catalogue.ts';
 
 type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceWords' | 'readingLimit'>>;
@@ -30,6 +30,8 @@ export interface Preset {
   settings: PresetSettings;
   /** The changes that are on, at each WCAG level. */
   on: Record<Level, CheckId[]>;
+  /** The changes that belong to the need itself. Automatic asks a person to check only these (see RunOptions.listed). */
+  lists: CheckId[];
 }
 
 /** What each audience is assumed to read: words in a sentence, and years of schooling. Sources and reasons are in the README. */
@@ -51,14 +53,15 @@ const ALWAYS: CheckId[] = ['leftover-text', 'background-colour'];
 const on = (wanted: (check: CheckDefinition) => boolean): Preset['on'] =>
   Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => (c.standard === 'wcag' ? c.automatic : wanted(c))).map((c) => c.id)])) as Preset['on'];
 
-const these = (...ids: CheckId[]) => on((c) => [...ALWAYS, ...ids].includes(c.id));
+const these = (...ids: CheckId[]) => ({ on: on((c) => [...ALWAYS, ...ids].includes(c.id)), lists: [...new Set([...ALWAYS, ...ids])] });
+const everything = CHECKS.map((c) => c.id);
 
 const forNeed = (id: string, need: string, helps: Helps, description: string): Preset[] =>
   AUDIENCES.map((a) => ({
+    ...these(...CHECKS.filter((c) => c.helps.includes(helps)).map((c) => c.id), ...LANGUAGE),
     id: `${id}-${a.id}`, need, audience: a.audience, first: a.id === FIRST_AUDIENCE, description,
     note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
     settings: { longSentenceWords: a.words, readingLimit: String(a.years) },
-    on: on((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id)),
   }));
 
 /** The preset for a need: for the same audience as now if it has one. */
@@ -71,7 +74,7 @@ export const PRESETS: Preset[] = [
   {
     id: 'recommended', need: 'Anyone', audience: '', first: true, note: '', settings: {},
     description: 'The changes EverySlide suggests for most presentations. Use this when you do not know your audience.',
-    on: on((c) => c.automatic),
+    on: on((c) => c.automatic), lists: everything,
   },
   ...forNeed('dyslexia', 'Dyslexia', 'dyslexic',
     'Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),
@@ -82,16 +85,17 @@ export const PRESETS: Preset[] = [
   {
     id: 'low-vision', need: 'Low vision', audience: '', first: true, note: '', settings: { minimumPointSize: 32 },
     description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.',
-    on: these('dyslexia-font', 'larger-text', 'line-spacing', 'left-aligned', 'bold-emphasis', 'no-capitals', 'plain-backgrounds', 'pattern-fills'),
+    ...these('dyslexia-font', 'larger-text', 'line-spacing', 'left-aligned', 'bold-emphasis', 'no-capitals', 'plain-backgrounds', 'pattern-fills',
+      'text-contrast', 'non-text-contrast', 'text-pictures', 'panel-colour'),
   },
   {
     id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
     description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
-    on: these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
+    ...these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
   },
   {
     id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
     description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
-    on: on(() => false),
+    on: on(() => false), lists: everything,
   },
 ];

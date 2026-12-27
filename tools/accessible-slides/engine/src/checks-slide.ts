@@ -370,18 +370,18 @@ function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
   const tree = spTree(slide.doc);
   if (!tree) return;
   const id = maxShapeId(slide.doc) + 1;
-  const height = 685800; // 0.75 inch, placed just above the slide so it is not seen in the show
-  const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+  const height = 685800; // 0.75 inch, placed above the slide so it is not seen in the show
+  const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height * 2}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
   const fragment = slide.doc.importNode(parseFragment(xml), true) as Element;
   const body = kid(fragment, NS.p, 'txBody')!;
   setBodyText(body, text, mainLanguage(ctx, slide));
   // The title is there for screen readers and the outline, not to be seen:
   // 8 pt, one line, anchored to the bottom of its box above the slide, so it
   // can never spill down onto the slide whatever the template's title size.
-  // The gap under it is for Quick Look, which draws the line a little lower.
+  // Its own height is left free under it: Quick Look ignores the box's inset
+  // and draws the line 3 px below the box, which showed at the slide's edge.
   const bodyPr = kid(body, NS.a, 'bodyPr')!;
   bodyPr.setAttribute('anchor', 'b');
-  bodyPr.setAttribute('bIns', '228600');
   bodyPr.setAttribute('wrap', 'square');
   for (const el of [...desc(body, NS.a, 'rPr'), ...desc(body, NS.a, 'endParaRPr')]) el.setAttribute('sz', String(HIDDEN_TITLE_SIZE));
   for (const run of desc(body, NS.a, 'r')) if (!kid(run, NS.a, 'rPr')) ensureRunProps(run).setAttribute('sz', String(HIDDEN_TITLE_SIZE));

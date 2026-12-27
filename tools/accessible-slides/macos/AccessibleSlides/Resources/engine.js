@@ -923,8 +923,13 @@ var AccessibleSlidesEngine = (function(exports) {
 	var ALWAYS = ["leftover-text", "background-colour"];
 	/** The changes that are on: every WCAG check, apart from those Automatic leaves for a person, and the ones `wanted` picks. */
 	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" ? c.automatic : wanted(c)).map((c) => c.id)]));
-	var these = (...ids) => on$1((c) => [...ALWAYS, ...ids].includes(c.id));
+	var these = (...ids) => ({
+		on: on$1((c) => [...ALWAYS, ...ids].includes(c.id)),
+		lists: [.../* @__PURE__ */ new Set([...ALWAYS, ...ids])]
+	});
+	var everything = CHECKS.map((c) => c.id);
 	var forNeed = (id, need, helps, description) => AUDIENCES.map((a) => ({
+		...these(...CHECKS.filter((c) => c.helps.includes(helps)).map((c) => c.id), ...LANGUAGE),
 		id: `${id}-${a.id}`,
 		need,
 		audience: a.audience,
@@ -934,8 +939,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		settings: {
 			longSentenceWords: a.words,
 			readingLimit: String(a.years)
-		},
-		on: on$1((c) => c.helps.includes(helps) || [...ALWAYS, ...LANGUAGE].includes(c.id))
+		}
 	}));
 	var PRESETS = [
 		{
@@ -946,7 +950,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: {},
 			description: "The changes EverySlide suggests for most presentations. Use this when you do not know your audience.",
-			on: on$1((c) => c.automatic)
+			on: on$1((c) => c.automatic),
+			lists: everything
 		},
 		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
 		...forNeed("autism", "Autism", "autistic", "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change."),
@@ -959,7 +964,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: { minimumPointSize: 32 },
 			description: "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.",
-			on: these("dyslexia-font", "larger-text", "line-spacing", "left-aligned", "bold-emphasis", "no-capitals", "plain-backgrounds", "pattern-fills")
+			...these("dyslexia-font", "larger-text", "line-spacing", "left-aligned", "bold-emphasis", "no-capitals", "plain-backgrounds", "pattern-fills", "text-contrast", "non-text-contrast", "text-pictures", "panel-colour")
 		},
 		{
 			id: "international-students",
@@ -972,7 +977,7 @@ var AccessibleSlidesEngine = (function(exports) {
 				readingLimit: "ielts-b2"
 			},
 			description: "Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.",
-			on: these("figurative-language", "long-sentences", "reading-level", "paragraph-bullets")
+			...these("figurative-language", "long-sentences", "reading-level", "paragraph-bullets")
 		},
 		{
 			id: "accessibility",
@@ -982,7 +987,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: {},
 			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
-			on: on$1(() => false)
+			on: on$1(() => false),
+			lists: everything
 		}
 	];
 	// ../../node_modules/@xmldom/xmldom/lib/conventions.js
@@ -9316,7 +9322,9 @@ var AccessibleSlidesEngine = (function(exports) {
 		languageHints: true,
 		pictureText: true,
 		suggestAsComments: true,
-		readingOrder: true
+		readingOrder: true,
+		listed: true,
+		newWording: true
 	};
 	var Context = class {
 		*slides() {
@@ -9413,10 +9421,18 @@ var AccessibleSlidesEngine = (function(exports) {
 		sawFlag(id) {
 			return !!this.options.reviewed?.includes(`${id}:flag`);
 		}
+		/** True when a person is asked about what this check found. */
+		lists(checkId) {
+			const { listed } = this.options;
+			return !listed || listed.includes(checkId) || checkId === "alt-text" || checkId === "slide-titles";
+		}
+		isLeft({ id, checkId, status }) {
+			return this.lists(checkId) && (status === "needs-review" || status === "flag" && !this.sawFlag(id));
+		}
 		/** Marks a change that was taken back: nothing was fixed, so a person has to look. */
 		flag(item) {
 			item.status = "flag";
-			item.left = this.sawFlag(item.id) ? 0 : Math.max(item.left, 1);
+			item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
 		}
 		/**
 		* Records a finding and says whether the caller should change the file.
@@ -9444,14 +9460,18 @@ var AccessibleSlidesEngine = (function(exports) {
 				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
 			}
 			const changed = fix ? finding.changes ?? finding.count : 0;
-			const left = status === "needs-review" || status === "flag" && !this.sawFlag(id) ? finding.left ?? 1 : 0;
+			const left = this.isLeft({
+				id,
+				checkId,
+				status
+			}) ? finding.left ?? 1 : 0;
 			const existing = this.items.find((i) => i.id === id);
 			if (existing) {
 				existing.count += finding.count;
 				existing.changed += changed;
 				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
 				if (existing.status === "flag" || status === "needs-review") existing.status = status;
-				existing.left = existing.status === "needs-review" || existing.status === "flag" && !this.sawFlag(id) ? Math.max(existing.left, left, 1) : 0;
+				existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
 			} else this.items.push({
 				id,
 				checkId,
@@ -10138,7 +10158,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
 		const review = items.filter((i) => i.left > 0).sort(bySlide);
-		const seen = items.filter((i) => i.status === "flag" && i.left === 0).sort(bySlide);
+		const seen = items.filter((i) => i.status === "flag" && i.left === 0 && input.lists(i.checkId)).sort(bySlide);
+		const outside = items.filter((i) => (i.status === "flag" || i.status === "needs-review") && !input.lists(i.checkId)).sort(bySlide);
 		const excluded = items.filter((i) => i.status === "excluded").sort(bySlide);
 		const level = input.settings.wcagLevel;
 		const checks = checksAt(level);
@@ -10184,6 +10205,7 @@ ${level === "AAA" ? "<p>W3C’s guidance on documents does not cover level AAA, 
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, "Nothing is waiting for review.", at, checks)}
 ${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list(seen, "", at, checks)}\n` : ""}
+${outside.length ? `<h2>Outside the profile you chose, not checked by a person (${outside.length})</h2>\n<p>EverySlide found these but did not ask about them, because they are not part of the profile. They can still be accessibility problems.</p>\n${list(outside, "", at, checks)}\n` : ""}
 <h2>Only a person can check these</h2>
 <ul>${byPerson.map((t) => `<li>${escape$2(t)}</li>`).join("")}</ul>
 
@@ -13697,6 +13719,46 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function wasEnlarged(snap) {
 		return [...snap.sizes].some(([part, sz]) => (sizeHolder(part)?.getAttribute("sz") ?? null) !== sz);
 	}
+	/**
+	* Puts the plainer wording a person chose in place of the paragraph it was
+	* written for. The paragraph keeps the look of its longest run of text.
+	* shortcut: a link in the paragraph is lost and listed to check, keep it when the engine is told which new words it belongs on.
+	*/
+	function replaceWording(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			const wording = ctx.options.newWording?.[String(slide.number)];
+			if (!wording) continue;
+			const chosen = textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p")).flatMap((p) => {
+				const words = plainText(wording[paragraphText(p).trim()] ?? "").replace(/\s+/g, " ").trim();
+				const [longest] = kids(p, NS.a, "r").sort((a, b) => runText(b).length - runText(a).length);
+				return words && longest ? [{
+					p,
+					words,
+					longest
+				}] : [];
+			});
+			if (!chosen.length) continue;
+			const lostLink = chosen.some(({ p, longest }) => runs(p).some((run) => run !== longest && path(run, NS.a, "rPr", "hlinkClick")));
+			const id = `long-sentences:${slide.number}`;
+			if (!ctx.report("long-sentences", slide.number, {
+				count: chosen.length,
+				severity: "suggestion",
+				canFix: true,
+				chosen: true,
+				reviewed: !lostLink || !!ctx.options.reviewed?.includes(id),
+				detail: `${plural(chosen.length, "paragraph")} replaced with the plain-English wording you chose.${lostLink ? " It had a link, which is gone. Add it again if it is needed." : ""}`
+			})) continue;
+			for (const { p, words, longest } of chosen) {
+				for (const part of kids(p, NS.a)) if (part !== longest && [
+					"r",
+					"br",
+					"fld"
+				].includes(part.localName)) remove(part);
+				kid(longest, NS.a, "t").textContent = words;
+			}
+			ctx.pkg.touch(slide.path);
+		}
+	}
 	/** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */
 	function changesLeft(snap, min) {
 		const lnSpc = (el) => path(el, NS.a, "spcPct")?.getAttribute("val") ?? null;
@@ -14302,13 +14364,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (!tree) return;
 		const id = maxShapeId(slide.doc) + 1;
 		const height = 685800;
-		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height * 2}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
 		const fragment = slide.doc.importNode(parseFragment(xml), true);
 		const body = kid(fragment, NS.p, "txBody");
 		setBodyText(body, text, mainLanguage(ctx, slide));
 		const bodyPr = kid(body, NS.a, "bodyPr");
 		bodyPr.setAttribute("anchor", "b");
-		bodyPr.setAttribute("bIns", "228600");
 		bodyPr.setAttribute("wrap", "square");
 		for (const el of [...desc(body, NS.a, "rPr"), ...desc(body, NS.a, "endParaRPr")]) el.setAttribute("sz", String(800));
 		for (const run of desc(body, NS.a, "r")) if (!kid(run, NS.a, "rPr")) ensureRunProps(run).setAttribute("sz", String(800));
@@ -15625,6 +15686,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		rememberImageKeys(ctx);
 		for (const slide of pkg.slides) readingKeys(ctx, slide);
 		const before = snapshotText(ctx);
+		replaceWording(ctx);
 		PIPELINE.forEach((step, index) => {
 			ctx.step = index + 1;
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
@@ -15665,6 +15727,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			addedSlides,
 			items,
 			enabled: (id) => ctx.enabled(id),
+			lists: (id) => ctx.lists(id),
 			settings: ctx.settings,
 			date: names.date,
 			convertedFrom: names.convertedFrom

@@ -215,6 +215,9 @@ test('titles added above the slide are 8 pt, so they never spill onto it', () =>
   assert.ok(added.length > 0, 'the test deck gets at least one added title');
   for (const sp of added) {
     assert.match(sp, /anchor="b"/);
+    // Quick Look draws the line just below its box, so the box is clear of the slide.
+    const [, y, cy] = /<a:off x="0" y="(-\d+)"\/><a:ext cx="\d+" cy="(\d+)"/.exec(sp).map(Number);
+    assert.ok(y + cy <= -500000, `ends at ${y + cy}`);
     const sizes = [...sp.matchAll(/sz="(\d+)"/g)].map((m) => Number(m[1]));
     assert.ok(sizes.length && sizes.every((s) => s === 800), `sizes ${sizes}`);
   }

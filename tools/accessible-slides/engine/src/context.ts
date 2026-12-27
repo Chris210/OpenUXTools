@@ -51,6 +51,14 @@ export interface RunOptions {
   suggestAsComments?: boolean;
   /** The reading order a person chose, by slide number: object keys from the reading list. Slides not named keep the automatic order. */
   readingOrder?: Record<string, string[]>;
+  /**
+   * The checks whose findings a person is asked about, such as those of the
+   * preset chosen in Automatic. The others are still made, and the report
+   * lists what they found apart. Alt text and titles are always asked about.
+   */
+  listed?: string[];
+  /** Plainer wording a person chose, by slide number: each paragraph as written, and its new words. */
+  newWording?: Record<string, Record<string, string>>;
 }
 
 /**
@@ -69,6 +77,8 @@ export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
   pictureText: true,
   suggestAsComments: true,
   readingOrder: true,
+  listed: true,
+  newWording: true,
 };
 
 export type Severity = 'fail' | 'review' | 'suggestion';
@@ -180,10 +190,20 @@ export class Context {
     return !!this.options.reviewed?.includes(`${id}:flag`);
   }
 
+  /** True when a person is asked about what this check found. */
+  lists(checkId: CheckId): boolean {
+    const { listed } = this.options;
+    return !listed || listed.includes(checkId) || checkId === 'alt-text' || checkId === 'slide-titles';
+  }
+
+  private isLeft({ id, checkId, status }: Pick<Item, 'id' | 'checkId' | 'status'>): boolean {
+    return this.lists(checkId) && (status === 'needs-review' || (status === 'flag' && !this.sawFlag(id)));
+  }
+
   /** Marks a change that was taken back: nothing was fixed, so a person has to look. */
   flag(item: Item): void {
     item.status = 'flag';
-    item.left = this.sawFlag(item.id) ? 0 : Math.max(item.left, 1);
+    item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
   }
 
   /**
@@ -222,7 +242,7 @@ export class Context {
       status = reviewed ? 'fixed' : 'needs-review';
     }
     const changed = fix ? finding.changes ?? finding.count : 0;
-    const left = status === 'needs-review' || (status === 'flag' && !this.sawFlag(id)) ? finding.left ?? 1 : 0;
+    const left = this.isLeft({ id, checkId, status }) ? finding.left ?? 1 : 0;
     const existing = this.items.find((i) => i.id === id);
     if (existing) {
       // A second finding for the same place, such as another slide master:
@@ -231,7 +251,7 @@ export class Context {
       existing.changed += changed;
       if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
       if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
-      existing.left = existing.status === 'needs-review' || (existing.status === 'flag' && !this.sawFlag(id)) ? Math.max(existing.left, left, 1) : 0;
+      existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
     } else {
       this.items.push({
         id,

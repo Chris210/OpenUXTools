@@ -21,8 +21,10 @@ struct ReviewList {
     let titles: [Int]
     /// Everything else the engine lists for a person.
     let others: [Item]
-    /// How many of `images` have no alt text at all, not even a suggestion.
-    let missingAltText: Int
+    /// The `images` with no alt text at all, not even a suggestion, and the others.
+    let missing: [ImageInfo]
+    let suggested: [ImageInfo]
+    var missingAltText: Int { missing.count }
     /// True when the copy was made with the alt text check turned off and
     /// has pictures without alt text.
     let altTextIsOff: Bool
@@ -44,12 +46,13 @@ struct ReviewList {
             item.left > 0 && item.checkId != "slide-titles" && !(item.checkId == "alt-text" && slides.contains(item.slide))
                 && !undone.contains(item.id) && !kept.contains(item.tick)
         }
-        missingAltText = self.images.filter { !hasAnswer($0) }.count
+        missing = self.images.filter { !hasAnswer($0) }
+        suggested = self.images.filter(hasAnswer)
         altTextIsOff = items.contains { $0.checkId == "alt-text" && $0.status == .off }
     }
 
     /// Alt text and titles the app wrote that no one has checked.
-    var suggestions: Int { images.count - missingAltText + titles.count }
+    var suggestions: Int { suggested.count + titles.count }
     var otherCount: Int { others.reduce(0) { $0 + $1.left } }
     var total: Int { images.count + titles.count + otherCount }
 

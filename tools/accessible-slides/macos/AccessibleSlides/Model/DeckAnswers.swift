@@ -14,6 +14,8 @@ struct DeckAnswers {
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen for a slide, by slide number.
     var readingOrder: [String: [String]] = [:]
+    /// Plain-English wording to use, by slide number, then the paragraph as written.
+    var newWording: [String: [String: String]] = [:]
     /// The switches on Choose fixes, and the numbers and menus beside them.
     var enabled: [String: Bool] = [:]
     var settings: EngineSettings = .defaults
@@ -28,6 +30,7 @@ struct DeckAnswers {
         Self.putBack(&altText, before.altText, after.altText)
         Self.putBack(&titles, before.titles, after.titles)
         Self.putBack(&readingOrder, before.readingOrder, after.readingOrder)
+        Self.putBack(&newWording, before.newWording, after.newWording)
         Self.putBack(&enabled, before.enabled, after.enabled)
         if before.limits != after.limits { limits = before.limits }
         func setting<Value: Equatable>(_ path: WritableKeyPath<EngineSettings, Value>) {
@@ -46,7 +49,7 @@ struct DeckAnswers {
     /// True when a step changed nothing, so there is nothing to undo.
     func isSame(as other: DeckAnswers) -> Bool {
         undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles
-            && readingOrder == other.readingOrder && enabled == other.enabled && settings == other.settings && limits == other.limits
+            && readingOrder == other.readingOrder && newWording == other.newWording && enabled == other.enabled && settings == other.settings && limits == other.limits
     }
 
     private static func putBack(_ now: inout Set<String>, _ before: Set<String>, _ after: Set<String>) {

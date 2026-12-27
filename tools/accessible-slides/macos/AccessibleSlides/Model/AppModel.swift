@@ -212,6 +212,8 @@ final class AppModel {
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
+    /// Plain-English wording to use, by slide number, then the paragraph as written.
+    private var newWording: [String: [String: String]] = [:]
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
     /// The words Vision reads in each picture, sent to the engine.
@@ -748,6 +750,7 @@ final class AppModel {
         altText = [:]
         titles = [:]
         readingOrder = [:]
+        newWording = [:]
         previewRebuild.cancel()
         copyTask?.cancel()
         suggestionTask?.cancel()
@@ -816,6 +819,9 @@ final class AppModel {
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
         if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
+        // Automatic asks only about what belongs to the profile chosen at the start.
+        if automaticActive, let catalogue { options.listed = AutomaticChoices.listed(in: catalogue) }
+        if !automaticActive, !newWording.isEmpty { options.newWording = newWording }
         return options
     }
 
@@ -887,7 +893,7 @@ final class AppModel {
     }
 
     /// Plainer versions of long paragraphs (25 words or more), up to 12, when
-    /// the person has turned this on. Shown in Preview to copy; never applied.
+    /// the person has turned this on. Shown in Preview; Replace Text applies one.
     func suggestPlainEnglish(_ result: AnalysisResult) async {
         // Another file is open by now, and these are its suggestions.
         if Task.isCancelled { return }
@@ -1000,6 +1006,11 @@ final class AppModel {
         ReviewList(images: analysis?.images ?? [], titles: titles, altText: altText, items: preview?.items ?? [],
                    kept: reviewed, undone: automaticActive ? [] : excluded,
                    altTextOn: automaticActive || isOn("alt-text"), titlesOn: automaticActive || isOn("slide-titles"))
+    }
+
+    /// True when Automatic found something that the chosen profile does not list.
+    var hasItemsOutsideProfile: Bool {
+        preview?.items.contains { ($0.status == .flag || $0.status == .needsReview) && $0.left == 0 && !reviewed.contains($0.tick) } ?? false
     }
 
     /// How many slides were added, if any were.
@@ -1271,6 +1282,25 @@ final class AppModel {
 
     private func name(ofItem id: String) -> String { name(of: preview?.items.first { $0.id == id }?.checkId ?? "") }
 
+    /// The engine lists new wording as this change, which can be undone in Changes too.
+    private func wordingItem(_ item: PlainEnglishSuggestion) -> String { "long-sentences:\(item.slide)" }
+
+    func isReplaced(_ item: PlainEnglishSuggestion) -> Bool {
+        newWording["\(item.slide)"]?[item.original] != nil && !excluded.contains(wordingItem(item))
+    }
+
+    /// Puts the plain-English wording into the copy, or takes it out again.
+    func replaceText(_ item: PlainEnglishSuggestion) {
+        let use = !isReplaced(item)
+        undoable(String(localized: "Replace Text")) {
+            // Undone in Changes, then asked for again: only this one comes back.
+            if use, excluded.remove(wordingItem(item)) != nil { newWording["\(item.slide)"] = nil }
+            newWording["\(item.slide)", default: [:]][item.original] = use ? item.suggestion : nil
+        }
+        announce(String(localized: "Done"))
+        buildPreviewSoon()
+    }
+
     // MARK: Undo
 
     /// The window's undo manager, set by RootView, so Undo and Redo in the
@@ -1282,7 +1312,7 @@ final class AppModel {
 
     private var answers: DeckAnswers {
         get {
-            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, readingOrder: readingOrder,
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, readingOrder: readingOrder, newWording: newWording,
                         enabled: enabled, settings: settings, limits: reviewLimits)
         }
         set {
@@ -1291,6 +1321,7 @@ final class AppModel {
             altText = newValue.altText
             titles = newValue.titles
             readingOrder = newValue.readingOrder
+            newWording = newValue.newWording
             // Together, so a half-set profile is never kept as Custom.
             isSettingProfile = true
             if enabled != newValue.enabled { enabled = newValue.enabled }
