@@ -664,7 +664,7 @@ enum LibreOfficeLink {
 
 func slideList(_ slides: [Int]) -> String {
     let sorted = Array(Set(slides.filter { $0 > 0 })).sorted()
-    if sorted.isEmpty { return String(localized: "Whole deck") }
+    if sorted.isEmpty { return String(localized: "Whole presentation") }
     var ranges: [String] = []
     var start = sorted[0]
     var previous = sorted[0]

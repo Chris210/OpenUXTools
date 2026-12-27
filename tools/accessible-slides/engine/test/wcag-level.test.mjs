@@ -69,7 +69,6 @@ test('where no colour reaches 7:1, contrast alone never says fixed, but still br
   assert.equal(item.status, 'needs-review');
   assert.equal(item.changed, 0);
   assert.equal(found(base64, 'AA', 'text-contrast'), undefined);
-  assert.equal(levels.AAA.find((c) => c.id === 'panel-colour').automatic, false);
 });
 
 test('a slide background or table cell that is a mid-tone is changed too', () => {
@@ -162,11 +161,11 @@ test('reading level lists hard English text, and leaves short, plain or other-la
 test('below AAA, reading level is good practice with a limit people can change', () => {
   const definition = (level) => levels[level].find((c) => c.id === 'reading-level');
   for (const level of ['A', 'AA']) {
-    const { standard, group, automatic, behaviour } = definition(level);
-    assert.deepEqual({ standard, group, automatic, behaviour }, { standard: 'neurodivergent', group: 'Language', automatic: false, behaviour: 'flag' });
+    const { standard, group, behaviour } = definition(level);
+    assert.deepEqual({ standard, group, behaviour }, { standard: 'neurodivergent', group: 'Language', behaviour: 'flag' });
   }
   const aaa = definition('AAA');
-  assert.deepEqual([aaa.standard, aaa.group, aaa.automatic, aaa.reference], ['wcag', 'Understandable', true, 'SC 3.1.5 Reading Level · AAA']);
+  assert.deepEqual([aaa.standard, aaa.group, aaa.reference], ['wcag', 'Understandable', 'SC 3.1.5 Reading Level · AAA']);
 
   // About 15 years: over the default nine, under a limit of 18.
   const files = deck(text('Students compare several interface patterns and explain which design supports the intended activity. They record observational evidence from each evaluation session and discuss the implications with another group. Every team then presents a considered summary of the principal usability problems.'));

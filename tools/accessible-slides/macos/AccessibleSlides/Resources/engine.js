@@ -208,7 +208,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			level: "A",
 			group: "Understandable",
 			title: "Language",
-			description: "Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.",
+			description: "Keeps the languages the presentation already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.",
 			reference: "SC 3.1.1 and 3.1.2 Language · A, AA",
 			behaviour: "auto",
 			defaultOn: true
@@ -404,7 +404,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Colour and backgrounds",
 			title: "Calmer colours",
-			description: "Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards. Not used in Automatic mode.",
+			description: "Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards.",
 			reference: HOME_OFFICE,
 			behaviour: "review",
 			defaultOn: false
@@ -464,7 +464,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Focus and orientation",
 			title: "Overview slide",
-			description: "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode.",
+			description: "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming.",
 			reference: COGA,
 			behaviour: "auto",
 			defaultOn: false
@@ -484,7 +484,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Colour and backgrounds",
 			title: "Background colour",
-			description: "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the deck’s own backgrounds are kept.",
+			description: "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.",
 			reference: `${OTERMANS}; Rello and Bigham (2017)`,
 			behaviour: "auto",
 			defaultOn: true
@@ -514,7 +514,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Focus and orientation",
 			title: "Speaker notes",
-			description: "Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode.",
+			description: "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you.",
 			reference: "W3C Making Events Accessible (2022)",
 			behaviour: "flag",
 			defaultOn: true
@@ -561,18 +561,9 @@ var AccessibleSlidesEngine = (function(exports) {
 		],
 		"leftover-text": ["adhd"]
 	};
-	/** Changes Automatic mode leaves off. */
-	var NOT_AUTOMATIC = [
-		"calm-colours",
-		"overview-slide",
-		"panel-colour",
-		"speaker-notes",
-		"reading-level"
-	];
 	var CHECKS = DEFINITIONS.map((c) => ({
 		...c,
-		helps: HELPS[c.id] ?? [],
-		automatic: !NOT_AUTOMATIC.includes(c.id)
+		helps: HELPS[c.id] ?? []
 	}));
 	/**
 	* How a check differs at a level other than AA. At AAA some changes made for
@@ -633,8 +624,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			"reading-level": {
 				standard: "wcag",
 				group: "Understandable",
-				reference: "SC 3.1.5 Reading Level · AAA",
-				automatic: true
+				reference: "SC 3.1.5 Reading Level · AAA"
 			},
 			"figurative-language": {
 				standard: "wcag",
@@ -921,8 +911,8 @@ var AccessibleSlidesEngine = (function(exports) {
 	var LANGUAGE = ["long-sentences", "reading-level"];
 	/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
 	var ALWAYS = ["leftover-text", "background-colour"];
-	/** The changes that are on: every WCAG check, apart from those Automatic leaves for a person, and the ones `wanted` picks. */
-	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" ? c.automatic : wanted(c)).map((c) => c.id)]));
+	/** The changes that are on: every WCAG check, and the ones `wanted` picks. */
+	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" || wanted(c)).map((c) => c.id)]));
 	var these = (...ids) => ({
 		on: on$1((c) => [...ALWAYS, ...ids].includes(c.id)),
 		lists: [.../* @__PURE__ */ new Set([...ALWAYS, ...ids])]
@@ -950,7 +940,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: {},
 			description: "The changes EverySlide suggests for most presentations. Use this when you do not know your audience.",
-			on: on$1((c) => c.automatic),
+			on: on$1((c) => c.defaultOn),
 			lists: everything
 		},
 		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
@@ -10045,7 +10035,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	* review slide and have slides added where text was moved onto a new slide.
 	*/
 	function where(item, at) {
-		return item.slide === 0 ? "Whole deck" : `Slide ${at(item.slide)}`;
+		return item.slide === 0 ? "Whole presentation" : `Slide ${at(item.slide)}`;
 	}
 	function list(items, empty, at, checks) {
 		if (!items.length) return `<p>${escape$2(empty)}</p>`;
@@ -10112,8 +10102,8 @@ var AccessibleSlidesEngine = (function(exports) {
 				input.fileName,
 				input.outputName,
 				input.date,
-				slide || "Whole deck",
-				slide ? at(slide) : "Whole deck",
+				slide || "Whole presentation",
+				slide ? at(slide) : "Whole presentation",
 				title,
 				guideline,
 				level ?? "",
@@ -10227,7 +10217,7 @@ ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
+${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the presentation are kept.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -11618,7 +11608,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, "id"));
 				return !!rel && deck.has(rel.target);
 			});
-			if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+			if (number < 1 || number > ids.length) throw new Error(`This presentation has no slide ${number}.`);
 			const selected = presRels.find((r) => !r.external && r.id === ids[number - 1].getAttributeNS(NS.r, "id"));
 			if (selected && deck.has(selected.target)) {
 				const related = (part, type) => part ? relationships(part).find((r) => !r.external && r.type.endsWith("/" + type))?.target ?? null : null;
@@ -12870,8 +12860,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (entries.length < 2) entries = slides.filter(isSectionSlide).map((s) => titleOf(s) || firstLine(s)).filter(Boolean);
 		if (entries.length < 2 && slides.length <= 9) entries = slides.filter((s, i) => !(i === 0 && ["title", "ctrTitle"].includes(s.layout?.documentElement?.getAttribute("type") ?? "title"))).map(titleOf).filter(Boolean);
 		entries = [...new Set(entries.filter((e) => !/^slide \d+$/i.test(e)))];
-		if (entries.length < 2) return { reason: "The deck has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again." };
-		if (entries.length > 8) return { reason: `The deck has ${entries.length} sections, more than fit on one slide (8). Consider grouping them, or add an overview slide yourself.` };
+		if (entries.length < 2) return { reason: "The presentation has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again." };
+		if (entries.length > 8) return { reason: `The presentation has ${entries.length} sections, more than fit on one slide (8). Consider grouping them, or add an overview slide yourself.` };
 		return { entries };
 	}
 	function checkOverviewSlide(ctx) {
@@ -13469,7 +13459,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const languages = [...new Set(resolved.map((r) => r.lang))].join(", ");
 			const parts = [];
 			if (resolved.length) parts.push(`${plural(resolved.length, "text run")} with no language, given the language of the text around it (${languages}).`);
-			if (detected.length) parts.push(`${plural(detected.length, "text run")} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0].lang}). Check that it is right.`);
+			if (detected.length) parts.push(`${plural(detected.length, "text run")} with no language anywhere in the presentation, given the language detected from the slide’s text (${detected[0].lang}). Check that it is right.`);
 			if (unresolved) parts.push(`${plural(unresolved, "text run")} with no language where the text around it uses ${deckTags.length ? "several languages" : "no language"}. Set the language yourself in PowerPoint or Keynote.`);
 			const fixable = [...resolved, ...detected];
 			if (ctx.report("language", slide.number, {
@@ -13488,7 +13478,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (missing.length && ctx.report("language", 0, {
 				count: 1,
 				severity: "fail",
-				detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.`
+				detail: `The presentation has no default language. It uses only ${deckLanguage}, so that is set as the default.`
 			})) {
 				for (const def of missing) def.setAttribute("lang", deckLanguage);
 				ctx.pkg.touch("ppt/presentation.xml");
@@ -14296,7 +14286,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			count: missing.length,
 			severity: "suggestion",
 			canFix: false,
-			detail: `${plural(missing.length, "slide")} with no speaker notes. In the original: ${missing.length === 1 ? "slide" : "slides"} ${numberRanges(missing)}. If you share the deck, notes give the words you say to people who missed them or could not hear or follow them. This is good practice, not a WCAG requirement.`
+			detail: `${plural(missing.length, "slide")} with no speaker notes. In the original: ${missing.length === 1 ? "slide" : "slides"} ${numberRanges(missing)}. If you share the presentation, notes give the words you say to people who missed them or could not hear or follow them. This is good practice, not a WCAG requirement.`
 		});
 	}
 	function checkTitles(ctx) {
@@ -15842,7 +15832,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		rememberedSlide(slot, version, number) {
 			return wrap(() => {
 				const kept = remembered.get(slot);
-				if (!kept || kept.version !== version) throw new Error("The preview deck is out of date.");
+				if (!kept || kept.version !== version) throw new Error("The preview presentation is out of date.");
 				return encodeBase64(kept.deck.copy(number));
 			});
 		},

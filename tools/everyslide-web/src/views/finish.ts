@@ -186,7 +186,7 @@ export function doneView(): View {
         h('ul', { class: 'card lines' }, ...left.map((entry) => h('li', { class: 'line line--check' }, icon('eye', 'warning'),
           h('p', {}, h('span', { class: 'strong' }, entry.title), entry.detail && h('span', { class: 'small muted' }, entry.detail)),
           h('span', { class: 'small muted line__where' }, entry.where))))),
-      notice('check', 'Look at every slide before you share the copy.', 'Pictures of text were not checked. Automatic checks can’t prove that a deck meets WCAG.'),
+      notice('check', 'Look at every slide before you share the copy.', 'Pictures of text were not checked. Automatic checks can’t prove that a presentation meets WCAG.'),
       invitation() || (!onMac && h('p', { class: 'muted' }, 'EverySlide is free and open source. ', h('a', { href: GITHUB, target: '_blank', rel: 'noopener noreferrer' }, 'Follow the project on GitHub'), ' to hear about new versions.')),
     ].filter((n): n is HTMLElement => !!n),
     actions: [button('quiet', 'Change Fixes', () => go('fixes')), button('primary', 'Fix Another Deck', () => void startAgain(app.unsaved), 'file')],

@@ -21,6 +21,8 @@ struct ReviewList {
     let titles: [Int]
     /// Everything else the engine lists for a person.
     let others: [Item]
+    /// Things found that the profile in use does not list. Not in any total.
+    let outside: [Item]
     /// The `images` with no alt text at all, not even a suggestion, and the others.
     let missing: [ImageInfo]
     let suggested: [ImageInfo]
@@ -45,6 +47,9 @@ struct ReviewList {
         others = items.filter { item in
             item.left > 0 && item.checkId != "slide-titles" && !(item.checkId == "alt-text" && slides.contains(item.slide))
                 && !undone.contains(item.id) && !kept.contains(item.tick)
+        }
+        outside = items.filter { item in
+            (item.status == .flag || item.status == .needsReview) && item.left == 0 && !undone.contains(item.id) && !kept.contains(item.tick)
         }
         missing = self.images.filter { !hasAnswer($0) }
         suggested = self.images.filter(hasAnswer)

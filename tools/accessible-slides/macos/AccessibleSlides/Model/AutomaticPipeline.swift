@@ -51,14 +51,18 @@ enum AutomaticPipeline {
         var settings = EngineSettings.defaults
         if let stored = UserDefaults.standard.data(forKey: "settings"),
            let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
-            // Without the limits of a preset chosen in Review Each Change.
-            settings = ReviewLimits.load()?.own(value) ?? value
+            settings = value
         }
         var catalogue = try await Engine.shared.catalogue()
         catalogue.level = settings.wcagLevel
-        // The same preset and changes as Automatic in the window (Settings › Automatic).
-        var options = RunOptions(enabled: AutomaticChoices.enabled(in: catalogue),
-                                 settings: AutomaticChoices.settings(settings, in: catalogue), excluded: [], reviewed: [],
+        // The same profile as in the window.
+        let stored = UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool] ?? [:]
+        var enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
+        if let old = OldAutomaticChoices.saved(in: catalogue) {
+            enabled = old.enabled
+            settings = (ReviewLimits.load()?.own(settings) ?? settings).applying(old.limits ?? .init())
+        }
+        var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.

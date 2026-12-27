@@ -23,7 +23,7 @@ for profile in BuiltInProfile.allCases {
     check(switches(values(profile.isOn)).choice(saved: []) == .builtIn(profile), "\(profile) is recognised")
 }
 for preset in catalogue.reviewPresets {
-    let own = switches(values { preset.isOnInReview($0, at: .aa) }, settings.applying(preset.settings))
+    let own = switches(values { preset.isOn($0, at: .aa) }, settings.applying(preset.settings))
     guard case .preset(let id) = own.choice(saved: []), let found = catalogue.presets.first(where: { $0.id == id }) else {
         check(false, "\(preset.id) is recognised as a preset"); continue
     }
@@ -69,9 +69,21 @@ stored[reading.id] = !BuiltInProfile.accessibleOnly.isOn(reading)
 check(switches(switches(stored).withReadingLevelFromProfile()).choice(saved: []) == .builtIn(.accessibleOnly), "the reading level switch follows the profile in use")
 check(switches([:]).withReadingLevelFromProfile().isEmpty, "and is left alone when nothing is saved")
 
-// "Who is this for?": both modes share one answer, stored as a preset's id.
+// "Who is this for?": the answer is stored as a preset's id.
 for preset in catalogue.presets {
-    check(ProfileChoice(presetID: preset.id).presetID == preset.id, "\(preset.id) is the same answer in both modes")
+    check(ProfileChoice(presetID: preset.id).presetID == preset.id, "\(preset.id) is the same answer when it is read back")
+    // The preset that Anyone and Accessibility only are built into the app as makes the same changes.
+    let choice = ProfileChoice(presetID: preset.id)
+    check(catalogue.checks.allSatisfy { choice.isOn($0, in: catalogue) == preset.isOn($0, at: .aa) }, "\(preset.id) makes the changes the engine gives it")
 }
-check(ProfileChoice(presetID: Preset.recommended) == .builtIn(.both), "Anyone makes every accessibility change in Review Each Change")
-check(ProfileChoice.custom.presetID == nil && ProfileChoice.saved(UUID()).presetID == nil, "a person's own profile is not shared with Automatic")
+check(ProfileChoice.custom.presetID == nil && ProfileChoice.saved(UUID()).presetID == nil, "a person's own profile is not a preset")
+
+// What a person is asked to check, the same in both modes.
+let dyslexia = catalogue.presets.first { $0.id == "dyslexia-university" }!
+let chosen = values { dyslexia.isOn($0, at: .aa) }
+check(Set(switches(chosen).listed(answer: dyslexia.id)) == dyslexia.lists, "a preset lists what belongs to its need")
+let extra = catalogue.checks.first { !dyslexia.isOn($0, at: .aa) }!
+var more = chosen
+more[extra.id] = true
+check(Set(switches(more).listed(answer: dyslexia.id)) == dyslexia.lists.union([extra.id]), "and a change switched on by hand")
+check(Set(switches(odd).listed(answer: nil)) == Set(catalogue.checks.map(\.id).filter { odd[$0] == true }), "a person's own profile lists every change that is on")

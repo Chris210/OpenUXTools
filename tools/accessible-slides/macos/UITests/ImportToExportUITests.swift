@@ -132,6 +132,8 @@ struct ImportToExportUITests {
         for element in [step, slide, back] {
             #expect(element.exists && window.contains(element.frame), "\(element) is outside the window in Preview.")
         }
+        // The same checklist as in Automatic.
+        #expect(app.descendants(matching: .any)["checklist-screen-reader"].firstMatch.exists, "The checklist is missing from Preview.")
         pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
         // Export: the folder comes from the test, not the folder picker.
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
@@ -164,6 +166,8 @@ struct ImportToExportUITests {
         #expect(save.waitForExistence(timeout: Self.workTimeout), "Automatic did not reach the ready screen.")
         #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
 
+        // The sidebar opened with the file, and has Start Again.
+        #expect(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
         // The lines under Before you share can be clicked.
         let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
         let old = "\(reader.value ?? "")"

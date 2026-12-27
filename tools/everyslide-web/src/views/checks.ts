@@ -71,7 +71,7 @@ function imageOnSlide(deck: Deck, image: ImageInfo): HTMLElement {
       const name = `“${image.chartTitle || image.name}”`;
       // Without a media file it is a chart or diagram, which the slide shows. A file type the browser cannot draw is blank on the slide too.
       alone.replaceChildren(h('p', {}, image.mediaPath
-        ? `Your browser can’t draw ${name}, so it may be missing from this slide. Open the deck beside this page to see it.`
+        ? `Your browser can’t draw ${name}, so it may be missing from this slide. Open the presentation beside this page to see it.`
         : `This page can’t show this ${KINDS[image.kind]} by itself. Look for ${name} on the slide.`));
     }),
     h('figcaption', { class: 'small muted' }, 'The image'));
@@ -142,7 +142,7 @@ export function imagesView(): View {
     const field = h('div', { class: 'describe__field' },
       h('label', { for: 'description', class: 'strong' }, 'Description'),
       words,
-      h('p', { id: 'description-help', class: 'small muted' }, `One or two sentences are enough. Leave out “image of”.${image.altText ? ` The deck says “${image.altText}” now.` : ''}`));
+      h('p', { id: 'description-help', class: 'small muted' }, `One or two sentences are enough. Leave out “image of”.${image.altText ? ` The presentation says “${image.altText}” now.` : ''}`));
     const title = h('h2', { class: 'h3 describe__title', tabindex: -1 }, `${label(image)}`, h('span', { class: 'small muted' }, `Image ${index + 1} of ${images.length}`));
     detail.replaceChildren(
       title,
@@ -240,7 +240,7 @@ export function titlesView(): View {
     step: 3,
     content: [
       heading('Step 3 of 4 · Titles', `Check ${numberWord(titles.length)} slide ${titles.length === 1 ? 'title' : 'titles'}`,
-        'Screen reader users move through a deck by its titles. Edit a suggestion, or use it as it is. If you skip one, the suggestion is added and listed for you to check.'),
+        'Screen reader users move through a presentation by its titles. Edit a suggestion, or use it as it is. If you skip one, the suggestion is added and listed for you to check.'),
       h('ul', { class: 'stack' }, ...cards),
       drawnNote(),
     ],

@@ -133,7 +133,7 @@ function findings(update: () => void): HTMLElement[] {
       found.length ? h('ul', { class: 'card fixes' }, ...found.map(row)) : h('p', { class: 'card' }, 'Nothing was found here.'),
       rest.length > 0 && h('details', { class: 'card all', id: `all-${standard}` },
         h('summary', { class: 'strong' }, `Show all changes (${rest.length} more)`),
-        h('ul', { class: 'fixes' }, ...rest.map((check) => row({ check, where: 'Found nothing in this deck.' })))));
+        h('ul', { class: 'fixes' }, ...rest.map((check) => row({ check, where: 'Found nothing in this presentation.' })))));
   });
   const glider = h('span', { class: 'tabs__pill', 'aria-hidden': 'true' });
   const tabs = TABS.map(({ standard, name }, index) =>

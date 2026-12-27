@@ -355,7 +355,7 @@ private struct Aside: View {
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                             if standard == .wcag {
-                                Text("Applied to slide decks using W3C’s WCAG2ICT guidance on non-web documents.")
+                                Text("Applied to presentations using W3C’s WCAG2ICT guidance on non-web documents.")
                                     .ouxFont(.small).foregroundStyle(OUX.textMuted)
                             }
                         }

@@ -1,70 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What Automatic mode does, as chosen in Settings › Automatic.
+// The choices in Settings › Automatic, and the last answer to "Who is this
+// for?". The switches themselves are AppModel's, shared by both modes and the
+// Make Slides Accessible action (Chris, 27 December 2026).
 
 import Foundation
 
-/// Settings › Automatic (Chris, 23 December 2026). The defaults are the app's
-/// own choices; each can be changed. Used by the window's Automatic mode and,
-/// for the list of changes, by the Make Slides Accessible action.
 enum AutomaticChoices {
-    /// The id of the chosen preset. Nothing is stored until one is chosen.
-    static let presetKey = "automaticPreset"
-    /// Changes switched away from the preset, by check id. They are kept when
-    /// another preset is chosen, because the person made them on purpose.
-    static let changesKey = "automaticChanges"
     /// "write" (default) or "comments".
     static let uncheckedKey = "automaticUncheckedSuggestions"
-
-    /// The chosen preset, or the first one when none is chosen.
-    static func preset(in catalogue: Catalogue) -> Preset? {
-        let id = UserDefaults.standard.string(forKey: presetKey)
-        return catalogue.presets.first { $0.id == id } ?? catalogue.presets.first
-    }
-
-    private static func presetMakes(_ id: String, in catalogue: Catalogue) -> Bool {
-        preset(in: catalogue)?.on[catalogue.level.rawValue]?.contains(id) ?? false
-    }
-
-    /// True when Automatic makes this change.
-    static func isOn(_ check: CheckDefinition, in catalogue: Catalogue) -> Bool {
-        overrides[check.id] ?? presetMakes(check.id, in: catalogue)
-    }
-
-    static func set(_ check: CheckDefinition, on: Bool, in catalogue: Catalogue) {
-        var changes = overrides
-        changes[check.id] = on == presetMakes(check.id, in: catalogue) ? nil : on
-        UserDefaults.standard.set(changes, forKey: changesKey)
-    }
-
-    /// How many switches the person has set differently from the preset.
-    static func changedCount(in catalogue: Catalogue) -> Int {
-        catalogue.checks.filter { isOn($0, in: catalogue) != presetMakes($0.id, in: catalogue) }.count
-    }
-
-    /// Every change, on or off, as the engine needs it.
-    static func enabled(in catalogue: Catalogue) -> [String: Bool] {
-        var enabled: [String: Bool] = [:]
-        for check in catalogue.checks { enabled[check.id] = isOn(check, in: catalogue) }
-        // These have no switch of their own, so only the preset can turn them off.
-        for id in Catalogue.settingsOnly { enabled[id] = presetMakes(id, in: catalogue) }
-        return enabled
-    }
-
-    /// The checks to ask a person about: the preset's own, and any the person
-    /// switched on. The rest are still made, and are listed in the report.
-    static func listed(in catalogue: Catalogue) -> [String]? {
-        guard let preset = preset(in: catalogue) else { return nil }
-        return preset.lists.union(overrides.filter(\.value).keys).sorted()
-    }
-
-    /// The person's settings with the preset's limits.
-    static func settings(_ settings: EngineSettings, in catalogue: Catalogue) -> EngineSettings {
-        preset(in: catalogue).map { settings.applying($0.settings) } ?? settings
-    }
-
-    private static var overrides: [String: Bool] {
-        UserDefaults.standard.dictionary(forKey: changesKey) as? [String: Bool] ?? [:]
-    }
 
     /// In the window, unchecked alt text and titles are written into the
     /// file by default. With this on, they are left as comments on their
@@ -72,10 +15,40 @@ enum AutomaticChoices {
     static var leavesSuggestionsAsComments: Bool {
         UserDefaults.standard.string(forKey: uncheckedKey) == "comments"
     }
+}
 
-    static func restoreDefaults() {
-        UserDefaults.standard.removeObject(forKey: presetKey)
+/// The preset the switches came from. It is kept when a switch is then changed
+/// by hand, so the app still knows which items belong to the profile. Nil for
+/// a person's own profile.
+enum ProfileAnswer {
+    static let key = "automaticPreset"
+    static var last: String? {
+        get { UserDefaults.standard.string(forKey: key) }
+        set { UserDefaults.standard.set(newValue, forKey: key) }
+    }
+}
+
+/// Until 1.1.0 Automatic had switches of its own. For a person who last used
+/// Automatic, they become the shared ones, once.
+enum OldAutomaticChoices {
+    private static let doneKey = "sharesProfileBetweenModes"
+    private static let changesKey = "automaticChanges"
+
+    static var isDone: Bool { UserDefaults.standard.bool(forKey: doneKey) }
+
+    static func saved(in catalogue: Catalogue) -> (enabled: [String: Bool], limits: Preset.Limits?)? {
+        let defaults = UserDefaults.standard
+        guard !isDone, defaults.string(forKey: "mode") != Mode.pro.rawValue,
+              ProfileAnswer.last != nil || defaults.object(forKey: changesKey) != nil else { return nil }
+        let id = ProfileAnswer.last ?? Preset.recommended
+        guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return nil }
+        let changes = defaults.dictionary(forKey: changesKey) as? [String: Bool] ?? [:]
+        let values = catalogue.checks.map { ($0.id, changes[$0.id] ?? ProfileChoice(presetID: id).isOn($0, in: catalogue)) }
+        return (Dictionary(uniqueKeysWithValues: values), preset.settings)
+    }
+
+    static func forget() {
+        UserDefaults.standard.set(true, forKey: doneKey)
         UserDefaults.standard.removeObject(forKey: changesKey)
-        UserDefaults.standard.removeObject(forKey: uncheckedKey)
     }
 }

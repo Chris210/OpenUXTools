@@ -11,7 +11,8 @@ struct RootView: View {
     // only. On every launch Automatic starts with it hidden and Review Each
     // Change starts with it shown. Switching modes restores that mode's state.
     @State private var columns: NavigationSplitViewVisibility = .all
-    @State private var automaticSidebarOpen = false
+    /// Used once a file is open: before that, Automatic's sidebar has nothing to show.
+    @State private var automaticSidebarOpen = true
     @State private var reviewSidebarOpen = true
     // A narrow window (split screen, or dragged smaller) hides the sidebar so
     // the page has room. If the person opens it while narrow, it stays open.
@@ -117,12 +118,13 @@ struct RootView: View {
         .onAppear { columns = visibility(for: model.mode) }
         .onChange(of: undoManager, initial: true) { model.undoManager = undoManager }
         .onChange(of: model.mode) { columns = visibility(for: model.mode) }
+        .onChange(of: model.fileURL == nil) { columns = visibility(for: model.mode) }
         .onChange(of: columns) {
             let open = columns != .detailOnly
             if isNarrow { openedWhileNarrow = open; return }
             switch model.mode {
             case .pro: reviewSidebarOpen = open
-            case .automatic: automaticSidebarOpen = open
+            case .automatic: if model.fileURL != nil { automaticSidebarOpen = open }
             }
         }
         .navigationTitle(model.windowTitle)
@@ -144,8 +146,8 @@ struct RootView: View {
             Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
         } message: {
             Text(model.pendingMode == .automatic
-                ? "Automatic Mode applies every change without asking. Your file stays open and the original is not changed."
-                : "Review Each Change lets you check each change before you export. Your file stays open and the original is not changed.")
+                ? "Automatic makes every change that is switched on, without asking. Your profile, your answers and the changes you undid are kept, and the original is not changed."
+                : "Review Each Change lets you check each change before you export. Your profile and your answers are kept, and the original is not changed.")
         }
         // A file that could not be opened while another one is open. The start
         // page says the same thing itself when no file is open.
@@ -181,7 +183,7 @@ struct RootView: View {
 
     private func visibility(for mode: Mode) -> NavigationSplitViewVisibility {
         if isNarrow { return openedWhileNarrow ? .all : .detailOnly }
-        let open = mode == .automatic ? automaticSidebarOpen : reviewSidebarOpen
+        let open = mode == .automatic ? model.fileURL != nil && automaticSidebarOpen : reviewSidebarOpen
         return open ? .all : .detailOnly
     }
 }
@@ -237,8 +239,8 @@ struct Sidebar: View {
                 ForEach(ProStep.allCases) { step in
                     StepRow(step: step, highlight: highlight)
                 }
-                if model.fileURL != nil { DeckCard().padding(.top, OUX.space4) }
             }
+            if model.fileURL != nil { DeckCard().padding(.top, model.mode == .pro ? OUX.space4 : 0) }
 
             Spacer(minLength: OUX.space5)
 
@@ -270,7 +272,7 @@ struct Sidebar: View {
     }
 }
 
-/// The open deck, under the steps, with the way to start again.
+/// The open deck, under the steps if there are any, with the way to start again.
 private struct DeckCard: View {
     @Environment(AppModel.self) private var model
 

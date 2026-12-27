@@ -37,9 +37,8 @@ enum ProfileChoice: Hashable {
     case saved(UUID)
     case custom
 
-    /// The answer to "Who is this for?" with this preset's id. Review Each
-    /// Change has its own profiles for the first and last answers, which make
-    /// every accessibility change.
+    /// The answer to "Who is this for?" with this preset's id. The first and
+    /// last answers are profiles built into the app.
     init(presetID: String) {
         switch presetID {
         case Preset.recommended: self = .builtIn(.both)
@@ -55,6 +54,15 @@ enum ProfileChoice: Hashable {
         case .builtIn(.accessibleOnly): Preset.accessibility
         case .preset(let id): id
         case .builtIn(.neurodivergentOnly), .saved, .custom: nil
+        }
+    }
+
+    /// Whether a profile that comes with the app makes this change.
+    func isOn(_ check: CheckDefinition, in catalogue: Catalogue) -> Bool {
+        switch self {
+        case .builtIn(let builtIn): builtIn.isOn(check)
+        case .preset(let id): catalogue.presets.first { $0.id == id }?.isOn(check, at: catalogue.level) ?? check.defaultOn
+        case .saved, .custom: check.defaultOn
         }
     }
 }
@@ -76,12 +84,23 @@ struct ProfileSwitches {
         }
         // Audiences share their switches and differ only in their limits.
         if let preset = catalogue.reviewPresets.first(where: { preset in
-            hasLimits(preset.settings) && catalogue.checks.allSatisfy { preset.isOnInReview($0, at: catalogue.level) == isOn($0) }
+            hasLimits(preset.settings) && catalogue.checks.allSatisfy { preset.isOn($0, at: catalogue.level) == isOn($0) }
         }) { return .preset(preset.id) }
         if let match = saved.first(where: { profile in
             hasLimits(profile.limits) && catalogue.checks.allSatisfy { (profile.enabled[$0.id] ?? $0.defaultOn) == isOn($0) }
         }) { return .saved(match.id) }
         return .custom
+    }
+
+    /// The checks to ask a person about, the same in both modes: those of the
+    /// need they chose, and any they switched on themselves. The rest are
+    /// still made, and are listed apart. `answer` is the preset the switches
+    /// came from; without one, it is every change that is on.
+    func listed(answer: String?) -> [String] {
+        let on = catalogue.checks.filter(isOn)
+        guard let preset = catalogue.presets.first(where: { $0.id == answer }) else { return on.map(\.id).sorted() }
+        let own = on.filter { !ProfileChoice(presetID: preset.id).isOn($0, in: catalogue) }
+        return preset.lists.union(own.map(\.id)).sorted()
     }
 
     private func hasLimits(_ limits: Preset.Limits?) -> Bool {
@@ -98,7 +117,7 @@ struct ProfileSwitches {
             if case .builtIn(let builtIn) = choice {
                 values[check.id] = builtIn.isOn(check)
             } else if case .preset(let id) = choice, let preset = new.presets.first(where: { $0.id == id }) {
-                values[check.id] = preset.isOnInReview(check, at: level)
+                values[check.id] = preset.isOn(check, at: level)
             } else if let before = catalogue.check(check.id), before.defaultOn != check.defaultOn, isOn(before) == before.defaultOn {
                 values[check.id] = check.defaultOn
             }
@@ -115,13 +134,13 @@ struct ProfileSwitches {
         }
         let preset = catalogue.reviewPresets.first { preset in
             hasLimits(preset.settings)
-                && catalogue.checks.allSatisfy { enabled[$0.id] == nil || enabled[$0.id] == preset.isOnInReview($0, at: catalogue.level) }
+                && catalogue.checks.allSatisfy { enabled[$0.id] == nil || enabled[$0.id] == preset.isOn($0, at: catalogue.level) }
         }
         // AAA has every check, so the switches of the other levels are kept too.
         var values = enabled
         for check in catalogue.checks + catalogue.checks(at: .aaa) where values[check.id] == nil {
             values[check.id] = enabled.isEmpty ? check.defaultOn
-                : profile?.isOn(check) ?? preset?.isOnInReview(check, at: catalogue.level) ?? check.defaultOn
+                : profile?.isOn(check) ?? preset?.isOn(check, at: catalogue.level) ?? check.defaultOn
         }
         return values
     }

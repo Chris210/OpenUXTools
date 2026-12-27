@@ -7,7 +7,7 @@ import { button, h, outsideLink } from '../dom.ts';
 import { heading, macApp } from '../frame.ts';
 
 const ROWS = [
-  ['Check and fix PowerPoint decks', 'Yes', 'Yes'],
+  ['Check and fix PowerPoint presentations', 'Yes', 'Yes'],
   ['Download a new copy and a report', 'Yes', 'Yes'],
   ['Keep slides on your computer', 'Yes', 'Yes'],
   ['See slides before and after', 'Yes, before you download', 'Yes, and you can undo one change at a time'],
@@ -24,7 +24,7 @@ export function compareView(): View {
   return {
     title: 'Web or Mac?',
     content: [
-      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your deck. Use the web page for a quick job on any computer. Use the Mac app when you want to check and undo changes slide by slide.'),
+      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your presentation. Use the web page for a quick job on any computer. Use the Mac app when you want to check and undo changes slide by slide.'),
       h('table', { class: 'card compare', role: 'table' },
         h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, ...COLUMNS.map((name) => h('th', { scope: 'col', role: 'columnheader' }, name)))),
         h('tbody', { role: 'rowgroup' }, ...ROWS.map(([what, web, mac]) => h('tr', { role: 'row' },

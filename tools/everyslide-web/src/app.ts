@@ -61,7 +61,7 @@ let lastDeck = 0;
 /** Checks a file, or says what to do when the page cannot read it. */
 export async function openFile(file: File): Promise<void> {
   if (app.deck && app.unsaved && !(await confirmChoice(
-    'Open a different deck?',
+    'Open a different presentation?',
     `Your choices for “${app.deck.name}” are not saved. Download your copy first if you want to keep them.`,
     'Keep Working', 'Open New Deck'))) return;
   stop();
@@ -97,7 +97,7 @@ export async function openFile(file: File): Promise<void> {
 export async function startAgain(ask = true): Promise<void> {
   if (ask && !(await confirmChoice(
     'Start again?',
-    'This page will forget this deck, your fix choices and your image descriptions. Your original file is safe.',
+    'This page will forget this presentation, your fix choices and your image descriptions. Your original file is safe.',
     'Keep Working', 'Start Again'))) return;
   lastDeck++;
   stop();

@@ -24,8 +24,8 @@ async function leave(event: MouseEvent): Promise<void> {
   if (!app.deck || (app.copy && !app.unsaved)) return;
   event.preventDefault();
   if (!(await confirmChoice(
-    'Leave this deck?',
-    'The EverySlide home page will open, and this page will forget your deck and your changes. Your original file is safe.',
+    'Leave this presentation?',
+    'The EverySlide home page will open, and this page will forget your presentation and your changes. Your original file is safe.',
     'Keep Working', 'Leave'))) return;
   // They have answered, so the browser should not ask again.
   app.unsaved = false;
@@ -47,7 +47,7 @@ function header(): HTMLElement {
 
 function side(current: number): HTMLElement {
   const deck = app.deck;
-  return h('aside', { class: 'side', 'aria-label': 'Your deck' },
+  return h('aside', { class: 'side', 'aria-label': 'Your presentation' },
     h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...STEPS.map((name, index) => {
       const state = index + 1 < current ? 'done' : index + 1 === current ? 'current' : 'todo';
       return h('li', { class: `step step--${state}`, 'aria-current': state === 'current' && 'step' },
@@ -71,7 +71,7 @@ export function draw(view: View): void {
       ? h('div', { class: 'frame' }, side(view.step), h('div', { class: 'frame__main' }, main, view.actions && h('section', { class: 'actions', 'aria-label': 'Go back or continue' }, h('div', { class: 'actions__row' }, ...view.actions))))
       : main,
     h('footer', { class: 'foot small muted' },
-      h('p', {}, 'EverySlide on the web is free and open source (GPL 3.0). It cannot prove that a deck meets WCAG.'),
+      h('p', {}, 'EverySlide on the web is free and open source (GPL 3.0). It cannot prove that a presentation meets WCAG.'),
       h('p', {}, h('a', { href: GITHUB }, 'Source code'), ' · ',
         h('a', { href: `${HOME}privacy/` }, 'Privacy'), ' · ',
         h('a', { href: './licences.txt' }, 'Licences'), ' · ',

@@ -423,6 +423,7 @@ struct OtherChecksSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.ouxTextScale) private var scale
+    let title: String
     /// What there was to check when the sheet opened, so nothing leaves the
     /// list while it is being worked on.
     @State private var items: [Item]
@@ -430,7 +431,8 @@ struct OtherChecksSheet: View {
     @State private var ticked: Set<String> = []
     @State private var current: Int
 
-    init(items: [Item]) {
+    init(title: String = String(localized: "Other items to check"), items: [Item]) {
+        self.title = title
         let sorted = items.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
         _items = State(initialValue: sorted)
         _current = State(initialValue: sorted.first.map(Self.slide(of:)) ?? 1)
@@ -442,8 +444,9 @@ struct OtherChecksSheet: View {
     private var slides: [Int] { Array(Set(items.map(Self.slide(of:)))).sorted() }
     private func items(on slide: Int) -> [Item] { items.filter { Self.slide(of: $0) == slide } }
     private func isDone(_ slide: Int) -> Bool { items(on: slide).allSatisfy { ticked.contains($0.id) } }
-    /// Counted as every other screen counts them.
-    private func count(_ items: [Item]) -> Int { items.reduce(0) { $0 + $1.left } }
+    /// Counted as every other screen counts them. Those outside the profile
+    /// are in no total, so each is one.
+    private func count(_ items: [Item]) -> Int { items.reduce(0) { $0 + max($1.left, 1) } }
     /// The next slide still to do after this one, going round to the start.
     private var next: Int? {
         let others = slides.filter { $0 != current && !isDone($0) }
@@ -453,7 +456,7 @@ struct OtherChecksSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Text("Other items to check").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                Text(verbatim: title).ouxFont(.heading).accessibilityAddTraits(.isHeader)
                 Text("Tick each one when you have looked at it. To change something, edit your saved copy.")
                     .ouxFont(.body).foregroundStyle(OUX.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -543,7 +546,7 @@ struct OtherChecksSheet: View {
 
     private func title(of item: Item) -> String {
         let name = model.name(of: item.checkId)
-        return item.slide == 0 ? "\(String(localized: "Whole deck")) · \(name)" : name
+        return item.slide == 0 ? "\(String(localized: "Whole presentation")) · \(name)" : name
     }
 
     private var buttons: some View {

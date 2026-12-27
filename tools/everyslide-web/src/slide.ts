@@ -41,7 +41,7 @@ async function draw(deck: Deck, slide: number, source: Source, frame: HTMLElemen
   sheet.style.width = `${WIDTH}px`;
   frame.append(sheet);
   const handle = viewer.renderThumbnailToContainer(0, sheet, { width: WIDTH });
-  if (!handle) throw new Error('the deck has no such slide');
+  if (!handle) throw new Error('the presentation has no such slide');
   const resize = new ResizeObserver(() => { sheet.style.transform = `scale(${frame.clientWidth / WIDTH})`; });
   resize.observe(frame);
   drawn.push({ frame, dispose: () => { resize.disconnect(); handle.dispose(); viewer.destroy(); } });
@@ -72,7 +72,7 @@ function drawing(deck: Deck, slide: number, source: Source, failed: () => void):
   return frame;
 }
 
-const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw ${name}. ${source === original ? 'Open the deck beside this page to see it.' : 'Look at it in PowerPoint after you download.'}`);
+const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }, icon('image'), `This page can’t draw ${name}. ${source === original ? 'Open the presentation beside this page to see it.' : 'Look at it in PowerPoint after you download.'}`);
 
 /** A picture of a slide that opens larger. With a `source` of its own, the slide is one of the copy's. */
 export function slidePicture(deck: Deck, slide: number, caption = '', source = original): HTMLElement {

@@ -37,7 +37,7 @@ struct SlideGrowth: Equatable {
 
     /// Whole sentences, so each language can word them its own way.
     var sentence: String {
-        var sentences = [String(localized: "The copy has more slides than your deck: \(after) instead of \(before).")]
+        var sentences = [String(localized: "The copy has more slides than your presentation: \(after) instead of \(before).")]
         if continued > 0 { sentences.append(String(localized: "Slides that continue text that ran over: \(continued).")) }
         if atStart > 0 { sentences.append(String(localized: "Slides added at the start: \(atStart).")) }
         return sentences.joined(separator: " ")

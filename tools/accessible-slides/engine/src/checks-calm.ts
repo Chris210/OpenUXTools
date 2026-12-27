@@ -401,8 +401,8 @@ export function planOverview(ctx: Context): { entries: string[] } | { reason: st
   // A divider with no words of its own (often a picture) only has the
   // stand-in "Slide 12" title the titles check writes: nothing to list.
   entries = [...new Set(entries.filter((e) => !/^slide \d+$/i.test(e)))];
-  if (entries.length < 2) return { reason: 'The deck has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again.' };
-  if (entries.length > OVERVIEW_MAX_ENTRIES) return { reason: `The deck has ${entries.length} sections, more than fit on one slide (${OVERVIEW_MAX_ENTRIES}). Consider grouping them, or add an overview slide yourself.` };
+  if (entries.length < 2) return { reason: 'The presentation has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again.' };
+  if (entries.length > OVERVIEW_MAX_ENTRIES) return { reason: `The presentation has ${entries.length} sections, more than fit on one slide (${OVERVIEW_MAX_ENTRIES}). Consider grouping them, or add an overview slide yourself.` };
   return { entries };
 }
 

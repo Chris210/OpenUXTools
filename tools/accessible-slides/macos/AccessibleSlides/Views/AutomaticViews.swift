@@ -49,12 +49,13 @@ private struct AutomaticUploadView: View {
             )
             // Before the file, because Automatic starts as soon as it has one.
             Card {
-                AudienceControl(automatic: true)
+                AudienceControl()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
+            RecentFiles()
             Callout(text: unchecked == "comments"
                     ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
                     : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
@@ -68,8 +69,6 @@ private struct AutomaticUploadView: View {
 struct PresetNotes: View {
     @Environment(AppModel.self) private var model
     let preset: Preset
-    /// How many switches the person has set differently in Settings › Automatic.
-    var changed = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -78,14 +77,9 @@ struct PresetNotes: View {
             if !preset.note.isEmpty, model.catalogue?.level != .aaa {
                 bullet(preset.note.fromCatalogue)
             }
-            Group {
-                if changed > 0 {
-                    Text("Changes you made yourself in the app’s settings still apply: \(changed).")
-                }
-                Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
-            }
-            .ouxFont(.small)
-            .foregroundStyle(OUX.textMuted)
+            Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
         }
         .ouxFont(.body)
         .fixedSize(horizontal: false, vertical: true)
@@ -112,7 +106,7 @@ private struct AutomaticWorkingView: View {
         String(localized: "Checking slides"),
         String(localized: "Preparing slide titles"),
         String(localized: "Writing alt text"),
-        String(localized: "Applying fixes and preparing your copy"),
+        String(localized: "Making your copy"),
     ]
 
     private var automaticIntro: String {
@@ -168,99 +162,10 @@ private struct AutomaticReadyView: View {
         Set((model.preview?.items ?? []).filter { checks.contains($0.checkId) && $0.slide > 0 && ($0.status == .fixed || $0.status == .needsReview) }.map(\.slide)).count
     }
 
-    /// The line whose list is open.
-    @State private var open: Line?
-    /// Ticked by hand: the app can't tell.
-    @State private var triedScreenReader = false
-    /// Read so that the note changes with Settings › Automatic.
-    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
-    private var review: ReviewList { model.review }
-
     /// The result, in one sentence.
     private var result: String {
         let counts = model.preview?.counts
         return String(localized: "\(counts?.changesApplied ?? 0) changes on \(counts?.slidesChanged ?? 0) slides. Your original file has not changed.")
-    }
-
-    /// What was left when this screen opened, so a line is ticked off when it
-    /// is done instead of going away.
-    @State private var listed: Set<Line> = []
-
-    private enum Line: Identifiable, CaseIterable {
-        case missing, altText, titles, others
-        var id: Self { self }
-    }
-
-    private func left(_ kind: Line) -> Int {
-        switch kind {
-        case .missing: review.missingAltText
-        case .altText: review.suggested.count
-        case .titles: review.titles.count
-        case .others: review.otherCount
-        }
-    }
-
-    private func words(_ kind: Line) -> String {
-        switch kind {
-        case .missing: String(localized: "Add missing alt text: \(left(.missing))")
-        case .altText: String(localized: "Check suggested alt text: \(left(.altText))")
-        case .titles: String(localized: "Check suggested slide titles: \(left(.titles))")
-        case .others: String(localized: "Check other items: \(left(.others))")
-        }
-    }
-
-    private func noteWhatIsLeft() { listed.formUnion(Line.allCases.filter { left($0) > 0 }) }
-
-    /// The one thing to know under the list. While suggestions are unchecked,
-    /// it says what Settings › Automatic chose to do with them.
-    private var note: String {
-        if review.suggestions == 0 { return String(localized: "Automatic fixes cannot prove that a presentation is fully accessible.") }
-        return unchecked == "comments"
-            ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
-            : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them.")
-    }
-
-    /// What to do before sharing the copy: one short line for each thing.
-    private var checklist: some View {
-        VStack(alignment: .leading, spacing: OUX.space3) {
-            GroupHeading(title: String(localized: "Before you share"))
-            Card {
-                VStack(alignment: .leading, spacing: 0) {
-                    if review.altTextIsOff {
-                        ChecklistLine(kind: .note, words: String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are."))
-                    }
-                    ForEach(Line.allCases.filter { listed.contains($0) || left($0) > 0 }, id: \.self) { kind in
-                        ChecklistLine(
-                            kind: .opens,
-                            words: words(kind),
-                            detail: kind == .others && left(kind) > 0 ? slideList(review.others.map { max($0.slide, 1) }) : "",
-                            isDone: left(kind) == 0
-                        ) {
-                            open = kind
-                        }
-                        .disabled(model.isBusy)
-                        .accessibilityIdentifier("checklist-\(kind)")
-                    }
-                    ChecklistLine(kind: .ticks, words: String(localized: "Check the file with a screen reader before you share it."), isDone: triedScreenReader) {
-                        triedScreenReader.toggle()
-                    }
-                    .accessibilityIdentifier("checklist-screen-reader")
-                }
-                // With the line's own edge, the circles start where words in other boxes do.
-                .padding(OUX.space2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Group {
-                Text(note)
-                if model.hasItemsOutsideProfile {
-                    Text("Other items are only those for the profile you chose. An accessibility report also lists problems outside it.")
-                }
-            }
-            .ouxFont(.small).foregroundStyle(OUX.textMuted)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .onAppear(perform: noteWhatIsLeft)
-        .onChange(of: review.total) { noteWhatIsLeft() }
     }
 
     var body: some View {
@@ -270,39 +175,27 @@ private struct AutomaticReadyView: View {
                 title: model.copyHeading,
                 intro: result
             )
+            if !model.excluded.isEmpty {
+                Text("Changes you undid are left out of this copy: \(model.excluded.count).").ouxFont(.body)
+            }
             ConvertedFromPDFNote()
-            checklist
+            ShareChecklist()
             ExportError()
             // Shorter than in Preview, so the warning and these stay in view together.
             PreviewSlides(maxSlideHeight: 280, isStep: false)
             GrowthNote()
             card
-            // One next step, whatever is left on the list. It sits with Start
-            // Again in the same pinned bar as in Review Each Change.
+            // One next step, whatever is left on the list. Start Again is in
+            // the sidebar, as in Review Each Change.
             StepActions(
-                backTitle: String(localized: "Start Again"),
                 nextTitle: String(localized: "Export Accessible Copy…"),
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
-                workingTitle: String(localized: "Saving…"),
-                back: { model.askToStartAgain() }
-            ) {
-                Task { await model.export(chooseFormat: true) }
-            }
+                workingTitle: String(localized: "Exporting…"),
+                next: { Task { await model.export(chooseFormat: true) } }
+            )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .sheet(item: $open) { kind in
-            if kind == .others {
-                OtherChecksSheet(items: review.others)
-            } else {
-                ChecksSheet(
-                    images: kind == .missing ? review.missing : kind == .altText ? review.suggested : [],
-                    titleSlides: kind == .titles ? review.titles.map(String.init) : [],
-                    alt: model.altText,
-                    titles: model.titles
-                )
-            }
-        }
     }
 
     private var card: some View {
@@ -327,62 +220,5 @@ private struct AutomaticReadyView: View {
             Text(value).ouxFont(.body, weight: .bold)
                 .accessibilityHidden(true)
         }
-    }
-}
-
-/// One thing to do before sharing. The whole line is the button, so the
-/// circle, the words and the space beside them all work.
-private struct ChecklistLine: View {
-    enum Kind { case note, opens, ticks }
-    let kind: Kind
-    let words: String
-    var detail = ""
-    var isDone = false
-    var action: () -> Void = {}
-    @State private var hovering = false
-    @Environment(\.isEnabled) private var isEnabled
-
-    /// A line that opens a list has nothing left to open once it is done.
-    private var isButton: Bool { kind == .ticks || (kind == .opens && !isDone) }
-
-    var body: some View {
-        if isButton {
-            Button(action: action) { content.contentShape(shape) }
-                .buttonStyle(.plain)
-                .background(hovering && isEnabled ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(.clear), in: shape)
-                .onHover { hovering = $0 }
-                .accessibilityValue(isDone ? Text("Done") : Text("To do"))
-                .accessibilityAddTraits(kind == .ticks ? .isToggle : [])
-        } else {
-            content.accessibilityElement(children: .combine)
-        }
-    }
-
-    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: OUX.radiusMedium) }
-
-    /// A circle to do, a tick when done: the shape and the words say which,
-    /// not the colour alone (WCAG 1.4.1).
-    private var content: some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-            Image(systemName: kind == .note ? "info.circle" : isDone ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(isDone ? OUX.success : OUX.accentText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: words).ouxFont(.body)
-                if isDone {
-                    Text("Done").ouxFont(.small).foregroundStyle(OUX.success).accessibilityHidden(isButton)
-                } else if !detail.isEmpty {
-                    Text(verbatim: detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
-                }
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            if kind == .opens, isButton {
-                Image(systemName: "chevron.forward").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
-            }
-        }
-        .padding(OUX.space2)
-        .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
     }
 }

@@ -400,7 +400,7 @@ export const bridge = {
   rememberedSlide(slot: string, version: string, number: number): string {
     return wrap(() => {
       const kept = remembered.get(slot);
-      if (!kept || kept.version !== version) throw new Error('The preview deck is out of date.');
+      if (!kept || kept.version !== version) throw new Error('The preview presentation is out of date.');
       return encodeBase64(kept.deck.copy(number));
     });
   },

@@ -24,16 +24,16 @@ test('the presets, in menu order, each with its own id and words', () => {
   for (const need of new Set(presets.map((p) => p.need))) assert.equal(presets.filter((p) => p.need === need && p.first).length, 1, need);
 });
 
-test('Anyone is exactly what Automatic did before there were presets', () => {
-  for (const level of ['A', 'AA', 'AAA']) assert.deepEqual(on('recommended', level), levels[level].filter((c) => c.automatic).map((c) => c.id));
+test('Anyone makes every change that starts switched on', () => {
+  for (const level of ['A', 'AA', 'AAA']) assert.deepEqual(on('recommended', level), levels[level].filter((c) => c.defaultOn).map((c) => c.id));
   assert.deepEqual(preset('recommended').settings, {});
 });
 
-test('every preset makes every WCAG check, apart from changing panel colours at AAA', () => {
+test('every preset makes every WCAG check', () => {
   for (const p of presets) {
     for (const level of ['A', 'AA', 'AAA']) {
       const missing = levels[level].filter((c) => c.standard === 'wcag' && !p.on[level].includes(c.id)).map((c) => c.id);
-      assert.deepEqual(missing, level === 'AAA' ? ['panel-colour'] : [], `${p.id} ${level}`);
+      assert.deepEqual(missing, [], `${p.id} ${level}`);
     }
   }
 });
