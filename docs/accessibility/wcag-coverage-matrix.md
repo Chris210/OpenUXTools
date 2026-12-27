@@ -2,9 +2,9 @@
 
 A transparent mapping of EverySlide's 16 selected WCAG A/AA checks to supported actions and remaining author responsibilities.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
-EverySlide 1.0.15 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest changes, others flag issues. This matrix describes documented capabilities, not a claim that the app guarantees conformance.
+EverySlide 1.1.0 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest changes, others flag issues. This matrix describes documented capabilities, not a claim that the app guarantees conformance.
 
 ## Supported checks
 | Criterion | EverySlide's documented approach | Manual review |
@@ -26,10 +26,10 @@ EverySlide 1.0.15 makes 16 checks at level AA, its default. They cover parts of 
 | 1.4.5 Images of text | List pictures that hold five words or more (Latin alphabet only) | Replace with real text where possible; logos are exempt |
 | 2.5.8 Target size (minimum) | Enlarge buttons and linked shapes under 24 pixels where there is room; list the rest | Check the layout and any small targets that remain |
 
-EverySlide additionally offers 22 configurable neuroinclusive adjustments and flags. These are different from WCAG checks; some defaults are design heuristics.
+EverySlide additionally offers 23 configurable neuroinclusive adjustments and flags. These are different from WCAG checks; some defaults are design heuristics.
 
 ## Choose level A, AA or AAA
-Settings › General sets the WCAG 2.2 level to check against. AA is the default. Level A makes 12 checks: it leaves out text contrast, non-text contrast, images of text and target size. Level AAA makes 26 checks. Some checks also become stricter, such as text contrast of 7:1. Four checks appear only at AAA:
+Settings › General sets the WCAG 2.2 level to check against. AA is the default. Level A makes 12 checks: it leaves out text contrast, non-text contrast, images of text and target size. Level AAA makes 26 checks. Some checks also become stricter, such as text contrast of 7:1. Four count as WCAG checks only at AAA. Below it, reading level is offered as good practice, with a limit you can set:
 
 | Check | Criterion | EverySlide's documented approach |
 | --- | --- | --- |
