@@ -4,16 +4,17 @@ You do not need to rebuild last year’s lectures. Fix the repeated problems fir
 
 ## Before a teaching session
 
-- Start from an accessible slide template with consistent title and content placeholders.
+- Start from an accessible slide template with consistent title and content placeholders. The free [Teaching template](https://everyslide.co.uk/resources/#teaching) is one example.
 - Use informative titles and clear learning objectives. Provide an outline before complex material.
 - Keep core instructions easy to find. Avoid relying on colour, pointer position or a live explanation to convey essential meaning.
 - Give diagrams, images and graphs useful descriptions or provide the underlying accessible data.
+- Put detail that goes beyond the slide in the speaker notes, and share the notes with the slides. [W3C suggests](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) a handout or slides with notes for extra information.
 - Caption relevant media and offer equivalent resources where needed.
 - Share accessible slides or supporting notes in advance, so students can adjust zoom, use text-to-speech or prepare at their own pace.
 
 ## With a deck that already exists
 
-Save a working copy. Run PowerPoint's Accessibility Checker or, on macOS, [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=accessible-lecture-slides). Review reported issues and selectively apply fixes. Check busy slides, title uniqueness, images, contrast, reading order and font size. Don't remove essential disciplinary detail merely to reduce word count: instead, provide supplementary accessible notes.
+Save a working copy. Run PowerPoint's Accessibility Checker or, on macOS, [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=accessible-lecture-slides). On another computer, use the [EverySlide web version](https://everyslide.co.uk/check/), which opens .pptx files without uploading them. Review reported issues and selectively apply fixes. Check busy slides, title uniqueness, images, contrast, reading order and font size. Don't remove essential disciplinary detail merely to reduce word count: instead, provide supplementary accessible notes.
 
 Check the final deck using keyboard navigation and a screen reader. When publishing through a virtual learning environment, use a descriptive file name and clear link text. If sharing a PDF, verify the PDF itself rather than assuming accessibility is inherited from PowerPoint or Keynote.
 

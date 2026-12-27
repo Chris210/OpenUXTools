@@ -2,9 +2,11 @@
 
 Find free tools for checking and fixing presentations, and learn why free and open source are not the same thing.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Free and open source are different things. Free software has no price for the relevant use; open-source software also provides source code under an appropriate licence. EverySlide is a free, GPL-licensed native macOS PowerPoint accessibility checker with optional contributions. You can review its source and supported fixes on GitHub.
+
+The free [EverySlide templates](https://everyslide.co.uk/resources/) show the difference. They cost nothing, and you may present with them at work. But their licence (CC BY-NC 4.0) does not let anyone sell them, so they are not open source. The app is.
 
 ## A toolkit, not a single all-purpose checker
 | Option | Role | Important constraint |

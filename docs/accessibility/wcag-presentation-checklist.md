@@ -10,11 +10,14 @@ Use this as a practical review aid for slide decks rather than a certification o
 | Meaningful graphics | Sufficient contrast for meaningful non-text details | 1.4.11 |
 | Colour | Information is not conveyed solely through colour | 1.4.1 |
 | Images | Relevant equivalent descriptions; identify decoration | 1.1.1 |
+| Pictures of text | Real text is used instead of a picture of text, unless the exact look is essential, as in a logo | 1.4.5 |
 | Sequence | Screen-reader order conveys the same meaning as visual order | 1.3.2 |
 | Structure | Real headings, lists and appropriate table headers | 1.3.1 |
 | Titles | Slides have meaningful, distinguishable titles | 2.4.2 |
 | Links | Link descriptions make sense in context | 2.4.4 |
+| Button size | Buttons and icons that people click are at least 24 by 24 CSS pixels, or have enough space around them | 2.5.8 |
 | Media | Captions and other accessible alternatives as appropriate | 1.2.2 |
+| Transcripts and audio description | Audio has a transcript. Video has an audio description when the sound alone does not explain what is shown | 1.2.1, 1.2.3, 1.2.5 |
 | Motion and timing | No unnecessary timed advancement, flashing or unstoppable movement | 2.2.2, 2.3.1 |
 | Language | Document and content languages correctly identified, where supported | 3.1.1, 3.1.2 |
 

@@ -6,18 +6,20 @@ Open UX Tools · Updated 27 December 2026
 
 Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules a program can apply. What a picture means, or whether a title makes sense, does not.
 
-EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. PowerPoint’s own checker is a good second opinion on the copy.
+EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. A [web version](https://everyslide.co.uk/check/) applies its fixes to .pptx files in a browser. It cannot find pictures of text or draft picture descriptions. PowerPoint’s own checker is a good second opinion on the copy.
 
 ## Start with a copy and choose a mode
 1. Open a .pptx in EverySlide on macOS 14 or later. If the original is Keynote, converting it to PowerPoint may change some features; retain the original.
 2. Say who the slides are for. Then choose Automatic to apply the supported changes for that audience, or Review Each Change to inspect findings, select fixes and compare before and after.
 3. Review proposed slide titles and image descriptions. Correct incorrect labels or descriptions before distributing the file.
-4. Export a new presentation and, if helpful, enable the optional HTML report to keep track of remaining work.
+4. Export a new presentation and, if helpful, save the optional report as HTML, CSV or PDF to keep track of remaining work. PDF needs LibreOffice.
 5. Open the new file in your intended viewer. Check clipping, diagrams, fonts, actual reading sequence and media.
 
 ![EverySlide on a Mac at step 3 of 4, Preview changes. Slide 1 of 63 is shown before and after. Below, a list headed Before you share starts with missing alt text: 1, and suggested alt text to check: 52.](https://everyslide.co.uk/screenshots/case-study/app-preview.webp)
 
 *Review Each Change shows every slide before and after, with what is left to check underneath.*
+
+**In Automatic, choose Review Items before you save.** That button opens everything left to check. If you save without checking, the picture descriptions and slide titles that EverySlide wrote go into the copy as they are, with nothing to mark them. To leave them as comments on their slides instead, change the setting in Settings › Automatic.
 
 ## What an automatic fix looks like
 | Example problem | Possible supported correction | Human review |

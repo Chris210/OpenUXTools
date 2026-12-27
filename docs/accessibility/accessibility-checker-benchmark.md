@@ -2,7 +2,7 @@
 
 Use a common test deck and transparent scoring method to evaluate PowerPoint accessibility tools without invented results.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 An accessibility checker benchmark should test detection quality, repair quality and review effort on the same input files. Open UX Tools makes a PowerPoint fixture available in the EverySlide engine tests. It contains deliberate problems for development testing; it is not a representative dataset or evidence of independent comparative performance.
 
@@ -11,11 +11,12 @@ Download the existing [problem-deck.pptx](https://github.com/Chris210/OpenUXTool
 
 ## Protocol
 1. Record test deck revision, file format, operating system, app version, tool configuration and test date.
-2. Run each tool on equivalent untouched copies. Separate detection, suggestions and edits.
-3. Record true detections, missed known issues and findings that are not actually problems. Have a second reviewer resolve ambiguity if possible.
-4. Inspect output against the ground truth: did the repair preserve meaning, formatting, file structure and usable navigation?
-5. Record time spent reviewing and resolving issues. Include manual checks with assistive technologies on the actual output.
-6. Publish the inputs, expected findings, tool settings, per-issue results and unresolved differences so others can repeat the test.
+2. For EverySlide, also record the preset, the mode and the WCAG level. The same 63-slide lecture gave 631 changes in Automatic and 633 in Review Each Change, because Automatic leaves out the least certain picture descriptions.
+3. Run each tool on equivalent untouched copies. Separate detection, suggestions and edits.
+4. Record true detections, missed known issues and findings that are not actually problems. Have a second reviewer resolve ambiguity if possible.
+5. Inspect output against the ground truth: did the repair preserve meaning, formatting, file structure and usable navigation?
+6. Record time spent reviewing and resolving issues. Include manual checks with assistive technologies on the actual output.
+7. Publish the inputs, expected findings, tool settings, per-issue results and unresolved differences so others can repeat the test.
 
 ## Suggested result fields
 | Field | Example description |

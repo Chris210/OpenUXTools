@@ -23,6 +23,19 @@ For lecture slides, distribute materials in advance and offer an editable or acc
 
 Different people may prefer different background colours, text sizes and levels of information density. Ask your audience and avoid assuming that a colour scheme or font uniquely benefits a diagnostic group. [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) provides additional approaches to reducing barriers for people with cognitive and learning disabilities.
 
+EverySlide starts with one question, **Who is this for?** Each answer is a preset that decides which changes are made. A preset is a starting point. It is not a claim about everyone with a diagnosis, and you can change every switch.
+
+| Preset | Main readability changes |
+| --- | --- |
+| Dyslexia | Clearer font, larger text, wider line spacing, left-aligned text, bold instead of italics, and a soft background |
+| Autism | Calmer colours, less motion, no sound effects, plain backgrounds and a consistent layout. Lists figures of speech |
+| ADHD | An overview slide, slide numbers, less motion and no sound effects |
+| Low vision | Clearer font, body text of at least 32 pt, wider line spacing and plain backgrounds behind text |
+| International students | Keeps your fonts, sizes and colours. Lists figures of speech, sentences over 20 words and slides that are hard to read |
+| Accessibility only | None. Makes the WCAG changes and keeps the rest of your design |
+
+Dyslexia, Autism, ADHD and International students also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else. Some limits come from published guidance and others are our own choices. The technical documentation says which.
+
 [EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=neuroinclusive-presentations) offers configurable neuroinclusive adjustments and flags content that requires human judgement. Its [technical documentation](../../tools/accessible-slides/README.md) explains the sources and separates published recommendations from adjustable design defaults.
 
 ## Further reading

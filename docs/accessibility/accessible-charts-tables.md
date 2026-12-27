@@ -2,7 +2,7 @@
 
 Design data visuals with clear labels, meaningful descriptions, accessible data and logical table headers.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 An accessible data slide communicates the same essential information through more than one channel. A chart must not depend on colour or vision alone, and a table needs a structure that assists navigation.
 
@@ -18,7 +18,7 @@ A fictional chart compares completion rates: Group A 80%, Group B 65%, Group C 4
 ## Build a usable table
 Use a real PowerPoint table, label its header row and avoid complicated merged cells or blank headers. Include units in column labels and keep comparable data aligned. If the table is too large, provide a companion spreadsheet or accessible document instead of squeezing it into a slide. Check navigation and reading order with a screen reader.
 
-EverySlide can flag charts with missing labels and enable a header row in supported tables when the first row is populated. This does not establish that the labels or headers make sense. The author must inspect every chart and table that conveys important evidence.
+EverySlide can flag charts with missing labels and turn on the header row when every cell in a table’s first row has text. It lists tables with a gap in the first row, and may miss merged cells. PowerPoint’s own checker finds merged cells, so run both. This does not establish that the labels or headers make sense. The author must inspect every chart and table that conveys important evidence.
 
 ## Sources and further reading
 

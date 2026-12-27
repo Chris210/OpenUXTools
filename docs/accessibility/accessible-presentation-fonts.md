@@ -2,7 +2,7 @@
 
 Choose legible presentation fonts, spacing and hierarchy, and avoid font substitution on other devices.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 A good presentation font is easy to distinguish, available to viewers and legible at the expected distance. Arial, Verdana and Atkinson Hyperlegible Next are sensible candidates to test. No single typeface is proven best for every audience, and WCAG does not mandate a particular font.
 
@@ -21,6 +21,8 @@ Create a sample with numbers (0, 1, 8), mixed-case letters, technical terms and 
 If font substitution changes the appearance, adjust the layout rather than letting labels clip. Test an exported PDF independently if you distribute one.
 
 EverySlide offers configurable font and size adjustments. Its documentation notes that supported fonts already in use may be preserved, and fonts are not embedded automatically. The export should be checked on the device and format your audience will use.
+
+On a Mac, Tools › Install Accessible Fonts in EverySlide installs Atkinson Hyperlegible Next for PowerPoint, Keynote and other apps. It comes with EverySlide, so nothing is downloaded. Anyone who opens your deck without the font still sees a substitute. If you will share the deck widely, Arial or Verdana is the safer choice.
 
 ## Sources and further reading
 

@@ -2,7 +2,7 @@
 
 A slide-master specification for readable titles, content, comparison and chart layouts, with a repeatable template acceptance test.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 A good reusable PowerPoint template helps authors begin with sound structure rather than repairing every new deck. It cannot guarantee accessibility once content is added. Create the following starter layouts in PowerPoint's Slide Master, using real placeholders rather than pre-rendered images.
 
@@ -24,6 +24,7 @@ Choose a legible font, strong foreground/background contrast, generous spacing a
 3. Use the built-in checker and review the sample with VoiceOver or another relevant screen reader.
 4. Save it as a reusable PowerPoint template and document the authoring rules.
 5. Re-test new presentations made with the template. Content can introduce barriers that the template itself did not have.
+6. Look for prompts that nobody replaced, such as “Click to add text”. EverySlide lists leftover text in the slides and replaces leftover titles.
 
 EverySlide can support checking completed decks using the template. It is not a template certification tool. This page is a build specification. If you want a ready-made template, [download the free EverySlide templates](https://everyslide.co.uk/resources/).
 

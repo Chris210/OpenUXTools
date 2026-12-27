@@ -2,7 +2,7 @@
 
 Distinguish WCAG contrast thresholds from practical slide typography and room-size recommendations.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 There is no universal WCAG minimum font size for PowerPoint slides. Choose size according to viewing distance, screen dimensions, typeface and the information's importance. A 24 pt body-text starting point and larger titles can be useful, but a large lecture theatre may need much bigger type. A handout has different viewing conditions.
 
@@ -24,7 +24,9 @@ These are proposed design starting points, not standards or a guarantee. Avoid s
 
 WCAG's large-text contrast definition (18 pt normal or 14 pt bold or equivalent) determines which contrast ratio applies; it is not a slide readability recommendation.
 
-EverySlide's adjustable larger-text default is 24 pt. On landscape slides taller than PowerPoint's standard 7.5 inches, it raises that figure to match, because the whole slide is scaled to fit the screen. It may retain a smaller size and flag it instead if enlarging might cause overflow. Review labels in grouped objects, tables and footers individually.
+EverySlide's adjustable larger-text default is 24 pt. On landscape slides taller than PowerPoint's standard 7.5 inches, it raises that figure to match, because the whole slide is scaled to fit the screen. When larger text would run off a slide, EverySlide continues it on a new slide where it can. Where it cannot, it keeps a smaller size and leaves a comment on the slide. Review labels in grouped objects, tables and footers individually.
+
+If you answer “Who is this for?” with Low vision, the smallest body text becomes 32 pt. That figure is our own choice. UKAAF sets clear print at 12 pt or more and large print at 16 pt or more, and we applied the same ratio to the 24 pt default. UKAAF’s guidance is about print, not slides.
 
 ## Sources and further reading
 
@@ -32,6 +34,7 @@ EverySlide's adjustable larger-text default is 24 pt. On landscape slides taller
 - [W3C: Applying WCAG 2 to non-web documents and software (WCAG2ICT)](https://www.w3.org/TR/wcag2ict-22/)
 - [British Dyslexia Association: Dyslexia Style Guide 2023 (PDF)](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf)
 - [EverySlide: documented capabilities, source and limitations](https://github.com/Chris210/OpenUXTools/blob/main/tools/accessible-slides/README.md)
+- [UKAAF (2023): Creating clear print and large print documents (PDF)](https://www.ukaaf.org/wp-content/uploads/2024/12/G003-UKAAF-Creating-clear-print-and-large-print-documents-v4.pdf)
 
 ## Related guides
 

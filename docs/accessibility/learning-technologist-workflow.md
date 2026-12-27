@@ -2,7 +2,7 @@
 
 A repeatable triage, remediation and publication workflow for supporting teams with large teaching collections.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Learning technologists often need to support many authors rather than repair every slide personally. Use a consistent workflow that separates detection, remediation and manual verification, and helps staff work independently.
 
@@ -18,10 +18,12 @@ Learning technologists often need to support many authors rather than repair eve
 Start with a representative set: standard lecture, chart-heavy deck, recorded lecture, diagrams and bilingual slides. Repair shared templates as well as individual files. Set a review date that fits the teaching schedule; track overdue or unresolved material, not only the number of files scanned.
 
 ## Choose and document a toolkit
-PowerPoint's integrated checker supports authors. Mac staff can consider EverySlide for local checking and supported changes. Use appropriate PDF checking tools when the output is PDF. Train reviewers to listen to reading order and check descriptions, tables and colour meaning. Agree who fixes subject-specific content, and who verifies exported files.
+PowerPoint's integrated checker supports authors. Staff can consider EverySlide for checking and supported changes on their own device. There is a Mac app, and a [web version](https://everyslide.co.uk/check/) for .pptx files on other computers. Use appropriate PDF checking tools when the output is PDF. Train reviewers to listen to reading order and check descriptions, tables and colour meaning. Agree who fixes subject-specific content, and who verifies exported files.
 
 ## Measure outcomes responsibly
 Track completed reviews per version, remaining barriers, repeat findings in new materials and learner feedback. Measure time to complete a verified review. Do not infer that all files meet accessibility standards from a zero-error automated report. Provide a clear escalation route for requests and inaccessible legacy content.
+
+EverySlide can save its report as a CSV file, which opens in Excel. Sort it by type of issue to find problems that repeat across a deck, and add columns for the owner and the date each item was closed.
 
 ## Sources and further reading
 

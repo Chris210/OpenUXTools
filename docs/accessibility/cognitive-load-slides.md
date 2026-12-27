@@ -2,7 +2,7 @@
 
 Use hierarchy, chunking and clear instructions without removing important evidence or disciplinary complexity.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Good presentation design reduces effort spent locating, interpreting and navigating information, while preserving the effort needed to learn the subject. W3C's cognitive accessibility guidance supports clear language, purpose, structure and fewer distractions.
 
@@ -38,7 +38,11 @@ This lecture slide covered two topics. When the line spacing was widened, EveryS
 
 A fixed maximum number of words or items is not a universal accessibility requirement. Dense data may be essential; split it logically, or let users examine a companion resource.
 
+Speaker notes are a good place for detail that goes beyond the slide. Share them with the slides, so people can go back to the explanation. EverySlide can list slides that have no notes, but it never writes notes for you.
+
 EverySlide can flag busy slides, long sentences and certain figurative language, with configurable defaults. It also offers optional formatting changes. It cannot decide which scientific or teaching details can be omitted. Use the flags to start a human review, not as a reason to delete necessary content.
+
+It also lists slides that are hard to read, using a formula based on the length of words and sentences. The formula knows nothing about your subject, so a slide with necessary technical terms can score badly and still be clear to your audience.
 
 ## Sources and further reading
 
