@@ -2,7 +2,7 @@
 
 Fix the accessibility problems software can correct for you, check the ones it cannot, and keep your original PowerPoint file.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules a program can apply. What a picture means, or whether a title makes sense, does not.
 
@@ -10,7 +10,7 @@ EverySlide is a free Mac app that applies the supported fixes to a whole deck, s
 
 ## Start with a copy and choose a mode
 1. Open a .pptx in EverySlide on macOS 14 or later. If the original is Keynote, converting it to PowerPoint may change some features; retain the original.
-2. Choose Automatic to apply enabled supported changes, or Review Each Change to inspect findings, select fixes and compare before and after.
+2. Say who the slides are for. Then choose Automatic to apply the supported changes for that audience, or Review Each Change to inspect findings, select fixes and compare before and after.
 3. Review proposed slide titles and image descriptions. Correct incorrect labels or descriptions before distributing the file.
 4. Export a new presentation and, if helpful, enable the optional HTML report to keep track of remaining work.
 5. Open the new file in your intended viewer. Check clipping, diagrams, fonts, actual reading sequence and media.
