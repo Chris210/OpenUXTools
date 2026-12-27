@@ -79,7 +79,7 @@ export function panelColour(background: RGB, needed: number): RGB {
   return LIGHT_TEXT;
 }
 
-function rgbToHsl([r, g, b]: RGB): [number, number, number] {
+export function rgbToHsl([r, g, b]: RGB): [number, number, number] {
   const rr = r / 255, gg = g / 255, bb = b / 255;
   const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
   const l = (max + min) / 2;
@@ -93,7 +93,7 @@ function rgbToHsl([r, g, b]: RGB): [number, number, number] {
   return [h / 6, s, l];
 }
 
-function hslToRgb([h, s, l]: [number, number, number]): RGB {
+export function hslToRgb([h, s, l]: [number, number, number]): RGB {
   if (s === 0) return [l * 255, l * 255, l * 255];
   const hue = (p: number, q: number, t: number) => {
     if (t < 0) t += 1;

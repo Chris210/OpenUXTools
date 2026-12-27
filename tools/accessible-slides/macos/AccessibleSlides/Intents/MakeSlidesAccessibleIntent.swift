@@ -60,6 +60,9 @@ struct MakeSlidesAccessibleIntent: AppIntent {
         var spoken: String
         if output.needsReview == 0 {
             spoken = String(localized: "Saved \(name). Nothing needs your review.")
+        } else if output.file.pathExtension == "pdf" {
+            // A PDF has no slide comments.
+            spoken = String(localized: "Saved \(name). Items to review: \(output.needsReview).")
         } else {
             spoken = String(localized: "Saved \(name). Items to review: \(output.needsReview). Suggested alt text and slide titles are left as comments on their slides for you to check.")
         }

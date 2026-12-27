@@ -17,7 +17,7 @@ import { NS, desc, kid, kids, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, paragraphText, shapeText, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { blend, resolveColour, slideBackground, fillOf } from './style.ts';
+import { blend, fillOf, hslToRgb, resolveColour, rgbToHsl, slideBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { setBackground, solidFill } from './edit.ts';
 import { shapeBox } from './geometry.ts';
@@ -92,34 +92,6 @@ export function checkPatternFills(ctx: Context): void {
 
 // --- Calm colours -------------------------------------------------------------------------
 
-export function rgbToHsl([r, g, b]: RGB): [number, number, number] {
-  const [rr, gg, bb] = [r / 255, g / 255, b / 255];
-  const max = Math.max(rr, gg, bb);
-  const min = Math.min(rr, gg, bb);
-  const l = (max + min) / 2;
-  if (max === min) return [0, 0, l];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  let h = max === rr ? (gg - bb) / d + (gg < bb ? 6 : 0) : max === gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4;
-  h /= 6;
-  return [h, s, l];
-}
-
-export function hslToRgb([h, s, l]: [number, number, number]): RGB {
-  if (s === 0) return [l, l, l].map((v) => Math.round(v * 255)) as RGB;
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
-  const hue = (t: number) => {
-    if (t < 0) t += 1;
-    if (t > 1) t -= 1;
-    if (t < 1 / 6) return p + (q - p) * 6 * t;
-    if (t < 1 / 2) return q;
-    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-    return p;
-  };
-  return [hue(h + 1 / 3), hue(h), hue(h - 1 / 3)].map((v) => Math.round(v * 255)) as RGB;
-}
-
 /** Very bright, saturated colour: the kind the Home Office autism poster advises against. */
 export function isBright(rgb: RGB): boolean {
   const [, s, l] = rgbToHsl(rgb);
@@ -129,7 +101,7 @@ export function isBright(rgb: RGB): boolean {
 /** The same hue, less saturated (to 50%), at the same lightness. */
 export function softened(rgb: RGB): RGB {
   const [h, , l] = rgbToHsl(rgb);
-  return hslToRgb([h, 0.5, l]);
+  return hslToRgb([h, 0.5, l]).map(Math.round) as RGB;
 }
 
 /** Shapes larger than this share of the slide count as a large area of colour. */

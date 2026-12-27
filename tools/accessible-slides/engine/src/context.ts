@@ -250,7 +250,10 @@ export class Context {
       existing.count += finding.count;
       existing.changed += changed;
       if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
-      if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
+      if ([existing.status, status].sort().join() === 'fixed,flag') {
+        // Part was fixed and part needs a person, so it is asked about until it is ticked.
+        existing.status = this.options.reviewed?.includes(id) ? 'fixed' : 'needs-review';
+      } else if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
       existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
     } else {
       this.items.push({

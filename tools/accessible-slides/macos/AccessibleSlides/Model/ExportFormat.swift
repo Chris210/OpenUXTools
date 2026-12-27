@@ -33,6 +33,11 @@ enum ExportFormat: String, CaseIterable, Identifiable, Codable {
     /// so Export never starts on a format that is greyed out and would fail.
     var orPowerPointIfUnavailable: ExportFormat { isAvailable ? self : .pptx }
 
+    /// The default format chosen in Settings, or nil for the original's.
+    static var saved: ExportFormat? { UserDefaults.standard.string(forKey: "defaultExportFormat").flatMap(ExportFormat.init(rawValue:)) }
+    /// The format a copy of `url` starts with, in the window and in Shortcuts.
+    static func starting(for url: URL?) -> ExportFormat { saved?.orPowerPointIfUnavailable ?? .automatic(for: url) }
+
     /// Automatic saves in the format the file came in, where it can: .pptx stays
     /// .pptx, .odp stays .odp and .key stays .key (made by Keynote). Old .ppt
     /// and WPS (.dps, .dpt) files are saved as .pptx, the closest current

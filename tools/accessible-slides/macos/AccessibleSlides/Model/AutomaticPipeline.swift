@@ -64,6 +64,8 @@ enum AutomaticPipeline {
         }
         var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
+        // The same items are counted as in the window.
+        options.listed = ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: ProfileAnswer.last)
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.
         options.suggestAsComments = true
@@ -102,7 +104,7 @@ enum AutomaticPipeline {
         }
 
         // 4. Apply and save next to the original.
-        let format = ExportFormat.automatic(for: url)
+        let format = ExportFormat.starting(for: url)
         let outputName = CopyNames.suggested(for: url, ending: format.fileExtension)
         let pptxName = CopyNames.base(outputName) + ".pptx"
         let result = try await Engine.shared.apply(data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)

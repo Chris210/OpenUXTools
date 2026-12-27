@@ -11,7 +11,7 @@ import type { Fill, RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
-import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox } from './geometry.ts';
+import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox, withDrawing } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment, isAddedSlide } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit, sizeHolder, sizedParts, writeOutSizes, writeOutSpacing } from './split.ts';
@@ -628,6 +628,10 @@ interface ContrastFailure {
  * added to `unmeasured`, when given, so that it is never passed in silence.
  */
 export function contrastFailures(ctx: Context, slide: Slide, unmeasured: Element[] = []): ContrastFailure[] {
+  return withDrawing(slide, () => findContrastFailures(ctx, slide, unmeasured));
+}
+
+function findContrastFailures(ctx: Context, slide: Slide, unmeasured: Element[]): ContrastFailure[] {
   const failures: ContrastFailure[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
     if (!runText(run).trim()) continue;
@@ -870,7 +874,8 @@ export function replaceWording(ctx: Context): void {
     const wording = ctx.options.newWording?.[String(slide.number)];
     if (!wording) continue;
     const chosen = textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, 'p')).flatMap((p) => {
-      const words = plainText(wording[paragraphText(p).trim()] ?? '').replace(/\s+/g, ' ').trim();
+      const written = paragraphText(p).trim();
+      const words = plainText(Object.hasOwn(wording, written) ? wording[written]! : '').replace(/\s+/g, ' ').trim();
       const [longest] = kids(p, NS.a, 'r').sort((a, b) => runText(b).length - runText(a).length);
       return words && longest ? [{ p, words, longest }] : [];
     });

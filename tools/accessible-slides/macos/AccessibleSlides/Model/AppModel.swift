@@ -248,13 +248,13 @@ final class AppModel {
 
     /// Settings: the format both modes start with, and the reports saved with
     /// it. Nil keeps the original's format, where that can be made.
-    var defaultExportFormat = UserDefaults.standard.string(forKey: "defaultExportFormat").flatMap(ExportFormat.init(rawValue:)) {
+    var defaultExportFormat = ExportFormat.saved {
         didSet {
             UserDefaults.standard.set(defaultExportFormat?.rawValue, forKey: "defaultExportFormat")
             exportFormat = startingFormat
         }
     }
-    private var startingFormat: ExportFormat { defaultExportFormat?.orPowerPointIfUnavailable ?? .automatic(for: fileURL) }
+    private var startingFormat: ExportFormat { .starting(for: fileURL) }
     var defaultReportFormats: Set<ReportFormat> = ReportFormat.saved {
         didSet {
             UserDefaults.standard.set(defaultReportFormats.map(\.rawValue).sorted(), forKey: "reportFormats")
@@ -1457,8 +1457,14 @@ final class AppModel {
         let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
         // Reuses the preview's copy when nothing has changed since it was made.
-        guard await finishSuggestions(), await ensurePreview(), generation == fileGeneration,
-              let preview else { return }
+        let isFinished = await finishSuggestions()
+        guard isFinished, await ensurePreview(), generation == fileGeneration, let preview else {
+            // Cancel Export needs no message, and a copy that failed has said why.
+            if generation != fileGeneration || (isFinished && errorMessage == nil) {
+                failToSave(String(localized: "Your copy was not saved. Try again."), generation: generation)
+            }
+            return
+        }
         let data = preview.fileData
         do {
             let profile = includeProfile ? try ProfileFile.data(enabled: enabled, settings: settings) : nil
@@ -1513,16 +1519,19 @@ final class AppModel {
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {
-            let message = String(localized: "The accessible copy could not be saved: \(error.localizedDescription)")
-            if generation == fileGeneration {
-                fail(message)
-            } else {
-                // Another file is open now, and its screens must not show this.
-                let alert = NSAlert()
-                alert.alertStyle = .warning
-                alert.messageText = message
-                alert.runModal()
-            }
+            failToSave(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"), generation: generation)
+        }
+    }
+
+    private func failToSave(_ message: String, generation: Int) {
+        if generation == fileGeneration {
+            fail(message)
+        } else {
+            // Another file or mode is open now, and its screens must not show this.
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = message
+            alert.runModal()
         }
     }
 
