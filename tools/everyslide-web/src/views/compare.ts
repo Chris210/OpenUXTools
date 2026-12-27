@@ -7,7 +7,7 @@ import { button, h, outsideLink } from '../dom.ts';
 import { heading, macApp } from '../frame.ts';
 
 const ROWS = [
-  ['Check and fix PowerPoint presentations', 'Yes', 'Yes'],
+  ['Check and fix presentations', 'Yes', 'Yes'],
   ['Download a new copy and a report', 'Yes', 'Yes'],
   ['Keep slides on your computer', 'Yes', 'Yes'],
   ['See slides before and after', 'Yes, before you download', 'Yes, and you can undo one change at a time'],

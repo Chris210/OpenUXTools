@@ -55,7 +55,9 @@ test('file names', () => {
   assert.equal(outputName('Week 3.v2.pptx'), 'Week 3.v2 (accessible).pptx');
   assert.equal(helpForName('WEEK.PPTX'), null);
   assert.equal(helpForName('talk.key')!.keynote, true);
-  assert.match(helpForName('notes.docx')!.title, /not a PowerPoint/);
+  assert.equal(helpForName('show.ppsx'), null);
+  assert.equal(helpForName('theme.potx'), null);
+  assert.match(helpForName('notes.docx')!.title, /this type of file/);
 });
 
 test('an iPad is not taken for a Mac', () => {

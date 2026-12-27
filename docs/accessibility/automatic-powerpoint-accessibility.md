@@ -6,7 +6,7 @@ Open UX Tools · Updated 27 December 2026
 
 Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules a program can apply. What a picture means, or whether a title makes sense, does not.
 
-EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. A [web version](https://everyslide.co.uk/check/) applies its fixes to .pptx files in a browser. It cannot find pictures of text or draft picture descriptions. PowerPoint’s own checker is a good second opinion on the copy.
+EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. A [web version](https://everyslide.co.uk/check/) applies its fixes to .pptx, .ppsx and .potx files in a browser. It cannot find pictures of text or draft picture descriptions. PowerPoint’s own checker is a good second opinion on the copy.
 
 ## Start with a copy and choose a mode
 1. Open a .pptx in EverySlide on macOS 14 or later. If the original is Keynote, converting it to PowerPoint may change some features; retain the original.

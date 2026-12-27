@@ -11,7 +11,7 @@ PowerPoint’s checker is ahead on contrast over pictures and gradients. EverySl
 ## What is different?
 | Question | PowerPoint Accessibility Checker | EverySlide |
 | --- | --- | --- |
-| Where is it used? | Inside PowerPoint on Windows, Mac and the web | Standalone app on macOS 14 or later, with a web version for .pptx files |
+| Where is it used? | Inside PowerPoint on Windows, Mac and the web | Standalone app on macOS 14 or later, with a web version for .pptx, .ppsx and .potx files |
 | When does it help most? | While you write | When the deck already exists |
 | How do I fix problems? | Review issues and recommended actions while editing | Apply the supported fixes for your audience with Automatic, or decide one at a time with Review Each Change |
 | Does it preserve my original? | Save a working copy yourself before editing | Saves a separate improved file |

@@ -18,7 +18,7 @@ Learning technologists often need to support many authors rather than repair eve
 Start with a representative set: standard lecture, chart-heavy deck, recorded lecture, diagrams and bilingual slides. Repair shared templates as well as individual files. Set a review date that fits the teaching schedule; track overdue or unresolved material, not only the number of files scanned.
 
 ## Choose and document a toolkit
-PowerPoint's integrated checker supports authors. Staff can consider EverySlide for checking and supported changes on their own device. There is a Mac app, and a [web version](https://everyslide.co.uk/check/) for .pptx files on other computers. Use appropriate PDF checking tools when the output is PDF. Train reviewers to listen to reading order and check descriptions, tables and colour meaning. Agree who fixes subject-specific content, and who verifies exported files.
+PowerPoint's integrated checker supports authors. Staff can consider EverySlide for checking and supported changes on their own device. There is a Mac app, and a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files on other computers. Use appropriate PDF checking tools when the output is PDF. Train reviewers to listen to reading order and check descriptions, tables and colour meaning. Agree who fixes subject-specific content, and who verifies exported files.
 
 ## Measure outcomes responsibly
 Track completed reviews per version, remaining barriers, repeat findings in new materials and learner feedback. Measure time to complete a verified review. Do not infer that all files meet accessibility standards from a zero-error automated report. Provide a clear escalation route for requests and inaccessible legacy content.

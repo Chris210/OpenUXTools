@@ -58,7 +58,7 @@ export default defineConfig(
       id: 'everyslide-web',
       name: 'EverySlide on the web',
       shortName: 'EverySlide',
-      description: 'Check a PowerPoint deck, fix common accessibility problems and download a new copy.',
+      description: 'Check a presentation, fix common accessibility problems and download a new copy.',
       icon: readFileSync(new URL('../../site/everyslide/app-icon.svg', import.meta.url), 'utf8'),
     },
     {

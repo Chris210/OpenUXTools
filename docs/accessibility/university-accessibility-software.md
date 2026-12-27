@@ -6,12 +6,12 @@ Open UX Tools · Updated 27 December 2026
 
 Choose software around the whole teaching job: writing slides, repairing older ones, delivering them and supporting staff. No single tool covers all four.
 
-PowerPoint’s built-in checker helps staff as they write. EverySlide is a free option for improving existing decks. There is a Mac app, which is signed and notarised, and a [web version](https://everyslide.co.uk/check/) for .pptx files that needs no installation and also works on Windows. The code is public and there is no service agreement. For Word documents, a task pane inside PowerPoint or contracted support, look at a commercial tool such as Grackle Office. See [the three compared](https://everyslide.co.uk/compare/).
+PowerPoint’s built-in checker helps staff as they write. EverySlide is a free option for improving existing decks. There is a Mac app, which is signed and notarised, and a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files that needs no installation and also works on Windows. The code is public and there is no service agreement. For Word documents, a task pane inside PowerPoint or contracted support, look at a commercial tool such as Grackle Office. See [the three compared](https://everyslide.co.uk/compare/).
 
 ## Choose against real teaching needs
 | Requirement | What to examine |
 | --- | --- |
-| Device coverage | Which devices staff use. The EverySlide Mac app needs macOS 14 or later. Its web version runs in a browser and opens .pptx files |
+| Device coverage | Which devices staff use. The EverySlide Mac app needs macOS 14 or later. Its web version runs in a browser and opens .pptx, .ppsx and .potx files |
 | File retention | Whether source files stay intact and where outputs and reports are stored |
 | Correction workflow | Whether findings are actionable; whether suggested changes are reviewable |
 | Evidence | Supported WCAG criteria, limitations, accessible exports and independent testing |
@@ -27,7 +27,7 @@ Compare the results in a documented pilot rather than assuming a particular prod
 | --- | --- |
 | Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
 | Version described | EverySlide 1.1.0, for macOS 14 or later |
-| Web version | [Runs in the browser](https://everyslide.co.uk/check/) with nothing to install. Slides are processed on the device and are not uploaded. It opens .pptx files and makes 15 of the 16 checks at WCAG level AA. It cannot look for pictures of text. Tested in Chromium, Firefox and WebKitGTK, but not yet in Safari on a Mac, on an iPhone or with a screen reader. |
+| Web version | [Runs in the browser](https://everyslide.co.uk/check/) with nothing to install. Slides are processed on the device and are not uploaded. It opens .pptx, .ppsx and .potx files and makes 15 of the 16 checks at WCAG level AA. It cannot look for pictures of text. Tested in Chromium, Firefox and WebKitGTK, but not yet in Safari on a Mac, on an iPhone or with a screen reader. |
 | Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. The app does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
 | Accounts and tracking | No account, analytics or tracking |
 | WCAG level | Checks against WCAG 2.2 level AA by default. The Mac app can be set to A, AA or AAA. The web version uses AA. |
