@@ -849,7 +849,7 @@ final class AppModel {
     /// changed or checked. Runs before improveTitles, so a title printed on
     /// the page is kept rather than replaced by a written one.
     func readTitlesFromPDF(_ result: AnalysisResult) async {
-        guard convertedFromPDF, DocumentReader.isAvailable, !result.titles.isEmpty,
+        guard convertedFromPDF, DocumentReader.isAvailable, result.titles.contains(where: { isUnchanged($0) }),
               let url = fileURL, url.pathExtension.lowercased() == "pdf",
               let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == result.slideCount else { return }
         let titleGeneration = fileGeneration
@@ -857,12 +857,15 @@ final class AppModel {
         // Another file may have been opened while Vision was reading.
         guard !Task.isCancelled, titleGeneration == fileGeneration else { return }
         for title in result.titles {
-            let key = String(title.slide)
-            guard let text = read[title.slide] else { continue }
-            if let current = titles[key], !current.reviewed, current.text == title.suggestion {
-                titles[key] = TitleDecision(text: text, reviewed: false)
-            }
+            guard let text = read[title.slide], isUnchanged(title) else { continue }
+            titles[String(title.slide)] = TitleDecision(text: text, reviewed: false)
         }
+    }
+
+    /// The title is still the engine's suggestion: not checked, edited or improved.
+    private func isUnchanged(_ title: TitleSuggestion) -> Bool {
+        guard let current = titles[String(title.slide)] else { return false }
+        return !current.reviewed && current.text == title.suggestion
     }
 
     /// Replaces the engine's title suggestions with Apple Intelligence ones,
@@ -879,14 +882,12 @@ final class AppModel {
             if case .working(step: 2, detail: _) = automaticStage { reportSlide(title.slide, result.slideCount) }
             // Only set (and so only counted) for Review Each Change's task.
             if let progress = titleProgress { titleProgress = (index, progress.total) }
-            let key = String(title.slide)
-            guard let paragraphs = slides[title.slide],
+            // Asked before the model writes, so Review Items does not wait for titles Automatic has improved.
+            guard isUnchanged(title), let paragraphs = slides[title.slide],
                   let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
             // Another file may have been opened while the model was writing.
             if Task.isCancelled { return }
-            if let current = titles[key], !current.reviewed, current.text == title.suggestion {
-                titles[key] = TitleDecision(text: better, reviewed: false)
-            }
+            if isUnchanged(title) { titles[String(title.slide)] = TitleDecision(text: better, reviewed: false) }
         }
     }
 
@@ -1081,7 +1082,7 @@ final class AppModel {
                 reportSlide(image.slide, analysis.slideCount)
             }
             let data = pictures.data(image.mediaPath)
-            if let path = image.mediaPath, let data {
+            if thumbnails[image.key] == nil, let path = image.mediaPath, let data {
                 if made[path] == nil { made[path] = await Thumbnail.make(from: data) }
                 guard generation == fileGeneration else { return }
                 if let thumbnail = made[path] { thumbnails[image.key] = thumbnail }
@@ -1119,8 +1120,9 @@ final class AppModel {
 
     /// Everything the engine is given to make the copy, as one string: the
     /// choices (with lists sorted, so order never matters), the copy's name,
-    /// today's date, the PDF flag and which file is open. Only the time
-    /// stamped on slide comments is left out, as it changes every second.
+    /// today's date and the PDF flag. The time stamped on slide comments is
+    /// left out, as it changes every second. So is which file is open, as
+    /// opening one clears the preview.
     private var buildFingerprint: String? {
         var choices = options
         choices.commentDate = nil
@@ -1129,7 +1131,7 @@ final class AppModel {
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
         guard let data = try? encoder.encode(choices), let json = String(data: data, encoding: .utf8) else { return nil }
-        return [json, pptxName, Self.today, convertedFromPDF ? "pdf" : "", "\(fileGeneration)"].joined(separator: "|")
+        return [json, pptxName, Self.today, convertedFromPDF ? "pdf" : ""].joined(separator: "|")
     }
 
     /// Makes the accessible copy only if the one on hand was made from

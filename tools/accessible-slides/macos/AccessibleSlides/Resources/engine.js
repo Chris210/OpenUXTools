@@ -638,7 +638,6 @@ var AccessibleSlidesEngine = (function(exports) {
 		...c,
 		...AT_LEVEL[level]?.[c.id]
 	}));
-	Object.fromEntries(CHECKS.map((c) => [c.id, c]));
 	/**
 	* IELTS bands offered as a reading level limit (Chris, 26 December 2026).
 	* IELTS scores a person's English, not a text, and we found no published

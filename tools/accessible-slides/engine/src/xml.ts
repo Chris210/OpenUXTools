@@ -185,12 +185,6 @@ export function insertOrdered(parent: Element, child: Element, order: (string | 
   return child;
 }
 
-/** Returns the existing child or creates one in schema order. */
-export function ensureKid(parent: Element, ns: string, qualifiedName: string, order: (string | string[])[]): Element {
-  const local = qualifiedName.includes(':') ? qualifiedName.split(':')[1]! : qualifiedName;
-  return kid(parent, ns, local) ?? insertOrdered(parent, make(parent.ownerDocument!, ns, qualifiedName), order);
-}
-
 /** An element's text, '' for none. Nearly every a:t holds a single text node, which is read directly. */
 export function textOf(el: Element | null | undefined): string {
   if (!el) return '';
@@ -213,10 +207,6 @@ export const PPR_ORDER: (string | string[])[] = [
   ['buFontTx', 'buFont'], ['buNone', 'buAutoNum', 'buChar', 'buBlip'], 'tabLst', 'defRPr', 'extLst',
 ];
 
-export const PARAGRAPH_ORDER: (string | string[])[] = ['pPr', ['r', 'br', 'fld'], 'endParaRPr'];
-
 export const SPPR_ORDER: (string | string[])[] = [
   'xfrm', ['custGeom', 'prstGeom'], FILL, 'ln', ['effectLst', 'effectDag'], 'scene3d', 'sp3d', 'extLst',
 ];
-
-export const CSLD_ORDER: (string | string[])[] = ['bg', 'spTree', 'custDataLst', 'controls', 'extLst'];
