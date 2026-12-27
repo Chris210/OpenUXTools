@@ -28,19 +28,15 @@ struct ImportToExportUITests {
     /// How long the engine may take to check or fix the deck.
     private static let workTimeout: TimeInterval = 120
 
-    /// A fresh folder with a copy of the test deck, and an empty "Saved"
-    /// folder for the accessible copy. The fixture itself is never touched.
-    private func makeWorkFolder() throws -> (folder: URL, deck: URL, saved: URL) {
+    /// The test deck, and a new folder for the accessible copy. Neither is in
+    /// this runner's own container: macOS stops other apps reading there. The
+    /// runner cannot write anywhere else, so EverySlide makes the folder.
+    // shortcut: the folder is left for macOS to clear from /tmp, tidy it in the app if the copies get large.
+    private func makeWorkFolder() throws -> (deck: URL, saved: URL) {
         let bundle = Bundle(for: BundleToken.self)
-        let fixture = try #require(bundle.url(forResource: "problem-deck", withExtension: "pptx"),
-                                   "The test deck is missing from the UI test bundle.")
-        let folder = FileManager.default.temporaryDirectory
-            .appendingPathComponent("EverySlideUITests-\(UUID().uuidString)", isDirectory: true)
-        let saved = folder.appendingPathComponent("Saved", isDirectory: true)
-        try FileManager.default.createDirectory(at: saved, withIntermediateDirectories: true)
-        let deck = folder.appendingPathComponent("problem-deck.pptx")
-        try FileManager.default.copyItem(at: fixture, to: deck)
-        return (folder, deck, saved)
+        let deck = try #require(bundle.url(forResource: "problem-deck", withExtension: "pptx"),
+                                "The test deck is missing from the UI test bundle.")
+        return (deck, URL(fileURLWithPath: "/private/tmp/EverySlideUITests-\(UUID().uuidString)", isDirectory: true))
     }
 
     private func launch(mode: String, deck: URL, saveIn saved: URL, reports: String = "()") -> XCUIApplication {
@@ -110,8 +106,7 @@ struct ImportToExportUITests {
 
     @Test("Review Each Change: import, choose fixes, preview and export")
     func reviewEachChange() throws {
-        let (folder, deck, saved) = try makeWorkFolder()
-        defer { try? FileManager.default.removeItem(at: folder) }
+        let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "pro", deck: deck, saveIn: saved, reports: "(html, csv)")
         defer { app.terminate() }
@@ -161,8 +156,7 @@ struct ImportToExportUITests {
 
     @Test("Automatic: import and save with no decisions")
     func automatic() throws {
-        let (folder, deck, saved) = try makeWorkFolder()
-        defer { try? FileManager.default.removeItem(at: folder) }
+        let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
@@ -188,8 +182,7 @@ struct ImportToExportUITests {
 
     @Test("Automatic: Review Items opens Preview, and the checklist works")
     func reviewFromAutomatic() throws {
-        let (folder, deck, saved) = try makeWorkFolder()
-        defer { try? FileManager.default.removeItem(at: folder) }
+        let (deck, saved) = try makeWorkFolder()
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
 

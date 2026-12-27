@@ -24,7 +24,10 @@ enum UITestSupport {
     /// The folder to save in, instead of asking with the folder picker.
     static var exportFolder: URL? {
         guard isActive, let path = environment["EVERYSLIDE_UI_TEST_EXPORT_FOLDER"], !path.isEmpty else { return nil }
-        return URL(fileURLWithPath: path, isDirectory: true)
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        // The test runner's sandbox cannot make it.
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
     }
     #else
     static let isActive = false
