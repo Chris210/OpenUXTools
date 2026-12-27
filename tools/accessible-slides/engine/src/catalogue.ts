@@ -411,8 +411,6 @@ const AT_LEVEL: Partial<Record<Level, Partial<Record<CheckId, Partial<CheckDefin
 export const checksAt = (level: Level): CheckDefinition[] =>
   CHECKS.filter((c) => LEVELS.indexOf(c.level ?? 'A') <= LEVELS.indexOf(level)).map((c) => ({ ...c, ...AT_LEVEL[level]?.[c.id] }));
 
-export const CHECK_BY_ID = Object.fromEntries(CHECKS.map((c) => [c.id, c])) as Record<CheckId, CheckDefinition>;
-
 export interface Settings {
   font: FontChoice;
   minimumPointSize: number;
