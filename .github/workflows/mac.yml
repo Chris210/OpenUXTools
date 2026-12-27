@@ -1,25 +1,19 @@
-# Builds the EverySlide Mac app and runs its tests on GitHub's own Macs, for
-# every change to the app or its engine. Nothing is signed or published.
+# Builds the EverySlide Mac app and runs its tests on GitHub's own Macs.
+# Started by hand: the same tests run on a maintainer's Mac when one is awake,
+# and here when it is not and before each release (Chris, 27 December 2026).
+# Nothing is signed or published.
 name: Mac app
 
 on:
-  pull_request:
-    paths:
-      - tools/accessible-slides/**
-      - .github/workflows/mac.yml
-  push:
-    branches: [main]
-    paths:
-      - tools/accessible-slides/**
-      - .github/workflows/mac.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# A newer push to the same pull request replaces the run in progress.
+# A newer run for the same branch replaces the one in progress.
 concurrency:
   group: mac-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   mac:
