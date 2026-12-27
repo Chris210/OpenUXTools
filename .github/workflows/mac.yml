@@ -6,10 +6,6 @@ name: Mac app
 
 on:
   workflow_dispatch:
-    inputs:
-      times:
-        description: Run the on-screen tests up to this many times, to catch a fault that only happens sometimes
-        default: "1"
 
 permissions:
   contents: read
@@ -42,28 +38,7 @@ jobs:
         run: |
           xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
             -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
-            -test-iterations "$TIMES" -run-tests-until-failure \
             -resultBundlePath "$RUNNER_TEMP/results.xcresult"
-        env:
-          TIMES: ${{ inputs.times || '1' }}
-      - name: Show why the app closed, if it crashed
-        if: failure()
-        run: |
-          # macOS writes the report a few seconds after the crash.
-          sleep 20
-          # The runner's image has old reports of its own.
-          find ~/Library/Logs/DiagnosticReports -name '*.ips' -newer "$GITHUB_WORKSPACE/README.md" | while read -r report; do
-            echo "== $report"
-            python3 - "$report" <<'EOF'
-          import json, sys
-          lines = open(sys.argv[1]).read().split("\n", 1)
-          body = json.loads(lines[1])
-          print(body.get("exception"), body.get("termination"), body.get("asi"))
-          images = body.get("usedImages", [])
-          for frame in body["threads"][body.get("faultingThread", 0)]["frames"][:45]:
-              print(images[frame["imageIndex"]].get("name"), frame.get("symbol"), frame.get("sourceFile"), frame.get("sourceLine"))
-          EOF
-          done
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7

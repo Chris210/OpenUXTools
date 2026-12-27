@@ -91,7 +91,7 @@ struct ImportToExportUITests {
             RunLoop.current.run(until: Date().addingTimeInterval(0.5))
         }
         let found = element.frame
-        if found.maxY > app.buttons["step-next"].firstMatch.frame.minY - 20 {
+        for _ in 0..<10 where element.frame.maxY > app.buttons["step-next"].firstMatch.frame.minY - 20 {
             app.scrollViews.containing(.any, identifier: identifier).firstMatch.scroll(byDeltaX: 0, deltaY: -200)
         }
         return found
