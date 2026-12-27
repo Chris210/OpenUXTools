@@ -1,6 +1,6 @@
 # Every Slide updates for macOS
 
-[Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/) reads the [Sparkle feed](https://chris210.github.io/OpenUXTools/updates/every-slide/appcast.xml) directly. The feed starts empty. The page lists a release as soon as its entry reaches the live feed.
+[Release history](https://chris210.github.io/OpenUXTools/updates/every-slide/) reads the [Sparkle feed](https://chris210.github.io/OpenUXTools/updates/every-slide/appcast.xml) directly. The page lists a release as soon as its entry reaches the live feed.
 
 ## Configure the app
 
@@ -30,5 +30,5 @@ ditto -c -k --sequesterRsrc --keepParent "Every Slide.app" releases/EverySlide-1
 ```
 
 5. Check the new entry's build, download URL and `sparkle:edSignature`. Confirm the URL delivers the same ZIP without logging in. Keep older release assets available.
-6. Copy the generated XML to `site/public/updates/every-slide/appcast.xml` and open a pull request. Leave the archives, signing keys and local release folder out of the commit.
-7. After deployment, compare the live XML with the generated file and test an update from the previous build on a Mac. Refresh the Gumroad download separately.
+6. Write the release notes in a plain text file, then run `python3 scripts/every-slide-release.py releases/appcast.xml notes.txt` from the root of the repository. It checks the entry and adds it to `site/public/updates/every-slide/appcast.xml`. Open a pull request. Leave the archives, signing keys and local release folder out of the commit. Releases up to 1.0.15 keep their ZIP files beside the feed, because the feed links to them there.
+7. After deployment, check that the new entry is in the live XML, then test an update from the previous build on a Mac. Refresh the Gumroad download separately.

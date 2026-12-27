@@ -9460,7 +9460,8 @@ var AccessibleSlidesEngine = (function(exports) {
 				existing.count += finding.count;
 				existing.changed += changed;
 				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
-				if (existing.status === "flag" || status === "needs-review") existing.status = status;
+				if ([existing.status, status].sort().join() === "fixed,flag") existing.status = this.options.reviewed?.includes(id) ? "fixed" : "needs-review";
+				else if (existing.status === "flag" || status === "needs-review") existing.status = status;
 				existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
 			} else this.items.push({
 				id,
@@ -10365,38 +10366,44 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
 		return out;
 	}
-	/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
-	function shapesBehind(shape, slide) {
-		const out = [];
-		const tree = spTree(slide.doc);
-		if (tree) {
-			const all = drawingOrder(tree);
-			for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
-				const info = shapeInfo(el);
-				out.push({
-					info,
-					box: drawnBox(info, slide)
-				});
-			}
-		}
-		const showMaster = (doc) => doc?.documentElement?.getAttribute("showMasterSp") !== "0";
-		const artwork = (doc) => {
-			const t = doc ? spTree(doc) : null;
-			if (!t) return;
-			for (const el of drawingOrder(t).reverse()) {
-				const info = shapeInfo(el);
-				if (info.placeholder) continue;
-				out.push({
-					info,
-					box: drawnBox(info, slide)
-				});
-			}
+	function drawingOf(slide) {
+		const drawn = (doc) => {
+			const tree = doc ? spTree(doc) : null;
+			return tree ? drawingOrder(tree).map(shapeInfo) : [];
 		};
-		if (showMaster(slide.doc)) {
-			artwork(slide.layout);
-			if (showMaster(slide.layout)) artwork(slide.master);
+		const showMaster = (doc) => doc?.documentElement?.getAttribute("showMasterSp") !== "0";
+		const artwork = (doc) => drawn(doc).filter((info) => !info.placeholder);
+		const layout = showMaster(slide.doc) ? artwork(slide.layout) : [];
+		const master = showMaster(slide.doc) && showMaster(slide.layout) ? artwork(slide.master) : [];
+		const shapes = [
+			...master,
+			...layout,
+			...drawn(slide.doc)
+		].map((info) => ({
+			info,
+			box: drawnBox(info, slide)
+		}));
+		return {
+			shapes,
+			place: new Map(shapes.map(({ info }, i) => [info.el, i])),
+			own: master.length + layout.length
+		};
+	}
+	var kept = null;
+	/**
+	* Runs `read` with the slide's drawing worked out once, not again for each
+	* text box. `read` must not change the slide.
+	*/
+	function withDrawing(slide, read) {
+		kept = {
+			slide,
+			drawing: drawingOf(slide)
+		};
+		try {
+			return read();
+		} finally {
+			kept = null;
 		}
-		return out;
 	}
 	/**
 	* What is drawn directly behind the text box: a solid shape colour, 'complex'
@@ -10413,7 +10420,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			cx: Math.max(1, drawn.cx),
 			cy: Math.max(1, drawn.cy)
 		};
-		for (const { info, box: other } of shapesBehind(shape, slide)) {
+		const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+		for (let i = (place.get(shape.el) ?? own) - 1; i >= 0; i--) {
+			const { info, box: other } = shapes[i];
 			if (!other) {
 				if (info.kind === "cxnSp") continue;
 				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
@@ -10664,7 +10673,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		return LIGHT_TEXT;
 	}
-	function rgbToHsl$1([r, g, b]) {
+	function rgbToHsl([r, g, b]) {
 		const rr = r / 255, gg = g / 255, bb = b / 255;
 		const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
 		const l = (max + min) / 2;
@@ -10685,7 +10694,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			l
 		];
 	}
-	function hslToRgb$1([h, s, l]) {
+	function hslToRgb([h, s, l]) {
 		if (s === 0) return [
 			l * 255,
 			l * 255,
@@ -10713,8 +10722,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const val = Number(mod.getAttribute("val") ?? 0) / 1e5;
 			switch (mod.localName) {
 				case "lumMod": {
-					const [h, s, l] = rgbToHsl$1(out);
-					out = hslToRgb$1([
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
 						h,
 						s,
 						Math.min(1, l * val)
@@ -10722,8 +10731,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					break;
 				}
 				case "lumOff": {
-					const [h, s, l] = rgbToHsl$1(out);
-					out = hslToRgb$1([
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
 						h,
 						s,
 						Math.min(1, Math.max(0, l + val))
@@ -10731,8 +10740,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					break;
 				}
 				case "satMod": {
-					const [h, s, l] = rgbToHsl$1(out);
-					out = hslToRgb$1([
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
 						h,
 						Math.min(1, s * val),
 						l
@@ -12593,52 +12602,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			ctx.pkg.touch(slide.path);
 		}
 	}
-	function rgbToHsl([r, g, b]) {
-		const [rr, gg, bb] = [
-			r / 255,
-			g / 255,
-			b / 255
-		];
-		const max = Math.max(rr, gg, bb);
-		const min = Math.min(rr, gg, bb);
-		const l = (max + min) / 2;
-		if (max === min) return [
-			0,
-			0,
-			l
-		];
-		const d = max - min;
-		const s = l > .5 ? d / (2 - max - min) : d / (max + min);
-		let h = max === rr ? (gg - bb) / d + (gg < bb ? 6 : 0) : max === gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4;
-		h /= 6;
-		return [
-			h,
-			s,
-			l
-		];
-	}
-	function hslToRgb([h, s, l]) {
-		if (s === 0) return [
-			l,
-			l,
-			l
-		].map((v) => Math.round(v * 255));
-		const q = l < .5 ? l * (1 + s) : l + s - l * s;
-		const p = 2 * l - q;
-		const hue = (t) => {
-			if (t < 0) t += 1;
-			if (t > 1) t -= 1;
-			if (t < 1 / 6) return p + (q - p) * 6 * t;
-			if (t < .5) return q;
-			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-			return p;
-		};
-		return [
-			hue(h + 1 / 3),
-			hue(h),
-			hue(h - 1 / 3)
-		].map((v) => Math.round(v * 255));
-	}
 	/** Very bright, saturated colour: the kind the Home Office autism poster advises against. */
 	function isBright(rgb) {
 		const [, s, l] = rgbToHsl(rgb);
@@ -12651,7 +12614,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			h,
 			.5,
 			l
-		]);
+		]).map(Math.round);
 	}
 	/** Shapes larger than this share of the slide count as a large area of colour. */
 	var LARGE_AREA = .04;
@@ -13513,6 +13476,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	* added to `unmeasured`, when given, so that it is never passed in silence.
 	*/
 	function contrastFailures(ctx, slide, unmeasured = []) {
+		return withDrawing(slide, () => findContrastFailures(ctx, slide, unmeasured));
+	}
+	function findContrastFailures(ctx, slide, unmeasured) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
 			if (!runText(run).trim()) continue;
@@ -13719,7 +13685,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const wording = ctx.options.newWording?.[String(slide.number)];
 			if (!wording) continue;
 			const chosen = textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p")).flatMap((p) => {
-				const words = plainText(wording[paragraphText(p).trim()] ?? "").replace(/\s+/g, " ").trim();
+				const written = paragraphText(p).trim();
+				const words = plainText(Object.hasOwn(wording, written) ? wording[written] : "").replace(/\s+/g, " ").trim();
 				const [longest] = kids(p, NS.a, "r").sort((a, b) => runText(b).length - runText(a).length);
 				return words && longest ? [{
 					p,

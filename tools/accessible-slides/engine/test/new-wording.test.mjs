@@ -44,3 +44,8 @@ test('a link that is lost is left to check', () => {
   assert.equal(item.status, 'needs-review');
   assert.match(item.detail, /had a link/);
 });
+
+test('a paragraph named like something built into JavaScript is left alone', () => {
+  const files = { ...deckFiles(), 'ppt/slides/slide1.xml': slideXml(box({ id: 2, name: 'Body', paras: para(run('constructor')) })) };
+  assert.match(apply(files, { newWording: { 1: { [LONG]: PLAIN } } }, 1).slide, /<a:t>constructor<\/a:t>/);
+});

@@ -151,32 +151,41 @@ function drawingOrder(parent: Element, out: Element[] = []): Element[] {
   return out;
 }
 
-/** Shapes drawn under the given one, nearest first: earlier slide shapes, then layout and master artwork. */
-export function shapesBehind(shape: ShapeInfo, slide: Slide): { info: ShapeInfo; box: DrawnBox | null }[] {
-  const out: { info: ShapeInfo; box: DrawnBox | null }[] = [];
-  const tree = spTree(slide.doc);
-  if (tree) {
-    const all = drawingOrder(tree);
-    for (const el of all.slice(0, Math.max(0, all.indexOf(shape.el))).reverse()) {
-      const info = shapeInfo(el);
-      out.push({ info, box: drawnBox(info, slide) });
-    }
-  }
-  const showMaster = (doc: typeof slide.doc | null) => doc?.documentElement?.getAttribute('showMasterSp') !== '0';
-  const artwork = (doc: typeof slide.doc | null) => {
-    const t = doc ? spTree(doc) : null;
-    if (!t) return;
-    for (const el of drawingOrder(t).reverse()) {
-      const info = shapeInfo(el);
-      if (info.placeholder) continue; // placeholders only show through on the slide itself
-      out.push({ info, box: drawnBox(info, slide) });
-    }
+/** Everything drawn on a slide, in order: master and layout artwork, then the slide's own shapes. */
+interface Drawing {
+  shapes: { info: ShapeInfo; box: DrawnBox | null }[];
+  place: Map<Element, number>;
+  /** Where the slide's own shapes start. */
+  own: number;
+}
+
+function drawingOf(slide: Slide): Drawing {
+  const drawn = (doc: typeof slide.doc | null) => {
+    const tree = doc ? spTree(doc) : null;
+    return tree ? drawingOrder(tree).map(shapeInfo) : [];
   };
-  if (showMaster(slide.doc)) {
-    artwork(slide.layout);
-    if (showMaster(slide.layout)) artwork(slide.master);
+  const showMaster = (doc: typeof slide.doc | null) => doc?.documentElement?.getAttribute('showMasterSp') !== '0';
+  // Placeholders only show through on the slide itself.
+  const artwork = (doc: typeof slide.doc | null) => drawn(doc).filter((info) => !info.placeholder);
+  const layout = showMaster(slide.doc) ? artwork(slide.layout) : [];
+  const master = showMaster(slide.doc) && showMaster(slide.layout) ? artwork(slide.master) : [];
+  const shapes = [...master, ...layout, ...drawn(slide.doc)].map((info) => ({ info, box: drawnBox(info, slide) }));
+  return { shapes, place: new Map(shapes.map(({ info }, i) => [info.el, i])), own: master.length + layout.length };
+}
+
+let kept: { slide: Slide; drawing: Drawing } | null = null;
+
+/**
+ * Runs `read` with the slide's drawing worked out once, not again for each
+ * text box. `read` must not change the slide.
+ */
+export function withDrawing<T>(slide: Slide, read: () => T): T {
+  kept = { slide, drawing: drawingOf(slide) };
+  try {
+    return read();
+  } finally {
+    kept = null;
   }
-  return out;
 }
 
 /**
@@ -194,7 +203,10 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
   if (!drawn) return { kind: 'complex' };
   // A straight line has no height (or width) of its own.
   const box = { ...drawn, cx: Math.max(1, drawn.cx), cy: Math.max(1, drawn.cy) };
-  for (const { info, box: other } of shapesBehind(shape, slide)) {
+  const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+  // Nearest first: earlier slide shapes, then layout and master artwork.
+  for (let i = (place.get(shape.el) ?? own) - 1; i >= 0; i--) {
+    const { info, box: other } = shapes[i]!;
     if (!other) {
       // Unknown position (for example inside a turned group, or inherited from a
       // placeholder that has none). It may well sit behind the text, so

@@ -41,10 +41,14 @@ test('text whose contrast cannot be measured is listed for a person, and other t
   assert.match(alone.detail, /not measured for 1 text run/);
 
   const pale = box({ id: 7, name: 'Pale', y: 500000, paras: para(run('Pale words', { sz: 2400, colour: 'EEEEEE' })) });
-  const { result, slide } = apply({ ...files, 'ppt/slides/slide1.xml': slideXml(photo + over + pale) });
+  const mixed = { ...files, 'ppt/slides/slide1.xml': slideXml(photo + over + pale) };
+  const { result, slide } = apply(mixed);
   const both = item(result, 'text-contrast:1');
   assert.deepEqual([both.count, both.changed, both.severity], [2, 1, 'fail']);
   assert.match(both.detail, /Lowest ratio .* not measured/);
+  // The part that was fixed does not hide the part a person still has to check.
+  const ticked = item(apply(mixed, { reviewed: ['text-contrast:1'] }).result, 'text-contrast:1');
+  assert.deepEqual([both.status, both.left, ticked.status, ticked.left], ['needs-review', 1, 'fixed', 0]);
   assert.match(slide, /FFFFFF"\/><\/a:solidFill>(?:(?!<a:t>).)*<a:t>Over the photo/);
 });
 

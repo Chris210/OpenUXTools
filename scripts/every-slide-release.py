@@ -1,13 +1,13 @@
 """Prepend one signed Sparkle release and its plain-language notes to the website feed.
 Run from the repo root after generate_appcast in a separate staging folder:
 python3 scripts/every-slide-release.py staging/appcast.xml staging/notes.txt
-Commit the updated appcast.xml and its new ZIP together.
+Commit only the updated appcast.xml: the ZIP stays on its GitHub release
+(see docs/every-slide-updates.md).
 """
 import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
-from shutil import copyfile
 
 ns = 'http://www.andymatuschak.org/xml-namespaces/sparkle'
 ET.register_namespace('sparkle', ns)
@@ -27,18 +27,16 @@ if not version or build <= max(int(i.findtext(sparkle + 'version')) for i in cha
 entry = new.find('enclosure')
 url = entry.get('url')
 name = Path(urlsplit(url).path).name
-if not name.endswith('.zip') or url != 'https://chris210.github.io/OpenUXTools/updates/every-slide/' + name:
+if not name.endswith('.zip') or url != f'https://github.com/Chris210/OpenUXTools/releases/download/every-slide-{version}-{build}/{name}':
     sys.exit('Unexpected update URL.')
 archive = source.with_name(name)
-target = dest.with_name(name)
-if target.exists() or not entry.get(sparkle + 'edSignature') or archive.stat().st_size != int(entry.get('length')):
-    sys.exit('Check ZIP, signature, file size and release name.')
+if not entry.get(sparkle + 'edSignature') or archive.stat().st_size != int(entry.get('length')):
+    sys.exit('Check ZIP, signature and file size.')
 for child in list(new):
     if child.tag in ('description', sparkle + 'releaseNotesLink'):
         new.remove(child)
 ET.SubElement(new, 'description', {sparkle + 'format': 'plain-text'}).text = notes
 channel.insert(list(channel).index(channel.find('item')), new)
 ET.indent(history, space='    ')
-copyfile(archive, target)
 history.write(dest, encoding='utf-8', xml_declaration=True)
 print('Prepared Every Slide', version, 'build', build)

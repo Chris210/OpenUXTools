@@ -33,7 +33,9 @@ enum KeynoteConverter {
     }
 
     /// Asks Keynote to export `input` (.key) as a .pptx copy in a private
-    /// temporary folder. The original is only read, never changed.
+    /// temporary folder. Keynote opens a copy: were the original already open
+    /// there, closing it afterwards would close the person's own window and
+    /// lose changes they had not saved.
     static func convertToPowerPoint(_ input: URL) async throws -> URL {
         let name = input.lastPathComponent
         guard let app = installedIdentifier else {
@@ -43,9 +45,17 @@ enum KeynoteConverter {
             .appendingPathComponent("AccessibleSlidesImport", isDirectory: true)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // Its own name, so Keynote cannot confuse it with the original.
+        let copy = folder.appendingPathComponent(UUID().uuidString).appendingPathExtension("key")
         let output = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension("pptx")
         do {
-            try await run(app, toPowerPoint: true, input: input, output: output, name: name)
+            do {
+                // Away from the main thread, as a deck can be large.
+                try await Task.detached(priority: .userInitiated) { try FileManager.default.copyItem(at: input, to: copy) }.value
+            } catch {
+                throw ConversionError(message: DeckOpening.Problem.unreadable.message(for: name))
+            }
+            try await run(app, toPowerPoint: true, input: copy, output: output, name: name)
         } catch {
             try? FileManager.default.removeItem(at: folder)
             throw error
