@@ -144,6 +144,9 @@ export function checkFont(ctx: Context): void {
 
 // --- Larger text --------------------------------------------------------------
 
+/** Runs that checkTextSize made larger. */
+const enlarged = new WeakSet<Element>();
+
 export function checkTextSize(ctx: Context): void {
   const min = ctx.minimumPoints * 100;
   for (const slide of ctx.slides()) {
@@ -179,12 +182,14 @@ export function checkTextSize(ctx: Context): void {
       changes: small.length,
       detail: notes.join(' '),
     })) {
-      for (const { run, shape, body } of small) {
+      for (const { run, paragraph, shape, body } of small) {
         // Text that PowerPoint shrinks to fit is drawn smaller than its
         // stated size. The sizes it is drawn at are written out first, so the
         // text that is already large enough stays as it looks.
         writeOutSizes(body, shape, slide, ctx.presentation);
-        ensureRunProps(run).setAttribute('sz', String(min));
+        const size = Math.max(min, runStyle(run, paragraph, shape, slide, ctx.presentation).sizeToWrite ?? 0);
+        ensureRunProps(run).setAttribute('sz', String(size));
+        enlarged.add(run);
       }
       if (small.length) ctx.pkg.touch(slide.path);
     }
@@ -894,11 +899,11 @@ export function replaceWording(ctx: Context): void {
   }
 }
 
-/** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */
-function changesLeft(snap: TextSnapshot, min: number): { sizes: number; spacing: number } {
+/** How many pieces of text a fix made larger, and how many paragraphs to 1.5 line spacing. */
+function changesLeft(snap: TextSnapshot): { sizes: number; spacing: number } {
   const lnSpc = (el: Element | null | undefined) => path(el, NS.a, 'spcPct')?.getAttribute('val') ?? null;
   return {
-    sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => runText(part).trim() && sizeHolder(part)?.getAttribute('sz') === String(min) && sz !== String(min)).length : 0,
+    sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => enlarged.has(part) && (sizeHolder(part)?.getAttribute('sz') ?? null) !== sz).length : 0,
     spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, 'pPr', 'lnSpc')) === '150000' && lnSpc(original) !== '150000').length : 0,
   };
 }
@@ -1175,7 +1180,7 @@ export function keepTextOnSlide(ctx: Context, snapshots: Map<Slide, TextSnapshot
       const gaveBack = before.some((snap) => !(kind === 'sizes' ? wasEnlarged(snap) : spacingChanged(snap)));
       if (!item || !item.changed || !gaveBack) continue;
       if (!item.detail.includes('comment on the slide')) item.detail += ' Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.';
-      item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
+      item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap)[kind], 0);
       // When every change of this kind on the slide was given back, the item
       // is listed for the person instead.
       if (!item.changed) ctx.flag(item);

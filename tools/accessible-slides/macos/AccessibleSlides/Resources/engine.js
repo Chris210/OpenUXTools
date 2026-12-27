@@ -11137,13 +11137,17 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			});
 		}
 		let size = null;
+		let template = null;
 		let bold = null;
-		for (const { el } of props) {
+		for (const { el, origin } of props) {
 			if (size === null && el.getAttribute("sz")) size = Number(el.getAttribute("sz"));
+			if (template === null && origin !== "paragraph" && el.getAttribute("sz")) template = Number(el.getAttribute("sz"));
 			if (bold === null && el.getAttribute("b")) bold = el.getAttribute("b") === "1" || el.getAttribute("b") === "true";
 		}
 		const scale = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit")?.getAttribute("fontScale");
-		if (size !== null && scale) size = Math.round(size * Number(scale) / 1e5);
+		const scaled = (value) => scale ? Math.round(value * Number(scale) / 1e5) : value;
+		const sizeToWrite = size === null ? null : scaled(Math.max(size, template ?? 0));
+		if (size !== null) size = scaled(size);
 		const near = props.filter((p) => p.origin === "run" || p.origin === "paragraph" || p.origin === "shape");
 		const far = props.filter((p) => !near.includes(p));
 		const fontRef = path(shape.el, NS.p, "style", "fontRef");
@@ -11175,6 +11179,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (colour === void 0) colour = resolveColour(DEFAULT_TEXT, slide);
 		return {
 			sizeHundredths: size,
+			sizeToWrite,
 			bold: bold ?? false,
 			colour,
 			alpha
@@ -12405,7 +12410,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const scale = autofit?.getAttribute("fontScale");
 		if (!autofit || !scale) return false;
 		for (const paragraph of kids(body, NS.a, "p")) for (const part of sizedParts(paragraph)) {
-			const size = runStyle(part, paragraph, shape, slide, presentation).sizeHundredths ?? Math.round(1800 * Number(scale) / 1e5);
+			const size = runStyle(part, paragraph, shape, slide, presentation).sizeToWrite ?? Math.round(1800 * Number(scale) / 1e5);
 			(sizeHolder(part) ?? ensureRunProps(part)).setAttribute("sz", String(Math.max(100, size)));
 		}
 		autofit.removeAttribute("fontScale");
@@ -13021,6 +13026,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			}
 		}
 	}
+	/** Runs that checkTextSize made larger. */
+	var enlarged = /* @__PURE__ */ new WeakSet();
 	function checkTextSize(ctx) {
 		const min = ctx.minimumPoints * 100;
 		for (const slide of ctx.slides()) {
@@ -13049,9 +13056,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				changes: small.length,
 				detail: notes.join(" ")
 			})) {
-				for (const { run, shape, body } of small) {
+				for (const { run, paragraph, shape, body } of small) {
 					writeOutSizes(body, shape, slide, ctx.presentation);
-					ensureRunProps(run).setAttribute("sz", String(min));
+					const size = Math.max(min, runStyle(run, paragraph, shape, slide, ctx.presentation).sizeToWrite ?? 0);
+					ensureRunProps(run).setAttribute("sz", String(size));
+					enlarged.add(run);
 				}
 				if (small.length) ctx.pkg.touch(slide.path);
 			}
@@ -13715,11 +13724,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			ctx.pkg.touch(slide.path);
 		}
 	}
-	/** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */
-	function changesLeft(snap, min) {
+	/** How many pieces of text a fix made larger, and how many paragraphs to 1.5 line spacing. */
+	function changesLeft(snap) {
 		const lnSpc = (el) => path(el, NS.a, "spcPct")?.getAttribute("val") ?? null;
 		return {
-			sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => runText(part).trim() && sizeHolder(part)?.getAttribute("sz") === String(min) && sz !== String(min)).length : 0,
+			sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => enlarged.has(part) && (sizeHolder(part)?.getAttribute("sz") ?? null) !== sz).length : 0,
 			spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, "pPr", "lnSpc")) === "150000" && lnSpc(original) !== "150000").length : 0
 		};
 	}
@@ -13997,7 +14006,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				const gaveBack = before.some((snap) => !(kind === "sizes" ? wasEnlarged(snap) : spacingChanged(snap)));
 				if (!item || !item.changed || !gaveBack) continue;
 				if (!item.detail.includes("comment on the slide")) item.detail += " Some text would not fit with this change, so that text was left as it was, with a comment on the slide explaining what to do.";
-				item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap, min * 100)[kind], 0);
+				item.changed = (snapshots.get(slide) ?? []).reduce((n, snap) => n + changesLeft(snap)[kind], 0);
 				if (!item.changed) ctx.flag(item);
 			}
 		}

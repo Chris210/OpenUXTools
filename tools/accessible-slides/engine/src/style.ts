@@ -430,6 +430,8 @@ export function levelChain(shape: ShapeInfo, slide: Slide, presentation: Documen
 
 export interface RunStyle {
   sizeHundredths: number | null;
+  /** The size to write into the text: also never below the one the template gives, which PowerPoint may use in place of a paragraph's own default. */
+  sizeToWrite: number | null;
   bold: boolean;
   colour: RGB | null;
   /** Opacity of the text colour, 1 for solid. */
@@ -452,13 +454,17 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
   }
 
   let size: number | null = null;
+  let template: number | null = null;
   let bold: boolean | null = null;
-  for (const { el } of props) {
+  for (const { el, origin } of props) {
     if (size === null && el.getAttribute('sz')) size = Number(el.getAttribute('sz'));
+    if (template === null && origin !== 'paragraph' && el.getAttribute('sz')) template = Number(el.getAttribute('sz'));
     if (bold === null && el.getAttribute('b')) bold = el.getAttribute('b') === '1' || el.getAttribute('b') === 'true';
   }
   const scale = path(path(shape.el, NS.p, 'txBody'), NS.a, 'bodyPr', 'normAutofit')?.getAttribute('fontScale');
-  if (size !== null && scale) size = Math.round((size * Number(scale)) / 100000);
+  const scaled = (value: number) => (scale ? Math.round((value * Number(scale)) / 100000) : value);
+  const sizeToWrite = size === null ? null : scaled(Math.max(size, template ?? 0));
+  if (size !== null) size = scaled(size);
 
   const near = props.filter((p) => p.origin === 'run' || p.origin === 'paragraph' || p.origin === 'shape');
   const far = props.filter((p) => !near.includes(p));
@@ -485,7 +491,7 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
     }
   }
   if (colour === undefined) colour = resolveColour(DEFAULT_TEXT, slide);
-  return { sizeHundredths: size, bold: bold ?? false, colour, alpha };
+  return { sizeHundredths: size, sizeToWrite, bold: bold ?? false, colour, alpha };
 }
 
 /** WCAG's large text, 18 pt or 14 pt bold, judged by how large it looks: `scale` is the size of the slides (Package.scale). */
