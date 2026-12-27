@@ -38,8 +38,6 @@ struct AutomaticScreens: View {
 
 private struct AutomaticUploadView: View {
     @Environment(AppModel.self) private var model
-    /// Read so that the words below change with Settings › Automatic.
-    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
@@ -49,16 +47,13 @@ private struct AutomaticUploadView: View {
             )
             // Before the file, because Automatic starts as soon as it has one.
             Card {
-                AudienceControl(asksWhere: false)
+                AudienceControl(inFull: false)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
             DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()
-            Callout(text: unchecked == "comments"
-                    ? String(localized: "Automatic leaves suggested alt text and slide titles as comments on their slides until you check them. To check each change yourself, choose Review Each Change at the top right.")
-                    : String(localized: "Automatic writes suggested alt text and slide titles into the copy. Before you save, it shows how many are not yet checked, so you can check them first. To check each change yourself, choose Review Each Change at the top right."))
         }
     }
 }
@@ -69,6 +64,7 @@ private struct AutomaticUploadView: View {
 struct PresetNotes: View {
     @Environment(AppModel.self) private var model
     let preset: Preset
+    var withAdvice = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -77,9 +73,11 @@ struct PresetNotes: View {
             if !preset.note.isEmpty, model.catalogue?.level != .aaa {
                 bullet(preset.note.fromCatalogue)
             }
-            Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
-                .ouxFont(.small)
-                .foregroundStyle(OUX.textMuted)
+            if withAdvice {
+                Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
+                    .ouxFont(.small)
+                    .foregroundStyle(OUX.textMuted)
+            }
         }
         .ouxFont(.body)
         .fixedSize(horizontal: false, vertical: true)

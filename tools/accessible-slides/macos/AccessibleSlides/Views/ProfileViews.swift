@@ -13,8 +13,9 @@ import UniformTypeIdentifiers
 /// a switch or a limit is changed by hand.
 struct AudienceControl: View {
     @Environment(AppModel.self) private var model
-    /// Automatic's start page leaves the place to Settings › Automatic.
-    var asksWhere = true
+    /// Automatic's start page leaves the place and the advice about presets
+    /// to Settings › Automatic.
+    var inFull = true
     /// Remembered across needs that have no follow-up, such as Low vision.
     @AppStorage(AutomaticChoices.audienceKey) private var audience = ""
 
@@ -26,9 +27,9 @@ struct AudienceControl: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             WrapRow(spacing: OUX.space4) {
                 who
-                if asksWhere, let preset, !preset.audience.isEmpty { place(preset) }
+                if inFull, let preset, !preset.audience.isEmpty { place(preset) }
             }
-            if let preset { PresetNotes(preset: preset) }
+            if let preset { PresetNotes(preset: preset, withAdvice: inFull) }
         }
         .ouxFont(.body)
         // Whatever ends the preset, such as changing a switch by hand.
