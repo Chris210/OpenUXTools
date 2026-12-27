@@ -80,6 +80,23 @@ struct ImportToExportUITests {
         return "\(element.value ?? "")" != old
     }
 
+    /// Waits until the element is still, then scrolls it clear of the pinned
+    /// buttons, which would take the click. Returns where it was.
+    @discardableResult
+    private func scrollClear(_ identifier: String, in app: XCUIApplication) -> CGRect {
+        let element = app.descendants(matching: .any)[identifier].firstMatch
+        var place = CGRect.null
+        for _ in 0..<20 where place != element.frame {
+            place = element.frame
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        let found = element.frame
+        if found.maxY > app.buttons["step-next"].firstMatch.frame.minY - 20 {
+            app.scrollViews.containing(.any, identifier: identifier).firstMatch.scroll(byDeltaX: 0, deltaY: -200)
+        }
+        return found
+    }
+
     /// The saved copy is a real PowerPoint package (a ZIP file) and the
     /// original deck is unchanged.
     private func checkSavedCopy(in saved: URL, original deck: URL, originalBytes: Data) throws {
@@ -105,15 +122,7 @@ struct ImportToExportUITests {
         // The list still moves while suggestions start, and the pinned buttons
         // cover its end: wait until it is still, then scroll clear of them.
         let next = app.buttons["step-next"].firstMatch
-        var place = CGRect.null
-        for _ in 0..<20 where place != fix.frame {
-            place = fix.frame
-            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
-        }
-        let found = fix.frame
-        if found.maxY > next.frame.minY - 20 {
-            app.scrollViews.containing(.any, identifier: "fix-text-contrast").firstMatch.scroll(byDeltaX: 0, deltaY: -200)
-        }
+        let found = scrollClear("fix-text-contrast", in: app)
         print("Switch found at \(found), now at \(fix.frame), buttons at \(next.frame)")
         #expect(changes(fix) { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
         #expect(changes(fix) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
@@ -193,7 +202,8 @@ struct ImportToExportUITests {
         #expect(export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Preview did not finish.")
         // The lines under Before you share can be clicked.
         let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
-        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked.")
+        let place = scrollClear("checklist-screen-reader", in: app)
+        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked. Found at \(place), clicked at \(reader.frame), buttons at \(export.frame).")
         app.descendants(matching: .any)["checklist-others"].firstMatch.click()
         let closeOthers = app.buttons["others-save"].firstMatch
         #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
