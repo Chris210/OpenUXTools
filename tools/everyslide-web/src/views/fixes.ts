@@ -53,7 +53,7 @@ export function fixesView(): View {
       audience.card,
       list,
     ],
-    actions: [total, button('primary', 'Continue', () => go(step('fixes', 1)), undefined, 'arrow')],
+    actions: [total, button('secondary', 'Skip to Download', () => go('download')), button('primary', 'Continue', () => go(step('fixes', 1)), undefined, 'arrow')],
   };
 }
 

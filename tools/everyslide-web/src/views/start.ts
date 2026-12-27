@@ -30,7 +30,7 @@ export function startView(): View {
         h('h1', { class: 'display', tabindex: -1 }, 'Clarity on', h('br'), ' every slide.'),
         h('p', { class: 'lead' }, 'Check a PowerPoint presentation, fix common accessibility problems and download a new copy. Free, with no account.')),
       // Before the file, because the deck is checked with this answer as soon as it is added.
-      h('section', { class: 'card asks', 'aria-label': 'Who is this for?' }, audienceQuestion(app.preset, (preset) => { app.preset = preset; }).content),
+      h('section', { class: 'card asks', 'aria-label': 'Who is this for?' }, audienceQuestion(app.preset, (preset) => { app.preset = preset; }, false).content),
       h('div', { class: 'drop' },
         h('span', { class: 'drop__mark' }, icon('file')),
         h('p', { class: 'h2 drop__ask' }, 'Drop a PowerPoint file here'),

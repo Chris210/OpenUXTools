@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Who is this for?": the one question that picks a preset. Asked before a
-// deck is added, and again on Choose fixes for anyone who wants to change it.
+// deck is added, and again on Choose fixes, which also asks where it is used.
 
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
@@ -8,8 +8,8 @@ import { h } from '../dom.ts';
 
 export const presetName = ({ need, audience }: Preset) => (audience ? `${need}, ${audience.toLowerCase()}` : need);
 
-/** The question, its follow-up for the needs that have one, and what the answer does. `show` sets the answer without asking `choose`. */
-export function audienceQuestion(now: Preset, choose: (preset: Preset) => void): { content: HTMLElement; show: (preset: Preset) => void } {
+/** The question, its follow-up for the needs that have one, and what the answer does. `inFull` false leaves out the follow-up and the advice. `show` sets the answer without asking `choose`. */
+export function audienceQuestion(now: Preset, choose: (preset: Preset) => void, inFull = true): { content: HTMLElement; show: (preset: Preset) => void } {
   const about = h('ul', { id: 'preset-about', class: 'preset__about' });
   const picked = (preset: Preset) => { show(preset); choose(preset); };
   // The place is remembered across needs that have none, such as Low vision.
@@ -23,7 +23,7 @@ export function audienceQuestion(now: Preset, choose: (preset: Preset) => void):
   const show = ({ need, audience, description, note }: Preset) => {
     who.value = need;
     if (audience) where.value = audience;
-    followUp.hidden = !audience;
+    followUp.hidden = !inFull || !audience;
     about.replaceChildren(h('li', {}, description), ...(note ? [h('li', {}, note)] : []));
   };
   show(now);
@@ -33,6 +33,6 @@ export function audienceQuestion(now: Preset, choose: (preset: Preset) => void):
     content: h('div', { class: 'preset' },
       h('div', { class: 'preset__menus' }, h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'who' }, 'Who is this for?'), who), followUp),
       about,
-      h('p', { class: 'small muted' }, 'A preset is a starting point. What helps differs from person to person, so ask your audience where you can.')),
+      inFull && h('p', { class: 'small muted' }, 'A preset is a starting point. What helps differs from person to person, so ask your audience where you can.')),
   };
 }
