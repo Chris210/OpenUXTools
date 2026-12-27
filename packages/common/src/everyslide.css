@@ -4,13 +4,14 @@
  *
  * Import after base.css. Colours come from the "EverySlide web colour"
  * variables in the Figma file and are checked by `npm run check:contrast`.
- * They follow the system light or dark setting.
+ * They follow the system light or dark setting. Every neutral is tinted with
+ * the accent's blue, so the shades read as one family.
  */
 
 :root {
-  --oux-color-bg: #fbfaf8;
+  --oux-color-bg: #f9fafc;
   --oux-color-surface: #ffffff;
-  --oux-color-surface-sunken: #eeefef;
+  --oux-color-surface-sunken: #edf0f5;
   --oux-color-text: #161c27;
   --oux-color-text-muted: #505863;
   --oux-color-border: #737a86;
@@ -33,6 +34,7 @@
   /* Headings use the system face: SF Pro on Apple devices. */
   --oux-font-display: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --oux-radius-pill: 200px;
+  --oux-radius-box: 1rem; /* smaller boxes inside a page or a card */
   --oux-radius-xl: 22px;
   --oux-radius-2xl: 32px;
 }

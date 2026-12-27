@@ -48,6 +48,10 @@ The library is given a deck with only the one slide in it. It is larger than the
 
 The pictures are close, but they are not PowerPoint's own. Fonts missing from the device are replaced, and effects, charts and diagrams can look different. Videos show their still picture.
 
+## Link preview
+
+`public/share.png` (1200 × 630) is the picture that messages and social posts show with a link to the page. `index.html` names it by its full address. Make a new one if the Choose fixes screen changes much.
+
 ## Run and test it
 
 From the repository root:
