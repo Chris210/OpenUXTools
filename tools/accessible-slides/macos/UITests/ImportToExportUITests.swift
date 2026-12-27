@@ -146,17 +146,9 @@ struct ImportToExportUITests {
 
         // Automatic checks, writes titles and alt text, and fixes the deck,
         // then offers to save.
-        // Builds that suggest unchecked answers as comments name the save
-        // button "save-without-checking"; earlier builds use the pinned
-        // primary button.
-        let saveWithoutChecking = app.buttons["save-without-checking"].firstMatch
-        let primarySave = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Save Accessible Copy'")).firstMatch
-        let deadline = Date().addingTimeInterval(Self.workTimeout)
-        while !saveWithoutChecking.exists && !primarySave.exists && Date() < deadline {
-            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
-        }
-        let save = saveWithoutChecking.exists ? saveWithoutChecking : primarySave
-        #expect(save.exists, "Automatic did not reach the ready screen.")
+        // Suggestions are still unchecked, and the button works all the same.
+        let save = app.buttons["step-next"].firstMatch
+        #expect(save.waitForExistence(timeout: Self.workTimeout), "Automatic did not reach the ready screen.")
         #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
 
         // The lines under Before you share can be clicked.

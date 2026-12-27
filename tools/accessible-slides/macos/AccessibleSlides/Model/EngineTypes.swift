@@ -178,6 +178,8 @@ struct Preset: Codable, Identifiable {
     let settings: Limits
     /// The ids of the changes it makes, at each WCAG level.
     let on: [String: Set<String>]
+    /// The changes that belong to the need itself, which Automatic asks a person to check.
+    let lists: Set<String>
 
     static let recommended = "recommended"
     static let accessibility = "accessibility"
@@ -364,6 +366,10 @@ struct RunOptions: Codable {
     var suggestAsComments: Bool? = nil
     /// The reading order chosen in Preview, by slide number: `ReadingItem` keys.
     var readingOrder: [String: [String]]? = nil
+    /// The checks whose findings a person is asked about. Nil for all of them.
+    var listed: [String]? = nil
+    /// Plain-English wording to use, by slide number: each paragraph as written, and its new words.
+    var newWording: [String: [String: String]]? = nil
 
     /// A time in the form PowerPoint uses for comment dates.
     static func commentDate(_ date: Date) -> String {

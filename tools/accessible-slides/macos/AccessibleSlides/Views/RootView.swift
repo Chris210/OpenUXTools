@@ -262,27 +262,32 @@ private struct DeckCard: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space1) {
-            HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
-                Image(systemName: "doc.text").foregroundStyle(OUX.accentText).accessibilityHidden(true)
+        // As on the web version: the icon in a column of its own, with the
+        // name, the size and Start Again on one line down beside it.
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: "doc.text").foregroundStyle(OUX.accentText).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: OUX.space2) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: model.windowTitle).ouxFont(.small, weight: .bold)
                         .lineLimit(3).truncationMode(.middle)
                         .help(Text(verbatim: model.windowTitle))
-                    if model.slideCount > 0 {
-                        Text("\(model.slideCount) slides").ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    if model.slideCount > 0, let bytes = model.fileData?.count {
+                        Text(verbatim: "\(String(localized: "\(model.slideCount) slides")) · \(bytes.formatted(.byteCount(style: .file)))")
+                            .ouxFont(.small).foregroundStyle(OUX.textMuted)
                     }
                 }
+                .accessibilityElement(children: .combine)
+                Button { model.askToStartAgain() } label: { Text("Start Again").ouxFont(.body, weight: .bold) }
+                    .buttonStyle(.link)
+                    .foregroundStyle(OUX.accentText)
+                    // At least 24 pt to click (WCAG 2.2 SC 2.5.8).
+                    .frame(minHeight: 28)
+                    .accessibilityIdentifier("sidebar-start-again")
             }
-            .accessibilityElement(children: .combine)
-            Button { model.askToStartAgain() } label: { Text("Start Again").controlText() }
-                .buttonStyle(.link)
-                .foregroundStyle(OUX.accentText)
-                // At least 24 pt to click (WCAG 2.2 SC 2.5.8).
-                .frame(minHeight: 28)
-                .accessibilityIdentifier("sidebar-start-again")
         }
-        .padding(OUX.space3)
+        .padding(.horizontal, OUX.space3)
+        .padding(.top, OUX.space4)
+        .padding(.bottom, OUX.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(OUX.surface, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
         .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))

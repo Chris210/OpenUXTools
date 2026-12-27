@@ -2,6 +2,7 @@
 // Settings window (⌘,) and the Help and Sources window.
 
 import AppKit
+import AVFoundation
 import SwiftUI
 
 /// The background colours offered in Settings. The colour values live in
@@ -199,6 +200,7 @@ private struct GeneralSettingsPane: View {
     @AppStorage(IntelligenceSettings.allowWritingToolsKey) private var allowWritingTools = false
     @AppStorage(IntelligenceSettings.readSlideTextKey) private var readSlideText = true
     @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
+    @AppStorage(SlideSpeaker.voiceKey) private var voice = ""
 
     var body: some View {
         @Bindable var model = model
@@ -228,6 +230,19 @@ private struct GeneralSettingsPane: View {
                 }
                 .accessibilityValue(Text(textScale, format: .percent))
             }
+            Section(model.name(of: "reading-order")) {
+                Picker("Voice for Listen", selection: $voice) {
+                    Text("Mac’s own voice").menuText().tag("")
+                    ForEach(Self.voices, id: \.language) { group in
+                        Section(group.language) {
+                            ForEach(group.voices, id: \.identifier) { Text(verbatim: $0.name).menuText().tag($0.identifier) }
+                        }
+                    }
+                }
+                .menuTextSize()
+                Text("Reads slides in the voice’s own language. Other languages, and VoiceOver, use their own voices.")
+                    .noteStyle()
+            }
             // Off by default, as macOS 27 hides most menu icons (Chris's
             // choice, 16 December 2026). On: every item in each of the app's
             // menu groups shows an icon.
@@ -246,6 +261,7 @@ private struct GeneralSettingsPane: View {
                     allowWritingTools = false
                     readSlideText = true
                     showMenuIcons = false
+                    voice = ""
                 } label: {
                     Text("Restore Defaults").controlText()
                 }
@@ -256,6 +272,17 @@ private struct GeneralSettingsPane: View {
         .formStyle(.grouped)
         .modifier(PaneHeight())
     }
+
+    /// The voices on this Mac by language, the person's own languages first.
+    private static let voices: [(language: String, voices: [AVSpeechSynthesisVoice])] = {
+        let own = Locale.preferredLanguages.map { $0.prefix(2) }
+        func rank(_ voice: AVSpeechSynthesisVoice) -> Int { own.firstIndex(of: voice.language.prefix(2)) ?? own.count }
+        let byLanguage = Dictionary(grouping: AVSpeechSynthesisVoice.speechVoices(), by: \.language).values
+        return byLanguage.map { group in
+            (language: Locale.current.localizedString(forIdentifier: group[0].language) ?? group[0].language, voices: group.sorted { $0.name < $1.name })
+        }
+        .sorted { (rank($0.voices[0]), $0.language) < (rank($1.voices[0]), $1.language) }
+    }()
 
     private var levelNote: String {
         switch model.settings.wcagLevel {

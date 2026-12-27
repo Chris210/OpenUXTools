@@ -79,3 +79,11 @@ test('the same slide comes out differently for each audience', () => {
   assert.deepEqual(made('autism-secondary'), { size: 1800, italic: true, long: true });
   assert.deepEqual(made('low-vision'), { size: 3200, italic: false, long: false });
 });
+
+test('a preset lists only its own changes for a person, and Anyone and Accessibility only list everything', () => {
+  const lists = (id) => preset(id).lists;
+  assert.ok(['long-sentences', 'busy-slides', 'reading-level', 'leftover-text'].every((id) => lists('dyslexia-university').includes(id)));
+  assert.ok(!['reading-order', 'link-text', 'text-contrast', 'figurative-language'].some((id) => lists('dyslexia-university').includes(id)));
+  assert.ok(lists('low-vision').includes('text-contrast'));
+  for (const id of ['recommended', 'accessibility']) assert.deepEqual([...lists(id)].sort(), levels.AAA.map((c) => c.id).sort());
+});

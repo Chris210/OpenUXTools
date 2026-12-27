@@ -29,6 +29,8 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   excluded: 'not offered', // undoing one slide's change needs a picture of the slide
   reviewed: 'not offered',
   suggestAsComments: 'not offered',
+  listed: 'not offered', // the person picks each fix here, so everything found is listed
+  newWording: 'needs the Mac', // Apple Intelligence writes it
 };
 
 /** Checks that need the Mac. They are reported as not made. */

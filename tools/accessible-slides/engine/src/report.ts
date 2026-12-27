@@ -79,6 +79,8 @@ export interface ReportInput {
   addedSlides?: AddedSlide[];
   items: Item[];
   enabled: (id: Item['checkId']) => boolean;
+  /** Whether a person is asked about what a check found. */
+  lists: (id: Item['checkId']) => boolean;
   settings: Settings;
   date: string;
   /** Set when the deck was made from a PDF, which has lost its slide structure. */
@@ -132,7 +134,8 @@ export function buildReport(input: ReportInput): string {
   const bySlide = (a: Item, b: Item) => a.slide - b.slide;
   const fixed = items.filter((i) => i.status === 'fixed').sort(bySlide);
   const review = items.filter((i) => i.left > 0).sort(bySlide);
-  const seen = items.filter((i) => i.status === 'flag' && i.left === 0).sort(bySlide);
+  const seen = items.filter((i) => i.status === 'flag' && i.left === 0 && input.lists(i.checkId)).sort(bySlide);
+  const outside = items.filter((i) => (i.status === 'flag' || i.status === 'needs-review') && !input.lists(i.checkId)).sort(bySlide);
   const excluded = items.filter((i) => i.status === 'excluded').sort(bySlide);
   const level = input.settings.wcagLevel;
   const checks = checksAt(level);
@@ -175,6 +178,7 @@ ${level === 'AAA' ? '<p>W3C’s guidance on documents does not cover level AAA, 
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, 'Nothing is waiting for review.', at, checks)}
 ${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list(seen, '', at, checks)}\n` : ''}
+${outside.length ? `<h2>Outside the profile you chose, not checked by a person (${outside.length})</h2>\n<p>EverySlide found these but did not ask about them, because they are not part of the profile. They can still be accessibility problems.</p>\n${list(outside, '', at, checks)}\n` : ''}
 <h2>Only a person can check these</h2>
 <ul>${byPerson.map((t) => `<li>${escape(t)}</li>`).join('')}</ul>
 

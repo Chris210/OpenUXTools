@@ -708,7 +708,7 @@ private struct TitleEditor: View {
 }
 
 /// Plainer versions of long paragraphs from Apple Intelligence on this Mac.
-/// They are never put into the file: the person copies one if they want it.
+/// None goes into the copy until the person asks for it.
 private struct PlainEnglishPanel: View {
     @Environment(AppModel.self) private var model
 
@@ -717,22 +717,22 @@ private struct PlainEnglishPanel: View {
     var body: some View {
         if !model.plainEnglish.isEmpty {
             PreviewGroup(title: String(localized: "Plain-English suggestions"), count: items.count, isEmpty: items.isEmpty) {
-                Text("Made on this Mac by Apple Intelligence. Not added to your file. Copy one into PowerPoint or Keynote if you want to use it.")
+                Text("Made on this Mac by Apple Intelligence. Replace Text puts one into your accessible copy. Your original file does not change.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                 Card {
                     ForEach(items) { item in
                         VStack(alignment: .leading, spacing: OUX.space2) {
                             WrapRow(packing: .spread) {
                                 Text(String(localized: "Slide \(item.slide)")).ouxFont(.body, weight: .semibold)
-                                Badge(kind: .needsReview)
+                                Badge(kind: model.isReplaced(item) ? .done : .needsReview)
                             }
                             Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                             Text(item.suggestion).ouxFont(.body).textSelection(.enabled).readableWidth()
                             Button {
-                                NSPasteboard.general.clearContents()
-                                NSPasteboard.general.setString(item.suggestion, forType: .string)
+                                model.replaceText(item)
                             } label: {
-                                Text("Copy Suggestion").controlText()
+                                // One button that changes its name, so focus stays on it.
+                                Text(model.isReplaced(item) ? "Undo" : "Replace Text").controlText()
                             }
                             .controlSize(.large)
                         }

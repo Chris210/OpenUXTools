@@ -52,6 +52,9 @@ check(result.undone.altText["a"]?.text == "A chart" && result.redone.altText["a"
 result = steps(start, change: { $0.readingOrder["1"] = ["x", "y"] })
 check(result.undone.readingOrder.isEmpty && result.redone.readingOrder["1"] == ["x", "y"], "a first reading order goes back to the automatic one")
 
+result = steps(start, change: { $0.newWording["1", default: [:]]["Long words"] = "Short words" })
+check(result.undone.newWording.isEmpty && result.redone.newWording["1"] == ["Long words": "Short words"], "Replace Text can be undone and redone")
+
 result = steps(start, change: { $0.enabled["no-capitals"] = false; $0.settings.minimumPointSize = 30 }, meanwhile: {
     $0.settings.font = "Verdana"
     $0.settings.wcagLevel = .aaa

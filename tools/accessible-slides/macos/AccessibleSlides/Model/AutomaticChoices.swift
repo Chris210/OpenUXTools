@@ -50,6 +50,13 @@ enum AutomaticChoices {
         return enabled
     }
 
+    /// The checks to ask a person about: the preset's own, and any the person
+    /// switched on. The rest are still made, and are listed in the report.
+    static func listed(in catalogue: Catalogue) -> [String]? {
+        guard let preset = preset(in: catalogue) else { return nil }
+        return preset.lists.union(overrides.filter(\.value).keys).sorted()
+    }
+
     /// The person's settings with the preset's limits.
     static func settings(_ settings: EngineSettings, in catalogue: Catalogue) -> EngineSettings {
         preset(in: catalogue).map { settings.applying($0.settings) } ?? settings

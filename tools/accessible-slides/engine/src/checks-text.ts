@@ -2,7 +2,7 @@
 // Checks that look at text: fonts, size, spacing, alignment, emphasis,
 // capitals, lists, language and contrast.
 
-import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, remove, textOf } from './xml.ts';
+import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, plainText, remove, textOf } from './xml.ts';
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, isContinuedLabel, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
@@ -858,6 +858,35 @@ function restoreSpacing(snap: TextSnapshot): void {
 /** True when a fix changed the size of any run in this text. */
 function wasEnlarged(snap: TextSnapshot): boolean {
   return [...snap.sizes].some(([part, sz]) => (sizeHolder(part)?.getAttribute('sz') ?? null) !== sz);
+}
+
+/**
+ * Puts the plainer wording a person chose in place of the paragraph it was
+ * written for. The paragraph keeps the look of its longest run of text.
+ * shortcut: a link in the paragraph is lost and listed to check, keep it when the engine is told which new words it belongs on.
+ */
+export function replaceWording(ctx: Context): void {
+  for (const slide of ctx.pkg.slides) {
+    const wording = ctx.options.newWording?.[String(slide.number)];
+    if (!wording) continue;
+    const chosen = textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, 'p')).flatMap((p) => {
+      const words = plainText(wording[paragraphText(p).trim()] ?? '').replace(/\s+/g, ' ').trim();
+      const [longest] = kids(p, NS.a, 'r').sort((a, b) => runText(b).length - runText(a).length);
+      return words && longest ? [{ p, words, longest }] : [];
+    });
+    if (!chosen.length) continue;
+    const lostLink = chosen.some(({ p, longest }) => runs(p).some((run) => run !== longest && path(run, NS.a, 'rPr', 'hlinkClick')));
+    const id = `long-sentences:${slide.number}`;
+    if (!ctx.report('long-sentences', slide.number, {
+      count: chosen.length, severity: 'suggestion', canFix: true, chosen: true, reviewed: !lostLink || !!ctx.options.reviewed?.includes(id),
+      detail: `${plural(chosen.length, 'paragraph')} replaced with the plain-English wording you chose.${lostLink ? ' It had a link, which is gone. Add it again if it is needed.' : ''}`,
+    })) continue;
+    for (const { p, words, longest } of chosen) {
+      for (const part of kids(p, NS.a)) if (part !== longest && ['r', 'br', 'fld'].includes(part.localName!)) remove(part);
+      kid(longest, NS.a, 't')!.textContent = words;
+    }
+    ctx.pkg.touch(slide.path);
+  }
 }
 
 /** How many pieces of text a fix set to the minimum size, and how many paragraphs to 1.5 line spacing. */

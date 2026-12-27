@@ -27,13 +27,25 @@ final class SlideSpeaker: NSObject, AVSpeechSynthesizerDelegate {
         stop()
         let utterances = parts.map { part in
             let utterance = AVSpeechUtterance(string: part.text)
-            if let language = part.language { utterance.voice = AVSpeechSynthesisVoice(language: language) }
+            utterance.voice = Self.voice(for: part.language)
             return utterance
         }
         guard let final = utterances.last else { return }
         last = ObjectIdentifier(final)
         isSpeaking = true
         utterances.forEach(synthesizer.speak)
+    }
+
+    /// The identifier of the voice chosen in Settings › General, "" for the Mac's own.
+    static let voiceKey = "listenVoice"
+
+    /// The chosen voice reads its own language. Any other needs one of its own.
+    private static func voice(for language: String?) -> AVSpeechSynthesisVoice? {
+        let chosen = UserDefaults.standard.string(forKey: voiceKey).flatMap { AVSpeechSynthesisVoice(identifier: $0) }
+        func base(_ tag: String) -> Substring? { tag.split(whereSeparator: { "-_".contains($0) }).first }
+        // Without a language, take it as the app's own, as the names of the parts are.
+        if let chosen, base(chosen.language) == base(language ?? Bundle.main.preferredLocalizations.first ?? "en") { return chosen }
+        return language.flatMap { AVSpeechSynthesisVoice(language: $0) }
     }
 
     func stop() {
