@@ -240,7 +240,7 @@ textarea::placeholder { color: var(--oux-color-text-muted); opacity: 1; }
 .step__words { display: grid; }
 .step__words .strong { line-height: 1.4; }
 .step__state { color: var(--oux-color-text-muted); }
-.step--current { background: var(--oux-color-accent-tint); }
+.step--current { background: var(--oux-color-accent-tint-strong); }
 .step--current .step__mark { border-color: var(--oux-color-accent-fill); background: var(--oux-color-accent-fill); color: var(--oux-color-on-accent); }
 .step--current .step__state { color: var(--oux-color-accent); }
 .step--done .step__mark { border-color: var(--oux-color-success); background: var(--oux-color-success); color: var(--oux-color-on-success); }

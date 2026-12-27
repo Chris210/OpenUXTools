@@ -69,6 +69,8 @@ const everySlidePairs = [
   ['danger', 'danger-tint', TEXT],
   ...['accent-tint', 'success-tint', 'warning-tint', 'danger-tint'].flatMap((bg) => [['text', bg, TEXT], ['text-muted', bg, TEXT]]),
   ['accent', 'accent-tint', TEXT],
+  ['text', 'accent-tint-strong', TEXT],
+  ['accent', 'accent-tint-strong', TEXT],
   ['focus', 'accent-tint', NON_TEXT],
   ['focus', 'surface-sunken', NON_TEXT],
   ['accent-fill', 'bg', NON_TEXT],

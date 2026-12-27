@@ -21,6 +21,7 @@
   --oux-color-accent-fill: #2358bd;
   --oux-color-accent-fill-hover: #17469d;
   --oux-color-accent-tint: #e9effb;
+  --oux-color-accent-tint-strong: #cddcf8; /* a highlight on the sunken sidebar */
   --oux-color-on-accent: #ffffff;
   --oux-color-focus: #275fc9;
   --oux-color-success: #1d6b3a;
@@ -54,6 +55,7 @@
     --oux-color-accent-fill: #386bd2;
     --oux-color-accent-fill-hover: #2453ab;
     --oux-color-accent-tint: #202f4c;
+    --oux-color-accent-tint-strong: #283d66;
     --oux-color-on-accent: #ffffff;
     --oux-color-focus: #a2c4ff;
     --oux-color-success: #7fd19b;
