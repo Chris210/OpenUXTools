@@ -89,7 +89,7 @@ struct PreviewView: View {
             // their lines do not run the width of a wide window.
             VStack(alignment: .leading, spacing: OUX.space5) {
                 GrowthNote()
-                ShareChecklist(offersOutside: true)
+                ShareChecklist()
                 ReadingOrderPanel()
                 ReviewPanel()
                 PlainEnglishPanel()
@@ -806,49 +806,6 @@ private struct ChangeRow: View {
 
 // MARK: - Step 4: Export
 
-/// The format and report choices in the Save dialog's accessory view, for
-/// Automatic, which has no Export step of its own.
-@Observable
-final class SaveOptions {
-    var format: ExportFormat
-    var reports: Set<ReportFormat>
-    init(format: ExportFormat, reports: Set<ReportFormat>) {
-        self.format = format
-        self.reports = reports
-    }
-}
-
-struct SaveAccessoryView: View {
-    @Bindable var options: SaveOptions
-    /// Why the suggested format differs from the original's, if it does.
-    var note: String?
-    let onFormat: (ExportFormat) -> Void
-
-    var body: some View {
-        Form {
-            Picker("Format:", selection: $options.format) {
-                ForEach(ExportFormat.allCases.filter(\.isAvailable)) { format in
-                    Text(format.label).tag(format)
-                }
-            }
-            .fixedSize()
-            if let note {
-                // Beside the choice it explains (proximity).
-                Text(note).noteStyle()
-                    .frame(maxWidth: 420, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            LabeledContent("Accessibility report") {
-                VStack(alignment: .leading) { ReportFormatToggles(selection: $options.reports) }
-                    .toggleStyle(.checkbox)
-            }
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 20)
-        .onChange(of: options.format) { onFormat(options.format) }
-    }
-}
-
 /// Why the copy could not be saved, under the actions that tried.
 struct ExportError: View {
     @Environment(AppModel.self) private var model
@@ -894,7 +851,7 @@ struct ExportView: View {
                 VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
             }
 
-            ShareChecklist(offersOutside: true)
+            ShareChecklist()
 
             if model.isWaitingToExport {
                 TextWithControls(scale: scale, centred: true) {

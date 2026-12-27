@@ -102,6 +102,7 @@ private struct PaneHeight: ViewModifier {
 private struct AutomaticSettingsPane: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
+    @AppStorage(AutomaticChoices.asksWhereKey) private var asksWhere = true
 
     var body: some View {
         @Bindable var model = model
@@ -117,6 +118,12 @@ private struct AutomaticSettingsPane: View {
                 Text("Shortcuts, Siri and Quick Actions always leave them as comments, because no one checks those copies.")
                     .noteStyle()
             }
+            Section {
+                Toggle("Ask where to save each copy", isOn: $asksWhere)
+                Text("When this is off, Automatic saves the copy beside the original without asking.")
+                    .noteStyle()
+            }
+            SavingSections()
             Section("Text and background") {
                 Picker("Font", selection: $model.settings.font) {
                     ForEach(model.fontChoices, id: \.self) { Text($0).menuText().tag($0) }
@@ -141,6 +148,9 @@ private struct AutomaticSettingsPane: View {
                 Button {
                     model.choose(.builtIn(.both))
                     unchecked = "write"
+                    asksWhere = true
+                    model.defaultExportFormat = nil
+                    model.defaultReportFormats = []
                 } label: {
                     Text("Restore Automatic Defaults").controlText()
                 }
@@ -151,28 +161,36 @@ private struct AutomaticSettingsPane: View {
     }
 }
 
-/// How copies are saved.
-private struct SavingSettingsPane: View {
+/// The format and reports both modes start with. Automatic asks for neither
+/// while it works, so they are in its own settings too.
+private struct SavingSections: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         @Bindable var model = model
-        Form {
-            Section {
-                Picker("Default format", selection: $model.defaultExportFormat) {
-                    Text("Same as the original").menuText().tag(ExportFormat?.none)
-                    ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag(ExportFormat?.some($0)) }
-                }
-                .menuTextSize()
-                Text(LibreOfficeLink.text(OfficeConverter.isAvailable
-                     ? String(localized: "You can still choose a different format, and whether to include the report, each time you export.")
-                     : String(localized: "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export.")))
+        Section {
+            Picker("Default format", selection: $model.defaultExportFormat) {
+                Text("Same as the original").menuText().tag(ExportFormat?.none)
+                ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag(ExportFormat?.some($0)) }
+            }
+            .menuTextSize()
+            if !OfficeConverter.isAvailable {
+                Text(LibreOfficeLink.text(String(localized: "PDF and ODP need LibreOffice, which is free.")))
                     .noteStyle()
                     .readableLinks()
             }
-            Section("Accessibility report") {
-                ReportFormatToggles(selection: $model.defaultReportFormats)
-            }
+        }
+        Section("Accessibility report") {
+            ReportFormatToggles(selection: $model.defaultReportFormats)
+        }
+    }
+}
+
+/// How copies are saved.
+private struct SavingSettingsPane: View {
+    var body: some View {
+        Form {
+            SavingSections()
         }
         .formStyle(.grouped)
         .modifier(PaneHeight())
@@ -243,7 +261,9 @@ private struct GeneralSettingsPane: View {
                     model.defaultExportFormat = nil
                     model.defaultReportFormats = []
                     model.choose(.builtIn(.both))
-                    UserDefaults.standard.removeObject(forKey: AutomaticChoices.uncheckedKey)
+                    for key in [AutomaticChoices.uncheckedKey, AutomaticChoices.asksWhereKey, AutomaticChoices.audienceKey] {
+                        UserDefaults.standard.removeObject(forKey: key)
+                    }
                     textScale = 1
                     useAppleIntelligence = false
                     suggestPlainEnglish = false

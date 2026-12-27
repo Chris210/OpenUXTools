@@ -72,6 +72,31 @@ struct ImportToExportUITests {
         labelled.click()
     }
 
+    /// Does something, then waits for the element to show something else.
+    private func changes(_ element: XCUIElement, _ act: () -> Void) -> Bool {
+        let old = "\(element.value ?? "")", deadline = Date().addingTimeInterval(10)
+        act()
+        while "\(element.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
+        return "\(element.value ?? "")" != old
+    }
+
+    /// Waits until the element is still, then scrolls it clear of the pinned
+    /// buttons, which would take the click. Returns where it was.
+    @discardableResult
+    private func scrollClear(_ identifier: String, in app: XCUIApplication) -> CGRect {
+        let element = app.descendants(matching: .any)[identifier].firstMatch
+        var place = CGRect.null
+        for _ in 0..<20 where place != element.frame {
+            place = element.frame
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        let found = element.frame
+        for _ in 0..<10 where element.frame.maxY > app.buttons["step-next"].firstMatch.frame.minY - 20 {
+            app.scrollViews.containing(.any, identifier: identifier).firstMatch.scroll(byDeltaX: 0, deltaY: -200)
+        }
+        return found
+    }
+
     /// The saved copy is a real PowerPoint package (a ZIP file) and the
     /// original deck is unchanged.
     private func checkSavedCopy(in saved: URL, original deck: URL, originalBytes: Data) throws {
@@ -97,27 +122,12 @@ struct ImportToExportUITests {
         // The list still moves while suggestions start, and the pinned buttons
         // cover its end: wait until it is still, then scroll clear of them.
         let next = app.buttons["step-next"].firstMatch
-        var place = CGRect.null
-        for _ in 0..<20 where place != fix.frame {
-            place = fix.frame
-            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
-        }
-        let found = fix.frame
-        if found.maxY > next.frame.minY - 20 {
-            app.scrollViews.containing(.any, identifier: "fix-text-contrast").firstMatch.scroll(byDeltaX: 0, deltaY: -200)
-        }
-        /// Does something, then waits for the switch to show something else.
-        func changesSwitch(_ act: () -> Void) -> Bool {
-            let old = "\(fix.value ?? "")", deadline = Date().addingTimeInterval(10)
-            act()
-            while "\(fix.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
-            return "\(fix.value ?? "")" != old
-        }
+        let found = scrollClear("fix-text-contrast", in: app)
         print("Switch found at \(found), now at \(fix.frame), buttons at \(next.frame)")
-        #expect(changesSwitch { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
+        #expect(changes(fix) { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
 
         // Import: the deck is checked, then the app moves on to Choose fixes.
         pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
@@ -132,8 +142,6 @@ struct ImportToExportUITests {
         for element in [step, slide, back] {
             #expect(element.exists && window.contains(element.frame), "\(element) is outside the window in Preview.")
         }
-        // The same checklist as in Automatic.
-        #expect(app.descendants(matching: .any)["checklist-screen-reader"].firstMatch.exists, "The checklist is missing from Preview.")
         pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
         // Export: the folder comes from the test, not the folder picker.
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
@@ -168,18 +176,6 @@ struct ImportToExportUITests {
 
         // The sidebar opened with the file, and has Start Again.
         #expect(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
-        // The lines under Before you share can be clicked.
-        let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
-        let old = "\(reader.value ?? "")"
-        reader.click()
-        #expect("\(reader.value ?? "")" != old, "The screen reader line was not ticked.")
-        app.descendants(matching: .any)["checklist-others"].firstMatch.click()
-        let closeOthers = app.buttons["others-save"].firstMatch
-        #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
-        app.sheets.firstMatch.checkBoxes.firstMatch.click()
-        closeOthers.click()
-        #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
-        #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button did not come back.")
         save.click()
 
         let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
@@ -188,5 +184,31 @@ struct ImportToExportUITests {
         // No report unless the person asks for one.
         let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
         #expect(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
+    }
+
+    @Test("Automatic: Review Items opens Preview, and the checklist works")
+    func reviewFromAutomatic() throws {
+        let (folder, deck, saved) = try makeWorkFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let app = launch(mode: "automatic", deck: deck, saveIn: saved)
+        defer { app.terminate() }
+
+        let review = app.buttons["review-items"].firstMatch
+        #expect(review.waitForExistence(timeout: Self.workTimeout), "Automatic did not offer to review the items.")
+        #expect(review.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The review button never became available.")
+        review.click()
+        let export = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Continue to Export'")).firstMatch
+        #expect(export.waitForExistence(timeout: Self.workTimeout), "Preview did not open.")
+        #expect(export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Preview did not finish.")
+        // The lines under Before you share can be clicked.
+        let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
+        let place = scrollClear("checklist-screen-reader", in: app)
+        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked. Found at \(place), clicked at \(reader.frame), buttons at \(export.frame).")
+        app.descendants(matching: .any)["checklist-others"].firstMatch.click()
+        let closeOthers = app.buttons["others-save"].firstMatch
+        #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
+        app.sheets.firstMatch.checkBoxes.firstMatch.click()
+        closeOthers.click()
+        #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
     }
 }
