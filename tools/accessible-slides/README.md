@@ -173,7 +173,7 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 A preset is the answer to **Who is this for?**: one choice that decides which changes are made. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
 
-A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The app and the page say so beside the menu, and every switch can still be changed.
+A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The page says so beside the menu, as does the app in Review Each Change and in Settings › Automatic, and every switch can still be changed.
 
 Every preset makes every accessibility (WCAG) change. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask **Where will they use it?**: Primary school, Secondary school, University or Work. On Automatic's start page this question is left to Settings › Automatic, and University is used until you change it. The place changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
 
