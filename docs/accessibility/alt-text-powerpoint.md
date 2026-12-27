@@ -2,7 +2,7 @@
 
 Decide which images need descriptions, write contextual alternatives and review automated suggestions.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Alternative text gives someone who cannot perceive an image access to the information the author intended it to communicate. Write for the purpose of the image on this slide, not just what appears in it.
 
@@ -27,9 +27,9 @@ EverySlide flags supported images lacking descriptions and may suggest alt text 
 
 This is a real suggestion from EverySlide for a photograph on a lecture’s title slide. It names things in the picture, but it reads badly and does not say why the picture is there.
 
-![Needs your review list. The suggestion for slide 1 reads: Image that may show aircraft, balloon hotair and machine. It can be edited, marked as decorative or marked as checked.](https://everyslide.co.uk/screenshots/case-study/review-suggestions.webp)
+![Alt text window for a hot air balloon photograph on slide 1. The suggestion reads: Image that may show aircraft, balloon hotair and machine. It can be edited, or the image can be marked as decorative.](https://everyslide.co.uk/screenshots/case-study/review-suggestions.webp)
 
-*A suggested description, marked “Needs your review”.*
+*A suggested description, waiting for someone to check it.*
 
 If the photograph matters to the talk, a better description is: “Hot air balloons flying above rock formations at sunset.” If it only decorates the slide, mark it as decorative instead.
 
