@@ -9405,10 +9405,18 @@ var AccessibleSlidesEngine = (function(exports) {
 			const check = this.checks.get(checkId);
 			return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
 		}
+		/**
+		* True when a person has looked at something that was not changed and ticked
+		* it. The mark is not the one for keeping a change, so a change that was
+		* kept and later taken back still asks to be looked at.
+		*/
+		sawFlag(id) {
+			return !!this.options.reviewed?.includes(`${id}:flag`);
+		}
 		/** Marks a change that was taken back: nothing was fixed, so a person has to look. */
 		flag(item) {
 			item.status = "flag";
-			item.left = Math.max(item.left, 1);
+			item.left = this.sawFlag(item.id) ? 0 : Math.max(item.left, 1);
 		}
 		/**
 		* Records a finding and says whether the caller should change the file.
@@ -9436,14 +9444,14 @@ var AccessibleSlidesEngine = (function(exports) {
 				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
 			}
 			const changed = fix ? finding.changes ?? finding.count : 0;
-			const left = status === "needs-review" || status === "flag" ? finding.left ?? 1 : 0;
+			const left = status === "needs-review" || status === "flag" && !this.sawFlag(id) ? finding.left ?? 1 : 0;
 			const existing = this.items.find((i) => i.id === id);
 			if (existing) {
 				existing.count += finding.count;
 				existing.changed += changed;
 				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
 				if (existing.status === "flag" || status === "needs-review") existing.status = status;
-				existing.left = existing.status === "needs-review" || existing.status === "flag" ? Math.max(existing.left, left, 1) : 0;
+				existing.left = existing.status === "needs-review" || existing.status === "flag" && !this.sawFlag(id) ? Math.max(existing.left, left, 1) : 0;
 			} else this.items.push({
 				id,
 				checkId,
@@ -10129,7 +10137,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		const at = inCopy(input);
 		const bySlide = (a, b) => a.slide - b.slide;
 		const fixed = items.filter((i) => i.status === "fixed").sort(bySlide);
-		const review = items.filter((i) => i.status === "needs-review" || i.status === "flag").sort(bySlide);
+		const review = items.filter((i) => i.left > 0).sort(bySlide);
+		const seen = items.filter((i) => i.status === "flag" && i.left === 0).sort(bySlide);
 		const excluded = items.filter((i) => i.status === "excluded").sort(bySlide);
 		const level = input.settings.wcagLevel;
 		const checks = checksAt(level);
@@ -10174,7 +10183,7 @@ ${level === "AAA" ? "<p>W3C’s guidance on documents does not cover level AAA, 
 <h2>Still needs your review (${leftToCheck(review)})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, "Nothing is waiting for review.", at, checks)}
-
+${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list(seen, "", at, checks)}\n` : ""}
 <h2>Only a person can check these</h2>
 <ul>${byPerson.map((t) => `<li>${escape$2(t)}</li>`).join("")}</ul>
 
@@ -14299,6 +14308,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		setBodyText(body, text, mainLanguage(ctx, slide));
 		const bodyPr = kid(body, NS.a, "bodyPr");
 		bodyPr.setAttribute("anchor", "b");
+		bodyPr.setAttribute("bIns", "228600");
 		bodyPr.setAttribute("wrap", "square");
 		for (const el of [...desc(body, NS.a, "rPr"), ...desc(body, NS.a, "endParaRPr")]) el.setAttribute("sz", String(800));
 		for (const run of desc(body, NS.a, "r")) if (!kid(run, NS.a, "rPr")) ensureRunProps(run).setAttribute("sz", String(800));

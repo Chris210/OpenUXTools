@@ -8,6 +8,13 @@
 
 import Foundation
 
+extension Item {
+    /// The mark that a person has checked this. A change that was kept and
+    /// later taken back has another mark, so it asks to be looked at again.
+    /// The engine reads the same marks (`sawFlag` in context.ts).
+    var tick: String { status == .flag ? "\(id):flag" : id }
+}
+
 struct ReviewList {
     /// Pictures and titles that nobody has checked yet.
     let images: [ImageInfo]
@@ -35,7 +42,7 @@ struct ReviewList {
         self.titles = titlesOn ? titles.filter { !$0.value.reviewed }.keys.compactMap { Int($0) }.filter { !isClosed("slide-titles:\($0)") }.sorted() : []
         others = items.filter { item in
             item.left > 0 && item.checkId != "slide-titles" && !(item.checkId == "alt-text" && slides.contains(item.slide))
-                && !undone.contains(item.id) && !(item.status == .needsReview && kept.contains(item.id))
+                && !undone.contains(item.id) && !kept.contains(item.tick)
         }
         missingAltText = self.images.filter { !hasAnswer($0) }.count
         altTextIsOff = items.contains { $0.checkId == "alt-text" && $0.status == .off }

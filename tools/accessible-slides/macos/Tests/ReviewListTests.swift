@@ -31,7 +31,7 @@ func list(_ answers: Answers, _ items: [Item]) -> ReviewList {
                kept: Set(answers.reviewed), undone: Set(answers.excluded))
 }
 
-for name in ["unchecked", "partly", "comments", "checked", "off"] {
+for name in ["unchecked", "partly", "comments", "checked", "off", "ticked"] {
     let answers = try sample(Answers.self, "\(name)-answers")
     let result = try sample(ApplyResult.self, "\(name)-result")
     let review = list(answers, result.items)
@@ -55,6 +55,12 @@ if let kept = items.first(where: { $0.status == .needsReview && !["alt-text", "s
     answers.reviewed = [kept.id]
     check(list(answers, items).total == before - kept.left, "a change that is kept comes off the total at once")
 }
+let flagged = items.first { $0.status == .flag && !["alt-text", "slide-titles"].contains($0.checkId) }!
+answers.reviewed = [flagged.tick]
+check(list(answers, items).total == before - flagged.left, "a thing ticked off comes off the total at once")
+answers.reviewed = [flagged.id]
+check(list(answers, items).total == before, "but keeping a change does not tick it off once it is taken back")
+answers.reviewed = []
 // "Checked" with no words is not checked.
 let image = analysis.images.first(where: \.needsAltText)!
 answers.altText[image.key] = AltTextDecision(text: " ", decorative: false, reviewed: true)

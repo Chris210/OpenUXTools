@@ -31,6 +31,18 @@ test('a picture ticked with no words is still left to check', () => {
   assert.equal(altText(run({ altText: { [keys[0]]: answer(' ', true), [keys[1]]: answer('A chart', true) } })).left, 1);
 });
 
+test('a thing the app could not change counts until a person ticks it', () => {
+  const none = run({});
+  const flag = none.items.find((i) => i.status === 'flag');
+  const seen = run({ reviewed: [`${flag.id}:flag`] });
+  assert.equal(seen.items.find((i) => i.id === flag.id).left, 0);
+  assert.equal(seen.counts.needsReview, none.counts.needsReview - flag.left);
+  assert.ok(seen.reportHtml.includes(`Still needs your review (${seen.counts.needsReview})`));
+  assert.ok(seen.reportHtml.includes('Checked by a person, not changed (1)'));
+  // Keeping a change is not the same as looking at one that was taken back.
+  assert.equal(run({ reviewed: [flag.id] }).counts.needsReview, none.counts.needsReview);
+});
+
 test('the total, the items and the report agree', () => {
   for (const options of [{}, { reviewed: ['no-capitals:1'] }, { excluded: ['alt-text:1'] }, { enabled: { 'alt-text': false } }, { suggestAsComments: true, altText: { [keys[0]]: answer('A guess', false) } }]) {
     const { counts, items, reportHtml } = run(options);

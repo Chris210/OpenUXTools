@@ -215,11 +215,14 @@ struct PreviewSlides: View {
         .task(id: model.beforeSlideURL) { await measureSlide() }
     }
 
+    /// In Automatic, words outside a box line up with the words inside one.
+    private var inset: CGFloat { isStep ? 0 : OUX.space4 }
+
     @ViewBuilder private var heading: some View {
         if isStep {
             PageHeading(stepLabel: String(localized: "Step 3 of 4"), title: String(localized: "Preview changes"))
         } else {
-            GroupHeading(title: String(localized: "Before and after"))
+            GroupHeading(title: String(localized: "Before and after")).padding(.leading, inset)
         }
     }
 
@@ -258,6 +261,7 @@ struct PreviewSlides: View {
                 Text(title).ouxFont(.bodyLarge, weight: .bold)
                 Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
+            .padding(.leading, inset)
             // Skeleton handoff: a placeholder slide until the first copy of
             // the slide is ready, then the slide fades in over it. If making
             // the copy failed, the error shows instead and the box is empty.
@@ -293,7 +297,7 @@ struct PreviewSlides: View {
             .alignmentGuide(.cardTop) { $0[.top] }
             // Under the slide, so Before and After stay level.
             if isAfter, model.previewParts > 1 {
-                SplitSlideParts()
+                SplitSlideParts().padding(.leading, inset)
             }
         }
     }

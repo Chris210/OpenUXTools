@@ -131,7 +131,8 @@ export function buildReport(input: ReportInput): string {
   const at = inCopy(input);
   const bySlide = (a: Item, b: Item) => a.slide - b.slide;
   const fixed = items.filter((i) => i.status === 'fixed').sort(bySlide);
-  const review = items.filter((i) => i.status === 'needs-review' || i.status === 'flag').sort(bySlide);
+  const review = items.filter((i) => i.left > 0).sort(bySlide);
+  const seen = items.filter((i) => i.status === 'flag' && i.left === 0).sort(bySlide);
   const excluded = items.filter((i) => i.status === 'excluded').sort(bySlide);
   const level = input.settings.wcagLevel;
   const checks = checksAt(level);
@@ -173,7 +174,7 @@ ${level === 'AAA' ? '<p>W3C’s guidance on documents does not cover level AAA, 
 <h2>Still needs your review (${leftToCheck(review)})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
 ${list(review, 'Nothing is waiting for review.', at, checks)}
-
+${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list(seen, '', at, checks)}\n` : ''}
 <h2>Only a person can check these</h2>
 <ul>${byPerson.map((t) => `<li>${escape(t)}</li>`).join('')}</ul>
 

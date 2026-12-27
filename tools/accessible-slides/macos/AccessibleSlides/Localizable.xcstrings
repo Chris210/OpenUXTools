@@ -116325,6 +116325,434 @@
           }
         }
       }
+    },
+    "Other items to check" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عناصر أخرى للفحص"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altres elements per revisar"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Další položky ke kontrole"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eitemau eraill i’w gwirio"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andre punkter at kontrollere"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weitere zu prüfende Punkte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Άλλα στοιχεία για έλεγχο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otros elementos que revisar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muut tarkistettavat kohdat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autres éléments à vérifier"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "פריטים נוספים לבדיקה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जाँचने के लिए अन्य आइटम"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ostale stavke za provjeru"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyéb ellenőrizendő elemek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Item lain untuk diperiksa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altri elementi da controllare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "その他の確認項目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "확인할 기타 항목"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Item lain untuk disemak"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andre punkter å kontrollere"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andere te controleren onderdelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inne elementy do sprawdzenia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outros itens para conferir"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Outros itens a verificar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alte elemente de verificat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Другие элементы для проверки"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ďalšie položky na kontrolu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drugi elementi za preverjanje"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andra punkter att kontrollera"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "รายการอื่นที่ต้องตรวจ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Denetlenecek diğer öğeler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Інші елементи для перевірки"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các mục khác cần kiểm tra"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "其他需检查的项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "其他需檢查的項目"
+          }
+        }
+      }
+    },
+    "Tick each one when you have looked at it. To change something, edit your saved copy." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ضع علامة على كل عنصر بعد مراجعته. لتغيير شيء ما، عدّل نسختك المحفوظة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca cada element quan l’hagis revisat. Per canviar alguna cosa, edita la còpia desada."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každou položku po prohlédnutí zaškrtněte. Chcete-li něco změnit, upravte uloženou kopii."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ticiwch bob un ar ôl i chi edrych arno. I newid rhywbeth, golygwch eich copi wedi’i gadw."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sæt hak ved hvert punkt, når du har set på det. Rediger din gemte kopi, hvis du vil ændre noget."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Haken Sie jeden Punkt ab, wenn Sie ihn angesehen haben. Um etwas zu ändern, bearbeiten Sie Ihre gesicherte Kopie."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επιλέξτε κάθε στοιχείο αφού το δείτε. Για να αλλάξετε κάτι, επεξεργαστείτε το αποθηκευμένο αντίγραφό σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marca cada elemento cuando lo hayas revisado. Para cambiar algo, edita la copia guardada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merkitse kukin kohta, kun olet katsonut sen. Jos haluat muuttaa jotain, muokkaa tallennettua kopiota."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cochez chaque élément après l’avoir vérifié. Pour modifier quelque chose, modifiez votre copie enregistrée."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יש לסמן כל פריט לאחר שבדקת אותו. כדי לשנות משהו, יש לערוך את העותק השמור."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर आइटम को देखने के बाद उस पर सही का निशान लगाएँ। कुछ बदलने के लिए, अपनी सहेजी गई कॉपी संपादित करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označite svaku stavku kada je pogledate. Da biste nešto promijenili, uredite spremljenu kopiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelölje be az egyes elemeket, miután megnézte őket. Ha módosítani szeretne valamit, szerkessze a mentett másolatot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Centang setiap item setelah Anda melihatnya. Untuk mengubah sesuatu, edit salinan yang disimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spunta ogni elemento dopo averlo controllato. Per cambiare qualcosa, modifica la copia salvata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "確認した項目にチェックを付けてください。変更するには、保存したコピーを編集してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "살펴본 항목에 체크하세요. 변경하려면 저장한 사본을 편집하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandakan setiap item selepas anda melihatnya. Untuk mengubah sesuatu, edit salinan yang disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kryss av hvert punkt når du har sett på det. Rediger den lagrede kopien hvis du vil endre noe."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vink elk onderdeel aan als je het hebt bekeken. Bewerk je bewaarde kopie om iets te wijzigen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaznacz każdy element po jego obejrzeniu. Aby coś zmienić, edytuj zapisaną kopię."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marque cada item depois de conferi-lo. Para mudar algo, edite a cópia salva."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Assinale cada item depois de o verificar. Para alterar algo, edite a cópia guardada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bifați fiecare element după ce l-ați verificat. Pentru a schimba ceva, editați copia salvată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отметьте каждый элемент, когда просмотрите его. Чтобы что-то изменить, отредактируйте сохранённую копию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každú položku po prezretí začiarknite. Ak chcete niečo zmeniť, upravte uloženú kópiu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Označite vsak element, ko si ga ogledate. Če želite kaj spremeniti, uredite shranjeno kopijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bocka av varje punkt när du har tittat på den. Redigera din sparade kopia om du vill ändra något."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำเครื่องหมายแต่ละรายการเมื่อคุณดูแล้ว หากต้องการเปลี่ยนแปลง ให้แก้ไขสำเนาที่บันทึกไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her öğeyi inceledikten sonra işaretleyin. Bir şeyi değiştirmek için kaydedilen kopyanızı düzenleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Позначте кожен елемент, коли переглянете його. Щоб щось змінити, відредагуйте збережену копію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đánh dấu từng mục sau khi bạn đã xem. Để thay đổi, hãy chỉnh sửa bản sao đã lưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看每一项后请勾选。如需更改，请编辑已存储的副本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看每一項後請勾選。如需更改，請編輯已儲存的副本。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
