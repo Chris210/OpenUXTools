@@ -33,7 +33,7 @@ Consider a plain background, which may be tinted to suit learner preferences. Re
 
 EverySlide offers configurable font, size, line-spacing and alignment options, as well as certain paragraph-to-list changes. It may flag content rather than change it when space or structure is uncertain. Export and review, including any names or acronyms affected by case changes.
 
-![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
+![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). It is on, and lists the slides it will change. The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
 
 *The font change in EverySlide names the guidance behind it and lets you choose the font.*
 

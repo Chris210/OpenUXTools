@@ -2,7 +2,7 @@
 
 Find pale or low-contrast text in PowerPoint, measure it, and fix it, including text over photographs.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Contrast compares the relative luminance of foreground and background colours. When applying WCAG 2.2 principles to slide documents, aim for at least 4.5:1 for normal text and 3:1 for large text (18 pt regular or 14 pt bold or equivalent). Meaningful graphical details generally need 3:1 against adjacent colours. These are contrast thresholds, not recommendations for type size in a lecture theatre.
 
@@ -23,7 +23,7 @@ Do not treat a visual simulation or hex pair as proof that every pixel on a comp
 
 EverySlide can adjust supported text and graphical colours when the app can confidently determine them. When it cannot measure the contrast of text, such as text over a picture, it leaves the text unchanged and lists it for you to check. Recheck the actual slide, and maintain labels and non-colour cues.
 
-![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
+![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. It is on, and will change slide 62. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
 
 *The text contrast fix in EverySlide says what it changes and what it leaves for you to check.*
 
