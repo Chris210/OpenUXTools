@@ -2,14 +2,14 @@
 // Step 4: make the copy, download it, and say what is left to check.
 
 import { announce } from '@openuxtools/common';
-import { app, go, onMac, preview, startAgain, step } from '../app.ts';
+import { app, go, onMac, preview, startAgain } from '../app.ts';
 import type { View } from '../app.ts';
 import { button, h, icon, notice, outsideLink, saveFile, working } from '../dom.ts';
 import { ask, EngineError, stop } from '../engine.ts';
 import type { IconName } from '../icons.ts';
 import { GITHUB, heading, macApp } from '../frame.ts';
 import { beforeAfter } from './before-after.ts';
-import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck } from '../model.ts';
+import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck, withoutAltText } from '../model.ts';
 
 const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -67,7 +67,7 @@ export function downloadView(): View {
 
   const make = button('primary', 'Fix and Download', () => void run(), 'download');
   const leave = button('quiet', 'Back', () => {
-    if (!making) return go(step('download', -1));
+    if (!making) return history.back(); // to Choose fixes after Skip to Download, or to the last check
     stop();
   });
   const label = [...make.childNodes];
@@ -83,9 +83,10 @@ export function downloadView(): View {
     leave.lastElementChild!.textContent = 'Cancel';
     announce('Making your copy.');
     try {
+      const noAltText = withoutAltText(deck);
       const names = { fileName: deck.name, outputName: outputName(deck.name), date: new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date()) };
       const answer = await ask(deck, 'fix', [runOptions(deck), names], ({ slide, total }) => { note.textContent = `Slide ${slide} of ${total}`; });
-      app.copy = { ...answer, name: names.outputName, reports: (['html', 'csv'] as const).filter((type) => app.reports[type]) };
+      app.copy = { ...answer, name: names.outputName, noAltText, reports: (['html', 'csv'] as const).filter((type) => app.reports[type]) };
       app.unsaved = false;
       saveDeck();
       if (make.isConnected) go('done');
@@ -161,7 +162,7 @@ function invitation(): HTMLElement | false {
 }
 
 export function doneView(): View {
-  const { counts, items, slideMap, name, reports, growth, addedNote } = app.copy!;
+  const { counts, items, slideMap, name, reports, growth, addedNote, noAltText } = app.copy!;
   const left = leftToCheck(items, slideMap);
   const title = needsChecking(items) ? 'Your copy still needs checking' : 'Your copy is ready';
   const total = (n: number, words: string) => h('li', { class: 'card total total--large' }, h('span', { class: 'h1' }, String(n)), h('span', { class: 'small strong muted' }, words));
@@ -175,6 +176,7 @@ export function doneView(): View {
         h('div', { class: 'saved__buttons' },
           button('quiet', 'Download Again', saveDeck, 'download'),
           reports.length > 0 && button('quiet', reports.length === 1 ? 'Download Report Again' : 'Download Reports Again', () => void saveReports(), 'download'))),
+      noAltText > 0 && notice('check', `Images with no alt text: ${noAltText}.`, 'People who use a screen reader will not know what they show. Choose Change Fixes, keep Alternative text on, then describe each image or mark it as decorative.'),
       h('ul', { class: 'totals' },
         total(counts.changesApplied, counts.changesApplied === 1 ? 'change made' : 'changes made'),
         total(counts.slidesChanged, counts.slidesChanged === 1 ? 'slide changed' : 'slides changed'),
@@ -186,9 +188,9 @@ export function doneView(): View {
         h('ul', { class: 'card lines' }, ...left.map((entry) => h('li', { class: 'line line--check' }, icon('eye', 'warning'),
           h('p', {}, h('span', { class: 'strong' }, entry.title), entry.detail && h('span', { class: 'small muted' }, entry.detail)),
           h('span', { class: 'small muted line__where' }, entry.where))))),
-      notice('check', 'Look at every slide before you share the copy.', 'Pictures of text were not checked. Automatic checks can’t prove that a presentation meets WCAG.'),
+      notice('check', 'Before you share the copy, look at every slide and check the file with a screen reader.', 'Pictures of text were not checked. Automatic checks can’t prove that a presentation meets WCAG.'),
       invitation() || (!onMac && h('p', { class: 'muted' }, 'EverySlide is free and open source. ', h('a', { href: GITHUB, target: '_blank', rel: 'noopener noreferrer' }, 'Follow the project on GitHub'), ' to hear about new versions.')),
     ].filter((n): n is HTMLElement => !!n),
-    actions: [button('quiet', 'Change Fixes', () => go('fixes')), button('primary', 'Fix Another Deck', () => void startAgain(app.unsaved), 'file')],
+    actions: [button('quiet', 'Change Fixes', () => go('fixes')), button('primary', 'Fix Another Presentation', () => void startAgain(app.unsaved), 'file')],
   };
 }

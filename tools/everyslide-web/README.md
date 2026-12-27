@@ -6,8 +6,8 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 
 ## What it does
 
-1. **Say who the deck is for, then open it.** The answer picks a [preset](../accessible-slides/README.md#presets), such as Dyslexia for university. The page opens .pptx files, and the original is never changed.
-2. **Choose fixes.** The page shows the fixes the deck needs. **Show all changes** lists the rest. Turn any of them on or off.
+1. **Say who the deck is for, then open it.** The answer picks a [preset](../accessible-slides/README.md#presets), such as Dyslexia. The page opens .pptx files, and the original is never changed.
+2. **Choose fixes.** The page shows the fixes the deck needs. **Show all changes** lists the rest. Turn any of them on or off, or change who the deck is for and where they will use it. **Skip to Download** goes straight to step 6.
 3. **Describe images** that have no alternative text, or mark them as decorative.
 4. **Add missing slide titles.**
 5. **Check the reading order**, and move items that are out of place.

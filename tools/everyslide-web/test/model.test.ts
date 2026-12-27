@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords } from '../src/model.ts';
+import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords, withoutAltText } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -38,6 +38,17 @@ test('the copy is not called ready while alt text is missing, or alt text or a t
   assert.equal(needsChecking([item('alt-text', 2, { status: 'flag', left: 2 })]), true);
   assert.equal(needsChecking([item('slide-titles', 2, { status: 'needs-review', left: 1 })]), true);
   assert.equal(needsChecking([item('alt-text', 2, { status: 'off' })]), true);
+});
+
+test('images count as having no alt text until they are described or decorative, and always when the check is off', () => {
+  const some = deck([]);
+  some.result.images = ['a', 'b', 'c', 'd'].map((key) => ({ key, needsAltText: key !== 'd' })) as AnalysisResult['images'];
+  some.altText = { a: { text: 'A chart', decorative: false, reviewed: true }, b: { text: ' ', decorative: false, reviewed: true } };
+  assert.equal(withoutAltText(some), 2);
+  some.altText.c = { text: '', decorative: true, reviewed: true };
+  assert.equal(withoutAltText(some), 1);
+  some.enabled['alt-text'] = false;
+  assert.equal(withoutAltText(some), 3);
 });
 
 test('file names', () => {

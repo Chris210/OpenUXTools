@@ -138,6 +138,12 @@ export function changeCounts(deck: Deck): { found: number; on: number } {
 export const imagesToDescribe = (deck: Deck) => (deck.enabled['alt-text'] ? deck.result.images.filter((i) => i.needsAltText) : []);
 export const titlesToCheck = (deck: Deck) => (deck.enabled['slide-titles'] ? deck.result.titles : []);
 
+/** How many images the copy will have with no alt text. All of them when the check is off, as nothing written is used then. */
+export const withoutAltText = (deck: Deck) => deck.result.images.filter(({ needsAltText, key }) => {
+  const answer = deck.enabled['alt-text'] ? deck.altText[key] : undefined;
+  return needsAltText && !answer?.decorative && !answer?.text.trim();
+}).length;
+
 /** Why a slide needs a title, from the engine's own words. */
 export function titleReason(deck: Deck, slide: number): string {
   const detail = deck.result.items.find((i) => i.id === `slide-titles:${slide}`)?.detail ?? '';

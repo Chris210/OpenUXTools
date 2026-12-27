@@ -14,6 +14,7 @@ export const macApp = (place: string) =>
 
 export const STAYS_HERE = 'Your slides stay in this browser. They are not uploaded.';
 const STEPS = ['Open', 'Choose fixes', 'Your checks', 'Download'];
+const CHECKS_STEP = 3;
 
 const HOME = 'https://everyslide.co.uk/';
 
@@ -49,10 +50,10 @@ function side(current: number): HTMLElement {
   const deck = app.deck;
   return h('aside', { class: 'side', 'aria-label': 'Your presentation' },
     h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...STEPS.map((name, index) => {
-      const state = index + 1 < current ? 'done' : index + 1 === current ? 'current' : 'todo';
+      const state = index + 1 < current ? (index + 1 === CHECKS_STEP && !app.checksSeen ? 'skipped' : 'done') : index + 1 === current ? 'current' : 'todo';
       return h('li', { class: `step step--${state}`, 'aria-current': state === 'current' && 'step' },
         h('span', { class: 'step__mark', 'aria-hidden': 'true' }, state === 'done' ? icon('check') : String(index + 1)),
-        h('span', { class: 'step__words' }, h('span', { class: 'strong' }, name), h('span', { class: 'small step__state' }, { done: 'Done', current: 'Current step', todo: 'To do' }[state])));
+        h('span', { class: 'step__words' }, h('span', { class: 'strong' }, name), h('span', { class: 'small step__state' }, { done: 'Done', skipped: 'Skipped', current: 'Current step', todo: 'To do' }[state])));
     })),
     h('div', { class: 'file' },
       icon('file'),
@@ -64,6 +65,7 @@ function side(current: number): HTMLElement {
 }
 
 export function draw(view: View): void {
+  if (view.step === CHECKS_STEP) app.checksSeen = true;
   const main = h('main', { id: 'main', class: view.step ? 'work' : 'page', tabindex: -1 }, h('div', { class: 'column handoff' }, ...view.content));
   document.querySelector('#app')!.replaceChildren(
     header(),

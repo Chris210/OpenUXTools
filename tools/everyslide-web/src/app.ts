@@ -22,7 +22,7 @@ export interface View {
   actions?: Node[];
 }
 
-export type Copy = Answer<'fix'> & { name: string; reports: ('html' | 'csv')[] };
+export type Copy = Answer<'fix'> & { name: string; reports: ('html' | 'csv')[]; noAltText: number };
 
 export const onMac = isMac(navigator);
 
@@ -36,6 +36,8 @@ export const app = {
   copy: null as Copy | null,
   /** True when there are choices that are not in a downloaded copy yet. */
   unsaved: false,
+  /** True once a screen of step 3 has been seen, so the steps never say that skipped checks are done. */
+  checksSeen: false,
   image: 0,
   reports: { html: true, csv: false },
 };
@@ -63,10 +65,10 @@ export async function openFile(file: File): Promise<void> {
   if (app.deck && app.unsaved && !(await confirmChoice(
     'Open a different presentation?',
     `Your choices for “${app.deck.name}” are not saved. Download your copy first if you want to keep them.`,
-    'Keep Working', 'Open New Deck'))) return;
+    'Keep Working', 'Open New Presentation'))) return;
   stop();
   forgetSlides();
-  Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: file.name });
+  Object.assign(app, { deck: null, copy: null, unsaved: false, checksSeen: false, image: 0, opening: file.name });
   app.help = helpForName(file.name);
   if (app.help) return go('help', 'replace');
   go('checking', 'replace');
@@ -102,7 +104,7 @@ export async function startAgain(ask = true): Promise<void> {
   lastDeck++;
   stop();
   forgetSlides();
-  Object.assign(app, { deck: null, copy: null, unsaved: false, image: 0, opening: '' });
+  Object.assign(app, { deck: null, copy: null, unsaved: false, checksSeen: false, image: 0, opening: '' });
   go('start', 'replace');
 }
 
