@@ -14364,13 +14364,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (!tree) return;
 		const id = maxShapeId(slide.doc) + 1;
 		const height = 685800;
-		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+		const xml = `<p:sp xmlns:p="${NS.p}" xmlns:a="${NS.a}"><p:nvSpPr><p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-${height * 2}"/><a:ext cx="${ctx.pkg.slideWidth}" cy="${height}"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
 		const fragment = slide.doc.importNode(parseFragment(xml), true);
 		const body = kid(fragment, NS.p, "txBody");
 		setBodyText(body, text, mainLanguage(ctx, slide));
 		const bodyPr = kid(body, NS.a, "bodyPr");
 		bodyPr.setAttribute("anchor", "b");
-		bodyPr.setAttribute("bIns", "228600");
 		bodyPr.setAttribute("wrap", "square");
 		for (const el of [...desc(body, NS.a, "rPr"), ...desc(body, NS.a, "endParaRPr")]) el.setAttribute("sz", String(800));
 		for (const run of desc(body, NS.a, "r")) if (!kid(run, NS.a, "rPr")) ensureRunProps(run).setAttribute("sz", String(800));
