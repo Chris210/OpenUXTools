@@ -4,12 +4,6 @@
 import AppKit
 import SwiftUI
 
-extension View {
-    /// Starts words outside a box on the same line as the words inside it
-    /// (Chris, 27 December 2026).
-    fileprivate func alignedWithBoxText() -> some View { padding(.leading, OUX.space4) }
-}
-
 struct AutomaticScreens: View {
     @Environment(AppModel.self) private var model
 
@@ -53,7 +47,6 @@ private struct AutomaticUploadView: View {
                 title: String(localized: "Make your presentation accessible"),
                 intro: String(localized: "Add a presentation. The app fixes a copy of it, and your original stays as it is.")
             )
-            .alignedWithBoxText()
             // Before the file, because Automatic starts as soon as it has one.
             Card {
                 AudienceControl(automatic: true)
@@ -136,7 +129,6 @@ private struct AutomaticWorkingView: View {
                 title: String(localized: "Making your presentation accessible"),
                 intro: automaticIntro
             )
-            .alignedWithBoxText()
             // Progress is shown once, as the list of stages: each says in
             // words whether it is done, in progress or waiting (the bar that
             // repeated it has gone).
@@ -228,7 +220,7 @@ private struct AutomaticReadyView: View {
     /// What to do before sharing the copy: one short line for each thing.
     private var checklist: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            GroupHeading(title: String(localized: "Before you share")).alignedWithBoxText()
+            GroupHeading(title: String(localized: "Before you share"))
             Card {
                 VStack(alignment: .leading, spacing: 0) {
                     if review.altTextIsOff {
@@ -251,14 +243,13 @@ private struct AutomaticReadyView: View {
                     }
                     .accessibilityIdentifier("checklist-screen-reader")
                 }
-                // With the line's own edge, the circles start where the other words do.
+                // With the line's own edge, the circles start where words in other boxes do.
                 .padding(OUX.space2)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             Text(note)
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
-                .alignedWithBoxText()
         }
         .onAppear(perform: noteWhatIsLeft)
         .onChange(of: review.total) { noteWhatIsLeft() }
@@ -271,7 +262,6 @@ private struct AutomaticReadyView: View {
                 title: model.copyHeading,
                 intro: result
             )
-            .alignedWithBoxText()
             ConvertedFromPDFNote()
             checklist
             if uncheckedCount > 0 {
@@ -282,7 +272,6 @@ private struct AutomaticReadyView: View {
                     .disabled(model.isBusy || model.isExporting)
                     // For the UI tests (PR 37), which press it on a deck with suggestions.
                     .accessibilityIdentifier("save-without-checking")
-                    .alignedWithBoxText()
             }
             ExportError()
             // Shorter than in Preview, so the warning and these stay in view together.
