@@ -94,6 +94,18 @@ struct ImportToExportUITests {
         // ⌘Z puts a switch back, and ⇧⌘Z changes it again.
         let fix = app.descendants(matching: .any)["fix-text-contrast"].firstMatch
         #expect(fix.waitForExistence(timeout: Self.workTimeout), "Choose fixes did not show the text contrast switch.")
+        // The list still moves while suggestions start, and the pinned buttons
+        // cover its end: wait until it is still, then scroll clear of them.
+        let next = app.buttons["step-next"].firstMatch
+        var place = CGRect.null
+        for _ in 0..<20 where place != fix.frame {
+            place = fix.frame
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        let found = fix.frame
+        if found.maxY > next.frame.minY - 20 {
+            app.scrollViews.containing(.any, identifier: "fix-text-contrast").firstMatch.scroll(byDeltaX: 0, deltaY: -200)
+        }
         /// Does something, then waits for the switch to show something else.
         func changesSwitch(_ act: () -> Void) -> Bool {
             let old = "\(fix.value ?? "")", deadline = Date().addingTimeInterval(10)
@@ -101,7 +113,8 @@ struct ImportToExportUITests {
             while "\(fix.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
             return "\(fix.value ?? "")" != old
         }
-        #expect(changesSwitch { fix.click() }, "The text contrast switch did not change.")
+        print("Switch found at \(found), now at \(fix.frame), buttons at \(next.frame)")
+        #expect(changesSwitch { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
         #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
         #expect(changesSwitch { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
         #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
