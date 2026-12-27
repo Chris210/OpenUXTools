@@ -59,7 +59,6 @@ struct PreviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.previewSlidesPinned) private var slidesPinned
     @State private var hasTrackpad = false
-    @State private var isChecking = false
 
     /// The same total as every other screen, with the slides it is on, as the
     /// lists show one slide at a time.
@@ -90,7 +89,7 @@ struct PreviewView: View {
             // their lines do not run the width of a wide window.
             VStack(alignment: .leading, spacing: OUX.space5) {
                 GrowthNote()
-                UncheckedNote { isChecking = true }
+                ShareChecklist(offersOutside: true)
                 ReadingOrderPanel()
                 ReviewPanel()
                 PlainEnglishPanel()
@@ -99,9 +98,6 @@ struct PreviewView: View {
             .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
 
             StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
-        }
-        .sheet(isPresented: $isChecking) {
-            ChecksSheet(images: model.review.images, titleSlides: model.review.titles.map(String.init), alt: model.altText, titles: model.titles)
         }
         .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
         .task {
@@ -507,46 +503,6 @@ struct GrowthNote: View {
     }
 }
 
-/// What is left to check in the whole deck, with a way to go through it one
-/// at a time. The list below shows the same things slide by slide.
-private struct UncheckedNote: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.ouxTextScale) private var scale
-    let check: () -> Void
-
-    var body: some View {
-        let review = model.review
-        // An image whose description is still being written is not missing one yet.
-        let writing = model.altTextProgress
-        let missing = writing == nil ? review.missingAltText : 0, suggested = review.suggestions
-        if missing + suggested > 0 || writing != nil {
-            TextWithControls(scale: scale, centred: true) {
-                HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-                    Image(systemName: "eye").foregroundStyle(OUX.warning).accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 0) {
-                        if let writing {
-                            Text("Descriptions written so far: \(writing.done) of \(writing.total). You can start checking.")
-                                .monospacedDigit()
-                        }
-                        if missing > 0 { Text("Images with no alt text: \(missing).") }
-                        if suggested > 0 { Text("Suggested alt text and titles not yet checked: \(suggested).") }
-                        if review.otherCount > 0 { Text("Other items to check: \(review.otherCount).") }
-                    }
-                    .ouxFont(.body, weight: .semibold)
-                }
-                Button(action: check) {
-                    Text(missing > 0 ? String(localized: "Add Alt Text…") : String(localized: "Check Suggestions…")).controlText()
-                }
-                .controlSize(.large)
-                .accessibilityIdentifier("check-one-by-one")
-            }
-            .padding(OUX.space4)
-            .background(OUX.warningTint, in: RoundedRectangle(cornerRadius: OUX.radiusMedium))
-            .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusMedium))
-        }
-    }
-}
-
 /// Alt text, titles and other changes that a person must check.
 private struct ReviewPanel: View {
     @Environment(AppModel.self) private var model
@@ -791,7 +747,7 @@ private struct ChangeRow: View {
     let item: Item
 
     private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
-    private var place: String { item.slide == 0 ? String(localized: "Whole deck") : String(localized: "Slide \(item.slide)") }
+    private var place: String { item.slide == 0 ? String(localized: "Whole presentation") : String(localized: "Slide \(item.slide)") }
     private var name: String { check?.displayTitle ?? item.checkId }
     private var isUndone: Bool { item.status == .excluded }
     private var canUndo: Bool { isUndone || item.status == .fixed || item.status == .needsReview }
@@ -938,8 +894,7 @@ struct ExportView: View {
                 VStack(alignment: .leading, spacing: OUX.space6) { options; summary }
             }
 
-            Callout(symbol: "exclamationmark.triangle", title: String(localized: "Before you share"),
-                    text: String(localized: "Automatic checks cannot prove that a presentation meets WCAG 2.2 \(model.settings.wcagLevel.rawValue). Check flagged items yourself, ideally with a screen reader, and confirm that charts make sense without colour."))
+            ShareChecklist(offersOutside: true)
 
             if model.isWaitingToExport {
                 TextWithControls(scale: scale, centred: true) {
@@ -973,6 +928,10 @@ struct ExportView: View {
                     }
                 }
                 .alignmentGuide(.cardTop) { $0[.top] }
+                if let note = model.automaticFormatNote {
+                    Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if !OfficeConverter.isAvailable {
                     WrapRow(spacing: OUX.space2) {
                         Text(LibreOfficeLink.text(String(localized: "PDF and ODP need LibreOffice, which is free."))).ouxFont(.small).foregroundStyle(OUX.textMuted)

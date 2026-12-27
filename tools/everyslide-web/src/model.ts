@@ -54,12 +54,7 @@ export interface Deck {
   readingOrder: Record<string, string[]>;
 }
 
-/**
- * Whether a preset makes a change. Anyone keeps each change as it starts
- * in Choose Fixes, because the person sees and confirms the list here. In
- * Automatic, nobody does, so it leaves out changes that need a decision.
- */
-const isOn = (preset: Preset, check: CheckDefinition) => (preset.id === 'recommended' ? check.defaultOn : preset.on[LEVEL].includes(check.id));
+const isOn = (preset: Preset, check: CheckDefinition) => preset.on[LEVEL].includes(check.id);
 const switches = (preset: Preset): Deck['enabled'] => Object.fromEntries(CHECKS.map((c) => [c.id, isOn(preset, c)]));
 
 export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult, preset = PRESETS[0]!): Deck {
@@ -173,7 +168,7 @@ export function leftToCheck(items: Item[], slideMap: number[]): LeftToCheck[] {
     const slides = group.filter((i) => i.slide > 0).map((i) => slideMap[i.slide - 1] ?? i.slide);
     return {
       title: CHECKS.find((c) => c.id === id)?.title ?? id,
-      where: slides.length ? slideWords(slides) : 'Whole deck',
+      where: slides.length ? slideWords(slides) : 'Whole presentation',
       detail: group.length === 1 ? group[0]!.detail : '',
     };
   });
@@ -262,7 +257,7 @@ export function helpForName(name: string): FileHelp | null {
       };
     default:
       return {
-        title: 'This file is not a PowerPoint deck',
+        title: 'This file is not a PowerPoint presentation',
         why: `“${name}” does not end in .pptx.`,
         stepsTitle: 'Choose a PowerPoint file',
         steps: ['Find your presentation. Its name ends in .pptx.', 'If you use another app, export a copy as PowerPoint.', 'Add the .pptx file here.'],
@@ -292,8 +287,8 @@ export function helpForError(code: string, message: string, name: string): FileH
     case 'not-loaded':
       return {
         title: 'This page needs to be reloaded',
-        why: 'EverySlide was updated while this page was open, or your connection dropped. Nothing is wrong with your deck.',
-        stepsTitle: 'Reload, then add your deck again',
+        why: 'EverySlide was updated while this page was open, or your connection dropped. Nothing is wrong with your presentation.',
+        stepsTitle: 'Reload, then add your presentation again',
         steps: ['Choose Reload This Page.', `Add “${name}” again.`, 'If this message comes back, check your internet connection.'],
         reload: true,
       };
@@ -302,18 +297,18 @@ export function helpForError(code: string, message: string, name: string): FileH
         title: 'This page can no longer read your file',
         why: `“${name}” was moved, renamed or saved again after you added it.`,
         stepsTitle: 'Add it again',
-        steps: ['Close the deck in PowerPoint if it is open there.', 'If it is in OneDrive, iCloud or another cloud folder, wait until it has downloaded.', 'Add the file here again.'],
+        steps: ['Close the presentation in PowerPoint if it is open there.', 'If it is in OneDrive, iCloud or another cloud folder, wait until it has downloaded.', 'Add the file here again.'],
       };
     case 'crashed':
       return {
-        title: 'This deck is too large for this browser',
+        title: 'This presentation is too large for this browser',
         why: 'It is over 4 GB, or the browser ran out of memory while working on it. Your file has not changed.',
         stepsTitle: 'Make it smaller, or use a computer',
         steps: ['Close other tabs, then try again. On a phone or tablet, try a computer.', 'If that does not work, use Compress Pictures in PowerPoint and save a copy.', 'Add the new copy here.'],
       };
     default:
       return {
-        title: 'Something went wrong with this deck',
+        title: 'Something went wrong with this presentation',
         why: `Your file has not changed. The problem was: ${message}`,
         stepsTitle: 'What to try next',
         steps: [`Open “${name}” in PowerPoint and save a new copy.`, 'Add the new copy here.', 'If it happens again, tell us with the Report a Problem link. Do not attach private slides.'],

@@ -97,22 +97,17 @@ private struct PaneHeight: ViewModifier {
     }
 }
 
-/// What Automatic mode does. The defaults are the app's own choices.
-/// Font, minimum size and background colour are the same settings as on
-/// Choose fixes, so the two places always agree.
+/// The choices made on Choose fixes, for people who only use Automatic. They
+/// are the same settings, so the two places always agree.
 private struct AutomaticSettingsPane: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
-    /// Read so that the switches follow the preset.
-    @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
-    /// Bumped on each change, so the switches redraw from UserDefaults.
-    @State private var version = 0
 
     var body: some View {
         @Bindable var model = model
         Form {
             // First, because it sets the switches at the end.
-            Section { AudienceControl(automatic: true) }
+            Section { AudienceControl() }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")
@@ -129,31 +124,23 @@ private struct AutomaticSettingsPane: View {
                 .menuTextSize()
                 Stepper("Minimum size: \(model.ownMinimumPointSize) pt", value: $model.ownMinimumPointSize, in: 18...40, step: 2)
                 BackgroundColourControl()
-                Text("Review Each Change uses the same font, size and background colour.")
-                    .noteStyle()
             }
             Section {
                 if let catalogue = model.catalogue {
                     ForEach(catalogue.checks) { check in
-                        Toggle(check.displayTitle, isOn: Binding(
-                            get: { _ = version; return AutomaticChoices.isOn(check, in: catalogue) },
-                            set: { AutomaticChoices.set(check, on: $0, in: catalogue); version += 1 }
-                        ))
+                        Toggle(check.displayTitle, isOn: model.binding(for: check.id))
                     }
                 }
             } header: {
-                Text("Changes Automatic makes")
+                Text("Changes to make")
             } footer: {
-                if presetID == Preset.recommended {
-                    Text("Changes that are off at first add a slide or change brand colours, so they wait for your choice.")
-                        .noteStyle()
-                }
+                Text("Review Each Change uses the same profile, changes, font, size and background colour.")
+                    .noteStyle()
             }
             Section {
                 Button {
-                    AutomaticChoices.restoreDefaults()
+                    model.choose(.builtIn(.both))
                     unchecked = "write"
-                    version += 1
                 } label: {
                     Text("Restore Automatic Defaults").controlText()
                 }
@@ -172,8 +159,9 @@ private struct SavingSettingsPane: View {
         @Bindable var model = model
         Form {
             Section {
-                Picker("Default format (Review Each Change only)", selection: $model.defaultExportFormat) {
-                    ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag($0) }
+                Picker("Default format", selection: $model.defaultExportFormat) {
+                    Text("Same as the original").menuText().tag(ExportFormat?.none)
+                    ForEach(ExportFormat.allCases) { Text($0.label).menuText().tag(ExportFormat?.some($0)) }
                 }
                 .menuTextSize()
                 Text(LibreOfficeLink.text(OfficeConverter.isAvailable
@@ -252,9 +240,10 @@ private struct GeneralSettingsPane: View {
             Section {
                 Button {
                     model.restoreDefaultSettings()
-                    model.defaultExportFormat = .pptx
+                    model.defaultExportFormat = nil
                     model.defaultReportFormats = []
-                    AutomaticChoices.restoreDefaults()
+                    model.choose(.builtIn(.both))
+                    UserDefaults.standard.removeObject(forKey: AutomaticChoices.uncheckedKey)
                     textScale = 1
                     useAppleIntelligence = false
                     suggestPlainEnglish = false
@@ -399,16 +388,16 @@ struct HelpTopic: Identifiable {
 
     @MainActor static var all: [HelpTopic] {
         [
-            HelpTopic(id: "what", title: String(localized: "What this app does"), text: String(localized: "EverySlide checks a PowerPoint deck against WCAG 2.2 and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
+            HelpTopic(id: "what", title: String(localized: "What this app does"), text: String(localized: "EverySlide checks a PowerPoint presentation against WCAG 2.2 and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
             HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes the changes chosen in Settings › Automatic and takes you straight to saving. Suggested alt text and titles are written into the copy unless you choose there to leave them as comments, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. The app remembers your choice.")),
             HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2. Alt text and titles suggested by the app may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
             HelpTopic(id: "formats", title: String(localized: "Keynote and OpenDocument"), text: String(localized: "EverySlide reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it.")),
             HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Soft background, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),
             HelpTopic(id: "bullets", title: String(localized: "Bullet points and reward symbols"), text: String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them.")),
-            HelpTopic(id: "pdf", title: String(localized: "PDF files"), text: String(localized: "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original slide deck whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs.")),
+            HelpTopic(id: "pdf", title: String(localized: "PDF files"), text: String(localized: "A PDF has lost the slide titles, reading order and structure that this app needs, so choose the original presentation whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs.")),
             HelpTopic(id: "shortcuts", title: String(localized: "Shortcuts, Siri, Spotlight and Finder"), text: String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. No one checks this copy before it is saved, so suggested alt text and slide titles are never written into it: each is left as a comment on its slide for you to check. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions.")),
             HelpTopic(id: "alt-text", title: String(localized: "Alt text suggestions"), text: String(localized: "On macOS 27 with Apple Intelligence turned on, the app asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))")),
-            HelpTopic(id: "pictures", title: String(localized: "Text and tables in pictures"), text: String(localized: "On macOS 26 and later, Apple’s Vision framework reads the title, text and tables in each picture, such as a screenshot, so alt text suggestions can name them. For a deck converted from a PDF, it also reads the title on each page and suggests it as the slide title. This runs on this Mac and nothing is uploaded. Check every suggestion.")),
+            HelpTopic(id: "pictures", title: String(localized: "Text and tables in pictures"), text: String(localized: "On macOS 26 and later, Apple’s Vision framework reads the title, text and tables in each picture, such as a screenshot, so alt text suggestions can name them. For a presentation converted from a PDF, it also reads the title on each page and suggests it as the slide title. This runs on this Mac and nothing is uploaded. Check every suggestion.")),
             HelpTopic(id: "saving-pdf", title: String(localized: "Saving as PDF or ODP"), text: String(localized: "PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))"), link: OfficeConverter.isAvailable ? nil : (title: String(localized: "Get LibreOffice"), url: OfficeConverter.downloadPage)),
             HelpTopic(id: "fonts", title: String(localized: "Accessible fonts"), text: String(localized: "Tools › Install Accessible Fonts makes the fonts offered on Choose fixes available to PowerPoint, Keynote and other apps on this Mac. Atkinson Hyperlegible Next comes with EverySlide and is copied to your own Fonts folder, so nothing is downloaded. Arial and Verdana come with macOS. Fonts are not saved inside your presentation: anyone who opens it without the font sees a substitute.")),
             HelpTopic(id: "templates", title: String(localized: "Slide templates"), text: String(localized: "Tools › Download Slide Templates opens your web browser and downloads a zip file with the templates, as .pptx and .odp files. They are designed to WCAG 2.2 AAA, but the words and pictures you add can bring in new barriers. Check your finished presentation with EverySlide.")),

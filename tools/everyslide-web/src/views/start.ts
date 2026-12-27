@@ -24,11 +24,11 @@ function chooseFile(label: string): HTMLElement {
 export function startView(): View {
   const feature = (title: string, text: string) => h('li', {}, h('h2', { class: 'h3' }, title), h('p', { class: 'muted' }, text));
   return {
-    title: 'Check a PowerPoint deck',
+    title: 'Check a PowerPoint presentation',
     content: [
       h('div', { class: 'hero' },
         h('h1', { class: 'display', tabindex: -1 }, 'Clarity on', h('br'), ' every slide.'),
-        h('p', { class: 'lead' }, 'Check a PowerPoint deck, fix common accessibility problems and download a new copy. Free, with no account.')),
+        h('p', { class: 'lead' }, 'Check a PowerPoint presentation, fix common accessibility problems and download a new copy. Free, with no account.')),
       // Before the file, because the deck is checked with this answer as soon as it is added.
       h('section', { class: 'card asks', 'aria-label': 'Who is this for?' }, audienceQuestion(app.preset, (preset) => { app.preset = preset; }).content),
       h('div', { class: 'drop' },
@@ -40,7 +40,7 @@ export function startView(): View {
         h('p', { class: 'small muted lock' }, icon('lock'), STAYS_HERE)),
       h('ul', { class: 'features' },
         feature(count(checksIn('wcag').length, 'accessibility check'), 'Contrast, titles, reading order, image descriptions and more, at WCAG 2.2 level AA.'),
-        feature(count(checksIn('neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Say who your deck is for, or choose each change yourself.'),
+        feature(count(checksIn('neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Say who your presentation is for, or choose each change yourself.'),
         feature('A new copy to download', 'Your original file stays as it was. Check the copy before you share it.')),
     ],
   };

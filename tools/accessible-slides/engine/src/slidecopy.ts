@@ -111,7 +111,7 @@ export class SlideCopier {
       const rel = presRels.find((r) => !r.external && r.id === el.getAttributeNS(NS.r, 'id'));
       return !!rel && deck.has(rel.target);
     });
-    if (number < 1 || number > ids.length) throw new Error(`This deck has no slide ${number}.`);
+    if (number < 1 || number > ids.length) throw new Error(`This presentation has no slide ${number}.`);
     // Quick Look can fall back to a serif face for implicit PowerPoint fonts.
     // Materialise fonts only in the disposable preview, never the exported deck.
     const selected = presRels.find(r => !r.external && r.id === ids[number - 1]!.getAttributeNS(NS.r, 'id'));

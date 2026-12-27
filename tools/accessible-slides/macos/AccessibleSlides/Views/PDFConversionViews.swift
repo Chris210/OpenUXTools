@@ -22,7 +22,7 @@ struct PDFConversionOffer: View {
                 // First and recommended: the original slide deck.
                 VStack(alignment: .leading, spacing: OUX.space2) {
                     Label {
-                        Text("Recommended: choose the original slide deck").ouxFont(.body, weight: .semibold)
+                        Text("Recommended: choose the original presentation").ouxFont(.body, weight: .semibold)
                     } icon: {
                         Image(systemName: "checkmark.circle").foregroundStyle(OUX.accentText)
                     }
@@ -86,7 +86,7 @@ struct ConvertedFromPDFNote: View {
         if model.convertedFromPDF {
             Callout(symbol: "exclamationmark.triangle",
                     title: String(localized: "Converted from a PDF"),
-                    text: String(localized: "This deck was made from a PDF, so its slide titles, reading order and structure were guessed. Text may be in separate boxes and the layout may have changed. Check every slide carefully before you share the copy. The report says so too."))
+                    text: String(localized: "This presentation was made from a PDF, so its slide titles, reading order and structure were guessed. Text may be in separate boxes and the layout may have changed. Check every slide carefully before you share the copy. The report says so too."))
         }
     }
 }

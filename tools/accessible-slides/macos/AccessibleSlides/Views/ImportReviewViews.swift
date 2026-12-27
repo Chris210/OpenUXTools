@@ -50,7 +50,7 @@ struct ImportView: View {
             PageHeading(
                 stepLabel: String(localized: "Step 1 of 4"),
                 title: String(localized: "Make your presentation accessible"),
-                intro: String(localized: "Add a slide deck. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
+                intro: String(localized: "Add a presentation. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
             Card {
                 AudienceControl()
@@ -59,37 +59,46 @@ struct ImportView: View {
             }
             DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
-            if !model.recents.isEmpty {
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    GroupHeading(title: String(localized: "Recent"))
-                    Card {
-                        ForEach(model.recents) { recent in
-                            Button {
-                                model.open(URL(fileURLWithPath: recent.path))
-                            } label: {
-                                HStack {
-                                    Image(systemName: "doc.richtext").accessibilityHidden(true)
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        Text(recent.name).ouxFont(.body, weight: .semibold)
-                                        Text(recent.note).ouxFont(.small).foregroundStyle(OUX.textMuted)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.forward").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
+            RecentFiles()
+        }
+    }
+}
+
+/// The last files opened, on the start page of both modes.
+struct RecentFiles: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if !model.recents.isEmpty {
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                GroupHeading(title: String(localized: "Recent"))
+                Card {
+                    ForEach(model.recents) { recent in
+                        Button {
+                            model.open(URL(fileURLWithPath: recent.path))
+                        } label: {
+                            HStack {
+                                Image(systemName: "doc.richtext").accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text(recent.name).ouxFont(.body, weight: .semibold)
+                                    Text(recent.note).ouxFont(.small).foregroundStyle(OUX.textMuted)
                                 }
-                                .padding(.horizontal, OUX.space4)
-                                .frame(minHeight: 56)
-                                .contentShape(Rectangle())
+                                Spacer()
+                                Image(systemName: "chevron.forward").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
                             }
-                            .buttonStyle(HoverRowStyle())
-                            // Secondary actions on Control-click, as in Finder.
-                            .contextMenu {
-                                Button("Open") { model.open(URL(fileURLWithPath: recent.path)) }
-                                Button("Show in Finder") {
-                                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
-                                }
-                            }
-                            if recent != model.recents.last { CardDivider() }
+                            .padding(.horizontal, OUX.space4)
+                            .frame(minHeight: 56)
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(HoverRowStyle())
+                        // Secondary actions on Control-click, as in Finder.
+                        .contextMenu {
+                            Button("Open") { model.open(URL(fileURLWithPath: recent.path)) }
+                            Button("Show in Finder") {
+                                NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
+                            }
+                        }
+                        if recent != model.recents.last { CardDivider() }
                     }
                 }
             }
@@ -129,7 +138,7 @@ struct IssueSummaryView: View {
             WrapRow {
                 Text(findings.isEmpty
                      ? String(localized: "No issues found by automatic checks. A manual review is still recommended.")
-                     : String(localized: "Fixes this deck needs: \(findings.count). Checks that found nothing: \(catalogue.checks.count - findings.count)."))
+                     : String(localized: "Fixes this presentation needs: \(findings.count). Checks that found nothing: \(catalogue.checks.count - findings.count)."))
                     .ouxFont(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 Button { showingDetails = true } label: { Text("View Full Issues Summary").controlText() }
@@ -195,7 +204,7 @@ private struct ReviewView: View {
                     ExpandingSearchField(text: $query, prompt: String(localized: "Find an issue"))
                 }
                 if groups.isEmpty {
-                    Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the deck is fully accessible, so still check it with a screen reader."))
+                    Callout(symbol: "checkmark.circle", title: String(localized: "No issues found"), text: String(localized: "Automatic checks found nothing to change. They cannot prove the presentation is fully accessible, so still check it with a screen reader."))
                 } else if filtered.isEmpty && !query.isEmpty {
                     Text("No issues match “\(query)”.").ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }
@@ -229,7 +238,7 @@ private struct ReviewView: View {
             return String(localized: "No issues found on any of the \(total) slides. Nothing has been changed.")
         }
         if count(.fail) > 0 {
-            return String(localized: "This deck is not yet fully accessible. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
+            return String(localized: "This presentation is not yet fully accessible. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
         }
         return String(localized: "No automatic check fails, but some items need checking. Slides with issues: \(slides) of \(total). Nothing has been changed yet.")
     }

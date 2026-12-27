@@ -9,24 +9,15 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The question, the follow-up for the needs that have one, and what the
-/// answer does. Both modes and Shortcuts share the answer. Review Each Change
-/// also offers the person's own profiles, and shows Custom once a switch or a
-/// limit is changed by hand.
+/// answer does. Both modes and Shortcuts share the answer. It shows Custom once
+/// a switch or a limit is changed by hand.
 struct AudienceControl: View {
     @Environment(AppModel.self) private var model
-    /// Automatic keeps its own changes to the switches (Settings › Automatic).
-    var automatic = false
-    @AppStorage(AutomaticChoices.presetKey) private var presetID = Preset.recommended
     /// Remembered across needs that have no follow-up, such as Low vision.
     @State private var audience = ""
-    /// Bumped when a switch changes in Settings, which may be another window.
-    @State private var version = 0
 
     private var presets: [Preset] { model.catalogue?.presets ?? [] }
-    private var answer: ProfileChoice { automatic ? ProfileChoice(presetID: presetID) : model.profileChoice }
-    private var preset: Preset? {
-        presets.first { $0.id == answer.presetID } ?? (automatic ? presets.first : nil)
-    }
+    private var preset: Preset? { presets.first { $0.id == model.profileChoice.presetID } }
 
     var body: some View {
         // An empty line's height, so the questions stand apart from the details.
@@ -35,26 +26,20 @@ struct AudienceControl: View {
                 who
                 if let preset, !preset.audience.isEmpty { place(preset) }
             }
-            if let preset { PresetNotes(preset: preset, changed: automatic ? changed : 0) }
+            if let preset { PresetNotes(preset: preset) }
         }
         .ouxFont(.body)
         // Whatever ends the preset, such as changing a switch by hand.
         .onChange(of: preset?.audience, initial: true) { _, now in
             if let now, !now.isEmpty { audience = now }
         }
-        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in version += 1 }
-    }
-
-    private var changed: Int {
-        _ = version
-        return model.catalogue.map(AutomaticChoices.changedCount) ?? 0
     }
 
     /// One line for each need, so the place in use is kept when the need
     /// changes, and is not part of the choice shown.
     private var choice: Binding<ProfileChoice> {
         Binding(get: {
-            guard let need = preset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return answer }
+            guard let need = preset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
             return ProfileChoice(presetID: first.id)
         }, set: { new in
             guard let need = presets.first(where: { $0.id == new.presetID })?.need,
@@ -69,19 +54,17 @@ struct AudienceControl: View {
                 ForEach(presets.filter(\.first)) { preset in
                     Text(verbatim: preset.need.fromCatalogue).menuText().tag(ProfileChoice(presetID: preset.id))
                 }
-                if !automatic {
-                    Text("Neurodivergent only").menuText().tag(ProfileChoice.builtIn(.neurodivergentOnly))
-                    if !model.savedProfiles.isEmpty {
-                        Section("My profiles") {
-                            ForEach(model.savedProfiles) { profile in
-                                Text(profile.name).menuText().tag(ProfileChoice.saved(profile.id))
-                            }
+                Text("Neurodivergent only").menuText().tag(ProfileChoice.builtIn(.neurodivergentOnly))
+                if !model.savedProfiles.isEmpty {
+                    Section("My profiles") {
+                        ForEach(model.savedProfiles) { profile in
+                            Text(profile.name).menuText().tag(ProfileChoice.saved(profile.id))
                         }
                     }
-                    if model.hasCustomProfile || model.profileChoice == .custom {
-                        Divider()
-                        Text("Custom").menuText().tag(ProfileChoice.custom)
-                    }
+                }
+                if model.hasCustomProfile || model.profileChoice == .custom {
+                    Divider()
+                    Text("Custom").menuText().tag(ProfileChoice.custom)
                 }
             }
         }

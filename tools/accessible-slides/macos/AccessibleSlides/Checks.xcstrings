@@ -431,217 +431,217 @@
         }
       }
     },
-    "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode." : {
+    "Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يضيف في البداية شريحة “In this presentation” تسرد الأقسام، ليعرف الناس ما سيأتي. لا يُستخدم في الوضع التلقائي."
+            "value" : "يضيف في البداية شريحة “In this presentation” تسرد الأقسام، ليعرف الناس ما سيأتي."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Afegeix al principi una diapositiva “In this presentation” que llista les seccions, perquè se sàpiga què ve. No es fa servir en el mode Automàtic."
+            "value" : "Afegeix al principi una diapositiva “In this presentation” que llista les seccions, perquè se sàpiga què ve."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přidá na začátek snímek “In this presentation” se seznamem částí, aby lidé věděli, co přijde. V režimu Automatický se nepoužívá."
+            "value" : "Přidá na začátek snímek “In this presentation” se seznamem částí, aby lidé věděli, co přijde."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn ychwanegu sleid “In this presentation” ar y dechrau sy’n rhestru’r adrannau, fel bod pobl yn gwybod beth sy’n dod. Heb ei ddefnyddio yn y modd Awtomatig."
+            "value" : "Yn ychwanegu sleid “In this presentation” ar y dechrau sy’n rhestru’r adrannau, fel bod pobl yn gwybod beth sy’n dod."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tilføjer et dias “In this presentation” i starten med en liste over afsnittene, så man ved, hvad der kommer. Bruges ikke i Automatisk tilstand."
+            "value" : "Tilføjer et dias “In this presentation” i starten med en liste over afsnittene, så man ved, hvad der kommer."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fügt am Anfang eine Folie “In this presentation” hinzu, die die Abschnitte auflistet, damit klar ist, was kommt. Wird im Modus „Automatisch“ nicht verwendet."
+            "value" : "Fügt am Anfang eine Folie “In this presentation” hinzu, die die Abschnitte auflistet, damit klar ist, was kommt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Προσθέτει στην αρχή μια διαφάνεια “In this presentation” με τις ενότητες, ώστε να ξέρουν όλοι τι ακολουθεί. Δεν χρησιμοποιείται στην Αυτόματη λειτουργία."
+            "value" : "Προσθέτει στην αρχή μια διαφάνεια “In this presentation” με τις ενότητες, ώστε να ξέρουν όλοι τι ακολουθεί."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade al principio una diapositiva “In this presentation” que enumera las secciones, para que se sepa qué viene. No se usa en el modo Automático."
+            "value" : "Añade al principio una diapositiva “In this presentation” que enumera las secciones, para que se sepa qué viene."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lisää alkuun dian “In this presentation”, jossa luetellaan osiot, jotta tiedetään, mitä on tulossa. Ei käytössä Automaattinen-tilassa."
+            "value" : "Lisää alkuun dian “In this presentation”, jossa luetellaan osiot, jotta tiedetään, mitä on tulossa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoute au début une diapositive “In this presentation” qui liste les sections, pour que l’on sache ce qui vient. Non utilisé en mode Automatique."
+            "value" : "Ajoute au début une diapositive “In this presentation” qui liste les sections, pour que l’on sache ce qui vient."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מוסיף בהתחלה שקופית “In this presentation” עם רשימת החלקים, כדי שיהיה ברור מה צפוי. לא בשימוש במצב אוטומטי."
+            "value" : "מוסיף בהתחלה שקופית “In this presentation” עם רשימת החלקים, כדי שיהיה ברור מה צפוי."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "शुरू में “In this presentation” स्लाइड जोड़ता है जिसमें भागों की सूची होती है, ताकि लोगों को पता हो कि आगे क्या है। ऑटोमैटिक मोड में इस्तेमाल नहीं होता।"
+            "value" : "शुरू में “In this presentation” स्लाइड जोड़ता है जिसमें भागों की सूची होती है, ताकि लोगों को पता हो कि आगे क्या है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na početak dodaje slajd “In this presentation” s popisom dijelova, kako bi ljudi znali što slijedi. Ne koristi se u načinu Automatski."
+            "value" : "Na početak dodaje slajd “In this presentation” s popisom dijelova, kako bi ljudi znali što slijedi."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az elejére egy “In this presentation” diát ad a szakaszok listájával, hogy tudni lehessen, mi következik. Az Automatikus módban nem használatos."
+            "value" : "Az elejére egy “In this presentation” diát ad a szakaszok listájával, hogy tudni lehessen, mi következik."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menambahkan slide “In this presentation” di awal yang mencantumkan bagian-bagiannya, agar orang tahu apa yang akan datang. Tidak dipakai dalam mode Otomatis."
+            "value" : "Menambahkan slide “In this presentation” di awal yang mencantumkan bagian-bagiannya, agar orang tahu apa yang akan datang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiunge all’inizio una slide “In this presentation” che elenca le sezioni, così si sa cosa aspettarsi. Non usato in modalità Automatica."
+            "value" : "Aggiunge all’inizio una slide “In this presentation” che elenca le sezioni, così si sa cosa aspettarsi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "これからの内容がわかるように、各セクションを並べた “In this presentation” スライドを先頭に追加します。自動モードでは使いません。"
+            "value" : "これからの内容がわかるように、各セクションを並べた “In this presentation” スライドを先頭に追加します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "앞으로 나올 내용을 알 수 있도록 구역을 나열한 “In this presentation” 슬라이드를 맨 앞에 추가합니다. 자동 모드에서는 사용하지 않습니다."
+            "value" : "앞으로 나올 내용을 알 수 있도록 구역을 나열한 “In this presentation” 슬라이드를 맨 앞에 추가합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menambah slaid “In this presentation” pada permulaan yang menyenaraikan bahagian, supaya orang tahu apa yang akan datang. Tidak digunakan dalam mod Automatik."
+            "value" : "Menambah slaid “In this presentation” pada permulaan yang menyenaraikan bahagian, supaya orang tahu apa yang akan datang."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Legger til et lysbilde “In this presentation” i starten som lister opp delene, så man vet hva som kommer. Brukes ikke i Automatisk modus."
+            "value" : "Legger til et lysbilde “In this presentation” i starten som lister opp delene, så man vet hva som kommer."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voegt aan het begin een dia “In this presentation” toe met de onderdelen, zodat mensen weten wat er komt. Niet gebruikt in de modus Automatisch."
+            "value" : "Voegt aan het begin een dia “In this presentation” toe met de onderdelen, zodat mensen weten wat er komt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dodaje na początku slajd “In this presentation” z listą części, aby było wiadomo, co nastąpi. Nieużywane w trybie Automatyczny."
+            "value" : "Dodaje na początku slajd “In this presentation” z listą części, aby było wiadomo, co nastąpi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adiciona no início um slide “In this presentation” que lista as seções, para que as pessoas saibam o que vem. Não é usado no modo Automático."
+            "value" : "Adiciona no início um slide “In this presentation” que lista as seções, para que as pessoas saibam o que vem."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adiciona no início um diapositivo “In this presentation” que lista as secções, para que as pessoas saibam o que se segue. Não é usado no modo Automático."
+            "value" : "Adiciona no início um diapositivo “In this presentation” que lista as secções, para que as pessoas saibam o que se segue."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adaugă la început un diapozitiv “In this presentation” care listează secțiunile, ca oamenii să știe ce urmează. Nu se folosește în modul Automat."
+            "value" : "Adaugă la început un diapozitiv “In this presentation” care listează secțiunile, ca oamenii să știe ce urmează."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Добавляет в начало слайд “In this presentation” со списком разделов, чтобы было понятно, что будет дальше. Не используется в режиме «Автоматический»."
+            "value" : "Добавляет в начало слайд “In this presentation” со списком разделов, чтобы было понятно, что будет дальше."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pridá na začiatok snímku “In this presentation” so zoznamom častí, aby ľudia vedeli, čo príde. V režime Automatický sa nepoužíva."
+            "value" : "Pridá na začiatok snímku “In this presentation” so zoznamom častí, aby ľudia vedeli, čo príde."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na začetek doda diapozitiv “In this presentation” s seznamom razdelkov, da ljudje vedo, kaj sledi. V načinu Samodejno se ne uporablja."
+            "value" : "Na začetek doda diapozitiv “In this presentation” s seznamom razdelkov, da ljudje vedo, kaj sledi."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lägger till en bild “In this presentation” i början som listar avsnitten, så att man vet vad som kommer. Används inte i läget Automatiskt."
+            "value" : "Lägger till en bild “In this presentation” i början som listar avsnitten, så att man vet vad som kommer."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เพิ่มสไลด์ “In this presentation” ที่ตอนต้นซึ่งแสดงรายการส่วนต่างๆ เพื่อให้ผู้ชมรู้ว่าจะมีอะไรบ้าง ไม่ใช้ในโหมดอัตโนมัติ"
+            "value" : "เพิ่มสไลด์ “In this presentation” ที่ตอนต้นซึ่งแสดงรายการส่วนต่างๆ เพื่อให้ผู้ชมรู้ว่าจะมีอะไรบ้าง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neyin geleceği bilinsin diye başa, bölümleri listeleyen bir “In this presentation” slaytı ekler. Otomatik modda kullanılmaz."
+            "value" : "Neyin geleceği bilinsin diye başa, bölümleri listeleyen bir “In this presentation” slaytı ekler."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Додає на початок слайд “In this presentation” зі списком розділів, щоб було зрозуміло, що буде далі. Не використовується в режимі «Автоматичний»."
+            "value" : "Додає на початок слайд “In this presentation” зі списком розділів, щоб було зрозуміло, що буде далі."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thêm vào đầu một trang chiếu “In this presentation” liệt kê các phần, để mọi người biết điều gì sắp tới. Không dùng trong chế độ Tự động."
+            "value" : "Thêm vào đầu một trang chiếu “In this presentation” liệt kê các phần, để mọi người biết điều gì sắp tới."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在开头添加一张列出各部分的“In this presentation”幻灯片，让大家知道接下来的内容。自动模式下不使用。"
+            "value" : "在开头添加一张列出各部分的“In this presentation”幻灯片，让大家知道接下来的内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在開頭加入一張列出各段落的「In this presentation」投影片，讓大家知道接下來的內容。自動模式不使用。"
+            "value" : "在開頭加入一張列出各段落的「In this presentation」投影片，讓大家知道接下來的內容。"
           }
         }
       }
@@ -5591,217 +5591,217 @@
         }
       }
     },
-    "Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards. Not used in Automatic mode." : {
+    "Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يعثر على المساحات الكبيرة ذات الألوان الساطعة جدًا والمشبعة ويخفّفها مع الحفاظ على درجة اللون. يُتحقق من تباين النص مجددًا بعد ذلك. لا يُستخدم في الوضع التلقائي."
+            "value" : "يعثر على المساحات الكبيرة ذات الألوان الساطعة جدًا والمشبعة ويخفّفها مع الحفاظ على درجة اللون. يُتحقق من تباين النص مجددًا بعد ذلك."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Troba zones grans de color molt viu i saturat i les suavitza, mantenint el mateix to. Després es torna a comprovar el contrast del text. No es fa servir en el mode Automàtic."
+            "value" : "Troba zones grans de color molt viu i saturat i les suavitza, mantenint el mateix to. Després es torna a comprovar el contrast del text."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Najde velké plochy velmi jasných, sytých barev a zjemní je při zachování odstínu. Kontrast textu se pak znovu zkontroluje. V režimu Automatický se nepoužívá."
+            "value" : "Najde velké plochy velmi jasných, sytých barev a zjemní je při zachování odstínu. Kontrast textu se pak znovu zkontroluje."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn dod o hyd i ardaloedd mawr o liw llachar, dirlawn iawn ac yn eu meddalu, gan gadw’r un arlliw. Mae cyferbyniad testun yn cael ei wirio eto wedyn. Heb ei ddefnyddio yn y modd Awtomatig."
+            "value" : "Yn dod o hyd i ardaloedd mawr o liw llachar, dirlawn iawn ac yn eu meddalu, gan gadw’r un arlliw. Mae cyferbyniad testun yn cael ei wirio eto wedyn."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finder store flader med meget klare, mættede farver og dæmper dem med samme farvetone. Tekstkontrasten tjekkes igen bagefter. Bruges ikke i Automatisk tilstand."
+            "value" : "Finder store flader med meget klare, mættede farver og dæmper dem med samme farvetone. Tekstkontrasten tjekkes igen bagefter."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Findet große Flächen in sehr leuchtenden, gesättigten Farben und mildert sie, ohne den Farbton zu ändern. Der Textkontrast wird danach erneut geprüft. Wird im Modus „Automatisch“ nicht verwendet."
+            "value" : "Findet große Flächen in sehr leuchtenden, gesättigten Farben und mildert sie, ohne den Farbton zu ändern. Der Textkontrast wird danach erneut geprüft."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Βρίσκει μεγάλες περιοχές με πολύ έντονα, κορεσμένα χρώματα και τις απαλύνει, κρατώντας την ίδια απόχρωση. Η αντίθεση κειμένου ελέγχεται ξανά μετά. Δεν χρησιμοποιείται στην Αυτόματη λειτουργία."
+            "value" : "Βρίσκει μεγάλες περιοχές με πολύ έντονα, κορεσμένα χρώματα και τις απαλύνει, κρατώντας την ίδια απόχρωση. Η αντίθεση κειμένου ελέγχεται ξανά μετά."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Busca zonas grandes de color muy vivo y saturado y las suaviza, manteniendo el mismo tono. Después se vuelve a comprobar el contraste del texto. No se usa en el modo Automático."
+            "value" : "Busca zonas grandes de color muy vivo y saturado y las suaviza, manteniendo el mismo tono. Después se vuelve a comprobar el contraste del texto."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Etsii suuret, hyvin kirkkaat ja kylläiset väripinnat ja pehmentää niitä säilyttäen värisävyn. Tekstin kontrasti tarkistetaan tämän jälkeen uudelleen. Ei käytössä Automaattinen-tilassa."
+            "value" : "Etsii suuret, hyvin kirkkaat ja kylläiset väripinnat ja pehmentää niitä säilyttäen värisävyn. Tekstin kontrasti tarkistetaan tämän jälkeen uudelleen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Repère les grandes zones de couleur très vive et saturée et les adoucit, en gardant la même teinte. Le contraste du texte est revérifié ensuite. Non utilisé en mode Automatique."
+            "value" : "Repère les grandes zones de couleur très vive et saturée et les adoucit, en gardant la même teinte. Le contraste du texte est revérifié ensuite."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מאתר שטחים גדולים של צבע בהיר מאוד ורווי ומרכך אותם, באותו גוון. ניגודיות הטקסט נבדקת שוב אחר כך. לא בשימוש במצב אוטומטי."
+            "value" : "מאתר שטחים גדולים של צבע בהיר מאוד ורווי ומרכך אותם, באותו גוון. ניגודיות הטקסט נבדקת שוב אחר כך."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बहुत चटकीले, गहरे रंग वाले बड़े हिस्से ढूँढता है और उसी रंगत में उन्हें हल्का करता है। इसके बाद टेक्स्ट कंट्रास्ट फिर जाँचा जाता है। ऑटोमैटिक मोड में इस्तेमाल नहीं होता।"
+            "value" : "बहुत चटकीले, गहरे रंग वाले बड़े हिस्से ढूँढता है और उसी रंगत में उन्हें हल्का करता है। इसके बाद टेक्स्ट कंट्रास्ट फिर जाँचा जाता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pronalazi velike površine vrlo jarkih, zasićenih boja i ublažava ih zadržavajući istu nijansu. Kontrast teksta zatim se ponovno provjerava. Ne koristi se u načinu Automatski."
+            "value" : "Pronalazi velike površine vrlo jarkih, zasićenih boja i ublažava ih zadržavajući istu nijansu. Kontrast teksta zatim se ponovno provjerava."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Megkeresi a nagyon élénk, telített színű nagy felületeket, és az árnyalat megtartásával tompítja őket. Utána újra ellenőrzi a szövegkontrasztot. Az Automatikus módban nem használatos."
+            "value" : "Megkeresi a nagyon élénk, telített színű nagy felületeket, és az árnyalat megtartásával tompítja őket. Utána újra ellenőrzi a szövegkontrasztot."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menemukan area luas berwarna sangat cerah dan jenuh lalu melembutkannya dengan rona yang sama. Kontras teks diperiksa lagi setelahnya. Tidak dipakai dalam mode Otomatis."
+            "value" : "Menemukan area luas berwarna sangat cerah dan jenuh lalu melembutkannya dengan rona yang sama. Kontras teks diperiksa lagi setelahnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trova ampie zone di colore molto acceso e saturo e le attenua, mantenendo la stessa tonalità. Il contrasto del testo viene poi ricontrollato. Non usato in modalità Automatica."
+            "value" : "Trova ampie zone di colore molto acceso e saturo e le attenua, mantenendo la stessa tonalità. Il contrasto del testo viene poi ricontrollato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "とても鮮やかで彩度の高い広い面を見つけ、色相を変えずにやわらげます。その後、テキストのコントラストをもう一度確認します。自動モードでは使いません。"
+            "value" : "とても鮮やかで彩度の高い広い面を見つけ、色相を変えずにやわらげます。その後、テキストのコントラストをもう一度確認します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "매우 밝고 채도가 높은 넓은 영역을 찾아 같은 색조로 부드럽게 합니다. 그런 다음 텍스트 대비를 다시 확인합니다. 자동 모드에서는 사용하지 않습니다."
+            "value" : "매우 밝고 채도가 높은 넓은 영역을 찾아 같은 색조로 부드럽게 합니다. 그런 다음 텍스트 대비를 다시 확인합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mencari kawasan besar berwarna sangat terang dan tepu lalu melembutkannya dengan rona yang sama. Kontras teks disemak semula selepas itu. Tidak digunakan dalam mod Automatik."
+            "value" : "Mencari kawasan besar berwarna sangat terang dan tepu lalu melembutkannya dengan rona yang sama. Kontras teks disemak semula selepas itu."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finner store flater med svært sterke, mettede farger og demper dem med samme fargetone. Tekstkontrasten sjekkes på nytt etterpå. Brukes ikke i Automatisk modus."
+            "value" : "Finner store flater med svært sterke, mettede farger og demper dem med samme fargetone. Tekstkontrasten sjekkes på nytt etterpå."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vindt grote vlakken in zeer felle, verzadigde kleuren en verzacht ze, met dezelfde tint. Daarna wordt het tekstcontrast opnieuw gecontroleerd. Niet gebruikt in de modus Automatisch."
+            "value" : "Vindt grote vlakken in zeer felle, verzadigde kleuren en verzacht ze, met dezelfde tint. Daarna wordt het tekstcontrast opnieuw gecontroleerd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Znajduje duże obszary bardzo jaskrawych, nasyconych kolorów i łagodzi je, zachowując ten sam odcień. Kontrast tekstu jest potem ponownie sprawdzany. Nieużywane w trybie Automatyczny."
+            "value" : "Znajduje duże obszary bardzo jaskrawych, nasyconych kolorów i łagodzi je, zachowując ten sam odcień. Kontrast tekstu jest potem ponownie sprawdzany."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encontra áreas grandes de cor muito viva e saturada e as suaviza, mantendo o mesmo matiz. Depois, o contraste do texto é verificado de novo. Não é usado no modo Automático."
+            "value" : "Encontra áreas grandes de cor muito viva e saturada e as suaviza, mantendo o mesmo matiz. Depois, o contraste do texto é verificado de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encontra grandes áreas de cor muito viva e saturada e suaviza-as, mantendo o mesmo tom. Depois, o contraste do texto é verificado de novo. Não é usado no modo Automático."
+            "value" : "Encontra grandes áreas de cor muito viva e saturada e suaviza-as, mantendo o mesmo tom. Depois, o contraste do texto é verificado de novo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Găsește suprafețe mari de culoare foarte vie și saturată și le atenuează, păstrând aceeași nuanță. Contrastul textului este verificat din nou după aceea. Nu se folosește în modul Automat."
+            "value" : "Găsește suprafețe mari de culoare foarte vie și saturată și le atenuează, păstrând aceeași nuanță. Contrastul textului este verificat din nou după aceea."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Находит большие области очень ярких, насыщенных цветов и смягчает их, сохраняя оттенок. Затем контраст текста проверяется снова. Не используется в режиме «Автоматический»."
+            "value" : "Находит большие области очень ярких, насыщенных цветов и смягчает их, сохраняя оттенок. Затем контраст текста проверяется снова."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nájde veľké plochy veľmi jasných, sýtych farieb a zjemní ich pri zachovaní odtieňa. Kontrast textu sa potom znova skontroluje. V režime Automatický sa nepoužíva."
+            "value" : "Nájde veľké plochy veľmi jasných, sýtych farieb a zjemní ich pri zachovaní odtieňa. Kontrast textu sa potom znova skontroluje."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Najde velike površine zelo živih, nasičenih barv in jih omili ob istem odtenku. Kontrast besedila se nato znova preveri. V načinu Samodejno se ne uporablja."
+            "value" : "Najde velike površine zelo živih, nasičenih barv in jih omili ob istem odtenku. Kontrast besedila se nato znova preveri."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hittar stora ytor med mycket starka, mättade färger och dämpar dem med samma nyans. Textkontrasten kontrolleras igen efteråt. Används inte i läget Automatiskt."
+            "value" : "Hittar stora ytor med mycket starka, mättade färger och dämpar dem med samma nyans. Textkontrasten kontrolleras igen efteråt."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ค้นหาพื้นที่ขนาดใหญ่ที่มีสีสดจัดและทำให้นุ่มลงโดยคงโทนสีเดิม จากนั้นจะตรวจคอนทราสต์ของข้อความอีกครั้ง ไม่ใช้ในโหมดอัตโนมัติ"
+            "value" : "ค้นหาพื้นที่ขนาดใหญ่ที่มีสีสดจัดและทำให้นุ่มลงโดยคงโทนสีเดิม จากนั้นจะตรวจคอนทราสต์ของข้อความอีกครั้ง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çok parlak, doygun renkli geniş alanları bulur ve aynı renk tonunu koruyarak yumuşatır. Metin kontrastı ardından yeniden denetlenir. Otomatik modda kullanılmaz."
+            "value" : "Çok parlak, doygun renkli geniş alanları bulur ve aynı renk tonunu koruyarak yumuşatır. Metin kontrastı ardından yeniden denetlenir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Знаходить великі ділянки дуже яскравих, насичених кольорів і пом’якшує їх, зберігаючи відтінок. Потім контраст тексту перевіряється знову. Не використовується в режимі «Автоматичний»."
+            "value" : "Знаходить великі ділянки дуже яскравих, насичених кольорів і пом’якшує їх, зберігаючи відтінок. Потім контраст тексту перевіряється знову."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tìm các vùng lớn có màu rất sáng, bão hòa và làm dịu chúng, giữ nguyên tông màu. Sau đó độ tương phản văn bản được kiểm tra lại. Không dùng trong chế độ Tự động."
+            "value" : "Tìm các vùng lớn có màu rất sáng, bão hòa và làm dịu chúng, giữ nguyên tông màu. Sau đó độ tương phản văn bản được kiểm tra lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "查找大面积非常鲜艳、饱和的颜色并使其柔和，色相不变。之后会再次检查文字对比度。自动模式下不使用。"
+            "value" : "查找大面积非常鲜艳、饱和的颜色并使其柔和，色相不变。之后会再次检查文字对比度。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "尋找大面積非常鮮豔、飽和的顏色並使其柔和，色相不變。之後會再次檢查文字對比。自動模式不使用。"
+            "value" : "尋找大面積非常鮮豔、飽和的顏色並使其柔和，色相不變。之後會再次檢查文字對比。"
           }
         }
       }
@@ -8171,7 +8171,7 @@
         }
       }
     },
-    "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the deck’s own backgrounds are kept." : {
+    "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -8816,7 +8816,7 @@
         }
       }
     },
-    "Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check." : {
+    "Keeps the languages the presentation already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13546,217 +13546,217 @@
         }
       }
     },
-    "Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode." : {
+    "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يسرد الشرائح التي لا تحتوي على ملاحظات المتحدث. عند مشاركة العرض، تتيح الملاحظات للناس قراءة ما تقوله. يتم تخطي شرائح العنوان. لا تُكتب الملاحظات نيابةً عنك أبدًا. لا يُستخدم في الوضع التلقائي."
+            "value" : "يسرد الشرائح التي لا تحتوي على ملاحظات المتحدث. عند مشاركة العرض، تتيح الملاحظات للناس قراءة ما تقوله. يتم تخطي شرائح العنوان. لا تُكتب الملاحظات نيابةً عنك أبدًا."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llista les diapositives sense notes de l’orador. Quan compartiu la presentació, les notes donen a la gent les paraules que dieu. S’ometen les diapositives de títol. Les notes no s’escriuen mai per vós. No es fa servir en el mode Automàtic."
+            "value" : "Llista les diapositives sense notes de l’orador. Quan compartiu la presentació, les notes donen a la gent les paraules que dieu. S’ometen les diapositives de títol. Les notes no s’escriuen mai per vós."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vypíše snímky bez poznámek řečníka. Když prezentaci sdílíte, poznámky lidem předají slova, která říkáte. Úvodní snímky se přeskakují. Poznámky se nikdy nepíšou za vás. V režimu Automatický se nepoužívá."
+            "value" : "Vypíše snímky bez poznámek řečníka. Když prezentaci sdílíte, poznámky lidem předají slova, která říkáte. Úvodní snímky se přeskakují. Poznámky se nikdy nepíšou za vás."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn rhestru sleidiau heb nodiadau’r siaradwr. Pan fyddwch yn rhannu’r cyflwyniad, mae nodiadau’n rhoi i bobl y geiriau rydych yn eu dweud. Caiff sleidiau teitl eu hepgor. Ni chaiff nodiadau byth eu hysgrifennu ar eich rhan. Heb ei ddefnyddio yn y modd Awtomatig."
+            "value" : "Yn rhestru sleidiau heb nodiadau’r siaradwr. Pan fyddwch yn rhannu’r cyflwyniad, mae nodiadau’n rhoi i bobl y geiriau rydych yn eu dweud. Caiff sleidiau teitl eu hepgor. Ni chaiff nodiadau byth eu hysgrifennu ar eich rhan."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viser en liste over dias uden talernoter. Når du deler præsentationen, giver noterne folk de ord, du siger. Titeldias springes over. Noter skrives aldrig for dig. Bruges ikke i Automatisk tilstand."
+            "value" : "Viser en liste over dias uden talernoter. Når du deler præsentationen, giver noterne folk de ord, du siger. Titeldias springes over. Noter skrives aldrig for dig."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listet Folien ohne Vortragsnotizen auf. Wenn Sie die Präsentation weitergeben, können andere in den Notizen lesen, was Sie sagen. Titelfolien werden übersprungen. Notizen werden nie für Sie geschrieben. Wird im Modus „Automatisch“ nicht verwendet."
+            "value" : "Listet Folien ohne Vortragsnotizen auf. Wenn Sie die Präsentation weitergeben, können andere in den Notizen lesen, was Sie sagen. Titelfolien werden übersprungen. Notizen werden nie für Sie geschrieben."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Παραθέτει τις διαφάνειες χωρίς σημειώσεις ομιλητή. Όταν μοιράζεστε την παρουσίαση, οι σημειώσεις δίνουν στους άλλους τα λόγια που λέτε. Οι διαφάνειες τίτλου παραλείπονται. Οι σημειώσεις δεν γράφονται ποτέ για εσάς. Δεν χρησιμοποιείται στην Αυτόματη λειτουργία."
+            "value" : "Παραθέτει τις διαφάνειες χωρίς σημειώσεις ομιλητή. Όταν μοιράζεστε την παρουσίαση, οι σημειώσεις δίνουν στους άλλους τα λόγια που λέτε. Οι διαφάνειες τίτλου παραλείπονται. Οι σημειώσεις δεν γράφονται ποτέ για εσάς."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enumera las diapositivas sin notas del orador. Cuando comparte la presentación, las notas dan a los demás las palabras que usted dice. Se omiten las diapositivas de título. Las notas nunca se escriben por usted. No se usa en el modo Automático."
+            "value" : "Enumera las diapositivas sin notas del orador. Cuando comparte la presentación, las notas dan a los demás las palabras que usted dice. Se omiten las diapositivas de título. Las notas nunca se escriben por usted."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Luettelee diat, joilla ei ole puhujan muistiinpanoja. Kun jaat esityksen, muistiinpanoista voi lukea, mitä sanot. Otsikkodiat ohitetaan. Muistiinpanoja ei koskaan kirjoiteta puolestasi. Ei käytössä Automaattinen-tilassa."
+            "value" : "Luettelee diat, joilla ei ole puhujan muistiinpanoja. Kun jaat esityksen, muistiinpanoista voi lukea, mitä sanot. Otsikkodiat ohitetaan. Muistiinpanoja ei koskaan kirjoiteta puolestasi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Liste les diapositives sans commentaires du présentateur. Quand vous partagez la présentation, les commentaires donnent à lire ce que vous dites. Les diapositives de titre sont ignorées. Les commentaires ne sont jamais écrits à votre place. Non utilisé en mode Automatique."
+            "value" : "Liste les diapositives sans commentaires du présentateur. Quand vous partagez la présentation, les commentaires donnent à lire ce que vous dites. Les diapositives de titre sont ignorées. Les commentaires ne sont jamais écrits à votre place."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מציג רשימה של שקופיות ללא הערות דובר. כשמשתפים את המצגת, ההערות נותנות לאנשים את המילים שאתם אומרים. מדלג על שקופיות כותרת. הערות לעולם אינן נכתבות במקומכם. לא בשימוש במצב אוטומטי."
+            "value" : "מציג רשימה של שקופיות ללא הערות דובר. כשמשתפים את המצגת, ההערות נותנות לאנשים את המילים שאתם אומרים. מדלג על שקופיות כותרת. הערות לעולם אינן נכתבות במקומכם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बिना वक्ता नोट्स वाली स्लाइडों की सूची देता है। जब आप प्रस्तुति साझा करते हैं, तो नोट्स से लोग पढ़ सकते हैं कि आप क्या कहते हैं। शीर्षक स्लाइडें छोड़ दी जाती हैं। नोट्स कभी आपकी ओर से नहीं लिखे जाते। ऑटोमैटिक मोड में इस्तेमाल नहीं होता।"
+            "value" : "बिना वक्ता नोट्स वाली स्लाइडों की सूची देता है। जब आप प्रस्तुति साझा करते हैं, तो नोट्स से लोग पढ़ सकते हैं कि आप क्या कहते हैं। शीर्षक स्लाइडें छोड़ दी जाती हैं। नोट्स कभी आपकी ओर से नहीं लिखे जाते।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Navodi slajdove bez bilješki govornika. Kada podijelite prezentaciju, bilješke ljudima daju riječi koje izgovarate. Naslovni slajdovi se preskaču. Bilješke se nikada ne pišu umjesto vas. Ne koristi se u načinu Automatski."
+            "value" : "Navodi slajdove bez bilješki govornika. Kada podijelite prezentaciju, bilješke ljudima daju riječi koje izgovarate. Naslovni slajdovi se preskaču. Bilješke se nikada ne pišu umjesto vas."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Felsorolja az előadói jegyzet nélküli diákat. Amikor megosztja a bemutatót, a jegyzetekből mások elolvashatják, amit Ön elmond. A címdiák kimaradnak. A jegyzeteket soha nem írjuk meg Ön helyett. Az Automatikus módban nem használatos."
+            "value" : "Felsorolja az előadói jegyzet nélküli diákat. Amikor megosztja a bemutatót, a jegyzetekből mások elolvashatják, amit Ön elmond. A címdiák kimaradnak. A jegyzeteket soha nem írjuk meg Ön helyett."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mencantumkan slide tanpa catatan pembicara. Saat Anda membagikan presentasi, catatan memberi orang kata-kata yang Anda ucapkan. Slide judul dilewati. Catatan tidak pernah ditulis untuk Anda. Tidak dipakai dalam mode Otomatis."
+            "value" : "Mencantumkan slide tanpa catatan pembicara. Saat Anda membagikan presentasi, catatan memberi orang kata-kata yang Anda ucapkan. Slide judul dilewati. Catatan tidak pernah ditulis untuk Anda."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elenca le slide senza note del relatore. Quando condividi la presentazione, le note danno alle persone le parole che dici. Le slide del titolo vengono saltate. Le note non vengono mai scritte al posto tuo. Non usato in modalità Automatica."
+            "value" : "Elenca le slide senza note del relatore. Quando condividi la presentazione, le note danno alle persone le parole che dici. Le slide del titolo vengono saltate. Le note non vengono mai scritte al posto tuo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "発表者ノートのないスライドを一覧に載せます。資料を共有したとき、話す内容をノートで読めるようになります。タイトルスライドは対象外です。ノートを代わりに書くことはありません。自動モードでは使いません。"
+            "value" : "発表者ノートのないスライドを一覧に載せます。資料を共有したとき、話す内容をノートで読めるようになります。タイトルスライドは対象外です。ノートを代わりに書くことはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "발표자 노트가 없는 슬라이드를 목록에 넣습니다. 프레젠테이션을 공유하면 사람들이 노트에서 발표 내용을 읽을 수 있습니다. 제목 슬라이드는 건너뜁니다. 노트를 대신 작성하지는 않습니다. 자동 모드에서는 사용하지 않습니다."
+            "value" : "발표자 노트가 없는 슬라이드를 목록에 넣습니다. 프레젠테이션을 공유하면 사람들이 노트에서 발표 내용을 읽을 수 있습니다. 제목 슬라이드는 건너뜁니다. 노트를 대신 작성하지는 않습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menyenaraikan slaid tanpa nota penceramah. Apabila anda berkongsi pembentangan, nota memberi orang kata-kata yang anda sebut. Slaid tajuk dilangkau. Nota tidak sekali-kali ditulis untuk anda. Tidak digunakan dalam mod Automatik."
+            "value" : "Menyenaraikan slaid tanpa nota penceramah. Apabila anda berkongsi pembentangan, nota memberi orang kata-kata yang anda sebut. Slaid tajuk dilangkau. Nota tidak sekali-kali ditulis untuk anda."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lister opp lysbilder uten talernotater. Når du deler presentasjonen, gir notatene folk ordene du sier. Tittellysbilder hoppes over. Notater skrives aldri for deg. Brukes ikke i Automatisk modus."
+            "value" : "Lister opp lysbilder uten talernotater. Når du deler presentasjonen, gir notatene folk ordene du sier. Tittellysbilder hoppes over. Notater skrives aldri for deg."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noemt dia’s zonder sprekersnotities. Als je de presentatie deelt, geven notities mensen de woorden die je uitspreekt. Titeldia’s worden overgeslagen. Notities worden nooit voor je geschreven. Niet gebruikt in de modus Automatisch."
+            "value" : "Noemt dia’s zonder sprekersnotities. Als je de presentatie deelt, geven notities mensen de woorden die je uitspreekt. Titeldia’s worden overgeslagen. Notities worden nooit voor je geschreven."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wymienia slajdy bez notatek prelegenta. Gdy udostępniasz prezentację, notatki pozwalają przeczytać to, co mówisz. Slajdy tytułowe są pomijane. Notatki nigdy nie są pisane za Ciebie. Nieużywane w trybie Automatyczny."
+            "value" : "Wymienia slajdy bez notatek prelegenta. Gdy udostępniasz prezentację, notatki pozwalają przeczytać to, co mówisz. Slajdy tytułowe są pomijane. Notatki nigdy nie są pisane za Ciebie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista os slides sem anotações do orador. Quando você compartilha a apresentação, as anotações dão às pessoas as palavras que você diz. Os slides de título são ignorados. As anotações nunca são escritas por você. Não é usado no modo Automático."
+            "value" : "Lista os slides sem anotações do orador. Quando você compartilha a apresentação, as anotações dão às pessoas as palavras que você diz. Os slides de título são ignorados. As anotações nunca são escritas por você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista os diapositivos sem notas do orador. Quando partilha a apresentação, as notas dão às pessoas as palavras que diz. Os diapositivos de título são ignorados. As notas nunca são escritas por si. Não é usado no modo Automático."
+            "value" : "Lista os diapositivos sem notas do orador. Quando partilha a apresentação, as notas dão às pessoas as palavras que diz. Os diapositivos de título são ignorados. As notas nunca são escritas por si."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listează diapozitivele fără note ale vorbitorului. Când partajați prezentarea, notele le oferă oamenilor cuvintele pe care le rostiți. Diapozitivele de titlu sunt omise. Notele nu sunt scrise niciodată în locul dumneavoastră. Nu se folosește în modul Automat."
+            "value" : "Listează diapozitivele fără note ale vorbitorului. Când partajați prezentarea, notele le oferă oamenilor cuvintele pe care le rostiți. Diapozitivele de titlu sunt omise. Notele nu sunt scrise niciodată în locul dumneavoastră."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Перечисляет слайды без заметок докладчика. Когда вы делитесь презентацией, по заметкам можно прочитать то, что вы говорите. Титульные слайды пропускаются. Заметки никогда не пишутся за вас. Не используется в режиме «Автоматический»."
+            "value" : "Перечисляет слайды без заметок докладчика. Когда вы делитесь презентацией, по заметкам можно прочитать то, что вы говорите. Титульные слайды пропускаются. Заметки никогда не пишутся за вас."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vypíše snímky bez poznámok rečníka. Keď prezentáciu zdieľate, poznámky ľuďom odovzdajú slová, ktoré hovoríte. Titulné snímky sa preskakujú. Poznámky sa nikdy nepíšu za vás. V režime Automatický sa nepoužíva."
+            "value" : "Vypíše snímky bez poznámok rečníka. Keď prezentáciu zdieľate, poznámky ľuďom odovzdajú slová, ktoré hovoríte. Titulné snímky sa preskakujú. Poznámky sa nikdy nepíšu za vás."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Navede diapozitive brez govornikovih opomb. Ko predstavitev delite, opombe ljudem dajo besede, ki jih izgovorite. Naslovni diapozitivi se preskočijo. Opombe se nikoli ne napišejo namesto vas. V načinu Samodejno se ne uporablja."
+            "value" : "Navede diapozitive brez govornikovih opomb. Ko predstavitev delite, opombe ljudem dajo besede, ki jih izgovorite. Naslovni diapozitivi se preskočijo. Opombe se nikoli ne napišejo namesto vas."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listar bilder utan talaranteckningar. När du delar presentationen ger anteckningarna andra orden du säger. Rubrikbilder hoppas över. Anteckningar skrivs aldrig åt dig. Används inte i läget Automatiskt."
+            "value" : "Listar bilder utan talaranteckningar. När du delar presentationen ger anteckningarna andra orden du säger. Rubrikbilder hoppas över. Anteckningar skrivs aldrig åt dig."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "แสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย เมื่อคุณแชร์งานนำเสนอ บันทึกย่อช่วยให้ผู้อื่นอ่านสิ่งที่คุณพูดได้ ข้ามสไลด์ชื่อเรื่อง และจะไม่เขียนบันทึกย่อแทนคุณ ไม่ใช้ในโหมดอัตโนมัติ"
+            "value" : "แสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย เมื่อคุณแชร์งานนำเสนอ บันทึกย่อช่วยให้ผู้อื่นอ่านสิ่งที่คุณพูดได้ ข้ามสไลด์ชื่อเรื่อง และจะไม่เขียนบันทึกย่อแทนคุณ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konuşmacı notu olmayan slaytları listeler. Sunuyu paylaştığınızda notlar, söylediklerinizi insanlara yazılı olarak verir. Başlık slaytları atlanır. Notlar hiçbir zaman sizin yerinize yazılmaz. Otomatik modda kullanılmaz."
+            "value" : "Konuşmacı notu olmayan slaytları listeler. Sunuyu paylaştığınızda notlar, söylediklerinizi insanlara yazılı olarak verir. Başlık slaytları atlanır. Notlar hiçbir zaman sizin yerinize yazılmaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Перелічує слайди без нотаток доповідача. Коли ви ділитеся презентацією, з нотаток можна прочитати те, що ви говорите. Титульні слайди пропускаються. Нотатки ніколи не пишуться за вас. Не використовується в режимі «Автоматичний»."
+            "value" : "Перелічує слайди без нотаток доповідача. Коли ви ділитеся презентацією, з нотаток можна прочитати те, що ви говорите. Титульні слайди пропускаються. Нотатки ніколи не пишуться за вас."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Liệt kê các trang chiếu không có ghi chú của diễn giả. Khi bạn chia sẻ bài trình chiếu, ghi chú cho mọi người đọc được những lời bạn nói. Bỏ qua trang chiếu tiêu đề. Ghi chú không bao giờ được viết thay bạn. Không dùng trong chế độ Tự động."
+            "value" : "Liệt kê các trang chiếu không có ghi chú của diễn giả. Khi bạn chia sẻ bài trình chiếu, ghi chú cho mọi người đọc được những lời bạn nói. Bỏ qua trang chiếu tiêu đề. Ghi chú không bao giờ được viết thay bạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "列出没有演讲者备注的幻灯片。分享演示文稿时，备注能让大家读到你讲的内容。标题幻灯片会跳过。绝不会替你撰写备注。自动模式下不使用。"
+            "value" : "列出没有演讲者备注的幻灯片。分享演示文稿时，备注能让大家读到你讲的内容。标题幻灯片会跳过。绝不会替你撰写备注。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "列出沒有演講者備忘稿的投影片。分享簡報時，備忘稿能讓大家讀到你講的內容。標題投影片會略過。絕不會替你撰寫備忘稿。自動模式不使用。"
+            "value" : "列出沒有演講者備忘稿的投影片。分享簡報時，備忘稿能讓大家讀到你講的內容。標題投影片會略過。絕不會替你撰寫備忘稿。"
           }
         }
       }

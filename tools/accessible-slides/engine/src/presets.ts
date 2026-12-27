@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Presets: one choice that decides which changes are made, for Automatic in
-// the Mac app and for the web version. Each is a starting point named after
+// Presets: one choice that decides which changes are made, in both modes
+// of the Mac app and in the web version. Each is a starting point named after
 // the audience it was put together for, never a claim that it suits everyone
 // in that audience.
 //
@@ -30,7 +30,7 @@ export interface Preset {
   settings: PresetSettings;
   /** The changes that are on, at each WCAG level. */
   on: Record<Level, CheckId[]>;
-  /** The changes that belong to the need itself. Automatic asks a person to check only these (see RunOptions.listed). */
+  /** The changes that belong to the need itself. A person is asked to check only these (see RunOptions.listed). */
   lists: CheckId[];
 }
 
@@ -49,9 +49,9 @@ const LANGUAGE: CheckId[] = ['long-sentences', 'reading-level'];
 /** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
 const ALWAYS: CheckId[] = ['leftover-text', 'background-colour'];
 
-/** The changes that are on: every WCAG check, apart from those Automatic leaves for a person, and the ones `wanted` picks. */
+/** The changes that are on: every WCAG check, and the ones `wanted` picks. */
 const on = (wanted: (check: CheckDefinition) => boolean): Preset['on'] =>
-  Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => (c.standard === 'wcag' ? c.automatic : wanted(c))).map((c) => c.id)])) as Preset['on'];
+  Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === 'wcag' || wanted(c)).map((c) => c.id)])) as Preset['on'];
 
 const these = (...ids: CheckId[]) => ({ on: on((c) => [...ALWAYS, ...ids].includes(c.id)), lists: [...new Set([...ALWAYS, ...ids])] });
 const everything = CHECKS.map((c) => c.id);
@@ -74,7 +74,7 @@ export const PRESETS: Preset[] = [
   {
     id: 'recommended', need: 'Anyone', audience: '', first: true, note: '', settings: {},
     description: 'The changes EverySlide suggests for most presentations. Use this when you do not know your audience.',
-    on: on((c) => c.automatic), lists: everything,
+    on: on((c) => c.defaultOn), lists: everything,
   },
   ...forNeed('dyslexia', 'Dyslexia', 'dyslexic',
     'Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),

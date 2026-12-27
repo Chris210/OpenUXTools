@@ -177,11 +177,11 @@ final class AppModel {
             if settings.wcagLevel != oldValue.wcagLevel { changeLevel() } else if settings != oldValue { refreshFindings() }
         }
     }
-    /// Set while a preset's limits are in `settings` (Review Each Change).
+    /// Set while a preset's limits are in `settings`.
     private var reviewLimits = ReviewLimits.load() {
         didSet { UserDefaults.standard.set(reviewLimits.flatMap { try? JSONEncoder().encode($0) }, forKey: ReviewLimits.key) }
     }
-    /// The settings without those limits, for Automatic and Settings.
+    /// The settings without those limits, for the next profile and Settings.
     var ownSettings: EngineSettings { reviewLimits?.own(settings) ?? settings }
     /// The smallest text size as the person set it. Settings changes this one.
     var ownMinimumPointSize: Int {
@@ -205,6 +205,8 @@ final class AppModel {
     private var isSettingProfile = false
     var excluded: Set<String> = []
     var reviewed: Set<String> = []
+    /// Ticked by hand on the checklist: the app can't tell.
+    var triedScreenReader = false
     /// Every change this deck has asked a person about, so it stays in Needs
     /// your review after it is kept or undone.
     private(set) var askedAbout: Set<String> = []
@@ -247,21 +249,22 @@ final class AppModel {
 
     // MARK: Export choices
 
-    /// Settings: the format Export starts with, and the reports saved with it.
-    var defaultExportFormat: ExportFormat = ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx {
+    /// Settings: the format both modes start with, and the reports saved with
+    /// it. Nil keeps the original's format, where that can be made.
+    var defaultExportFormat = UserDefaults.standard.string(forKey: "defaultExportFormat").flatMap(ExportFormat.init(rawValue:)) {
         didSet {
-            UserDefaults.standard.set(defaultExportFormat.rawValue, forKey: "defaultExportFormat")
-            // Automatic saves in the original's format instead.
-            if mode == .pro { exportFormat = defaultExportFormat.orPowerPointIfUnavailable }
+            UserDefaults.standard.set(defaultExportFormat?.rawValue, forKey: "defaultExportFormat")
+            exportFormat = startingFormat
         }
     }
+    private var startingFormat: ExportFormat { defaultExportFormat?.orPowerPointIfUnavailable ?? .automatic(for: fileURL) }
     var defaultReportFormats: Set<ReportFormat> = ReportFormat.saved {
         didSet {
             UserDefaults.standard.set(defaultReportFormats.map(\.rawValue).sorted(), forKey: "reportFormats")
             reportFormats = defaultReportFormats
         }
     }
-    var exportFormat: ExportFormat = (ExportFormat(rawValue: UserDefaults.standard.string(forKey: "defaultExportFormat") ?? "") ?? .pptx).orPowerPointIfUnavailable {
+    var exportFormat = ExportFormat.pptx {
         didSet { outputName = CopyNames.base(outputName) + "." + exportFormat.fileExtension }
     }
     var reportFormats: Set<ReportFormat> = ReportFormat.saved
@@ -333,6 +336,14 @@ final class AppModel {
                 UserDefaults.standard.set(true, forKey: readingLevelKey)
             }
             enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
+            if !OldAutomaticChoices.isDone {
+                if let old = OldAutomaticChoices.saved(in: catalogue) {
+                    setProfile(old.enabled, settings: ownSettings, limits: old.limits)
+                } else {
+                    ProfileAnswer.last = profileChoice.presetID
+                }
+                OldAutomaticChoices.forget()
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -377,7 +388,7 @@ final class AppModel {
     /// Which profile the switches match now.
     var profileChoice: ProfileChoice { switches?.choice(saved: savedProfiles) ?? .builtIn(.both) }
 
-    /// The answer to "Who is this for?" in Review Each Change, in words.
+    /// The answer to "Who is this for?", in words.
     var profileLabel: String {
         if let id = profileChoice.presetID, let preset = catalogue?.presets.first(where: { $0.id == id }) {
             return [preset.need, preset.audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ")
@@ -389,11 +400,9 @@ final class AppModel {
         }
     }
 
-    /// Sets the switches. An answer to "Who is this for?" is shared with
-    /// Automatic and Shortcuts; a saved profile is for Review Each Change only.
+    /// Sets the switches, for both modes and Shortcuts.
     func choose(_ choice: ProfileChoice) {
         guard let catalogue else { return }
-        if let id = choice.presetID { UserDefaults.standard.set(id, forKey: AutomaticChoices.presetKey) }
         var values: [String: Bool] = [:]
         var limits: Preset.Limits?
         switch choice {
@@ -401,7 +410,7 @@ final class AppModel {
             for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
         case .preset(let id):
             guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return }
-            for check in catalogue.checks { values[check.id] = preset.isOnInReview(check, at: catalogue.level) }
+            for check in catalogue.checks { values[check.id] = preset.isOn(check, at: catalogue.level) }
             limits = preset.settings
         case .saved(let id):
             guard let saved = savedProfiles.first(where: { $0.id == id }) else { return }
@@ -412,6 +421,8 @@ final class AppModel {
             limits = customLimits
             for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
         }
+        // First, as the copy made next asks about this profile's items.
+        ProfileAnswer.last = choice.presetID
         undoable(String(localized: "Profile")) { setProfile(values, settings: ownSettings, limits: limits) }
         announce(String(localized: "For: \(profileLabel)"))
     }
@@ -461,6 +472,7 @@ final class AppModel {
         // A profile is about which changes to make. The level is this person's own setting.
         loaded.wcagLevel = settings.wcagLevel
         undoable(String(localized: "Profile")) { setProfile(values, settings: loaded, limits: nil) }
+        ProfileAnswer.last = profileChoice.presetID
     }
 
     /// One saved profile for Settings, found by its id each time, so removing
@@ -672,12 +684,11 @@ final class AppModel {
         step = .importFile
         furthestStep = .importFile
         convertedFromPDF = fromPDF
-        automaticActive = false
         noteRecentDocument(original ?? url)
         fileURL = original ?? url
         fileData = data
         beforeDeck = DeckVersion(slot: "before", data: data)
-        exportFormat = defaultExportFormat.orPowerPointIfUnavailable
+        exportFormat = startingFormat
         reportFormats = defaultReportFormats
         outputName = CopyNames.suggested(for: original ?? url, ending: exportFormat.fileExtension)
         switch mode {
@@ -746,6 +757,7 @@ final class AppModel {
         thumbnails = [:]
         excluded = []
         reviewed = []
+        triedScreenReader = false
         askedAbout = []
         altText = [:]
         titles = [:]
@@ -791,23 +803,12 @@ final class AppModel {
         if let previous = ProStep(rawValue: step.rawValue - 1) { go(to: previous) }
     }
 
-    /// True while Automatic mode is processing. The preset and the switches in
-    /// Settings › Automatic then decide which changes are made.
-    var automaticActive = false
-
+    /// The same in both modes, so a switch of mode keeps every choice.
     var options: RunOptions {
-        var effective = enabled
-        var settings = settings
-        if automaticActive, let catalogue {
-            effective.merge(AutomaticChoices.enabled(in: catalogue)) { _, automatic in automatic }
-            settings = AutomaticChoices.settings(ownSettings, in: catalogue)
-        }
         var options = RunOptions(
-            enabled: effective,
+            enabled: enabled,
             settings: settings,
-            // Undone in Review Each Change. Automatic makes every change, and
-            // has no list where one could be put back.
-            excluded: automaticActive ? [] : Array(excluded),
+            excluded: Array(excluded),
             reviewed: Array(reviewed),
             altText: altText,
             titles: titles,
@@ -815,13 +816,13 @@ final class AppModel {
             languageHints: languageHints.isEmpty ? nil : languageHints,
             pictureText: pictureText.isEmpty ? nil : pictureText
         )
-        if !automaticActive, !readingOrder.isEmpty { options.readingOrder = readingOrder }
+        if !readingOrder.isEmpty { options.readingOrder = readingOrder }
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
-        if automaticActive && AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
-        // Automatic asks only about what belongs to the profile chosen at the start.
-        if automaticActive, let catalogue { options.listed = AutomaticChoices.listed(in: catalogue) }
-        if !automaticActive, !newWording.isEmpty { options.newWording = newWording }
+        if AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
+        // A person is asked only about what belongs to the profile in use.
+        options.listed = switches?.listed(answer: ProfileAnswer.last)
+        if !newWording.isEmpty { options.newWording = newWording }
         return options
     }
 
@@ -964,7 +965,7 @@ final class AppModel {
             step = .chooseFixes
             furthestStep = .chooseFixes
             announce(String(localized: "\(fileURL?.lastPathComponent ?? String(localized: "File")) has \(result.slideCount) slides. Found \(issueCount(result)) issues."))
-            addRecent(note: String(localized: "Checked \(Self.displayDate) · Types of issue: \(issueCount(result))"))
+            addRecent(checked: result)
             startAltTextSuggestions()
         } catch {
             guard generation == fileGeneration else { return }
@@ -1001,16 +1002,8 @@ final class AppModel {
 
     /// What is left to check, counted the same way for every screen.
     var review: ReviewList {
-        // In Automatic the preset decides which checks are on, and the copy
-        // says which were off.
         ReviewList(images: analysis?.images ?? [], titles: titles, altText: altText, items: preview?.items ?? [],
-                   kept: reviewed, undone: automaticActive ? [] : excluded,
-                   altTextOn: automaticActive || isOn("alt-text"), titlesOn: automaticActive || isOn("slide-titles"))
-    }
-
-    /// True when Automatic found something that the chosen profile does not list.
-    var hasItemsOutsideProfile: Bool {
-        preview?.items.contains { ($0.status == .flag || $0.status == .needsReview) && $0.left == 0 && !reviewed.contains($0.tick) } ?? false
+                   kept: reviewed, undone: excluded, altTextOn: isOn("alt-text"), titlesOn: isOn("slide-titles"))
     }
 
     /// How many slides were added, if any were.
@@ -1374,8 +1367,8 @@ final class AppModel {
     private func putBack(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
         let isRedo = undoManager?.isRedoing == true
         answers.putBack(before, from: after)
-        // The preset is shared with Automatic, as in `choose`.
-        if before.enabled != after.enabled, let id = profileChoice.presetID { UserDefaults.standard.set(id, forKey: AutomaticChoices.presetKey) }
+        // Custom keeps the answer it was changed from.
+        if before.enabled != after.enabled, profileChoice != .custom { ProfileAnswer.last = profileChoice.presetID }
         // Registered while undoing, this is the step that Redo takes.
         remember(name, before: after, after: before, step: step, slide: slide)
         announce("\(isRedo ? String(localized: "Redo") : String(localized: "Undo")), \(name)")
@@ -1598,13 +1591,12 @@ final class AppModel {
         beginBusy()
         defer { endBusy() }
         let generation = fileGeneration
-        // The preset decides the changes, not the switches on Choose fixes.
-        automaticActive = true
         do {
             automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
             let result = try await analyseWithLanguages(fileData)
             guard generation == fileGeneration else { return }
             analysis = result
+            addRecent(checked: result)
             automaticStage = .working(step: 2, detail: String(localized: "Preparing slide titles"))
             addTitleSuggestions(result)
             await readTitlesFromPDF(result)
@@ -1615,7 +1607,7 @@ final class AppModel {
             automaticStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
             guard generation == fileGeneration else { return }
-            automaticStage = .working(step: 4, detail: String(localized: "Applying fixes and preparing your copy"))
+            automaticStage = .working(step: 4, detail: String(localized: "Making your copy"))
             // Keep generated text unreviewed and omit speculative descriptions before rendering.
             for (key, decision) in altText where !decision.reviewed && AltTextSuggester.isLabelGuess(decision.text) {
                 altText[key] = nil
@@ -1626,7 +1618,6 @@ final class AppModel {
                 if generation == fileGeneration { automaticStage = .upload }
                 return
             }
-            exportFormat = ExportFormat.automatic(for: fileURL)
             // The ready screen opens on the slide with the most to see.
             await showSlide(preview?.mostChangedSlide ?? 1, announcing: false)
             guard generation == fileGeneration else { return }
@@ -1638,10 +1629,9 @@ final class AppModel {
         }
     }
 
-    /// Explains on the Automatic ready screen when the copy is not saved in the
-    /// same format as the original.
+    /// Explains why the format the copy starts with is not the original's.
     var automaticFormatNote: String? {
-        guard let fileURL else { return nil }
+        guard defaultExportFormat == nil, let fileURL else { return nil }
         let ext = "." + fileURL.pathExtension.lowercased()
         guard ExportFormat.automatic(for: fileURL).fileExtension != fileURL.pathExtension.lowercased() else { return nil }
         // A deck converted from a PDF is saved as an editable .pptx; the
@@ -1672,7 +1662,6 @@ final class AppModel {
         guard fileURL != nil else { return }
         stopWorkOnFile()
         if newMode == .pro {
-            automaticActive = false
             automaticStage = .upload
             step = .importFile
             furthestStep = .importFile
@@ -1680,7 +1669,6 @@ final class AppModel {
             previewSlide = 1
             previewPart = 1
             askedAbout = []
-            exportFormat = defaultExportFormat.orPowerPointIfUnavailable
             Task { await analyse() }
         } else {
             Task { await runAutomatic() }
@@ -1741,6 +1729,10 @@ final class AppModel {
         recents = []
         UserDefaults.standard.removeObject(forKey: "recents")
         announce(String(localized: "Recent files cleared."))
+    }
+
+    private func addRecent(checked result: AnalysisResult) {
+        addRecent(note: String(localized: "Checked \(Self.displayDate) · Types of issue: \(issueCount(result))"))
     }
 
     private func addRecent(note: String, for file: URL? = nil) {

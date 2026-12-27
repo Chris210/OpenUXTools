@@ -571,7 +571,7 @@ export function checkLanguage(ctx: Context): void {
     const languages = [...new Set(resolved.map((r) => r.lang))].join(', ');
     const parts: string[] = [];
     if (resolved.length) parts.push(`${plural(resolved.length, 'text run')} with no language, given the language of the text around it (${languages}).`);
-    if (detected.length) parts.push(`${plural(detected.length, 'text run')} with no language anywhere in the deck, given the language detected from the slide’s text (${detected[0]!.lang}). Check that it is right.`);
+    if (detected.length) parts.push(`${plural(detected.length, 'text run')} with no language anywhere in the presentation, given the language detected from the slide’s text (${detected[0]!.lang}). Check that it is right.`);
     if (unresolved) parts.push(`${plural(unresolved, 'text run')} with no language where the text around it uses ${deckTags.length ? 'several languages' : 'no language'}. Set the language yourself in PowerPoint or Keynote.`);
     const fixable = [...resolved, ...detected];
     const fix = ctx.report('language', slide.number, { count, severity: unresolved || detected.length ? 'review' : 'fail', canFix: fixable.length > 0, changes: fixable.length, detail: parts.join(' ') });
@@ -583,7 +583,7 @@ export function checkLanguage(ctx: Context): void {
   // Default language for new text in the deck: set only when the deck uses one language.
   if (deckLanguage) {
     const missing = defaultDefs.filter((def) => !def.getAttribute('lang'));
-    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The deck has no default language. It uses only ${deckLanguage}, so that is set as the default.` })) {
+    if (missing.length && ctx.report('language', 0, { count: 1, severity: 'fail', detail: `The presentation has no default language. It uses only ${deckLanguage}, so that is set as the default.` })) {
       for (const def of missing) def.setAttribute('lang', deckLanguage);
       ctx.pkg.touch('ppt/presentation.xml');
     }

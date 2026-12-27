@@ -12,7 +12,7 @@ struct StartAgainSheet: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             VStack(alignment: .leading, spacing: OUX.space2) {
                 Text("Start again?").ouxFont(.heading).accessibilityAddTraits(.isHeader)
-                Text("EverySlide will forget this deck, your alt text, your slide titles and the changes you undid. Your original file is safe.")
+                Text("EverySlide will forget this presentation, your alt text, your slide titles and the changes you undid. Your original file is safe.")
                     .ouxFont(.body)
                     .foregroundStyle(OUX.textMuted)
                     .fixedSize(horizontal: false, vertical: true)

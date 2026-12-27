@@ -86,12 +86,6 @@ export interface CheckDefinition {
   defaultOn: boolean;
   /** Who the change mainly helps. Empty for WCAG checks, which help everyone. */
   helps: Helps[];
-  /**
-   * False when Automatic mode leaves the change off, because it changes the
-   * deck in a way the person should choose (adding a slide, changing brand
-   * colours). Review Each Change still offers it.
-   */
-  automatic: boolean;
 }
 
 export const GROUPS: { standard: Standard; name: string; note: string }[] = [
@@ -126,7 +120,7 @@ const OTERMANS = 'Otermans et al. (2026)';
 const WAI_EVENTS = 'W3C Making Events Accessible (2022)';
 const RELLO = 'Rello and Bigham (2017)';
 
-const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
+const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
   {
     id: 'text-contrast', standard: 'wcag', level: 'AA', group: 'Perceivable', title: 'Text contrast',
     description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
@@ -189,7 +183,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'language', standard: 'wcag', level: 'A', group: 'Understandable', title: 'Language',
-    description: 'Keeps the languages the deck already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.',
+    description: 'Keeps the languages the presentation already uses. Text with no language takes the language of the text around it, so screen readers pronounce it correctly. Where that is unclear, it is listed for you to check.',
     reference: 'SC 3.1.1 and 3.1.2 Language · A, AA', behaviour: 'auto', defaultOn: true,
   },
   {
@@ -284,7 +278,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'calm-colours', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Calmer colours',
-    description: 'Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards. Not used in Automatic mode.',
+    description: 'Finds large areas of very bright, saturated colour and softens them, keeping the same hue. Text contrast is checked again afterwards.',
     reference: HOME_OFFICE, behaviour: 'review', defaultOn: false,
   },
   {
@@ -315,7 +309,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'overview-slide', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Overview slide',
-    description: 'Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming. Not used in Automatic mode.',
+    description: 'Adds an “In this presentation” slide at the start that lists the sections, so people know what is coming.',
     reference: COGA, behaviour: 'auto', defaultOn: false,
   },
   {
@@ -325,7 +319,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'background-colour', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Background colour',
-    description: 'Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the deck’s own backgrounds are kept.',
+    description: 'Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.',
     reference: `${OTERMANS}; ${RELLO}`, behaviour: 'auto', defaultOn: true,
   },
   {
@@ -340,7 +334,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps' | 'automatic'>[] = [
   },
   {
     id: 'speaker-notes', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Speaker notes',
-    description: 'Lists slides with no speaker notes. When you share the deck, notes give people the words you say. Title slides are skipped. Notes are never written for you. Not used in Automatic mode.',
+    description: 'Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you.',
     reference: WAI_EVENTS, behaviour: 'flag', defaultOn: true,
   },
 ];
@@ -371,10 +365,7 @@ const HELPS: Partial<Record<CheckId, Helps[]>> = {
   'leftover-text': ['adhd'],
 };
 
-/** Changes Automatic mode leaves off. */
-const NOT_AUTOMATIC: CheckId[] = ['calm-colours', 'overview-slide', 'panel-colour', 'speaker-notes', 'reading-level'];
-
-export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [], automatic: !NOT_AUTOMATIC.includes(c.id) }));
+export const CHECKS: CheckDefinition[] = DEFINITIONS.map((c) => ({ ...c, helps: HELPS[c.id] ?? [] }));
 
 /**
  * How a check differs at a level other than AA. At AAA some changes made for
@@ -411,7 +402,7 @@ const AT_LEVEL: Partial<Record<Level, Partial<Record<CheckId, Partial<CheckDefin
     'reduce-motion': { standard: 'wcag', group: 'Operable', reference: 'SC 2.3.3 Animation from Interactions · AAA' },
     'sound-effects': { standard: 'wcag', group: 'Operable', reference: 'SC 2.2.4 Interruptions · AAA' },
     'slide-numbers': { standard: 'wcag', group: 'Operable', reference: 'SC 2.4.8 Location · AAA', defaultOn: true },
-    'reading-level': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.5 Reading Level · AAA', automatic: true },
+    'reading-level': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.5 Reading Level · AAA' },
     'figurative-language': { standard: 'wcag', group: 'Understandable', reference: 'SC 3.1.3 Unusual Words · AAA' },
   },
 };

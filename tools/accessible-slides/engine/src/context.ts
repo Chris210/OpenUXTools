@@ -53,7 +53,7 @@ export interface RunOptions {
   readingOrder?: Record<string, string[]>;
   /**
    * The checks whose findings a person is asked about, such as those of the
-   * preset chosen in Automatic. The others are still made, and the report
+   * profile a person chose. The others are still made, and the report
    * lists what they found apart. Alt text and titles are always asked about.
    */
   listed?: string[];

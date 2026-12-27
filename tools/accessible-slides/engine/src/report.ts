@@ -14,7 +14,7 @@ const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;',
  * review slide and have slides added where text was moved onto a new slide.
  */
 function where(item: Item, at: (slide: number) => number): string {
-  return item.slide === 0 ? 'Whole deck' : `Slide ${at(item.slide)}`;
+  return item.slide === 0 ? 'Whole presentation' : `Slide ${at(item.slide)}`;
 }
 
 function list(items: Item[], empty: string, at: (slide: number) => number, checks: CheckDefinition[]): string {
@@ -112,7 +112,7 @@ export function buildCsv(input: ReportInput): string {
   const row = (id: Item['checkId'], slide: number, result: string, found: number, changed: number, detail: string) => {
     const { title, reference } = checks.find((c) => c.id === id)!;
     const [, guideline, level] = /^(.*?)(?: · (A{1,3}(?:, A{1,3})*))?$/.exec(reference)!;
-    return [input.fileName, input.outputName, input.date, slide || 'Whole deck', slide ? at(slide) : 'Whole deck', title, guideline!, level ?? '', result, found, changed, detail, `WCAG 2.2 ${input.settings.wcagLevel}`];
+    return [input.fileName, input.outputName, input.date, slide || 'Whole presentation', slide ? at(slide) : 'Whole presentation', title, guideline!, level ?? '', result, found, changed, detail, `WCAG 2.2 ${input.settings.wcagLevel}`];
   };
   const off = checks.filter((c) => !input.enabled(c.id) && !input.items.some((i) => i.checkId === c.id));
   const rows = [
@@ -200,7 +200,7 @@ ${off.some((c) => c.standard === 'wcag') ? `<p><strong>WCAG 2.2 ${level} needs e
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
-${level === 'AAA' ? '' : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the deck are kept.</li>
+${level === 'AAA' ? '' : `<li>Reading level limit: ${readingLimit(input.settings).label} (good practice, not a WCAG ${level} requirement).</li>\n`}<li>Language: the languages already set in the presentation are kept.</li>
 </ul>
 
 <h2>Sources</h2>

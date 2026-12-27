@@ -289,7 +289,7 @@ export function checkSpeakerNotes(ctx: Context): void {
     count: missing.length,
     severity: 'suggestion',
     canFix: false,
-    detail: `${plural(missing.length, 'slide')} with no speaker notes. In the original: ${missing.length === 1 ? 'slide' : 'slides'} ${numberRanges(missing)}. If you share the deck, notes give the words you say to people who missed them or could not hear or follow them. This is good practice, not a WCAG requirement.`,
+    detail: `${plural(missing.length, 'slide')} with no speaker notes. In the original: ${missing.length === 1 ? 'slide' : 'slides'} ${numberRanges(missing)}. If you share the presentation, notes give the words you say to people who missed them or could not hear or follow them. This is good practice, not a WCAG requirement.`,
   });
 }
 

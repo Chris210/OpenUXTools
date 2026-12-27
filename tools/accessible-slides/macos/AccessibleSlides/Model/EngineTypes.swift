@@ -35,11 +35,9 @@ struct CheckDefinition: Codable, Identifiable, Hashable {
     let defaultOn: Bool
     /// Who the change mainly helps. Empty for accessibility checks, which help everyone.
     let helps: [Helps]
-    /// False when Automatic mode leaves the change off (it adds a slide or changes brand colours).
-    let automatic: Bool
 
     private enum CodingKeys: String, CodingKey {
-        case id, standard, group, title, description, reference, behaviour, defaultOn, helps, automatic
+        case id, standard, group, title, description, reference, behaviour, defaultOn, helps
     }
 
     init(from decoder: Decoder) throws {
@@ -55,7 +53,6 @@ struct CheckDefinition: Codable, Identifiable, Hashable {
         // Tags the app does not know yet are skipped rather than failing.
         let raw = try c.decodeIfPresent([String].self, forKey: .helps) ?? []
         helps = raw.compactMap(Helps.init(rawValue:))
-        automatic = try c.decodeIfPresent(Bool.self, forKey: .automatic) ?? true
     }
 }
 
@@ -157,7 +154,7 @@ struct IELTSLimit: Codable, Hashable, Identifiable {
     static let ids: Set<String> = ["ielts-b1", "ielts-b2", "ielts-c1", "ielts-c2"]
 }
 
-/// One choice that decides which changes Automatic makes (engine/src/presets.ts).
+/// One choice that decides which changes are made (engine/src/presets.ts).
 struct Preset: Codable, Identifiable {
     /// The numbers a preset brings. Those it leaves out stay as they are in Settings.
     struct Limits: Codable, Hashable {
@@ -178,15 +175,14 @@ struct Preset: Codable, Identifiable {
     let settings: Limits
     /// The ids of the changes it makes, at each WCAG level.
     let on: [String: Set<String>]
-    /// The changes that belong to the need itself, which Automatic asks a person to check.
+    /// The changes that belong to the need itself, which the app asks a person to check.
     let lists: Set<String>
 
     static let recommended = "recommended"
     static let accessibility = "accessibility"
 
-    /// Review Each Change makes every accessibility change, as its other
-    /// profiles do, because there a person sees each one.
-    func isOnInReview(_ check: CheckDefinition, at level: WCAGLevel) -> Bool {
+    /// Every accessibility change is made too, as in the other built-in profiles.
+    func isOn(_ check: CheckDefinition, at level: WCAGLevel) -> Bool {
         check.standard == .wcag || on[level.rawValue]?.contains(check.id) ?? false
     }
 }

@@ -15,7 +15,6 @@ test('the catalogue lists 16 WCAG checks and 24 neurodivergent changes', () => {
   assert.equal(checks.filter((c) => c.standard === 'wcag').length, 16);
   assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 24);
   assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers,calm-colours,overview-slide');
-  assert.equal(checks.filter((c) => !c.automatic).map((c) => c.id).join(), 'calm-colours,reading-level,overview-slide,speaker-notes');
 });
 
 test('analysis finds the problems built into the test deck', () => {
