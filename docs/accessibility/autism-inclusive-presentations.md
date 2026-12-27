@@ -2,7 +2,7 @@
 
 Use predictable layouts, concrete instructions and controllable sensory content while respecting individual preferences.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Autism-inclusive presentation design can make expectations, transitions and information clearer. The UK government’s accessibility design guidance recommends simple consistent layouts, clear language and avoiding unnecessary clutter. These are adaptable practices, not a single required aesthetic for autistic people.
 
@@ -19,6 +19,8 @@ Use a plain, high-contrast background and avoid clutter that competes with the i
 If you need to include a detailed visual, preserve its meaning: accompany it with labelled steps and a text explanation, rather than removing information solely to achieve simplicity.
 
 EverySlide can flag selected idioms and long sentences and offer supported layout, background and motion adjustments. It does not rewrite the author's language automatically in these checks; review flagged wording yourself and check whether the change supports the intended audience.
+
+To start with these options, answer “Who is this for?” with Autism. This preset also softens very bright colours, which may change your brand colours, so check any logo colours or turn off Calmer colours. For a new deck, try the free [Autism Friendly template](https://everyslide.co.uk/resources/#autism-friendly).
 
 ## Sources and further reading
 

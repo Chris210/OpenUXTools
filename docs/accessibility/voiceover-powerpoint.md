@@ -2,7 +2,7 @@
 
 A keyboard and screen-reader test protocol for presentation navigation, descriptions and the final delivered file.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 VoiceOver is macOS's built-in screen reader. Testing with it can reveal problems that visual inspection and automated checks miss. Use the presentation application that your audience will actually use; behaviour can differ in PowerPoint, Keynote, PDF viewers and presentation versus editing modes.
 
@@ -21,6 +21,8 @@ Record the application, OS, version, slide number, observed behaviour and needed
 Do not assume all screen readers reveal identical structures. For critical material, involve people who use relevant assistive technologies in a supported test. Fix issues in the source, re-export and test the actual final version.
 
 EverySlide can help locate and repair supported structural issues before this test, but its report does not replace listening and interacting with the deck. The aim is meaningful access, not merely getting a checker to stop reporting errors.
+
+For a quick check first, use **Listen** in the EverySlide Mac app. It reads a slide aloud in the order saved in the file, with VoiceOver if it is on or the Mac’s own voice if it is not. This helps you hear a muddled order early. It does not replace the test above in the application your audience will use.
 
 ## Sources and further reading
 

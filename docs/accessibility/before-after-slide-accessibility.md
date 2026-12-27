@@ -2,7 +2,7 @@
 
 Two real lecture slides before and after EverySlide, plus illustrative examples for contrast, chart labels, alt text, reading order and instructions.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 The best way to understand accessibility improvements is to compare the same information before and after a specific change. The first two examples are real slides from a 63-slide lecture, captured in the EverySlide preview. The examples after them are illustrative design scenarios, not EverySlide output.
 
@@ -37,6 +37,8 @@ With wider line spacing, the text no longer fitted. EverySlide moved the second 
 ![New slide titled Plugins (continued), with only the HTML 5 topic.](https://everyslide.co.uk/screenshots/case-study/slide-42-after-part-2.webp)
 
 *One lecture slide in the EverySlide preview. Check that a split still suits how you teach the topic.*
+
+These pictures come from the version 1.1.0 Mac app with its default settings. Another version or preset may give a different result. The [web version](https://everyslide.co.uk/check/) also shows each slide before and after, so you can try this on a .pptx deck of your own.
 
 ## Contrast
 | Before | After |

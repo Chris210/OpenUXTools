@@ -2,7 +2,7 @@
 
 Make PowerPoint slides more comfortable for many dyslexic readers, with practical choices for type, spacing, layout and background.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 A dyslexia-friendly deck reduces unnecessary reading effort while preserving the subject matter. Different readers have different preferences. A readable font, consistent structure, generous spacing and clear language are useful starting points, not a treatment or a guarantee.
 
@@ -32,6 +32,8 @@ If a slide presents five instructions in a single dense paragraph, separate each
 Consider a plain background, which may be tinted to suit learner preferences. Research comparing background preferences and reading performance does not establish one universal colour. Measure actual text contrast after a change and offer alternatives if needed.
 
 EverySlide offers configurable font, size, line-spacing and alignment options, as well as certain paragraph-to-list changes. It may flag content rather than change it when space or structure is uncertain. Export and review, including any names or acronyms affected by case changes.
+
+To start with these settings, answer “Who is this for?” with Dyslexia. For a new deck, the free [Dyslexia Friendly template](https://everyslide.co.uk/resources/#dyslexia-friendly) already has the type and spacing in place. On a Mac, Tools › Install Accessible Fonts adds Atkinson Hyperlegible Next, so PowerPoint can use it too. Fonts are not saved inside the presentation, so choose Arial or Verdana if you will share it widely.
 
 ![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). It is on, and lists the slides it will change. The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
 

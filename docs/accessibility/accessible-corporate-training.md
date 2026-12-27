@@ -2,7 +2,7 @@
 
 Make induction, procedures and workplace training accessible through clear instructions, editable files and a documented review.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Workplace training must communicate the tasks, choices and safety information staff need to perform their roles. A deck that looks polished but cannot be navigated or understood by someone using assistive technology is not adequate.
 
@@ -17,9 +17,11 @@ Workplace training must communicate the tasks, choices and safety information st
 Instead of a visual map of five unlabelled icons, provide a list naming each step, its destination, who can help and the next action. Keep any map as a supplementary aid and give it a meaningful text equivalent. Review safety-critical wording with the responsible subject expert.
 
 ## Review and sign off
-Store a versioned source and a working copy in an approved location. Use your presentation application’s checker and assess the actual material. For sensitive documents, select approved local tools. On Mac, EverySlide can support selected corrections and readable formatting while preserving the source.
+Store a versioned source and a working copy in an approved location. Use your presentation application’s checker and assess the actual material. For sensitive documents, select approved local tools. EverySlide can support selected corrections and readable formatting while preserving the source, in the Mac app or in the [web version](https://everyslide.co.uk/check/). Both keep the slides on your device.
 
-Record which deck/version was reviewed, by whom, and remaining issues. Ask participants for feedback and ensure requested alternatives can be delivered. Automated accessibility findings do not replace training effectiveness, policy or safety review.
+For new material, start from the free [Company](https://everyslide.co.uk/resources/#company) or [Meetings](https://everyslide.co.uk/resources/#meetings) template. You may use them for presentations at work if you keep the credit on the last slide. You may not sell them.
+
+Record which deck/version was reviewed, by whom, and remaining issues. The EverySlide report lists what changed and what is left, so it can start that record. It does not show that anyone has checked the result. Ask participants for feedback and ensure requested alternatives can be delivered. Automated accessibility findings do not replace training effectiveness, policy or safety review.
 
 ## Sources and further reading
 

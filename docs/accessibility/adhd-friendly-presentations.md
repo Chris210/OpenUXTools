@@ -2,7 +2,7 @@
 
 Help learners orient, focus and return to the task through structure, pace and reduced unnecessary distraction.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 An ADHD-friendly presentation supports attention and orientation without assuming that every person with ADHD prefers the same slide design. W3C cognitive accessibility guidance encourages predictable structure, clear tasks and reducing unnecessary interruptions. Apply those principles to presentation design.
 
@@ -19,6 +19,8 @@ Instead of “Think about concepts and discuss,” write “1. Choose one concep
 For longer sessions, include explicit pauses, provide accessible materials in advance and maintain a consistent navigation structure. Invite preferences instead of prescribing colours or a fixed word limit.
 
 EverySlide offers optional overview slides, slide numbering, busy-slide flags and reduced motion. Some options are off by default or depend on supported layouts and sections. Its busy-slide thresholds are configurable design heuristics, not clinically validated limits. Check that automated changes preserve your teaching intent.
+
+To start with these options, answer “Who is this for?” with ADHD. This preset adds an overview slide and slide numbers, and reduces motion and sound. It is a starting point, and you can turn any change off. For a new deck, try the free [ADHD Friendly template](https://everyslide.co.uk/resources/#adhd-friendly).
 
 ## Sources and further reading
 

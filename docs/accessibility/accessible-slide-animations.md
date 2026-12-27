@@ -2,7 +2,7 @@
 
 Reduce distracting motion, preserve user control and provide alternatives to meaningful animation and media.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Animations can help explain a process, but movement, automatic advancement and flashing can create barriers. Assess whether motion is essential to the explanation. If not, a static slide often communicates the same content more predictably.
 
@@ -16,7 +16,7 @@ Animations can help explain a process, but movement, automatic advancement and f
 ## Example: a motion-heavy diagram
 A spinning process diagram can be replaced by a still sequence of four labelled panels. In a live lecture, reveal steps manually if the sequence aids explanation, and share a static accessible resource afterwards. Retain captions or a transcript if a video contains essential spoken information.
 
-EverySlide offers supported fixes for timed advancement, looping effects and optional reduction of motion and sound. It flags certain media for review; it does not analyse every video for all flashing or captioning problems. Verify the final media and layout yourself.
+EverySlide offers supported fixes for timed advancement, looping effects and optional reduction of motion and sound. It lists each video and sound, so you can check whether it needs a transcript or an audio description. It does not analyse every video for all flashing or captioning problems. Verify the final media and layout yourself.
 
 ## Sources and further reading
 

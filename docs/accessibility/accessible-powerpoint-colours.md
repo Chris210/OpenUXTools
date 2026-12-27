@@ -2,7 +2,7 @@
 
 Use tested solid colour pairs, contrast references and non-colour cues to build your own accessible presentation theme.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 A palette cannot make a deck accessible by itself. Choose colours for specific roles, measure each foreground/background combination and label information that colour represents. The examples below are original starting points for solid fills with opaque text. They are not validated presentation templates.
 
@@ -24,6 +24,8 @@ These ratios are calculated from WCAG sRGB relative luminance for the specified 
 4. Use a muted or tinted alternative if requested; do not presume everyone prefers the same tint.
 
 EverySlide offers optional background and contrast adjustments. It doesn't establish that a palette is universally suitable; recheck contrast and preserve chart distinctions when applying a colour change.
+
+If you would rather start from a finished file, the free [EverySlide templates](https://everyslide.co.uk/resources/) have text contrast of at least 7:1. Measure the contrast again if you change their colours.
 
 ## Sources and further reading
 

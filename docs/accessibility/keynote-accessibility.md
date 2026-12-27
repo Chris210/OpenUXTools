@@ -12,7 +12,7 @@ Keynote can be used to create readable presentations, but accessibility also dep
 
 ## If you use EverySlide
 
-[EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=keynote-accessibility) can process a Keynote file by converting it locally to PowerPoint using Keynote. It requires Keynote to be installed and may ask for permission to control the application.
+[EverySlide for Mac](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=keynote-accessibility) can process a Keynote file by converting it locally to PowerPoint using Keynote. It requires Keynote to be installed and may ask for permission to control the application. From version 1.1.0, EverySlide gives Keynote a temporary copy, so your original stays closed. The [web version](https://everyslide.co.uk/check/) does not open Keynote files. Export a .pptx from Keynote first if you want to use it.
 
 Review your converted copy carefully. Keynote–PowerPoint conversions can change font rendering, effects, animations and slide layout. Reading-order corrections may not survive a return to Keynote, and the project documentation notes that alt-text preservation on round trips has not been fully tested. Do not assume that exporting an improved PowerPoint deck automatically makes a Keynote or PDF copy accessible.
 

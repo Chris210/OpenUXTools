@@ -2,14 +2,14 @@
 
 An accessible virtual learning environment workflow for slide files, accessible alternatives and student-view checks.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Uploading a PowerPoint or PDF to a learning management system does not make the file accessible. Accessibility depends both on the course page and the document the student opens. Check each independently and follow your university’s platform configuration and guidance.
 
 ## Prepare before upload
 1. Retain the editable source and make an accessible working copy. Check titles, structure, contrast, descriptions, media and reading order.
 2. Provide meaningful equivalent information in the file, supporting notes or an accessible course page. Where a student needs detail from a graph, include the actual values in a usable form.
-3. If distributing PDF, inspect its tags, spoken sequence and text alternatives after export. Keep a suitable editable or alternative format where practical.
+3. If distributing PDF, inspect its tags, spoken sequence and text alternatives after export. Put the editable slides beside the PDF where you can. [W3C notes](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) that even a tagged PDF does not suit people with low vision or cognitive disabilities who need to change how the text looks.
 4. Use a descriptive filename, for example "Week 4 – Interview methods – slides.pptx."
 
 ## Moodle and Canvas
@@ -18,7 +18,7 @@ In Moodle, a File resource can provide a presentation with a descriptive title. 
 ## Student-view test
 Open the course as a learner would. Check that the link is discoverable and readable, the intended file opens, the text and sequence work with keyboard and assistive technology, and any supporting alternative is linked beside it. Update or replace old versions when you fix issues.
 
-EverySlide can support the local PowerPoint review on Mac before upload. It does not audit Moodle or Canvas course pages. Test both the file and its delivery context.
+EverySlide can support the PowerPoint review before upload, in the Mac app or in the [web version](https://everyslide.co.uk/check/). Both check the slides on your own device. It does not audit Moodle or Canvas course pages. Test both the file and its delivery context.
 
 ## Sources and further reading
 

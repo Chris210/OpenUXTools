@@ -2,14 +2,16 @@
 
 Prepare readable conference slides, accessible companion resources, and live delivery that includes audience members with different access needs.
 
-Open UX Tools · Published 21 December 2026
+Open UX Tools · Updated 27 December 2026
 
 An accessible conference presentation includes the projected deck, what the speaker says, any media and the material attendees receive afterwards. Plan for unfamiliar rooms, remote attendees and people who use assistive technology.
 
 ## Before the event
 - Ask the organiser about screen size, captioning, assistive listening arrangements, submission requirements and access to alternate formats.
 - Design for the furthest viewer. Use strong contrast, clear titles and large labels; provide detailed figures and references in an accessible companion resource.
+- Starting a new deck? The free [Conference template](https://everyslide.co.uk/resources/#conference) has large text and strong contrast.
 - Give images and graphs useful descriptions; supply equivalent numerical information where relevant.
+- Put what you will say about each figure in the speaker notes, so people who read the slides later can follow the argument.
 - Check your deck, send accessible materials in advance if permitted, and include a descriptive file name. Test any PDF rather than assuming it inherits slide accessibility.
 
 ## During the talk
@@ -18,7 +20,7 @@ Use the microphone; speak important visual information rather than saying “as 
 ## In the follow-up
 Share the reviewed source or approved accessible equivalent, transcript or recording captions where available, and a way for attendees to request alternative formats. Avoid releasing unpublished research without author or organiser permission.
 
-For a Mac workflow, EverySlide can apply supported fixes to an existing PowerPoint deck, produce a separate reviewed copy and provide an optional report. Review scientific results, image descriptions and layout yourself before submission. Keep the original and check that the event’s display software preserves fonts and layout.
+EverySlide, in the Mac app or the [web version](https://everyslide.co.uk/check/), can apply supported fixes to an existing PowerPoint deck, produce a separate reviewed copy and provide an optional report. Review scientific results, image descriptions and layout yourself before submission. Keep the original and check that the event’s display software preserves fonts and layout.
 
 ## Sources and further reading
 
