@@ -393,6 +393,8 @@ private struct WholeSlide: View {
     @Environment(AppModel.self) private var model
     let number: Int
     let height: CGFloat
+    /// The slide in the copy, not the original one.
+    var inCopy = false
     @State private var url: URL?
     @State private var aspect: CGFloat = 16.0 / 9.0
 
@@ -407,9 +409,173 @@ private struct WholeSlide: View {
             .overlay(shape.strokeBorder(OUX.border))
             .accessibilityHidden(true)
             .task {
-                guard let slide = await model.originalSlide(number) else { return }
+                guard let slide = inCopy ? await model.copiedSlide(number) : await model.originalSlide(number) else { return }
                 if let own = await Task.detached(operation: { SlideSize.aspect(ofPresentationAt: slide) }).value { aspect = own }
                 url = slide
             }
+    }
+}
+
+/// Everything else that Automatic leaves for a person, a slide at a time: the
+/// slides with something to check on the leading side, and the open one, as it
+/// is in the copy, with a box to tick for each thing.
+struct OtherChecksSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.ouxTextScale) private var scale
+    /// What there was to check when the sheet opened, so nothing leaves the
+    /// list while it is being worked on.
+    @State private var items: [Item]
+    // Ticks are kept here, so Cancel changes nothing.
+    @State private var ticked: Set<String> = []
+    @State private var current: Int
+
+    init(items: [Item]) {
+        let sorted = items.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
+        _items = State(initialValue: sorted)
+        _current = State(initialValue: sorted.first.map(Self.slide(of:)) ?? 1)
+    }
+
+    /// The whole deck's (slide 0) are listed with slide 1.
+    private static func slide(of item: Item) -> Int { max(item.slide, 1) }
+
+    private var slides: [Int] { Array(Set(items.map(Self.slide(of:)))).sorted() }
+    private func items(on slide: Int) -> [Item] { items.filter { Self.slide(of: $0) == slide } }
+    private func isDone(_ slide: Int) -> Bool { items(on: slide).allSatisfy { ticked.contains($0.id) } }
+    /// Counted as every other screen counts them.
+    private func count(_ items: [Item]) -> Int { items.reduce(0) { $0 + $1.left } }
+    /// The next slide still to do after this one, going round to the start.
+    private var next: Int? {
+        let others = slides.filter { $0 != current && !isDone($0) }
+        return others.first { $0 > current } ?? others.first
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Text("Other items to check").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                Text("Tick each one when you have looked at it. To change something, edit your saved copy.")
+                    .ouxFont(.body).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(OUX.space5)
+            Divider()
+            HStack(alignment: .top, spacing: 0) {
+                list.frame(width: 180 * min(scale, 1.4))
+                Divider()
+                ScrollView {
+                    detail
+                        .id(current)
+                        .padding(OUX.space5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            Divider()
+            buttons.padding(OUX.space4)
+        }
+        .frame(minWidth: 860, idealWidth: 1040, minHeight: 600, idealHeight: 700)
+        // The next slide is made ready while this one is checked.
+        .task(id: current) { if let next { _ = await model.copiedSlide(next) } }
+    }
+
+    private var list: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: OUX.space2) {
+                    ForEach(slides, id: \.self) { slide in row(slide).id(slide) }
+                }
+                .padding(OUX.space4)
+            }
+            .onChange(of: current) { proxy.scrollTo(current) }
+        }
+    }
+
+    private func row(_ slide: Int) -> some View {
+        let isCurrent = slide == current
+        let shape = RoundedRectangle(cornerRadius: OUX.radiusMedium)
+        return Button { open(slide) } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Slide \(slide)").ouxFont(.body, weight: .semibold)
+                // A tick as well as green, so colour is not the only sign.
+                Group {
+                    if isDone(slide) {
+                        Label("Done", systemImage: "checkmark").foregroundStyle(OUX.success)
+                    } else {
+                        Text("To do").foregroundStyle(OUX.textMuted)
+                    }
+                }
+                .ouxFont(.small)
+            }
+            .padding(.horizontal, OUX.space3)
+            .padding(.vertical, OUX.space2)
+            .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
+            .background(shape.fill(isCurrent ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(OUX.surface)))
+            .overlay(shape.strokeBorder(isCurrent ? AnyShapeStyle(OUX.accentText) : AnyShapeStyle(OUX.edge), lineWidth: isCurrent ? 1.5 : 1))
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+    }
+
+    private var detail: some View {
+        VStack(alignment: .leading, spacing: OUX.space4) {
+            WrapRow(spacing: OUX.space2, lineSpacing: 0) {
+                Text("Slide \(current)").ouxFont(.bodyLarge, weight: .bold).accessibilityAddTraits(.isHeader)
+                Text("Your accessible copy").ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            WholeSlide(number: current, height: scale > 1.3 ? 180 : 300, inCopy: true)
+            ForEach(items(on: current)) { item in
+                Toggle(isOn: Binding(
+                    get: { ticked.contains(item.id) },
+                    set: { on in if on { ticked.insert(item.id) } else { ticked.remove(item.id) } }
+                )) {
+                    VStack(alignment: .leading, spacing: OUX.space1) {
+                        Text(verbatim: title(of: item)).ouxFont(.body, weight: .semibold)
+                        Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    }
+                    .multilineTextAlignment(.leading)
+                }
+                .toggleStyle(.squashCheckbox)
+            }
+        }
+    }
+
+    private func title(of item: Item) -> String {
+        let name = model.name(of: item.checkId)
+        return item.slide == 0 ? "\(String(localized: "Whole deck")) · \(name)" : name
+    }
+
+    private var buttons: some View {
+        WrapRow(packing: .trailing) {
+            Text("\(count(items.filter { ticked.contains($0.id) })) of \(count(items)) checked")
+                .ouxFont(.small).monospacedDigit().foregroundStyle(OUX.textMuted)
+            Button { dismiss() } label: { Text("Cancel").controlText() }
+                .keyboardShortcut(.cancelAction)
+            if let next {
+                saveButton
+                Button { open(next) } label: { Text("Next Slide").controlText() }
+                    .prominentButton()
+                    .keyboardShortcut(.defaultAction)
+            } else {
+                saveButton
+                    .prominentButton()
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .controlSize(.large)
+    }
+
+    private var saveButton: some View {
+        Button {
+            model.tickOff(items.filter { ticked.contains($0.id) })
+            dismiss()
+        } label: { Text("Save and Close").controlText() }
+            .accessibilityIdentifier("others-save")
+    }
+
+    private func open(_ slide: Int) {
+        current = slide
+        model.announce(String(localized: "Slide \(slide)"))
     }
 }

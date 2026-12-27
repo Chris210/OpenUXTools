@@ -81,10 +81,10 @@ struct Badge: View {
         Label(kind.label, systemImage: kind.symbol)
             .ouxFont(.small, weight: .bold)
             .foregroundStyle(kind.colour)
-            // A change of state (such as Needs your review → Done) swaps the
-            // symbol with the system's replace effect rather than a cut.
-            .contentTransition(.symbolEffect(.replace))
-            .animation(OUXMotion.handoff, value: kind)
+            // A change of state is a cut. The words have different lengths, so
+            // a fade drew the old badge and the new one over each other.
+            .contentTransition(.identity)
+            .transaction(value: kind) { $0.animation = nil }
             .padding(.horizontal, OUX.space3)
             .padding(.vertical, OUX.space1)
             .overlay {
@@ -585,6 +585,8 @@ struct DropZone: View {
                     // Which files work goes last, under the action, so the box reads
                     // heading, action, details.
                     formats
+                        // A short window would otherwise cut the last link.
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, OUX.space2)
                 }
                 .padding(OUX.space7)

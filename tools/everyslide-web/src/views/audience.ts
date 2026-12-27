@@ -10,7 +10,7 @@ export const presetName = ({ need, audience }: Preset) => (audience ? `${need}, 
 
 /** The question, its follow-up for the needs that have one, and what the answer does. `show` sets the answer without asking `choose`. */
 export function audienceQuestion(now: Preset, choose: (preset: Preset) => void): { content: HTMLElement; show: (preset: Preset) => void } {
-  const about = h('div', { id: 'preset-about', class: 'preset__about' });
+  const about = h('ul', { id: 'preset-about', class: 'preset__about' });
   const picked = (preset: Preset) => { show(preset); choose(preset); };
   // The place is remembered across needs that have none, such as Low vision.
   const who = h('select', { id: 'who', class: 'field', 'aria-describedby': 'preset-about', onchange: () => picked(presetFor(who.value, where.value)) },
@@ -24,7 +24,7 @@ export function audienceQuestion(now: Preset, choose: (preset: Preset) => void):
     who.value = need;
     if (audience) where.value = audience;
     followUp.hidden = !audience;
-    about.replaceChildren(h('p', {}, description), ...(note ? [h('p', {}, note)] : []));
+    about.replaceChildren(h('li', {}, description), ...(note ? [h('li', {}, note)] : []));
   };
   show(now);
 

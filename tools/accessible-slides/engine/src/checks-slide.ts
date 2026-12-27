@@ -378,8 +378,10 @@ function insertHiddenTitle(ctx: Context, slide: Slide, text: string): void {
   // The title is there for screen readers and the outline, not to be seen:
   // 8 pt, one line, anchored to the bottom of its box above the slide, so it
   // can never spill down onto the slide whatever the template's title size.
+  // The gap under it is for Quick Look, which draws the line a little lower.
   const bodyPr = kid(body, NS.a, 'bodyPr')!;
   bodyPr.setAttribute('anchor', 'b');
+  bodyPr.setAttribute('bIns', '228600');
   bodyPr.setAttribute('wrap', 'square');
   for (const el of [...desc(body, NS.a, 'rPr'), ...desc(body, NS.a, 'endParaRPr')]) el.setAttribute('sz', String(HIDDEN_TITLE_SIZE));
   for (const run of desc(body, NS.a, 'r')) if (!kid(run, NS.a, 'rPr')) ensureRunProps(run).setAttribute('sz', String(HIDDEN_TITLE_SIZE));

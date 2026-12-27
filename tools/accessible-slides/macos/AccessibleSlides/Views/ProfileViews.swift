@@ -29,7 +29,8 @@ struct AudienceControl: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space2) {
+        // An empty line's height, so the questions stand apart from the details.
+        VStack(alignment: .leading, spacing: OUX.space5) {
             WrapRow(spacing: OUX.space4) {
                 who
                 if let preset, !preset.audience.isEmpty { place(preset) }

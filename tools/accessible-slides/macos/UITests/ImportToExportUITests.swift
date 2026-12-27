@@ -158,6 +158,19 @@ struct ImportToExportUITests {
         let save = saveWithoutChecking.exists ? saveWithoutChecking : primarySave
         #expect(save.exists, "Automatic did not reach the ready screen.")
         #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
+
+        // The lines under Before you share can be clicked.
+        let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
+        let old = "\(reader.value ?? "")"
+        reader.click()
+        #expect("\(reader.value ?? "")" != old, "The screen reader line was not ticked.")
+        app.descendants(matching: .any)["checklist-others"].firstMatch.click()
+        let closeOthers = app.buttons["others-save"].firstMatch
+        #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
+        app.sheets.firstMatch.checkBoxes.firstMatch.click()
+        closeOthers.click()
+        #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
+        #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button did not come back.")
         save.click()
 
         let heading = app.descendants(matching: .any)["saved-heading"].firstMatch

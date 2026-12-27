@@ -1107,6 +1107,12 @@ final class AppModel {
         return try? await slideCopies.url(of: number, in: beforeDeck)
     }
 
+    /// The same slide in the copy.
+    func copiedSlide(_ number: Int) async -> URL? {
+        guard let afterDeck, (1...max(slideCount, 1)).contains(number) else { return nil }
+        return try? await slideCopies.url(of: afterSlideNumber(number), in: afterDeck)
+    }
+
     /// What the preview on hand was made from (see `buildFingerprint`).
     @ObservationIgnored private var builtFingerprint: String?
 
@@ -1248,6 +1254,13 @@ final class AppModel {
         undoable(name(ofItem: itemId)) {
             if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
         }
+        buildPreviewSoon()
+    }
+
+    /// A person has looked at these and is happy with them.
+    func tickOff(_ items: [Item]) {
+        guard !items.isEmpty else { return }
+        undoable(String(localized: "Other items to check")) { reviewed.formUnion(items.map(\.tick)) }
         buildPreviewSoon()
     }
 

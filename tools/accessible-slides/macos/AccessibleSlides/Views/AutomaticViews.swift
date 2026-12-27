@@ -73,10 +73,10 @@ struct PresetNotes: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            Text(verbatim: preset.description.fromCatalogue)
+            bullet(preset.description.fromCatalogue)
             // At AAA the reading level is always nine years, so the note would be wrong.
             if !preset.note.isEmpty, model.catalogue?.level != .aaa {
-                Text(verbatim: preset.note.fromCatalogue)
+                bullet(preset.note.fromCatalogue)
             }
             Group {
                 if changed > 0 {
@@ -89,7 +89,16 @@ struct PresetNotes: View {
         }
         .ouxFont(.body)
         .fixedSize(horizontal: false, vertical: true)
-        .readableWidth()
+        // Chris's choice (27 December 2026): the words fill the box.
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .multilineTextAlignment(.leading)
+    }
+
+    private func bullet(_ words: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
+            Text(verbatim: "•").accessibilityHidden(true)
+            Text(verbatim: words)
+        }
     }
 }
 
@@ -160,6 +169,9 @@ private struct AutomaticReadyView: View {
     }
 
     @State private var fixing = false
+    @State private var checkingOthers = false
+    /// Ticked by hand: the app can't tell.
+    @State private var triedScreenReader = false
     /// Read so that the note changes with Settings › Automatic.
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
     private var review: ReviewList { model.review }
@@ -210,17 +222,29 @@ private struct AutomaticReadyView: View {
         VStack(alignment: .leading, spacing: OUX.space3) {
             GroupHeading(title: String(localized: "Before you share"))
             Card {
-                VStack(alignment: .leading, spacing: OUX.space3) {
+                VStack(alignment: .leading, spacing: 0) {
                     if review.altTextIsOff {
-                        line(String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are."))
+                        ChecklistLine(kind: .note, words: String(localized: "Alternative text is turned off in Settings › Automatic, so images with no alt text were left as they are."))
                     }
                     ForEach(Line.allCases.filter { listed.contains($0) || left($0) > 0 }, id: \.self) { kind in
-                        // These have no button here, so the line says where they are.
-                        line(words(kind), slides: kind == .others ? review.others.map { max($0.slide, 1) } : [], isDone: left(kind) == 0)
+                        ChecklistLine(
+                            kind: .opens,
+                            words: words(kind),
+                            detail: kind == .others && left(kind) > 0 ? slideList(review.others.map { max($0.slide, 1) }) : "",
+                            isDone: left(kind) == 0
+                        ) {
+                            if kind == .others { checkingOthers = true } else { fixing = true }
+                        }
+                        .disabled(model.isBusy)
+                        .accessibilityIdentifier("checklist-\(kind)")
                     }
-                    line(String(localized: "Check the file with a screen reader before you share it."))
+                    ChecklistLine(kind: .ticks, words: String(localized: "Check the file with a screen reader before you share it."), isDone: triedScreenReader) {
+                        triedScreenReader.toggle()
+                    }
+                    .accessibilityIdentifier("checklist-screen-reader")
                 }
-                .padding(OUX.space5)
+                // With the line's own edge, the circles start where words in other boxes do.
+                .padding(OUX.space2)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             Text(note)
@@ -229,27 +253,6 @@ private struct AutomaticReadyView: View {
         }
         .onAppear(perform: noteWhatIsLeft)
         .onChange(of: review.total) { noteWhatIsLeft() }
-    }
-
-    /// A circle to do, a tick when done: the shape and the words say which,
-    /// not the colour alone (WCAG 1.4.1).
-    private func line(_ words: String, slides: [Int] = [], isDone: Bool = false) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
-            Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(isDone ? OUX.success : OUX.textMuted)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: words).ouxFont(.body)
-                if isDone {
-                    Text("Done").ouxFont(.small).foregroundStyle(OUX.success)
-                } else if !slides.isEmpty {
-                    Text(verbatim: slideList(slides)).ouxFont(.small).foregroundStyle(OUX.textMuted)
-                }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(isDone ? Text(verbatim: "") : Text("To do"))
     }
 
     var body: some View {
@@ -300,6 +303,7 @@ private struct AutomaticReadyView: View {
                 titles: model.titles
             )
         }
+        .sheet(isPresented: $checkingOthers) { OtherChecksSheet(items: review.others) }
     }
 
     private var card: some View {
@@ -310,7 +314,7 @@ private struct AutomaticReadyView: View {
                 row(String(localized: "Text, contrast and layout fixed"), String(localized: "\(slides(["text-contrast", "larger-text", "line-spacing", "left-aligned", "dyslexia-font", "bold-emphasis", "no-capitals"])) slides"))
                 row(String(localized: "Animations and auto-advance removed"), String(localized: "\(slides(["reduce-motion", "timing"])) slides"))
             }
-            .padding(OUX.space5)
+            .padding(OUX.space4)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -324,5 +328,62 @@ private struct AutomaticReadyView: View {
             Text(value).ouxFont(.body, weight: .bold)
                 .accessibilityHidden(true)
         }
+    }
+}
+
+/// One thing to do before sharing. The whole line is the button, so the
+/// circle, the words and the space beside them all work.
+private struct ChecklistLine: View {
+    enum Kind { case note, opens, ticks }
+    let kind: Kind
+    let words: String
+    var detail = ""
+    var isDone = false
+    var action: () -> Void = {}
+    @State private var hovering = false
+    @Environment(\.isEnabled) private var isEnabled
+
+    /// A line that opens a list has nothing left to open once it is done.
+    private var isButton: Bool { kind == .ticks || (kind == .opens && !isDone) }
+
+    var body: some View {
+        if isButton {
+            Button(action: action) { content.contentShape(shape) }
+                .buttonStyle(.plain)
+                .background(hovering && isEnabled ? AnyShapeStyle(OUX.stepHighlight) : AnyShapeStyle(.clear), in: shape)
+                .onHover { hovering = $0 }
+                .accessibilityValue(isDone ? Text("Done") : Text("To do"))
+                .accessibilityAddTraits(kind == .ticks ? .isToggle : [])
+        } else {
+            content.accessibilityElement(children: .combine)
+        }
+    }
+
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: OUX.radiusMedium) }
+
+    /// A circle to do, a tick when done: the shape and the words say which,
+    /// not the colour alone (WCAG 1.4.1).
+    private var content: some View {
+        HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+            Image(systemName: kind == .note ? "info.circle" : isDone ? "checkmark.circle.fill" : "circle")
+                .foregroundStyle(isDone ? OUX.success : OUX.accentText)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: words).ouxFont(.body)
+                if isDone {
+                    Text("Done").ouxFont(.small).foregroundStyle(OUX.success).accessibilityHidden(isButton)
+                } else if !detail.isEmpty {
+                    Text(verbatim: detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            if kind == .opens, isButton {
+                Image(systemName: "chevron.forward").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
+            }
+        }
+        .padding(OUX.space2)
+        .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
     }
 }

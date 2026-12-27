@@ -39,6 +39,7 @@ const answers = {
   comments: { ...mixed, suggestAsComments: true },
   checked: { ...none, altText: alt(true)(pictures), titles: named(true) },
   off: { ...none, titles: named(true), enabled: { 'alt-text': false } },
+  ticked: { ...none, reviewed: JSON.parse(bridge.apply(deck, JSON.stringify(none), names)).value.items.filter((i) => i.status === 'flag' && !['alt-text', 'slide-titles'].includes(i.checkId)).map((i) => `${i.id}:flag`) },
   longer: { ...none, enabled: { 'overview-slide': true } }, // adds a slide at the start
 };
 for (const [name, options] of Object.entries(answers)) {

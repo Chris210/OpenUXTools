@@ -171,10 +171,19 @@ export class Context {
     return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
   }
 
+  /**
+   * True when a person has looked at something that was not changed and ticked
+   * it. The mark is not the one for keeping a change, so a change that was
+   * kept and later taken back still asks to be looked at.
+   */
+  private sawFlag(id: string): boolean {
+    return !!this.options.reviewed?.includes(`${id}:flag`);
+  }
+
   /** Marks a change that was taken back: nothing was fixed, so a person has to look. */
   flag(item: Item): void {
     item.status = 'flag';
-    item.left = Math.max(item.left, 1);
+    item.left = this.sawFlag(item.id) ? 0 : Math.max(item.left, 1);
   }
 
   /**
@@ -213,7 +222,7 @@ export class Context {
       status = reviewed ? 'fixed' : 'needs-review';
     }
     const changed = fix ? finding.changes ?? finding.count : 0;
-    const left = status === 'needs-review' || status === 'flag' ? finding.left ?? 1 : 0;
+    const left = status === 'needs-review' || (status === 'flag' && !this.sawFlag(id)) ? finding.left ?? 1 : 0;
     const existing = this.items.find((i) => i.id === id);
     if (existing) {
       // A second finding for the same place, such as another slide master:
@@ -222,7 +231,7 @@ export class Context {
       existing.changed += changed;
       if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
       if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
-      existing.left = existing.status === 'needs-review' || existing.status === 'flag' ? Math.max(existing.left, left, 1) : 0;
+      existing.left = existing.status === 'needs-review' || (existing.status === 'flag' && !this.sawFlag(id)) ? Math.max(existing.left, left, 1) : 0;
     } else {
       this.items.push({
         id,

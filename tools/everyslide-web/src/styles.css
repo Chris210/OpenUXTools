@@ -280,7 +280,8 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .preset { display: grid; gap: var(--oux-space-3); }
 .preset__menus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--oux-space-3) var(--oux-space-4); }
 .preset__field { display: grid; gap: var(--oux-space-1); }
-.preset__about { display: grid; gap: var(--oux-space-2); }
+.preset__about { display: grid; gap: var(--oux-space-2); margin-top: var(--oux-space-3); padding-left: 1.25em; list-style: disc; }
+.preset p { max-width: none; }
 .preset__edited { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--oux-space-2); }
 .asks { text-align: left; }
 .asks .preset { width: 100%; }
