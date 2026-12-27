@@ -39,6 +39,24 @@ jobs:
           xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
             -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
             -resultBundlePath "$RUNNER_TEMP/results.xcresult"
+      - name: Show why the app closed, if it crashed
+        if: failure()
+        run: |
+          # macOS writes the report a few seconds after the crash.
+          sleep 20
+          for report in ~/Library/Logs/DiagnosticReports/*.ips; do
+            [ -e "$report" ] || continue
+            echo "== $report"
+            python3 - "$report" <<'EOF'
+          import json, sys
+          lines = open(sys.argv[1]).read().split("\n", 1)
+          body = json.loads(lines[1])
+          print(body.get("exception"), body.get("termination"), body.get("asi"))
+          images = body.get("usedImages", [])
+          for frame in body["threads"][body.get("faultingThread", 0)]["frames"][:45]:
+              print(images[frame["imageIndex"]].get("name"), frame.get("symbol"), frame.get("sourceFile"), frame.get("sourceLine"))
+          EOF
+          done
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7

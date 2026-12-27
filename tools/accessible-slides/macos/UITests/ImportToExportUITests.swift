@@ -72,6 +72,14 @@ struct ImportToExportUITests {
         labelled.click()
     }
 
+    /// Does something, then waits for the element to show something else.
+    private func changes(_ element: XCUIElement, _ act: () -> Void) -> Bool {
+        let old = "\(element.value ?? "")", deadline = Date().addingTimeInterval(10)
+        act()
+        while "\(element.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
+        return "\(element.value ?? "")" != old
+    }
+
     /// The saved copy is a real PowerPoint package (a ZIP file) and the
     /// original deck is unchanged.
     private func checkSavedCopy(in saved: URL, original deck: URL, originalBytes: Data) throws {
@@ -106,18 +114,11 @@ struct ImportToExportUITests {
         if found.maxY > next.frame.minY - 20 {
             app.scrollViews.containing(.any, identifier: "fix-text-contrast").firstMatch.scroll(byDeltaX: 0, deltaY: -200)
         }
-        /// Does something, then waits for the switch to show something else.
-        func changesSwitch(_ act: () -> Void) -> Bool {
-            let old = "\(fix.value ?? "")", deadline = Date().addingTimeInterval(10)
-            act()
-            while "\(fix.value ?? "")" == old, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
-            return "\(fix.value ?? "")" != old
-        }
         print("Switch found at \(found), now at \(fix.frame), buttons at \(next.frame)")
-        #expect(changesSwitch { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
-        #expect(changesSwitch { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
+        #expect(changes(fix) { fix.click() }, "The text contrast switch did not change. Found at \(found), clicked at \(fix.frame), buttons at \(next.frame).")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back.")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: [.command, .shift]) }, "⇧⌘Z did not change the switch again.")
+        #expect(changes(fix) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the switch back the second time.")
 
         // Import: the deck is checked, then the app moves on to Choose fixes.
         pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear after the deck was checked.")
@@ -192,9 +193,7 @@ struct ImportToExportUITests {
         #expect(export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Preview did not finish.")
         // The lines under Before you share can be clicked.
         let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
-        let old = "\(reader.value ?? "")"
-        reader.click()
-        #expect("\(reader.value ?? "")" != old, "The screen reader line was not ticked.")
+        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked.")
         app.descendants(matching: .any)["checklist-others"].firstMatch.click()
         let closeOthers = app.buttons["others-save"].firstMatch
         #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
