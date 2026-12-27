@@ -2,7 +2,7 @@
 
 Choose and pilot presentation accessibility software for your university, with questions for teaching, IT and procurement.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Choose software around the whole teaching job: writing slides, repairing older ones, delivering them and supporting staff. No single tool covers all four.
 
@@ -26,7 +26,7 @@ Compare the results in a documented pilot rather than assuming a particular prod
 | Question | Answer |
 | --- | --- |
 | Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
-| Version described | EverySlide 1.0.15, for macOS 14 or later |
+| Version described | EverySlide 1.1.0, for macOS 14 or later |
 | Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. The app does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
 | Accounts and tracking | No account, analytics or tracking |
 | Network use | Contacts GitHub to look for updates. Help, download and feedback links open online pages. Slides are not sent. |

@@ -2,7 +2,7 @@
 
 PowerPoint’s checker helps while you write. EverySlide improves a finished deck. See what each one does, and when to use both.
 
-Open UX Tools · Updated 26 December 2026
+Open UX Tools · Updated 27 December 2026
 
 Use both. PowerPoint’s Accessibility Checker is built in, works while you write and recommends an action for each issue. EverySlide is a separate, free Mac app for a deck that already exists. It applies its supported fixes across the presentation, changes type and spacing for easier reading, and shows each slide before and after.
 
@@ -13,10 +13,10 @@ PowerPoint’s checker is ahead on contrast over pictures and gradients. EverySl
 | --- | --- | --- |
 | Where is it used? | Inside PowerPoint on Windows, Mac and the web | Standalone app on macOS 14 or later, with a web version for .pptx files |
 | When does it help most? | While you write | When the deck already exists |
-| How do I fix problems? | Review issues and recommended actions while editing | Apply every supported fix with Automatic, or decide one at a time with Review Each Change |
+| How do I fix problems? | Review issues and recommended actions while editing | Apply the supported fixes for your audience with Automatic, or decide one at a time with Review Each Change |
 | Does it preserve my original? | Save a working copy yourself before editing | Saves a separate improved file |
 | What about contrast over pictures? | Checked in current versions | Listed for you to check, not measured |
-| What about readability? | Change design and formatting using PowerPoint authoring tools | Offers 22 configurable neuroinclusive adjustments and flags |
+| What about readability? | Change design and formatting using PowerPoint authoring tools | Offers 23 configurable neuroinclusive adjustments and flags |
 | Does it guarantee accessibility? | No; issues still need manual review | No; selected checks and conversions still need review |
 
 ## A sensible combined workflow
