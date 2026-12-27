@@ -218,6 +218,9 @@ struct Sidebar: View {
             if model.mode == .pro {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
                     .accessibilityAddTraits(.isHeader)
+                    // One line down the sidebar: this heading, the step
+                    // numbers, the deck's icon and the lock.
+                    .padding(.horizontal, OUX.space3)
                 ForEach(ProStep.allCases) { step in
                     StepRow(step: step, highlight: highlight)
                 }
@@ -351,7 +354,7 @@ private struct StepRowContent: View {
                 }
                 Spacer()
             }
-            .padding(.horizontal, OUX.space2)
+            .padding(.horizontal, OUX.space3)
             .padding(.vertical, OUX.space1)
             .frame(minHeight: OUX.targetMinimum)
             .background {

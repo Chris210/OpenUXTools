@@ -31,6 +31,7 @@ Thank you for helping. These tools are for UX designers, researchers and educato
 - Apply Gestalt principles: group related controls (proximity, common region), keep similar things looking similar, and keep layouts calm and predictable.
 - Never justify text, and use bold rather than italics for emphasis.
 - Follow the shared [interaction patterns](docs/interaction-patterns.md): toggle squash, hold to confirm for deletes, pill glide, skeleton handoff, button to progress, origin-aware menus and search expand, each with its Reduce Motion, keyboard and VoiceOver rules.
+- Check every interface change against the 17 [polish rules](docs/ui-polish-rules.md).
 
 ## Before you open a pull request
 

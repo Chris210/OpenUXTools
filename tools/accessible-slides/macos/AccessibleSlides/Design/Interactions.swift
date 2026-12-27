@@ -147,7 +147,6 @@ private struct SquashSwitch: View {
     let isOn: Bool
     let isPressed: Bool
     let isFocused: Bool
-    @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -163,6 +162,7 @@ private struct SquashSwitch: View {
         // do, then settles back into a solid white knob. Earlier systems and
         // Reduce Transparency keep the flat squash.
         let lens = squash && !reduceTransparency && OUXGlassAvailability.isAvailable
+        let shadow = isOn ? OUX.accentShadow : Color.black
         ZStack(alignment: isOn ? .trailing : .leading) {
             // Off: a pale track with a 3:1 edge (WCAG 1.4.11). On: the
             // accent colour. The knob's side says the state without colour.
@@ -170,9 +170,9 @@ private struct SquashSwitch: View {
             if !isOn { Capsule().strokeBorder(OUX.border, lineWidth: 1) }
             Capsule()
                 .fill(Color.white.opacity(lens ? 0.3 : 1))
-                .overlay(Capsule().strokeBorder(Color.black.opacity(0.12), lineWidth: 0.5))
+                .overlay(Capsule().strokeBorder(shadow.opacity(0.12), lineWidth: 0.5))
                 .modifier(KnobLens(active: lens))
-                .shadow(color: .black.opacity(0.25), radius: lens ? 3 : 1, y: lens ? 1.5 : 0.5)
+                .shadow(color: shadow.opacity(isOn ? 0.45 : 0.25), radius: lens ? 3 : 1, y: lens ? 1.5 : 0.5)
                 .frame(
                     width: knob + (lens ? 12 : squash ? 6 : 0),
                     height: knob + (lens ? 6 : squash ? -2 : 0)
@@ -185,11 +185,22 @@ private struct SquashSwitch: View {
                 Capsule().strokeBorder(focusRing, lineWidth: 3).padding(-3.5)
             }
         }
-        .opacity(isEnabled ? 1 : 0.45)
+        .modifier(FadedWhenDisabled())
         // Drawn 22 pt tall, as macOS does, but 24 pt to click (SC 2.5.8).
         .frame(minHeight: 24)
         .animation(reduceMotion ? nil : OUXMotion.glide, value: isOn)
         .animation(reduceMotion ? nil : OUXMotion.press, value: isPressed)
+    }
+}
+
+/// Fades a control that can't be used as one picture. Without the group, each
+/// part fades by itself and the track shows through the knob. The group is
+/// left out of a working control, as Liquid Glass can't see past one.
+private struct FadedWhenDisabled: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        if isEnabled { content } else { content.compositingGroup().opacity(0.45) }
     }
 }
 
@@ -215,7 +226,6 @@ private struct SquashCheckbox: View {
     let isPressed: Bool
     let isFocused: Bool
     @Environment(\.ouxTextScale) private var scale
-    @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -239,7 +249,7 @@ private struct SquashCheckbox: View {
                     RoundedRectangle(cornerRadius: 6).strokeBorder(focusRing, lineWidth: 3).padding(-3.5)
                 }
             }
-            .opacity(isEnabled ? 1 : 0.45)
+            .modifier(FadedWhenDisabled())
             .animation(reduceMotion ? nil : OUXMotion.press, value: isPressed)
             // Sits on the baseline of the label's first line, as a Mac checkbox does.
             .alignmentGuide(.firstTextBaseline) { [scale] d in d[.bottom] - 2 * scale }

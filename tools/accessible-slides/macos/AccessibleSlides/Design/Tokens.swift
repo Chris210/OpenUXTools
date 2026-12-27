@@ -32,6 +32,9 @@ enum OUX {
     static let accentText = Contrast.readable(.controlAccentColor)
     /// The user's accent colour as a fill behind white text, at 5:1 or more.
     static let accentFill = Contrast.fillBehindWhite(.controlAccentColor)
+    /// A shadow on `accentFill`: a deep shade of the same colour, as black
+    /// looks grey and dirty on a colour.
+    static let accentShadow = Contrast.fillBehindWhite(.controlAccentColor, ratio: 14)
     static let success = Contrast.readable(.systemGreen)
     static let successFill = Contrast.fillBehindWhite(.systemGreen)
     static let warning = Contrast.readable(.systemOrange)
@@ -108,17 +111,17 @@ enum Contrast {
     }
 
     /// A system colour used as a fill behind white text or symbols. It is
-    /// returned unchanged when white on it reaches 5:1; otherwise it is
-    /// darkened just far enough. That is above the 4.5:1 WCAG asks for,
+    /// returned unchanged when white on it reaches `ratio`; otherwise it is
+    /// darkened just far enough. The usual 5:1 is above the 4.5:1 WCAG asks for,
     /// because Liquid Glass lightens the main button's fill a little.
-    static func fillBehindWhite(_ base: NSColor) -> Color {
+    static func fillBehindWhite(_ base: NSColor, ratio: CGFloat = 5) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             var result = base
             appearance.performAsCurrentDrawingAppearance {
                 let white = RGB(r: 1, g: 1, b: 1)
                 guard let colour = rgb(base, over: white) else { return }
-                if contrast(colour, white) >= 5 { return }
-                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= 5 }))
+                if contrast(colour, white) >= ratio { return }
+                result = nsColor(adjust(colour, towards: RGB(r: 0, g: 0, b: 0), until: { contrast($0, white) >= ratio }))
             }
             return result
         })
