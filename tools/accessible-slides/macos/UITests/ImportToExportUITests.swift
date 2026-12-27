@@ -132,8 +132,6 @@ struct ImportToExportUITests {
         for element in [step, slide, back] {
             #expect(element.exists && window.contains(element.frame), "\(element) is outside the window in Preview.")
         }
-        // The same checklist as in Automatic.
-        #expect(app.descendants(matching: .any)["checklist-screen-reader"].firstMatch.exists, "The checklist is missing from Preview.")
         pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
         // Export: the folder comes from the test, not the folder picker.
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
@@ -168,6 +166,30 @@ struct ImportToExportUITests {
 
         // The sidebar opened with the file, and has Start Again.
         #expect(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
+        save.click()
+
+        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
+        #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
+        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
+        // No report unless the person asks for one.
+        let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
+        #expect(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
+    }
+
+    @Test("Automatic: Review Items opens Preview, and the checklist works")
+    func reviewFromAutomatic() throws {
+        let (folder, deck, saved) = try makeWorkFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let app = launch(mode: "automatic", deck: deck, saveIn: saved)
+        defer { app.terminate() }
+
+        let review = app.buttons["review-items"].firstMatch
+        #expect(review.waitForExistence(timeout: Self.workTimeout), "Automatic did not offer to review the items.")
+        #expect(review.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The review button never became available.")
+        review.click()
+        let export = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Continue to Export'")).firstMatch
+        #expect(export.waitForExistence(timeout: Self.workTimeout), "Preview did not open.")
+        #expect(export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Preview did not finish.")
         // The lines under Before you share can be clicked.
         let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
         let old = "\(reader.value ?? "")"
@@ -179,14 +201,5 @@ struct ImportToExportUITests {
         app.sheets.firstMatch.checkBoxes.firstMatch.click()
         closeOthers.click()
         #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
-        #expect(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button did not come back.")
-        save.click()
-
-        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
-        #expect(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
-        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
-        // No report unless the person asks for one.
-        let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
-        #expect(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
     }
 }

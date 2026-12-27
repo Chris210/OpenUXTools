@@ -116,9 +116,6 @@ final class AppModel {
             }
         }
     }
-    var pendingMode: Mode?
-    /// Changes when a mode switch is cancelled, so the Mode control redraws on the current mode.
-    var modeControlVersion = 0
 
     // MARK: The open file
 
@@ -1439,14 +1436,13 @@ final class AppModel {
     /// the Export button can show its progress (button to progress).
     var isExporting = false
 
-    /// Saves the accessible copy through the Mac's own Save dialog. With
-    /// `chooseFormat` (Automatic, which has no Export step), the dialog's
-    /// accessory view also offers the format and the report.
-    func export(chooseFormat: Bool = false) async {
+    /// Saves the accessible copy through the Mac's own Save dialog. The
+    /// format and reports come from the Export step or, in Automatic, Settings.
+    func export() async {
         guard !isBusy, !isExporting, let fileURL else { return }
         errorMessage = nil
         let generation = fileGeneration
-        guard let destination = chooseDestination(for: fileURL, chooseFormat: chooseFormat), generation == fileGeneration else { return }
+        guard let destination = chooseDestination(for: fileURL), generation == fileGeneration else { return }
         if CopyNames.isSameFile(destination, fileURL) {
             fail(String(localized: "Choose a different file name. EverySlide never overwrites the original."))
             return
@@ -1548,34 +1544,22 @@ final class AppModel {
     /// suggested name. Returns the chosen file, with the format's extension,
     /// and keeps the name for the report. Not sandboxed, so the report and
     /// profile can be written beside it.
-    private func chooseDestination(for original: URL, chooseFormat: Bool) -> URL? {
+    private func chooseDestination(for original: URL) -> URL? {
         // Debug builds only: the UI tests cannot use the Save dialog.
         if let folder = UITestSupport.exportFolder {
             return folder.appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension)
         }
+        let folder = original.deletingLastPathComponent()
+        if mode == .automatic, !AutomaticChoices.asksWhereToSave, FileManager.default.isWritableFile(atPath: folder.path) {
+            return CopyNames.unused(folder.appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension))
+        }
         let panel = NSSavePanel()
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
-        panel.directoryURL = original.deletingLastPathComponent()
+        panel.directoryURL = folder
         panel.nameFieldStringValue = safeBaseName + "." + exportFormat.fileExtension
         panel.allowedContentTypes = [exportFormat.contentType]
-        let options = SaveOptions(format: exportFormat.isAvailable ? exportFormat : .pptx, reports: reportFormats)
-        if chooseFormat {
-            let accessory = NSHostingView(rootView: SaveAccessoryView(options: options, note: automaticFormatNote) { [weak panel] format in
-                // The dialog changes the extension in the name field to match.
-                // Weak: the panel holds this view, so a strong reference
-                // would keep every panel alive.
-                panel?.allowedContentTypes = [format.contentType]
-            })
-            accessory.frame.size = accessory.fittingSize
-            panel.accessoryView = accessory
-            panel.allowedContentTypes = [options.format.contentType]
-        }
         guard panel.runModal() == .OK, var url = panel.url else { return nil }
-        if chooseFormat {
-            exportFormat = options.format
-            reportFormats = options.reports
-        }
         if url.pathExtension.lowercased() != exportFormat.fileExtension {
             // The dialog has not asked about replacing a file with this name.
             url = CopyNames.unused(url.deletingPathExtension().appendingPathExtension(exportFormat.fileExtension))
@@ -1645,19 +1629,9 @@ final class AppModel {
 
     // MARK: Mode switching
 
+    /// Every choice about the deck is kept, so switching does not ask first.
     func requestMode(_ newMode: Mode) {
         guard newMode != mode else { return }
-        if fileURL != nil { pendingMode = newMode } else { mode = newMode }
-    }
-
-    func cancelModeSwitch() {
-        pendingMode = nil
-        modeControlVersion += 1
-    }
-
-    func confirmModeSwitch() {
-        guard let newMode = pendingMode else { return }
-        pendingMode = nil
         mode = newMode
         guard fileURL != nil else { return }
         stopWorkOnFile()
@@ -1673,6 +1647,22 @@ final class AppModel {
         } else {
             Task { await runAutomatic() }
         }
+    }
+
+    /// From Automatic's results to Preview in Review Each Change, with the
+    /// copy already made, on the first slide with something to review.
+    func reviewItems() {
+        guard mode == .automatic, !isBusy, preview != nil, let analysis else { return }
+        let slide = review.slides.min() ?? previewSlide
+        mode = .pro
+        stopWorkOnFile()
+        automaticStage = .upload
+        step = .preview
+        furthestStep = .preview
+        startOnDeviceSuggestions(analysis)
+        startAltTextSuggestions()
+        announce(String(localized: "Step \(step.rawValue + 1), \(step.title)"))
+        Task { await showSlide(slide) }
     }
 
     /// A check, title or alt text pass still running for the other mode or

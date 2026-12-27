@@ -9,6 +9,13 @@ enum AutomaticChoices {
     /// "write" (default) or "comments".
     static let uncheckedKey = "automaticUncheckedSuggestions"
 
+    /// The last answer to "Where will they use it?".
+    static let audienceKey = "audience"
+    static let asksWhereKey = "automaticAsksWhereToSave"
+
+    /// On unless switched off. Automatic then saves beside the original.
+    static var asksWhereToSave: Bool { UserDefaults.standard.object(forKey: asksWhereKey) as? Bool ?? true }
+
     /// In the window, unchecked alt text and titles are written into the
     /// file by default. With this on, they are left as comments on their
     /// slides instead, as the Make Slides Accessible action always does.

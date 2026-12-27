@@ -13,8 +13,10 @@ import UniformTypeIdentifiers
 /// a switch or a limit is changed by hand.
 struct AudienceControl: View {
     @Environment(AppModel.self) private var model
+    /// Automatic's start page leaves the place to Settings › Automatic.
+    var asksWhere = true
     /// Remembered across needs that have no follow-up, such as Low vision.
-    @State private var audience = ""
+    @AppStorage(AutomaticChoices.audienceKey) private var audience = ""
 
     private var presets: [Preset] { model.catalogue?.presets ?? [] }
     private var preset: Preset? { presets.first { $0.id == model.profileChoice.presetID } }
@@ -24,7 +26,7 @@ struct AudienceControl: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             WrapRow(spacing: OUX.space4) {
                 who
-                if let preset, !preset.audience.isEmpty { place(preset) }
+                if asksWhere, let preset, !preset.audience.isEmpty { place(preset) }
             }
             if let preset { PresetNotes(preset: preset) }
         }

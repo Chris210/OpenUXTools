@@ -1,23 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Before you share": what is left for a person to check in the copy. The same
-// list is on Automatic's results, in Preview and on Export (Chris, 27 December
-// 2026), so both modes count and say the same things.
+// list is in Preview and on Export. Automatic's results have a short form with
+// one button (Chris, 27 December 2026: as few choices as possible there).
 
 import SwiftUI
 
 struct ShareChecklist: View {
     @Environment(AppModel.self) private var model
-    /// Automatic shows only what belongs to the profile (Chris, 27 December
-    /// 2026). Review Each Change can open the rest.
-    var offersOutside = false
-
     /// The list that is open.
     @State private var open: Line?
     /// What was left when this screen opened, so a line is ticked off when it
     /// is done instead of going away.
     @State private var listed: Set<Line> = []
-    /// Read so that the note changes with Settings › Automatic.
-    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
     private var review: ReviewList { model.review }
 
     private enum Line: Identifiable {
@@ -82,21 +76,8 @@ struct ShareChecklist: View {
                 .padding(OUX.space2)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Group {
-                // What Settings › Automatic chose to do with unchecked suggestions.
-                if review.suggestions > 0 {
-                    Text(unchecked == "comments"
-                         ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
-                         : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
-                }
-                Text("Automatic fixes cannot prove that a presentation is fully accessible.")
-                if !offersOutside, !review.outside.isEmpty {
-                    Text("Other items are only those for the profile you chose. An accessibility report also lists problems outside it.")
-                }
-            }
-            .ouxFont(.small).foregroundStyle(OUX.textMuted)
-            .fixedSize(horizontal: false, vertical: true)
-            if offersOutside, !review.outside.isEmpty {
+            ShareNotes(review: review)
+            if !review.outside.isEmpty {
                 Button { open = .outside } label: { Text(verbatim: words(.outside)).controlText() }
                     .controlSize(.large)
                     .disabled(model.isBusy)
@@ -118,6 +99,60 @@ struct ShareChecklist: View {
                 )
             }
         }
+    }
+}
+
+/// The checklist's short form for Automatic: what is missing, in words, and
+/// one way to all of it.
+struct ShareSummary: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let review = model.review
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            GroupHeading(title: String(localized: "Before you share"))
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                if review.altTextIsOff { Text("Alternative text is turned off, so images with no alt text were left as they are.") }
+                // Never left out: nobody should share a copy without knowing.
+                if review.missingAltText > 0 { Text("Images with no alt text: \(review.missingAltText).").fontWeight(.semibold) }
+                Text("Check the file with a screen reader before you share it.")
+            }
+            .ouxFont(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            if review.total > 0 {
+                Button { model.reviewItems() } label: { Text("Review Items: \(review.total)").controlText() }
+                    .controlSize(.large)
+                    .disabled(model.isBusy || model.isExporting)
+                    .accessibilityHint(Text("Review Each Change"))
+                    .accessibilityIdentifier("review-items")
+            }
+            ShareNotes(review: review)
+            if !review.outside.isEmpty {
+                Text("Other items are only those for the profile you chose. An accessibility report also lists problems outside it.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// What saving now would do, and what no app can promise.
+private struct ShareNotes: View {
+    let review: ReviewList
+    /// Read so that the note changes with Settings › Automatic.
+    @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space1) {
+            if review.suggestions > 0 {
+                Text(unchecked == "comments"
+                     ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
+                     : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
+            }
+            Text("Automatic fixes cannot prove that a presentation is fully accessible.")
+        }
+        .ouxFont(.small).foregroundStyle(OUX.textMuted)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

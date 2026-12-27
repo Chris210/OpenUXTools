@@ -63309,220 +63309,6 @@
         }
       }
     },
-    "PDF and ODP export need LibreOffice, which is free. You can still choose a different format each time you export." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يتطلب التصدير بتنسيقي PDF وODP برنامج LibreOffice، وهو مجاني. لا يزال بإمكانك اختيار تنسيق مختلف في كل مرة تصدّر فيها."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exportar a PDF i ODP requereix el LibreOffice, que és gratuït. Igualment pots triar un altre format cada vegada que exportis."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Export do PDF a ODP vyžaduje bezplatný LibreOffice. Při každém exportu můžete přesto zvolit jiný formát."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae allforio PDF ac ODP angen LibreOffice, sydd am ddim. Gallwch ddewis fformat gwahanol bob tro y byddwch chi’n allforio o hyd."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksport til PDF og ODP kræver LibreOffice, som er gratis. Du kan stadig vælge et andet format, hver gang du eksporterer."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Für den PDF- und ODP-Export wird LibreOffice benötigt, das kostenlos ist. Sie können bei jedem Export trotzdem ein anderes Format wählen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Η εξαγωγή σε PDF και ODP απαιτεί το δωρεάν LibreOffice. Μπορείτε πάντως να επιλέγετε άλλη μορφή σε κάθε εξαγωγή."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para exportar a PDF y ODP se necesita LibreOffice, que es gratuito. Puedes elegir otro formato cada vez que exportes."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF- ja ODP-vienti vaatii ilmaisen LibreOfficen. Voit silti valita eri muodon aina kun viet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L’exportation PDF et ODP nécessite LibreOffice, qui est gratuit. Vous pouvez toujours choisir un autre format à chaque exportation."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ייצוא ל-PDF ול-ODP דורש את LibreOffice, שהוא חינמי. עדיין אפשר לבחור פורמט אחר בכל ייצוא."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF और ODP एक्सपोर्ट के लिए मुफ़्त LibreOffice चाहिए। आप हर एक्सपोर्ट पर फिर भी कोई दूसरा फ़ॉर्मैट चुन सकते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksport u PDF i ODP zahtijeva besplatni LibreOffice. Pri svakom eksportu i dalje možete odabrati drugi format."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A PDF- és ODP-exportáláshoz az ingyenes LibreOffice kell. Minden exportáláskor választhat más formátumot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ekspor PDF dan ODP memerlukan LibreOffice, yang gratis. Anda tetap bisa memilih format lain setiap kali mengekspor."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L’esportazione PDF e ODP richiede LibreOffice, gratuito. Puoi comunque scegliere un formato diverso ogni volta che esporti."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF と ODP の書き出しには無料の LibreOffice が必要です。書き出すたびに別の形式を選ぶこともできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF 및 ODP로 내보내려면 무료 LibreOffice가 필요합니다. 내보낼 때마다 다른 형식을 선택할 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksport PDF dan ODP memerlukan LibreOffice, yang percuma. Anda masih boleh memilih format lain setiap kali anda mengeksport."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksport til PDF og ODP krever LibreOffice, som er gratis. Du kan fortsatt velge et annet format hver gang du eksporterer."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exporteren naar pdf en ODP vereist het gratis LibreOffice. Je kunt bij elke export nog steeds een ander formaat kiezen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksport do PDF i ODP wymaga bezpłatnego LibreOffice. Przy każdym eksporcie nadal możesz wybrać inny format."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A exportação para PDF e ODP requer o LibreOffice, que é gratuito. Você ainda pode escolher outro formato sempre que exportar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A exportação para PDF e ODP requer o LibreOffice, que é gratuito. Pode ainda escolher outro formato sempre que exportar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exportul PDF și ODP necesită LibreOffice, care este gratuit. Puteți alege totuși alt format la fiecare export."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Для экспорта в PDF и ODP нужен бесплатный LibreOffice. При каждом экспорте можно выбрать другой формат."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Export do PDF a ODP vyžaduje bezplatný LibreOffice. Pri každom exporte môžete aj tak zvoliť iný formát."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Izvoz v PDF in ODP zahteva brezplačni LibreOffice. Ob vsakem izvozu lahko vseeno izberete drug zapis."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Export till PDF och ODP kräver LibreOffice, som är gratis. Du kan fortfarande välja ett annat format varje gång du exporterar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "การส่งออกเป็น PDF และ ODP ต้องใช้ LibreOffice ซึ่งใช้ได้ฟรี คุณยังเลือกรูปแบบอื่นได้ทุกครั้งที่ส่งออก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF ve ODP olarak dışa aktarmak için ücretsiz LibreOffice gerekir. Her dışa aktarmada yine de farklı bir biçim seçebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Для експорту в PDF і ODP потрібен безкоштовний LibreOffice. Під час кожного експорту можна вибрати інший формат."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Xuất PDF và ODP cần LibreOffice, phần mềm miễn phí. Bạn vẫn có thể chọn định dạng khác mỗi lần xuất."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "导出为 PDF 和 ODP 需要免费的 LibreOffice。每次导出时，你仍然可以选择其他格式。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "輸出為 PDF 和 ODP 需要免費的 LibreOffice。每次輸出時，你仍然可以選擇其他格式。"
-          }
-        }
-      }
-    },
     "PDF and ODP export use LibreOffice, which is free. Install LibreOffice from libreoffice.org, then export again. PowerPoint export works without it." : {
       "localizations" : {
         "ar" : {
@@ -80223,434 +80009,6 @@
         }
       }
     },
-    "Switch to %@" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الانتقال إلى %@"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Canviar a %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Přepnout na: %@"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Newid i %@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Skift til %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zu %@ wechseln"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Μετάβαση σε %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cambiar a %@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaihda: %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passer en %@"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "מעבר אל %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इस पर जाएँ: %@"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prijeđi na: %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Váltás: %@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Beralih ke %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passa a %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@に切り替える"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@(으)로 전환"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tukar ke %@"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bytt til %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Schakel over naar %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Przełącz na %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mudar para %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mudar para %@"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Treci la: %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перейти в режим «%@»"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prepnúť na: %@"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preklopi na: %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Byt till %@"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "สลับไปที่ %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Şuna geç: %@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перейти: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chuyển sang %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "切换到%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "切換到%@"
-          }
-        }
-      }
-    },
-    "Switch to %@?" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الانتقال إلى «%@»؟"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vols canviar a «%@»?"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Přepnout na „%@“?"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Newid i “%@”?"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Skift til “%@”?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zu „%@“ wechseln?"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Μετάβαση σε «%@»;"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "¿Cambiar a «%@»?"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaihdetaanko tilaan ”%@”?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passer à « %@ » ?"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "לעבור אל ״%@״?"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“%@” पर जाएँ?"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prijeći na „%@”?"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Átvált erre: %@?"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Beralih ke “%@”?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passare a «%@»?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「%@」に切り替えますか？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "‘%@’(으)로 전환하시겠습니까?"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tukar ke “%@”?"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bytte til «%@»?"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Overschakelen naar ‘%@’?"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Przełączyć na „%@”?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mudar para “%@”?"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mudar para “%@”?"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Treceți la „%@”?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перейти в режим «%@»?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prepnúť na „%@“?"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preklopim na »%@«?"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Byta till ”%@”?"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "สลับไปที่ “%@” หรือไม่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“%@” moduna geçilsin mi?"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Перейти в режим «%@»?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chuyển sang “%@”?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "切换到“%@”？"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "要切換到「%@」嗎？"
-          }
-        }
-      }
-    },
     "Text in this app" : {
       "localizations" : {
         "ar" : {
@@ -93588,220 +92946,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你可以在這裡下載："
-          }
-        }
-      }
-    },
-    "You can still choose a different format, and whether to include the report, each time you export." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا يزال بإمكانك في كل مرة تصدّر فيها اختيار تنسيق مختلف، وتحديد ما إذا كنت تريد تضمين التقرير."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Igualment pots triar un altre format, i si vols incloure l’informe, cada vegada que exportis."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Při každém exportu můžete přesto zvolit jiný formát a to, zda přiložit zprávu."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gallwch ddewis fformat gwahanol, a dewis a ydych am gynnwys yr adroddiad, bob tro y byddwch chi’n allforio o hyd."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du kan stadig vælge et andet format, og om rapporten skal med, hver gang du eksporterer."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sie können bei jedem Export trotzdem ein anderes Format wählen und entscheiden, ob der Bericht dabei sein soll."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Μπορείτε πάντως να επιλέγετε άλλη μορφή, και αν θα συμπεριληφθεί η αναφορά, σε κάθε εξαγωγή."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cada vez que exportes, puedes elegir otro formato y decidir si incluir el informe."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voit silti valita eri muodon, ja sen, liitetäänkö raportti, aina kun viet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "À chaque exportation, vous pouvez toujours choisir un autre format et décider d’inclure ou non le rapport."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "עדיין אפשר לבחור פורמט אחר, ואם לכלול את הדוח, בכל ייצוא."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आप हर एक्सपोर्ट पर फिर भी दूसरा फ़ॉर्मैट चुन सकते हैं, और यह भी कि रिपोर्ट शामिल करनी है या नहीं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pri svakom eksportu i dalje možete odabrati drugi format i hoćete li uključiti izvješće."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Minden exportáláskor választhat más formátumot, és eldöntheti, hogy mellékeli-e a jelentést."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Setiap kali mengekspor, Anda tetap bisa memilih format lain dan menentukan apakah laporan disertakan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puoi comunque scegliere un formato diverso, e se includere il rapporto, ogni volta che esporti."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "書き出すたびに、別の形式を選んだり、レポートを含めるかどうかを決めたりできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "내보낼 때마다 다른 형식과 보고서 포함 여부를 선택할 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anda masih boleh memilih format lain, dan sama ada untuk menyertakan laporan, setiap kali anda mengeksport."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du kan fortsatt velge et annet format, og om rapporten skal tas med, hver gang du eksporterer."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Je kunt bij elke export nog steeds een ander formaat kiezen, en of je het rapport toevoegt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Przy każdym eksporcie nadal możesz wybrać inny format oraz to, czy dołączyć raport."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sempre que exportar, você ainda pode escolher outro formato e decidir se inclui o relatório."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sempre que exportar, pode ainda escolher outro formato e decidir se inclui o relatório."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puteți alege totuși alt format și dacă includeți raportul la fiecare export."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "При каждом экспорте можно выбрать другой формат и решить, добавлять ли отчёт."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pri každom exporte môžete aj tak zvoliť iný formát a to, či priložiť správu."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ob vsakem izvozu lahko vseeno izberete drug zapis in ali naj bo poročilo vključeno."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du kan fortfarande välja ett annat format, och om rapporten ska tas med, varje gång du exporterar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "คุณยังเลือกรูปแบบอื่น และเลือกว่าจะรวมรายงานหรือไม่ ได้ทุกครั้งที่ส่งออก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Her dışa aktarmada yine de farklı bir biçim seçebilir ve raporun eklenip eklenmeyeceğine karar verebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Під час кожного експорту можна вибрати інший формат і те, чи додавати звіт."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bạn vẫn có thể chọn định dạng khác, và có kèm báo cáo hay không, mỗi lần xuất."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "每次导出时，你仍然可以选择其他格式，并决定是否包含报告。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "每次輸出時，你仍然可以選擇其他格式，並決定是否包含報告。"
           }
         }
       }
@@ -116308,430 +115452,858 @@
         }
       }
     },
-    "Automatic makes every change that is switched on, without asking. Your profile, your answers and the changes you undid are kept, and the original is not changed." : {
+    "Images with no alt text: %lld." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يجري «تلقائي» كل تغيير مفعَّل من دون سؤال. يُحتفظ بملفك وإجاباتك والتغييرات التي تراجعت عنها، ولا يتغير الأصل."
+            "value" : "صور بلا نص بديل: %lld."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Automàtic» fa tots els canvis activats, sense preguntar. Es conserven el perfil, les respostes i els canvis que has desfet, i l’original no es modifica."
+            "value" : "Imatges sense text alternatiu: %lld."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Režim „Automatický“ provede všechny zapnuté změny bez ptaní. Váš profil, odpovědi i vrácené změny zůstanou zachovány a originál se nezmění."
+            "value" : "Obrázky bez alternativního textu: %lld."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae “Awtomatig” yn gwneud pob newid sydd ymlaen, heb ofyn. Cedwir eich proffil, eich atebion a’r newidiadau a ddadwnaethoch, ac ni newidir y gwreiddiol."
+            "value" : "Delweddau heb destun amgen: %lld."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Automatisk” foretager alle ændringer, der er slået til, uden at spørge. Din profil, dine svar og de ændringer, du har fortrudt, bevares, og originalen ændres ikke."
+            "value" : "Billeder uden alternativ tekst: %lld."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Automatisch“ nimmt alle eingeschalteten Änderungen ohne Rückfrage vor. Ihr Profil, Ihre Antworten und die rückgängig gemachten Änderungen bleiben erhalten, und das Original wird nicht verändert."
+            "value" : "Bilder ohne Alt-Text: %lld."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Η λειτουργία «Αυτόματη» κάνει κάθε ενεργοποιημένη αλλαγή χωρίς να ρωτά. Το προφίλ, οι απαντήσεις και οι αλλαγές που αναιρέσατε διατηρούνται και το πρωτότυπο δεν αλλάζει."
+            "value" : "Εικόνες χωρίς εναλλακτικό κείμενο: %lld."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Automático» hace todos los cambios activados, sin preguntar. Se conservan tu perfil, tus respuestas y los cambios que deshiciste, y el original no se modifica."
+            "value" : "Imágenes sin texto alternativo: %lld."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "”Automaattinen” tekee kaikki päällä olevat muutokset kysymättä. Profiilisi, vastauksesi ja kumoamasi muutokset säilyvät, eikä alkuperäinen muutu."
+            "value" : "Kuvat ilman vaihtoehtoista tekstiä: %lld."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« Automatique » effectue toutes les modifications activées, sans rien demander. Votre profil, vos réponses et les modifications annulées sont conservés, et l’original n’est pas modifié."
+            "value" : "Images sans texte alternatif : %lld."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "״אוטומטי״ מבצע כל שינוי שמופעל, בלי לשאול. הפרופיל, התשובות והשינויים שביטלת נשמרים, והמקור אינו משתנה."
+            "value" : "תמונות ללא טקסט חלופי: %lld."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“ऑटोमैटिक” बिना पूछे हर चालू बदलाव करता है। आपकी प्रोफ़ाइल, आपके जवाब और पहले जैसे किए गए बदलाव बने रहते हैं, और मूल फ़ाइल नहीं बदलती।"
+            "value" : "बिना ऑल्ट टेक्स्ट वाली इमेज: %lld."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Automatski” radi svaku uključenu promjenu bez pitanja. Vaš profil, odgovori i poništene promjene ostaju sačuvani, a izvornik se ne mijenja."
+            "value" : "Slike bez zamjenskog teksta: %lld."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A(z) „Automatikus” minden bekapcsolt változtatást kérdés nélkül elvégez. A profil, a válaszok és a visszavont változtatások megmaradnak, az eredeti nem változik."
+            "value" : "Alternatív szöveg nélküli képek: %lld."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Otomatis” melakukan setiap perubahan yang aktif tanpa bertanya. Profil, jawaban, dan perubahan yang Anda urungkan tetap disimpan, dan file asli tidak diubah."
+            "value" : "Gambar tanpa teks alt: %lld."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Automatica” applica tutte le modifiche attive, senza chiedere. Il profilo, le risposte e le modifiche annullate vengono conservati e l’originale non viene modificato."
+            "value" : "Immagini senza testo alternativo: %lld."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「自動」は、オンになっている変更を確認なしですべて行います。プロファイル、回答、取り消した変更は保持され、元のファイルは変更されません。"
+            "value" : "代替テキストのない画像: %lld。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "‘자동’은(는) 켜져 있는 모든 변경을 묻지 않고 적용합니다. 프로필, 답변, 실행 취소한 변경 사항은 유지되며 원본은 바뀌지 않습니다."
+            "value" : "대체 텍스트가 없는 이미지: %lld개."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Automatik” membuat setiap perubahan yang dihidupkan tanpa bertanya. Profil, jawapan dan perubahan yang anda buat asal dikekalkan, dan fail asal tidak diubah."
+            "value" : "Imej tanpa teks alt: %lld."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Automatisk» gjør alle endringer som er slått på, uten å spørre. Profilen, svarene og endringene du angret, beholdes, og originalen endres ikke."
+            "value" : "Bilder uten alternativ tekst: %lld."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "‘Automatisch’ maakt elke ingeschakelde wijziging zonder te vragen. Je profiel, je antwoorden en de ongedaan gemaakte wijzigingen blijven bewaard en het origineel verandert niet."
+            "value" : "Afbeeldingen zonder alt-tekst: %lld."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Automatyczny” wprowadza każdą włączoną zmianę bez pytania. Profil, odpowiedzi i cofnięte zmiany zostają zachowane, a oryginał się nie zmienia."
+            "value" : "Obrazy bez tekstu alternatywnego: %lld."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Automático” faz todas as mudanças ativadas, sem perguntar. Seu perfil, suas respostas e as mudanças que você desfez são mantidos, e o original não é alterado."
+            "value" : "Imagens sem texto alternativo: %lld."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Automático” faz todas as alterações ativadas, sem perguntar. O seu perfil, as suas respostas e as alterações que desfez são mantidos, e o original não é alterado."
+            "value" : "Imagens sem texto alternativo: %lld."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Automat” face fiecare modificare activată, fără să întrebe. Profilul, răspunsurile și modificările anulate se păstrează, iar originalul nu se schimbă."
+            "value" : "Imagini fără text alternativ: %lld."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Режим «Автоматический» вносит все включённые изменения без вопросов. Ваш профиль, ответы и отменённые изменения сохраняются, а оригинал не меняется."
+            "value" : "Изображения без альтернативного текста: %lld."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Režim „Automatický“ vykoná každú zapnutú zmenu bez pýtania. Váš profil, odpovede a vrátené zmeny zostanú zachované a originál sa nezmení."
+            "value" : "Obrázky bez alternatívneho textu: %lld."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "»Samodejno« naredi vsako vklopljeno spremembo brez vprašanj. Vaš profil, odgovori in razveljavljene spremembe se ohranijo, izvirnik pa se ne spremeni."
+            "value" : "Slike brez nadomestnega besedila: %lld."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "”Automatiskt” gör alla ändringar som är påslagna utan att fråga. Din profil, dina svar och de ändringar du har ångrat behålls, och originalet ändras inte."
+            "value" : "Bilder utan alternativtext: %lld."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“อัตโนมัติ” ทำทุกการเปลี่ยนแปลงที่เปิดอยู่โดยไม่ถาม โปรไฟล์ คำตอบ และการเปลี่ยนแปลงที่คุณเลิกทำจะยังอยู่ และต้นฉบับไม่เปลี่ยน"
+            "value" : "ภาพที่ไม่มีข้อความแทนภาพ: %lld"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Otomatik”, açık olan her değişikliği sormadan yapar. Profiliniz, yanıtlarınız ve geri aldığınız değişiklikler korunur, özgün dosya değişmez."
+            "value" : "Alternatif metni olmayan görüntüler: %lld."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Режим «Автоматичний» вносить усі ввімкнені зміни без запитань. Ваш профіль, відповіді та скасовані зміни зберігаються, а оригінал не змінюється."
+            "value" : "Зображення без альтернативного тексту: %lld."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Tự động” thực hiện mọi thay đổi đang bật mà không hỏi. Hồ sơ, câu trả lời và các thay đổi bạn đã hoàn tác được giữ lại, còn bản gốc không thay đổi."
+            "value" : "Hình ảnh không có văn bản thay thế: %lld."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“自动”会直接进行所有已打开的更改，不再询问。你的配置、回答和撤销的更改都会保留，原始文件不会改变。"
+            "value" : "没有替代文本的图像：%lld。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「自動」會直接進行所有已開啟的更改，不再詢問。你的設定檔、回答和還原的更改都會保留，原始檔案不會改變。"
+            "value" : "沒有替代文字的影像：%lld。"
           }
         }
       }
     },
-    "Review Each Change lets you check each change before you export. Your profile and your answers are kept, and the original is not changed." : {
+    "Review Items: %lld" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتيح لك «مراجعة كل تغيير» مراجعة كل تغيير قبل التصدير. يُحتفظ بملفك وإجاباتك، ولا يتغير الأصل."
+            "value" : "مراجعة العناصر: %lld"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Revisar cada canvi» et permet comprovar cada canvi abans d’exportar. Es conserven el perfil i les respostes, i l’original no es modifica."
+            "value" : "Revisa els elements: %lld"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Režim „Kontrolovat každou změnu“ vám umožní zkontrolovat každou změnu před exportem. Váš profil a odpovědi zůstanou zachovány a originál se nezmění."
+            "value" : "Zkontrolovat položky: %lld"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae “Adolygu Pob Newid” yn gadael i chi wirio pob newid cyn allforio. Cedwir eich proffil a’ch atebion, ac ni newidir y gwreiddiol."
+            "value" : "Adolygu eitemau: %lld"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Gennemgå hver ændring” lader dig tjekke hver ændring, før du eksporterer. Din profil og dine svar bevares, og originalen ændres ikke."
+            "value" : "Gennemgå punkter: %lld"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit „Jede Änderung prüfen“ können Sie jede Änderung vor dem Export prüfen. Ihr Profil und Ihre Antworten bleiben erhalten, und das Original wird nicht verändert."
+            "value" : "Punkte prüfen: %lld"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Η λειτουργία «Έλεγχος κάθε αλλαγής» σάς επιτρέπει να ελέγξετε κάθε αλλαγή πριν από την εξαγωγή. Το προφίλ και οι απαντήσεις σας διατηρούνται και το πρωτότυπο δεν αλλάζει."
+            "value" : "Έλεγχος στοιχείων: %lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Revisar cada cambio» te permite comprobar cada cambio antes de exportar. Se conservan tu perfil y tus respuestas, y el original no se modifica."
+            "value" : "Revisar elementos: %lld"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "”Tarkista jokainen muutos” antaa tarkistaa jokaisen muutoksen ennen vientiä. Profiilisi ja vastauksesi säilyvät, eikä alkuperäinen muutu."
+            "value" : "Tarkista kohdat: %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« Vérifier chaque modification » vous permet de vérifier chaque modification avant l’exportation. Votre profil et vos réponses sont conservés, et l’original n’est pas modifié."
+            "value" : "Vérifier les éléments : %lld"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "״בדיקת כל שינוי״ מאפשר לבדוק כל שינוי לפני הייצוא. הפרופיל והתשובות נשמרים, והמקור אינו משתנה."
+            "value" : "בדיקת פריטים: %lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“हर बदलाव जाँचें” में आप एक्सपोर्ट से पहले हर बदलाव जाँच सकते हैं। आपकी प्रोफ़ाइल और आपके जवाब बने रहते हैं, और मूल फ़ाइल नहीं बदलती।"
+            "value" : "आइटम की समीक्षा करें: %lld"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Provjeri svaku promjenu” omogućuje vam provjeru svake promjene prije izvoza. Vaš profil i odgovori ostaju sačuvani, a izvornik se ne mijenja."
+            "value" : "Pregledaj stavke: %lld"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A(z) „Minden módosítás ellenőrzése” módban exportálás előtt minden változtatást ellenőrizhet. A profil és a válaszok megmaradnak, az eredeti nem változik."
+            "value" : "Elemek áttekintése: %lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Tinjau Setiap Perubahan” memungkinkan Anda memeriksa setiap perubahan sebelum mengekspor. Profil dan jawaban Anda tetap disimpan, dan file asli tidak diubah."
+            "value" : "Tinjau item: %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Controlla ogni modifica” ti permette di controllare ogni modifica prima di esportare. Il profilo e le risposte vengono conservati e l’originale non viene modificato."
+            "value" : "Controlla gli elementi: %lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「変更を一つずつ確認」では、書き出す前に変更を1つずつ確認できます。プロファイルと回答は保持され、元のファイルは変更されません。"
+            "value" : "項目を確認: %lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "‘각 변경 검토’에서는 내보내기 전에 각 변경을 확인할 수 있습니다. 프로필과 답변은 유지되며 원본은 바뀌지 않습니다."
+            "value" : "항목 검토: %lld"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Semak Setiap Perubahan” membolehkan anda menyemak setiap perubahan sebelum mengeksport. Profil dan jawapan anda dikekalkan, dan fail asal tidak diubah."
+            "value" : "Semak item: %lld"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Gjennomgå hver endring» lar deg kontrollere hver endring før du eksporterer. Profilen og svarene beholdes, og originalen endres ikke."
+            "value" : "Gå gjennom punkter: %lld"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Met ‘Elke wijziging controleren’ controleer je elke wijziging voordat je exporteert. Je profiel en je antwoorden blijven bewaard en het origineel verandert niet."
+            "value" : "Controleer onderdelen: %lld"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Sprawdzaj każdą zmianę” pozwala sprawdzić każdą zmianę przed eksportem. Profil i odpowiedzi zostają zachowane, a oryginał się nie zmienia."
+            "value" : "Sprawdź elementy: %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Revisar cada alteração” permite conferir cada mudança antes de exportar. Seu perfil e suas respostas são mantidos, e o original não é alterado."
+            "value" : "Revisar itens: %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Rever cada alteração” permite verificar cada alteração antes de exportar. O seu perfil e as suas respostas são mantidos, e o original não é alterado."
+            "value" : "Rever itens: %lld"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Verifică fiecare modificare” vă permite să verificați fiecare modificare înainte de export. Profilul și răspunsurile se păstrează, iar originalul nu se schimbă."
+            "value" : "Verifică elementele: %lld"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Режим «Проверять каждое изменение» позволяет проверить каждое изменение перед экспортом. Ваш профиль и ответы сохраняются, а оригинал не меняется."
+            "value" : "Проверить элементы: %lld"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Režim „Kontrolovať každú zmenu“ vám umožní skontrolovať každú zmenu pred exportom. Váš profil a odpovede zostanú zachované a originál sa nezmení."
+            "value" : "Skontrolovať položky: %lld"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "»Preveri vsako spremembo« vam omogoča, da pred izvozom preverite vsako spremembo. Vaš profil in odgovori se ohranijo, izvirnik pa se ne spremeni."
+            "value" : "Preglej elemente: %lld"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "”Granska varje ändring” låter dig kontrollera varje ändring innan du exporterar. Din profil och dina svar behålls, och originalet ändras inte."
+            "value" : "Granska punkter: %lld"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“ตรวจทุกการเปลี่ยนแปลง” ให้คุณตรวจแต่ละการเปลี่ยนแปลงก่อนส่งออก โปรไฟล์และคำตอบของคุณจะยังอยู่ และต้นฉบับไม่เปลี่ยน"
+            "value" : "ตรวจทานรายการ: %lld"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Her Değişikliği Gözden Geçir”, dışa aktarmadan önce her değişikliği denetlemenizi sağlar. Profiliniz ve yanıtlarınız korunur, özgün dosya değişmez."
+            "value" : "Öğeleri incele: %lld"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Режим «Перевіряти кожну зміну» дає змогу перевірити кожну зміну перед експортом. Ваш профіль і відповіді зберігаються, а оригінал не змінюється."
+            "value" : "Переглянути елементи: %lld"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Xem lại từng thay đổi” cho phép bạn kiểm tra từng thay đổi trước khi xuất. Hồ sơ và câu trả lời của bạn được giữ lại, còn bản gốc không thay đổi."
+            "value" : "Xem lại các mục: %lld"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“逐项检查修改”让你在导出前检查每项更改。你的配置和回答都会保留，原始文件不会改变。"
+            "value" : "检查项目：%lld"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「逐項檢查修改」讓你在輸出前檢查每項更改。你的設定檔和回答都會保留，原始檔案不會改變。"
+            "value" : "檢查項目：%lld"
+          }
+        }
+      }
+    },
+    "Ask where to save each copy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السؤال عن مكان حفظ كل نسخة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pregunta on s’ha de desar cada còpia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ptát se, kam uložit každou kopii"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gofyn ble i gadw pob copi"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spørg, hvor hver kopi skal gemmes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bei jeder Kopie nach dem Speicherort fragen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ερώτηση για τη θέση αποθήκευσης κάθε αντιγράφου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preguntar dónde guardar cada copia"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kysy, mihin kukin kopio tallennetaan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demander où enregistrer chaque copie"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לשאול היכן לשמור כל עותק"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर कॉपी कहाँ सहेजनी है, यह पूछें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pitaj gdje spremiti svaku kopiju"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kérdezze meg, hová kerüljön az egyes másolatok mentése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tanyakan tempat menyimpan setiap salinan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiedi dove salvare ogni copia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コピーの保存先を毎回確認する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "사본을 저장할 위치를 매번 묻기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tanya tempat menyimpan setiap salinan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spør hvor hver kopi skal lagres"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vraag waar elke kopie moet worden bewaard"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pytaj, gdzie zapisać każdą kopię"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perguntar onde salvar cada cópia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perguntar onde guardar cada cópia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Întreabă unde se salvează fiecare copie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спрашивать, где сохранить каждую копию"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pýtať sa, kam uložiť každú kópiu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vprašaj, kam shraniti vsako kopijo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fråga var varje kopia ska sparas"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ถามตำแหน่งที่จะบันทึกสำเนาแต่ละครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her kopyanın nereye kaydedileceğini sor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Запитувати, де зберегти кожну копію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hỏi nơi lưu mỗi bản sao"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每次询问副本的存储位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每次詢問副本的儲存位置"
+          }
+        }
+      }
+    },
+    "When this is off, Automatic saves the copy beside the original without asking." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عند إيقاف هذا الخيار، يحفظ «تلقائي» النسخة بجانب الملف الأصلي دون سؤال."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quan està desactivat, «Automàtic» desa la còpia al costat de l’original sense preguntar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Když je volba vypnutá, režim „Automatický“ uloží kopii vedle originálu bez ptaní."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pan fydd hyn wedi’i ddiffodd, mae “Awtomatig” yn cadw’r copi wrth ymyl y gwreiddiol heb ofyn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Når dette er slået fra, gemmer “Automatisk” kopien ved siden af originalen uden at spørge."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn dies ausgeschaltet ist, sichert „Automatisch“ die Kopie ohne Nachfrage neben dem Original."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Όταν είναι ανενεργό, η λειτουργία «Αυτόματη» αποθηκεύει το αντίγραφο δίπλα στο πρωτότυπο χωρίς ερώτηση."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si está desactivado, «Automático» guarda la copia junto al original sin preguntar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kun tämä on pois päältä, ”Automaattinen” tallentaa kopion alkuperäisen viereen kysymättä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si cette option est désactivée, « Automatique » enregistre la copie à côté de l’original sans demander."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כשהאפשרות כבויה, המצב ״אוטומטי״ שומר את העותק ליד המקור בלי לשאול."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसके बंद होने पर “ऑटोमैटिक” बिना पूछे कॉपी को मूल फ़ाइल के साथ सहेजता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kad je isključeno, „Automatski“ sprema kopiju pokraj izvornika bez pitanja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ha ki van kapcsolva, a(z) „Automatikus” mód kérdés nélkül az eredeti mellé menti a másolatot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika ini nonaktif, “Otomatis” menyimpan salinan di samping file asli tanpa bertanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando è disattivato, “Automatica” salva la copia accanto all’originale senza chiedere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "オフの場合、「自動」は確認せずに元のファイルと同じ場所にコピーを保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 옵션을 끄면 ‘자동’에서 묻지 않고 원본과 같은 위치에 사본을 저장합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apabila dimatikan, “Automatik” menyimpan salinan di sebelah fail asal tanpa bertanya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Når dette er av, lagrer «Automatisk» kopien ved siden av originalen uten å spørre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als dit uitstaat, bewaart ‘Automatisch’ de kopie naast het origineel zonder te vragen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gdy ta opcja jest wyłączona, tryb „Automatyczny” zapisuje kopię obok oryginału bez pytania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando está desativado, “Automático” salva a cópia ao lado do original sem perguntar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando está desativado, “Automático” guarda a cópia junto ao original sem perguntar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Când este dezactivat, „Automat” salvează copia lângă original fără să întrebe."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Если параметр выключен, режим «Автоматический» сохраняет копию рядом с оригиналом без вопросов."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keď je voľba vypnutá, režim „Automatický“ uloží kópiu vedľa originálu bez pýtania."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ko je izklopljeno, »Samodejno« shrani kopijo poleg izvirnika brez vprašanja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "När detta är av sparar ”Automatiskt” kopian bredvid originalet utan att fråga."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เมื่อปิดอยู่ “อัตโนมัติ” จะบันทึกสำเนาไว้ข้างต้นฉบับโดยไม่ถาม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu kapalıyken “Otomatik”, kopyayı sormadan özgün dosyanın yanına kaydeder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Якщо вимкнено, режим «Автоматичний» зберігає копію поруч з оригіналом без запитань."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Khi tắt, “Tự động” lưu bản sao bên cạnh bản gốc mà không hỏi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "关闭后，“自动”会将副本直接存储在原始文件旁边，不再询问。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "關閉後，「自動」會將副本直接儲存在原始檔案旁邊，不再詢問。"
           }
         }
       }

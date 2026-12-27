@@ -49,7 +49,7 @@ private struct AutomaticUploadView: View {
             )
             // Before the file, because Automatic starts as soon as it has one.
             Card {
-                AudienceControl()
+                AudienceControl(asksWhere: false)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
@@ -157,6 +157,7 @@ private struct AutomaticWorkingView: View {
 
 private struct AutomaticReadyView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage(AutomaticChoices.asksWhereKey) private var asksWhere = true
 
     private func slides(_ checks: [String]) -> Int {
         Set((model.preview?.items ?? []).filter { checks.contains($0.checkId) && $0.slide > 0 && ($0.status == .fixed || $0.status == .needsReview) }.map(\.slide)).count
@@ -179,20 +180,25 @@ private struct AutomaticReadyView: View {
                 Text("Changes you undid are left out of this copy: \(model.excluded.count).").ouxFont(.body)
             }
             ConvertedFromPDFNote()
-            ShareChecklist()
+            ShareSummary()
             ExportError()
             // Shorter than in Preview, so the warning and these stay in view together.
             PreviewSlides(maxSlideHeight: 280, isStep: false)
             GrowthNote()
             card
+            if let note = model.automaticFormatNote {
+                Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             // One next step, whatever is left on the list. Start Again is in
             // the sidebar, as in Review Each Change.
             StepActions(
-                nextTitle: String(localized: "Export Accessible Copy…"),
+                // An ellipsis only when a dialogue follows (HIG).
+                nextTitle: asksWhere ? String(localized: "Export Accessible Copy…") : String(localized: "Export Accessible Copy"),
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Exporting…"),
-                next: { Task { await model.export(chooseFormat: true) } }
+                next: { Task { await model.export() } }
             )
         }
         .frame(maxWidth: .infinity, alignment: .leading)

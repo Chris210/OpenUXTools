@@ -137,18 +137,6 @@ struct RootView: View {
         // Reduce Motion: no animation anywhere in the window.
         .respectsReduceMotion()
         .frame(minWidth: 640, minHeight: 512)
-        .confirmationDialog(
-            "Switch to \(model.pendingMode?.label ?? "")?",
-            isPresented: Binding(get: { model.pendingMode != nil }, set: { if !$0 && model.pendingMode != nil { model.cancelModeSwitch() } }),
-            titleVisibility: .visible
-        ) {
-            Button("Switch to \(model.pendingMode?.label ?? "")") { model.confirmModeSwitch() }
-            Button("Cancel", role: .cancel) { model.cancelModeSwitch() }
-        } message: {
-            Text(model.pendingMode == .automatic
-                ? "Automatic makes every change that is switched on, without asking. Your profile, your answers and the changes you undid are kept, and the original is not changed."
-                : "Review Each Change lets you check each change before you export. Your profile and your answers are kept, and the original is not changed.")
-        }
         // A file that could not be opened while another one is open. The start
         // page says the same thing itself when no file is open.
         .alert("This file can’t be opened", isPresented: Binding(get: { model.openProblem != nil }, set: { if !$0 { model.openProblem = nil } }), presenting: model.openProblem) { problem in
@@ -194,8 +182,6 @@ struct ModeSwitch: View {
 
     var body: some View {
         HStack(spacing: OUX.space2) {
-            // The pill follows the real mode, so it glides only once a
-            // switch is confirmed, and stays put if it is cancelled.
             PillPicker(
                 label: String(localized: "Mode"),
                 selection: Binding(get: { model.mode }, set: { model.requestMode($0) }),
