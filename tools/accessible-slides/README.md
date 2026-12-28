@@ -237,6 +237,8 @@ The **Make Slides Accessible** action applies the changes in your [profile](#pre
 
 Files you open are added to **File › Open Recent** and the app's Dock menu, like other Mac apps. **Clear Menu** empties that list and the app's own Recent list on the start page.
 
+**Your answers are kept as you make them:** alt text, titles, ticks, undone changes, reading order and replaced text. If the app quits, or you open another file, open the same presentation again to carry on, even if you have moved or renamed it. Done on the saved sheet and **Start Again** delete them; otherwise they are deleted 90 days after your last change. They stay in `~/Library/Application Support/EverySlide/Answers` on this Mac, without the file's name (`SavedAnswers.swift`).
+
 Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
 ## Known limits

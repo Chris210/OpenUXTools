@@ -36478,216 +36478,216 @@
         }
       }
     },
-    "Confidential information in your slides stays confidential. EverySlide reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files and temporary preview copies." : {
+    "Confidential information in your slides stays confidential. EverySlide reads your file and saves a new accessible copy next to it. It never changes the original. On this Mac it keeps only your settings, a list of recent files, temporary preview copies and, for up to 90 days, your answers for presentations you have not finished." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى المعلومات السرية في شرائحك سرية. يقرأ EverySlide ملفك ويحفظ بجانبه نسخة ميسّرة جديدة، ولا يغيّر الملف الأصلي أبدًا. على جهاز Mac هذا، يحتفظ فقط بإعداداتك وقائمة بالملفات الأخيرة ونسخ معاينة مؤقتة."
+            "value" : "تبقى المعلومات السرية في شرائحك سرية. يقرأ EverySlide ملفك ويحفظ بجانبه نسخة ميسّرة جديدة، ولا يغيّر الملف الأصلي أبدًا. على جهاز Mac هذا، يحتفظ فقط بإعداداتك وقائمة بالملفات الأخيرة ونسخ معاينة مؤقتة، وبإجاباتك عن العروض التقديمية التي لم تنتهِ منها لمدة تصل إلى 90 يومًا."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La informació confidencial de les teves diapositives continua sent confidencial. EverySlide llegeix el teu fitxer i desa una nova còpia accessible al costat. Mai no canvia l’original. En aquest Mac només desa la teva configuració, una llista de fitxers recents i còpies temporals de la previsualització."
+            "value" : "La informació confidencial de les teves diapositives continua sent confidencial. EverySlide llegeix el teu fitxer i desa una nova còpia accessible al costat. Mai no canvia l’original. En aquest Mac només desa la teva configuració, una llista de fitxers recents, còpies temporals de la previsualització i, durant un màxim de 90 dies, les teves respostes per a les presentacions que no has acabat."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Důvěrné informace ve vašich snímcích zůstávají důvěrné. EverySlide přečte váš soubor a vedle něj uloží novou přístupnou kopii. Originál nikdy nemění. Na tomto Macu uchovává jen vaše nastavení, seznam nedávných souborů a dočasné kopie náhledu."
+            "value" : "Důvěrné informace ve vašich snímcích zůstávají důvěrné. EverySlide přečte váš soubor a vedle něj uloží novou přístupnou kopii. Originál nikdy nemění. Na tomto Macu uchovává jen vaše nastavení, seznam nedávných souborů, dočasné kopie náhledu a po dobu až 90 dnů vaše odpovědi k prezentacím, které jste nedokončili."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae gwybodaeth gyfrinachol yn eich sleidiau’n aros yn gyfrinachol. Mae EverySlide yn darllen eich ffeil ac yn cadw copi hygyrch newydd wrth ei hymyl. Dydy e byth yn newid y gwreiddiol. Ar y Mac hwn, dim ond eich gosodiadau, rhestr o ffeiliau diweddar a chopïau rhagolwg dros dro y mae’n eu cadw."
+            "value" : "Mae gwybodaeth gyfrinachol yn eich sleidiau’n aros yn gyfrinachol. Mae EverySlide yn darllen eich ffeil ac yn cadw copi hygyrch newydd wrth ei hymyl. Dydy e byth yn newid y gwreiddiol. Ar y Mac hwn, dim ond eich gosodiadau, rhestr o ffeiliau diweddar, copïau rhagolwg dros dro ac, am hyd at 90 diwrnod, eich atebion ar gyfer cyflwyniadau nad ydych wedi’u gorffen y mae’n eu cadw."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fortrolige oplysninger i dine slides forbliver fortrolige. EverySlide læser din fil og gemmer en ny tilgængelig kopi ved siden af den. Originalen ændres aldrig. På denne Mac gemmer den kun dine indstillinger, en liste over seneste filer og midlertidige eksempelkopier."
+            "value" : "Fortrolige oplysninger i dine slides forbliver fortrolige. EverySlide læser din fil og gemmer en ny tilgængelig kopi ved siden af den. Originalen ændres aldrig. På denne Mac gemmer den kun dine indstillinger, en liste over seneste filer, midlertidige eksempelkopier og i op til 90 dage dine svar til præsentationer, du ikke er færdig med."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vertrauliche Informationen in Ihren Folien bleiben vertraulich. EverySlide liest Ihre Datei und sichert daneben eine neue barrierefreie Kopie. Das Original wird nie verändert. Auf diesem Mac speichert sie nur Ihre Einstellungen, eine Liste zuletzt verwendeter Dateien und temporäre Vorschaukopien."
+            "value" : "Vertrauliche Informationen in Ihren Folien bleiben vertraulich. EverySlide liest Ihre Datei und sichert daneben eine neue barrierefreie Kopie. Das Original wird nie verändert. Auf diesem Mac speichert sie nur Ihre Einstellungen, eine Liste zuletzt verwendeter Dateien, temporäre Vorschaukopien und bis zu 90 Tage lang Ihre Antworten zu Präsentationen, die Sie noch nicht abgeschlossen haben."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Οι εμπιστευτικές πληροφορίες στις διαφάνειές σας παραμένουν εμπιστευτικές. Το EverySlide διαβάζει το αρχείο σας και αποθηκεύει δίπλα του ένα νέο προσβάσιμο αντίγραφο. Δεν αλλάζει ποτέ το πρωτότυπο. Σε αυτό το Mac κρατά μόνο τις ρυθμίσεις σας, μια λίστα πρόσφατων αρχείων και προσωρινά αντίγραφα προεπισκόπησης."
+            "value" : "Οι εμπιστευτικές πληροφορίες στις διαφάνειές σας παραμένουν εμπιστευτικές. Το EverySlide διαβάζει το αρχείο σας και αποθηκεύει δίπλα του ένα νέο προσβάσιμο αντίγραφο. Δεν αλλάζει ποτέ το πρωτότυπο. Σε αυτό το Mac κρατά μόνο τις ρυθμίσεις σας, μια λίστα πρόσφατων αρχείων, προσωρινά αντίγραφα προεπισκόπησης και, για έως 90 ημέρες, τις απαντήσεις σας για παρουσιάσεις που δεν έχετε ολοκληρώσει."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La información confidencial de tus diapositivas sigue siendo confidencial. EverySlide lee tu archivo y guarda una nueva copia accesible a su lado. Nunca cambia el original. En este Mac solo guarda tus ajustes, una lista de archivos recientes y copias temporales de la vista previa."
+            "value" : "La información confidencial de tus diapositivas sigue siendo confidencial. EverySlide lee tu archivo y guarda una nueva copia accesible a su lado. Nunca cambia el original. En este Mac solo guarda tus ajustes, una lista de archivos recientes, copias temporales de la vista previa y, durante un máximo de 90 días, tus respuestas para las presentaciones que no has terminado."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diojesi luottamukselliset tiedot pysyvät luottamuksellisina. EverySlide lukee tiedostosi ja tallentaa sen viereen uuden saavutettavan kopion. Alkuperäistä ei koskaan muuteta. Tällä Macilla se säilyttää vain asetuksesi, luettelon viimeksi käytetyistä tiedostoista ja väliaikaiset esikatselukopiot."
+            "value" : "Diojesi luottamukselliset tiedot pysyvät luottamuksellisina. EverySlide lukee tiedostosi ja tallentaa sen viereen uuden saavutettavan kopion. Alkuperäistä ei koskaan muuteta. Tällä Macilla se säilyttää vain asetuksesi, luettelon viimeksi käytetyistä tiedostoista, väliaikaiset esikatselukopiot ja enintään 90 päivän ajan vastauksesi keskeneräisiin esityksiin."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les informations confidentielles de vos diapositives restent confidentielles. EverySlide lit votre fichier et enregistre une nouvelle copie accessible à côté. Elle ne modifie jamais l’original. Sur ce Mac, elle conserve uniquement vos réglages, une liste de fichiers récents et des copies d’aperçu temporaires."
+            "value" : "Les informations confidentielles de vos diapositives restent confidentielles. EverySlide lit votre fichier et enregistre une nouvelle copie accessible à côté. Elle ne modifie jamais l’original. Sur ce Mac, elle conserve uniquement vos réglages, une liste de fichiers récents, des copies d’aperçu temporaires et, pendant 90 jours au maximum, vos réponses pour les présentations que vous n’avez pas terminées."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מידע סודי בשקפים שלך נשאר סודי. EverySlide קורא את הקובץ ושומר לידו עותק נגיש חדש. הוא אף פעם לא משנה את המקור. ב-Mac הזה נשמרים רק ההגדרות, רשימת קבצים אחרונים ועותקי תצוגה מקדימה זמניים."
+            "value" : "מידע סודי בשקפים שלך נשאר סודי. EverySlide קורא את הקובץ ושומר לידו עותק נגיש חדש. הוא אף פעם לא משנה את המקור. ב-Mac הזה נשמרים רק ההגדרות, רשימת קבצים אחרונים, עותקי תצוגה מקדימה זמניים, ולמשך 90 יום לכל היותר, התשובות שלך למצגות שלא הושלמו."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी स्लाइड में मौजूद गोपनीय जानकारी गोपनीय रहती है। EverySlide आपकी फ़ाइल पढ़ता है और उसके पास एक नई ऐक्सेसिबल कॉपी सेव करता है। यह मूल फ़ाइल को कभी नहीं बदलता। इस Mac पर यह केवल आपकी सेटिंग्स, हाल की फ़ाइलों की सूची और अस्थायी प्रीव्यू कॉपी रखता है।"
+            "value" : "आपकी स्लाइड में मौजूद गोपनीय जानकारी गोपनीय रहती है। EverySlide आपकी फ़ाइल पढ़ता है और उसके पास एक नई ऐक्सेसिबल कॉपी सेव करता है। यह मूल फ़ाइल को कभी नहीं बदलता। इस Mac पर यह केवल आपकी सेटिंग्स, हाल की फ़ाइलों की सूची, अस्थायी प्रीव्यू कॉपी और, अधिकतम 90 दिनों तक, अधूरे प्रेज़ेंटेशन के लिए आपके जवाब रखता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Povjerljive informacije u vašim slajdovima ostaju povjerljive. EverySlide čita vašu datoteku i pokraj nje sprema novu pristupačnu kopiju. Nikad ne mijenja izvornik. Na ovom Macu čuva samo vaše postavke, popis nedavnih datoteka i privremene kopije pregleda."
+            "value" : "Povjerljive informacije u vašim slajdovima ostaju povjerljive. EverySlide čita vašu datoteku i pokraj nje sprema novu pristupačnu kopiju. Nikad ne mijenja izvornik. Na ovom Macu čuva samo vaše postavke, popis nedavnih datoteka, privremene kopije pregleda i, do 90 dana, vaše odgovore za prezentacije koje niste dovršili."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A diákban lévő bizalmas információk bizalmasak maradnak. Az EverySlide beolvassa a fájlt, és mellé ment egy új akadálymentes másolatot. Az eredetit soha nem módosítja. Ezen a Macen csak a beállításait, a legutóbbi fájlok listáját és ideiglenes előnézeti másolatokat tárol."
+            "value" : "A diákban lévő bizalmas információk bizalmasak maradnak. Az EverySlide beolvassa a fájlt, és mellé ment egy új akadálymentes másolatot. Az eredetit soha nem módosítja. Ezen a Macen csak a beállításait, a legutóbbi fájlok listáját, ideiglenes előnézeti másolatokat és legfeljebb 90 napig a be nem fejezett bemutatókhoz adott válaszait tárolja."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Informasi rahasia dalam slide Anda tetap rahasia. EverySlide membaca file Anda dan menyimpan salinan aksesibel baru di sebelahnya. EverySlide tidak pernah mengubah file asli. Di Mac ini, EverySlide hanya menyimpan pengaturan Anda, daftar file terbaru, dan salinan pratinjau sementara."
+            "value" : "Informasi rahasia dalam slide Anda tetap rahasia. EverySlide membaca file Anda dan menyimpan salinan aksesibel baru di sebelahnya. EverySlide tidak pernah mengubah file asli. Di Mac ini, EverySlide hanya menyimpan pengaturan Anda, daftar file terbaru, salinan pratinjau sementara, dan, hingga 90 hari, jawaban Anda untuk presentasi yang belum selesai."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le informazioni riservate nelle tue slide restano riservate. EverySlide legge il tuo file e salva accanto una nuova copia accessibile. Non modifica mai l’originale. Su questo Mac conserva solo le tue impostazioni, un elenco di file recenti e copie temporanee dell’anteprima."
+            "value" : "Le informazioni riservate nelle tue slide restano riservate. EverySlide legge il tuo file e salva accanto una nuova copia accessibile. Non modifica mai l’originale. Su questo Mac conserva solo le tue impostazioni, un elenco di file recenti, copie temporanee dell’anteprima e, per un massimo di 90 giorni, le tue risposte per le presentazioni che non hai terminato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "スライド内の機密情報は機密のままです。EverySlideはファイルを読み込み、その隣に新しいアクセシブルなコピーを保存します。元のファイルが変更されることはありません。このMacに保存されるのは、設定、最近使ったファイルのリスト、一時的なプレビュー用コピーだけです。"
+            "value" : "スライド内の機密情報は機密のままです。EverySlideはファイルを読み込み、その隣に新しいアクセシブルなコピーを保存します。元のファイルが変更されることはありません。このMacに保存されるのは、設定、最近使ったファイルのリスト、一時的なプレビュー用コピー、そして完了していないプレゼンテーションへの回答（最長90日間）だけです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "슬라이드에 있는 기밀 정보는 기밀로 유지됩니다. EverySlide는 파일을 읽고 그 옆에 새로운 접근 가능한 사본을 저장합니다. 원본은 절대 변경하지 않습니다. 이 Mac에는 설정, 최근 파일 목록, 임시 미리보기 사본만 보관합니다."
+            "value" : "슬라이드에 있는 기밀 정보는 기밀로 유지됩니다. EverySlide는 파일을 읽고 그 옆에 새로운 접근 가능한 사본을 저장합니다. 원본은 절대 변경하지 않습니다. 이 Mac에는 설정, 최근 파일 목록, 임시 미리보기 사본, 그리고 완료하지 않은 프레젠테이션에 대한 답변(최대 90일)만 보관합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Maklumat sulit dalam slaid anda kekal sulit. EverySlide membaca fail anda dan menyimpan salinan boleh capai baharu di sebelahnya. Ia tidak pernah mengubah fail asal. Pada Mac ini, ia hanya menyimpan tetapan anda, senarai fail terkini dan salinan pratonton sementara."
+            "value" : "Maklumat sulit dalam slaid anda kekal sulit. EverySlide membaca fail anda dan menyimpan salinan boleh capai baharu di sebelahnya. Ia tidak pernah mengubah fail asal. Pada Mac ini, ia hanya menyimpan tetapan anda, senarai fail terkini, salinan pratonton sementara dan, sehingga 90 hari, jawapan anda untuk persembahan yang belum selesai."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konfidensiell informasjon i lysbildene dine forblir konfidensiell. EverySlide leser filen din og lagrer en ny tilgjengelig kopi ved siden av den. Originalen endres aldri. På denne Macen lagrer den bare innstillingene dine, en liste over nylige filer og midlertidige forhåndsvisningskopier."
+            "value" : "Konfidensiell informasjon i lysbildene dine forblir konfidensiell. EverySlide leser filen din og lagrer en ny tilgjengelig kopi ved siden av den. Originalen endres aldri. På denne Macen lagrer den bare innstillingene dine, en liste over nylige filer, midlertidige forhåndsvisningskopier og i opptil 90 dager svarene dine for presentasjoner du ikke er ferdig med."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vertrouwelijke informatie in je dia’s blijft vertrouwelijk. EverySlide leest je bestand en bewaart er een nieuwe toegankelijke kopie naast. Het origineel wordt nooit gewijzigd. Op deze Mac bewaart EverySlide alleen je instellingen, een lijst met recente bestanden en tijdelijke voorvertoningskopieën."
+            "value" : "Vertrouwelijke informatie in je dia’s blijft vertrouwelijk. EverySlide leest je bestand en bewaart er een nieuwe toegankelijke kopie naast. Het origineel wordt nooit gewijzigd. Op deze Mac bewaart EverySlide alleen je instellingen, een lijst met recente bestanden, tijdelijke voorvertoningskopieën en, maximaal 90 dagen, je antwoorden voor presentaties die je niet hebt afgerond."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poufne informacje na slajdach pozostają poufne. EverySlide odczytuje plik i zapisuje obok niego nową dostępną kopię. Nigdy nie zmienia oryginału. Na tym Macu przechowuje tylko ustawienia, listę ostatnich plików i tymczasowe kopie podglądu."
+            "value" : "Poufne informacje na slajdach pozostają poufne. EverySlide odczytuje plik i zapisuje obok niego nową dostępną kopię. Nigdy nie zmienia oryginału. Na tym Macu przechowuje tylko ustawienia, listę ostatnich plików, tymczasowe kopie podglądu oraz, przez maksymalnie 90 dni, odpowiedzi dotyczące nieukończonych prezentacji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As informações confidenciais dos seus slides continuam confidenciais. O EverySlide lê seu arquivo e salva uma nova cópia acessível ao lado dele. Ele nunca altera o original. Neste Mac, guarda apenas seus ajustes, uma lista de arquivos recentes e cópias temporárias de pré-visualização."
+            "value" : "As informações confidenciais dos seus slides continuam confidenciais. O EverySlide lê seu arquivo e salva uma nova cópia acessível ao lado dele. Ele nunca altera o original. Neste Mac, guarda apenas seus ajustes, uma lista de arquivos recentes, cópias temporárias de pré-visualização e, por até 90 dias, suas respostas para apresentações que você não terminou."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As informações confidenciais dos seus diapositivos continuam confidenciais. O EverySlide lê o seu ficheiro e guarda uma nova cópia acessível ao lado. Nunca altera o original. Neste Mac, guarda apenas as suas definições, uma lista de ficheiros recentes e cópias temporárias de pré-visualização."
+            "value" : "As informações confidenciais dos seus diapositivos continuam confidenciais. O EverySlide lê o seu ficheiro e guarda uma nova cópia acessível ao lado. Nunca altera o original. Neste Mac, guarda apenas as suas definições, uma lista de ficheiros recentes, cópias temporárias de pré-visualização e, durante um máximo de 90 dias, as suas respostas para apresentações que não terminou."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Informațiile confidențiale din diapozitive rămân confidențiale. EverySlide citește fișierul și salvează lângă el o copie accesibilă nouă. Nu modifică niciodată originalul. Pe acest Mac păstrează doar setările dvs., o listă de fișiere recente și copii temporare de previzualizare."
+            "value" : "Informațiile confidențiale din diapozitive rămân confidențiale. EverySlide citește fișierul și salvează lângă el o copie accesibilă nouă. Nu modifică niciodată originalul. Pe acest Mac păstrează doar setările dvs., o listă de fișiere recente, copii temporare de previzualizare și, timp de cel mult 90 de zile, răspunsurile dvs. pentru prezentările pe care nu le-ați terminat."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Конфиденциальная информация на ваших слайдах остаётся конфиденциальной. EverySlide читает ваш файл и сохраняет рядом новую доступную копию. Оригинал никогда не изменяется. На этом Mac хранятся только ваши настройки, список недавних файлов и временные копии для предпросмотра."
+            "value" : "Конфиденциальная информация на ваших слайдах остаётся конфиденциальной. EverySlide читает ваш файл и сохраняет рядом новую доступную копию. Оригинал никогда не изменяется. На этом Mac хранятся только ваши настройки, список недавних файлов, временные копии для предпросмотра и, не более 90 дней, ваши ответы по незавершённым презентациям."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dôverné informácie vo vašich snímkach zostávajú dôverné. EverySlide prečíta váš súbor a vedľa neho uloží novú prístupnú kópiu. Originál nikdy nemení. Na tomto Macu uchováva len vaše nastavenia, zoznam nedávnych súborov a dočasné kópie náhľadu."
+            "value" : "Dôverné informácie vo vašich snímkach zostávajú dôverné. EverySlide prečíta váš súbor a vedľa neho uloží novú prístupnú kópiu. Originál nikdy nemení. Na tomto Macu uchováva len vaše nastavenia, zoznam nedávnych súborov, dočasné kópie náhľadu a najviac 90 dní vaše odpovede k prezentáciám, ktoré ste nedokončili."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zaupni podatki v vaših diapozitivih ostanejo zaupni. EverySlide prebere vašo datoteko in poleg nje shrani novo dostopno kopijo. Izvirnika nikoli ne spremeni. V tem Macu hrani le vaše nastavitve, seznam nedavnih datotek in začasne kopije predogleda."
+            "value" : "Zaupni podatki v vaših diapozitivih ostanejo zaupni. EverySlide prebere vašo datoteko in poleg nje shrani novo dostopno kopijo. Izvirnika nikoli ne spremeni. V tem Macu hrani le vaše nastavitve, seznam nedavnih datotek, začasne kopije predogleda in največ 90 dni vaše odgovore za predstavitve, ki jih niste dokončali."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konfidentiell information i dina bilder förblir konfidentiell. EverySlide läser din fil och sparar en ny tillgänglig kopia bredvid den. Originalet ändras aldrig. På den här datorn sparar den bara dina inställningar, en lista över senaste filer och tillfälliga förhandsvisningskopior."
+            "value" : "Konfidentiell information i dina bilder förblir konfidentiell. EverySlide läser din fil och sparar en ny tillgänglig kopia bredvid den. Originalet ändras aldrig. På den här datorn sparar den bara dina inställningar, en lista över senaste filer, tillfälliga förhandsvisningskopior och i upp till 90 dagar dina svar för presentationer som du inte är klar med."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ข้อมูลที่เป็นความลับในสไลด์ของคุณยังคงเป็นความลับ EverySlide อ่านไฟล์ของคุณและบันทึกสำเนาที่เข้าถึงได้ฉบับใหม่ไว้ข้างกัน EverySlide ไม่เปลี่ยนแปลงต้นฉบับเลย บน Mac เครื่องนี้ EverySlide เก็บไว้เพียงการตั้งค่าของคุณ รายการไฟล์ล่าสุด และสำเนาตัวอย่างชั่วคราว"
+            "value" : "ข้อมูลที่เป็นความลับในสไลด์ของคุณยังคงเป็นความลับ EverySlide อ่านไฟล์ของคุณและบันทึกสำเนาที่เข้าถึงได้ฉบับใหม่ไว้ข้างกัน EverySlide ไม่เปลี่ยนแปลงต้นฉบับเลย บน Mac เครื่องนี้ EverySlide เก็บไว้เพียงการตั้งค่าของคุณ รายการไฟล์ล่าสุด สำเนาตัวอย่างชั่วคราว และคำตอบของคุณสำหรับงานนำเสนอที่ยังไม่เสร็จ ซึ่งเก็บไว้ไม่เกิน 90 วัน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Slaytlarınızdaki gizli bilgiler gizli kalır. EverySlide dosyanızı okur ve yanına yeni bir erişilebilir kopya kaydeder. Orijinali asla değiştirmez. Bu Mac’te yalnızca ayarlarınızı, son dosyaların listesini ve geçici önizleme kopyalarını saklar."
+            "value" : "Slaytlarınızdaki gizli bilgiler gizli kalır. EverySlide dosyanızı okur ve yanına yeni bir erişilebilir kopya kaydeder. Orijinali asla değiştirmez. Bu Mac’te yalnızca ayarlarınızı, son dosyaların listesini, geçici önizleme kopyalarını ve en fazla 90 gün boyunca bitirmediğiniz sunumlara ait yanıtlarınızı saklar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Конфіденційна інформація на ваших слайдах залишається конфіденційною. EverySlide читає ваш файл і зберігає поруч нову доступну копію. Оригінал ніколи не змінюється. На цьому Mac зберігаються лише ваші налаштування, список нещодавніх файлів і тимчасові копії для попереднього перегляду."
+            "value" : "Конфіденційна інформація на ваших слайдах залишається конфіденційною. EverySlide читає ваш файл і зберігає поруч нову доступну копію. Оригінал ніколи не змінюється. На цьому Mac зберігаються лише ваші налаштування, список нещодавніх файлів, тимчасові копії для попереднього перегляду та, щонайбільше 90 днів, ваші відповіді для незавершених презентацій."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thông tin mật trong trang chiếu của bạn vẫn được giữ bí mật. EverySlide đọc tệp của bạn và lưu một bản sao dễ tiếp cận mới bên cạnh. EverySlide không bao giờ thay đổi bản gốc. Trên máy Mac này, EverySlide chỉ lưu cài đặt của bạn, danh sách tệp gần đây và bản sao xem trước tạm thời."
+            "value" : "Thông tin mật trong trang chiếu của bạn vẫn được giữ bí mật. EverySlide đọc tệp của bạn và lưu một bản sao dễ tiếp cận mới bên cạnh. EverySlide không bao giờ thay đổi bản gốc. Trên máy Mac này, EverySlide chỉ lưu cài đặt của bạn, danh sách tệp gần đây, bản sao xem trước tạm thời và, trong tối đa 90 ngày, câu trả lời của bạn cho các bài thuyết trình chưa hoàn thành."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "幻灯片中的机密信息仍然保密。EverySlide 读取你的文件，并在旁边存储一份新的无障碍副本，从不更改原始文件。在这台 Mac 上，它只保留你的设置、最近使用的文件列表和临时预览副本。"
+            "value" : "幻灯片中的机密信息仍然保密。EverySlide 读取你的文件，并在旁边存储一份新的无障碍副本，从不更改原始文件。在这台 Mac 上，它只保留你的设置、最近使用的文件列表、临时预览副本，以及你对未完成演示文稿的回答（最多保留 90 天）。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "投影片中的機密資訊仍會保密。EverySlide 會讀取你的檔案，並在旁邊儲存一份新的無障礙副本，絕不更改原始檔案。在這部 Mac 上，它只會保留你的設定、最近使用的檔案列表和暫時預覽副本。"
+            "value" : "投影片中的機密資訊仍會保密。EverySlide 會讀取你的檔案，並在旁邊儲存一份新的無障礙副本，絕不更改原始檔案。在這部 Mac 上，它只會保留你的設定、最近使用的檔案列表、暫時預覽副本，以及你對未完成簡報的回答（最多保留 90 天）。"
           }
         }
       }

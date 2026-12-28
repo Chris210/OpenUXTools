@@ -6,7 +6,7 @@
 
 import Foundation
 
-struct DeckAnswers {
+struct DeckAnswers: Codable {
     /// Changes undone and kept in Preview, by item id.
     var undone: Set<String> = []
     var kept: Set<String> = []
@@ -20,6 +20,10 @@ struct DeckAnswers {
     var enabled: [String: Bool] = [:]
     var settings: EngineSettings = .defaults
     var limits: ReviewLimits?
+
+    /// What `SavedAnswers` keeps: not the switches and settings, which are
+    /// remembered for every deck.
+    private enum CodingKeys: CodingKey { case undone, kept, altText, titles, readingOrder, newWording }
 
     /// Puts back what one step changed, from `after` to `before`, and nothing
     /// else: suggestions still being written may have arrived since, and

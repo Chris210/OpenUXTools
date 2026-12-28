@@ -121,6 +121,8 @@ final class AppModel {
 
     var fileURL: URL?
     var fileData: Data?
+    /// Finds this deck's answers in `SavedAnswers`. Nil keeps none.
+    private var answersKey: String?
     var analysis: AnalysisResult?
     var preview: ApplyResult?
     /// The slide shown in the Before and After previews (1-based). Both panes
@@ -313,6 +315,7 @@ final class AppModel {
         }
         catalogueTask = Task { await loadCatalogue() }
         TemporaryFiles.removeLeftovers()
+        SavedAnswers.standard.removeOld()
     }
 
     /// Loads the list of changes at launch. Checking a deck waits for it: a
@@ -667,6 +670,10 @@ final class AppModel {
         let name = (original ?? url).lastPathComponent
         beginBusy()
         let read = await DeckOpening.read(url)
+        // A converted copy differs each time it is made, so the file the person chose is used.
+        let chosen = if let original { await DeckOpening.read(original) } else { read }
+        // The UI tests open the same deck again and expect a fresh one.
+        let key = UITestSupport.isActive ? nil : await Task.detached { chosen.map(SavedAnswers.key) }.value
         endBusy()
         // A newer open or close came while this file was being read.
         guard request == openRequest else { return }
@@ -684,6 +691,15 @@ final class AppModel {
         noteRecentDocument(original ?? url)
         fileURL = original ?? url
         fileData = data
+        answersKey = key
+        if let kept = key.flatMap(SavedAnswers.standard.load) {
+            excluded = kept.undone
+            reviewed = kept.kept
+            altText = kept.altText
+            titles = kept.titles
+            readingOrder = kept.readingOrder
+            newWording = kept.newWording
+        }
         beforeDeck = DeckVersion(slot: "before", data: data)
         exportFormat = startingFormat
         reportFormats = defaultReportFormats
@@ -712,6 +728,7 @@ final class AppModel {
     func closeFile() {
         openRequest += 1
         openTask?.cancel()
+        if let answersKey { SavedAnswers.standard.remove(answersKey) }
         clearFile()
     }
 
@@ -738,6 +755,7 @@ final class AppModel {
     private func resetFileState() {
         // Work still running for the previous file must not change this one.
         fileGeneration += 1
+        answersKey = nil
         forgetUndo()
         isAskingToStartAgain = false
         slideRequest += 1
@@ -1343,6 +1361,11 @@ final class AppModel {
             typing = (id, name, putBack)
         }
         change()
+        saveAnswers()
+    }
+
+    private func saveAnswers() {
+        if let answersKey { SavedAnswers.standard.save(answers, for: answersKey) }
     }
 
     /// Called when a text box is left, and before any other change.
@@ -1357,6 +1380,7 @@ final class AppModel {
     private func remember(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
         // Without a deck, these are choices for the next one, not changes to it.
         guard fileURL != nil, !before.isSame(as: after) else { return }
+        saveAnswers()
         undoManager?.registerUndo(withTarget: self) { model in
             MainActor.assumeIsolated { model.putBack(name, before: before, after: after, step: step, slide: slide) }
         }

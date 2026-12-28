@@ -430,6 +430,7 @@ private struct CheckedToggle: View {
                 .controlLabel()
         }
         .toggleStyle(.button)
+        .controlSize(.large)
         .squashOnChange(of: isChecked)
         .disabled(!isChecked && !canCheck)
         // Visible label starts the accessible name (SC 2.5.3).
@@ -496,6 +497,7 @@ struct GrowthNote: View {
                             Button("Slide \(slide)") { Task { await model.showSlide(slide) } }
                         }
                     } label: { Text("Go to a Split Slide").controlText() }
+                        .controlSize(.large)
                         .fixedSize()
                 }
             }
@@ -798,6 +800,7 @@ private struct ChangeRow: View {
                         .accessibilityLabel(label(isUndone ? String(localized: "Redo") : String(localized: "Undo")))
                 }
             }
+            .controlSize(.large)
         }
         .padding(.horizontal, OUX.space4)
         .padding(.vertical, OUX.space3)
