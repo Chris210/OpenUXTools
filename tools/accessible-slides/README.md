@@ -1,6 +1,6 @@
 # EverySlide — free presentation accessibility checker for Mac
 
-EverySlide is an open-source native macOS application for improving PowerPoint presentation accessibility. It makes 16 accessibility checks against WCAG 2.2 AA (or 12 at level A, 26 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+EverySlide is an open-source native macOS application for improving the accessibility of slide decks (PowerPoint, Keynote and OpenDocument). It makes 16 accessibility checks against WCAG 2.2 AA (or 12 at level A, 26 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
 
@@ -14,7 +14,7 @@ Your slides are processed on-device, with no account or cloud upload. Optional A
 
 ### A quick start for presentation authors
 
-1. Download the app from the link above, open it and choose a PowerPoint deck.
+1. Download the app from the link above, open it and choose a slide deck.
 2. Select Automatic for supported fixes, or Review Each Change to inspect issues before export.
 3. Review suggested titles and descriptions; check the layout and the reading order in the exported copy.
 4. Use the optional report to identify unresolved issues and test the result with assistive technology.

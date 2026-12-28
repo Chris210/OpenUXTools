@@ -2,9 +2,9 @@
 
 Free, open-source accessibility and inclusive-design tools for UX designers, researchers, educators and anyone creating digital content.
 
-## EverySlide — free PowerPoint accessibility checker for Mac
+## EverySlide — free slide deck accessibility checker for Mac
 
-EverySlide is a native macOS application that checks PowerPoint presentations against WCAG 2.2 (level A, AA or AAA) and offers 23 neurodivergent-friendly changes. It helps improve contrast, reading order, slide structure and readability, then saves an improved copy alongside your original presentation.
+EverySlide is a native macOS application that checks slide decks (PowerPoint, Keynote and OpenDocument) against WCAG 2.2 (level A, AA or AAA) and offers 23 neurodivergent-friendly changes. It helps improve contrast, reading order, slide structure and readability, then saves an improved copy alongside your original presentation.
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=repo-readme)**
 

@@ -6,7 +6,7 @@ Open UX Tools · Updated 27 December 2026
 
 Fix repeated problems before single ones. Small text or a poor template colour may affect most of a deck, and correcting it slide by slide wastes time. Look at a few typical slides and their layouts first, then review the whole presentation.
 
-EverySlide applies its supported fixes to every slide in one PowerPoint deck, on a Mac or in the [web version](https://everyslide.co.uk/check/). It opens one presentation at a time. It does not process a folder.
+EverySlide applies its supported fixes to every slide in one deck, on a Mac or in the [web version](https://everyslide.co.uk/check/). It opens one presentation at a time. It does not process a folder.
 
 ## Diagnose repeatable problems first
 1. Keep the original deck. Record the target file format, deck version and intended audience.
