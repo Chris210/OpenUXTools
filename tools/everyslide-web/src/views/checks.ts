@@ -172,7 +172,7 @@ export function imagesView(): View {
     content: [
       heading('Step 3 of 4 · Images', 'Describe your images', 'A description tells people who can’t see the image what it shows.'),
       h('div', { class: 'images' },
-        h('div', { class: 'images__side' }, h('div', { class: 'images__fit' }, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'The Mac app'), ' can draft these for you to check.'))),
+        h('div', { class: 'images__side' }, h('div', { class: 'images__fit' }, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'EverySlide for Mac'), ' can draft these for you to check.'))),
         detail),
       drawnNote(),
     ],

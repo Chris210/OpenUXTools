@@ -18,7 +18,7 @@ In Moodle, a File resource can provide a presentation with a descriptive title. 
 ## Student-view test
 Open the course as a learner would. Check that the link is discoverable and readable, the intended file opens, the text and sequence work with keyboard and assistive technology, and any supporting alternative is linked beside it. Update or replace old versions when you fix issues.
 
-EverySlide can support the PowerPoint review before upload, in the Mac app or in the [web version](https://everyslide.co.uk/check/). Both check the slides on your own device. It does not audit Moodle or Canvas course pages. Test both the file and its delivery context.
+EverySlide can support the PowerPoint review before upload, on a Mac or in the [web version](https://everyslide.co.uk/check/). Both check the slides on your own device. It does not audit Moodle or Canvas course pages. Test both the file and its delivery context.
 
 ## Sources and further reading
 

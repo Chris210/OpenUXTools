@@ -21,7 +21,7 @@ Contrast compares the relative luminance of foreground and background colours. W
 
 Do not treat a visual simulation or hex pair as proof that every pixel on a complex slide meets the threshold. Gradients, photos, patterns and transparency require inspection.
 
-EverySlide can adjust supported text and graphical colours when the app can confidently determine them. When it cannot measure the contrast of text, such as text over a picture, it leaves the text unchanged and lists it for you to check. Recheck the actual slide, and maintain labels and non-colour cues.
+EverySlide can adjust supported text and graphical colours when it can confidently determine them. When it cannot measure the contrast of text, such as text over a picture, it leaves the text unchanged and lists it for you to check. Recheck the actual slide, and maintain labels and non-colour cues.
 
 ![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. It is on, and will change slide 62. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
 

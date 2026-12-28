@@ -4,7 +4,7 @@ A transparent mapping of EverySlide's 16 selected WCAG A/AA checks to supported 
 
 Open UX Tools · Updated 27 December 2026
 
-EverySlide 1.1.0 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest changes, others flag issues. This matrix describes documented capabilities, not a claim that the app guarantees conformance.
+EverySlide 1.1.0 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest changes, others flag issues. This matrix describes documented capabilities, not a claim that EverySlide guarantees conformance.
 
 ## Supported checks
 | Criterion | EverySlide's documented approach | Manual review |

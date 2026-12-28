@@ -24,7 +24,7 @@ export function compareView(): View {
   return {
     title: 'Web or Mac?',
     content: [
-      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your presentation. Use the web page for a quick job on any computer. Use the Mac app when you want to check and undo changes slide by slide.'),
+      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your presentation. Use the web page for a quick job on any computer. Use EverySlide for Mac when you want to check and undo changes slide by slide.'),
       h('table', { class: 'card compare', role: 'table' },
         h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, ...COLUMNS.map((name) => h('th', { scope: 'col', role: 'columnheader' }, name)))),
         h('tbody', { role: 'rowgroup' }, ...ROWS.map(([what, web, mac]) => h('tr', { role: 'row' },
@@ -32,9 +32,9 @@ export function compareView(): View {
           h('td', { role: 'cell', 'data-column': COLUMNS[1] }, web),
           h('td', { role: 'cell', 'data-column': COLUMNS[2] }, mac))))),
       h('div', { class: 'row' },
-        outsideLink('secondary', 'Get the Mac App', macApp('compare')),
+        outsideLink('secondary', 'Get EverySlide for Mac', macApp('compare')),
         button('secondary', 'Stay on the Web', () => (app.deck ? history.back() : go('start', 'replace')))),
-      h('p', { class: 'small muted' }, 'The Mac app is free on Gumroad.'),
+      h('p', { class: 'small muted' }, 'EverySlide for Mac is free on Gumroad.'),
     ],
   };
 }

@@ -6,7 +6,7 @@ Open UX Tools · Updated 27 December 2026
 
 There is no single best checker. Start with the job in front of you.
 
-Writing a new deck? Use PowerPoint’s own checker, because it works while you write. Improving a finished deck? EverySlide is free, applies its supported fixes across the presentation and saves a separate copy. Use the Mac app, or the [web version](https://everyslide.co.uk/check/) on another computer. Working in Word, want fixes inside PowerPoint, or need a supplier with support? Look at Grackle Office. Every option still needs a person to review the result.
+Writing a new deck? Use PowerPoint’s own checker, because it works while you write. Improving a finished deck? EverySlide is free, applies its supported fixes across the presentation and saves a separate copy. Use EverySlide for Mac, or the [web version](https://everyslide.co.uk/check/) on another computer. Working in Word, want fixes inside PowerPoint, or need a supplier with support? Look at Grackle Office. Every option still needs a person to review the result.
 
 For prices, platforms and features side by side, see [the full comparison](https://everyslide.co.uk/compare/).
 

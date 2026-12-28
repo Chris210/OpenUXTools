@@ -4,14 +4,14 @@ Check a confidential PowerPoint deck on your own computer, without uploading it,
 
 Open UX Tools · Updated 27 December 2026
 
-For presentations with confidential research, student information or internal business figures, choose a review workflow that is appropriate for the data. EverySlide checks and changes the slides on your own computer, and saves an improved copy without uploading the presentation to a checker service. The Mac app may still use the internet for updates and external links.
+For presentations with confidential research, student information or internal business figures, choose a review workflow that is appropriate for the data. EverySlide checks and changes the slides on your own computer, and saves an improved copy without uploading the presentation to a checker service. EverySlide for Mac may still use the internet for updates and external links.
 
 The [web version](https://everyslide.co.uk/check/) also keeps the slides on your device. Your browser loads the page, then does the checking itself. It opens .pptx, .ppsx and .potx files, and the copy goes to your usual downloads folder, so check whether that folder is synced or shared.
 
 ## Check your data-handling boundaries
 - Work on the file in an approved location and make a separate working copy; a synced folder may itself send files to a cloud storage provider.
 - Check whether your employer or university permits the application, local conversion and any network connections.
-- In the Mac app, leave optional Apple Intelligence features disabled if your organisation requires that. Its optional language model is on-device where supported.
+- In EverySlide for Mac, leave optional Apple Intelligence features disabled if your organisation requires that. Its optional language model is on-device where supported.
 - Apple Writing Tools are separate and off by default in EverySlide. If enabled, selected text may be processed by Apple's cloud or ChatGPT depending on system configuration. Do not use them for sensitive material unless approved.
 - Avoid placing confidential screenshots, sample slides or reports in public GitHub issues or support forms.
 
