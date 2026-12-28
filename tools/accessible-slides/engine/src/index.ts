@@ -37,6 +37,8 @@ import {
   checkPatternFills,
   checkSoundEffects,
 } from './checks-calm.ts';
+import { markedAreas } from './areas.ts';
+import type { Area } from './areas.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
 import { checkBackgroundColour, checkRewardSymbols, convertParagraphsToBullets } from './checks-neuro.ts';
 import {
@@ -236,6 +238,8 @@ export interface ApplyResult {
   slideMap: number[];
   /** For each original slide, how many slides it became (more than 1 when text was moved onto new slides). */
   slideParts: number[];
+  /** Where each item can be seen in the copy, by item id or picture key (see areas.ts). */
+  areas: Record<string, Area[]>;
 }
 
 export interface ApplyNames {
@@ -330,6 +334,7 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
     commentedSlides: commented,
     slideMap,
     slideParts,
+    areas: markedAreas(ctx, copies),
     counts: {
       changesApplied: items.reduce((n, i) => n + i.changed, 0),
       altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
@@ -380,7 +385,7 @@ export const bridge = {
   apply(base64: string, optionsJson: string, namesJson: string): string {
     return wrap(() => {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
-      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, reportCsv: result.reportCsv, reading: result.reading, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts };
+      return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, reportCsv: result.reportCsv, reading: result.reading, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts, areas: result.areas };
     });
   },
   slide(base64: string, number: number): string {

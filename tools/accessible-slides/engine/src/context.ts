@@ -3,7 +3,7 @@
 
 import { DEFAULT_SETTINGS, LEVELS, checksAt } from './catalogue.ts';
 import type { CheckDefinition, CheckId, Settings } from './catalogue.ts';
-import type { Package } from './pptx.ts';
+import type { Package, Slide } from './pptx.ts';
 import { plainText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
@@ -148,6 +148,9 @@ export class Context {
   /** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
   readonly readingKeys = new Map<Element, string>();
 
+  /** What each item, or picture by its key, was found on: the shapes, or 'slide' for the whole slide. */
+  readonly marks = new Map<string, { slide: Slide; marks: Set<Element | 'slide'> }>();
+
   constructor(
     readonly pkg: Package,
     readonly mode: 'analyse' | 'apply',
@@ -204,6 +207,31 @@ export class Context {
   flag(item: Item): void {
     item.status = 'flag';
     item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
+  }
+
+  /**
+   * Remembers where an item is, for the outline in Preview (see areas.ts).
+   * Call before changing the file: the shape each element is in is kept, as
+   * the change may replace the element.
+   */
+  mark(key: string, slide: Slide, found: (Element | null | undefined)[] | 'slide'): void {
+    if (this.mode === 'analyse') return;
+    const entry = this.marks.get(key) ?? { slide, marks: new Set<Element | 'slide'>() };
+    this.marks.set(key, entry);
+    if (found === 'slide') entry.marks.add('slide');
+    else for (const el of found) {
+      const shape = enclosingShape(el);
+      if (shape) entry.marks.add(shape);
+    }
+  }
+
+  /**
+   * Marks a change to the background of `slides`. One made in the template is
+   * listed under the first slide, so it is only marked if it can be seen there.
+   */
+  markBackground(checkId: CheckId, slideId: number, slides: Slide[]): void {
+    const shown = slides.find((s) => s.number === (slideId || 1));
+    if (shown) this.mark(`${checkId}:${slideId}`, shown, 'slide');
   }
 
   /**
@@ -271,6 +299,13 @@ export class Context {
     }
     return fix;
   }
+}
+
+/** The shape an element belongs to, or the element itself when it is one. */
+function enclosingShape(el: Element | null | undefined): Element | null {
+  let node = el ?? null;
+  while (node && !['sp', 'pic', 'graphicFrame', 'cxnSp', 'grpSp'].includes(node.localName ?? '')) node = node.parentNode as Element | null;
+  return node;
 }
 
 export function plural(n: number, one: string, many = `${one}s`): string {

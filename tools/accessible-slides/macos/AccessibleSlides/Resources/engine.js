@@ -9368,6 +9368,12 @@ var AccessibleSlidesEngine = (function(exports) {
 				"readingKeys",
 				/* @__PURE__ */ new Map()
 			);
+			_defineProperty(
+				this,
+				/** What each item, or picture by its key, was found on: the shapes, or 'slide' for the whole slide. */
+				"marks",
+				/* @__PURE__ */ new Map()
+			);
 			this.pkg = pkg;
 			this.mode = mode;
 			this.options = {
@@ -9424,6 +9430,32 @@ var AccessibleSlidesEngine = (function(exports) {
 			item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
 		}
 		/**
+		* Remembers where an item is, for the outline in Preview (see areas.ts).
+		* Call before changing the file: the shape each element is in is kept, as
+		* the change may replace the element.
+		*/
+		mark(key, slide, found) {
+			if (this.mode === "analyse") return;
+			const entry = this.marks.get(key) ?? {
+				slide,
+				marks: /* @__PURE__ */ new Set()
+			};
+			this.marks.set(key, entry);
+			if (found === "slide") entry.marks.add("slide");
+			else for (const el of found) {
+				const shape = enclosingShape(el);
+				if (shape) entry.marks.add(shape);
+			}
+		}
+		/**
+		* Marks a change to the background of `slides`. One made in the template is
+		* listed under the first slide, so it is only marked if it can be seen there.
+		*/
+		markBackground(checkId, slideId, slides) {
+			const shown = slides.find((s) => s.number === (slideId || 1));
+			if (shown) this.mark(`${checkId}:${slideId}`, shown, "slide");
+		}
+		/**
 		* Records a finding and says whether the caller should change the file.
 		* `reviewed` overrides the default review state for checks whose changes
 		* need a person to confirm them. `changes` is how many of the things found
@@ -9477,6 +9509,18 @@ var AccessibleSlidesEngine = (function(exports) {
 			return fix;
 		}
 	};
+	/** The shape an element belongs to, or the element itself when it is one. */
+	function enclosingShape(el) {
+		let node = el ?? null;
+		while (node && ![
+			"sp",
+			"pic",
+			"graphicFrame",
+			"cxnSp",
+			"grpSp"
+		].includes(node.localName ?? "")) node = node.parentNode;
+		return node;
+	}
 	function plural(n, one, many = `${one}s`) {
 		return `${n} ${n === 1 ? one : many}`;
 	}
@@ -12597,6 +12641,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				colour: patternColour(el, slide)
 			})).filter((p) => p.colour);
 			if (!patterns.length) continue;
+			ctx.mark(`pattern-fills:${slide.number}`, slide, patterns.map((p) => p.el));
 			if (!ctx.report("pattern-fills", slide.number, {
 				count: patterns.length,
 				severity: "suggestion",
@@ -12645,6 +12690,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const brightBackground = bg.kind === "solid" && isBright(bg.rgb);
 			if (!bright.length && !brightBackground) continue;
 			const parts = [bright.length ? plural(bright.length, "large shape") : "", brightBackground ? "the background" : ""].filter(Boolean);
+			ctx.mark(`calm-colours:${slide.number}`, slide, brightBackground ? "slide" : bright.map((b) => b.spPr));
 			if (!ctx.report("calm-colours", slide.number, {
 				count: bright.length + (brightBackground ? 1 : 0),
 				severity: "suggestion",
@@ -12709,16 +12755,24 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function sentences(text) {
 		return text.replace(/\s+/g, " ").split(/(?<=[.!?…])["”’)\]]*\s+/u).map((s) => s.trim()).filter(Boolean);
 	}
-	/** The slide's paragraphs, leaving out footers and the slide number this tool adds. */
-	function slideParagraphs$1(slide) {
-		return textBodies(slide.doc).filter(({ shape }) => shape.role !== "footer" && !isAddedSlideNumber(shape.name)).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).map((t) => t.trim()).filter(Boolean);
+	/** The slide's paragraphs with words in them, leaving out footers and the slide number this tool adds. */
+	var writtenParagraphs = (slide) => textBodies(slide.doc).filter(({ shape }) => shape.role !== "footer" && !isAddedSlideNumber(shape.name)).flatMap(({ body }) => kids(body, NS.a, "p").map((p) => ({
+		p,
+		text: paragraphText(p).trim()
+	}))).filter(({ text }) => text);
+	var slideParagraphs$1 = (slide) => writtenParagraphs(slide).map(({ text }) => text);
+	/** Marks the text boxes that hold a paragraph the finding is about. */
+	function markText(ctx, checkId, slide, about) {
+		ctx.mark(`${checkId}:${slide.number}`, slide, writtenParagraphs(slide).filter(({ text }) => about(text)).map(({ p }) => p));
 	}
 	function checkLongSentences(ctx) {
 		const limit = ctx.settings.longSentenceWords;
 		for (const slide of ownSlides(ctx)) {
-			const long = slideParagraphs$1(slide).flatMap(sentences).filter((s) => !/^(https?:\/\/|www\.)\S+$/i.test(s) && wordCount(s) > limit);
+			const tooLong = (text) => sentences(text).filter((s) => !/^(https?:\/\/|www\.)\S+$/i.test(s) && wordCount(s) > limit);
+			const long = slideParagraphs$1(slide).flatMap(tooLong);
 			if (!long.length) continue;
 			const examples = long.slice(0, 2).map((s) => quote(s.split(/\s+/).slice(0, 8).join(" ") + "…", 70)).join(", ");
+			markText(ctx, "long-sentences", slide, (text) => tooLong(text).length > 0);
 			ctx.report("long-sentences", slide.number, {
 				count: long.length,
 				severity: "suggestion",
@@ -12731,6 +12785,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ownSlides(ctx)) {
 			const found = findIdioms(slideParagraphs$1(slide).join("\n"));
 			if (!found.length) continue;
+			markText(ctx, "figurative-language", slide, (text) => findIdioms(text).length > 0);
 			ctx.report("figurative-language", slide.number, {
 				count: found.length,
 				severity: "suggestion",
@@ -12777,6 +12832,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!(Math.abs(own.x - reference.x) > .05 * w || Math.abs(own.y - reference.y) > .05 * h)) continue;
 			const others = shapes(slide.doc, { intoGroups: false }).filter((s) => s.el !== title.el && s.role !== "footer" && s.cNvPr?.getAttribute("hidden") !== "1").map((s) => shapeBox(s, slide)).filter((b) => !!b);
 			const safe = reference.cx >= own.cx * .9 && reference.cy >= own.cy * .9 && !others.some((b) => overlap(b, reference));
+			ctx.mark(`consistent-layout:${slide.number}`, slide, [title.el]);
 			if (ctx.report("consistent-layout", slide.number, {
 				count: 1,
 				severity: "suggestion",
@@ -12848,6 +12904,73 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			severity: "suggestion",
 			detail: `Adds an “In this presentation” slide at the start, listing ${plan.entries.map((e) => quote(e, 40)).join(", ")}.`
 		})) ctx.overview = plan.entries;
+	}
+	// engine/src/areas.ts
+	var within = (n) => Math.min(1, Math.max(0, n));
+	var rounded = (n) => Math.round(n * 1e4) / 1e4;
+	/**
+	* The areas of every item and picture that was marked, by its id or key. An
+	* empty list means it is on the slide but its place cannot be worked out. One
+	* that cannot be seen on the slide, such as a title added above it, is left
+	* out. Call after every change to the slides, including splitting them.
+	*/
+	function markedAreas(ctx, copies) {
+		const { slideWidth, slideHeight } = ctx.pkg;
+		const parts = new Map(ctx.pkg.slides.map((slide) => [slide, [slide.doc, ...copies.filter((c) => c.source === slide).map((c) => c.doc)].map((doc) => ({
+			view: {
+				...slide,
+				doc
+			},
+			all: null
+		}))]));
+		const shapesOf = (part) => part.all ?? (part.all = shapes(part.view.doc));
+		const out = {};
+		for (const [key, { slide, marks }] of ctx.marks) {
+			const areas = [];
+			let hidden = 0;
+			let unknown = 0;
+			const pages = parts.get(slide);
+			pages.forEach((page, part) => {
+				if (marks.has("slide")) {
+					areas.push({
+						part,
+						x: 0,
+						y: 0,
+						w: 1,
+						h: 1
+					});
+					return;
+				}
+				shapesOf(pages[0]).forEach(({ el }, index) => {
+					const shape = marks.has(el) ? shapesOf(page)[index] : void 0;
+					if (!shape) return;
+					const box = drawnBox(shape, page.view);
+					if (!box) {
+						unknown++;
+						return;
+					}
+					const [x, y, right, bottom] = [
+						box.x / slideWidth,
+						box.y / slideHeight,
+						(box.x + box.cx) / slideWidth,
+						(box.y + box.cy) / slideHeight
+					];
+					if (right < 0 || bottom < 0 || x > 1 || y > 1) {
+						hidden++;
+						return;
+					}
+					areas.push({
+						part,
+						x: rounded(within(x)),
+						y: rounded(within(y)),
+						w: rounded(within(right) - within(x)),
+						h: rounded(within(bottom) - within(y))
+					});
+				});
+			});
+			if (areas.length || unknown || !hidden) out[key] = areas;
+		}
+		return out;
 	}
 	// engine/src/base64.ts
 	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -13016,6 +13139,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const targets = desc(slide.doc, NS.a, "latin").filter((latin) => replaceable(latin) && !isIconRun(latin));
 			if (!targets.length) continue;
 			const faces = [...new Set(targets.map((t) => t.getAttribute("typeface")))];
+			ctx.mark(`dyslexia-font:${slide.number}`, slide, targets);
 			if (ctx.report("dyslexia-font", slide.number, {
 				count: targets.length,
 				severity: "suggestion",
@@ -13049,6 +13173,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
 			if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
 			if (ctx.pkg.scale > 1) notes.push(`These slides are ${Number(ctx.pkg.scale.toFixed(1))} times the standard size, so ${min / 100} pt here looks like ${ctx.settings.minimumPointSize} pt on a standard slide.`);
+			ctx.mark(`larger-text:${slide.number}`, slide, [
+				...small,
+				...inTables,
+				...unmeasured,
+				...inFooters
+			].map((r) => r.run));
 			if (ctx.report("larger-text", slide.number, {
 				count: small.length + inTables.length + unmeasured.length + inFooters.length,
 				severity: "suggestion",
@@ -13085,6 +13215,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const fixable = tight.filter(({ shape }) => safe(shape));
 			const skipped = tight.length - fixable.length;
 			const detail = `${plural(tight.length, "paragraph")} with line spacing below 1.5.` + (skipped ? ` ${skipped === 1 ? "1 is" : `${skipped} are`} in a group, a rotated or vertical box, or a box with no known position, so ${skipped === 1 ? "it is" : "they are"} not changed automatically; check ${skipped === 1 ? "it" : "them"} in PowerPoint.` : "");
+			ctx.mark(`line-spacing:${slide.number}`, slide, tight.map((t) => t.paragraph));
 			if (ctx.report("line-spacing", slide.number, {
 				count: tight.length,
 				severity: "suggestion",
@@ -13114,6 +13245,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				return algn !== null && JUSTIFIED.includes(algn);
 			});
 			if (!justified.length) continue;
+			ctx.mark(`left-aligned:${slide.number}`, slide, justified.map((j) => j.paragraph));
 			if (ctx.report("left-aligned", slide.number, {
 				count: justified.length,
 				severity: "suggestion",
@@ -13138,6 +13270,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				return on(rPr.getAttribute("i")) || !!underline && underline !== "none" && !isLink;
 			});
 			if (!targets.length) continue;
+			ctx.mark(`bold-emphasis:${slide.number}`, slide, targets.map((t) => t.run));
 			if (ctx.report("bold-emphasis", slide.number, {
 				count: targets.length,
 				severity: "suggestion",
@@ -13197,6 +13330,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const rewrites = capsParagraphs.length > 0;
 			const id = `no-capitals:${slide.number}`;
 			const detail = `Capitals used for ${sample}.` + (rewrites ? " Check names and acronyms, which may now be in lower case." : "");
+			ctx.mark(id, slide, [...capsParagraphs, ...capsStyled].map((c) => c.paragraph));
 			if (ctx.report("no-capitals", slide.number, {
 				count,
 				severity: "suggestion",
@@ -13227,7 +13361,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function checkTableHeaders(ctx) {
 		for (const slide of ctx.slides()) {
 			const fixable = [];
-			let unclear = 0;
+			const unclear = [];
 			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
 				const firstRow = kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow");
 				if (firstRow === "1" || firstRow === "true") continue;
@@ -13235,13 +13369,14 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				if (rows.length < 2) continue;
 				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
 				if (cells.length > 0 && cells.every((tc) => desc(tc, NS.a, "t").some((t) => (t.textContent ?? "").trim()))) fixable.push(tbl);
-				else unclear++;
+				else unclear.push(tbl);
 			}
-			const total = fixable.length + unclear;
+			const total = fixable.length + unclear.length;
 			if (!total) continue;
 			const parts = [];
 			if (fixable.length) parts.push(`${plural(fixable.length, "table")} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
-			if (unclear) parts.push(`${plural(unclear, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+			if (unclear.length) parts.push(`${plural(unclear.length, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+			ctx.mark(`table-headers:${slide.number}`, slide, [...fixable, ...unclear]);
 			if (ctx.report("table-headers", slide.number, {
 				count: total,
 				severity: "fail",
@@ -13317,6 +13452,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const count = targets.length + numbers.size;
 			if (!count) continue;
 			const typed = [targets.length && "bullets", numbers.size && "numbers"].filter(Boolean).join(" or ");
+			ctx.mark(`headings-lists:${slide.number}`, slide, [...numbers.keys(), ...targets.map((t) => t.paragraph)]);
 			if (ctx.report("headings-lists", slide.number, {
 				count,
 				severity: "fail",
@@ -13530,6 +13666,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
 			if (!stuck.length) continue;
 			const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(", ");
+			ctx.mark(`panel-colour:${slide.number}`, slide, stuck.map((f) => f.run));
 			if (!ctx.report("panel-colour", slide.number, {
 				count: stuck.length,
 				severity: "fail",
@@ -13548,12 +13685,15 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			const unmeasured = [];
 			fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
-			if (unmeasured.length) ctx.report("text-contrast", slide.number, {
-				count: unmeasured.length,
-				severity: "review",
-				canFix: false,
-				detail: `Contrast not measured for ${plural(unmeasured.length, "text run")}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? "it is" : "they are"} easy to read.`
-			});
+			if (unmeasured.length) {
+				ctx.mark(`text-contrast:${slide.number}`, slide, unmeasured);
+				ctx.report("text-contrast", slide.number, {
+					count: unmeasured.length,
+					severity: "review",
+					canFix: false,
+					detail: `Contrast not measured for ${plural(unmeasured.length, "text run")}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? "it is" : "they are"} easy to read.`
+				});
+			}
 		}
 	}
 	/**
@@ -13573,6 +13713,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const reachable = failures.filter((f) => f.reachable);
 		const stuck = failures.length - reachable.length;
 		const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
+		ctx.mark(`text-contrast:${slide.number}`, slide, failures.map((f) => f.run));
 		if (ctx.report("text-contrast", slide.number, {
 			count: failures.length,
 			severity: "fail",
@@ -13705,6 +13846,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!chosen.length) continue;
 			const lostLink = chosen.some(({ p, longest }) => runs(p).some((run) => run !== longest && path(run, NS.a, "rPr", "hlinkClick")));
 			const id = `long-sentences:${slide.number}`;
+			ctx.mark(id, slide, chosen.map(({ p }) => p));
 			if (!ctx.report("long-sentences", slide.number, {
 				count: chosen.length,
 				severity: "suggestion",
@@ -14140,6 +14282,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (group.fill.kind !== "complex" || group.fill.type === "unresolved") continue;
 			const kind = group.fill.type === "blipFill" ? "a picture" : group.fill.type === "pattFill" ? "a pattern" : "a gradient";
 			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			ctx.markBackground("plain-backgrounds", slideId, group.slides);
 			if (ctx.report("plain-backgrounds", slideId, {
 				count: group.slides.length,
 				severity: "suggestion",
@@ -14170,6 +14313,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
 			if (!isWhite(group.fill)) continue;
 			const slideId = group.source === "slide" ? group.slides[0].number : 0;
+			ctx.markBackground("soft-background", slideId, group.slides);
 			if (ctx.report("soft-background", slideId, {
 				count: group.slides.length,
 				severity: "suggestion",
@@ -14227,9 +14371,13 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function checkLeftoverText(ctx) {
 		for (const slide of ctx.slides()) {
 			if (isAddedSlide(slide)) continue;
-			const found = textBodies(slide.doc).filter(({ shape }) => shape.role !== "title").flatMap(({ body }) => kids(body, NS.a, "p").map((p) => paragraphText(p).trim())).filter((text) => LEFTOVER_TEXT.test(text));
+			const found = textBodies(slide.doc).filter(({ shape }) => shape.role !== "title").flatMap(({ body }) => kids(body, NS.a, "p").map((p) => ({
+				p,
+				text: paragraphText(p).trim()
+			}))).filter(({ text }) => LEFTOVER_TEXT.test(text));
 			if (!found.length) continue;
-			const examples = [...new Set(found)].slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40).trimEnd()}…` : t}”`).join(", ");
+			const examples = [...new Set(found.map(({ text }) => text))].slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40).trimEnd()}…` : t}”`).join(", ");
+			ctx.mark(`leftover-text:${slide.number}`, slide, found.map(({ p }) => p));
 			ctx.report("leftover-text", slide.number, {
 				count: found.length,
 				severity: "suggestion",
@@ -14293,6 +14441,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!decision?.reviewed) text = uniqueTitle(text, seen, taken);
 			else seen.set(normalise(text), (seen.get(normalise(text)) ?? 0) + 1);
 			const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
+			if (shape) ctx.mark(`slide-titles:${slide.number}`, slide, [shape.el]);
 			const fix = ctx.report("slide-titles", slide.number, {
 				count: 1,
 				severity: "fail",
@@ -14550,14 +14699,15 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	/**
 	* Notes on alt text that is already there but may not help: too long, or a
 	* copy of words already on the slide (so a screen reader reads them twice).
-	* Never changed automatically; listed for the person to check.
+	* Never changed automatically; listed for the person to check. The shapes
+	* they are about are added to `listed`.
 	*/
-	function altTextNotes(slide, images) {
+	function altTextNotes(slide, images, listed = []) {
 		const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, "p").map(paragraphText)).join(" "));
 		const notes = [];
-		const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > 250);
+		const long = images.filter(({ info: i }) => !i.needsAltText && !i.decorative && i.altText.length > 250);
 		if (long.length) notes.push(`${plural(long.length, "image")} with alt text over 250 characters. Keep alt text short and put detail on the slide or in the notes.`);
-		const repeats = images.filter((i) => {
+		const repeats = images.filter(({ info: i }) => {
 			if (i.needsAltText || i.decorative) return false;
 			const alt = squash(i.altText);
 			return alt.split(" ").length >= 3 && slideText.includes(alt);
@@ -14565,7 +14715,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (repeats.length) notes.push(`${plural(repeats.length, "image")} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
 		const diagrams = undescribedDiagrams(slide);
 		if (diagrams.size) notes.push(`${plural(diagrams.size, "group")} of shapes with no alt text, which may be a diagram. Screen readers do not say how the shapes relate. Give ${diagrams.size === 1 ? "the group" : "each group"} alt text that says what it shows, or mark it as decorative if it has no words and adds nothing.`);
-		const undescribed = shapes(slide.doc).filter((s) => mayCarryMeaning(s, diagrams)).length;
+		const unspoken = shapes(slide.doc).filter((s) => mayCarryMeaning(s, diagrams));
+		const undescribed = unspoken.length;
+		listed.push(...[...long, ...repeats].map((i) => i.shape.el), ...diagrams, ...unspoken.map((s) => s.el));
 		if (undescribed) notes.push(`${plural(undescribed, "shape")} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? "it if it means" : "any that mean"} something, or mark ${undescribed === 1 ? "it" : "the rest"} as decorative.`);
 		return notes;
 	}
@@ -14620,7 +14772,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			const found = slideImages(ctx, slide).filter((i) => i.info.needsAltText);
 			const missing = found.map((i) => i.info);
-			const notes = altTextNotes(slide, listImages(ctx, slide));
+			const listed = [];
+			const notes = altTextNotes(slide, slideImages(ctx, slide), listed);
+			if (missing.length || notes.length) ctx.mark(`alt-text:${slide.number}`, slide, [...found.map((i) => i.shape.el), ...listed]);
+			for (const { info, shape } of found) ctx.mark(info.key, slide, [shape.el]);
 			if (!missing.length) {
 				if (notes.length) ctx.report("alt-text", slide.number, {
 					count: notes.length,
@@ -14678,21 +14833,28 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function checkLinkText(ctx) {
 		const destinations = /* @__PURE__ */ new Map();
 		for (const slide of ctx.slides()) {
+			const found = [];
 			const vague = [];
 			const shared = [];
 			for (const link of desc(slide.doc, NS.a, "hlinkClick")) {
 				const rPr = link.parentNode;
 				if (rPr.localName !== "rPr") continue;
 				const text = (kid(rPr.parentNode, NS.a, "t")?.textContent ?? "").trim();
-				if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
-				else if (ctx.settings.wcagLevel === "AAA" && text) {
+				if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) {
+					vague.push(text);
+					found.push(link);
+				} else if (ctx.settings.wcagLevel === "AAA" && text) {
 					const rid = link.getAttributeNS(NS.r, "id");
 					const target = slide.rels.find((r) => r.id === rid)?.target ?? link.getAttribute("action") ?? "";
 					const places = destinations.get(normalise(text)) ?? /* @__PURE__ */ new Set();
 					destinations.set(normalise(text), places.add(target));
-					if (places.size > 1 && [...places][0] !== target) shared.push(text);
+					if (places.size > 1 && [...places][0] !== target) {
+						shared.push(text);
+						found.push(link);
+					}
 				}
 			}
+			if (found.length) ctx.mark(`link-text:${slide.number}`, slide, found);
 			if (shared.length) ctx.report("link-text", slide.number, {
 				count: shared.length,
 				severity: "fail",
@@ -14710,7 +14872,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	}
 	function checkCharts(ctx) {
 		for (const slide of ctx.slides()) {
-			let unlabelled = 0;
+			const unlabelled = [];
 			for (const shape of shapes(slide.doc)) {
 				if (graphicKind(shape.el) !== "chart") continue;
 				const part = chartPart(slide, shape.el);
@@ -14721,30 +14883,35 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					"showCatName",
 					"showPercent",
 					"showSerName"
-				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled++;
+				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled.push(shape.el);
 			}
-			if (!unlabelled) continue;
+			if (!unlabelled.length) continue;
+			ctx.mark(`colour-only:${slide.number}`, slide, unlabelled);
 			ctx.report("colour-only", slide.number, {
-				count: unlabelled,
+				count: unlabelled.length,
 				severity: "review",
 				canFix: false,
-				detail: `${plural(unlabelled, "chart")} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`
+				detail: `${plural(unlabelled.length, "chart")} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`
 			});
 		}
 	}
 	function checkMedia(ctx) {
 		for (const slide of ctx.slides()) {
-			const images = listImages(ctx, slide);
-			const videos = images.filter((i) => i.kind === "video");
-			if (videos.length) ctx.report("captions", slide.number, {
-				count: videos.length,
-				severity: "review",
-				canFix: false,
-				detail: `${plural(videos.length, "video")}. Check that each has captions.`
-			});
-			const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
+			const images = slideImages(ctx, slide);
+			const videos = images.filter((i) => i.info.kind === "video");
+			if (videos.length) {
+				ctx.mark(`captions:${slide.number}`, slide, videos.map((i) => i.shape.el));
+				ctx.report("captions", slide.number, {
+					count: videos.length,
+					severity: "review",
+					canFix: false,
+					detail: `${plural(videos.length, "video")}. Check that each has captions.`
+				});
+			}
+			const gifs = images.filter(({ info: i }) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
 			if (gifs.length || videos.length) {
 				const parts = [gifs.length ? plural(gifs.length, "animated GIF") : "", videos.length ? plural(videos.length, "video") : ""].filter(Boolean);
+				ctx.mark(`flashing:${slide.number}`, slide, [...gifs, ...videos].map((i) => i.shape.el));
 				ctx.report("flashing", slide.number, {
 					count: gifs.length + videos.length,
 					severity: "review",
@@ -14796,6 +14963,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const objects = objectCount(slide);
 			if (words <= limit && objects <= objectLimit) continue;
 			const parts = [words > limit ? `${words} words, more than ${limit}` : "", objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ""].filter(Boolean);
+			ctx.mark(`busy-slides:${slide.number}`, slide, "slide");
 			ctx.report("busy-slides", slide.number, {
 				count: 1,
 				severity: "suggestion",
@@ -14841,6 +15009,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const el = slide.doc.importNode(parseFragment(xml), true);
 			for (const props of desc(el, NS.a, "rPr")) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, "solidFill"));
 			tree.appendChild(el);
+			ctx.mark(`slide-numbers:${slide.number}`, slide, [el]);
 			ctx.pkg.touch(slide.path);
 		}
 	}
@@ -14878,6 +15047,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				});
 			}
 			if (!weak.length) continue;
+			ctx.mark(`non-text-contrast:${slide.number}`, slide, weak.map((w) => w.spPr));
 			if (ctx.report("non-text-contrast", slide.number, {
 				count: weak.length,
 				severity: "fail",
@@ -14919,6 +15089,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!slides.length) continue;
 			const slideId = group.source === "slide" ? slides[0].number : 0;
 			const detail = `Background on ${slides.length === 1 ? `slide ${slides[0].number}` : `${slides.length} slides`} set to ${choice.name} (#${hex}), the colour chosen in Settings.`;
+			ctx.markBackground("background-colour", slideId, slides);
 			if (!ctx.report("background-colour", slideId, {
 				count: slides.length,
 				severity: "suggestion",
@@ -15167,6 +15338,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			if (isAddedSlide(slide)) continue;
 			let converted = 0;
+			const listed = [];
 			const left = [];
 			const applied = [];
 			for (const { shape, body } of textBodies(slide.doc)) {
@@ -15174,6 +15346,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				if (shape.kind !== "sp") continue;
 				const found = candidateParagraphs(ctx, slide, shape, body);
 				if (!found.length) continue;
+				listed.push(shape.el);
 				const box = shapeBox(shape, slide);
 				if (inGroup(shape.el) || !isUpright(shape) || !box) {
 					for (const f of found) left.push({
@@ -15226,6 +15399,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			}
 			if (!converted && !left.length) continue;
 			const parts = [converted ? `${plural(converted, "paragraph")} of three or more sentences ${ctx.mode === "analyse" ? "can be turned" : "turned"} into bullet points, one sentence each.` : "", left.length ? `${plural(left.length, "paragraph")} of three or more sentences left as ${left.length === 1 ? "it is" : "they are"}: ${[...new Set(left.map((l) => l.reason))].join("; ")}.` : ""].filter(Boolean);
+			ctx.mark(`paragraph-bullets:${slide.number}`, slide, listed);
 			const fix = ctx.report("paragraph-bullets", slide.number, {
 				count: converted + left.length,
 				severity: "suggestion",
@@ -15266,8 +15440,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			if (isAddedSlide(slide)) continue;
 			const found = /* @__PURE__ */ new Set();
+			const listed = [];
 			let count = 0;
 			for (const shape of shapes(slide.doc)) {
+				const before = count;
 				const cNvPr = desc(shape.el, NS.p, "cNvPr")[0];
 				const label = `${cNvPr?.getAttribute("name") ?? ""} ${cNvPr?.getAttribute("descr") ?? ""} ${cNvPr?.getAttribute("title") ?? ""}`;
 				const chars = [...desc(shape.el, NS.a, "t").map((t) => t.textContent ?? "").join(" ").matchAll(new RegExp(REWARD_CHARACTERS.source, "gu"))].map((m) => m[0]);
@@ -15282,10 +15458,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					found.add("a star shape");
 					count++;
 				}
+				if (count > before) listed.push(shape.el);
 			}
 			if (!count) continue;
 			const list = [...found];
 			const what = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
+			ctx.mark(`reward-symbols:${slide.number}`, slide, listed);
 			ctx.report("reward-symbols", slide.number, {
 				count,
 				severity: "suggestion",
@@ -15305,14 +15483,15 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function checkMediaAlternatives(ctx) {
 		const level = ctx.settings.wcagLevel;
 		for (const slide of ownSlides(ctx)) {
-			const videos = desc(slide.doc, NS.a, "videoFile").length;
-			const sounds = desc(slide.doc, NS.a, "audioFile").length;
+			const media = ["videoFile", "audioFile"].map((name) => desc(slide.doc, NS.a, name));
+			const [videos, sounds] = media.map((found) => found.length);
 			if (!videos && !sounds) continue;
 			const asks = [sounds ? `${plural(sounds, "sound")}: check for a transcript${level === "AAA" ? ", and that any speech has little or no background sound" : ""}.` : "", videos ? `${plural(videos, "video")}: check for ${{
 				A: "a transcript or an audio description",
 				AA: "an audio description of what is only shown",
 				AAA: "a full text version, an audio description (with pauses long enough for it) and sign language"
 			}[level]}.` : ""].filter(Boolean);
+			ctx.mark(`media-alternatives:${slide.number}`, slide, media.flat());
 			ctx.report("media-alternatives", slide.number, {
 				count: videos + sounds,
 				severity: "review",
@@ -15328,9 +15507,13 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const read = ctx.options.pictureText;
 		if (!read) return;
 		for (const slide of ownSlides(ctx)) {
-			const found = listImages(ctx, slide).filter((i) => i.kind === "picture" && !i.decorative && i.mediaPath).map((i) => (read[i.mediaPath] ?? "").replace(/\s+/g, " ").trim()).filter((text) => wordCount(text) >= PICTURE_WORDS);
+			const found = slideImages(ctx, slide).filter(({ info: i }) => i.kind === "picture" && !i.decorative && i.mediaPath).map(({ info, shape }) => ({
+				el: shape.el,
+				text: (read[info.mediaPath] ?? "").replace(/\s+/g, " ").trim()
+			})).filter(({ text }) => wordCount(text) >= PICTURE_WORDS);
 			if (!found.length) continue;
-			const examples = found.slice(0, 2).map((t) => `“${t.length > 60 ? `${t.slice(0, 60).trimEnd()}…` : t}”`).join(", ");
+			const examples = found.slice(0, 2).map(({ text: t }) => `“${t.length > 60 ? `${t.slice(0, 60).trimEnd()}…` : t}”`).join(", ");
+			ctx.mark(`text-pictures:${slide.number}`, slide, found.map((f) => f.el));
 			ctx.report("text-pictures", slide.number, {
 				count: found.length,
 				severity: "review",
@@ -15395,6 +15578,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				}];
 			});
 			const left = small.length - bigger.length;
+			ctx.mark(`target-size:${slide.number}`, slide, small.map((t) => t.shape.el));
 			if (!ctx.report("target-size", slide.number, {
 				count: small.length,
 				severity: "fail",
@@ -15410,6 +15594,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	var CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
 	function checkLineLength(ctx) {
 		for (const slide of ownSlides(ctx)) {
+			const found = [];
 			let long = 0;
 			let close = 0;
 			for (const { body, shape } of textBodies(slide.doc)) {
@@ -15434,7 +15619,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					const indent = Number(inheritedParagraph(ctx, slide, shape, el, (p) => p.getAttribute("marL")) ?? 0);
 					const fits = bodyPr?.getAttribute("wrap") === "none" ? 1e400 : (room - indent) / (size * glyph);
 					const longest = Math.max(...text.split(/[\n\v]/).map((line) => line.trim().length));
-					if (Math.min(longest, fits) > limit) long++;
+					if (Math.min(longest, fits) > limit) {
+						long++;
+						found.push(el);
+					}
 					const block = inheritedParagraph(ctx, slide, shape, el, (p) => kid(p, NS.a, "buNone") ? "no" : [
 						"buChar",
 						"buAutoNum",
@@ -15442,7 +15630,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					].some((b) => kid(p, NS.a, b)) ? "yes" : null) !== "yes" && longest > fits;
 					if (block && previous?.block) {
 						const spacing = Number(inheritedParagraph(ctx, slide, shape, el, (p) => path(p, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null) ?? 1e5) / 1e5;
-						if (paragraphGap(ctx, slide, shape, previous.el, "spcAft") + paragraphGap(ctx, slide, shape, el, "spcBef") < .5 * spacing * 1.2 * size * .99) close++;
+						if (paragraphGap(ctx, slide, shape, previous.el, "spcAft") + paragraphGap(ctx, slide, shape, el, "spcBef") < .5 * spacing * 1.2 * size * .99) {
+							close++;
+							found.push(el);
+						}
 					}
 					previous = {
 						el,
@@ -15451,6 +15642,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				}
 			}
 			if (!long && !close) continue;
+			ctx.mark(`line-length:${slide.number}`, slide, found);
 			ctx.report("line-length", slide.number, {
 				count: long + close,
 				severity: "fail",
@@ -15497,14 +15689,17 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const ordinary = new Set([...deck.matchAll(/(?<!\p{L})\p{L}?\p{Ll}+(?!\p{L})/gu)].map((m) => m[0].toUpperCase()));
 		for (const { slide, text } of slides) {
 			const found = [];
+			const words = /* @__PURE__ */ new Set();
 			for (const [, word] of text.join("\n").matchAll(/(?<![\p{L}\p{N}./@_-])(\p{Lu}[\p{Lu}&]{0,4}\p{Lu})(?:s|’s|'s)?(?![\p{L}\p{N}_@]|\.\p{L})/gu)) {
 				if (seen.has(word) || word === "OK" || word.length > 2 && ordinary.has(word) || ROMAN.test(word)) continue;
 				seen.add(word);
 				if (new RegExp(`\\(${word}s?\\)|(?<!\\p{L})${word}s?\\s*(?:\\(\\p{L}+[\\s-]\\p{L}|stands for|means|[:=–—]\\s*\\p{Lu}\\p{Ll}+ \\p{L})`, "u").test(deck)) continue;
 				const full = fullForm(word, deck);
+				words.add(word);
 				found.push(full ? `${word} (perhaps “${full}”)` : word);
 			}
 			if (!found.length) continue;
+			markText(ctx, "abbreviations", slide, (t) => (t.match(/(?<!\p{L})\p{Lu}[\p{Lu}&]*\p{Lu}/gu) ?? []).some((w) => words.has(w)));
 			ctx.report("abbreviations", slide.number, {
 				count: found.length,
 				severity: "review",
@@ -15533,6 +15728,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || "")) continue;
 			const years = readingYears(slideParagraphs$1(slide));
 			if (years === null || years <= limit.years) continue;
+			markText(ctx, "reading-level", slide, () => true);
 			ctx.report("reading-level", slide.number, {
 				count: 1,
 				severity: "suggestion",
@@ -15712,6 +15908,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			commentedSlides: commented,
 			slideMap,
 			slideParts,
+			areas: markedAreas(ctx, copies),
 			counts: {
 				changesApplied: items.reduce((n, i) => n + i.changed, 0),
 				altTextConfirmed: altDecisions.filter((d) => d.reviewed).length,
@@ -15783,7 +15980,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					slidesAddedAtStart: result.slidesAddedAtStart,
 					commentedSlides: result.commentedSlides,
 					slideMap: result.slideMap,
-					slideParts: result.slideParts
+					slideParts: result.slideParts,
+					areas: result.areas
 				};
 			});
 		},

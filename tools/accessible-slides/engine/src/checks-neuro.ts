@@ -44,6 +44,7 @@ export function checkBackgroundColour(ctx: Context): void {
     const slideId = group.source === 'slide' ? slides[0]!.number : 0;
     const where = slides.length === 1 ? `slide ${slides[0]!.number}` : `${slides.length} slides`;
     const detail = `Background on ${where} set to ${choice.name} (#${hex}), the colour chosen in Settings.`;
+    ctx.markBackground('background-colour', slideId, slides);
     if (!ctx.report('background-colour', slideId, { count: slides.length, severity: 'suggestion', detail })) continue;
     const kept: number[] = [];
     for (const slide of slides) {
@@ -242,6 +243,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
   for (const slide of ctx.slides()) {
     if (isAddedSlide(slide)) continue;
     let converted = 0;
+    const listed: Element[] = [];
     const left: { sentences: number; reason: string }[] = [];
     const applied: { shape: ShapeInfo; body: Element; changes: { paragraph: Element; parts: Element[] }[]; box: Box; grown: Box }[] = [];
     for (const { shape, body } of textBodies(slide.doc)) {
@@ -249,6 +251,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
       if (shape.kind !== 'sp') continue; // tables and groups are left alone
       const found = candidateParagraphs(ctx, slide, shape, body);
       if (!found.length) continue;
+      listed.push(shape.el);
       const box = shapeBox(shape, slide);
       if (inGroup(shape.el) || !isUpright(shape) || !box) {
         for (const f of found) left.push({ sentences: f.ranges.length, reason: 'its text box is grouped, rotated or has no known position, so there is no safe way to check that the list would fit' });
@@ -294,6 +297,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
       converted ? `${plural(converted, 'paragraph')} of three or more sentences ${ctx.mode === 'analyse' ? 'can be turned' : 'turned'} into bullet points, one sentence each.` : '',
       left.length ? `${plural(left.length, 'paragraph')} of three or more sentences left as ${left.length === 1 ? 'it is' : 'they are'}: ${[...new Set(left.map((l) => l.reason))].join('; ')}.` : '',
     ].filter(Boolean);
+    ctx.mark(`paragraph-bullets:${slide.number}`, slide, listed);
     const fix = ctx.report('paragraph-bullets', slide.number, {
       count: converted + left.length,
       severity: 'suggestion',
@@ -347,8 +351,10 @@ export function checkRewardSymbols(ctx: Context): void {
   for (const slide of ctx.slides()) {
     if (isAddedSlide(slide)) continue;
     const found = new Set<string>();
+    const listed: Element[] = [];
     let count = 0;
     for (const shape of shapes(slide.doc)) {
+      const before = count;
       const cNvPr = desc(shape.el, NS.p, 'cNvPr')[0];
       const label = `${cNvPr?.getAttribute('name') ?? ''} ${cNvPr?.getAttribute('descr') ?? ''} ${cNvPr?.getAttribute('title') ?? ''}`;
       const text = desc(shape.el, NS.a, 't').map((t) => t.textContent ?? '').join(' ');
@@ -365,10 +371,12 @@ export function checkRewardSymbols(ctx: Context): void {
         found.add('a star shape');
         count++;
       }
+      if (count > before) listed.push(shape.el);
     }
     if (!count) continue;
     const list = [...found];
     const what = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0];
+    ctx.mark(`reward-symbols:${slide.number}`, slide, listed);
     ctx.report('reward-symbols', slide.number, {
       count,
       severity: 'suggestion',
