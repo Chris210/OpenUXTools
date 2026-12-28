@@ -177,6 +177,7 @@ struct ReadingOrderPanel: View {
         return Button { move(item, from: index, by: step, of: count) } label: {
             Label(name, systemImage: step < 0 ? "arrow.up" : "arrow.down").controlLabel()
         }
+        .controlSize(.large)
         .focused($focus, equals: Move(key: item.key, step: step))
         .disabled(index + step < 0 || index + step >= count)
         // The visible label first (SC 2.5.3), then what it moves.

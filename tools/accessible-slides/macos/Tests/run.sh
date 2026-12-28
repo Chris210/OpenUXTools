@@ -78,5 +78,9 @@ build ReviewList EngineTypes
 build DeckAnswers EngineTypes
 "$out/DeckAnswers/tests"
 
+build SavedAnswers DeckAnswers EngineTypes
+mkdir "$out/answers"
+"$out/SavedAnswers/tests" "$out/answers"
+
 build SlideGrowth EngineTypes
 "$out/SlideGrowth/tests" "$samples"

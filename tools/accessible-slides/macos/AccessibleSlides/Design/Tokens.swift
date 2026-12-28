@@ -230,11 +230,12 @@ enum TextStyle {
         }
     }
 
-    /// 1.25 for headings, 1.5 or more for running text (BDA, 2023).
+    /// Added to the font's own line height, which is 1.3 in Atkinson
+    /// Hyperlegible Next: 1.5 for running text (BDA, 2023), 1.3 for headings.
     var lineSpacingFactor: CGFloat {
         switch self {
-        case .display, .title, .heading: 0.25
-        default: 0.5
+        case .display, .title, .heading: 0
+        default: 0.2
         }
     }
 }

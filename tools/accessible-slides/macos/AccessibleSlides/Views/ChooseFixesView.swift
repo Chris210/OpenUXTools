@@ -55,6 +55,7 @@ struct ChooseFixesView: View {
                             openSettings()
                         } label: { Text("Change Level…").controlText() }
                     }
+                    .controlSize(.large)
                 }
                 if let writing = model.writing ?? lastWritten {
                     SuggestionProgress(writing: writing, isFinished: !model.isWritingSuggestions)
@@ -159,6 +160,7 @@ struct ChooseFixesView: View {
                 }
             }
         }
+        .controlSize(.large)
     }
 }
 
