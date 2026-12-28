@@ -38,7 +38,7 @@ With wider line spacing, the text no longer fitted. EverySlide moved the second 
 
 *One lecture slide in the EverySlide preview. Check that a split still suits how you teach the topic.*
 
-These pictures come from the version 1.1.0 Mac app with its default settings. Another version or preset may give a different result. The [web version](https://everyslide.co.uk/check/) also shows each slide before and after, so you can try this on a .pptx deck of your own.
+These pictures come from EverySlide for Mac 1.1.0 with its default settings. Another version or preset may give a different result. The [web version](https://everyslide.co.uk/check/) also shows each slide before and after, so you can try this on a .pptx deck of your own.
 
 ## Contrast
 | Before | After |

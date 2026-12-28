@@ -22,7 +22,7 @@ A meaningful slide title helps locate information, understand context and naviga
 
 Don't invent an interpretation if the slide contains ambiguous or preliminary results. Ask the subject author.
 
-EverySlide can add missing titles, make duplicates unique, and replace titles left over from a template, such as “Click to add title”. Its generated titles are marked for author review, and the Mac app shows each one beside its slide. The mark is in the app and the report, not in the saved copy, so check the titles before you save. Confirm accuracy, formatting and reading order in the exported copy. A title may help navigation without solving the rest of the slide's accessibility.
+EverySlide can add missing titles, make duplicates unique, and replace titles left over from a template, such as “Click to add title”. Its generated titles are marked for author review, and EverySlide for Mac shows each one beside its slide. The mark is in EverySlide and the report, not in the saved copy, so check the titles before you save. Confirm accuracy, formatting and reading order in the exported copy. A title may help navigation without solving the rest of the slide's accessibility.
 
 ## Sources and further reading
 

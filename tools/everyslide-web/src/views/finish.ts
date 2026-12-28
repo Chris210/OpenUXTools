@@ -151,7 +151,7 @@ function invitation(): HTMLElement | false {
         h('div', {}, h('b', {}, 'After'), h('p', { class: 'window__after' }, h('b', {}, 'Why research matters'), line('• Research shows what people do, not what we hope they do.'), line('• It costs less than fixing a finished product.'), line('• It also settles arguments with evidence.'))),
         h('p', { class: 'window__note' }, 'Text contrast, capitals, font and line spacing changed'))),
     h('div', { class: 'row' },
-      outsideLink('secondary', 'Get the Mac App', macApp('after-download')),
+      outsideLink('secondary', 'Get EverySlide for Mac', macApp('after-download')),
       button('secondary', 'Not Now', () => {
         try { localStorage.setItem(HIDE_INVITATION, '1'); } catch { /* As above. */ }
         panel.remove();

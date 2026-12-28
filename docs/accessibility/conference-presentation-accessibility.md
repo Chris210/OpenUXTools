@@ -20,7 +20,7 @@ Use the microphone; speak important visual information rather than saying “as 
 ## In the follow-up
 Share the reviewed source or approved accessible equivalent, transcript or recording captions where available, and a way for attendees to request alternative formats. Avoid releasing unpublished research without author or organiser permission.
 
-EverySlide, in the Mac app or the [web version](https://everyslide.co.uk/check/), can apply supported fixes to an existing PowerPoint deck, produce a separate reviewed copy and provide an optional report. Review scientific results, image descriptions and layout yourself before submission. Keep the original and check that the event’s display software preserves fonts and layout.
+EverySlide, on a Mac or in the [web version](https://everyslide.co.uk/check/), can apply supported fixes to an existing PowerPoint deck, produce a separate reviewed copy and provide an optional report. Review scientific results, image descriptions and layout yourself before submission. Keep the original and check that the event’s display software preserves fonts and layout.
 
 ## Sources and further reading
 

@@ -43,7 +43,7 @@ private struct AutomaticUploadView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
                 title: String(localized: "Make your presentation accessible"),
-                intro: String(localized: "Add a presentation. The app fixes a copy of it, and your original stays as it is.")
+                intro: String(localized: "Add a presentation. EverySlide fixes a copy of it, and your original stays as it is.")
             )
             // Before the file, because Automatic starts as soon as it has one.
             Card {

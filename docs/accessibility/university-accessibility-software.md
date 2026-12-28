@@ -11,7 +11,7 @@ PowerPoint’s built-in checker helps staff as they write. EverySlide is a free 
 ## Choose against real teaching needs
 | Requirement | What to examine |
 | --- | --- |
-| Device coverage | Which devices staff use. The EverySlide Mac app needs macOS 14 or later. Its web version runs in a browser and opens .pptx, .ppsx and .potx files |
+| Device coverage | Which devices staff use. EverySlide for Mac needs macOS 14 or later. Its web version runs in a browser and opens .pptx, .ppsx and .potx files |
 | File retention | Whether source files stay intact and where outputs and reports are stored |
 | Correction workflow | Whether findings are actionable; whether suggested changes are reviewable |
 | Evidence | Supported WCAG criteria, limitations, accessible exports and independent testing |
@@ -28,10 +28,10 @@ Compare the results in a documented pilot rather than assuming a particular prod
 | Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
 | Version described | EverySlide 1.1.0, for macOS 14 or later |
 | Web version | [Runs in the browser](https://everyslide.co.uk/check/) with nothing to install. Slides are processed on the device and are not uploaded. It opens .pptx, .ppsx and .potx files and makes 15 of the 16 checks at WCAG level AA. It cannot look for pictures of text. Tested in Chromium, Firefox and WebKitGTK, but not yet in Safari on a Mac, on an iPhone or with a screen reader. |
-| Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. The app does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
+| Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. EverySlide does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
 | Accounts and tracking | No account, analytics or tracking |
-| WCAG level | Checks against WCAG 2.2 level AA by default. The Mac app can be set to A, AA or AAA. The web version uses AA. |
-| Reports | HTML, CSV or PDF from the Mac app (PDF needs LibreOffice). HTML and CSV from the web version. A report is not a certificate of conformance. |
+| WCAG level | Checks against WCAG 2.2 level AA by default. EverySlide for Mac can be set to A, AA or AAA. The web version uses AA. |
+| Reports | HTML, CSV or PDF from EverySlide for Mac (PDF needs LibreOffice). HTML and CSV from the web version. A report is not a certificate of conformance. |
 | Network use | Contacts GitHub to look for updates. Help, download and feedback links open online pages. Slides are not sent. |
 | Optional features that need a decision | Apple Intelligence is off by default and uses only the on-device model. Apple’s Writing Tools are off by default and may send selected text to Apple or ChatGPT if someone turns them on. |
 | Licence | GPL-3.0-or-later, with public source code |

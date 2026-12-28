@@ -314,8 +314,8 @@ extension Severity {
 extension Behaviour {
     var fixerLabel: String {
         switch self {
-        case .auto: String(localized: "The app fixes it")
-        case .review: String(localized: "The app suggests, you check")
+        case .auto: String(localized: "EverySlide fixes it")
+        case .review: String(localized: "EverySlide suggests, you check")
         case .flag: String(localized: "You fix it")
         }
     }

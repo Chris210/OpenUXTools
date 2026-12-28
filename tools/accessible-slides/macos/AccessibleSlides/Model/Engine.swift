@@ -48,7 +48,7 @@ actor Engine {
         guard let url = Bundle.main.url(forResource: "engine", withExtension: "js"),
               let source = try? String(contentsOf: url, encoding: .utf8)
         else {
-            throw EngineError(code: "missing-engine", message: "The app is missing its engine.js file. Run “npm run build:engine” and build again.")
+            throw EngineError(code: "missing-engine", message: "EverySlide is missing its engine.js file. Run “npm run build:engine” and build again.")
         }
         guard let context = JSContext() else {
             throw EngineError(code: "internal", message: "JavaScriptCore could not start.")

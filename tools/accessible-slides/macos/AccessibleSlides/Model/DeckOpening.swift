@@ -43,8 +43,8 @@ enum DeckOpening {
 
         func message(for name: String) -> String {
             switch self {
-            case .pdf: String(localized: "\(name) is a PDF. A PDF has lost the structure this app needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead.")
-            case .macros: String(localized: "\(name) contains macros, which this app does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here.")
+            case .pdf: String(localized: "\(name) is a PDF. A PDF has lost the structure EverySlide needs to fix, such as slide titles and reading order. Choose the original PowerPoint (.pptx or .ppt), Keynote or OpenDocument (.odp) file instead.")
+            case .macros: String(localized: "\(name) contains macros, which EverySlide does not change or keep. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file here.")
             case .notAPresentation: String(localized: "\(name) is not a presentation. Choose a PowerPoint (.pptx) file.")
             case .unreadable: String(localized: "\(name) could not be read. Check that it is not open in another app, and that it has finished downloading if it is stored in iCloud Drive or OneDrive.")
             case .protectedOrOld: String(localized: "\(name) is password-protected or saved in the old PowerPoint format. Remove the password, or in PowerPoint choose File > Save As > PowerPoint Presentation (.pptx), then choose the new file here.")

@@ -9680,7 +9680,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			if (!this.files.has("ppt/presentation.xml")) throw new OpenError("This file is not a PowerPoint (.pptx) presentation.", "not-pptx");
 			try {
 				const pres = this.xml("ppt/presentation.xml");
-				if (pres.documentElement?.namespaceURI === STRICT_PRESENTATION) throw new OpenError("This presentation is saved as Strict Open XML, which this app cannot read. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file.", "not-pptx");
+				if (pres.documentElement?.namespaceURI === STRICT_PRESENTATION) throw new OpenError("This presentation is saved as Strict Open XML, which EverySlide cannot read. In PowerPoint, choose File > Save As and pick PowerPoint Presentation (.pptx), then choose the new file.", "not-pptx");
 				const size = desc(pres, NS.p, "sldSz")[0];
 				this.slideWidth = Number(size?.getAttribute("cx") ?? 12192e3);
 				this.slideHeight = Number(size?.getAttribute("cy") ?? 6858e3);
