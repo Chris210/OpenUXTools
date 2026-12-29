@@ -4,6 +4,7 @@
 
 import { checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
 import type { CheckDefinition, CheckId, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import type { Area } from '@openuxtools/accessible-slides/engine/areas.ts';
 import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { AltTextDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
@@ -178,6 +179,22 @@ export function leftToCheck(items: Item[], slideMap: number[]): LeftToCheck[] {
       detail: group.length === 1 ? group[0]!.detail : '',
     };
   });
+}
+
+/** The areas to outline on one slide. Those whose outlines would overlap at phone size become one around both. */
+export function joined(areas: Area[]): Area[] {
+  const out: Area[] = [];
+  for (let area of areas) {
+    const meets = (o: Area) => o.x < area.x + area.w + 0.04 && area.x < o.x + o.w + 0.04 && o.y < area.y + area.h + 0.07 && area.y < o.y + o.h + 0.07;
+    // A joined area may now meet another one.
+    for (let i = out.findIndex(meets); i >= 0; i = out.findIndex(meets)) {
+      const [o] = out.splice(i, 1) as [Area];
+      const x = Math.min(o.x, area.x), y = Math.min(o.y, area.y);
+      area = { part: area.part, x, y, w: Math.max(o.x + o.w, area.x + area.w) - x, h: Math.max(o.y + o.h, area.y + area.h) - y };
+    }
+    out.push(area);
+  }
+  return out;
 }
 
 // --- Words ----------------------------------------------------------------------

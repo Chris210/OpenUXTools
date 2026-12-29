@@ -295,7 +295,14 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
 .both__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--oux-space-3); text-align: center; }
 .both__bar .button[aria-disabled="true"] { cursor: default; opacity: 0.5; }
+/* The list of changes goes under Before, so it is beside the outlines however many slides After has. */
+@media (min-width: 48.01rem) { .both { grid-template-rows: auto 1fr; } .both > :nth-child(2) { grid-area: 1 / 2 / span 2; } }
 @media (max-width: 48rem) { .both { grid-template-columns: minmax(0, 1fr); } }
+.changed { display: grid; gap: var(--oux-space-1); }
+.changed__one { display: flex; gap: var(--oux-space-3); align-items: start; min-height: var(--oux-target-min); margin-inline: calc(-1 * var(--oux-space-3)); padding: var(--oux-space-2) var(--oux-space-3); border-radius: var(--oux-radius-lg); cursor: pointer; }
+.changed__one:hover, .changed__one:has(:checked) { background: var(--oux-color-accent-tint); }
+.changed__one input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.3rem 0 0; accent-color: var(--oux-color-accent-fill); }
+.changed__one .muted { display: block; }
 .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oux-space-4); }
 .total { display: flex; align-items: center; gap: var(--oux-space-3); padding: 1rem 1.25rem; border-radius: var(--oux-radius-box); line-height: 1.4; }
 .total .h1, .total .h2 { flex: none; }
@@ -341,6 +348,14 @@ figure { margin: 0; }
 .slide__frame--ready { animation: none; }
 .slide__sheet { position: absolute; top: 0; left: 0; display: block; transform-origin: 0 0; opacity: 0; transition: opacity var(--oux-duration-handoff) ease; }
 .slide__frame--ready .slide__sheet { opacity: 1; }
+.slide__marks { position: absolute; inset: 1px; overflow: hidden; border-radius: calc(var(--oux-radius-lg) - 1px); pointer-events: none; opacity: 0; }
+.slide__frame--ready ~ .slide__marks { opacity: 1; }
+/* The line stays 4px outside what changed, and all of it stays on the slide. The colours are the same in dark mode, as the slide is too.
+   They are at least 9:1 apart, so one of them stands out from any solid colour (W3C technique C40). */
+.slide__marks i {
+  position: absolute; left: clamp(2px, var(--x) - 5.5px, 100% - 26px); right: max(2px, var(--right) - 5.5px); top: clamp(2px, var(--y) - 5.5px, 100% - 26px); bottom: max(2px, var(--bottom) - 5.5px);
+  min-width: 24px; min-height: 24px; border: 3px solid #0a3a9e; border-radius: var(--oux-radius-sm); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; forced-color-adjust: none; animation: arrive var(--oux-duration-handoff) ease;
+}
 .slide__larger { position: absolute; right: 0.5rem; bottom: 0.5rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--oux-color-border); border-radius: 50%; background: var(--oux-color-surface); color: var(--oux-color-accent); }
 .slide__larger .icon { width: 1rem; height: 1rem; }
 .slide__open:hover .slide__larger { background: var(--oux-color-accent-tint); }
@@ -554,7 +569,7 @@ figure { margin: 0; }
   .drop, .checkbox { transform: none !important; }
   .switch:active::before { width: 1.5rem; height: 1.5rem; transform: none; }
   .switch:checked:active::before { transform: translateX(1.25rem); }
-  .skeleton, .slide__frame { animation: none; }
+  .skeleton, .slide__frame, .slide__marks i { animation: none; }
 }
 
 /* Windows contrast themes replace every colour, so state is drawn with borders and system colours. */
