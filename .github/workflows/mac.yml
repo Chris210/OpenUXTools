@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 # A newer run for the same branch replaces the one in progress.
 concurrency:
@@ -42,12 +42,20 @@ jobs:
       - name: TEMP pictures
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/results.xcresult" --output-path "$RUNNER_TEMP/shots"
-      - name: TEMP upload pictures
+      - name: TEMP commit pictures to this branch
         if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: shots
-          path: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/temp-shots"
+          python3 - <<'P'
+          import json, os, shutil
+          d = os.environ["RUNNER_TEMP"] + "/shots/"
+          for t in json.load(open(d + "manifest.json")):
+              for a in t["attachments"]:
+                  n = a["suggestedHumanReadableName"].split("_")[0].removesuffix(".png")
+                  if a["exportedFileName"].endswith(".png"): shutil.copy(d + a["exportedFileName"], os.environ["GITHUB_WORKSPACE"] + "/temp-shots/" + n + ".png")
+          P
+          cd "$GITHUB_WORKSPACE" && git add temp-shots
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "TEMP: pictures" && git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7
