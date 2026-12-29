@@ -138,6 +138,10 @@ final class AppModel {
     }
     var beforeSlideURL: URL?
     var afterSlideURL: URL?
+    /// The slide, part and outlines that belong to `afterSlideURL`.
+    private(set) var shown: ShownSlide?
+    /// Width ÷ height of the slides, so each box is exactly the shape of its slide.
+    var slideAspect: CGFloat = 16.0 / 9.0
     @ObservationIgnored private let slideCopies = SlideCopies(in: TemporaryFiles.slides, make: AppModel.oneSlide)
     private nonisolated static func oneSlide(_ deck: DeckVersion, _ number: Int) async throws -> Data {
         try await Engine.shared.slide(deck.data, number: number, slot: deck.slot, version: deck.version)
@@ -206,9 +210,15 @@ final class AppModel {
     var reviewed: Set<String> = []
     /// Ticked by hand on the checklist: the app can't tell.
     var triedScreenReader = false
-    /// Every change this deck has asked a person about, so it stays in Needs
-    /// your review after it is kept or undone.
-    private(set) var askedAbout: Set<String> = []
+    // The list in Preview (see AppModelReview.swift).
+    var reviewFilter = ReviewFilter.everything
+    var openRowID: String?
+    /// How much was left in each row when it was listed, by its id.
+    var listedRows: [String: Int] = [:]
+    /// Goes up when the last one in the list is checked: the keyboard goes to Continue to Export.
+    var finishedReviews = 0
+    /// Goes up with Next Item and Previous Item: the keyboard goes to the item.
+    var rowSteps = 0
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
@@ -761,19 +771,20 @@ final class AppModel {
         slideRequest += 1
         previewRequest += 1
         slideCopies.discardAll()
+        forgetList()
         analysis = nil
         preview = nil
         previewSlide = 1
         previewPart = 1
         beforeSlideURL = nil
         afterSlideURL = nil
+        shown = nil
         beforeDeck = nil
         afterDeck = nil
         thumbnails = [:]
         excluded = []
         reviewed = []
         triedScreenReader = false
-        askedAbout = []
         altText = [:]
         titles = [:]
         readingOrder = [:]
@@ -790,6 +801,12 @@ final class AppModel {
         saved = nil
     }
 
+    private func forgetList() {
+        reviewFilter = .everything
+        openRowID = nil
+        listedRows = [:]
+    }
+
     private var safeBaseName: String { CopyNames.safeBase(outputName, original: fileURL) }
 
     /// The PowerPoint name, used for the preview and the report.
@@ -802,12 +819,22 @@ final class AppModel {
         // An error belongs to the step it happened on. One that still applies
         // comes back when the copy is made again.
         errorMessage = nil
+        let isNew = self.step != step
+        // The buttons stay where they are while the page changes around them,
+        // so VoiceOver is told which step this is (WCAG 2.2 SC 4.1.3).
+        if isNew, self.step != .importFile, step != .importFile { announce(String(localized: "Step \(step.rawValue + 1), \(step.title)")) }
         self.step = step
         furthestStep = max(furthestStep, step)
+        if isNew, step == .preview { startList() }
         // The fixes are applied once, on the way into Preview. Moving on to
         // Export, or back and forth, reuses that copy unless a choice has
         // changed since (Chris, 17 December 2026: fewer waits between steps).
-        if step == .preview || step == .export { Task { await ensurePreview() } }
+        if step == .preview || step == .export {
+            Task {
+                await ensurePreview()
+                if self.step == .preview { openFirstRow() }
+            }
+        }
     }
 
     func next() {
@@ -1114,25 +1141,6 @@ final class AppModel {
         }
     }
 
-    /// A picture from the deck, large enough for the sheet that checks alt text.
-    func largePicture(for image: ImageInfo) async -> NSImage? {
-        guard let fileData, let path = image.mediaPath,
-              let data = await Engine.shared.pictures(fileData, paths: [path]).data(path) else { return nil }
-        return await Thumbnail.make(from: data, longestSide: 1200)
-    }
-
-    /// One slide of the original deck, for Quick Look.
-    func originalSlide(_ number: Int) async -> URL? {
-        guard let beforeDeck, (1...max(slideCount, 1)).contains(number) else { return nil }
-        return try? await slideCopies.url(of: number, in: beforeDeck)
-    }
-
-    /// The same slide in the copy.
-    func copiedSlide(_ number: Int) async -> URL? {
-        guard let afterDeck, (1...max(slideCount, 1)).contains(number) else { return nil }
-        return try? await slideCopies.url(of: afterSlideNumber(number), in: afterDeck)
-    }
-
     /// What the preview on hand was made from (see `buildFingerprint`).
     @ObservationIgnored private var builtFingerprint: String?
 
@@ -1199,7 +1207,7 @@ final class AppModel {
             // An error from an earlier try no longer applies.
             errorMessage = nil
             preview = result
-            askedAbout.formUnion(result.items.filter { $0.left > 0 }.map(\.id))
+            noteListed()
             builtFingerprint = fingerprint
             let oldDeck = afterDeck
             afterDeck = DeckVersion(slot: "after", data: result.fileData)
@@ -1224,14 +1232,16 @@ final class AppModel {
     func showSlide(_ number: Int, part: Int = 1, announcing: Bool = true) async {
         guard let beforeDeck, slideCount > 0 else { return }
         let number = min(max(number, 1), slideCount)
+        if number != previewSlide { finishTyping() }
         previewSlide = number
+        openRow(onSlide: number)
         previewPart = min(max(part, 1), previewParts)
         let shownPart = previewPart
         slideRequest += 1
         let request = slideRequest
         do {
             // Taken before waiting, so both panes come from the same deck.
-            let afterDeck = self.afterDeck
+            let afterDeck = self.afterDeck, areas = preview?.areas
             let beforeURL = try await slideCopies.url(of: number, in: beforeDeck)
             var after: URL?
             if let afterDeck {
@@ -1241,6 +1251,7 @@ final class AppModel {
             guard request == slideRequest else { return }
             beforeSlideURL = beforeURL
             afterSlideURL = after
+            shown = after == nil ? nil : ShownSlide(slide: number, part: shownPart, areas: areas)
             if announcing {
                 var message = String(localized: "Slide \(number) of \(slideCount)")
                 if previewParts > 1 { message += ". " + String(localized: "After: part \(shownPart) of \(previewParts)") }
@@ -1275,18 +1286,6 @@ final class AppModel {
         undoable(name(ofItem: itemId)) {
             if excluded.contains(itemId) { excluded.remove(itemId) } else { excluded.insert(itemId) }
         }
-        buildPreviewSoon()
-    }
-
-    /// A person has looked at these and is happy with them.
-    func tickOff(_ items: [Item]) {
-        guard !items.isEmpty else { return }
-        undoable(String(localized: "Other items to check")) { reviewed.formUnion(items.map(\.tick)) }
-        buildPreviewSoon()
-    }
-
-    func confirm(_ itemId: String) {
-        undoable(name(ofItem: itemId)) { reviewed.insert(itemId) }
         buildPreviewSoon()
     }
 
@@ -1349,15 +1348,17 @@ final class AppModel {
     /// or Redo in the Edit menu.
     func undoable(_ name: String, _ change: () -> Void) {
         finishTyping()
+        noteListed()
         let before = answers
         change()
-        remember(name, before: before, after: answers, step: step, slide: previewSlide)
+        remember(name, before: before, after: answers, step: step, slide: previewSlide, row: openRowID)
     }
 
     /// Changes the words in a text box. `putBack` sets the old ones.
     func type(in id: String, name: String, putBack: @escaping (inout DeckAnswers) -> Void, _ change: () -> Void) {
         if typing?.id != id {
             finishTyping()
+            noteListed()
             typing = (id, name, putBack)
         }
         change()
@@ -1374,29 +1375,30 @@ final class AppModel {
         typing = nil
         var before = answers
         typed.putBack(&before)
-        remember(typed.name, before: before, after: answers, step: step, slide: previewSlide)
+        remember(typed.name, before: before, after: answers, step: step, slide: previewSlide, row: openRowID)
     }
 
-    private func remember(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
+    private func remember(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int, row: String?) {
         // Without a deck, these are choices for the next one, not changes to it.
         guard fileURL != nil, !before.isSame(as: after) else { return }
         saveAnswers()
         undoManager?.registerUndo(withTarget: self) { model in
-            MainActor.assumeIsolated { model.putBack(name, before: before, after: after, step: step, slide: slide) }
+            MainActor.assumeIsolated { model.putBack(name, before: before, after: after, step: step, slide: slide, row: row) }
         }
         undoManager?.setActionName(name)
     }
 
-    private func putBack(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int) {
+    private func putBack(_ name: String, before: DeckAnswers, after: DeckAnswers, step: ProStep, slide: Int, row: String?) {
         let isRedo = undoManager?.isRedoing == true
         answers.putBack(before, from: after)
         // Custom keeps the answer it was changed from.
         if before.enabled != after.enabled, profileChoice != .custom { ProfileAnswer.last = profileChoice.presetID }
         // Registered while undoing, this is the step that Redo takes.
-        remember(name, before: after, after: before, step: step, slide: slide)
+        remember(name, before: after, after: before, step: step, slide: slide, row: row)
         announce("\(isRedo ? String(localized: "Redo") : String(localized: "Undo")), \(name)")
         // Shows where the change was, so nothing is put back out of sight.
         if mode == .pro {
+            if step == .preview { openRowID = row }
             if self.step != step { go(to: step) }
             if step == .preview, previewSlide != slide { Task { await showSlide(slide) } }
         }
@@ -1677,7 +1679,7 @@ final class AppModel {
             preview = nil
             previewSlide = 1
             previewPart = 1
-            askedAbout = []
+            forgetList()
             Task { await analyse() }
         } else {
             Task { await runAutomatic() }
@@ -1685,10 +1687,9 @@ final class AppModel {
     }
 
     /// From Automatic's results to Preview in Review Each Change, with the
-    /// copy already made, on the first slide with something to review.
+    /// copy already made, on the first thing to review.
     func reviewItems() {
         guard mode == .automatic, !isBusy, preview != nil, let analysis else { return }
-        let slide = review.slides.min() ?? previewSlide
         mode = .pro
         stopWorkOnFile()
         automaticStage = .upload
@@ -1697,7 +1698,8 @@ final class AppModel {
         startOnDeviceSuggestions(analysis)
         startAltTextSuggestions()
         announce(String(localized: "Step \(step.rawValue + 1), \(step.title)"))
-        Task { await showSlide(slide) }
+        startList()
+        openFirstRow()
     }
 
     /// A check, title or alt text pass still running for the other mode or

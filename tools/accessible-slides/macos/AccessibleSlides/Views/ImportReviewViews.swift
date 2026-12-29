@@ -19,7 +19,8 @@ struct ProScreens: View {
                 switch step {
                 case .importFile: ImportView()
                 case .chooseFixes: ChooseFixesView()
-                case .preview: PreviewView()
+                // Fills the window instead (see RootView).
+                case .preview: EmptyView()
                 case .export: ExportView()
                 }
             }
@@ -29,13 +30,6 @@ struct ProScreens: View {
         .onChange(of: model.step) { old, new in
             forward = new > old
             withAnimation(OUXMotion.page) { shown = new }
-            // The Continue button stays where it is while the page changes
-            // around it, so VoiceOver is told which step this is (WCAG 2.2
-            // SC 4.1.3). Opening a file already says what was found, and
-            // closing one goes back to the start.
-            if old != .importFile, new != .importFile {
-                model.announce(String(localized: "Step \(new.rawValue + 1), \(new.title)"))
-            }
         }
     }
 }

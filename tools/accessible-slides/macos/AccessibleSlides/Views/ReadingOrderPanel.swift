@@ -80,7 +80,6 @@ extension ReadingItem {
 
 struct ReadingOrderPanel: View {
     @Environment(AppModel.self) private var model
-    @State private var isExpanded = false
     @State private var speaker = SlideSpeaker()
     @FocusState private var focus: Move?
 
@@ -89,7 +88,6 @@ struct ReadingOrderPanel: View {
         let step: Int
     }
 
-    private var title: String { model.catalogue?.check("reading-order")?.displayTitle ?? "Reading order" }
     /// A slide's later parts carry on from the first, which sets their order.
     private var canMove: Bool { model.previewPart == 1 }
 
@@ -98,42 +96,36 @@ struct ReadingOrderPanel: View {
             let rows = model.readingItems.filter { !$0.skipped }
             let skipped = model.readingItems.filter(\.skipped)
             VStack(alignment: .leading, spacing: OUX.space3) {
-                DisclosureHeader(title: title, count: rows.count, isExpanded: isExpanded) {
-                    isExpanded.toggle()
-                    speaker.stop()
+                Text("This is what screen readers find on the After slide, from first to last. Listen uses VoiceOver when it is on, and the Mac’s own voice when it is off. PowerPoint and Keynote may word things differently.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                Text("The order is saved in the file, but each screen reader, such as VoiceOver, NVDA, JAWS or Narrator, may announce it differently.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                if !canMove {
+                    Text("This slide continues from part 1. Change the order on part 1.")
+                        .ouxFont(.small).readableWidth()
                 }
-                if isExpanded {
-                    Text("This is what screen readers find on the After slide, from first to last. Listen uses VoiceOver when it is on, and the Mac’s own voice when it is off. PowerPoint and Keynote may word things differently.")
-                        .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
-                    Text("The order is saved in the file, but each screen reader, such as VoiceOver, NVDA, JAWS or Narrator, may announce it differently.")
-                        .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
-                    if !canMove {
-                        Text("This slide continues from part 1. Change the order on part 1.")
-                            .ouxFont(.small).readableWidth()
-                    }
-                    if rows.isEmpty {
-                        Text("Nothing on this slide is read.").ouxFont(.body).foregroundStyle(OUX.textMuted)
-                    } else {
-                        WrapRow {
-                            Button { speaker.isSpeaking ? speaker.stop() : listen(to: rows) } label: {
-                                Label(speaker.isSpeaking ? "Stop" : "Listen", systemImage: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2").controlLabel()
-                            }
-                            if canMove, model.hasChosenReadingOrder {
-                                Button { model.useAutomaticReadingOrder() } label: { Text("Use Automatic Order").controlText() }
-                            }
+                if rows.isEmpty {
+                    Text("Nothing on this slide is read.").ouxFont(.body).foregroundStyle(OUX.textMuted)
+                } else {
+                    WrapRow {
+                        Button { speaker.isSpeaking ? speaker.stop() : listen(to: rows) } label: {
+                            Label(speaker.isSpeaking ? "Stop" : "Listen", systemImage: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2").controlLabel()
                         }
-                        .controlSize(.large)
-                        Card {
-                            ForEach(Array(rows.enumerated()), id: \.element.key) { index, item in
-                                row(item, at: index, of: rows.count)
-                                if index < rows.count - 1 { CardDivider() }
-                            }
+                        if canMove, model.hasChosenReadingOrder {
+                            Button { model.useAutomaticReadingOrder() } label: { Text("Use Automatic Order").controlText() }
                         }
                     }
-                    if !skipped.isEmpty {
-                        Text("Skipped, because they are marked as decorative: \(skipped.map(\.name).formatted(.list(type: .and)))")
-                            .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
+                    .controlSize(.large)
+                    Card {
+                        ForEach(Array(rows.enumerated()), id: \.element.key) { index, item in
+                            row(item, at: index, of: rows.count)
+                            if index < rows.count - 1 { CardDivider() }
+                        }
                     }
+                }
+                if !skipped.isEmpty {
+                    Text("Skipped, because they are marked as decorative: \(skipped.map(\.name).formatted(.list(type: .and)))")
+                        .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
                 }
             }
             .onChange(of: model.previewSlide) { speaker.stop() }
@@ -167,8 +159,7 @@ struct ReadingOrderPanel: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.horizontal, OUX.space5)
-        .padding(.vertical, OUX.space4)
+        .padding(OUX.space3)
         .accessibilityElement(children: .contain)
     }
 

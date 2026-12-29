@@ -180,9 +180,10 @@ struct ImportToExportUITests {
         #expect(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
     }
 
-    @Test("Automatic: Review Items opens Preview, and the checklist works")
+    @Test("Automatic: Review Items opens Preview, its list works, and the checklist on Export leads back to it")
     func reviewFromAutomatic() throws {
         let (deck, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
 
@@ -192,16 +193,36 @@ struct ImportToExportUITests {
         review.click()
         let export = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Continue to Export'")).firstMatch
         #expect(export.waitForExistence(timeout: Self.workTimeout), "Preview did not open.")
+
+        // The first item is open. Its answer moves on to the next, and can be undone.
+        let count = app.descendants(matching: .any)["review-count"].firstMatch
+        let main = app.buttons["review-main"].firstMatch
+        #expect(main.waitForExistence(timeout: Self.workTimeout), "No item opened in the list.")
+        #expect(app.descendants(matching: .any)["outline-line"].firstMatch.exists, "Nothing says what is outlined.")
+        if !main.isEnabled {
+            let field = app.textFields.firstMatch
+            field.click()
+            field.typeText("A test picture")
+            #expect(main.wait(for: \.isEnabled, toEqual: true, timeout: 10), "Alt text could not be used once it was written.")
+        }
+        #expect(changes(count) { app.typeKey(.return, modifierFlags: .command) }, "⌘Return did not check the open item.")
+        app.typeKey(.downArrow, modifierFlags: [.command, .option])
+        #expect(changes(count) { app.typeKey("z", modifierFlags: .command) }, "⌘Z did not put the item back.")
+
+        // On Export, a line under Before you share opens the same list with those items.
         #expect(export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Preview did not finish.")
-        // The lines under Before you share can be clicked.
+        export.click()
         let reader = app.descendants(matching: .any)["checklist-screen-reader"].firstMatch
+        #expect(reader.waitForExistence(timeout: Self.workTimeout), "Export did not open.")
         let place = scrollClear("checklist-screen-reader", in: app)
-        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked. Found at \(place), clicked at \(reader.frame), buttons at \(export.frame).")
+        #expect(changes(reader) { reader.click() }, "The screen reader line was not ticked. Found at \(place), clicked at \(reader.frame).")
         app.descendants(matching: .any)["checklist-others"].firstMatch.click()
-        let closeOthers = app.buttons["others-save"].firstMatch
-        #expect(closeOthers.waitForExistence(timeout: 10), "The list of other items did not open.")
-        app.sheets.firstMatch.checkBoxes.firstMatch.click()
-        closeOthers.click()
-        #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
+        #expect(main.waitForExistence(timeout: Self.workTimeout), "The other items did not open in Preview.")
+        #expect(changes(count) { main.click() }, "The open item was not checked.")
+
+        pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
+        pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
+        #expect(app.descendants(matching: .any)["saved-heading"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
+        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
     }
 }

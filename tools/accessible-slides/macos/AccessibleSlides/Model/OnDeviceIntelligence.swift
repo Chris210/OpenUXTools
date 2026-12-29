@@ -206,14 +206,6 @@ enum OnDeviceIntelligence {
     #endif
 }
 
-/// A plainer version of a long paragraph, for the person to copy if they want it.
-struct PlainEnglishSuggestion: Identifiable, Hashable {
-    let id = UUID()
-    let slide: Int
-    let original: String
-    let suggestion: String
-}
-
 enum SlideLanguage {
     /// Slides whose text is clearly in one language, as language tags.
     static func hints(for slides: [SlideText]) -> [String: String] {

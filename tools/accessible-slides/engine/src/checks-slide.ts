@@ -137,6 +137,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
     if (group.fill.kind !== 'complex' || group.fill.type === 'unresolved') continue;
     const kind = group.fill.type === 'blipFill' ? 'a picture' : group.fill.type === 'pattFill' ? 'a pattern' : 'a gradient';
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
+    ctx.markBackground('plain-backgrounds', slideId, group.slides);
     if (ctx.report('plain-backgrounds', slideId, {
       count: group.slides.length,
       severity: 'suggestion',
@@ -171,6 +172,7 @@ export function checkSoftBackground(ctx: Context): void {
   for (const group of backgroundSources(ctx, (slide) => holdsPicture(slide) && !hasTextToRead(slide))) {
     if (!isWhite(group.fill)) continue;
     const slideId = group.source === 'slide' ? group.slides[0]!.number : 0;
+    ctx.markBackground('soft-background', slideId, group.slides);
     if (ctx.report('soft-background', slideId, {
       count: group.slides.length,
       severity: 'suggestion',
@@ -246,10 +248,11 @@ export function checkLeftoverText(ctx: Context): void {
     // Titles are left to checkTitles, which replaces them.
     const found = textBodies(slide.doc)
       .filter(({ shape }) => shape.role !== 'title')
-      .flatMap(({ body }) => kids(body, NS.a, 'p').map((p) => paragraphText(p).trim()))
-      .filter((text) => LEFTOVER_TEXT.test(text));
+      .flatMap(({ body }) => kids(body, NS.a, 'p').map((p) => ({ p, text: paragraphText(p).trim() })))
+      .filter(({ text }) => LEFTOVER_TEXT.test(text));
     if (!found.length) continue;
-    const examples = [...new Set(found)].slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40).trimEnd()}…` : t}”`).join(', ');
+    const examples = [...new Set(found.map(({ text }) => text))].slice(0, 3).map((t) => `“${t.length > 40 ? `${t.slice(0, 40).trimEnd()}…` : t}”`).join(', ');
+    ctx.mark(`leftover-text:${slide.number}`, slide, found.map(({ p }) => p));
     ctx.report('leftover-text', slide.number, {
       count: found.length,
       severity: 'suggestion',
@@ -328,6 +331,7 @@ export function checkTitles(ctx: Context): void {
     // With no one to check it (Shortcuts), an unchecked title is suggested
     // in a comment and the slide is listed, not changed.
     const commentOnly = !!ctx.options.suggestAsComments && !decision?.reviewed;
+    if (shape) ctx.mark(`slide-titles:${slide.number}`, slide, [shape.el]);
     const fix = ctx.report('slide-titles', slide.number, {
       count: 1,
       severity: 'fail',
@@ -584,7 +588,7 @@ export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
  * Copied slides and some apps repeat shape ids, so a repeated id gets a
  * suffix (s2:5.2 for the second shape 5) and every image keeps its own key.
  */
-function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shape: ShapeInfo }[] {
+export function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shape: ShapeInfo }[] {
   const out: { info: ImageInfo; shape: ShapeInfo }[] = [];
   const seen = new Map<number, number>();
   for (const shape of shapes(slide.doc)) {
@@ -637,14 +641,15 @@ const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').t
 /**
  * Notes on alt text that is already there but may not help: too long, or a
  * copy of words already on the slide (so a screen reader reads them twice).
- * Never changed automatically; listed for the person to check.
+ * Never changed automatically; listed for the person to check. The shapes
+ * they are about are added to `listed`.
  */
-export function altTextNotes(slide: Slide, images: ImageInfo[]): string[] {
+export function altTextNotes(slide: Slide, images: { info: ImageInfo; shape: ShapeInfo }[], listed: Element[] = []): string[] {
   const slideText = squash(textBodies(slide.doc).flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText)).join(' '));
   const notes: string[] = [];
-  const long = images.filter((i) => !i.needsAltText && !i.decorative && i.altText.length > LONG_ALT_TEXT);
+  const long = images.filter(({ info: i }) => !i.needsAltText && !i.decorative && i.altText.length > LONG_ALT_TEXT);
   if (long.length) notes.push(`${plural(long.length, 'image')} with alt text over ${LONG_ALT_TEXT} characters. Keep alt text short and put detail on the slide or in the notes.`);
-  const repeats = images.filter((i) => {
+  const repeats = images.filter(({ info: i }) => {
     if (i.needsAltText || i.decorative) return false;
     const alt = squash(i.altText);
     return alt.split(' ').length >= 3 && slideText.includes(alt);
@@ -652,7 +657,9 @@ export function altTextNotes(slide: Slide, images: ImageInfo[]): string[] {
   if (repeats.length) notes.push(`${plural(repeats.length, 'image')} with alt text that repeats words already on the slide, so a screen reader reads them twice. Describe what the image adds instead, or mark it as decorative.`);
   const diagrams = undescribedDiagrams(slide);
   if (diagrams.size) notes.push(`${plural(diagrams.size, 'group')} of shapes with no alt text, which may be a diagram. Screen readers do not say how the shapes relate. Give ${diagrams.size === 1 ? 'the group' : 'each group'} alt text that says what it shows, or mark it as decorative if it has no words and adds nothing.`);
-  const undescribed = shapes(slide.doc).filter((s) => mayCarryMeaning(s, diagrams)).length;
+  const unspoken = shapes(slide.doc).filter((s) => mayCarryMeaning(s, diagrams));
+  const undescribed = unspoken.length;
+  listed.push(...[...long, ...repeats].map((i) => i.shape.el), ...diagrams, ...unspoken.map((s) => s.el));
   if (undescribed) notes.push(`${plural(undescribed, 'shape')} with no words or alt text, such as an arrow or drawing, which screen readers skip. Describe ${undescribed === 1 ? 'it if it means' : 'any that mean'} something, or mark ${undescribed === 1 ? 'it' : 'the rest'} as decorative.`);
   return notes;
 }
@@ -713,7 +720,10 @@ export function checkAltText(ctx: Context): void {
   for (const slide of ctx.slides()) {
     const found = slideImages(ctx, slide).filter((i) => i.info.needsAltText);
     const missing = found.map((i) => i.info);
-    const notes = altTextNotes(slide, listImages(ctx, slide));
+    const listed: Element[] = [];
+    const notes = altTextNotes(slide, slideImages(ctx, slide), listed);
+    if (missing.length || notes.length) ctx.mark(`alt-text:${slide.number}`, slide, [...found.map((i) => i.shape.el), ...listed]);
+    for (const { info, shape } of found) ctx.mark(info.key, slide, [shape.el]);
     if (!missing.length) {
       if (notes.length) ctx.report('alt-text', slide.number, { count: notes.length, severity: 'review', canFix: false, detail: notes.join(' ') });
       continue;
@@ -771,21 +781,23 @@ const VAGUE_LINK = /^(click here|here|click|link|this link|more|read more|learn 
 export function checkLinkText(ctx: Context): void {
   const destinations = new Map<string, Set<string>>();
   for (const slide of ctx.slides()) {
+    const found: Element[] = [];
     const vague: string[] = [];
     const shared: string[] = [];
     for (const link of desc(slide.doc, NS.a, 'hlinkClick')) {
       const rPr = link.parentNode as Element;
       if (rPr.localName !== 'rPr') continue;
       const text = (kid(rPr.parentNode as Element, NS.a, 't')?.textContent ?? '').trim();
-      if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) vague.push(text);
+      if (VAGUE_LINK.test(text) || /^(https?:\/\/|www\.)/i.test(text)) { vague.push(text); found.push(link); }
       else if (ctx.settings.wcagLevel === 'AAA' && text) {
         const rid = link.getAttributeNS(NS.r, 'id');
         const target = slide.rels.find((r) => r.id === rid)?.target ?? link.getAttribute('action') ?? '';
         const places = destinations.get(normalise(text)) ?? new Set<string>();
         destinations.set(normalise(text), places.add(target));
-        if (places.size > 1 && [...places][0] !== target) shared.push(text);
+        if (places.size > 1 && [...places][0] !== target) { shared.push(text); found.push(link); }
       }
     }
+    if (found.length) ctx.mark(`link-text:${slide.number}`, slide, found);
     if (shared.length) {
       ctx.report('link-text', slide.number, {
         count: shared.length, severity: 'fail', canFix: false,
@@ -806,7 +818,7 @@ export function checkLinkText(ctx: Context): void {
 
 export function checkCharts(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    let unlabelled = 0;
+    const unlabelled: Element[] = [];
     for (const shape of shapes(slide.doc)) {
       if (graphicKind(shape.el) !== 'chart') continue;
       const part = chartPart(slide, shape.el);
@@ -815,28 +827,31 @@ export function checkCharts(ctx: Context): void {
       const labelled = ['showVal', 'showCatName', 'showPercent', 'showSerName'].some((name) =>
         desc(doc, NS.c, name).some((el) => el.getAttribute('val') === '1' || el.getAttribute('val') === 'true'),
       );
-      if (!labelled) unlabelled++;
+      if (!labelled) unlabelled.push(shape.el);
     }
-    if (!unlabelled) continue;
+    if (!unlabelled.length) continue;
+    ctx.mark(`colour-only:${slide.number}`, slide, unlabelled);
     ctx.report('colour-only', slide.number, {
-      count: unlabelled,
+      count: unlabelled.length,
       severity: 'review',
       canFix: false,
-      detail: `${plural(unlabelled, 'chart')} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`,
+      detail: `${plural(unlabelled.length, 'chart')} with no data labels. Check that the chart makes sense without colour, and add labels or patterns if not.`,
     });
   }
 }
 
 export function checkMedia(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const images = listImages(ctx, slide);
-    const videos = images.filter((i) => i.kind === 'video');
+    const images = slideImages(ctx, slide);
+    const videos = images.filter((i) => i.info.kind === 'video');
     if (videos.length) {
+      ctx.mark(`captions:${slide.number}`, slide, videos.map((i) => i.shape.el));
       ctx.report('captions', slide.number, { count: videos.length, severity: 'review', canFix: false, detail: `${plural(videos.length, 'video')}. Check that each has captions.` });
     }
-    const gifs = images.filter((i) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
+    const gifs = images.filter(({ info: i }) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
     if (gifs.length || videos.length) {
       const parts = [gifs.length ? plural(gifs.length, 'animated GIF') : '', videos.length ? plural(videos.length, 'video') : ''].filter(Boolean);
+      ctx.mark(`flashing:${slide.number}`, slide, [...gifs, ...videos].map((i) => i.shape.el));
       ctx.report('flashing', slide.number, { count: gifs.length + videos.length, severity: 'review', canFix: false, detail: `${parts.join(' and ')}. Check that nothing flashes more than three times a second${ctx.settings.wcagLevel === 'AAA' ? ', however small or faint the flash' : ''}.` });
     }
   }
@@ -892,6 +907,7 @@ export function checkBusySlides(ctx: Context): void {
     const objects = objectCount(slide);
     if (words <= limit && objects <= objectLimit) continue;
     const parts = [words > limit ? `${words} words, more than ${limit}` : '', objects > objectLimit ? `${objects} objects, more than ${objectLimit}` : ''].filter(Boolean);
+    ctx.mark(`busy-slides:${slide.number}`, slide, 'slide');
     ctx.report('busy-slides', slide.number, { count: 1, severity: 'suggestion', canFix: false, detail: `${parts.join('; ')}. Consider splitting this slide.` });
   }
 }
@@ -944,6 +960,7 @@ export function checkSlideNumbers(ctx: Context): void {
     const el = slide.doc.importNode(parseFragment(xml), true) as Element;
     for (const props of desc(el, NS.a, 'rPr')) props.replaceChild(solidFill(slide.doc, colour), kid(props, NS.a, 'solidFill')!);
     tree.appendChild(el); // last in reading order
+    ctx.mark(`slide-numbers:${slide.number}`, slide, [el]);
     ctx.pkg.touch(slide.path);
   }
 }
@@ -982,6 +999,7 @@ export function checkNonTextContrast(ctx: Context): void {
       weak.push({ spPr, ln, colour: contrast(DARK_TEXT, bg.rgb) >= 3 ? DARK_TEXT : LIGHT_TEXT });
     }
     if (!weak.length) continue;
+    ctx.mark(`non-text-contrast:${slide.number}`, slide, weak.map((w) => w.spPr));
     if (ctx.report('non-text-contrast', slide.number, { count: weak.length, severity: 'fail', detail: `${plural(weak.length, 'line or outline', 'lines or outlines')} below 3:1. Lowest ratio ${lowest.toFixed(1)}:1.` })) {
       for (const { spPr, ln, colour } of weak) setFill(ln ?? insertOrdered(spPr, make(spPr.ownerDocument!, NS.a, 'a:ln'), SPPR_ORDER), colour, LN_ORDER);
       ctx.pkg.touch(slide.path);

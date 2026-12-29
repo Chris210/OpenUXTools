@@ -13,9 +13,9 @@ import { Context, plural } from './context.ts';
 import { readingLimit } from './catalogue.ts';
 import { averageGlyphWidth, drawnBox, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
-import { ownSlides, sentences, slideParagraphs } from './checks-calm.ts';
+import { markText, ownSlides, sentences, slideParagraphs } from './checks-calm.ts';
 import { inheritedParagraph, paragraphGap, slideLanguages } from './checks-text.ts';
-import { listImages } from './checks-slide.ts';
+import { slideImages } from './checks-slide.ts';
 
 const EMU_PER_POINT = 12700;
 /** A CSS pixel is 1/96 inch. A slide grows and shrinks with the screen, so on slides this is an approximation. */
@@ -26,8 +26,8 @@ const EMU_PER_PIXEL = 9525;
 export function checkMediaAlternatives(ctx: Context): void {
   const level = ctx.settings.wcagLevel;
   for (const slide of ownSlides(ctx)) {
-    const videos = desc(slide.doc, NS.a, 'videoFile').length;
-    const sounds = desc(slide.doc, NS.a, 'audioFile').length;
+    const media = ['videoFile', 'audioFile'].map((name) => desc(slide.doc, NS.a, name));
+    const [videos, sounds] = media.map((found) => found.length) as [number, number];
     if (!videos && !sounds) continue;
     const asks = [
       sounds ? `${plural(sounds, 'sound')}: check for a transcript${level === 'AAA' ? ', and that any speech has little or no background sound' : ''}.` : '',
@@ -37,6 +37,7 @@ export function checkMediaAlternatives(ctx: Context): void {
         AAA: 'a full text version, an audio description (with pauses long enough for it) and sign language',
       }[level]}.` : '',
     ].filter(Boolean);
+    ctx.mark(`media-alternatives:${slide.number}`, slide, media.flat());
     ctx.report('media-alternatives', slide.number, { count: videos + sounds, severity: 'review', canFix: false, detail: asks.join(' ') });
   }
 }
@@ -51,12 +52,13 @@ export function checkTextPictures(ctx: Context): void {
   const read = ctx.options.pictureText;
   if (!read) return;
   for (const slide of ownSlides(ctx)) {
-    const found = listImages(ctx, slide)
-      .filter((i) => i.kind === 'picture' && !i.decorative && i.mediaPath)
-      .map((i) => (read[i.mediaPath!] ?? '').replace(/\s+/g, ' ').trim())
-      .filter((text) => wordCount(text) >= PICTURE_WORDS);
+    const found = slideImages(ctx, slide)
+      .filter(({ info: i }) => i.kind === 'picture' && !i.decorative && i.mediaPath)
+      .map(({ info, shape }) => ({ el: shape.el, text: (read[info.mediaPath!] ?? '').replace(/\s+/g, ' ').trim() }))
+      .filter(({ text }) => wordCount(text) >= PICTURE_WORDS);
     if (!found.length) continue;
-    const examples = found.slice(0, 2).map((t) => `“${t.length > 60 ? `${t.slice(0, 60).trimEnd()}…` : t}”`).join(', ');
+    const examples = found.slice(0, 2).map(({ text: t }) => `“${t.length > 60 ? `${t.slice(0, 60).trimEnd()}…` : t}”`).join(', ');
+    ctx.mark(`text-pictures:${slide.number}`, slide, found.map((f) => f.el));
     ctx.report('text-pictures', slide.number, {
       count: found.length,
       severity: 'review',
@@ -116,6 +118,7 @@ export function checkTargetSize(ctx: Context): void {
       return [{ shape, grown }];
     });
     const left = small.length - bigger.length;
+    ctx.mark(`target-size:${slide.number}`, slide, small.map((t) => t.shape.el));
     if (!ctx.report('target-size', slide.number, {
       count: small.length,
       severity: 'fail',
@@ -136,6 +139,7 @@ const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hang
 
 export function checkLineLength(ctx: Context): void {
   for (const slide of ownSlides(ctx)) {
+    const found: Element[] = [];
     let long = 0;
     let close = 0;
     for (const { body, shape } of textBodies(slide.doc)) {
@@ -157,7 +161,7 @@ export function checkLineLength(ctx: Context): void {
         const indent = Number(inheritedParagraph(ctx, slide, shape, el, (p) => p.getAttribute('marL')) ?? 0);
         const fits = bodyPr?.getAttribute('wrap') === 'none' ? Infinity : (room - indent) / (size * glyph);
         const longest = Math.max(...text.split(/[\n\v]/).map((line) => line.trim().length));
-        if (Math.min(longest, fits) > limit) long++;
+        if (Math.min(longest, fits) > limit) { long++; found.push(el); }
         // Only blocks of text: more than one line, and not a list item.
         const bullet = inheritedParagraph(ctx, slide, shape, el, (p) => (kid(p, NS.a, 'buNone') ? 'no' : ['buChar', 'buAutoNum', 'buBlip'].some((b) => kid(p, NS.a, b)) ? 'yes' : null));
         const block = bullet !== 'yes' && longest > fits;
@@ -165,12 +169,13 @@ export function checkLineLength(ctx: Context): void {
           const spacing = Number(inheritedParagraph(ctx, slide, shape, el, (p) => path(p, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null) ?? 100000) / 100000;
           const gap = paragraphGap(ctx, slide, shape, previous.el, 'spcAft') + paragraphGap(ctx, slide, shape, el, 'spcBef');
           // From one paragraph to the next, at least 1.5 times the distance from line to line.
-          if (gap < 0.5 * spacing * 1.2 * size * 0.99) close++;
+          if (gap < 0.5 * spacing * 1.2 * size * 0.99) { close++; found.push(el); }
         }
         previous = { el, block };
       }
     }
     if (!long && !close) continue;
+    ctx.mark(`line-length:${slide.number}`, slide, found);
     ctx.report('line-length', slide.number, {
       count: long + close,
       severity: 'fail',
@@ -214,15 +219,18 @@ export function checkAbbreviations(ctx: Context): void {
   const ordinary = new Set([...deck.matchAll(/(?<!\p{L})\p{L}?\p{Ll}+(?!\p{L})/gu)].map((m) => m[0].toUpperCase()));
   for (const { slide, text } of slides) {
     const found: string[] = [];
+    const words = new Set<string>();
     for (const [, word] of text.join('\n').matchAll(/(?<![\p{L}\p{N}./@_-])(\p{Lu}[\p{Lu}&]{0,4}\p{Lu})(?:s|’s|'s)?(?![\p{L}\p{N}_@]|\.\p{L})/gu)) {
       if (seen.has(word!) || word === 'OK' || (word!.length > 2 && ordinary.has(word!)) || ROMAN.test(word!)) continue;
       seen.add(word!);
       // Explained as “World Health Organization (WHO)”, “WHO (World Health Organization)” or “WHO stands for …”.
       if (new RegExp(`\\(${word}s?\\)|(?<!\\p{L})${word}s?\\s*(?:\\(\\p{L}+[\\s-]\\p{L}|stands for|means|[:=–—]\\s*\\p{Lu}\\p{Ll}+ \\p{L})`, 'u').test(deck)) continue;
       const full = fullForm(word!, deck);
+      words.add(word!);
       found.push(full ? `${word} (perhaps “${full}”)` : word!);
     }
     if (!found.length) continue;
+    markText(ctx, 'abbreviations', slide, (t) => (t.match(/(?<!\p{L})\p{Lu}[\p{Lu}&]*\p{Lu}/gu) ?? []).some((w) => words.has(w)));
     ctx.report('abbreviations', slide.number, {
       count: found.length,
       severity: 'review',
@@ -260,6 +268,7 @@ export function checkReadingLevel(ctx: Context): void {
     if (!/^en\b/i.test(languages[slide.number] || ctx.options.languageHints?.[String(slide.number)] || '')) continue;
     const years = readingYears(slideParagraphs(slide));
     if (years === null || years <= limit.years) continue;
+    markText(ctx, 'reading-level', slide, () => true);
     ctx.report('reading-level', slide.number, {
       count: 1,
       severity: 'suggestion', // becomes 'review' at AAA, where it is a WCAG check

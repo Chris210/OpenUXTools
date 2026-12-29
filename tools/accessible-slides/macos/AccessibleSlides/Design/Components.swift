@@ -315,11 +315,15 @@ struct StepActions: View {
     var workingTitle: String? = nil
     /// Said beside the buttons, such as what is still to do.
     var note: String? = nil
+    /// Return presses the primary button. Off while Return has a job in the page.
+    var nextIsDefault = true
+    /// Puts the keyboard on the primary button each time it changes.
+    var focusNext = 0
     var back: (@MainActor () -> Void)?
     let next: @MainActor () -> Void
 
     private var spec: StepActionsSpec {
-        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, note: note, back: back, next: next)
+        StepActionsSpec(backTitle: back == nil ? nil : backTitle, nextTitle: nextTitle, nextDisabled: nextDisabled, isWorking: isWorking, workingTitle: workingTitle, note: note, nextIsDefault: nextIsDefault, focusNext: focusNext, back: back, next: next)
     }
 
     var body: some View {
@@ -343,6 +347,8 @@ struct StepActionsSpec: Equatable {
     let isWorking: Bool
     let workingTitle: String?
     let note: String?
+    let nextIsDefault: Bool
+    let focusNext: Int
     let back: (@MainActor () -> Void)?
     let next: @MainActor () -> Void
 
@@ -351,6 +357,7 @@ struct StepActionsSpec: Equatable {
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.backTitle == rhs.backTitle && lhs.nextTitle == rhs.nextTitle && lhs.nextDisabled == rhs.nextDisabled
             && lhs.isWorking == rhs.isWorking && lhs.workingTitle == rhs.workingTitle && lhs.note == rhs.note
+            && lhs.nextIsDefault == rhs.nextIsDefault && lhs.focusNext == rhs.focusNext
     }
 }
 
@@ -368,6 +375,7 @@ struct StepActionsKey: PreferenceKey {
 struct StepActionButtons: View {
     let spec: StepActionsSpec
     var floating = false
+    @FocusState private var nextIsFocused: Bool
 
     var body: some View {
         OUXGlassGroup(spacing: OUX.space3) {
@@ -401,7 +409,9 @@ struct StepActionButtons: View {
                 .modifier(FloatingIf(floating: floating, prominent: true))
                 .accessibilityIdentifier("step-next")
                 .controlSize(.large)
-                .keyboardShortcut(.defaultAction)
+                .keyboardShortcut(spec.nextIsDefault ? .defaultAction : nil)
+                .focused($nextIsFocused)
+                .onChange(of: spec.focusNext) { nextIsFocused = true }
                 .disabled(spec.nextDisabled)
                 // While working the button keeps its colour, so the progress
                 // inside it stays readable; a second click does nothing.
