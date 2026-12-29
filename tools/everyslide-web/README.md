@@ -11,7 +11,7 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 3. **Describe images** that have no alternative text, or mark them as decorative.
 4. **Add missing slide titles.**
 5. **Check the reading order**, and move items that are out of place.
-6. **See each slide before and after**, starting with the one that changed most.
+6. **See each slide before and after**, starting with the one that changed most. Choose a change from the list to outline it on the After slide.
 7. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
 While you check images, titles and reading order, the page shows the slide in question. Select the picture to see it larger.

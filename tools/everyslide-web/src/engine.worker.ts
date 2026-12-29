@@ -16,10 +16,10 @@ const post = (message: unknown, transfer: Transferable[] = []) => (self as unkno
 /** What the page can ask for. The answer to each has the same key. */
 const tasks = {
   check: ({ light }: DeckFile, options: RunOptions) => analyse(light, options),
-  /** What the copy would hold, without the file: the reading order, how much is left to check, and how many slides were added. */
+  /** What the copy would hold, without the file: the reading order, how much is left to check, how many slides were added, and what changed where on each slide. */
   preview: ({ light }: DeckFile, options: RunOptions) => {
-    const { reading, counts, slideMap, slideParts, items, ...copy } = trialCopy(light, options);
-    const changes = slideParts.map((_, i) => items.reduce((n, item) => n + (item.slide === i + 1 ? item.changed : 0), 0));
+    const { reading, counts, slideMap, slideParts, items, areas, ...copy } = trialCopy(light, options);
+    const changes = slideParts.map((_, i) => items.filter((item) => item.slide === i + 1 && item.changed > 0).map(({ id, checkId, changed, detail }) => ({ checkId, changed, detail, areas: areas[id] })));
     return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, changes };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {

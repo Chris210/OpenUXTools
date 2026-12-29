@@ -3,7 +3,9 @@
 // about. It is drawn in the browser: nothing is uploaded.
 
 import { button, h, icon, openDialog } from './dom.ts';
+import type { Area } from '@openuxtools/accessible-slides/engine/areas.ts';
 import { ask } from './engine.ts';
+import { joined } from './model.ts';
 import type { Deck } from './model.ts';
 
 /** Slides are drawn at this width, then scaled to fit, so a resized window needs no new drawing. */
@@ -78,20 +80,31 @@ const cannot = (name: string, source: Source) => h('p', { class: 'slide__none' }
 export function slidePicture(deck: Deck, slide: number, caption = '', source = original): HTMLElement {
   const name = source === original ? `slide ${slide}` : `slide ${slide} of the copy`;
   const figure = h('figure', { class: 'slide' });
-  const larger = h('button', { type: 'button', class: 'slide__open', 'aria-label': `See ${name} larger`, onclick: () => showLarger(deck, slide, source, name, larger) },
+  const larger = h('button', { type: 'button', class: 'slide__open', 'aria-label': `See ${name} larger`, onclick: () => showLarger(deck, slide, source, name, larger, figure.querySelector('.slide__marks')) },
     h('span', { class: 'slide__larger' }, icon('larger')));
   // The button lies over the slide, not around it, so the slide's own words are not part of the button's name.
-  figure.append(h('div', { class: 'slide__view' }, drawing(deck, slide, source, () => figure.replaceChildren(cannot(name, source))), larger), ...(caption ? [h('figcaption', { class: 'small muted' }, caption)] : []));
+  figure.append(h('div', { class: 'slide__view' }, drawing(deck, slide, source, () => figure.replaceChildren(cannot(name, source))), h('div', { class: 'slide__marks', 'aria-hidden': 'true' }), larger), ...(caption ? [h('figcaption', { class: 'small muted' }, caption)] : []));
   return figure;
 }
 
-function showLarger(deck: Deck, slide: number, source: Source, name: string, from: HTMLElement): void {
+/** Outlines these places on a slide's picture, in place of any outlined before. */
+export function outline(figure: HTMLElement, areas: Area[]): void {
+  // No marks: the slide could not be drawn.
+  figure.querySelector('.slide__marks')?.replaceChildren(...joined(areas).map(({ x, y, w, h: height }) => {
+    const mark = h('i');
+    for (const [name, share] of Object.entries({ x, y, right: 1 - x - w, bottom: 1 - y - height })) mark.style.setProperty(`--${name}`, `${share * 100}%`);
+    return mark;
+  }));
+}
+
+function showLarger(deck: Deck, slide: number, source: Source, name: string, from: HTMLElement, marks: Element | null): void {
   const dialog = h('dialog', { class: 'dialog dialog--slide', 'aria-labelledby': 'slide-title' },
     h('div', { class: 'dialog__top' },
       h('h2', { id: 'slide-title', class: 'h2' }, name[0]!.toUpperCase() + name.slice(1)),
       button('secondary', 'Close', () => dialog.close())));
-  const picture = h('div', { class: 'slide', role: 'img', 'aria-label': `${name}, ${source === original ? 'before any fixes' : 'after the fixes'}` });
+  const picture = h('div', { class: 'slide slide__view', role: 'img', 'aria-label': `${name}, ${source === original ? 'before any fixes' : 'after the fixes'}` });
   picture.append(drawing(deck, slide, source, () => picture.replaceWith(cannot(name, source))));
+  if (marks) picture.append(marks.cloneNode(true));
   dialog.append(picture);
   dialog.addEventListener('close', () => dialog.remove());
   openDialog(dialog, from.getBoundingClientRect());
