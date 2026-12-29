@@ -117,7 +117,7 @@ The shared web foundation uses one token file, [`packages/common/src/tokens.css`
 
 - **Code** is licensed under the [GNU General Public License v3.0 or later](LICENSE).
 - **Documentation and design assets** (including the design tokens, styles and icons) are licensed under [Creative Commons Attribution 4.0 International](LICENSE-DOCS).
-- Third-party components keep their own licences: Vite, TypeScript and Tauri (MIT or Apache 2.0) and Atkinson Hyperlegible Next (SIL OFL 1.1).
+- Third-party components keep their own licences: Vite, TypeScript and Tauri (MIT or Apache 2.0), Atkinson Hyperlegible Next and OpenDyslexic (SIL OFL 1.1).
 
 ## Contributing
 

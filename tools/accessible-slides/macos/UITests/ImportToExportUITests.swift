@@ -46,6 +46,7 @@ struct ImportToExportUITests {
             "-mode", mode,
             "-useAppleIntelligence", "NO",
             "-reportFormats", reports,
+            "-setupDone", "YES",
             "-ApplePersistenceIgnoreState", "YES",
         ]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
@@ -224,5 +225,31 @@ struct ImportToExportUITests {
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
         #expect(app.descendants(matching: .any)["saved-heading"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
+    }
+
+    @Test("Setup: the questions run in order, a choice can be changed, and it closes")
+    func setup() {
+        let app = XCUIApplication()
+        // The answers shown are the ones already in use, and none is changed.
+        app.launchArguments += ["-setupDone", "NO", "-ApplePersistenceIgnoreState", "YES"]
+        app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
+        app.launch()
+        defer { app.terminate() }
+
+        let next = app.buttons["setup-next"].firstMatch
+        #expect(next.waitForExistence(timeout: 30), "The setup did not open for a new person.")
+        #expect(!app.buttons["setup-back"].exists, "The first question has nothing to go back to.")
+        let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
+        for _ in 0..<5 { next.click() }
+        // The summary asks nothing, so there is nothing left to skip.
+        #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "The summary did not appear.")
+        app.buttons["setup-change-level"].firstMatch.click()
+        #expect(app.buttons["setup-skip"].waitForExistence(timeout: 10), "Change… did not go back to the question.")
+        next.click()
+        #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "Done did not go back to the summary.")
+        // Off, so that the test puts nothing in the Fonts folder.
+        #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
+        next.click()
+        #expect(next.waitForNonExistence(timeout: 10), "The setup did not close.")
     }
 }

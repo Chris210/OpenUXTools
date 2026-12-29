@@ -44,6 +44,9 @@ build CommandRun
 mkdir "$out/command"
 "$out/CommandRun/tests" "$out/command"
 
+build Setup
+"$out/Setup/tests"
+
 build ProfileFile
 "$out/ProfileFile/tests"
 

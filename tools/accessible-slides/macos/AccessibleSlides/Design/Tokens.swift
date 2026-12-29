@@ -80,10 +80,13 @@ enum OUX {
 
     static let fontFamily = "Atkinson Hyperlegible Next"
 
-    /// Registers the bundled Atkinson Hyperlegible Next font for this app only.
+    /// Registers the bundled fonts for this app only: Atkinson Hyperlegible
+    /// Next, and OpenDyslexic for the example slide in setup.
     static func registerFonts() {
-        guard let url = Bundle.main.url(forResource: "AtkinsonHyperlegibleNext-Variable", withExtension: "ttf") else { return }
-        _ = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        let atkinson = Bundle.main.url(forResource: "AtkinsonHyperlegibleNext-Variable", withExtension: "ttf")
+        for url in [atkinson].compactMap({ $0 }) + (Bundle.main.urls(forResourcesWithExtension: "otf", subdirectory: nil) ?? []) {
+            _ = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
     }
 }
 

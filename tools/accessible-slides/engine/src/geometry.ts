@@ -244,7 +244,8 @@ export interface TextNeeds {
  * (or from a metric-compatible font with the same widths). Used so a change
  * of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
  * when deciding whether text still fits. Fonts not listed use 0.6 em, which
- * is wider than any listed font, so unknown fonts are measured cautiously.
+ * is wider than any listed font but OpenDyslexic, so unknown fonts are
+ * measured cautiously.
  */
 const AVERAGE_WIDTH: Record<string, number> = {
   'atkinson hyperlegible next': 0.441, // the font file the Mac app ships
@@ -260,6 +261,7 @@ const AVERAGE_WIDTH: Record<string, number> = {
   lexend: 0.486,
   lato: 0.44,
   'comic neue': 0.429,
+  opendyslexic: 0.776, // the font file the Mac app ships
 };
 
 /** True when the font's width has been measured, so an estimate can rely on it. */
@@ -287,12 +289,20 @@ const LINE_HEIGHT: Record<string, number> = {
   'open sans': 1.36,
   lexend: 1.25,
   'comic neue': 1.15,
+  opendyslexic: 1.82, // the font file the Mac app ships
 };
 
 /** Height of a single-spaced line in em for a font name (theme font names resolved first). */
 export function lineHeight(font: string | null | undefined): number {
   return (font && LINE_HEIGHT[font.trim().toLowerCase()]) || 1.2;
 }
+
+/**
+ * The line spacing to aim for, in percent, for text with this line height.
+ * 1.5 lines of a font with the usual 1.2 em is 1.8 em. OpenDyslexic has that
+ * at single spacing, and at 1.5 its lines would be 2.7 em apart.
+ */
+export const wantedSpacing = (lineEm: number): number => (lineEm >= 1.8 ? 100 : 150);
 
 /** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
 const FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;

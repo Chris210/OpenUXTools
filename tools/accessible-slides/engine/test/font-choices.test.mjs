@@ -30,9 +30,9 @@ const out = (input, options = '{}') => unzipSync(Buffer.from(call('apply', input
 
 test('the catalogue lists the font choices, starting with the default', () => {
   const catalogue = call('catalogue');
-  assert.deepEqual(catalogue.fonts, ['Atkinson Hyperlegible Next', 'Arial', 'Verdana']);
+  assert.deepEqual(catalogue.fonts, ['Atkinson Hyperlegible Next', 'Arial', 'Verdana', 'OpenDyslexic']);
   assert.equal(catalogue.settings.font, catalogue.fonts[0]);
-  assert.match(catalogue.checks.find((c) => c.id === 'dyslexia-font').description, /Arial or Verdana is left as it is/);
+  assert.match(catalogue.checks.find((c) => c.id === 'dyslexia-font').description, /Arial, Verdana or OpenDyslexic is left as it is/);
 });
 
 test('text in a font from the list is kept; other text gets the chosen font', () => {
@@ -73,4 +73,14 @@ test('theme and master fonts not in the list are still replaced', () => {
   const files = out(input);
   assert.doesNotMatch(strFromU8(files[theme]), /typeface="Calibri"/);
   assert.doesNotMatch(strFromU8(files[master]), /Courier New/);
+});
+
+test('OpenDyslexic keeps single line spacing, which is already 1.5 lines of other fonts', () => {
+  const input = fixture('problem-deck.pptx').toString('base64');
+  const spacings = (font) => {
+    const files = out(input, JSON.stringify({ settings: { font } }));
+    return Object.keys(files).filter((f) => /slides\/slide\d+\.xml$/.test(f)).flatMap((f) => [...strFromU8(files[f]).matchAll(/<a:lnSpc><a:spcPct val="(\d+)"/g)].map((m) => Number(m[1])));
+  };
+  assert.ok(spacings('Verdana').includes(150000));
+  assert.ok(!spacings('OpenDyslexic').includes(150000));
 });

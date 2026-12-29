@@ -60,7 +60,8 @@ var AccessibleSlidesEngine = (function(exports) {
 	var FONT_CHOICES = [
 		"Atkinson Hyperlegible Next",
 		"Arial",
-		"Verdana"
+		"Verdana",
+		"OpenDyslexic"
 	];
 	/** True when `face` is one of FONT_CHOICES, ignoring case and spaces at the ends. */
 	var isFontChoice = (face) => FONT_CHOICES.some((f) => f.toLowerCase() === face.trim().toLowerCase());
@@ -758,6 +759,16 @@ var AccessibleSlidesEngine = (function(exports) {
 				lead: "British Dyslexia Association (2023)",
 				title: "Dyslexia Style Guide 2023",
 				url: "https://www.bdadyslexia.org.uk/resources"
+			})
+		},
+		{
+			id: "azzarello2026",
+			...harvard({
+				lead: "Azzarello, C., Paek, S., Hodge, C., Jameson, M. and Lewis, J. (2026) ‘Does font improve reading in dyslexic children?: meta-analysis of dyslexia-friendly fonts and dyslexic children’s reading performance’,",
+				title: "Annals of Dyslexia",
+				rest: ", 76(3), pp. 635–657",
+				url: "https://doi.org/10.1007/s11881-026-00389-8",
+				accessed: "29 December 2026"
 			})
 		},
 		{
@@ -10492,7 +10503,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	* (or from a metric-compatible font with the same widths). Used so a change
 	* of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
 	* when deciding whether text still fits. Fonts not listed use 0.6 em, which
-	* is wider than any listed font, so unknown fonts are measured cautiously.
+	* is wider than any listed font but OpenDyslexic, so unknown fonts are
+	* measured cautiously.
 	*/
 	var AVERAGE_WIDTH = {
 		"atkinson hyperlegible next": .441,
@@ -10507,7 +10519,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		"open sans": .465,
 		lexend: .486,
 		lato: .44,
-		"comic neue": .429
+		"comic neue": .429,
+		opendyslexic: .776
 	};
 	/** True when the font's width has been measured, so an estimate can rely on it. */
 	var isMeasuredFont = (font) => !!font && font.trim().toLowerCase() in AVERAGE_WIDTH;
@@ -10530,12 +10543,19 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		verdana: 1.16,
 		"open sans": 1.36,
 		lexend: 1.25,
-		"comic neue": 1.15
+		"comic neue": 1.15,
+		opendyslexic: 1.82
 	};
 	/** Height of a single-spaced line in em for a font name (theme font names resolved first). */
 	function lineHeight(font) {
 		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
 	}
+	/**
+	* The line spacing to aim for, in percent, for text with this line height.
+	* 1.5 lines of a font with the usual 1.2 em is 1.8 em. OpenDyslexic has that
+	* at single spacing, and at 1.5 its lines would be 2.7 em apart.
+	*/
+	var wantedSpacing = (lineEm) => lineEm >= 1.8 ? 100 : 150;
 	/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
 	var FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
 	/**
@@ -11983,7 +12003,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const points = (pt) => Math.round(pt * 100 * pkg.scale);
 		const size = points(Math.max(24, settings.minimumPointSize));
 		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr><a:t>${escape$1(text)}</a:t></a:r>`;
-		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
+		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="${wantedSpacing(lineHeight(settings.font)) * 1e3}"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
 		const label = newNumbers.length === 1 ? "Slide" : "Slides";
@@ -12036,7 +12056,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const inch = 914400 * pkg.scale;
 		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape$1(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const item = (text) => `<a:p><a:pPr marL="${points(36) * 127}" indent="-${points(36) * 127}" algn="l"><a:lnSpc><a:spcPct val="150000"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const item = (text) => `<a:p><a:pPr marL="${points(36) * 127}" indent="-${points(36) * 127}" algn="l"><a:lnSpc><a:spcPct val="${wantedSpacing(lineHeight(settings.font)) * 1e3}"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2.8 * inch, height - .6 * inch, 2.6 * inch, .5 * inch)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(points(18), ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
 		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(points(40), "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
 	}
@@ -13208,7 +13228,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					const pct = kid(lnSpc, NS.a, "spcPct");
 					return pct ? pct.getAttribute("val") ?? "100000" : "points";
 				});
-				return value === null || value === "points" || Number(value) - spacingReduction(body) < 15e4;
+				if (value === "points") return true;
+				return Number(value ?? 1e5) - spacingReduction(body) < wantedSpacing(lineEm(ctx, slide, shape, paragraph)) * 1e3;
 			});
 			if (!tight.length) continue;
 			const safe = canGrowSafely(slide);
@@ -13225,7 +13246,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			})) {
 				for (const { paragraph, shape, body } of fixable) {
 					writeOutSpacing(body, shape, slide, ctx.presentation);
-					setLineSpacing(ensureParagraphProps(paragraph), 150);
+					setLineSpacing(ensureParagraphProps(paragraph), wantedSpacing(lineEm(ctx, slide, shape, paragraph)));
 				}
 				ctx.pkg.touch(slide.path);
 			}
@@ -13866,12 +13887,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			ctx.pkg.touch(slide.path);
 		}
 	}
-	/** How many pieces of text a fix made larger, and how many paragraphs to 1.5 line spacing. */
+	/** How many pieces of text a fix made larger, and how many paragraphs to the line spacing wanted. */
 	function changesLeft(snap) {
 		const lnSpc = (el) => path(el, NS.a, "spcPct")?.getAttribute("val") ?? null;
 		return {
 			sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => enlarged.has(part) && (sizeHolder(part)?.getAttribute("sz") ?? null) !== sz).length : 0,
-			spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, "pPr", "lnSpc")) === "150000" && lnSpc(original) !== "150000").length : 0
+			spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && ["150000", "100000"].includes(lnSpc(path(p, NS.a, "pPr", "lnSpc")) ?? "") && lnSpc(path(p, NS.a, "pPr", "lnSpc")) !== lnSpc(original)).length : 0
 		};
 	}
 	/** True when a fix changed the line spacing of any paragraph in this text. */

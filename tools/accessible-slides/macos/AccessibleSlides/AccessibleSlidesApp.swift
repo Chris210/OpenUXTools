@@ -131,6 +131,7 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
                 }
             }
+            CommandGroup(after: .appSettings) { SetupCommand(model: model) }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {
                     MenuItemLabel("Open…", systemImage: "folder")
@@ -241,6 +242,23 @@ private struct OpensHelpWhenRequested: ViewModifier {
         content.onChange(of: navigator.requestedTopic) {
             if navigator.requestedTopic != nil { openWindow(id: "help") }
         }
+    }
+}
+
+/// Shows the setup questions again, in the main window.
+private struct SetupCommand: View {
+    @Environment(\.openWindow) private var openWindow
+    let model: AppModel
+
+    var body: some View {
+        Button {
+            openWindow(id: "main")
+            model.isSettingUp = true
+        } label: {
+            MenuItemLabel("Set Up EverySlide…", systemImage: "checklist")
+        }
+        // Not over another sheet, or while a copy is being made.
+        .disabled(model.isBusy || model.isExporting || model.saved != nil || model.isAskingToStartAgain)
     }
 }
 

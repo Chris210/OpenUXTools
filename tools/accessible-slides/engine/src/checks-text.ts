@@ -11,7 +11,7 @@ import type { Fill, RGB } from './style.ts';
 import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
 import { isFontChoice } from './catalogue.ts';
-import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox, withDrawing } from './geometry.ts';
+import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox, wantedSpacing, withDrawing } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment, isAddedSlide } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit, sizeHolder, sizedParts, writeOutSizes, writeOutSpacing } from './split.ts';
@@ -215,7 +215,8 @@ export function checkLineSpacing(ctx: Context): void {
         const pct = kid(lnSpc, NS.a, 'spcPct');
         return pct ? (pct.getAttribute('val') ?? '100000') : 'points';
       });
-      return value === null || value === 'points' || Number(value) - spacingReduction(body) < 150000;
+      if (value === 'points') return true;
+      return Number(value ?? 100000) - spacingReduction(body) < wantedSpacing(lineEm(ctx, slide, shape, paragraph)) * 1000;
     });
     if (!tight.length) continue;
     const safe = canGrowSafely(slide);
@@ -228,7 +229,7 @@ export function checkLineSpacing(ctx: Context): void {
       for (const { paragraph, shape, body } of fixable) {
         // PowerPoint would take the reduction off the new spacing as well.
         writeOutSpacing(body, shape, slide, ctx.presentation);
-        setLineSpacing(ensureParagraphProps(paragraph), 150);
+        setLineSpacing(ensureParagraphProps(paragraph), wantedSpacing(lineEm(ctx, slide, shape, paragraph)));
       }
       ctx.pkg.touch(slide.path);
     }
@@ -911,12 +912,12 @@ export function replaceWording(ctx: Context): void {
   }
 }
 
-/** How many pieces of text a fix made larger, and how many paragraphs to 1.5 line spacing. */
+/** How many pieces of text a fix made larger, and how many paragraphs to the line spacing wanted. */
 function changesLeft(snap: TextSnapshot): { sizes: number; spacing: number } {
   const lnSpc = (el: Element | null | undefined) => path(el, NS.a, 'spcPct')?.getAttribute('val') ?? null;
   return {
     sizes: wasEnlarged(snap) ? [...snap.sizes].filter(([part, sz]) => enlarged.has(part) && (sizeHolder(part)?.getAttribute('sz') ?? null) !== sz).length : 0,
-    spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && lnSpc(path(p, NS.a, 'pPr', 'lnSpc')) === '150000' && lnSpc(original) !== '150000').length : 0,
+    spacing: spacingChanged(snap) ? [...snap.spacing].filter(([p, original]) => paragraphText(p).trim() && ['150000', '100000'].includes(lnSpc(path(p, NS.a, 'pPr', 'lnSpc')) ?? '') && lnSpc(path(p, NS.a, 'pPr', 'lnSpc')) !== lnSpc(original)).length : 0,
   };
 }
 
