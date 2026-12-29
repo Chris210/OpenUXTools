@@ -56,6 +56,30 @@ jobs:
           P
           cd "$GITHUB_WORKSPACE" && git add temp-shots
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "TEMP: pictures" && git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: TEMP repeat the import to export test and print any crash
+        if: always()
+        run: |
+          xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            -only-testing:EverySlideUITests/ImportToExportUITests/reviewEachChange'()' \
+            -test-iterations 15 > "$RUNNER_TEMP/repeat.txt" 2>&1 || true
+          grep -E "^(✘|✔) Test" "$RUNNER_TEMP/repeat.txt" | cut -c1-200 || true
+          sleep 20
+          python3 - <<'P'
+          import glob, json, os
+          for d in ("~/Library/Logs/DiagnosticReports/", "/Library/Logs/DiagnosticReports/"):
+              for f in glob.glob(os.path.expanduser(d) + "*.ips"):
+                  print("REPORT", f)
+                  if "EverySlide" not in f: continue
+                  head, body = open(f).read().split("\n", 1)
+                  r = json.loads(body)
+                  print("CRASH", r.get("captureTime"), r.get("exception"), r.get("termination"), r.get("asi"))
+                  images = [i.get("name") for i in r["usedImages"]]
+                  for t in r["threads"]:
+                      if t.get("triggered"):
+                          for x in t["frames"][:45]:
+                              print("  FRAME", images[x["imageIndex"]], x.get("symbol"), x.get("sourceFile"), x.get("sourceLine"))
+          P
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7

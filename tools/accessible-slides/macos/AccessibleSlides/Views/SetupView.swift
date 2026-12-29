@@ -167,7 +167,7 @@ struct SetupView: View {
                 .accessibilityIdentifier("setup-change-\(question)")
         }
         .padding(.horizontal, OUX.space4)
-        .padding(.vertical, OUX.space2)
+        .padding(.vertical, OUX.space1)
     }
 
     /// The font, or nil to keep each presentation's own. Nil is the
