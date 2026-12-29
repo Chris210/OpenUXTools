@@ -98,22 +98,30 @@ struct SetupView: View {
         switch step {
         case .textSize:
             VStack(alignment: .leading, spacing: OUX.space2) {
-                // The picker says this itself.
+                // The list says this itself.
                 Text("Text size").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-                PillPicker(
-                    label: String(localized: "Text size"),
-                    selection: $textScale,
-                    options: [1, 1.25, 1.5, 2].map { .init(value: $0, title: $0.formatted(.percent)) }
-                )
+                ChoiceList(label: String(localized: "Text size"), selection: $textScale, options: [1, 1.25, 1.5, 2].map {
+                    .init(value: $0, title: $0.formatted(.percent))
+                }, recommended: 1)
             }
         case .audience:
             AudienceControl()
         case .level:
             ChoiceList(label: String(localized: "WCAG 2.2 level"), selection: $model.settings.wcagLevel, options: WCAGLevel.allCases.map {
                 .init(value: $0, title: $0.rawValue, detail: $0.note)
-            })
+            }, recommended: .aa)
         case .font:
-            ChoiceList(label: String(localized: "Font"), selection: font, options: fontOptions)
+            // The engine lists its default first.
+            ChoiceList(label: String(localized: "Font"), selection: font, options: fontOptions, recommended: model.fontChoices.first)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Toggle("Install Accessible Fonts", isOn: $installsFonts)
+                    .toggleStyle(.squashSwitch())
+                    .ouxFont(.body)
+                    .accessibilityIdentifier("setup-install-fonts")
+                Text("PowerPoint and Keynote need them to show your slides correctly. EverySlide copies them to your own Fonts folder when you finish.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         case .mode:
             ChoiceList(label: String(localized: "Mode"), selection: Binding(get: { model.mode }, set: { model.requestMode($0) }), options: Mode.allCases.map {
                 .init(value: $0, title: $0.label, detail: $0 == .automatic
@@ -131,16 +139,6 @@ struct SetupView: View {
                 }
             }
         case .summary:
-            // First, so that it is seen before the button that does it.
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Toggle("Install Accessible Fonts", isOn: $installsFonts)
-                    .toggleStyle(.squashSwitch())
-                    .ouxFont(.body)
-                    .accessibilityIdentifier("setup-install-fonts")
-                Text("PowerPoint and Keynote need them to show your slides correctly. EverySlide copies them to your own Fonts folder when you finish.")
-                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             Card {
                 row(.textSize, String(localized: "Text size"), textScale.formatted(.percent))
                 CardDivider()
@@ -149,6 +147,8 @@ struct SetupView: View {
                 row(.level, String(localized: "WCAG 2.2 level"), model.settings.wcagLevel.rawValue)
                 CardDivider()
                 row(.font, String(localized: "Font"), font.wrappedValue ?? String(localized: "Keep each presentation’s own fonts"))
+                CardDivider()
+                row(.font, String(localized: "Install Accessible Fonts"), installsFonts ? String(localized: "On") : String(localized: "Off"))
                 CardDivider()
                 row(.mode, String(localized: "Mode"), model.mode.label)
             }
@@ -284,6 +284,7 @@ private struct ChoiceList<Value: Hashable>: View {
     let label: String
     @Binding var selection: Value
     let options: [Option]
+    var recommended: Value?
     @FocusState private var focused: Value?
     @Environment(\.ouxTextScale) private var scale
 
@@ -307,10 +308,13 @@ private struct ChoiceList<Value: Hashable>: View {
                     .foregroundStyle(isSelected ? OUX.accentText : OUX.border)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: OUX.space1) {
-                    if let font = option.font {
-                        Text(verbatim: option.title).font(.custom(font, size: TextStyle.body.size * scale).weight(.bold))
-                    } else {
-                        Text(verbatim: option.title).ouxFont(.body, weight: .bold)
+                    HStack(alignment: .firstTextBaseline, spacing: OUX.space3) {
+                        if let font = option.font {
+                            Text(verbatim: option.title).font(.custom(font, size: TextStyle.body.size * scale).weight(.bold))
+                        } else {
+                            Text(verbatim: option.title).ouxFont(.body, weight: .bold)
+                        }
+                        if let recommended, option.value == recommended { Badge(kind: .recommended).layoutPriority(1) }
                     }
                     if option.font == nil, let detail = option.detail {
                         Text(verbatim: detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -320,7 +324,8 @@ private struct ChoiceList<Value: Hashable>: View {
                 .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, OUX.space4)
-            .padding(.vertical, OUX.space3)
+            // Closer without details, so the fonts and their switch fit without scrolling.
+            .padding(.vertical, option.font == nil && option.detail != nil ? OUX.space3 : OUX.space2)
             .frame(maxWidth: .infinity, minHeight: OUX.targetMinimum, alignment: .leading)
             .background(isSelected ? OUX.accentTint : .clear)
             .contentShape(Rectangle())
