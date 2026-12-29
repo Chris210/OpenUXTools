@@ -71,6 +71,9 @@ struct RecentFile: Codable, Identifiable, Hashable {
 @Observable
 @MainActor
 final class AppModel {
+    /// The setup questions are showing (SetupView.swift).
+    var isSettingUp = false
+
     // MARK: Mode and navigation
 
     var mode: Mode {
@@ -313,6 +316,7 @@ final class AppModel {
             }
             recentDocuments = NSDocumentController.shared.recentDocumentURLs
         }
+        isSettingUp = Setup.isDue(.standard)
         catalogueTask = Task { await loadCatalogue() }
         TemporaryFiles.removeLeftovers()
         SavedAnswers.standard.removeOld()
@@ -580,6 +584,8 @@ final class AppModel {
     }
 
     func open(_ url: URL) {
+        // The presentation comes first. Unfinished setup is offered at the next launch.
+        isSettingUp = false
         // An error about the file that is open stays until that file is replaced.
         if fileURL == nil { errorMessage = nil }
         openProblem = nil

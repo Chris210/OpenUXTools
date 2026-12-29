@@ -221,7 +221,7 @@ private struct GeneralSettingsPane: View {
                 }
                 // An export must finish at the level it started with.
                 .disabled(model.isExporting)
-                Text(levelNote).noteStyle()
+                Text(model.settings.wcagLevel.note).noteStyle()
             }
             Section("Text in EverySlide") {
                 // macOS gives other apps no text size to follow, so the app
@@ -292,9 +292,11 @@ private struct GeneralSettingsPane: View {
         }
         .sorted { (rank($0.voices[0]), $0.language) < (rank($1.voices[0]), $1.language) }
     }()
+}
 
-    private var levelNote: String {
-        switch model.settings.wcagLevel {
+extension WCAGLevel {
+    var note: String {
+        switch self {
         case .a: String(localized: "The minimum. It leaves out checks such as colour contrast.")
         case .aa: String(localized: "The usual target. UK public sector websites and apps must meet this level.")
         case .aaa: String(localized: "The strictest level. Some checks need a person, and not every presentation can pass them all.")
@@ -419,11 +421,11 @@ struct HelpTopic: Identifiable {
             HelpTopic(id: "alt-text", title: String(localized: "Alt text suggestions"), text: String(localized: "On macOS 27 with Apple Intelligence turned on, EverySlide asks Apple’s on-device model to describe each image. On other Macs it uses Apple’s Vision framework, which reads text in the image and names what it may show. Both run on this Mac. Every suggestion is marked as needing your review, because only you know what an image is for. \(AltTextSuggester.usesAppleIntelligence ? String(localized: "This Mac is using Apple Intelligence.") : String(localized: "This Mac is using the Vision framework."))")),
             HelpTopic(id: "pictures", title: String(localized: "Text and tables in pictures"), text: String(localized: "On macOS 26 and later, Apple’s Vision framework reads the title, text and tables in each picture, such as a screenshot, so alt text suggestions can name them. For a presentation converted from a PDF, it also reads the title on each page and suggests it as the slide title. This runs on this Mac and nothing is uploaded. Check every suggestion.")),
             HelpTopic(id: "saving-pdf", title: String(localized: "Saving as PDF or ODP"), text: String(localized: "PowerPoint export works on its own. PDF and OpenDocument (.odp) export use LibreOffice, which is free and open source and must be installed separately. It runs on this Mac with no window, and your file is not uploaded. PDFs are tagged for screen readers (PDF/UA), but check them with a PDF accessibility checker before you share them. \(OfficeConverter.isAvailable ? String(localized: "LibreOffice is installed on this Mac.") : String(localized: "LibreOffice is not installed on this Mac."))"), link: OfficeConverter.isAvailable ? nil : (title: String(localized: "Get LibreOffice"), url: OfficeConverter.downloadPage)),
-            HelpTopic(id: "fonts", title: String(localized: "Accessible fonts"), text: String(localized: "Tools › Install Accessible Fonts makes the fonts offered on Choose fixes available to PowerPoint, Keynote and other apps on this Mac. Atkinson Hyperlegible Next comes with EverySlide and is copied to your own Fonts folder, so nothing is downloaded. Arial and Verdana come with macOS. Fonts are not saved inside your presentation: anyone who opens it without the font sees a substitute.")),
+            HelpTopic(id: "fonts", title: String(localized: "Accessible fonts"), text: String(localized: "Tools › Install Accessible Fonts makes the fonts offered on Choose fixes available to PowerPoint, Keynote and other apps on this Mac. Atkinson Hyperlegible Next comes with EverySlide and is copied to your own Fonts folder, so nothing is downloaded. Arial and Verdana come with macOS. Fonts are not saved inside your presentation: anyone who opens it without the font sees a substitute.") + " " + String(localized: "OpenDyslexic also comes with EverySlide and is copied in the same way. Some people prefer it, but a review of 15 studies found that fonts like this do not reliably improve reading speed or accuracy (Azzarello et al., 2026). Its letters are wide, so more text may move onto extra slides.")),
             HelpTopic(id: "templates", title: String(localized: "Slide templates"), text: String(localized: "Tools › Download Slide Templates opens your web browser and downloads a zip file with the templates, as .pptx and .odp files. They are designed to WCAG 2.2 AAA, but the words and pictures you add can bring in new barriers. Check your finished presentation with EverySlide.")),
             HelpTopic(id: "privacy", title: String(localized: "Privacy"), text: String(localized: "EverySlide checks and fixes your presentation on this Mac. LibreOffice and Keynote, when used to convert files, also run on this Mac. Sparkle connects to GitHub to check for and download updates.") + " " + String(localized: "Help › Provide Feedback… opens a feedback form in your web browser. Microsoft hosts the form on Microsoft Forms, and Microsoft’s privacy statement applies to what you enter there.")),
             HelpTopic(id: "soc2", title: String(localized: "Why EverySlide has no SOC 2 report"), text: String(localized: "SOC 2 is an independent audit of how an organisation runs a service and protects its customers’ data. It is not a certificate for an app. One published estimate for a small company is US$20,000 to US$50,000 for the first year, and the audit is then repeated. EverySlide is a free, open source project and cannot afford this at the moment. Your slides are protected in a different way. EverySlide checks and changes them on this Mac and does not upload them. The code is public, so your IT team can check this for themselves. If your organisation only accepts apps with a SOC 2 report, EverySlide does not meet that rule yet."), link: (title: String(localized: "Source of the cost estimate: SOC 2 Auditors"), url: URL(string: "https://soc2auditors.io/resources/how-much-does-a-soc-2-audit-cost-in-2026")!)),
-            HelpTopic(id: "licence", title: String(localized: "Licence"), text: String(localized: "EverySlide is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1.")),
+            HelpTopic(id: "licence", title: String(localized: "Licence"), text: String(localized: "EverySlide is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1.") + " " + String(localized: "OpenDyslexic, by Abbie Gonzalez, is used under the same font licence.")),
         ]
     }
 }

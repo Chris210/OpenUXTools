@@ -133,6 +133,7 @@ struct RootView: View {
             SavedSheet(saved: saved)
         }
         .sheet(isPresented: $model.isAskingToStartAgain) { StartAgainSheet() }
+        .sheet(isPresented: $model.isSettingUp) { SetupView() }
         .followsAppTextSize()
         // Reduce Motion: no animation anywhere in the window.
         .respectsReduceMotion()

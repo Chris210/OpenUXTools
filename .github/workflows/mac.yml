@@ -39,6 +39,15 @@ jobs:
           xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
             -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
             -resultBundlePath "$RUNNER_TEMP/results.xcresult"
+      - name: TEMP pictures
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/results.xcresult" --output-path "$RUNNER_TEMP/shots"
+      - name: TEMP upload pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shots
+          path: ${{ runner.temp }}/shots
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7

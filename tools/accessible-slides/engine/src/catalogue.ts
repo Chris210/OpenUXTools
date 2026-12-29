@@ -105,7 +105,7 @@ export const GROUPS: { standard: Standard; name: string; note: string }[] = [
  * dyslexia-friendly font check leaves text alone when it already uses any of
  * them (Chris, 16 December 2026). Add a font here and both follow.
  */
-export const FONT_CHOICES = ['Atkinson Hyperlegible Next', 'Arial', 'Verdana'] as const;
+export const FONT_CHOICES = ['Atkinson Hyperlegible Next', 'Arial', 'Verdana', 'OpenDyslexic'] as const;
 export type FontChoice = (typeof FONT_CHOICES)[number];
 
 /** True when `face` is one of FONT_CHOICES, ignoring case and spaces at the ends. */
@@ -517,6 +517,10 @@ export const SOURCES = [
   {
     id: 'bda',
     ...harvard({ lead: 'British Dyslexia Association (2023)', title: 'Dyslexia Style Guide 2023', url: 'https://www.bdadyslexia.org.uk/resources' }),
+  },
+  {
+    id: 'azzarello2026',
+    ...harvard({ lead: 'Azzarello, C., Paek, S., Hodge, C., Jameson, M. and Lewis, J. (2026) ‘Does font improve reading in dyslexic children?: meta-analysis of dyslexia-friendly fonts and dyslexic children’s reading performance’,', title: 'Annals of Dyslexia', rest: ', 76(3), pp. 635–657', url: 'https://doi.org/10.1007/s11881-026-00389-8', accessed: '29 December 2026' }),
   },
   {
     id: 'home-office',

@@ -2,8 +2,8 @@
 // Tools › Install Accessible Fonts: makes every font EverySlide offers
 // available to PowerPoint, Keynote and other apps on this Mac.
 //
-// Atkinson Hyperlegible Next comes with the app, under the SIL Open Font
-// License, and is copied to the person's own Fonts folder (~/Library/Fonts),
+// Atkinson Hyperlegible Next and OpenDyslexic come with the app, under the SIL
+// Open Font License, and are copied to the person's own Fonts folder (~/Library/Fonts),
 // so no password or download is needed. Arial and Verdana come with macOS.
 // Their licences do not let EverySlide include them, so if one is missing the
 // app says so.
@@ -21,6 +21,11 @@ enum FontInstaller {
         "Atkinson Hyperlegible Next": [
             "AtkinsonHyperlegibleNext-Regular", "AtkinsonHyperlegibleNext-Bold",
             "AtkinsonHyperlegibleNext-Italic", "AtkinsonHyperlegibleNext-BoldItalic",
+        ],
+        // The original files: the licence reserves the name for them.
+        "OpenDyslexic": [
+            "OpenDyslexic-Regular", "OpenDyslexic-Bold",
+            "OpenDyslexic-Italic", "OpenDyslexic-BoldItalic",
         ],
     ]
 
@@ -58,9 +63,9 @@ enum FontInstaller {
             do {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
                 for name in missing {
-                    let target = folder.appendingPathComponent(name + ".ttf")
-                    if FileManager.default.fileExists(atPath: target.path) { continue }
                     guard let file = source(name) else { throw CocoaError(.fileNoSuchFile) }
+                    let target = folder.appendingPathComponent(file.lastPathComponent)
+                    if FileManager.default.fileExists(atPath: target.path) { continue }
                     try Data(contentsOf: file).write(to: target, options: .atomic)
                 }
                 report.installed.append(family)
@@ -88,9 +93,10 @@ import CoreText
 extension FontInstaller {
     @MainActor private static var isRunning = false
 
-    /// Installs what is missing, then says what happened.
+    /// Installs what is missing, then says what happened, or only what went
+    /// wrong.
     @MainActor
-    static func run(offered: [String]) {
+    static func run(offered: [String], onlySaysProblems: Bool = false) {
         guard !isRunning else { return }
         isRunning = true
         Task {
@@ -99,14 +105,14 @@ extension FontInstaller {
                 await installAndConfirm(offered, families: families)
             }.value
             isRunning = false
-            show(report)
+            if !onlySaysProblems || !report.isComplete { show(report) }
         }
     }
 
     private static func installAndConfirm(_ offered: [String], families: Set<String>) async -> Report {
         let folder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Fonts", isDirectory: true)
         let report = install(offered, families: families, names: namesForOtherApps(), to: folder) {
-            Bundle.main.url(forResource: $0, withExtension: "ttf")
+            Bundle.main.url(forResource: $0, withExtension: "ttf") ?? Bundle.main.url(forResource: $0, withExtension: "otf")
         }
         // macOS notices new files in the Fonts folder within a moment.
         var confirmed = confirm(report, names: namesForOtherApps())

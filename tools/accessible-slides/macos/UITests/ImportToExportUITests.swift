@@ -46,6 +46,7 @@ struct ImportToExportUITests {
             "-mode", mode,
             "-useAppleIntelligence", "NO",
             "-reportFormats", reports,
+            "-setupDone", "YES",
             "-ApplePersistenceIgnoreState", "YES",
         ]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
@@ -204,4 +205,61 @@ struct ImportToExportUITests {
         closeOthers.click()
         #expect(closeOthers.waitForNonExistence(timeout: 10), "The list of other items did not close.")
     }
+
+    @Test("Setup: the questions run in order, a choice can be changed, and it closes")
+    func setup() {
+        let app = XCUIApplication()
+        // The answers shown are the ones already in use, and none is changed.
+        app.launchArguments += ["-setupDone", "NO", "-ApplePersistenceIgnoreState", "YES"]
+        app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
+        app.launch()
+        defer { app.terminate() }
+
+        let next = app.buttons["setup-next"].firstMatch
+        #expect(next.waitForExistence(timeout: 30), "The setup did not open for a new person.")
+        #expect(!app.buttons["setup-back"].exists, "The first question has nothing to go back to.")
+        let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
+        for _ in 0..<3 { next.click() }
+        #expect(fonts.waitForExistence(timeout: 10), "The font question did not appear.")
+        // Off, so that the test puts nothing in the Fonts folder.
+        #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
+        for _ in 0..<2 { next.click() }
+        // The summary asks nothing, so there is nothing left to skip.
+        #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "The summary did not appear.")
+        app.buttons["setup-change-level"].firstMatch.click()
+        #expect(app.buttons["setup-skip"].waitForExistence(timeout: 10), "Change… did not go back to the question.")
+        next.click()
+        #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "Done did not go back to the summary.")
+        next.click()
+        #expect(next.waitForNonExistence(timeout: 10), "The setup did not close.")
+    }
+    // TEMP-SHOTS
+    @Test("Pictures", arguments: [["light"], ["large", "-textScale", "1.5"], ["dark", "-AppleInterfaceStyle", "Dark"], ["arabic", "-AppleLanguages", "(ar)"], ["german", "-AppleLanguages", "(de)"]])
+    func pictures(_ options: [String]) {
+        let app = XCUIApplication()
+        app.launchArguments += ["-setupDone", "NO", "-ApplePersistenceIgnoreState", "YES"] + options.dropFirst()
+        app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
+        app.launch()
+        defer { app.terminate() }
+        let next = app.buttons["setup-next"].firstMatch
+        #expect(next.waitForExistence(timeout: 30))
+        func shot(_ name: String) {
+            RunLoop.current.run(until: Date().addingTimeInterval(1.2))
+            Attachment.record(Array(app.windows.firstMatch.screenshot().pngRepresentation), named: "\(options[0])-\(name).png")
+        }
+        func choose(_ label: String) { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch.click() }
+        shot("1")
+        next.click(); shot("2")
+        next.click(); shot("3a")
+        if options[0] == "light" { choose("AAA"); shot("3b"); choose("AA,"); }
+        next.click(); shot("4a")
+        if options[0] == "light" || options[0] == "dark" { choose("OpenDyslexic"); shot("4b"); choose("Atkinson") }
+        next.click(); shot("5")
+        app.buttons["setup-back"].firstMatch.click()
+        let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
+        fonts.click()
+        next.click(); next.click(); shot("6")
+        next.click(); shot("7-after")
+    }
+    // TEMP-SHOTS-END
 }

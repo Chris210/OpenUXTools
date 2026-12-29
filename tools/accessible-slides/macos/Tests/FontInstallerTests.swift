@@ -19,8 +19,7 @@ let atkinson = "Atkinson Hyperlegible Next"
 let offered = [atkinson, "Arial", "Verdana"]
 let files = FontInstaller.included[atkinson]!
 let source = { (name: String) -> URL? in
-    let url = fonts.appendingPathComponent(name + ".ttf")
-    return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    ["ttf", "otf"].map { fonts.appendingPathComponent("\(name).\($0)") }.first { FileManager.default.fileExists(atPath: $0.path) }
 }
 func inside(_ url: URL) -> [String] { ((try? FileManager.default.contentsOfDirectory(atPath: url.path)) ?? []).sorted() }
 
@@ -30,7 +29,7 @@ let line = catalogue.split(separator: "\n").first { $0.hasPrefix("export const F
 let choices = line.split(separator: "'").enumerated().filter { $0.offset % 2 == 1 }.map { String($0.element) }
 check(!choices.isEmpty, "FONT_CHOICES is found in the engine")
 check(choices.allSatisfy { FontInstaller.included[$0] != nil || ["Arial", "Verdana"].contains($0) }, "every offered font is included or comes with macOS: \(choices)")
-check(files.allSatisfy { source($0) != nil }, "every included file is in the app")
+check(FontInstaller.included.values.joined().allSatisfy { source($0) != nil }, "every included file is in the app")
 
 // Nothing there yet: all four files are copied, byte for byte.
 let first = folder.appendingPathComponent("first/Fonts")
@@ -40,6 +39,11 @@ check(inside(first) == files.map { $0 + ".ttf" }.sorted(), "four files, and noth
 check(files.allSatisfy { (try? Data(contentsOf: first.appendingPathComponent($0 + ".ttf"))) == (try? Data(contentsOf: source($0)!)) }, "the files are unchanged")
 check(FontInstaller.confirm(report, names: Set(files)) == report, "confirmed once macOS uses all four")
 check(FontInstaller.confirm(report, names: Set(files.dropLast())).inactive == [atkinson], "not confirmed while one is missing")
+
+// OpenDyslexic's files keep their own type.
+let weighted = folder.appendingPathComponent("weighted")
+report = FontInstaller.install(["OpenDyslexic"], families: [], names: [], to: weighted, source: source)
+check(report.installed == ["OpenDyslexic"] && inside(weighted) == FontInstaller.included["OpenDyslexic"]!.map { $0 + ".otf" }.sorted(), "OpenDyslexic is installed as .otf")
 
 // All there already: nothing is written.
 let second = folder.appendingPathComponent("second")

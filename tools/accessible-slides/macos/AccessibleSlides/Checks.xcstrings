@@ -19781,217 +19781,217 @@
         }
       }
     },
-    "Replaces other fonts with the clear sans-serif you choose (default: Atkinson Hyperlegible Next). Text already in Atkinson Hyperlegible Next, Arial or Verdana is left as it is." : {
+    "Replaces other fonts with the clear sans-serif you choose (default: Atkinson Hyperlegible Next). Text already in Atkinson Hyperlegible Next, Arial, Verdana or OpenDyslexic is left as it is." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستبدل الخطوط الأخرى بالخط الواضح غير المذيّل الذي تختاره (الافتراضي: Atkinson Hyperlegible Next). يبقى النص المكتوب بخط Atkinson Hyperlegible Next أو Arial أو Verdana كما هو."
+            "value" : "يستبدل الخطوط الأخرى بالخط الواضح غير المذيّل الذي تختاره (الافتراضي: Atkinson Hyperlegible Next). يبقى النص المكتوب بخط Atkinson Hyperlegible Next أو Arial أو Verdana أو OpenDyslexic كما هو."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Substitueix altres tipus de lletra pel tipus clar i sense serifa que trieu (per defecte: Atkinson Hyperlegible Next). El text que ja és en Atkinson Hyperlegible Next, Arial o Verdana es deixa com està."
+            "value" : "Substitueix altres tipus de lletra pel tipus clar i sense serifa que trieu (per defecte: Atkinson Hyperlegible Next). El text que ja és en Atkinson Hyperlegible Next, Arial, Verdana o OpenDyslexic es deixa com està."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nahradí ostatní písma zřetelným bezpatkovým písmem, které zvolíte (výchozí: Atkinson Hyperlegible Next). Text, který už je v písmu Atkinson Hyperlegible Next, Arial nebo Verdana, zůstane beze změny."
+            "value" : "Nahradí ostatní písma zřetelným bezpatkovým písmem, které zvolíte (výchozí: Atkinson Hyperlegible Next). Text, který už je v písmu Atkinson Hyperlegible Next, Arial, Verdana nebo OpenDyslexic, zůstane beze změny."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn disodli ffontiau eraill â’r ffont sans-serif clir a ddewiswch (rhagosodiad: Atkinson Hyperlegible Next). Mae testun sydd eisoes yn Atkinson Hyperlegible Next, Arial neu Verdana yn cael ei adael fel y mae."
+            "value" : "Yn disodli ffontiau eraill â’r ffont sans-serif clir a ddewiswch (rhagosodiad: Atkinson Hyperlegible Next). Mae testun sydd eisoes yn Atkinson Hyperlegible Next, Arial, Verdana neu OpenDyslexic yn cael ei adael fel y mae."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erstatter andre skrifttyper med den tydelige skrifttype uden seriffer, du vælger (standard: Atkinson Hyperlegible Next). Tekst, der allerede er i Atkinson Hyperlegible Next, Arial eller Verdana, ændres ikke."
+            "value" : "Erstatter andre skrifttyper med den tydelige skrifttype uden seriffer, du vælger (standard: Atkinson Hyperlegible Next). Tekst, der allerede er i Atkinson Hyperlegible Next, Arial, Verdana eller OpenDyslexic, ændres ikke."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ersetzt andere Schriften durch die klare serifenlose Schrift, die Sie wählen (Standard: Atkinson Hyperlegible Next). Text, der bereits Atkinson Hyperlegible Next, Arial oder Verdana verwendet, bleibt unverändert."
+            "value" : "Ersetzt andere Schriften durch die klare serifenlose Schrift, die Sie wählen (Standard: Atkinson Hyperlegible Next). Text, der bereits Atkinson Hyperlegible Next, Arial, Verdana oder OpenDyslexic verwendet, bleibt unverändert."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αντικαθιστά άλλες γραμματοσειρές με την καθαρή γραμματοσειρά χωρίς πατούρες που επιλέγετε (προεπιλογή: Atkinson Hyperlegible Next). Το κείμενο που είναι ήδη σε Atkinson Hyperlegible Next, Arial ή Verdana μένει όπως είναι."
+            "value" : "Αντικαθιστά άλλες γραμματοσειρές με την καθαρή γραμματοσειρά χωρίς πατούρες που επιλέγετε (προεπιλογή: Atkinson Hyperlegible Next). Το κείμενο που είναι ήδη σε Atkinson Hyperlegible Next, Arial, Verdana ή OpenDyslexic μένει όπως είναι."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sustituye otras fuentes por la fuente clara sin remates que elija (por defecto: Atkinson Hyperlegible Next). El texto que ya usa Atkinson Hyperlegible Next, Arial o Verdana se deja como está."
+            "value" : "Sustituye otras fuentes por la fuente clara sin remates que elija (por defecto: Atkinson Hyperlegible Next). El texto que ya usa Atkinson Hyperlegible Next, Arial, Verdana o OpenDyslexic se deja como está."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Korvaa muut fontit valitsemallasi selkeällä päätteettömällä fontilla (oletus: Atkinson Hyperlegible Next). Teksti, joka on jo fontilla Atkinson Hyperlegible Next, Arial tai Verdana, jätetään ennalleen."
+            "value" : "Korvaa muut fontit valitsemallasi selkeällä päätteettömällä fontilla (oletus: Atkinson Hyperlegible Next). Teksti, joka on jo fontilla Atkinson Hyperlegible Next, Arial, Verdana tai OpenDyslexic, jätetään ennalleen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplace les autres polices par la police sans empattement claire de votre choix (par défaut : Atkinson Hyperlegible Next). Le texte déjà en Atkinson Hyperlegible Next, Arial ou Verdana reste tel quel."
+            "value" : "Remplace les autres polices par la police sans empattement claire de votre choix (par défaut : Atkinson Hyperlegible Next). Le texte déjà en Atkinson Hyperlegible Next, Arial, Verdana ou OpenDyslexic reste tel quel."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מחליף גופנים אחרים בגופן הברור ללא תגים שבחרתם (ברירת מחדל: Atkinson Hyperlegible Next). טקסט שכבר בגופן Atkinson Hyperlegible Next, Arial או Verdana נשאר כמו שהוא."
+            "value" : "מחליף גופנים אחרים בגופן הברור ללא תגים שבחרתם (ברירת מחדל: Atkinson Hyperlegible Next). טקסט שכבר בגופן Atkinson Hyperlegible Next, Arial, Verdana או OpenDyslexic נשאר כמו שהוא."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरे फ़ॉन्ट की जगह आपका चुना हुआ साफ़ sans-serif फ़ॉन्ट लगाता है (डिफ़ॉल्ट: Atkinson Hyperlegible Next)। जो टेक्स्ट पहले से Atkinson Hyperlegible Next, Arial या Verdana में है, वह वैसा ही रहता है।"
+            "value" : "दूसरे फ़ॉन्ट की जगह आपका चुना हुआ साफ़ sans-serif फ़ॉन्ट लगाता है (डिफ़ॉल्ट: Atkinson Hyperlegible Next)। जो टेक्स्ट पहले से Atkinson Hyperlegible Next, Arial, Verdana या OpenDyslexic में है, वह वैसा ही रहता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zamjenjuje druge fontove jasnim fontom bez serifa koji odaberete (zadano: Atkinson Hyperlegible Next). Tekst koji je već u fontu Atkinson Hyperlegible Next, Arial ili Verdana ostaje kakav jest."
+            "value" : "Zamjenjuje druge fontove jasnim fontom bez serifa koji odaberete (zadano: Atkinson Hyperlegible Next). Tekst koji je već u fontu Atkinson Hyperlegible Next, Arial, Verdana ili OpenDyslexic ostaje kakav jest."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A többi betűtípust az Ön által választott tiszta, talpatlan betűtípusra cseréli (alapértelmezés: Atkinson Hyperlegible Next). Az Atkinson Hyperlegible Next, Arial vagy Verdana betűtípusú szöveg változatlan marad."
+            "value" : "A többi betűtípust az Ön által választott tiszta, talpatlan betűtípusra cseréli (alapértelmezés: Atkinson Hyperlegible Next). Az Atkinson Hyperlegible Next, Arial, Verdana vagy OpenDyslexic betűtípusú szöveg változatlan marad."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengganti font lain dengan font sans-serif jelas yang Anda pilih (default: Atkinson Hyperlegible Next). Teks yang sudah memakai Atkinson Hyperlegible Next, Arial, atau Verdana dibiarkan apa adanya."
+            "value" : "Mengganti font lain dengan font sans-serif jelas yang Anda pilih (default: Atkinson Hyperlegible Next). Teks yang sudah memakai Atkinson Hyperlegible Next, Arial, Verdana, atau OpenDyslexic dibiarkan apa adanya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sostituisce gli altri font con quello chiaro e senza grazie che scegli (predefinito: Atkinson Hyperlegible Next). Il testo già in Atkinson Hyperlegible Next, Arial o Verdana resta com’è."
+            "value" : "Sostituisce gli altri font con quello chiaro e senza grazie che scegli (predefinito: Atkinson Hyperlegible Next). Il testo già in Atkinson Hyperlegible Next, Arial, Verdana o OpenDyslexic resta com’è."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ほかのフォントを、選んだ読みやすいサンセリフ体に置き換えます（デフォルト：Atkinson Hyperlegible Next）。すでにAtkinson Hyperlegible Next、Arial、Verdanaを使っているテキストはそのままにします。"
+            "value" : "ほかのフォントを、選んだ読みやすいサンセリフ体に置き換えます（デフォルト：Atkinson Hyperlegible Next）。すでにAtkinson Hyperlegible Next、Arial、Verdana、OpenDyslexicを使っているテキストはそのままにします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "다른 서체를 선택한 또렷한 산세리프 서체로 바꿉니다(기본값: Atkinson Hyperlegible Next). 이미 Atkinson Hyperlegible Next, Arial 또는 Verdana인 텍스트는 그대로 둡니다."
+            "value" : "다른 서체를 선택한 또렷한 산세리프 서체로 바꿉니다(기본값: Atkinson Hyperlegible Next). 이미 Atkinson Hyperlegible Next, Arial, Verdana 또는 OpenDyslexic인 텍스트는 그대로 둡니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menggantikan fon lain dengan fon sans-serif jelas yang anda pilih (lalai: Atkinson Hyperlegible Next). Teks yang sudah menggunakan Atkinson Hyperlegible Next, Arial atau Verdana dibiarkan seadanya."
+            "value" : "Menggantikan fon lain dengan fon sans-serif jelas yang anda pilih (lalai: Atkinson Hyperlegible Next). Teks yang sudah menggunakan Atkinson Hyperlegible Next, Arial, Verdana atau OpenDyslexic dibiarkan seadanya."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erstatter andre skrifter med den tydelige skriften uten seriffer som du velger (standard: Atkinson Hyperlegible Next). Tekst som allerede er i Atkinson Hyperlegible Next, Arial eller Verdana, blir som den er."
+            "value" : "Erstatter andre skrifter med den tydelige skriften uten seriffer som du velger (standard: Atkinson Hyperlegible Next). Tekst som allerede er i Atkinson Hyperlegible Next, Arial, Verdana eller OpenDyslexic, blir som den er."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vervangt andere lettertypen door het duidelijke schreefloze lettertype dat je kiest (standaard: Atkinson Hyperlegible Next). Tekst die al in Atkinson Hyperlegible Next, Arial of Verdana staat, blijft zoals hij is."
+            "value" : "Vervangt andere lettertypen door het duidelijke schreefloze lettertype dat je kiest (standaard: Atkinson Hyperlegible Next). Tekst die al in Atkinson Hyperlegible Next, Arial, Verdana of OpenDyslexic staat, blijft zoals hij is."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zastępuje inne czcionki wybraną przez Ciebie czytelną czcionką bezszeryfową (domyślnie: Atkinson Hyperlegible Next). Tekst zapisany już czcionką Atkinson Hyperlegible Next, Arial lub Verdana pozostaje bez zmian."
+            "value" : "Zastępuje inne czcionki wybraną przez Ciebie czytelną czcionką bezszeryfową (domyślnie: Atkinson Hyperlegible Next). Tekst zapisany już czcionką Atkinson Hyperlegible Next, Arial, Verdana lub OpenDyslexic pozostaje bez zmian."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Substitui outras fontes pela fonte clara sem serifa que você escolher (padrão: Atkinson Hyperlegible Next). Texto que já está em Atkinson Hyperlegible Next, Arial ou Verdana fica como está."
+            "value" : "Substitui outras fontes pela fonte clara sem serifa que você escolher (padrão: Atkinson Hyperlegible Next). Texto que já está em Atkinson Hyperlegible Next, Arial, Verdana ou OpenDyslexic fica como está."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Substitui outros tipos de letra pelo tipo de letra claro e sem serifa que escolher (predefinição: Atkinson Hyperlegible Next). O texto que já está em Atkinson Hyperlegible Next, Arial ou Verdana fica como está."
+            "value" : "Substitui outros tipos de letra pelo tipo de letra claro e sem serifa que escolher (predefinição: Atkinson Hyperlegible Next). O texto que já está em Atkinson Hyperlegible Next, Arial, Verdana ou OpenDyslexic fica como está."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Înlocuiește alte fonturi cu fontul clar, fără serife, pe care îl alegeți (implicit: Atkinson Hyperlegible Next). Textul deja scris cu Atkinson Hyperlegible Next, Arial sau Verdana rămâne neschimbat."
+            "value" : "Înlocuiește alte fonturi cu fontul clar, fără serife, pe care îl alegeți (implicit: Atkinson Hyperlegible Next). Textul deja scris cu Atkinson Hyperlegible Next, Arial, Verdana sau OpenDyslexic rămâne neschimbat."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Заменяет другие шрифты выбранным вами чётким шрифтом без засечек (по умолчанию: Atkinson Hyperlegible Next). Текст, уже набранный шрифтом Atkinson Hyperlegible Next, Arial или Verdana, не меняется."
+            "value" : "Заменяет другие шрифты выбранным вами чётким шрифтом без засечек (по умолчанию: Atkinson Hyperlegible Next). Текст, уже набранный шрифтом Atkinson Hyperlegible Next, Arial, Verdana или OpenDyslexic, не меняется."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nahradí ostatné písma zreteľným bezpätkovým písmom, ktoré si zvolíte (predvolené: Atkinson Hyperlegible Next). Text, ktorý už je v písme Atkinson Hyperlegible Next, Arial alebo Verdana, zostane bez zmeny."
+            "value" : "Nahradí ostatné písma zreteľným bezpätkovým písmom, ktoré si zvolíte (predvolené: Atkinson Hyperlegible Next). Text, ktorý už je v písme Atkinson Hyperlegible Next, Arial, Verdana alebo OpenDyslexic, zostane bez zmeny."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Druge pisave zamenja z jasno pisavo brez serifov, ki jo izberete (privzeto: Atkinson Hyperlegible Next). Besedilo, ki je že v pisavi Atkinson Hyperlegible Next, Arial ali Verdana, ostane nespremenjeno."
+            "value" : "Druge pisave zamenja z jasno pisavo brez serifov, ki jo izberete (privzeto: Atkinson Hyperlegible Next). Besedilo, ki je že v pisavi Atkinson Hyperlegible Next, Arial, Verdana ali OpenDyslexic, ostane nespremenjeno."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ersätter andra typsnitt med det tydliga sansserif-typsnitt du väljer (standard: Atkinson Hyperlegible Next). Text som redan är i Atkinson Hyperlegible Next, Arial eller Verdana lämnas som den är."
+            "value" : "Ersätter andra typsnitt med det tydliga sansserif-typsnitt du väljer (standard: Atkinson Hyperlegible Next). Text som redan är i Atkinson Hyperlegible Next, Arial, Verdana eller OpenDyslexic lämnas som den är."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "แทนที่แบบอักษรอื่นด้วยแบบอักษรไม่มีเชิงที่อ่านชัดตามที่คุณเลือก (ค่าเริ่มต้น: Atkinson Hyperlegible Next) ข้อความที่ใช้ Atkinson Hyperlegible Next, Arial หรือ Verdana อยู่แล้วจะคงเดิม"
+            "value" : "แทนที่แบบอักษรอื่นด้วยแบบอักษรไม่มีเชิงที่อ่านชัดตามที่คุณเลือก (ค่าเริ่มต้น: Atkinson Hyperlegible Next) ข้อความที่ใช้ Atkinson Hyperlegible Next, Arial, Verdana หรือ OpenDyslexic อยู่แล้วจะคงเดิม"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer yazı tiplerini seçtiğiniz okunaklı, tırnaksız yazı tipiyle değiştirir (varsayılan: Atkinson Hyperlegible Next). Zaten Atkinson Hyperlegible Next, Arial veya Verdana olan metin olduğu gibi bırakılır."
+            "value" : "Diğer yazı tiplerini seçtiğiniz okunaklı, tırnaksız yazı tipiyle değiştirir (varsayılan: Atkinson Hyperlegible Next). Zaten Atkinson Hyperlegible Next, Arial, Verdana veya OpenDyslexic olan metin olduğu gibi bırakılır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Замінює інші шрифти вибраним вами чітким шрифтом без засічок (типово: Atkinson Hyperlegible Next). Текст, уже набраний шрифтом Atkinson Hyperlegible Next, Arial або Verdana, не змінюється."
+            "value" : "Замінює інші шрифти вибраним вами чітким шрифтом без засічок (типово: Atkinson Hyperlegible Next). Текст, уже набраний шрифтом Atkinson Hyperlegible Next, Arial, Verdana або OpenDyslexic, не змінюється."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thay các phông chữ khác bằng phông không chân rõ ràng mà bạn chọn (mặc định: Atkinson Hyperlegible Next). Văn bản đã dùng Atkinson Hyperlegible Next, Arial hoặc Verdana được giữ nguyên."
+            "value" : "Thay các phông chữ khác bằng phông không chân rõ ràng mà bạn chọn (mặc định: Atkinson Hyperlegible Next). Văn bản đã dùng Atkinson Hyperlegible Next, Arial, Verdana hoặc OpenDyslexic được giữ nguyên."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "把其他字体替换为你选择的清晰无衬线字体（默认：Atkinson Hyperlegible Next）。已使用 Atkinson Hyperlegible Next、Arial 或 Verdana 的文字保持不变。"
+            "value" : "把其他字体替换为你选择的清晰无衬线字体（默认：Atkinson Hyperlegible Next）。已使用 Atkinson Hyperlegible Next、Arial、Verdana 或 OpenDyslexic 的文字保持不变。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "把其他字體換成你選擇的清晰無襯線字體（預設：Atkinson Hyperlegible Next）。已使用 Atkinson Hyperlegible Next、Arial 或 Verdana 的文字維持不變。"
+            "value" : "把其他字體換成你選擇的清晰無襯線字體（預設：Atkinson Hyperlegible Next）。已使用 Atkinson Hyperlegible Next、Arial、Verdana 或 OpenDyslexic 的文字維持不變。"
           }
         }
       }
