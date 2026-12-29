@@ -219,22 +219,20 @@ struct ImportToExportUITests {
         #expect(next.waitForExistence(timeout: 30), "The setup did not open for a new person.")
         #expect(!app.buttons["setup-back"].exists, "The first question has nothing to go back to.")
         let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
-        for _ in 0..<3 { next.click() }
-        #expect(fonts.waitForExistence(timeout: 10), "The font question did not appear.")
-        // Off, so that the test puts nothing in the Fonts folder.
-        #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
-        for _ in 0..<2 { next.click() }
+        for _ in 0..<5 { next.click() }
         // The summary asks nothing, so there is nothing left to skip.
         #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "The summary did not appear.")
         app.buttons["setup-change-level"].firstMatch.click()
         #expect(app.buttons["setup-skip"].waitForExistence(timeout: 10), "Change… did not go back to the question.")
         next.click()
         #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "Done did not go back to the summary.")
+        // Off, so that the test puts nothing in the Fonts folder.
+        #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
         next.click()
         #expect(next.waitForNonExistence(timeout: 10), "The setup did not close.")
     }
     // TEMP-SHOTS
-    @Test("Pictures", arguments: [["light"], ["large", "-textScale", "1.5"], ["dark", "-AppleInterfaceStyle", "Dark"], ["arabic", "-AppleLanguages", "(ar)"], ["german", "-AppleLanguages", "(de)"]])
+    @Test("Pictures", arguments: [["light"], ["large", "-textScale", "1.5"], ["dark", "-AppleInterfaceStyle", "Dark"], ["arabic", "-AppleLanguages", "(ar)", "-AppleTextDirection", "YES", "-NSForceRightToLeftWritingDirection", "YES"], ["german", "-AppleLanguages", "(de)"]])
     func pictures(_ options: [String]) {
         let app = XCUIApplication()
         app.launchArguments += ["-setupDone", "NO", "-ApplePersistenceIgnoreState", "YES"] + options.dropFirst()
@@ -255,10 +253,8 @@ struct ImportToExportUITests {
         next.click(); shot("4a")
         if options[0] == "light" || options[0] == "dark" { choose("OpenDyslexic"); shot("4b"); choose("Atkinson") }
         next.click(); shot("5")
-        app.buttons["setup-back"].firstMatch.click()
-        let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
-        fonts.click()
-        next.click(); next.click(); shot("6")
+        next.click(); shot("6")
+        app.descendants(matching: .any)["setup-install-fonts"].firstMatch.click()
         next.click(); shot("7-after")
     }
     // TEMP-SHOTS-END

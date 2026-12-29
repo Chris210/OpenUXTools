@@ -28,7 +28,7 @@ struct SetupView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 0) {
                             question
-                            example
+                            if step != .textSize, step != .summary { example }
                         }
                     }
                     .id(step)
@@ -97,11 +97,15 @@ struct SetupView: View {
         @Bindable var model = model
         switch step {
         case .textSize:
-            PillPicker(
-                label: String(localized: "Text size"),
-                selection: $textScale,
-                options: [1, 1.25, 1.5, 2].map { .init(value: $0, title: $0.formatted(.percent)) }
-            )
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                // The picker says this itself.
+                Text("Text size").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
+                PillPicker(
+                    label: String(localized: "Text size"),
+                    selection: $textScale,
+                    options: [1, 1.25, 1.5, 2].map { .init(value: $0, title: $0.formatted(.percent)) }
+                )
+            }
         case .audience:
             AudienceControl()
         case .level:
@@ -110,15 +114,6 @@ struct SetupView: View {
             })
         case .font:
             ChoiceList(label: String(localized: "Font"), selection: font, options: fontOptions)
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                Toggle("Install these fonts on this Mac", isOn: $installsFonts)
-                    .toggleStyle(.squashSwitch())
-                    .ouxFont(.body)
-                    .accessibilityIdentifier("setup-install-fonts")
-                Text("PowerPoint and Keynote need them to show your slides correctly. EverySlide copies them to your own Fonts folder when you finish.")
-                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
         case .mode:
             ChoiceList(label: String(localized: "Mode"), selection: Binding(get: { model.mode }, set: { model.requestMode($0) }), options: Mode.allCases.map {
                 .init(value: $0, title: $0.label, detail: $0 == .automatic
@@ -136,6 +131,16 @@ struct SetupView: View {
                 }
             }
         case .summary:
+            // First, so that it is seen before the button that does it.
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Toggle("Install Accessible Fonts", isOn: $installsFonts)
+                    .toggleStyle(.squashSwitch())
+                    .ouxFont(.body)
+                    .accessibilityIdentifier("setup-install-fonts")
+                Text("PowerPoint and Keynote need them to show your slides correctly. EverySlide copies them to your own Fonts folder when you finish.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Card {
                 row(.textSize, String(localized: "Text size"), textScale.formatted(.percent))
                 CardDivider()
@@ -196,7 +201,8 @@ struct SetupView: View {
             Text(exampleNote).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(OUX.space5)
+        .padding(.horizontal, scale > 1.25 ? OUX.space6 : OUX.space5)
+        .padding(.vertical, OUX.space5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(OUXMotion.handoff, value: step)
         .animation(OUXMotion.handoff, value: model.settings)
@@ -205,6 +211,7 @@ struct SetupView: View {
 
     private var exampleNote: String {
         if step == .textSize { return String(localized: "An example slide, before EverySlide changes it.") }
+        if step == .font, let chosen = font.wrappedValue, let note = Self.fontNotes[chosen] { return note }
         guard step == .level else { return String(localized: "The same slide with your choices.") }
         if model.settings.wcagLevel == .a { return String(localized: "Level A does not check contrast, so the grey text stays pale.") }
         guard model.isOn("text-contrast") else { return String(localized: "The same slide with your choices.") }
@@ -269,7 +276,8 @@ private struct ChoiceList<Value: Hashable>: View {
         let value: Value
         let title: String
         var detail: String?
-        /// Draws the title in this font.
+        /// Draws the title in this font. The detail is then shown beside the
+        /// example, as every font has to be in view, and VoiceOver reads it here.
         var font: String?
     }
 
@@ -304,7 +312,7 @@ private struct ChoiceList<Value: Hashable>: View {
                     } else {
                         Text(verbatim: option.title).ouxFont(.body, weight: .bold)
                     }
-                    if let detail = option.detail {
+                    if option.font == nil, let detail = option.detail {
                         Text(verbatim: detail).ouxFont(.small).foregroundStyle(OUX.textMuted)
                     }
                 }
@@ -321,6 +329,7 @@ private struct ChoiceList<Value: Hashable>: View {
         .focused($focused, equals: option.value)
         .onKeyPress(.upArrow) { move(-1) }
         .onKeyPress(.downArrow) { move(1) }
+        .accessibilityHint(option.font == nil ? "" : option.detail ?? "")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
