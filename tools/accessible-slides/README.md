@@ -171,7 +171,7 @@ The 24 pt minimum, the 40-word and 6-object busy slide thresholds and the 20-wor
 
 #### Choosing OpenDyslexic
 
-OpenDyslexic is offered because some people prefer it, not because it is proven to help. A meta-analysis of 15 studies (688 children with dyslexia) found no reliable effect of dyslexia fonts on reading, g = −0.04, 95% CI −0.15 to 0.07 (Azzarello et al., 2026). A single-subject study of OpenDyslexic itself found no improvement in reading rate or accuracy (Wery and Diliberto, 2017). EverySlide says so beside the choice, and Atkinson Hyperlegible Next stays the default. OpenDyslexic is also about three quarters wider than Atkinson Hyperlegible Next, so more text may move onto extra slides.
+OpenDyslexic is offered because some people prefer it, not because it is proven to help. A meta-analysis of 15 studies (N = 688) found no reliable effect of dyslexia fonts on reading, g = −0.04, 95% CI −0.15 to 0.07 (Azzarello et al., 2026). A single-subject study of OpenDyslexic itself found no improvement in reading rate or accuracy (Wery and Diliberto, 2017). EverySlide says so beside the choice, and Atkinson Hyperlegible Next stays the default. OpenDyslexic is also about three quarters wider than Atkinson Hyperlegible Next, so more text may move onto extra slides.
 
 ### Presets
 
