@@ -4,7 +4,7 @@
 // abbreviations and reading level. W3C's guidance on documents (WCAG2ICT)
 // does not cover level AAA, so how those criteria apply to slides is our reading.
 
-import { NS, desc, kid, kids, path } from './xml.ts';
+import { NS, desc, kid, kids } from './xml.ts';
 import type { Element } from './xml.ts';
 import { paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo } from './pptx.ts';
@@ -14,7 +14,7 @@ import { readingLimit } from './catalogue.ts';
 import { averageGlyphWidth, drawnBox, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { markText, ownSlides, sentences, slideParagraphs } from './checks-calm.ts';
-import { inheritedParagraph, paragraphGap, slideLanguages } from './checks-text.ts';
+import { inheritedParagraph, lineSpacingOf, paragraphGap, slideLanguages } from './checks-text.ts';
 import { slideImages } from './checks-slide.ts';
 
 const EMU_PER_POINT = 12700;
@@ -166,7 +166,7 @@ export function checkLineLength(ctx: Context): void {
         const bullet = inheritedParagraph(ctx, slide, shape, el, (p) => (kid(p, NS.a, 'buNone') ? 'no' : ['buChar', 'buAutoNum', 'buBlip'].some((b) => kid(p, NS.a, b)) ? 'yes' : null));
         const block = bullet !== 'yes' && longest > fits;
         if (block && previous?.block) {
-          const spacing = Number(inheritedParagraph(ctx, slide, shape, el, (p) => path(p, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null) ?? 100000) / 100000;
+          const spacing = lineSpacingOf(ctx, slide, shape, el, 1.2);
           const gap = paragraphGap(ctx, slide, shape, previous.el, 'spcAft') + paragraphGap(ctx, slide, shape, el, 'spcBef');
           // From one paragraph to the next, at least 1.5 times the distance from line to line.
           if (gap < 0.5 * spacing * 1.2 * size * 0.99) { close++; found.push(el); }

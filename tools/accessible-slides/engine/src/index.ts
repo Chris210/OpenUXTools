@@ -110,8 +110,8 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkAlignment,
   checkTypedBullets,
   checkTableHeaders,
-  checkLineSpacing,
   checkTextSize,
+  checkLineSpacing, // After the size, which spacing set in points depends on.
   checkTitles,
   checkConsistentLayout,
   checkReadingOrder,
