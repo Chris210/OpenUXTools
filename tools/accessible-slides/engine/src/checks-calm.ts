@@ -22,6 +22,7 @@ import type { RGB } from './style.ts';
 import { setBackground, solidFill } from './edit.ts';
 import { shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
+import type { CheckId } from './catalogue.ts';
 import { Context, plural } from './context.ts';
 import { findIdioms } from './figurative.ts';
 import { removeTimeNode } from './animations.ts';
@@ -79,6 +80,7 @@ export function checkPatternFills(ctx: Context): void {
   for (const slide of ownSlides(ctx)) {
     const patterns = slidePatterns(slide).map((el) => ({ el, colour: patternColour(el, slide) })).filter((p) => p.colour);
     if (!patterns.length) continue;
+    ctx.mark(`pattern-fills:${slide.number}`, slide, patterns.map((p) => p.el));
     const fix = ctx.report('pattern-fills', slide.number, {
       count: patterns.length,
       severity: 'suggestion',
@@ -126,6 +128,7 @@ export function checkCalmColours(ctx: Context): void {
     const brightBackground = bg.kind === 'solid' && isBright(bg.rgb);
     if (!bright.length && !brightBackground) continue;
     const parts = [bright.length ? plural(bright.length, 'large shape') : '', brightBackground ? 'the background' : ''].filter(Boolean);
+    ctx.mark(`calm-colours:${slide.number}`, slide, brightBackground ? 'slide' : bright.map((b) => b.spPr));
     const fix = ctx.report('calm-colours', slide.number, {
       count: bright.length + (brightBackground ? 1 : 0),
       severity: 'suggestion',
@@ -216,23 +219,28 @@ export function sentences(text: string): string[] {
     .filter(Boolean);
 }
 
-/** The slide's paragraphs, leaving out footers and the slide number this tool adds. */
-export function slideParagraphs(slide: Slide): string[] {
-  return textBodies(slide.doc)
+/** The slide's paragraphs with words in them, leaving out footers and the slide number this tool adds. */
+const writtenParagraphs = (slide: Slide): { p: Element; text: string }[] =>
+  textBodies(slide.doc)
     .filter(({ shape }) => shape.role !== 'footer' && !isAddedSlideNumber(shape.name))
-    .flatMap(({ body }) => kids(body, NS.a, 'p').map(paragraphText))
-    .map((t) => t.trim())
-    .filter(Boolean);
+    .flatMap(({ body }) => kids(body, NS.a, 'p').map((p) => ({ p, text: paragraphText(p).trim() })))
+    .filter(({ text }) => text);
+
+export const slideParagraphs = (slide: Slide): string[] => writtenParagraphs(slide).map(({ text }) => text);
+
+/** Marks the text boxes that hold a paragraph the finding is about. */
+export function markText(ctx: Context, checkId: CheckId, slide: Slide, about: (text: string) => boolean): void {
+  ctx.mark(`${checkId}:${slide.number}`, slide, writtenParagraphs(slide).filter(({ text }) => about(text)).map(({ p }) => p));
 }
 
 export function checkLongSentences(ctx: Context): void {
   const limit = ctx.settings.longSentenceWords;
   for (const slide of ownSlides(ctx)) {
-    const long = slideParagraphs(slide)
-      .flatMap(sentences)
-      .filter((s) => !/^(https?:\/\/|www\.)\S+$/i.test(s) && wordCount(s) > limit);
+    const tooLong = (text: string) => sentences(text).filter((s) => !/^(https?:\/\/|www\.)\S+$/i.test(s) && wordCount(s) > limit);
+    const long = slideParagraphs(slide).flatMap(tooLong);
     if (!long.length) continue;
     const examples = long.slice(0, 2).map((s) => quote(s.split(/\s+/).slice(0, 8).join(' ') + '…', 70)).join(', ');
+    markText(ctx, 'long-sentences', slide, (text) => tooLong(text).length > 0);
     ctx.report('long-sentences', slide.number, {
       count: long.length,
       severity: 'suggestion',
@@ -248,6 +256,7 @@ export function checkFigurativeLanguage(ctx: Context): void {
   for (const slide of ownSlides(ctx)) {
     const found = findIdioms(slideParagraphs(slide).join('\n'));
     if (!found.length) continue;
+    markText(ctx, 'figurative-language', slide, (text) => findIdioms(text).length > 0);
     ctx.report('figurative-language', slide.number, {
       count: found.length,
       severity: 'suggestion',
@@ -297,6 +306,7 @@ export function checkConsistentLayout(ctx: Context): void {
       .filter((b): b is Box => !!b);
     const roomy = reference.cx >= own.cx * 0.9 && reference.cy >= own.cy * 0.9;
     const safe = roomy && !others.some((b) => overlap(b, reference));
+    ctx.mark(`consistent-layout:${slide.number}`, slide, [title.el]);
     const fix = ctx.report('consistent-layout', slide.number, {
       count: 1,
       severity: 'suggestion',

@@ -35,6 +35,9 @@ enum OUX {
     /// A shadow on `accentFill`: a deep shade of the same colour, as black
     /// looks grey and dirty on a colour.
     static let accentShadow = Contrast.fillBehindWhite(.controlAccentColor, ratio: 14)
+    /// The outline on a slide, inside a white ring. Two colours 9:1 apart
+    /// always leave one of them 3:1 against any solid colour (W3C technique C40).
+    static let markLine = Contrast.fillBehindWhite(.controlAccentColor, ratio: 9)
     static let success = Contrast.readable(.systemGreen)
     static let successFill = Contrast.fillBehindWhite(.systemGreen)
     static let warning = Contrast.readable(.systemOrange)

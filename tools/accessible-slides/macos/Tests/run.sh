@@ -78,6 +78,12 @@ build EngineTypes
 build ReviewList EngineTypes
 "$out/ReviewList/tests" "$samples"
 
+build ReviewRow ReviewList EngineTypes
+"$out/ReviewRow/tests" "$samples"
+
+build MarkLayout EngineTypes
+"$out/MarkLayout/tests"
+
 build DeckAnswers EngineTypes
 "$out/DeckAnswers/tests"
 

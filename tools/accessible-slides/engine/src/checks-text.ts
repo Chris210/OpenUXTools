@@ -135,6 +135,7 @@ export function checkFont(ctx: Context): void {
     const targets = desc(slide.doc, NS.a, 'latin').filter((latin) => replaceable(latin) && !isIconRun(latin));
     if (!targets.length) continue;
     const faces = [...new Set(targets.map((t) => t.getAttribute('typeface')))];
+    ctx.mark(`dyslexia-font:${slide.number}`, slide, targets);
     if (ctx.report('dyslexia-font', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} set in ${faces.slice(0, 3).join(', ')}.` })) {
       for (const latin of targets) setLatinFont(latin.parentNode as Element, font);
       ctx.pkg.touch(slide.path);
@@ -175,6 +176,7 @@ export function checkTextSize(ctx: Context): void {
     if (unmeasured.length) notes.push(`Text in a group, in a rotated or vertical box, or in a box with no known position, is as small as ${Math.min(...unmeasured.map(sizeOf)) / 100} pt. It is not enlarged automatically because there is no safe way to check that it would still fit; make it larger in PowerPoint and check the layout.`);
     if (inFooters.length) notes.push(`Footer text is as small as ${Math.min(...inFooters.map(sizeOf)) / 100} pt. It is not enlarged automatically; check that it is still easy to read.`);
     if (ctx.pkg.scale > 1) notes.push(`These slides are ${Number(ctx.pkg.scale.toFixed(1))} times the standard size, so ${min / 100} pt here looks like ${ctx.settings.minimumPointSize} pt on a standard slide.`);
+    ctx.mark(`larger-text:${slide.number}`, slide, [...small, ...inTables, ...unmeasured, ...inFooters].map((r) => r.run));
     if (ctx.report('larger-text', slide.number, {
       count: small.length + inTables.length + unmeasured.length + inFooters.length,
       severity: 'suggestion',
@@ -222,6 +224,7 @@ export function checkLineSpacing(ctx: Context): void {
     const skipped = tight.length - fixable.length;
     const detail = `${plural(tight.length, 'paragraph')} with line spacing below 1.5.` +
       (skipped ? ` ${skipped === 1 ? '1 is' : `${skipped} are`} in a group, a rotated or vertical box, or a box with no known position, so ${skipped === 1 ? 'it is' : 'they are'} not changed automatically; check ${skipped === 1 ? 'it' : 'them'} in PowerPoint.` : '');
+    ctx.mark(`line-spacing:${slide.number}`, slide, tight.map((t) => t.paragraph));
     if (ctx.report('line-spacing', slide.number, { count: tight.length, severity: 'suggestion', canFix: fixable.length > 0, changes: fixable.length, detail })) {
       for (const { paragraph, shape, body } of fixable) {
         // PowerPoint would take the reduction off the new spacing as well.
@@ -245,6 +248,7 @@ export function checkAlignment(ctx: Context): void {
       return algn !== null && JUSTIFIED.includes(algn);
     });
     if (!justified.length) continue;
+    ctx.mark(`left-aligned:${slide.number}`, slide, justified.map((j) => j.paragraph));
     if (ctx.report('left-aligned', slide.number, { count: justified.length, severity: 'suggestion', detail: `${plural(justified.length, 'justified paragraph')}.` })) {
       for (const { paragraph, shape } of justified) {
         // Right-to-left text starts at the right.
@@ -270,6 +274,7 @@ export function checkEmphasis(ctx: Context): void {
       return on(rPr.getAttribute('i')) || (!!underline && underline !== 'none' && !isLink);
     });
     if (!targets.length) continue;
+    ctx.mark(`bold-emphasis:${slide.number}`, slide, targets.map((t) => t.run));
     if (ctx.report('bold-emphasis', slide.number, { count: targets.length, severity: 'suggestion', detail: `${plural(targets.length, 'text run')} in italics or underlined.` })) {
       for (const { run } of targets) {
         const rPr = kid(run, NS.a, 'rPr')!;
@@ -342,6 +347,7 @@ export function checkCapitals(ctx: Context): void {
     const rewrites = capsParagraphs.length > 0;
     const id = `no-capitals:${slide.number}`;
     const detail = `Capitals used for ${sample}.` + (rewrites ? ' Check names and acronyms, which may now be in lower case.' : '');
+    ctx.mark(id, slide, [...capsParagraphs, ...capsStyled].map((c) => c.paragraph));
     if (ctx.report('no-capitals', slide.number, { count, severity: 'suggestion', detail, ...(rewrites ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}) })) {
       for (const { run } of capsStyled) ensureRunProps(run).setAttribute('cap', 'none');
       for (const { paragraph } of capsParagraphs) {
@@ -371,7 +377,7 @@ export function checkCapitals(ctx: Context): void {
 export function checkTableHeaders(ctx: Context): void {
   for (const slide of ctx.slides()) {
     const fixable: Element[] = [];
-    let unclear = 0;
+    const unclear: Element[] = [];
     for (const tbl of desc(slide.doc, NS.a, 'tbl')) {
       const tblPr = kid(tbl, NS.a, 'tblPr');
       const firstRow = tblPr?.getAttribute('firstRow');
@@ -381,13 +387,14 @@ export function checkTableHeaders(ctx: Context): void {
       const cells = kids(rows[0]!, NS.a, 'tc').filter((tc) => tc.getAttribute('hMerge') !== '1' && tc.getAttribute('vMerge') !== '1');
       const filled = cells.length > 0 && cells.every((tc) => desc(tc, NS.a, 't').some((t) => (t.textContent ?? '').trim()));
       if (filled) fixable.push(tbl);
-      else unclear++;
+      else unclear.push(tbl);
     }
-    const total = fixable.length + unclear;
+    const total = fixable.length + unclear.length;
     if (!total) continue;
     const parts: string[] = [];
     if (fixable.length) parts.push(`${plural(fixable.length, 'table')} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
-    if (unclear) parts.push(`${plural(unclear, 'table')} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+    if (unclear.length) parts.push(`${plural(unclear.length, 'table')} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
+    ctx.mark(`table-headers:${slide.number}`, slide, [...fixable, ...unclear]);
     if (ctx.report('table-headers', slide.number, { count: total, severity: 'fail', canFix: fixable.length > 0, changes: fixable.length, detail: parts.join(' ') })) {
       for (const tbl of fixable) {
         let tblPr = kid(tbl, NS.a, 'tblPr');
@@ -463,6 +470,7 @@ export function checkTypedBullets(ctx: Context): void {
     const count = targets.length + numbers.size;
     if (!count) continue;
     const typed = [targets.length && 'bullets', numbers.size && 'numbers'].filter(Boolean).join(' or ');
+    ctx.mark(`headings-lists:${slide.number}`, slide, [...numbers.keys(), ...targets.map((t) => t.paragraph)]);
     if (ctx.report('headings-lists', slide.number, { count, severity: 'fail', detail: `${plural(count, 'list item')} with ${typed} typed as characters, which screen readers do not announce as a list.` })) {
       for (const [paragraph, number] of numbers) {
         removeStart(paragraph, paragraphText(paragraph).match(TYPED_NUMBER)?.[0].length ?? 0);
@@ -675,6 +683,7 @@ export function checkPanelColour(ctx: Context): void {
     const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
     if (!stuck.length) continue;
     const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(', ');
+    ctx.mark(`panel-colour:${slide.number}`, slide, stuck.map((f) => f.run));
     if (!ctx.report('panel-colour', slide.number, {
       count: stuck.length,
       severity: 'fail',
@@ -697,6 +706,7 @@ export function checkTextContrast(ctx: Context): void {
     const unmeasured: Element[] = [];
     fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
     if (unmeasured.length) {
+      ctx.mark(`text-contrast:${slide.number}`, slide, unmeasured);
       ctx.report('text-contrast', slide.number, {
         count: unmeasured.length,
         severity: 'review',
@@ -726,6 +736,7 @@ function fixContrast(ctx: Context, slide: Slide, failures: ContrastFailure[]): v
   const stuck = failures.length - reachable.length;
   // Even where 7:1 is out of reach, text below the AA minimum is brought up to it.
   const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
+  ctx.mark(`text-contrast:${slide.number}`, slide, failures.map((f) => f.run));
   if (ctx.report('text-contrast', slide.number, {
     count: failures.length,
     severity: 'fail',
@@ -888,6 +899,7 @@ export function replaceWording(ctx: Context): void {
     if (!chosen.length) continue;
     const lostLink = chosen.some(({ p, longest }) => runs(p).some((run) => run !== longest && path(run, NS.a, 'rPr', 'hlinkClick')));
     const id = `long-sentences:${slide.number}`;
+    ctx.mark(id, slide, chosen.map(({ p }) => p));
     if (!ctx.report('long-sentences', slide.number, {
       count: chosen.length, severity: 'suggestion', canFix: true, chosen: true, reviewed: !lostLink || !!ctx.options.reviewed?.includes(id),
       detail: `${plural(chosen.length, 'paragraph')} replaced with the plain-English wording you chose.${lostLink ? ' It had a link, which is gone. Add it again if it is needed.' : ''}`,

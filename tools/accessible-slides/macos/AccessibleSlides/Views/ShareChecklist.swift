@@ -1,14 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// "Before you share": what is left for a person to check in the copy. The same
-// list is in Preview and on Export. Automatic's results have a short form with
+// "Before you share", on Export: what is left for a person to check in the copy.
+// Each line opens Preview with those items listed. Automatic's results have a short form with
 // one button (Chris, 27 December 2026: as few choices as possible there).
 
 import SwiftUI
 
 struct ShareChecklist: View {
     @Environment(AppModel.self) private var model
-    /// The list that is open.
-    @State private var open: Line?
     /// What was left when this screen opened, so a line is ticked off when it
     /// is done instead of going away.
     @State private var listed: Set<Line> = []
@@ -19,6 +17,17 @@ struct ShareChecklist: View {
         var id: Self { self }
         /// Those that count.
         static let listed: [Line] = [.missing, .altText, .titles, .others]
+
+        /// The same items in Preview's list.
+        var filter: ReviewFilter {
+            switch self {
+            case .missing: .missing
+            case .altText: .suggested
+            case .titles: .titles
+            case .others: .others
+            case .outside: .outside
+            }
+        }
     }
 
     private func left(_ kind: Line) -> Int {
@@ -42,6 +51,11 @@ struct ShareChecklist: View {
         }
     }
 
+    private func open(_ kind: Line) {
+        model.go(to: .preview)
+        model.show(kind.filter)
+    }
+
     private func noteWhatIsLeft() { listed.formUnion(Line.listed.filter { left($0) > 0 }) }
 
     var body: some View {
@@ -62,7 +76,7 @@ struct ShareChecklist: View {
                             detail: kind == .others && left(kind) > 0 ? slideList(review.others.map { max($0.slide, 1) }) : "",
                             isDone: left(kind) == 0
                         ) {
-                            open = kind
+                            open(kind)
                         }
                         .disabled(model.isBusy)
                         .accessibilityIdentifier("checklist-\(kind)")
@@ -78,7 +92,7 @@ struct ShareChecklist: View {
             }
             ShareNotes(review: review)
             if !review.outside.isEmpty {
-                Button { open = .outside } label: { Text(verbatim: words(.outside)).controlText() }
+                Button { open(.outside) } label: { Text(verbatim: words(.outside)).controlText() }
                     .controlSize(.large)
                     .disabled(model.isBusy)
                     .accessibilityIdentifier("checklist-outside")
@@ -86,19 +100,6 @@ struct ShareChecklist: View {
         }
         .onAppear(perform: noteWhatIsLeft)
         .onChange(of: review.total) { noteWhatIsLeft() }
-        .sheet(item: $open) { kind in
-            switch kind {
-            case .others: OtherChecksSheet(items: review.others)
-            case .outside: OtherChecksSheet(title: String(localized: "Items outside this profile"), items: review.outside)
-            default:
-                ChecksSheet(
-                    images: kind == .missing ? review.missing : kind == .altText ? review.suggested : [],
-                    titleSlides: kind == .titles ? review.titles.map(String.init) : [],
-                    alt: model.altText,
-                    titles: model.titles
-                )
-            }
-        }
     }
 }
 

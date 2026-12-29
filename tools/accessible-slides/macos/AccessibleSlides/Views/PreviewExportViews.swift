@@ -6,32 +6,6 @@ import Quartz
 import QuickLookThumbnailing
 import SwiftUI
 import WebKit
-import IOKit
-
-enum TrackpadDetection {
-    static func matches(_ pairs: [[String: Int]], product: String) -> Bool {
-        // HID Digitizers / Touch Pad. A mouse or touch screen alone is insufficient.
-        pairs.contains { $0["DeviceUsagePage"] == 0x0D && $0["DeviceUsage"] == 0x05 }
-            || product.localizedCaseInsensitiveContains("Magic Trackpad")
-            || product.localizedCaseInsensitiveContains("Apple Internal Keyboard / Trackpad")
-    }
-
-    static func connected() -> Bool {
-        // Read device metadata only. Never open a device or monitor input events.
-        var iterator: io_iterator_t = 0
-        guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching("IOHIDDevice"), &iterator) == KERN_SUCCESS else { return false }
-        defer { IOObjectRelease(iterator) }
-        while case let device = IOIteratorNext(iterator), device != 0 {
-            defer { IOObjectRelease(device) }
-            func property(_ name: String) -> Any? {
-                IORegistryEntryCreateCFProperty(device, name as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue()
-            }
-            if matches(property("DeviceUsagePairs") as? [[String: Int]] ?? [],
-                       product: property("Product") as? String ?? "") { return true }
-        }
-        return false
-    }
-}
 
 // MARK: - Quick Look
 
@@ -55,160 +29,71 @@ struct QuickLookView: NSViewRepresentable {
 
 // MARK: - Step 3: Preview
 
-struct PreviewView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.previewSlidesPinned) private var slidesPinned
-    @State private var hasTrackpad = false
-
-    /// The same total as every other screen, with the slides it is on, as the
-    /// lists show one slide at a time.
-    private var stillToReview: String? {
-        let review = model.review
-        guard review.total > 0 else { return nil }
-        return "\(String(localized: "Still need your review")): \(review.total.formatted()) (\(slideList(review.slides)))"
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space5) {
-            // Usually pinned above the page (see PinnedPreviewSlides).
-            if !slidesPinned { PreviewSlides() }
-            // A quiet hint under the slides, not a coloured banner: it is
-            // a shortcut, and the Previous and Next buttons do the same.
-            if hasTrackpad {
-                Label("Tip: swipe left or right with two fingers on the slides to change slide.", systemImage: "hand.draw")
-                    .ouxFont(.small)
-                    .foregroundStyle(OUX.textMuted)
-            }
-            ConvertedFromPDFNote()
-            // Said here too: an empty After box alone does not say why.
-            if let error = model.errorMessage {
-                Text(LibreOfficeLink.text(error)).ouxFont(.body).foregroundStyle(OUX.danger).readableLinks().textSelection(.enabled)
-            }
-
-            // The lists under the slides keep the usual page width, so
-            // their lines do not run the width of a wide window.
-            VStack(alignment: .leading, spacing: OUX.space5) {
-                GrowthNote()
-                ShareChecklist()
-                ReadingOrderPanel()
-                ReviewPanel()
-                PlainEnglishPanel()
-                ChangesList()
-            }
-            .frame(maxWidth: 1200 - 2 * OUX.space6, alignment: .leading)
-
-            StepActions(nextTitle: String(localized: "Continue to Export"), note: stillToReview, back: { model.back() }, next: { model.go(to: .export) })
-        }
-        .task { if model.beforeSlideURL == nil { await model.showSlide(model.previewSlide, announcing: false) } }
-        .task {
-            // Refresh only while Preview is visible, including Bluetooth changes.
-            while !Task.isCancelled {
-                let connected = await Task.detached(priority: .utility) {
-                    TrackpadDetection.connected()
-                }.value
-                guard !Task.isCancelled else { return }
-                hasTrackpad = connected
-                do { try await Task.sleep(for: .seconds(3)) }
-                catch { return }
-            }
-        }
-    }
-}
-
-extension EnvironmentValues {
-    /// True while Before and After sit above the page instead of in it.
-    @Entry var previewSlidesPinned = false
-}
-
-extension View {
-    /// Keeps Preview's Before and After slides in view while the lists under
-    /// them scroll (Chris, 24 December 2026).
-    func pinnedPreviewSlides() -> some View { modifier(PinnedPreviewSlides()) }
-}
-
-/// The slides sit above the scroll view, not over it, so a focused row is
-/// never hidden behind them (WCAG 2.2 SC 2.4.11).
-private struct PinnedPreviewSlides: ViewModifier {
-    @Environment(AppModel.self) private var model
-    @Environment(\.ouxTextScale) private var textScale
-
-    /// Large text in a short window leaves too little for both, so there the
-    /// slides scroll with the page.
-    private func pins(in room: CGFloat) -> Bool { model.mode == .pro && model.step == .preview && room >= 280 }
-
-    func body(content: Content) -> some View {
-        // Takes the size the window gives and passes none back. The slides
-        // have a fixed height, which otherwise can make the page taller than
-        // the window and push the sidebar and slides out of sight.
-        GeometryReader { geometry in
-            // Left for the slides and the lists once the heading, the slides'
-            // names and the bar of buttons, which grow with the text, have
-            // their share.
-            let room = geometry.size.height - 215 * textScale
-            let isPinned = pins(in: room)
-            VStack(spacing: 0) {
-                if isPinned {
-                    PreviewSlides(maxSlideHeight: min(720, room * 0.55))
-                        .padding(.horizontal, OUX.space6)
-                        .padding(.vertical, OUX.space3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .transition(.opacity)
-                    Divider()
-                }
-                content
-            }
-            .environment(\.previewSlidesPinned, isPinned)
-            .animation(OUXMotion.page, value: isPinned)
-        }
-    }
-}
-
-/// The step's heading, the slide navigator and the two slides. Before and
-/// After always sit side by side (Chris, 2026-12-17: no Before / After / Side
-/// by Side switch in step 3). Automatic shows them once its copy is made.
+/// The heading, the slide navigator and the two slides side by side: in
+/// Automatic once its copy is made, and in Preview in a narrow window.
 struct PreviewSlides: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.layoutDirection) private var layoutDirection
     /// On a very wide window each slide stops at this height, narrowing to
     /// keep the slide's shape.
     var maxSlideHeight: CGFloat = 720
     /// Automatic has no steps, so there the slides have a heading of their own.
     var isStep = true
-    /// Width ÷ height of the deck's slides, read from a Quick Look thumbnail,
-    /// so each preview box is exactly the height of its slide.
-    @State private var slideAspect: CGFloat = 16.0 / 9.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            // One row where it fits, which leaves more height for the lists.
-            ViewThatFits(in: .horizontal) {
+            PreviewHeader(isStep: isStep)
+            HStack(alignment: .cardTop, spacing: OUX.space4) {
+                pane(isAfter: false)
+                pane(isAfter: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .slideSwipes()
+        }
+        // The navigator lines up with the After slide's edge, not the window's.
+        .frame(maxWidth: max(720, 2 * maxSlideHeight * model.slideAspect + OUX.space4), alignment: .leading)
+    }
+
+    private func pane(isAfter: Bool) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            SlideLabel(isAfter: isAfter, isStep: isStep)
+            SlideBox(isAfter: isAfter, isStep: isStep)
+                .frame(maxWidth: maxSlideHeight * model.slideAspect)
+                .alignmentGuide(.cardTop) { $0[.top] }
+            // Under the slide, so Before and After stay level.
+            if isAfter, isStep {
+                OutlineLine()
+            } else if isAfter, model.previewParts > 1 {
+                SplitSlideParts()
+            }
+        }
+    }
+}
+
+/// The heading and the slide navigator, on one row where they fit.
+struct PreviewHeader: View {
+    var isStep = true
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: OUX.space4) {
+                heading
+                Spacer(minLength: 0)
+                // Offered the space first, or its words go when there is room for them.
+                SlideNavigator().layoutPriority(isStep ? 1 : 0)
+            }
+            // In Preview the space under the heading is for the list.
+            if isStep {
                 HStack(spacing: OUX.space4) {
                     heading
                     Spacer(minLength: 0)
-                    SlideNavigator()
-                }
-                VStack(alignment: .leading, spacing: OUX.space3) {
-                    heading
-                    SlideNavigator()
+                    SlideNavigator(iconsOnly: true)
                 }
             }
-            HStack(alignment: .cardTop, spacing: OUX.space4) {
-                pane(title: String(localized: "Before"), subtitle: String(localized: "Original file"), url: model.beforeSlideURL)
-                pane(title: String(localized: "After"), subtitle: isStep ? String(localized: "With your chosen fixes") : String(localized: "Your accessible copy"), url: model.afterSlideURL, isAfter: true)
+            VStack(alignment: .leading, spacing: OUX.space3) {
+                heading
+                SlideNavigator()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            // Two-finger swipe left or right on the trackpad changes slide,
-            // like the Previous and Next buttons.
-            .onHorizontalSwipe(
-                // Right-to-left languages read, and so swipe, the other way.
-                previous: { swipe(layoutDirection == .rightToLeft ? 1 : -1) },
-                next: { swipe(layoutDirection == .rightToLeft ? -1 : 1) }
-            )
         }
-        // The navigator lines up with the After slide's edge, not the window's.
-        .frame(maxWidth: max(720, 2 * maxSlideHeight * slideAspect + OUX.space4), alignment: .leading)
-        .task(id: model.beforeSlideURL) { await measureSlide() }
     }
 
     @ViewBuilder private var heading: some View {
@@ -218,11 +103,74 @@ struct PreviewSlides: View {
             GroupHeading(title: String(localized: "Before and after"))
         }
     }
+}
 
-    private func swipe(_ step: Int) {
-        let slide = model.previewSlide + step
-        guard slide >= 1, slide <= model.slideCount else { return }
-        Task { await model.showSlide(slide) }
+private struct SlideNames {
+    let title: String
+    let subtitle: String
+
+    init(isAfter: Bool, isStep: Bool) {
+        title = isAfter ? String(localized: "After") : String(localized: "Before")
+        subtitle = !isAfter ? String(localized: "Original file") : isStep ? String(localized: "With your chosen fixes") : String(localized: "Your accessible copy")
+    }
+}
+
+struct SlideLabel: View {
+    let isAfter: Bool
+    let isStep: Bool
+
+    var body: some View {
+        let names = SlideNames(isAfter: isAfter, isStep: isStep)
+        WrapRow(spacing: OUX.space2, lineSpacing: 0) {
+            Text(names.title).ouxFont(.bodyLarge, weight: .bold)
+            Text(names.subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
+        }
+    }
+}
+
+/// One slide, in a box of exactly its shape. In Review Each Change, After
+/// also has the outlines for the open item.
+struct SlideBox: View {
+    @Environment(AppModel.self) private var model
+    let isAfter: Bool
+    let isStep: Bool
+
+    private var url: URL? { isAfter ? model.afterSlideURL : model.beforeSlideURL }
+    private var isMarked: Bool { isAfter && isStep }
+
+    var body: some View {
+        let names = SlideNames(isAfter: isAfter, isStep: isStep)
+        // The box's shape comes from an empty, fully flexible view, as Quick
+        // Look ignores an aspect ratio and asks for all the height there is.
+        Color.clear
+            .aspectRatio(model.slideAspect, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .overlay {
+                // Skeleton handoff: a placeholder slide until the first copy of
+                // the slide is ready, then the slide fades in over it. If making
+                // the copy failed, the error shows instead and the box is empty.
+                SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
+                    // One point larger all round and cut off below, as Quick Look
+                    // can leave a dark line at an edge that is not on a whole pixel.
+                    QuickLookView(url: url).padding(-1)
+                } placeholder: {
+                    SlideSkeleton()
+                }
+            }
+            .overlay { if isMarked { SlideMarks() } }
+            .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
+            .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
+            // The slides are what the app is about, so they sit just above
+            // the page like sheets of paper: a soft, short shadow.
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+            // Makes the pane a labelled group. Without this the label is dropped,
+            // because the shape it sits on is not an accessibility element.
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(url == nil
+                ? (model.errorMessage ?? String(localized: "Preparing the preview…"))
+                : String(localized: "\(names.title): \(names.subtitle), slide \(model.previewSlide)"))
+            .accessibilityValue(Text(verbatim: isMarked ? model.outline.spoken : ""))
+            .task(id: isAfter ? nil : model.beforeSlideURL) { if !isAfter { await measureSlide() } }
     }
 
     /// Reads the slide shape from a small Quick Look thumbnail. Keeps the last
@@ -235,7 +183,7 @@ struct PreviewSlides: View {
         // document icon instead of the slide, which gave a tall, mostly
         // empty preview box (Chris, 17 December 2026).
         if let aspect = await Task.detached(priority: .utility, operation: { SlideSize.aspect(ofPresentationAt: url) }).value {
-            slideAspect = aspect
+            model.slideAspect = aspect
             return
         }
         let request = QLThumbnailGenerator.Request(fileAt: url, size: CGSize(width: 400, height: 400), scale: 1, representationTypes: .thumbnail)
@@ -245,53 +193,99 @@ struct PreviewSlides: View {
         let aspect = size.width / size.height
         // Ignore odd shapes, such as a document icon (portrait, about 0.7)
         // or a square generic icon. Slides wider than tall are the norm.
-        if (1.05...3.0).contains(aspect) { slideAspect = aspect }
+        if (1.05...3.0).contains(aspect) { model.slideAspect = aspect }
+    }
+}
+
+/// Outlines what the open item changed, over the After slide.
+private struct SlideMarks: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorSchemeContrast) private var contrast
+    /// The slide and part Quick Look has had time to draw.
+    @State private var drawn: [Int] = []
+
+    var body: some View {
+        let slide = model.shown.map { [$0.slide, $0.part] } ?? []
+        GeometryReader { geometry in
+            let frames = MarkLayout.frames(model.outline.areas, in: geometry.size)
+            ZStack(alignment: .topLeading) {
+                ForEach(Array(frames.enumerated()), id: \.offset) { _, frame in
+                    // Around the whole slide it follows the corners of the box.
+                    let isWhole = frame.width > geometry.size.width - 8 && frame.height > geometry.size.height - 8
+                    let shape = RoundedRectangle(cornerRadius: isWhole ? OUX.radiusMedium - MarkLayout.reach : OUX.radiusSmall)
+                    ZStack {
+                        shape.stroke(.white, lineWidth: contrast == .increased ? 8 : 7)
+                        shape.stroke(OUX.markLine, lineWidth: contrast == .increased ? 4 : 3)
+                    }
+                    .frame(width: frame.width, height: frame.height)
+                    .offset(x: frame.minX, y: frame.minY)
+                }
+            }
+            .animation(OUXMotion.glide, value: frames)
+        }
+        // Places on a slide do not mirror in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
+        .opacity(drawn == slide ? 1 : 0)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .task(id: slide) {
+            // Quick Look takes a moment to draw a new slide, and does not say when it has.
+            try? await Task.sleep(for: .seconds(0.25))
+            if !Task.isCancelled { withAnimation(OUXMotion.handoff) { drawn = slide } }
+        }
+    }
+}
+
+/// Says what is outlined on the After slide, with the parts of a split slide beside it.
+struct OutlineLine: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let outline = model.outline
+        WrapRow(packing: .spread) {
+            HStack(spacing: OUX.space2) {
+                if !outline.areas.isEmpty {
+                    // The outline itself, small, as a key.
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 3).stroke(.white, lineWidth: 5)
+                        RoundedRectangle(cornerRadius: 3).stroke(OUX.markLine, lineWidth: 2)
+                    }
+                    .frame(width: 16, height: 11)
+                    .padding(3)
+                    .accessibilityHidden(true)
+                }
+                Text(verbatim: outline.words)
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text(verbatim: outline.spoken))
+                    .accessibilityIdentifier("outline-line")
+            }
+            if model.previewParts > 1 { SplitSlideParts(isStep: true) }
+        }
+        .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+    }
+}
+
+extension View {
+    /// Two-finger swipe left or right on the trackpad changes slide, like the
+    /// Previous and Next buttons.
+    func slideSwipes() -> some View { modifier(SlideSwipes()) }
+}
+
+private struct SlideSwipes: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    func body(content: Content) -> some View {
+        // Right-to-left languages read, and so swipe, the other way.
+        let forward = layoutDirection == .rightToLeft ? -1 : 1
+        content.onHorizontalSwipe(previous: { swipe(-forward) }, next: { swipe(forward) })
     }
 
-    private func pane(title: String, subtitle: String, url: URL?, isAfter: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: OUX.space2) {
-            WrapRow(spacing: OUX.space2, lineSpacing: 0) {
-                Text(title).ouxFont(.bodyLarge, weight: .bold)
-                Text(subtitle).ouxFont(.small).foregroundStyle(OUX.textMuted)
-            }
-            // Skeleton handoff: a placeholder slide until the first copy of
-            // the slide is ready, then the slide fades in over it. If making
-            // the copy failed, the error shows instead and the box is empty.
-            //
-            // The box's shape comes from an empty, fully flexible view given
-            // the slide's aspect ratio, and the slide is laid over it at
-            // exactly that size. Before (17 December 2026), the ratio was set
-            // on the Quick Look view itself, which ignores it and asks for as
-            // much height as it can get, so the box grew to the 560 pt cap
-            // and the slide floated in the middle of it.
-            Color.clear
-                .aspectRatio(slideAspect, contentMode: .fit)
-                .frame(maxWidth: .infinity)
-                .overlay {
-                    SkeletonHandoff(isLoading: url == nil && model.errorMessage == nil, loadingLabel: String(localized: "Preparing the preview…")) {
-                        QuickLookView(url: url)
-                    } placeholder: {
-                        SlideSkeleton()
-                    }
-                }
-                .frame(maxWidth: maxSlideHeight * slideAspect)
-                .clipShape(RoundedRectangle(cornerRadius: OUX.radiusMedium))
-            .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.edge))
-            // The slides are what the app is about, so they sit just above
-            // the page like sheets of paper: a soft, short shadow.
-            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
-            // Makes the pane a labelled group. Without this the label is dropped,
-            // because the shape it sits on is not an accessibility element.
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(url == nil
-                ? (model.errorMessage ?? String(localized: "Preparing the preview…"))
-                : String(localized: "\(title): \(subtitle), slide \(model.previewSlide)"))
-            .alignmentGuide(.cardTop) { $0[.top] }
-            // Under the slide, so Before and After stay level.
-            if isAfter, model.previewParts > 1 {
-                SplitSlideParts()
-            }
-        }
+    private func swipe(_ step: Int) {
+        let slide = model.previewSlide + step
+        guard slide >= 1, slide <= model.slideCount else { return }
+        Task { await model.showSlide(slide) }
     }
 }
 
@@ -299,8 +293,11 @@ struct PreviewSlides: View {
 /// slides in the copy, so every slide it became can be checked.
 private struct SplitSlideParts: View {
     @Environment(AppModel.self) private var model
+    /// Preview keeps its height for the slides, so there the reason is a tooltip.
+    var isStep = false
 
     var body: some View {
+        let reason = Text("Split into \(model.previewParts) slides so the text stays on the slide")
         VStack(alignment: .leading, spacing: OUX.space2) {
             PillPicker(
                 label: String(localized: "Part"),
@@ -310,10 +307,11 @@ private struct SplitSlideParts: View {
                 ),
                 options: (1...model.previewParts).map { .init(value: $0, title: String(localized: "Part \($0)")) }
             )
-            Text("Split into \(model.previewParts) slides so the text stays on the slide")
-                .ouxFont(.small)
-                .foregroundStyle(OUX.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
+            .help(reason)
+            .accessibilityHint(reason)
+            if !isStep {
+                reason.ouxFont(.small).foregroundStyle(OUX.textMuted).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }
@@ -321,12 +319,13 @@ private struct SplitSlideParts: View {
 /// Previous and next buttons that move the Before and After previews together.
 private struct SlideNavigator: View {
     @Environment(AppModel.self) private var model
+    var iconsOnly = false
 
     var body: some View {
         // Where the words do not fit, the arrows stay and VoiceOver still
         // reads the names.
         ViewThatFits(in: .horizontal) {
-            controls(iconsOnly: false)
+            if !iconsOnly { controls(iconsOnly: false) }
             controls(iconsOnly: true)
         }
         .controlSize(.large)
@@ -355,6 +354,7 @@ private struct SlideNavigator: View {
                 .animation(OUXMotion.handoff, value: model.previewSlide)
                 .frame(minWidth: 110)
                 .accessibilityAddTraits(.updatesFrequently)
+                .help("Tip: swipe left or right with two fingers on the slides to change slide.")
 
             Button {
                 Task { await model.showSlide(model.previewSlide + 1) }
@@ -416,72 +416,6 @@ private struct NavigatorLabelStyle: LabelStyle {
     }
 }
 
-/// The "Checked" control. It is a toggle, so a second click takes the tick
-/// away again, and VoiceOver reads it as on or off.
-private struct CheckedToggle: View {
-    let isChecked: Bool
-    let canCheck: Bool
-    let what: String
-    let set: @MainActor (Bool) -> Void
-
-    var body: some View {
-        Toggle(isOn: Binding(get: { isChecked }, set: set)) {
-            Label(isChecked ? "Checked" : "Mark as Checked", systemImage: isChecked ? "checkmark.circle.fill" : "circle")
-                .controlLabel()
-        }
-        .toggleStyle(.button)
-        .controlSize(.large)
-        .squashOnChange(of: isChecked)
-        .disabled(!isChecked && !canCheck)
-        // Visible label starts the accessible name (SC 2.5.3).
-        .accessibilityLabel("\(isChecked ? String(localized: "Checked") : String(localized: "Mark as Checked")), \(what)")
-        .accessibilityHint(isChecked ? "Click to mark it as not checked." : "")
-        .help(isChecked ? "Click again to mark as not checked" : "Mark as checked")
-    }
-}
-
-/// One group under the slides: what it holds for the slide in the previews,
-/// so each slide is reviewed in turn. Closed until the person opens it, then
-/// open from slide to slide (Chris, 24 December 2026).
-private struct PreviewGroup<Content: View>: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let title: String
-    let count: Int
-    var isEmpty = false
-    @ViewBuilder let content: Content
-    @State private var isExpanded = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space3) {
-            DisclosureHeader(title: title, count: count, isExpanded: isExpanded) {
-                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { isExpanded.toggle() }
-            }
-            // The group keeps its place on a slide with nothing in it, so the
-            // headings do not move about from slide to slide.
-            if isExpanded, isEmpty {
-                Text("Nothing for this slide.").ouxFont(.body).foregroundStyle(OUX.textMuted)
-            } else if isExpanded {
-                content.transition(.opacity)
-            }
-        }
-    }
-}
-
-private extension AppModel {
-    /// Everything in the deck that a person ticks as checked, ticked or not.
-    var imagesToReview: [ImageInfo] { isOn("alt-text") ? analysis?.images.filter(\.needsAltText) ?? [] : [] }
-    var titlesToReview: [String] { isOn("slide-titles") ? Array(titles.keys) : [] }
-    /// Everything else a person is asked about, answered or not. Alt text and
-    /// titles are answered in their own editors.
-    var otherToReview: [Item] {
-        let slides = Set(imagesToReview.map(\.slide))
-        return (preview?.items ?? []).filter { item in
-            askedAbout.contains(item.id) && item.status != .off && item.checkId != "slide-titles"
-                && !(item.checkId == "alt-text" && slides.contains(item.slide))
-        }
-    }
-}
-
 /// Says that the copy is longer than the deck, with a way to each slide whose
 /// text goes on to a new one.
 struct GrowthNote: View {
@@ -502,308 +436,6 @@ struct GrowthNote: View {
                 }
             }
         }
-    }
-}
-
-/// Alt text, titles and other changes that a person must check.
-private struct ReviewPanel: View {
-    @Environment(AppModel.self) private var model
-
-    private var images: [ImageInfo] { model.imagesToReview.filter { $0.slide == model.previewSlide } }
-    private var titleSlides: [String] { model.titlesToReview.filter { $0 == "\(model.previewSlide)" } }
-    /// Changes to the whole deck are listed with slide 1.
-    private var others: [Item] { model.otherToReview.filter { max($0.slide, 1) == model.previewSlide }.sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) } }
-    /// Counts down as things are ticked, so the closed heading says what is left.
-    private var unchecked: Int { model.review.count(onSlide: model.previewSlide) }
-
-    var body: some View {
-        if !model.imagesToReview.isEmpty || !model.titlesToReview.isEmpty || !model.otherToReview.isEmpty {
-            PreviewGroup(title: String(localized: "Needs your review"), count: unchecked, isEmpty: images.isEmpty && titleSlides.isEmpty && others.isEmpty) {
-                if !images.isEmpty || !titleSlides.isEmpty {
-                    Text("Suggestions were made on this device").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                }
-                Card {
-                    // Dividers only between rows, never under the last one,
-                    // so the card's own edge closes the list.
-                    ForEach(images) { image in
-                        AltTextEditor(image: image)
-                        if image.id != images.last?.id || !titleSlides.isEmpty || !others.isEmpty { CardDivider() }
-                    }
-                    // At most one, but ForEach gives each slide its own
-                    // editor, so changing slide does not clear a tick.
-                    ForEach(titleSlides, id: \.self) { slide in
-                        TitleEditor(slide: slide)
-                        if !others.isEmpty { CardDivider() }
-                    }
-                    ForEach(others) { item in
-                        ChangeRow(item: item)
-                        if item.id != others.last?.id { CardDivider() }
-                    }
-                }
-            }
-        }
-    }
-}
-
-private struct AltTextEditor: View {
-    @Environment(AppModel.self) private var model
-    @FocusState private var isTyping: Bool
-    let image: ImageInfo
-
-    private var decision: AltTextDecision { model.altText[image.key] ?? AltTextDecision(text: "", decorative: false, reviewed: false) }
-    private var text: Binding<String> {
-        Binding(get: { decision.text }, set: { new in
-            let key = image.key, old = model.altText[key]
-            // A text field can set the words it already shows.
-            guard new != decision.text else { return }
-            model.type(in: "alt-text:\(key)", name: model.name(of: "alt-text"), putBack: { $0.altText[key] = old }) {
-                // New words have not been checked yet.
-                model.altText[key] = AltTextDecision(text: new, decorative: false, reviewed: false)
-            }
-        })
-    }
-
-    private func answer(_ change: (inout AltTextDecision) -> Void) {
-        // Typing ends first, so ⌘Z is then about this answer.
-        isTyping = false
-        var new = decision
-        change(&new)
-        model.undoable(model.name(of: "alt-text")) { model.altText[image.key] = new }
-    }
-
-    var body: some View {
-        HStack(alignment: .top, spacing: OUX.space4) {
-            Group {
-                if let thumbnail = model.thumbnails[image.key] {
-                    Image(nsImage: thumbnail).resizable().scaledToFit()
-                } else {
-                    Image(systemName: image.kind == "chart" ? "chart.bar" : "photo").font(.largeTitle).foregroundStyle(OUX.textMuted)
-                }
-            }
-            .frame(width: 120, height: 80)
-            .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: OUX.space2) {
-                Text(image.kind == "chart" ? String(localized: "Slide \(image.slide): chart “\(image.name)”") : String(localized: "Slide \(image.slide): image “\(image.name)”")).ouxFont(.body, weight: .semibold)
-                TextField("Alt text for slide \(image.slide), \(image.name)", text: text, axis: .vertical)
-                    .lineLimit(2...4)
-                    .textFieldStyle(.roundedBorder)
-                    .disabled(decision.decorative)
-                    .focused($isTyping)
-                    .onChange(of: isTyping) { if !isTyping { model.finishTyping() } }
-                    .onDisappear { model.finishTyping() }
-                Text("Describe what the image is for, not every detail.").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                Toggle("This image is decorative (screen readers skip it)", isOn: Binding(
-                    get: { decision.decorative },
-                    // A different answer, so the old tick no longer covers it.
-                    set: { on in answer { $0.decorative = on; $0.reviewed = false } }
-                ))
-                    .toggleStyle(.squashCheckbox)
-                HStack {
-                    // The Checked control says the state, so there is no second
-                    // "Needs review" or "Done" badge beside it (say it once).
-                    Spacer()
-                    CheckedToggle(
-                        isChecked: decision.reviewed,
-                        canCheck: decision.decorative || !decision.text.trimmingCharacters(in: .whitespaces).isEmpty,
-                        what: String(localized: "alt text on slide \(image.slide)")
-                    ) { checked in
-                        answer { $0.reviewed = checked }
-                        model.buildPreviewSoon()
-                    }
-                }
-            }
-        }
-        .padding(OUX.space4)
-    }
-}
-
-private struct TitleEditor: View {
-    @Environment(AppModel.self) private var model
-    @FocusState private var isTyping: Bool
-    let slide: String
-
-    private var decision: TitleDecision { model.titles[slide] ?? TitleDecision(text: "", reviewed: false) }
-    private var text: Binding<String> {
-        Binding(get: { decision.text }, set: { new in
-            let slide = slide, old = model.titles[slide]
-            // A text field can set the words it already shows.
-            guard new != decision.text else { return }
-            model.type(in: "slide-titles:\(slide)", name: model.name(of: "slide-titles"), putBack: { $0.titles[slide] = old }) {
-                // New words have not been checked yet.
-                model.titles[slide] = TitleDecision(text: new, reviewed: false)
-            }
-        })
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space2) {
-            Text("Slide \(slide): title").ouxFont(.body, weight: .semibold)
-            TextField("Title for slide \(slide)", text: text)
-                .textFieldStyle(.roundedBorder)
-                .focused($isTyping)
-                .onChange(of: isTyping) { if !isTyping { model.finishTyping() } }
-                .onDisappear { model.finishTyping() }
-            Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
-                .ouxFont(.small).foregroundStyle(OUX.textMuted)
-            HStack {
-                // The Checked control says the state, so there is no second
-                // "Needs review" or "Done" badge beside it (say it once).
-                Spacer()
-                CheckedToggle(
-                    isChecked: decision.reviewed,
-                    canCheck: !decision.text.trimmingCharacters(in: .whitespaces).isEmpty,
-                    what: String(localized: "title on slide \(slide)")
-                ) { checked in
-                    // Typing ends first, so ⌘Z is then about this tick.
-                    isTyping = false
-                    model.undoable(model.name(of: "slide-titles")) { model.titles[slide]?.reviewed = checked }
-                    model.buildPreviewSoon()
-                }
-            }
-        }
-        .padding(OUX.space4)
-    }
-}
-
-/// Plainer versions of long paragraphs from Apple Intelligence on this Mac.
-/// None goes into the copy until the person asks for it.
-private struct PlainEnglishPanel: View {
-    @Environment(AppModel.self) private var model
-
-    private var items: [PlainEnglishSuggestion] { model.plainEnglish.filter { $0.slide == model.previewSlide } }
-
-    var body: some View {
-        if !model.plainEnglish.isEmpty {
-            PreviewGroup(title: String(localized: "Plain-English suggestions"), count: items.count, isEmpty: items.isEmpty) {
-                Text("Made on this Mac by Apple Intelligence. Replace Text puts one into your accessible copy. Your original file does not change.")
-                    .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
-                Card {
-                    ForEach(items) { item in
-                        VStack(alignment: .leading, spacing: OUX.space2) {
-                            WrapRow(packing: .spread) {
-                                Text(String(localized: "Slide \(item.slide)")).ouxFont(.body, weight: .semibold)
-                                Badge(kind: model.isReplaced(item) ? .done : .needsReview)
-                            }
-                            Text(item.original).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
-                            Text(item.suggestion).ouxFont(.body).textSelection(.enabled).readableWidth()
-                            Button {
-                                model.replaceText(item)
-                            } label: {
-                                // One button that changes its name, so focus stays on it.
-                                Text(model.isReplaced(item) ? "Undo" : "Replace Text").controlText()
-                            }
-                            .controlSize(.large)
-                        }
-                        .padding(.horizontal, OUX.space5)
-                        .padding(.vertical, OUX.space4)
-                        if item.id != items.last?.id { CardDivider() }
-                    }
-                }
-            }
-        }
-    }
-}
-
-private struct ChangesList: View {
-    @Environment(AppModel.self) private var model
-
-    /// Changes to the whole deck (slide 0) are listed with slide 1, so they
-    /// are reviewed once. What a person is asked about is in Needs your review.
-    private var items: [Item] {
-        let asked = Set(model.otherToReview.map(\.id))
-        return (model.preview?.items ?? [])
-            .filter { $0.status != .off && !asked.contains($0.id) && max($0.slide, 1) == model.previewSlide }
-            .sorted { ($0.slide, $0.checkId) < ($1.slide, $1.checkId) }
-    }
-
-    var body: some View {
-        PreviewGroup(title: String(localized: "Changes"), count: items.count) {
-            // Skeleton handoff: placeholder rows while the preview is made,
-            // then the real list fades in.
-            SkeletonHandoff(isLoading: model.preview == nil && model.isBusy, loadingLabel: String(localized: "Preparing the preview…")) {
-                if items.isEmpty {
-                    Text("No changes.").ouxFont(.body).foregroundStyle(OUX.textMuted)
-                } else {
-                    Card {
-                        ForEach(items) { item in
-                            ChangeRow(item: item)
-                            if item.id != items.last?.id { CardDivider() }
-                        }
-                    }
-                }
-            } placeholder: {
-                Card {
-                    ForEach(0..<3, id: \.self) { index in
-                        SkeletonRow()
-                        if index < 2 { CardDivider() }
-                    }
-                }
-            }
-        }
-    }
-}
-
-private struct ChangeRow: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.ouxTextScale) private var scale
-    let item: Item
-
-    private var check: CheckDefinition? { model.catalogue?.check(item.checkId) }
-    private var place: String { item.slide == 0 ? String(localized: "Whole presentation") : String(localized: "Slide \(item.slide)") }
-    private var name: String { check?.displayTitle ?? item.checkId }
-    private var isUndone: Bool { item.status == .excluded }
-    private var canUndo: Bool { isUndone || item.status == .fixed || item.status == .needsReview }
-    @FocusState private var keepFocused: Bool
-    @FocusState private var undoFocused: Bool
-
-    /// The visible label first (SC 2.5.3), then which change it is about, as
-    /// separate parts, so no language gets half an English sentence.
-    private func label(_ action: String) -> Text { Text(verbatim: "\(action), \(name), \(place)") }
-
-    private var badge: BadgeKind {
-        switch item.status {
-        case .fixed: .done
-        case .needsReview: .needsReview
-        case .flag: .flagsOnly
-        case .excluded: .off
-        default: .suggestion
-        }
-    }
-
-    var body: some View {
-        TextWithControls(scale: scale) {
-            VStack(alignment: .leading, spacing: OUX.space1) {
-                // Not a localised format: that marks each part off, and the
-                // line then runs left to right in Arabic and Hebrew.
-                Text(verbatim: "\(place) · \(name)").ouxFont(.body, weight: .semibold)
-                Text(item.detail.regionalSpelling).ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
-            }
-            WrapRow {
-                Badge(kind: badge)
-                if item.status == .needsReview && !["alt-text", "slide-titles"].contains(item.checkId) {
-                    Button {
-                        // Keep goes away once pressed, so the keyboard moves
-                        // to Undo beside it instead of back to the top.
-                        if keepFocused { undoFocused = true }
-                        model.confirm(item.id)
-                    } label: {
-                        Text("Keep").controlText()
-                    }
-                    .focused($keepFocused)
-                    .accessibilityLabel(label(String(localized: "Keep")))
-                }
-                if canUndo {
-                    // One button that changes its name, not two that swap, so
-                    // keyboard and VoiceOver focus stay on it (SC 2.4.3).
-                    Button { model.toggleExcluded(item.id) } label: { Text(isUndone ? "Redo" : "Undo").controlText() }
-                        .focused($undoFocused)
-                        .accessibilityLabel(label(isUndone ? String(localized: "Redo") : String(localized: "Undo")))
-                }
-            }
-            .controlSize(.large)
-        }
-        .padding(.horizontal, OUX.space4)
-        .padding(.vertical, OUX.space3)
     }
 }
 
