@@ -240,7 +240,8 @@ A slide is shown at the size of the screen, whatever its own size, so 24 pt on a
 The first time EverySlide opens, it asks five short questions, one at a time: text size, who the slides are for, WCAG 2.2 level, font, and Automatic or Review Each Change. An example slide beside them changes with each answer. Everything has a default, so pressing Continue five times is enough. **Skip Setup** (Escape) is always there and keeps any answer already given.
 
 - The answers are the same settings as in the Settings window and at the top of the window, so any of them can be changed later. The last screen lists them all with **Change…**.
-- The last screen has a switch, **Install Accessible Fonts**, on to start with, that copies the fonts EverySlide includes to your own Fonts folder when you finish. Nothing is copied if you skip, or switch it off.
+- The recommended text size (100%), WCAG level (AA) and font (Atkinson Hyperlegible Next) are flagged.
+- The font question has a switch, **Install Accessible Fonts**, on to start with, that copies the fonts EverySlide includes to your own Fonts folder when you finish. Nothing is copied if you skip, or switch it off.
 - Opening a presentation closes the setup. It is offered again the next time EverySlide opens, until it is finished or skipped.
 - People who used an earlier version are not asked. **EverySlide › Set Up EverySlide…** shows the questions at any time.
 
