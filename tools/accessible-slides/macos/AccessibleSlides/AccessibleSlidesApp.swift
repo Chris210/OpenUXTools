@@ -176,6 +176,13 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Review Each Change", systemImage: "person.crop.circle.badge.checkmark")
                 }
                 .keyboardShortcut("2")
+                Divider()
+                Button { model.openRow(by: 1) } label: { MenuItemLabel("Next Item", systemImage: "chevron.down") }
+                    .keyboardShortcut(.downArrow, modifiers: [.command, .option])
+                    .disabled(!model.isReviewing)
+                Button { model.openRow(by: -1) } label: { MenuItemLabel("Previous Item", systemImage: "chevron.up") }
+                    .keyboardShortcut(.upArrow, modifiers: [.command, .option])
+                    .disabled(!model.isReviewing)
             }
             // Tools menu (Chris, 16 December 2026), between View and Window.
             // Install LibreOffice opens its download page in the browser; it

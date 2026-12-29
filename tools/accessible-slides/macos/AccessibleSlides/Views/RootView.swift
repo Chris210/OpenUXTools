@@ -29,60 +29,61 @@ struct RootView: View {
             Sidebar()
                 .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
         } detail: {
-            ScrollViewReader { proxy in
-                ScrollView {
-                    Color.clear.frame(height: 0).id(Self.top)
-                    VStack(alignment: .leading, spacing: OUX.space5) {
-                    // Conversion progress is part of the page (Chris, 17
-                    // December 2026: not a floating panel). It sits above the
-                    // step's heading, takes its own space and pushes the page
-                    // down while the deck converts, then folds away.
-                    if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
-                        ConversionProgress(title: model.step < .preview ? String(localized: "Checking slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                    } else if model.mode == .pro, model.step != .chooseFixes, let writing = model.writing,
-                              model.step != .preview || model.altTextProgress == nil {
-                        // Said in the same place as the conversion. Choose
-                        // fixes has it above its list, and Preview has alt
-                        // text in the note above its lists.
-                        SuggestionProgress(writing: writing)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                    }
-                    ZStack(alignment: .topLeading) {
-                        Group {
-                            switch model.mode {
-                            case .pro: ProScreens()
-                            case .automatic: AutomaticScreens()
+            // Preview fills the window and scrolls only its list. The other
+            // screens are pages that scroll.
+            ZStack {
+                if model.isReviewing {
+                    PreviewWorkspace().transition(.opacity)
+                } else {
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            Color.clear.frame(height: 0).id(Self.top)
+                            VStack(alignment: .leading, spacing: OUX.space5) {
+                            // Conversion progress is part of the page (Chris, 17
+                            // December 2026: not a floating panel). It sits above the
+                            // step's heading, takes its own space and pushes the page
+                            // down while the deck converts, then folds away.
+                            if model.isBusy, model.mode == .pro, let done = model.conversionProgress {
+                                ConversionProgress(title: model.step < .preview ? String(localized: "Checking slides") : String(localized: "Making your copy"), done: done, detail: model.slideProgress)
+                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                            } else if model.mode == .pro, model.step != .chooseFixes, let writing = model.writing {
+                                // Said in the same place as the conversion. Choose
+                                // fixes has it above its list.
+                                SuggestionProgress(writing: writing)
+                                    .transition(.opacity.combined(with: .move(edge: .top)))
                             }
+                            ZStack(alignment: .topLeading) {
+                                Group {
+                                    switch model.mode {
+                                    case .pro: ProScreens()
+                                    case .automatic: AutomaticScreens()
+                                    }
+                                }
+                                .id(model.mode)
+                                // A mode switch dissolves one screen into the other
+                                // with a brief blur, rather than a cut.
+                                .transition(.blurReplace)
+                            }
+                            .animation(OUXMotion.page, value: model.mode)
+                            }
+                            .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
+                            .animation(OUXMotion.glide, value: model.altTextProgress == nil && model.titleProgress == nil)
+                            .padding(.horizontal, OUX.space6)
+                            .padding(.vertical, OUX.space5)
+                            .frame(maxWidth: 1200, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .id(model.mode)
-                        // A mode switch dissolves one screen into the other
-                        // with a brief blur, rather than a cut.
-                        .transition(.blurReplace)
+                        // Every new step or screen starts at the top, wherever the
+                        // last one was scrolled to.
+                        .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
+                        .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                        .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                     }
-                    .animation(OUXMotion.page, value: model.mode)
-                    }
-                    .animation(OUXMotion.glide, value: model.conversionProgress != nil && model.isBusy)
-                    .animation(OUXMotion.glide, value: model.altTextProgress == nil && model.titleProgress == nil)
-                    .padding(.horizontal, OUX.space6)
-                    .padding(.vertical, OUX.space5)
-                    // Preview uses the whole width of the window, so the two
-                    // slides side by side get as much room as there is. Its
-                    // text keeps the reading measure (readableWidth). Other
-                    // steps stop at 1200 pt.
-                    .frame(maxWidth: model.mode == .pro && model.step == .preview ? .infinity : 1200, alignment: .leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .transition(.opacity)
                 }
-                // Every new step or screen starts at the top, wherever the
-                // last one was scrolled to.
-                .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
-                .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
-                .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
-                // So does every slide in Preview, as the lists are its own.
-                .onChange(of: model.previewSlide) { if model.mode == .pro { proxy.scrollTo(Self.top, anchor: .top) } }
-                .pinnedStepActions()
-                .pinnedPreviewSlides()
             }
+            .animation(OUXMotion.page, value: model.isReviewing)
+            .pinnedStepActions()
             // The toolbar belongs to the detail column, so a flexible space
             // after the sidebar puts the mode switch at the top right. (On
             // the whole split view, the space landed before the sidebar

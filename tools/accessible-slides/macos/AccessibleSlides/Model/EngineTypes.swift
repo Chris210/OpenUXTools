@@ -388,6 +388,16 @@ struct ReadingItem: Codable, Hashable {
     let skipped: Bool
 }
 
+/// Where an item can be seen on a slide of the copy (see engine/src/areas.ts).
+/// Shares of the slide, 0 to 1. `part` is the slide it is on when the slide was split, from 0.
+struct SlideArea: Codable, Hashable {
+    let part: Int
+    let x: Double
+    let y: Double
+    let w: Double
+    let h: Double
+}
+
 struct ApplyCounts: Codable, Hashable {
     let changesApplied: Int
     let altTextConfirmed: Int
@@ -415,11 +425,14 @@ struct ApplyResult: Codable {
     /// For each original slide, how many slides it became. More than 1 when
     /// text that would have run below the slide was moved onto new slides.
     let slideParts: [Int]?
+    /// Where each item, by its id, and each picture, by its key, can be seen.
+    /// Empty when its place is not known. No entry when it cannot be seen.
+    let areas: [String: [SlideArea]]?
 
     private enum CodingKeys: String, CodingKey {
         // The engine sends the file as base64 text, which JSONDecoder reads into Data.
         case fileData = "fileBase64"
-        case items, reportHtml, reportCsv, reading, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts
+        case items, reportHtml, reportCsv, reading, counts, slidesAddedAtStart, commentedSlides, slideMap, slideParts, areas
     }
 }
 
