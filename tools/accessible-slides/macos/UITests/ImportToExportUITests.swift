@@ -227,6 +227,30 @@ struct ImportToExportUITests {
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
     }
 
+    @Test("Shortcuts: the action saves a copy beside the original, with its suggestions as comments")
+    func shortcut() throws {
+        let (fixture, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: fixture)
+        let app = XCUIApplication()
+        app.launchArguments += ["-useAppleIntelligence", "NO", "-setupDone", "YES", "-defaultExportFormat", "pptx", "-ApplePersistenceIgnoreState", "YES"]
+        app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
+        app.launchEnvironment["EVERYSLIDE_UI_TEST_SHORTCUT"] = fixture.path
+        app.launchEnvironment["EVERYSLIDE_UI_TEST_EXPORT_FOLDER"] = saved.path
+        app.launch()
+        defer { app.terminate() }
+
+        let copy = saved.appendingPathComponent("problem-deck-accessible.pptx")
+        let problem = saved.appendingPathComponent("error.txt")
+        let deadline = Date().addingTimeInterval(Self.workTimeout)
+        while !FileManager.default.fileExists(atPath: copy.path), !FileManager.default.fileExists(atPath: problem.path), Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        #expect(!FileManager.default.fileExists(atPath: problem.path), "The action failed: \((try? String(contentsOf: problem, encoding: .utf8)) ?? "")")
+        try checkSavedCopy(in: saved, original: saved.appendingPathComponent("problem-deck.pptx"), originalBytes: originalBytes)
+        // No one checks this copy before it is saved. File names in a ZIP can be read as they are.
+        #expect(try Data(contentsOf: copy).range(of: Data("ppt/comments/".utf8)) != nil, "The suggestions were not left as comments.")
+    }
+
     @Test("Setup: the questions run in order, a choice can be changed, and it closes")
     func setup() {
         let app = XCUIApplication()

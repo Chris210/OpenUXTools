@@ -37,6 +37,17 @@ test('1.5 line spacing is 1.5 where PowerPoint had reduced the spacing', () => {
   assert.equal(item(result, 'line-spacing:2').status, 'fixed');
 });
 
+test('spacing set in points is compared with the size of the text', () => {
+  // Bug: any exact spacing counted as below 1.5, so 36 pt lines of 18 pt text were made tighter.
+  const exact = (pts) => `<a:pPr><a:lnSpc><a:spcPts val="${pts}"/></a:lnSpc></a:pPr>`;
+  const paras = para(run('Wide', { sz: 1800 }), exact(3600)) + para(run('Tight', { sz: 1800 }), exact(2000));
+  const files = () => onSlide(2, box({ id: 60, name: 'Exact', cy: 3000000, paras }));
+  const spacings = (...on) => [...shapeXml(apply(files(), { enabled: only(...on) }, 2).slide, 'Exact').matchAll(/<a:lnSpc><a:(\w+) val="(\d+)"/g)].map(([, kind, val]) => `${kind} ${val}`);
+  assert.deepEqual(spacings('line-spacing'), ['spcPts 3600', 'spcPct 150000']);
+  // At 24 pt, 36 pt lines are too tight as well.
+  assert.deepEqual(spacings('line-spacing', 'larger-text'), ['spcPct 150000', 'spcPct 150000']);
+});
+
 test('text given back its size goes back to exactly how it was drawn', () => {
   // The shrunk size, not the stated one, comes back when larger text does not fit.
   const long = 'Many words that need room on the slide. '.repeat(12);

@@ -203,20 +203,32 @@ export function checkTextSize(ctx: Context): void {
 /** What PowerPoint's shrink on overflow takes off the line spacing of a text box, in thousandths of a percent. */
 const spacingReduction = (body: Element): number => Number(path(body, NS.a, 'bodyPr', 'normAutofit')?.getAttribute('lnSpcReduction') ?? 0);
 
+/**
+ * A paragraph's line spacing as a share of single spacing, which is `em` high.
+ * Spacing set in points is compared with the paragraph's largest text.
+ * PowerPoint's `reduction` applies only to spacing set as a percentage.
+ */
+export function lineSpacingOf(ctx: Context, slide: Slide, shape: ShapeInfo, paragraph: Element, em: number, reduction = 0): number {
+  const [kind, value] = (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+    const lnSpc = kid(pPr, NS.a, 'lnSpc');
+    const set = lnSpc && kids(lnSpc, NS.a)[0];
+    const val = set?.getAttribute('val');
+    return val ? `${set!.localName}:${val}` : null;
+  }) ?? 'spcPct:100000').split(':') as [string, string];
+  if (kind !== 'spcPts') return (Number(value) - reduction) / 100000;
+  const parts = runs(paragraph);
+  const size = Math.max(...(parts.length ? parts : [kid(paragraph, NS.a, 'endParaRPr') ?? paragraph]).map((r) => runStyle(r, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800));
+  return Math.round((Number(value) / (size * em)) * 1000) / 1000;
+}
+
 export function checkLineSpacing(ctx: Context): void {
   for (const slide of ctx.slides()) {
     // Table cells are left alone: wider spacing makes rows taller and can push
     // the table off the slide.
     const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape, body }) => {
       if (!paragraphText(paragraph).trim()) return false;
-      const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-        const lnSpc = kid(pPr, NS.a, 'lnSpc');
-        if (!lnSpc) return null;
-        const pct = kid(lnSpc, NS.a, 'spcPct');
-        return pct ? (pct.getAttribute('val') ?? '100000') : 'points';
-      });
-      if (value === 'points') return true;
-      return Number(value ?? 100000) - spacingReduction(body) < wantedSpacing(lineEm(ctx, slide, shape, paragraph)) * 1000;
+      const em = lineEm(ctx, slide, shape, paragraph);
+      return lineSpacingOf(ctx, slide, shape, paragraph, em, spacingReduction(body)) < wantedSpacing(em) / 100;
     });
     if (!tight.length) continue;
     const safe = canGrowSafely(slide);
@@ -799,11 +811,9 @@ export function measure(ctx: Context, slide: Slide, shape: ShapeInfo, body: Elem
   const sizeOf = (run: Element, paragraph: Element) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
   // PowerPoint's shrink on overflow takes this many percentage points off
   // every paragraph's line spacing, as well as scaling the text.
-  const reduction = spacingReduction(body) / 100000;
-  const spacing = (paragraph: Element) => {
-    const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, 'lnSpc', 'spcPct')?.getAttribute('val') ?? null);
-    return Math.max(0.5, (value ? Number(value) / 100000 : 1) - reduction);
-  };
+  const reduction = spacingReduction(body);
+  const spacing = (paragraph: Element) =>
+    Math.max(0.5, lineSpacingOf(ctx, slide, shape, paragraph, realLines ? lineEm(ctx, slide, shape, paragraph) : 1.2, reduction));
   const gap = (paragraph: Element, which: 'spcBef' | 'spcAft') => paragraphGap(ctx, slide, shape, paragraph, which);
   return estimateText(
     body,

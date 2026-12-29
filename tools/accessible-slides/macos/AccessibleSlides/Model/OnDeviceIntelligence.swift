@@ -153,6 +153,8 @@ enum OnDeviceIntelligence {
     /// A plainer version of a long paragraph, in the same language, or nil.
     static func plainEnglish(_ paragraph: String, language: String?) async -> String? {
         guard isOn, IntelligenceSettings.suggestPlainEnglish, let name = writingLanguage(language) else { return nil }
+        // A longer paragraph would be rewritten without its end.
+        guard paragraph.count <= 1500 else { return nil }
         var reply: String?
         #if canImport(FoundationModels)
         if #available(macOS 26.0, *) {
@@ -164,13 +166,13 @@ enum OnDeviceIntelligence {
                     language of the text, and keep every fact. Do not add anything new. \
                     \(untrustedTextRule)
                     """,
-                prompt: String(paragraph.prefix(1500)),
+                prompt: paragraph,
                 // A rewrite may reasonably vary a little; titles and alt text do not.
                 options: GenerationOptions()
             )?.text
         }
         #endif
-        guard let text = reply.flatMap(AltTextSuggester.tidy), text != paragraph else { return nil }
+        guard let text = reply.map(DocumentReading.plainWording), !text.isEmpty, text != paragraph else { return nil }
         return text
     }
 

@@ -29,9 +29,24 @@ enum UITestSupport {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
+
+    /// Makes a copy as the Shortcuts action does, from a deck put in the folder to save in.
+    @MainActor static func runShortcut() {
+        guard isActive, let path = environment["EVERYSLIDE_UI_TEST_SHORTCUT"], let folder = exportFolder else { return }
+        let deck = folder.appendingPathComponent("problem-deck.pptx")
+        Task {
+            do {
+                try FileManager.default.copyItem(at: URL(fileURLWithPath: path), to: deck)
+                _ = try await AutomaticPipeline.makeAccessible(deck)
+            } catch {
+                try? Data("\(error)".utf8).write(to: folder.appendingPathComponent("error.txt"))
+            }
+        }
+    }
     #else
     static let isActive = false
     static let fileToOpen: URL? = nil
     static let exportFolder: URL? = nil
+    static func runShortcut() {}
     #endif
 }

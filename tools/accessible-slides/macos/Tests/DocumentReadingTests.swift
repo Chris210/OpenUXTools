@@ -145,5 +145,10 @@ for (raw, wanted) in [
     check(DocumentReading.withoutSurroundingQuotes(raw), wanted, "quotation marks in \(raw)")
 }
 
+// MARK: Plain-English versions
+
+let rewrite = String(repeating: "Plants make sugar from light. ", count: 20) + "They give off oxygen."
+check(DocumentReading.plainWording(" “\(rewrite)”\n"), rewrite, "a long plain-English version keeps its end")
+
 print(failures == 0 ? "All \(count) checks passed." : "\(failures) of \(count) checks failed.")
 exit(failures == 0 ? 0 : 1)
