@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords, withoutAltText } from '../src/model.ts';
+import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, joined, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords, withoutAltText } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -97,4 +97,11 @@ test('a new need keeps the audience, or starts with university', () => {
   assert.equal(presetFor('Autism', 'Work').id, 'autism-work');
   assert.equal(presetFor('Autism', '').id, 'autism-university');
   assert.equal(presetFor('Low vision', 'Work').id, 'low-vision');
+});
+
+test('outlines that would overlap become one around all of them', () => {
+  const area = (x: number, y: number, w: number, h: number) => ({ part: 0, x, y, w, h });
+  assert.deepEqual(joined([area(0, 0, 0.25, 0.25), area(0.5, 0.5, 0.25, 0.25)]).length, 2);
+  // The last one touches both of the others.
+  assert.deepEqual(joined([area(0, 0, 0.25, 0.25), area(0.5, 0, 0.25, 0.25), area(0.25, 0, 0.25, 0.5)]), [area(0, 0, 0.75, 0.5)]);
 });
