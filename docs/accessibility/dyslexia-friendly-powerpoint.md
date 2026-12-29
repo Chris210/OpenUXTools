@@ -8,6 +8,7 @@ A dyslexia-friendly deck reduces unnecessary reading effort while preserving the
 
 ## Improve the text
 - Try a sans-serif font with distinct letterforms such as Arial, Verdana or Atkinson Hyperlegible Next. Check actual labels, figures and punctuation at presentation size.
+- Offer OpenDyslexic to people who prefer it, but do not assume it helps everyone. A [review of 15 studies](https://doi.org/10.1007/s11881-026-00389-8) found no reliable improvement in reading from fonts like it (Azzarello et al., 2026).
 - Use a comfortable body text size and generous line spacing. The British Dyslexia Association suggests approximately 1.5 line spacing for written material; adapt that to projected slides.
 - Avoid justified body text and prolonged italic or uppercase passages. Use bold or a clear heading for emphasis.
 - Break long instructions into individually meaningful steps. Keep necessary technical detail in accessible supporting material.
@@ -33,7 +34,7 @@ Consider a plain background, which may be tinted to suit learner preferences. Re
 
 EverySlide offers configurable font, size, line-spacing and alignment options, as well as certain paragraph-to-list changes. It may flag content rather than change it when space or structure is uncertain. Export and review, including any names or acronyms affected by case changes.
 
-To start with these settings, answer “Who is this for?” with Dyslexia. For a new deck, the free [Dyslexia Friendly template](https://everyslide.co.uk/resources/#dyslexia-friendly) already has the type and spacing in place. On a Mac, Tools › Install Accessible Fonts adds Atkinson Hyperlegible Next, so PowerPoint can use it too. Fonts are not saved inside the presentation, so choose Arial or Verdana if you will share it widely.
+To start with these settings, answer “Who is this for?” with Dyslexia. For a new deck, the free [Dyslexia Friendly template](https://everyslide.co.uk/resources/#dyslexia-friendly) already has the type and spacing in place. On a Mac, Tools › Install Accessible Fonts adds Atkinson Hyperlegible Next and OpenDyslexic, so PowerPoint can use them too. Fonts are not saved inside the presentation, so choose Arial or Verdana if you will share it widely.
 
 ![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). It is on, and lists the slides it will change. The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
 
