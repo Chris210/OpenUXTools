@@ -1,49 +1,28 @@
-# Builds the EverySlide Mac app and runs its tests on GitHub's own Macs.
-# Started by hand: the same tests run on a maintainer's Mac when one is awake,
-# and here when it is not and before each release (Chris, 27 December 2026).
-# Nothing is signed or published.
 name: Mac app
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
-# A newer run for the same branch replaces the one in progress.
-concurrency:
-  group: mac-${{ github.ref }}
-  cancel-in-progress: true
-
+  actions: read
 jobs:
   mac:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 15
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-    defaults:
-      run:
-        working-directory: tools/accessible-slides/macos
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
-      - name: Tests that need no window
-        run: sh Tests/run.sh
-      - name: Build the app and its on-screen tests
+      - name: TEMP read the crash report of run 52622486262
         run: |
-          xcodebuild build-for-testing -project EverySlide.xcodeproj -scheme AccessibleSlides \
-            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
-            -quiet
-      - name: On-screen tests, from opening a deck to saving the copy
-        run: |
-          xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
-            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
-            -resultBundlePath "$RUNNER_TEMP/results.xcresult"
-      - name: Keep the results of failed on-screen tests
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: on-screen-test-results
-          path: ${{ runner.temp }}/results.xcresult
-          if-no-files-found: ignore
-          retention-days: 7
+          cd "$RUNNER_TEMP"
+          gh run download 52622486262 -R "$GITHUB_REPOSITORY" -n on-screen-test-results -D r.xcresult
+          ls r.xcresult
+          xcrun xcresulttool export diagnostics --path r.xcresult --output-path d || true
+          xcrun xcresulttool export attachments --path r.xcresult --output-path a > /dev/null || true
+          echo "== ISSUE"; find a -name "*.txt" -exec head -c 6000 {} +
+          echo "== STDOUT"; find d -name "StandardOutputAndStandardError-org*" -exec head -c 6000 {} +
+          echo "== RUNNER LOG"; find d -name "Session-*220051*" -exec sh -c 'tail -60 "$1" | cut -c1-500' _ {} \;
+          A=$(find d -name "*.logarchive" | head -1)
+          echo "== 5376"; log show --archive "$A" --info --debug --timezone UTC --predicate 'eventMessage CONTAINS "5376" OR eventMessage CONTAINS "accessibleslides"' --start "2026-12-29 22:01:23" --end "2026-12-29 22:01:36" --style compact | cut -c1-420 | tail -120
+          echo "== APP"; log show --archive "$A" --info --debug --timezone UTC --predicate 'processIdentifier == 5376' --start "2026-12-29 22:01:23" --end "2026-12-29 22:01:36" --style compact | cut -c1-420 | tail -80
+          echo "== REPORTER"; log show --archive "$A" --info --timezone UTC --predicate 'process IN {"ReportCrash","osanalyticshelper","kernel","launchd"} AND (eventMessage CONTAINS[c] "slide" OR eventMessage CONTAINS "jetsam" OR eventMessage CONTAINS "memorystatus" OR eventMessage CONTAINS "5376")' --start "2026-12-29 22:01:20" --end "2026-12-29 22:01:50" --style compact | cut -c1-500 | tail -60
