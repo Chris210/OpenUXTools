@@ -1,44 +1,49 @@
+# Builds the EverySlide Mac app and runs its tests on GitHub's own Macs.
+# Started by hand: the same tests run on a maintainer's Mac when one is awake,
+# and here when it is not and before each release (Chris, 27 December 2026).
+# Nothing is signed or published.
 name: Mac app
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: read
-  actions: read
+
+# A newer run for the same branch replaces the one in progress.
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   mac:
     runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        working-directory: tools/accessible-slides/macos
     steps:
-      - name: TEMP read the crash report of run 52622486262
+      - uses: actions/checkout@v7
+      - name: Tests that need no window
+        run: sh Tests/run.sh
+      - name: Build the app and its on-screen tests
         run: |
-          cd "$RUNNER_TEMP"
-          gh run download 52622486262 -R "$GITHUB_REPOSITORY" -n on-screen-test-results -D r.xcresult
-          ls r.xcresult
-          xcrun xcresulttool export diagnostics --path r.xcresult --output-path d || true
-          xcrun xcresulttool export attachments --path r.xcresult --output-path a || true
-          find d a -type f | grep -v "\.png$" | head -80
-          python3 - <<'P'
-          import json, os
-          for base in ("d", "a"):
-              for root, _, names in os.walk(base):
-                  for n in names:
-                      f = os.path.join(root, n)
-                      if n.endswith((".ips", ".crash")):
-                          text = open(f, errors="replace").read()
-                          print("REPORT", f)
-                          try:
-                              r = json.loads(text.split("\n", 1)[1])
-                              print("CRASH", r.get("procName"), r.get("captureTime"), r.get("exception"), r.get("termination"), r.get("asi"))
-                              im = [i.get("name") for i in r["usedImages"]]
-                              for t in r["threads"]:
-                                  if t.get("triggered"):
-                                      print("  QUEUE", t.get("queue"), t.get("name"))
-                                      for x in t["frames"][:50]: print("  FRAME", im[x["imageIndex"]], x.get("symbol"), x.get("imageOffset"), x.get("sourceFile"), x.get("sourceLine"))
-                              print("  LAST", r.get("lastExceptionBacktrace", [])[:3])
-                          except Exception as e:
-                              print("RAW", e); print(text[:9000])
-          P
-          grep -rn -i "crash\|fatal error\|terminat" d --include=*.txt --include=*.log | cut -c1-400 | head -40
+          xcodebuild build-for-testing -project EverySlide.xcodeproj -scheme AccessibleSlides \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            -quiet
+      - name: On-screen tests, from opening a deck to saving the copy
+        run: |
+          xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            -resultBundlePath "$RUNNER_TEMP/results.xcresult"
+      - name: Keep the results of failed on-screen tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: on-screen-test-results
+          path: ${{ runner.temp }}/results.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
