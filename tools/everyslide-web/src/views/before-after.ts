@@ -33,7 +33,6 @@ export function beforeAfter(deck: Deck, { slideMap, slideParts, changes }: Answe
   const where = h('p', { class: 'strong' });
   const made = h('p', { class: 'small muted' });
   const pictures = h('div', { class: 'both' });
-  const list = h('div');
   const previous = button('secondary', 'Previous', () => move(-1), 'left');
   const next = button('secondary', 'Next', () => move(1), undefined, 'right');
 
@@ -49,8 +48,8 @@ export function beforeAfter(deck: Deck, { slideMap, slideParts, changes }: Answe
     pictures.replaceChildren(
       h('div', { class: 'stack' }, h('h3', { class: 'h3' }, 'Before'), slidePicture(deck, slide)),
       h('div', { class: 'stack' }, h('h3', { class: 'h3' }, 'After'),
-        ...after));
-    list.replaceChildren(whatChanged(changes[index]!, after));
+        ...after),
+      whatChanged(changes[index]!, after));
   };
   const move = (by: number) => {
     if (index + by < 0 || index + by >= changes.length) return;
@@ -64,6 +63,5 @@ export function beforeAfter(deck: Deck, { slideMap, slideParts, changes }: Answe
     h('h2', { class: 'h2', id: 'both-title' }, 'See your slides before and after'),
     h('div', { class: 'both__bar' }, previous, h('div', {}, where, made), next),
     pictures,
-    list,
     drawnNote(true));
 }
