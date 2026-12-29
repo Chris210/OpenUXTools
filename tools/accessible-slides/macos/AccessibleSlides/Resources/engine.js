@@ -13218,18 +13218,29 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	}
 	/** What PowerPoint's shrink on overflow takes off the line spacing of a text box, in thousandths of a percent. */
 	var spacingReduction = (body) => Number(path(body, NS.a, "bodyPr", "normAutofit")?.getAttribute("lnSpcReduction") ?? 0);
+	/**
+	* A paragraph's line spacing as a share of single spacing, which is `em` high.
+	* Spacing set in points is compared with the paragraph's largest text.
+	* PowerPoint's `reduction` applies only to spacing set as a percentage.
+	*/
+	function lineSpacingOf(ctx, slide, shape, paragraph, em, reduction = 0) {
+		const [kind, value] = (inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
+			const lnSpc = kid(pPr, NS.a, "lnSpc");
+			const set = lnSpc && kids(lnSpc, NS.a)[0];
+			const val = set?.getAttribute("val");
+			return val ? `${set.localName}:${val}` : null;
+		}) ?? "spcPct:100000").split(":");
+		if (kind !== "spcPts") return (Number(value) - reduction) / 1e5;
+		const parts = runs(paragraph);
+		const size = Math.max(...(parts.length ? parts : [kid(paragraph, NS.a, "endParaRPr") ?? paragraph]).map((r) => runStyle(r, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800));
+		return Math.round(Number(value) / (size * em) * 1e3) / 1e3;
+	}
 	function checkLineSpacing(ctx) {
 		for (const slide of ctx.slides()) {
 			const tight = slideParagraphs(slide, (s) => isBody(s) && !isTableShape(s)).filter(({ paragraph, shape, body }) => {
 				if (!paragraphText(paragraph).trim()) return false;
-				const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => {
-					const lnSpc = kid(pPr, NS.a, "lnSpc");
-					if (!lnSpc) return null;
-					const pct = kid(lnSpc, NS.a, "spcPct");
-					return pct ? pct.getAttribute("val") ?? "100000" : "points";
-				});
-				if (value === "points") return true;
-				return Number(value ?? 1e5) - spacingReduction(body) < wantedSpacing(lineEm(ctx, slide, shape, paragraph)) * 1e3;
+				const em = lineEm(ctx, slide, shape, paragraph);
+				return lineSpacingOf(ctx, slide, shape, paragraph, em, spacingReduction(body)) < wantedSpacing(em) / 100;
 			});
 			if (!tight.length) continue;
 			const safe = canGrowSafely(slide);
@@ -13767,11 +13778,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	var lineEm = (ctx, slide, shape, paragraph) => Math.max(0, ...runs(paragraph).map((r) => lineHeight(runFont(r, paragraph, shape, slide, ctx.presentation)))) || 1.2;
 	function measure(ctx, slide, shape, body, width, unlistedWidth, realLines = false) {
 		const sizeOf = (run, paragraph) => (runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800) / 100;
-		const reduction = spacingReduction(body) / 1e5;
-		const spacing = (paragraph) => {
-			const value = inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => path(pPr, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null);
-			return Math.max(.5, (value ? Number(value) / 1e5 : 1) - reduction);
-		};
+		const reduction = spacingReduction(body);
+		const spacing = (paragraph) => Math.max(.5, lineSpacingOf(ctx, slide, shape, paragraph, realLines ? lineEm(ctx, slide, shape, paragraph) : 1.2, reduction));
 		const gap = (paragraph, which) => paragraphGap(ctx, slide, shape, paragraph, which);
 		return estimateText(body, width, sizeOf, spacing, (run, paragraph) => averageGlyphWidth(runFont(run, paragraph, shape, slide, ctx.presentation), unlistedWidth), (paragraph, index) => ({
 			indent: Math.max(0, Number(inheritedParagraph(ctx, slide, shape, paragraph, (pPr) => pPr.getAttribute("marL")) ?? 0)),
@@ -15650,7 +15658,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 						"buBlip"
 					].some((b) => kid(p, NS.a, b)) ? "yes" : null) !== "yes" && longest > fits;
 					if (block && previous?.block) {
-						const spacing = Number(inheritedParagraph(ctx, slide, shape, el, (p) => path(p, NS.a, "lnSpc", "spcPct")?.getAttribute("val") ?? null) ?? 1e5) / 1e5;
+						const spacing = lineSpacingOf(ctx, slide, shape, el, 1.2);
 						if (paragraphGap(ctx, slide, shape, previous.el, "spcAft") + paragraphGap(ctx, slide, shape, el, "spcBef") < .5 * spacing * 1.2 * size * .99) {
 							close++;
 							found.push(el);
@@ -15780,8 +15788,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		checkAlignment,
 		checkTypedBullets,
 		checkTableHeaders,
-		checkLineSpacing,
 		checkTextSize,
+		checkLineSpacing,
 		checkTitles,
 		checkConsistentLayout,
 		checkReadingOrder,

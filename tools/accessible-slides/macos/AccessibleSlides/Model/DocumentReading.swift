@@ -55,6 +55,12 @@ enum DocumentReading {
         return text
     }
 
+    /// A plain-English version as it goes on the slide: never cut short, as it
+    /// takes the place of the whole paragraph.
+    static func plainWording(_ reply: String) -> String {
+        withoutSurroundingQuotes(reply.trimmingCharacters(in: .whitespacesAndNewlines)).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     private static func wordCount(_ text: String) -> Int {
         text.split(whereSeparator: \.isWhitespace).count
     }

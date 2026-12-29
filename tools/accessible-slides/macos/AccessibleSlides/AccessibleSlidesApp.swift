@@ -15,6 +15,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var pending: [URL] = []
     /// Opens the file picker, as File › Open… (⌘O) does.
     var chooseFile: (() -> Void)?
+    /// True while a copy is being saved, which can take minutes.
+    var isExporting: (() -> Bool)?
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard isExporting?() == true else { return .terminateNow }
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = String(localized: "Your copy is not finished. If you quit now, it will not be saved.")
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.addButton(withTitle: String(localized: "Quit Anyway"))
+        return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Menu icons follow Settings › Menus; see MenuIcons.swift.
@@ -92,8 +104,10 @@ struct AccessibleSlidesApp: App {
                 .onAppear {
                     appDelegate.openFile = { url in model.open(url) }
                     appDelegate.chooseFile = { model.chooseFile() }
+                    appDelegate.isExporting = { model.isExporting }
                     // Debug builds only: the deck a UI test asked for.
                     if let url = UITestSupport.fileToOpen { model.open(url) }
+                    UITestSupport.runShortcut()
                 }
         }
         .defaultSize(width: 1200, height: 860)
