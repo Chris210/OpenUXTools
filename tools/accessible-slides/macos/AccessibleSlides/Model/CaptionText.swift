@@ -23,11 +23,11 @@ enum CaptionText {
     static func webVTT(_ words: [SpokenWord]) -> String {
         var captions: [(text: String, start: Double, end: Double)] = []
         for word in words where !word.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            if let last = captions.last, !(last.text.last.map { ".?!。？！".contains($0) } ?? false),
+            if let last = captions.last, !(last.text.last { !$0.isWhitespace }.map { ".?!。？！".contains($0) } ?? false),
                word.start - last.end < 1, word.end - last.start <= 7, lines(last.text + word.text).split(separator: "\n").allSatisfy({ $0.count <= longestLine }) {
                 captions[captions.count - 1] = (last.text + word.text, last.start, word.end)
             } else {
-                captions.append((word.text.trimmingCharacters(in: .whitespacesAndNewlines), word.start, word.end))
+                captions.append((word.text, word.start, word.end))
             }
         }
         return "WEBVTT\n\n" + captions.map { "\(time($0.start)) --> \(time(max($0.end, $0.start + 0.5)))\n\(lines($0.text))\n" }.joined(separator: "\n")
@@ -39,7 +39,9 @@ enum CaptionText {
     }
 
     /// Broken at the space nearest the middle, when it is too long for one line.
-    private static func lines(_ text: String) -> String {
+    private static func lines(_ words: String) -> String {
+        // Trimmed only here: speech recognition puts the space before a word or after it.
+        let text = words.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.count > longestLine else { return text }
         let middle = text.count / 2
         guard let space = text.indices.filter({ text[$0] == " " }).min(by: {
