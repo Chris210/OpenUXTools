@@ -19,6 +19,10 @@ enum BuiltInProfile: String, CaseIterable, Identifiable {
         case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
         }
     }
+
+    /// The settings it brings. The blue is a starting point: another colour
+    /// chosen by hand does not turn the profile into Custom.
+    var limits: Preset.Limits? { self == .neurodivergentOnly ? Preset.Limits(backgroundColour: "adhd") : nil }
 }
 
 /// A profile the person saved by name. Kept in this Mac's user defaults only.

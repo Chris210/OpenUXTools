@@ -432,6 +432,7 @@ final class AppModel {
         switch choice {
         case .builtIn(let builtIn):
             for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
+            limits = builtIn.limits
         case .preset(let id):
             guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return }
             for check in catalogue.checks { values[check.id] = preset.isOn(check, at: catalogue.level) }

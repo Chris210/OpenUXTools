@@ -22,6 +22,10 @@ func values(_ isOn: (CheckDefinition) -> Bool) -> [String: Bool] {
 for profile in BuiltInProfile.allCases {
     check(switches(values(profile.isOn)).choice(saved: []) == .builtIn(profile), "\(profile) is recognised")
 }
+let blue = catalogue.presets.first { $0.id == "adhd-university" }!.settings.backgroundColour
+check(blue != nil && BuiltInProfile.neurodivergentOnly.limits?.backgroundColour == blue, "Neurodivergent only brings the ADHD preset's blue")
+check(BuiltInProfile.neurodivergentOnly.isOn(catalogue.check("background-colour")!), "and makes the change that uses it")
+check(BuiltInProfile.both.limits == nil && BuiltInProfile.accessibleOnly.limits == nil, "the other built-in profiles bring no colour")
 for preset in catalogue.reviewPresets {
     let own = switches(values { preset.isOn($0, at: .aa) }, settings.applying(preset.settings))
     guard case .preset(let id) = own.choice(saved: []), let found = catalogue.presets.first(where: { $0.id == id }) else {
