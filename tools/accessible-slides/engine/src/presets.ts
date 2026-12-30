@@ -89,6 +89,12 @@ export const PRESETS: Preset[] = [
       'text-contrast', 'non-text-contrast', 'text-pictures', 'panel-colour'),
   },
   {
+    // No paper gives a limit for sentences or reading level, so the person's own settings stay.
+    id: 'deaf-hard-of-hearing', need: 'Deaf and hard of hearing', audience: '', first: true, note: '', settings: {},
+    description: 'Removes animation and sound effects. Lists videos and sounds, so you can check their captions and transcripts. Also lists slides with no speaker notes, busy slides, long sentences and slides that may be hard to read. Keeps your font and text size.',
+    ...these('reduce-motion', 'sound-effects', 'busy-slides', 'long-sentences', 'reading-level', 'speaker-notes', 'captions', 'media-alternatives'),
+  },
+  {
     id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
     description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
     ...these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),

@@ -17,7 +17,7 @@ test('the presets, in menu order, each with its own id and words', () => {
   assert.deepEqual(presets.map((p) => p.id), [
     'recommended',
     ...['dyslexia', 'autism', 'adhd'].flatMap((need) => AUDIENCES.map((audience) => `${need}-${audience}`)),
-    'low-vision', 'international-students', 'accessibility']);
+    'low-vision', 'deaf-hard-of-hearing', 'international-students', 'accessibility']);
   for (const p of presets) assert.ok(p.need && p.description, p.id);
   assert.equal(new Set(presets.map((p) => `${p.need} ${p.audience}`)).size, presets.length);
   // Choosing a need has to lead to exactly one preset.
@@ -106,5 +106,6 @@ test('a preset lists only its own changes for a person, and Anyone and Accessibi
   assert.ok(['long-sentences', 'busy-slides', 'reading-level', 'leftover-text'].every((id) => lists('dyslexia-university').includes(id)));
   assert.ok(!['reading-order', 'link-text', 'text-contrast', 'figurative-language'].some((id) => lists('dyslexia-university').includes(id)));
   assert.ok(lists('low-vision').includes('text-contrast'));
+  assert.ok(['captions', 'media-alternatives', 'speaker-notes'].every((id) => lists('deaf-hard-of-hearing').includes(id)));
   for (const id of ['recommended', 'accessibility']) assert.deepEqual([...lists(id)].sort(), levels.AAA.map((c) => c.id).sort());
 });

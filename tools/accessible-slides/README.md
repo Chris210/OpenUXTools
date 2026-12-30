@@ -137,7 +137,7 @@ Automatic makes the changes in the chosen [preset](#presets). The first one, Any
 
 Where the tags come from: dyslexic tags follow the British Dyslexia Association style guide; autistic tags follow the Home Office posters on designing for autistic users (simple colours, plain English, simple sentences, simple and consistent layouts; avoid bright contrasting colours, figures of speech and idioms, and cluttered layouts); the motion and sound tags also rest on the sensory reactivity described in DSM-5; ADHD tags follow the W3C COGA patterns on helping users focus and orient (limit interruptions, avoid too much content, a summary of long content, consistent design). Matching a change to a group is this tool’s judgement from those sources, not a published classification.
 
-The speaker notes check follows the W3C Web Accessibility Initiative (2022), which suggests putting information that goes beyond the slide in a handout or in slides with notes. It has no tag, because we found no source that ties it to one group.
+The speaker notes check follows the W3C Web Accessibility Initiative (2022), which suggests putting information that goes beyond the slide in a handout or in slides with notes. It has no tag, because the one study we found on a single group, deaf and hard of hearing students, had mixed results and tested note takers’ notes and transcripts, not speaker notes (Stinson et al., 2009).
 
 The bullet points, background colour and reward symbol changes follow Otermans et al. (2026), a survey of 204 UK adults with ADHD, autism, or dyslexia, dyscalculia or dyspraxia. Every group preferred instructions as bullet points over a paragraph, and the gold coin was the most preferred reward icon in every group (the difference between groups was not significant). The study measured preferences, not learning, so these tags rest on preference.
 
@@ -181,38 +181,38 @@ A preset is a starting point, not a claim that it suits everyone in that audienc
 
 Every preset makes every accessibility (WCAG) change. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask **Where will they use it?**: Primary school, Secondary school, University or Work. On Automatic's start page this question is left to Settings › Automatic, and University is used until you change it. The place changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
 
-| Change | Anyone | Dyslexia | Autism | ADHD | Low vision | International students | Accessibility only |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Dyslexia-friendly font | Yes | Yes | – | – | Yes | – | – |
-| Larger text | Yes | Yes | – | – | Yes | – | – |
-| Line spacing 1.5 | Yes | Yes | – | – | Yes | – | – |
-| Left-aligned text | Yes | Yes | – | – | Yes | – | – |
-| Bold for emphasis | Yes | Yes | – | – | Yes | – | – |
-| No continuous capitals | Yes | Yes | – | – | Yes | – | – |
-| Background colour | Your choice | Yellow | White | Blue | Your choice | Your choice | – |
-| Soft background | Yes | If Background colour is off | – | – | – | – | – |
-| Plain backgrounds behind text | Yes | Yes | Yes | – | Yes | – | – |
-| Reduce motion | Yes | – | Yes | Yes | – | – | – |
-| Busy slides | – | Yes | Yes | Yes | – | – | – |
-| Slide numbers | – | – | – | Yes | – | – | – |
-| Plain fills instead of patterns | Yes | – | Yes | – | Yes | – | – |
-| Calmer colours | – | – | Yes | – | – | – | – |
-| No sound effects | Yes | – | Yes | Yes | – | – | – |
-| Long sentences | Yes | Yes | Yes | Yes | – | Yes | – |
-| Reading level | Yes | Yes | Yes | Yes | – | Yes | – |
-| Figures of speech | Yes | – | Yes | – | – | Yes | – |
-| Consistent layout | Yes | Yes | Yes | – | – | – | – |
-| Overview slide | – | – | – | Yes | – | – | – |
-| Paragraphs as bullet points | Yes | Yes | Yes | Yes | – | Yes | – |
-| Reward symbols | Yes | Yes | Yes | Yes | – | – | – |
-| Leftover text | Yes | Yes | Yes | Yes | Yes | Yes | – |
-| Speaker notes | Yes | – | – | – | – | – | – |
+| Change | Anyone | Dyslexia | Autism | ADHD | Low vision | Deaf and hard of hearing | International students | Accessibility only |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dyslexia-friendly font | Yes | Yes | – | – | Yes | – | – | – |
+| Larger text | Yes | Yes | – | – | Yes | – | – | – |
+| Line spacing 1.5 | Yes | Yes | – | – | Yes | – | – | – |
+| Left-aligned text | Yes | Yes | – | – | Yes | – | – | – |
+| Bold for emphasis | Yes | Yes | – | – | Yes | – | – | – |
+| No continuous capitals | Yes | Yes | – | – | Yes | – | – | – |
+| Background colour | Your choice | Yellow | White | Blue | Your choice | Your choice | Your choice | – |
+| Soft background | Yes | If Background colour is off | – | – | – | – | – | – |
+| Plain backgrounds behind text | Yes | Yes | Yes | – | Yes | – | – | – |
+| Reduce motion | Yes | – | Yes | Yes | – | Yes | – | – |
+| Busy slides | – | Yes | Yes | Yes | – | Yes | – | – |
+| Slide numbers | – | – | – | Yes | – | – | – | – |
+| Plain fills instead of patterns | Yes | – | Yes | – | Yes | – | – | – |
+| Calmer colours | – | – | Yes | – | – | – | – | – |
+| No sound effects | Yes | – | Yes | Yes | – | Yes | – | – |
+| Long sentences | Yes | Yes | Yes | Yes | – | Yes | Yes | – |
+| Reading level | Yes | Yes | Yes | Yes | – | Yes | Yes | – |
+| Figures of speech | Yes | – | Yes | – | – | – | Yes | – |
+| Consistent layout | Yes | Yes | Yes | – | – | – | – | – |
+| Overview slide | – | – | – | Yes | – | – | – | – |
+| Paragraphs as bullet points | Yes | Yes | Yes | Yes | – | – | Yes | – |
+| Reward symbols | Yes | Yes | Yes | Yes | – | – | – | – |
+| Leftover text | Yes | Yes | Yes | Yes | Yes | Yes | Yes | – |
+| Speaker notes | Yes | – | – | – | – | Yes | – | – |
 
 Both modes, the Make Slides Accessible action and the web version start from the same switches.
 
 | Preset | Long sentences: lists more than | Reading level: lists more than | Smallest body text |
 | --- | --- | --- | --- |
-| Anyone, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
+| Anyone, Deaf and hard of hearing, Accessibility only | Your setting (20 words at first) | Your setting (9 years at first) | Your setting (24 pt at first) |
 | Primary school (Dyslexia, Autism, ADHD) | 10 words | 6 years of schooling | Your setting |
 | Secondary school (Dyslexia, Autism, ADHD) | 15 words | 9 years of schooling | Your setting |
 | University (Dyslexia, Autism, ADHD) | 25 words | 13 years of schooling | Your setting |
@@ -228,6 +228,7 @@ At WCAG level AAA, the reading level limit is always nine years.
 - **25 words** is the GOV.UK limit for a sentence (Vincent, 2014). **10 words** for primary schools, **15** for secondary schools and **20** for work are our choices.
 - **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5, used for secondary schools and for work, where readers' education varies. **6 years** for primary schools is our choice, as primary school in England ends after Year 6. It is an upper limit, so it does not suit the youngest classes. Reading level only checks slides with 30 words or more, so it says nothing about many primary school slides. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
+- **Deaf and hard of hearing** lists videos because captions improve comprehension (Gernsbacher, 2015; Debevc et al., 2015). It removes sound effects because background sound can mask speech, and more so for listeners with hearing loss (Johnson and Healy, 2024; Ricketts et al., 2026). It removes motion and lists busy slides because early deafness can move attention towards the edge of vision (Proksch and Bavelier, 2002; Dye and Hauser, 2014), and because images and animation affected the attention of deaf and hard of hearing children (Zhu et al., 2026). It lists long sentences and hard slides because of studies of sentence reading (Ning et al., 2026; Gallego et al., 2016), simplified text (Kushalnagar et al., 2018) and vocabulary (Tomazin et al., 2025). None of these gives a limit, so your own settings are used. It lists slides without speaker notes because studying notes or a transcript helped school students, though not college students (Stinson et al., 2009). None of the studies tested slides changed by software, so applying them to slides is our judgement. Many deaf people read very well, and needs differ widely.
 - **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 
 **What a preset leaves alone:** your font and WCAG level. Presets without a background colour of their own keep the one you chose, except that Accessibility only does not apply any. Choosing a preset sets every switch. In the Mac app the answer and the switches are remembered and shared by both modes and Shortcuts; Settings › Automatic shows the same switches as Choose fixes.
@@ -365,6 +366,18 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - Littlemore, J., Chen, P.T., Koester, A. and Barnden, J. (2011) ‘Difficulties in metaphor comprehension faced by international students whose first language is not English’, Applied Linguistics, 32(4), pp. 408–429. Available at: [https://doi.org/10.1093/applin/amr009](https://doi.org/10.1093/applin/amr009) (Accessed: 26 December 2026).
 - Azzarello, C., Paek, S., Hodge, C., Jameson, M. and Lewis, J. (2026) ‘Does font improve reading in dyslexic children?: meta-analysis of dyslexia-friendly fonts and dyslexic children’s reading performance’, Annals of Dyslexia, 76(3), pp. 635–657. Available at: [https://doi.org/10.1007/s11881-026-00389-8](https://doi.org/10.1007/s11881-026-00389-8) (Accessed: 29 December 2026).
 - Wery, J.J. and Diliberto, J.A. (2017) ‘The effect of a specialized dyslexia font, OpenDyslexic, on reading rate and accuracy’, Annals of Dyslexia, 67(2), pp. 114–127. Available at: [https://doi.org/10.1007/s11881-016-0127-1](https://doi.org/10.1007/s11881-016-0127-1) (Accessed: 29 December 2026).
+- Debevc, M., Milošević, D. and Kožuh, I. (2015) ‘A comparison of comprehension processes in sign language interpreter videos with or without captions’, PLoS ONE, 10(5), e0127577. Available at: [https://doi.org/10.1371/journal.pone.0127577](https://doi.org/10.1371/journal.pone.0127577) (Accessed: 30 December 2026).
+- Dye, M.W.G. and Hauser, P.C. (2014) ‘Sustained attention, selective attention and cognitive control in deaf and hearing children’, Hearing Research, 309, pp. 94–102. Available at: [https://doi.org/10.1016/j.heares.2013.12.001](https://doi.org/10.1016/j.heares.2013.12.001) (Accessed: 30 December 2026).
+- Gallego, C., Martín-Aragoneses, M.T., López-Higes, R. and Pisón, G. (2016) ‘Semantic and syntactic reading comprehension strategies used by deaf children with early and late cochlear implantation’, Research in Developmental Disabilities, 49–50, pp. 153–170. Available at: [https://doi.org/10.1016/j.ridd.2015.11.020](https://doi.org/10.1016/j.ridd.2015.11.020) (Accessed: 30 December 2026).
+- Gernsbacher, M.A. (2015) ‘Video captions benefit everyone’, Policy Insights from the Behavioral and Brain Sciences, 2(1), pp. 195–202. Available at: [https://doi.org/10.1177/2372732215602130](https://doi.org/10.1177/2372732215602130) (Accessed: 30 December 2026).
+- Johnson, E.M. and Healy, E.W. (2024) ‘The optimal speech-to-background ratio for balancing speech recognition with environmental sound recognition’, Ear and Hearing, 45(6), pp. 1444–1460. Available at: [https://doi.org/10.1097/AUD.0000000000001532](https://doi.org/10.1097/AUD.0000000000001532) (Accessed: 30 December 2026).
+- Kushalnagar, P., Smith, S., Hopper, M., Ryan, C., Rinkevich, M. and Kushalnagar, R. (2018) ‘Making cancer health text on the internet easier to read for deaf people who use American Sign Language’, Journal of Cancer Education, 33(1), pp. 134–140. Available at: [https://doi.org/10.1007/s13187-016-1059-5](https://doi.org/10.1007/s13187-016-1059-5) (Accessed: 30 December 2026).
+- Ning, R., Marsja, E. and Holmer, E. (2026) ‘Poorer sentence reading comprehension with increased reliance on working memory in adults with hearing loss’, Journal of Speech, Language, and Hearing Research, 69(2), pp. 807–824. Available at: [https://doi.org/10.1044/2025_JSLHR-25-00187](https://doi.org/10.1044/2025_JSLHR-25-00187) (Accessed: 30 December 2026).
+- Proksch, J. and Bavelier, D. (2002) ‘Changes in the spatial distribution of visual attention after early deafness’, Journal of Cognitive Neuroscience, 14(5), pp. 687–701. Available at: [https://doi.org/10.1162/08989290260138591](https://doi.org/10.1162/08989290260138591) (Accessed: 30 December 2026).
+- Ricketts, T.A., Krivoshey, R., Santos-Garrido, J., Huang, H. and Picou, E.M. (2026) ‘How speaker configuration of recorded media affects subjective ratings for listeners with and without hearing loss’, Journal of Speech, Language, and Hearing Research, 69(8), pp. 3963–3976. Available at: [https://doi.org/10.1044/2026_JSLHR-25-00127](https://doi.org/10.1044/2026_JSLHR-25-00127) (Accessed: 30 December 2026).
+- Stinson, M.S., Elliot, L.B., Kelly, R.R. and Liu, Y. (2009) ‘Deaf and hard-of-hearing students’ memory of lectures with speech-to-text and interpreting/note taking services’, The Journal of Special Education, 43(1), pp. 52–64. Available at: [https://doi.org/10.1177/0022466907313453](https://doi.org/10.1177/0022466907313453) (Accessed: 30 December 2026).
+- Tomazin, M.O., Radošević, T. and Hrastinski, I. (2025) ‘Linguistic skills and text reading comprehension in prelingually deaf readers: a systematic review’, Journal of Speech, Language, and Hearing Research, 68(3), pp. 1277–1310. Available at: [https://doi.org/10.1044/2024_JSLHR-24-00512](https://doi.org/10.1044/2024_JSLHR-24-00512) (Accessed: 30 December 2026).
+- Zhu, Z., Zhu, C., Zhang, X., Shi, M., Tang, T. and Yao, S. (2026) ‘Quantitative effects of image complexity on learning performance in multimedia instructional interfaces for deaf and hard-of-hearing children’, International Journal of Human–Computer Interaction, advance online publication. Available at: [https://doi.org/10.1080/10447318.2026.2718629](https://doi.org/10.1080/10447318.2026.2718629) (Accessed: 30 December 2026).
 
 ## Sidebar
 
