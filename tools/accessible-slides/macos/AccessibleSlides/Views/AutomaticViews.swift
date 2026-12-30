@@ -10,7 +10,8 @@ struct AutomaticScreens: View {
     /// Which screen is showing, ignoring progress within the working screen,
     /// so only a move to a different screen animates.
     private var screen: Int {
-        switch model.automaticStage {
+        if let batch = model.batch { return batch.stage == .setUp ? 3 : 4 }
+        return switch model.automaticStage {
         case .upload: 0
         case .working: 1
         case .ready: 2
@@ -20,10 +21,14 @@ struct AutomaticScreens: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Group {
-                switch model.automaticStage {
-                case .upload: AutomaticUploadView()
-                case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
-                case .ready: AutomaticReadyView()
+                if let batch = model.batch {
+                    if batch.stage == .setUp { BatchSetupView(batch: batch) } else { BatchCopiesView(batch: batch) }
+                } else {
+                    switch model.automaticStage {
+                    case .upload: AutomaticUploadView()
+                    case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
+                    case .ready: AutomaticReadyView()
+                    }
                 }
             }
             .id(screen)

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Automatic mode with no window: used by the Make Slides Accessible action in
-// Shortcuts, Siri, Spotlight and Finder Quick Actions. It applies every fix,
+// Automatic mode with no one checking each copy: used by the Make Slides
+// Accessible action in Shortcuts, Siri, Spotlight and Finder Quick Actions, and
+// for several presentations or profiles at once (BatchRun). It applies every fix,
 // writes suggested alt text and slide titles marked "needs your review", and
 // saves the accessible copy next to the original in the same format that
 // Automatic mode uses. The original is never changed. Nothing leaves the Mac.
@@ -21,9 +22,35 @@ enum AutomaticPipeline {
         var errorDescription: String? { message }
     }
 
-    /// Makes an accessible copy of the presentation at `url`.
+    /// The changes to make in one copy.
+    struct Changes: Sendable {
+        let enabled: [String: Bool]
+        let settings: EngineSettings
+        /// The checks whose findings a person is asked about.
+        let listed: [String]
+    }
+
+    /// A presentation that has been read, with suggestions that suit every copy of it.
+    struct Prepared {
+        let original: URL
+        let data: Data
+        let options: RunOptions
+    }
+
+    /// Makes an accessible copy of the presentation at `url`, beside it.
     @MainActor
     static func makeAccessible(_ url: URL) async throws -> Output {
+        let changes = try await savedChanges()
+        let prepared = try await prepare(url, with: changes)
+        let format = ExportFormat.starting(for: url)
+        return try await makeCopy(of: prepared, with: changes, format: format,
+                                  at: url.deletingLastPathComponent().appendingPathComponent(CopyNames.suggested(for: url, ending: format.fileExtension)))
+    }
+
+    /// Reads the presentation and writes the suggestions, once for all its copies.
+    /// Checking finds the same things whatever is switched on, so any copy's `changes` will do.
+    @MainActor
+    static func prepare(_ url: URL, with changes: Changes) async throws -> Prepared {
         let name = url.lastPathComponent
 
         // 1. Get a .pptx to work on, converting other formats on this Mac.
@@ -47,34 +74,13 @@ enum AutomaticPipeline {
         if let problem = DeckOpening.problem(with: read) { throw Failure(message: problem.message(for: name)) }
         guard let data = read else { throw Failure(message: DeckOpening.Problem.unreadable.message(for: name)) }
 
-        // 2. The Automatic mode fixes, with the person's own settings.
-        var settings = EngineSettings.defaults
-        if let stored = UserDefaults.standard.data(forKey: "settings"),
-           let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
-            settings = value
-        }
-        var catalogue = try await Engine.shared.catalogue()
-        catalogue.level = settings.wcagLevel
-        // The same profile as in the window.
-        let stored = UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool] ?? [:]
-        if !UserDefaults.standard.bool(forKey: ProfileAnswer.hasColourKey),
-           let limits = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).limitsMissingColour() {
-            settings = settings.applying(limits)
-        }
-        var enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
-        if let old = OldAutomaticChoices.saved(in: catalogue) {
-            enabled = old.enabled
-            settings = (ReviewLimits.load()?.own(settings) ?? settings).applying(old.limits ?? .init())
-        }
-        var options = RunOptions(enabled: enabled, settings: settings, excluded: [], reviewed: [],
-                                 altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
-        // The same items are counted as in the window.
-        options.listed = ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: ProfileAnswer.last)
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.
+        var options = RunOptions(enabled: changes.enabled, settings: changes.settings, excluded: [], reviewed: [],
+                                 altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
         options.suggestAsComments = true
 
-        // 3. Check, then suggest titles and alt text (all unreviewed). Where
+        // 2. Check, then suggest titles and alt text (all unreviewed). Where
         // Natural Language finds slides clearly in one language, check again
         // with those so untagged text can be tagged.
         var analysis = try await Engine.shared.analyse(data, options: options)
@@ -107,11 +113,45 @@ enum AutomaticPipeline {
             }
         }
 
-        // 4. Apply and save next to the original.
-        let format = ExportFormat.starting(for: url)
-        let outputName = CopyNames.suggested(for: url, ending: format.fileExtension)
-        let pptxName = CopyNames.base(outputName) + ".pptx"
-        let result = try await Engine.shared.apply(data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
+        return Prepared(original: url, data: data, options: options)
+    }
+
+    /// The Automatic mode fixes, with the person's own settings and the same profile as in the window.
+    @MainActor
+    private static func savedChanges() async throws -> Changes {
+        var settings = EngineSettings.defaults
+        if let stored = UserDefaults.standard.data(forKey: "settings"),
+           let value = try? JSONDecoder().decode(EngineSettings.self, from: stored) {
+            settings = value
+        }
+        var catalogue = try await Engine.shared.catalogue()
+        catalogue.level = settings.wcagLevel
+        // The same profile as in the window.
+        let stored = UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool] ?? [:]
+        if !UserDefaults.standard.bool(forKey: ProfileAnswer.hasColourKey),
+           let limits = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).limitsMissingColour() {
+            settings = settings.applying(limits)
+        }
+        var enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
+        if let old = OldAutomaticChoices.saved(in: catalogue) {
+            enabled = old.enabled
+            settings = (ReviewLimits.load()?.own(settings) ?? settings).applying(old.limits ?? .init())
+        }
+        // The same items are counted as in the window.
+        let listed = ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: ProfileAnswer.last)
+        return Changes(enabled: enabled, settings: settings, listed: listed)
+    }
+
+    /// Makes one copy and saves it at `place`, or beside it if that name is taken.
+    @MainActor
+    static func makeCopy(of prepared: Prepared, with changes: Changes, format: ExportFormat, at place: URL) async throws -> Output {
+        var options = prepared.options
+        options.enabled = changes.enabled
+        options.settings = changes.settings
+        options.listed = changes.listed
+        let name = prepared.original.lastPathComponent
+        let pptxName = CopyNames.base(place.lastPathComponent) + ".pptx"
+        let result = try await Engine.shared.apply(prepared.data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
         let fixed = result.fileData
         guard !fixed.isEmpty else {
             let detail = String(localized: "The fixed file was empty.")
@@ -119,14 +159,14 @@ enum AutomaticPipeline {
         }
         // Chosen just before the file is written: the same shortcut may be
         // running on another file whose copy has the same name.
-        func destination() -> URL { CopyNames.unused(url.deletingLastPathComponent().appendingPathComponent(outputName)) }
+        func destination() -> URL { CopyNames.unused(place) }
         let saved: URL
         if format.needsKeynote || format.needsLibreOffice {
             saved = try await TemporaryFiles.withExportFolder { work in
                 let converted = try await format.convert(fixed, named: pptxName, in: work)
-                let place = destination()
-                try FileManager.default.moveItem(at: converted, to: place)
-                return place
+                let free = destination()
+                try FileManager.default.moveItem(at: converted, to: free)
+                return free
             }
         } else {
             saved = destination()

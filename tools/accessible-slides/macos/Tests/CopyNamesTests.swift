@@ -12,6 +12,8 @@ let talk = folder.appendingPathComponent("Talk v1.2.ppt")
 
 check(CopyNames.suggested(for: talk) == "Talk v1.2-accessible.pptx", "the copy is named after the original")
 check(CopyNames.suggested(for: talk, ending: "odp") == "Talk v1.2-accessible.odp", "the copy can have another ending")
+check(CopyNames.suggested(for: talk, profile: "Dyslexia · University") == "Talk v1.2-accessible-dyslexia-university.pptx", "a copy for one of several profiles says which")
+check(CopyNames.suggested(for: talk, profile: "Year 9/10") == "Talk v1.2-accessible-year-9-10.pptx", "a saved profile's name is made safe")
 check(CopyNames.base("Talk.PPTX") == "Talk" && CopyNames.base("Talk v1.2") == "Talk v1.2", "only the ending of a format is taken off")
 check(CopyNames.safeBase("Week 3/4: intro.pptx", original: talk) == "Week 3-4- intro", "folder separators are replaced")
 check(CopyNames.safeBase("..hidden.pdf", original: talk) == "hidden", "a name never hides the file")

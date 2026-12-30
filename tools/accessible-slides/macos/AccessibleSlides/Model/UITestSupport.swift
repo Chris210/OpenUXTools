@@ -15,7 +15,7 @@ enum UITestSupport {
     /// True when the app was launched by the UI tests.
     static var isActive: Bool { environment["EVERYSLIDE_UI_TESTING"] == "1" }
 
-    /// The deck to open at launch, as if it had been dropped on the window.
+    /// The deck, or folder of decks, to open at launch, as if it had been dropped on the window.
     static var fileToOpen: URL? {
         guard isActive, let path = environment["EVERYSLIDE_UI_TEST_OPEN"], !path.isEmpty else { return nil }
         return URL(fileURLWithPath: path)

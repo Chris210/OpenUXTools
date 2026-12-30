@@ -126,3 +126,18 @@ var more = chosen
 more[extra.id] = true
 check(Set(switches(more).listed(answer: dyslexia.id)) == dyslexia.lists.union([extra.id]), "and a change switched on by hand")
 check(Set(switches(odd).listed(answer: nil)) == Set(catalogue.checks.map(\.id).filter { odd[$0] == true }), "a person's own profile lists every change that is on")
+
+// What choosing a profile sets.
+let named = SavedProfile(name: "Mine", enabled: ["text-contrast": false], limits: Preset.Limits(minimumPointSize: 30))
+for choice in [ProfileChoice.builtIn(.both), .builtIn(.accessibleOnly), .builtIn(.neurodivergentOnly)] + catalogue.reviewPresets.map({ .preset($0.id) }) {
+    let set = choice.values(in: catalogue, saved: [], custom: nil)!
+    let now = switches(set.enabled, set.limits.map { settings.applying($0) } ?? settings).choice(saved: [])
+    guard case .preset(let id) = choice, case .preset(let found) = now else { check(now == choice, "\(choice) sets its own switches"); continue }
+    // Two presets can only be told apart by what they do.
+    let a = catalogue.presets.first { $0.id == id }!, b = catalogue.presets.first { $0.id == found }!
+    check(a.settings == b.settings && a.on == b.on, "\(id) sets its own switches")
+}
+let mine = ProfileChoice.saved(named.id).values(in: catalogue, saved: [named], custom: nil)
+check(mine?.enabled["text-contrast"] == false && mine?.enabled.count == catalogue.checks.count && mine?.limits == named.limits, "a saved profile sets every switch and its limits")
+check(ProfileChoice.saved(UUID()).values(in: catalogue, saved: [named], custom: named) == nil, "a removed profile sets nothing")
+check(ProfileChoice.custom.values(in: catalogue, saved: [], custom: nil) == nil && ProfileChoice.custom.values(in: catalogue, saved: [], custom: named) != nil, "Custom needs something to bring back")

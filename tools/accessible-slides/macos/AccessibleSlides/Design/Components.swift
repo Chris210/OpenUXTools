@@ -499,7 +499,7 @@ struct DropZone: View {
     /// Review Each Change puts the icon beside the heading when they fit.
     var compact = false
     let onChoose: () -> Void
-    let onDrop: (URL) -> Void
+    let onDrop: ([URL]) -> Void
     @State private var isTargeted = false
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
@@ -559,7 +559,8 @@ struct DropZone: View {
         }
     }
 
-    private var formats: some View {
+    /// Which files work, and the apps some of them need.
+    static var formats: some View {
         Text(LibreOfficeLink.text(String(localized: "PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")))
             .ouxFont(.small)
             .foregroundStyle(OUX.textMuted)
@@ -567,7 +568,7 @@ struct DropZone: View {
     }
 
     var body: some View {
-        let heading = Text("Drop a presentation here").ouxFont(.heading)
+        let heading = Text("Drop presentations or a folder here").ouxFont(.heading)
         Group {
             if compact {
                 VStack(spacing: OUX.space3) {
@@ -582,7 +583,7 @@ struct DropZone: View {
                         }
                     }
                     chooseButton
-                    formats
+                    Self.formats
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: OUX.measure)
                     if error != nil { errorBox }
@@ -596,7 +597,7 @@ struct DropZone: View {
                     chooseButton
                     // Which files work goes last, under the action, so the box reads
                     // heading, action, details.
-                    formats
+                    Self.formats
                         // A short window would otherwise cut the last link.
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, OUX.space2)
@@ -614,8 +615,8 @@ struct DropZone: View {
         )
         // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in
-            guard let url = urls.first else { return false }
-            onDrop(url)
+            guard !urls.isEmpty else { return false }
+            onDrop(urls)
             return true
         } isTargeted: { isTargeted = $0 }
     }

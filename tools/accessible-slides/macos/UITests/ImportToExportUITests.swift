@@ -247,6 +247,30 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(try Data(contentsOf: copy).range(of: Data("ppt/comments/".utf8)) != nil, "The suggestions were not left as comments.")
     }
 
+    /// A folder: every presentation in it is copied for every profile.
+    func testFolderForEveryProfile() throws {
+        let (deck, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: deck)
+        let app = launch(mode: "automatic", deck: deck.deletingLastPathComponent(), saveIn: saved)
+        defer { app.terminate() }
+
+        let all = app.buttons["select-all-profiles"].firstMatch
+        XCTAssert(all.waitForExistence(timeout: Self.workTimeout), "The screen that sets up copies did not appear.")
+        all.click()
+        pressNext(in: app, expecting: ["Make Copies"], "The folder was not searched.")
+        pressNext(in: app, expecting: ["Done"], "The copies were not finished.")
+
+        let folder = saved.appendingPathComponent("EverySlide copies")
+        let profiles = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        // Nine come with EverySlide. A Mac that has been used can have Custom and saved ones too.
+        XCTAssert(profiles.count >= 9, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
+        for profile in profiles {
+            let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
+            XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
+        }
+        XCTAssert(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
+    }
+
     /// Setup: the questions run in order, a choice can be changed, and it closes.
     func testSetup() {
         let app = XCUIApplication()

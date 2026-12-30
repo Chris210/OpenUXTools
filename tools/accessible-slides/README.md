@@ -252,6 +252,16 @@ The first time EverySlide opens, it asks four short questions, one at a time: fo
 
 The code is `Model/Setup.swift` (who is asked, and the order) and `Views/SetupView.swift`.
 
+## Many presentations or several profiles
+
+Drop a folder or several files on the window (or press ⌘O to choose them), and EverySlide lists what it can convert, by file type. To make copies for more than one profile, choose **Several Profiles…** under "Who is this for?" in Automatic. Only the profile you already use is ticked at the start; Select All ticks the rest. Nothing is copied until you choose Make Copies.
+
+- Copies go in a new folder named `EverySlide copies`, with a folder for each profile. The originals are never changed.
+- Each presentation is read once and copied once for each profile. One file that fails does not stop the others, and Try Again repeats only what failed.
+- Nobody checks these copies before they are saved, so suggested alt text and slide titles are left as comments on their slides.
+- PDFs, files with macros and earlier copies are left out. No accessibility report is saved with these copies.
+- This is in the Mac app only. The web version still takes one presentation at a time.
+
 ## Shortcuts, Siri, Spotlight and Finder
 
 The **Make Slides Accessible** action applies the changes in your [profile](#presets) to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Because no one checks the copy before it is saved, suggested alt text and slide titles are never written into the file: each is left as a comment on its slide, for you to check and add yourself. A PDF copy has no slide comments, so there the action only says how many items are left to review. Label-only image guesses are left out.
@@ -430,7 +440,7 @@ When the app opens, the sidebar is shown in Review Each Change. In Automatic it 
 ## Tests
 
 - **Rules** (`macos/Tests`): the parts of the Mac app that use Foundation only, such as file opening, copy names, fix profiles, alt text rules and the one-slide previews. `EngineTypesTests` also compares the app's Swift copy of the engine's data (`Model/EngineTypes.swift`) with what `engine.js` really sends, so the two cannot drift apart unnoticed. Run `sh Tests/run.sh` from `macos`, on a Mac or on Linux (with Node.js).
-- **UI tests** (`macos/UITests`, Xcode 27.3 or later): XCTest with XCUIAutomation. They open `UITests/Fixtures/problem-deck.pptx` (a copy of the engine's test deck) and go all the way to a saved copy, once in Review Each Change (import, choose fixes, preview, export, with the report) and once in Automatic. They check that the copy is a real .pptx file, that it differs from the original, and that the original is unchanged. Run them in Xcode with Product › Test (⌘U), or from `macos`:
+- **UI tests** (`macos/UITests`, Xcode 27.3 or later): XCTest with XCUIAutomation. They open `UITests/Fixtures/problem-deck.pptx` (a copy of the engine's test deck) and go all the way to a saved copy, once in Review Each Change (import, choose fixes, preview, export, with the report) and once in Automatic. Another drops a folder and makes a copy for every profile. They check that the copy is a real .pptx file, that it differs from the original, and that the original is unchanged. Run them in Xcode with Product › Test (⌘U), or from `macos`:
   `xcodebuild test -project EverySlide.xcodeproj -scheme AccessibleSlides -destination 'platform=macOS' -only-testing:EverySlideUITests`
   macOS asks once for permission for Xcode to control the computer (Accessibility). Debug builds read the test deck and the save folder from environment variables (`UITestSupport.swift`), because a UI test cannot use the folder picker; Release builds contain none of this.
 
