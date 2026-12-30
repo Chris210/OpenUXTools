@@ -624,14 +624,14 @@ private struct DeckPicture: View {
         ZStack(alignment: .bottom) {
             if several {
                 // The back of the folder. The slides sit to one side, so its tab shows.
-                VStack(alignment: .leading, spacing: -6) {
-                    RoundedRectangle(cornerRadius: 4).frame(width: 32, height: 14)
+                VStack(alignment: .leading, spacing: -14) {
+                    RoundedRectangle(cornerRadius: 4).frame(width: 32, height: 22)
                     RoundedRectangle(cornerRadius: 6).frame(width: 92, height: 48)
                 }
                 .foregroundStyle(OUX.accentFill)
                 ForEach([1.0, 0], id: \.self) { behind in
                     slide.scaleEffect(0.62, anchor: .bottom)
-                        .offset(x: 9 + behind * 7, y: -26 - behind * 7 - lift * (1 + behind) / 2)
+                        .offset(x: 9 + behind * 7, y: -25 - behind * 6 - lift / 2)
                 }
                 RoundedRectangle(cornerRadius: 6).fill(OUX.accentFill)
                     .overlay(RoundedRectangle(cornerRadius: 6).fill(.white.opacity(0.22)))
