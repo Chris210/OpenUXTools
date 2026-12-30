@@ -16,6 +16,7 @@ answers.undone = ["text-contrast:1"]
 answers.kept = ["no-capitals:4", "busy-slides:2:flag"]
 answers.altText["a"] = AltTextDecision(text: "A chart", decorative: false, reviewed: true)
 answers.titles["2"] = TitleDecision(text: "Results", reviewed: true)
+answers.captions["b"] = CaptionDecision(text: "00:01.000 --> 00:02.000\nHello", lang: "en-GB", reviewed: true)
 answers.readingOrder["1"] = ["x", "y"]
 answers.newWording["1"] = ["Long words": "Short words"]
 
@@ -23,6 +24,10 @@ check(store.load("deck") == nil, "a deck never opened before has no answers")
 store.save(answers, for: "deck")
 check(store.load("deck")?.isSame(as: answers) == true, "every answer comes back")
 check(store.load("another") == nil, "another deck does not get them")
+
+// As saved before captions could be added.
+let old = Data(#"{"undone":[],"kept":["no-capitals:4"],"altText":{},"titles":{},"readingOrder":{},"newWording":{}}"#.utf8)
+check((try? JSONDecoder().decode(DeckAnswers.self, from: old))?.kept == ["no-capitals:4"], "answers kept by an earlier version still come back")
 
 // The switches and settings are remembered for every deck, not for this one.
 answers.enabled = ["no-capitals": false]

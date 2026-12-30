@@ -19,6 +19,15 @@ export interface TitleDecision {
   reviewed: boolean;
 }
 
+export interface CaptionDecision {
+  /** WebVTT or SRT. */
+  text: string;
+  /** The language spoken, as a code such as en-GB. '' uses the slide's. */
+  lang: string;
+  /** False when the captions were written automatically and nobody has checked them. */
+  reviewed: boolean;
+}
+
 export interface RunOptions {
   /** Checks that are switched on. Missing ids use the catalogue default. */
   enabled?: Partial<Record<CheckId, boolean>>;
@@ -29,6 +38,8 @@ export interface RunOptions {
   reviewed?: string[];
   /** Alt text by image key (s{slide}:{shape id}). */
   altText?: Record<string, AltTextDecision>;
+  /** Captions for embedded videos, by image key. */
+  captions?: Record<string, CaptionDecision>;
   /** Titles by slide number. */
   titles?: Record<string, TitleDecision>;
   /** Date and time for comments left on slides, as YYYY-MM-DDThh:mm:ss.sss. */
@@ -71,6 +82,7 @@ export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
   excluded: true,
   reviewed: true,
   altText: true,
+  captions: true,
   titles: true,
   commentDate: true,
   languageHints: true,
@@ -147,6 +159,9 @@ export class Context {
   readonly imageKeys = new Map<Element, string>();
   /** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
   readonly readingKeys = new Map<Element, string>();
+
+  /** Runs nobody can see (see checks-hidden.ts). Later checks never bring them into view: they may be answers or notes. */
+  readonly hiddenText = new Set<Element>();
 
   /** What each item, or picture by its key, was found on: the shapes, or 'slide' for the whole slide. */
   readonly marks = new Map<string, { slide: Slide; marks: Set<Element | 'slide'> }>();

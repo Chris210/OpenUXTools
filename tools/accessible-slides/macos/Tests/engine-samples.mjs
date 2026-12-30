@@ -23,6 +23,7 @@ const save = (name, answer) => {
 save('catalogue', bridge.catalogue());
 save('analysis', bridge.analyse(deck, '{}'));
 save('result', bridge.apply(deck, '{}', names));
+save('captions', bridge.captions('WEBVTT\n\nno time'));
 writeFileSync(`${folder}/options.json`, JSON.stringify(Object.keys(RUN_OPTIONS)));
 writeFileSync(`${folder}/error.json`, bridge.analyse('bm90IGEgZGVjaw==', '{}'));
 

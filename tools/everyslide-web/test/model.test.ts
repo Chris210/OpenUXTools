@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { CHECKS, changedSwitches, checksIn, choosePreset, clear, helpForName, isMac, joined, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, slideWords, withoutAltText } from '../src/model.ts';
+import { checksIn, checksOf, choicesFor, choosePreset, editCount, clear, helpForName, isMac, joined, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, set, setting, slideWords, tickOf, videosToCaption, withoutAltText } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -24,12 +24,12 @@ test('a row says which slides are fixed and which need a person', () => {
 });
 
 test('the check that needs a Mac is not offered, and is sent as off so the report lists it', () => {
-  assert.ok(!CHECKS.some((c) => c.id === 'text-pictures'));
+  assert.ok(!checksOf(deck([])).some((c) => c.id === 'text-pictures'));
   assert.equal(runOptions(deck([])).enabled!['text-pictures'], false);
 });
 
 test('what is left to check uses the slide numbers of the copy', () => {
-  const left = leftToCheck([item('long-sentences', 5, { status: 'flag' }), item('text-contrast', 2, { status: 'fixed' })], [2, 3, 4, 5, 7]);
+  const left = leftToCheck([item('long-sentences', 5, { status: 'flag', left: 1 }), item('busy-slides', 5, { status: 'flag' }), item('text-contrast', 2, { status: 'fixed' })], [2, 3, 4, 5, 7]);
   assert.deepEqual(left, [{ title: 'Long sentences', where: 'Slide 7', detail: 'Detail.' }]);
 });
 
@@ -69,18 +69,15 @@ test('an iPad is not taken for a Mac', () => {
 test('the first preset leaves every switch as it starts, and sends no limits', () => {
   const start = deck([]);
   assert.equal(start.preset.id, 'recommended');
-  for (const check of CHECKS) assert.equal(start.enabled[check.id], check.defaultOn, check.id);
+  for (const check of checksOf(start)) assert.equal(start.enabled[check.id], check.defaultOn, check.id);
   assert.deepEqual(runOptions(start).settings, {});
 });
 
 test('every check is listed once: with what it found, or as finding nothing', () => {
   const some = deck([item('text-contrast', 1)]);
   assert.deepEqual(rows(some, 'wcag').map((r) => r.check.id), ['text-contrast']);
-  assert.equal(clear(some, 'wcag').length + 1, checksIn('wcag').length);
-  // Anyone brings no background colour, so that switch is not listed.
-  assert.equal(clear(some, 'neurodivergent').length + 1, checksIn('neurodivergent').length);
-  choosePreset(some, presetFor('ADHD', 'Work'));
-  assert.equal(clear(some, 'neurodivergent').length, checksIn('neurodivergent').length);
+  assert.equal(clear(some, 'wcag').length + 1, checksIn(some, 'wcag').length);
+  assert.equal(clear(some, 'neurodivergent').length, checksIn(some, 'neurodivergent').length);
 });
 
 test('choosing a preset sets every switch and its limits, and counts later changes', () => {
@@ -93,9 +90,9 @@ test('choosing a preset sets every switch and its limits, and counts later chang
   assert.equal(runOptions(chosen).settings!.longSentenceWords, 25);
   assert.equal(runOptions(chosen).settings!.backgroundColour, 'dyslexia');
   assert.equal(chosen.enabled['background-colour'], true);
-  assert.equal(changedSwitches(chosen), 0);
+  assert.equal(editCount(chosen), 0);
   chosen.enabled['larger-text'] = false;
-  assert.equal(changedSwitches(chosen), 1);
+  assert.equal(editCount(chosen), 1);
 });
 
 test('a new need keeps the audience, or starts with university', () => {
@@ -109,4 +106,49 @@ test('outlines that would overlap become one around all of them', () => {
   assert.deepEqual(joined([area(0, 0, 0.25, 0.25), area(0.5, 0.5, 0.25, 0.25)]).length, 2);
   // The last one touches both of the others.
   assert.deepEqual(joined([area(0, 0, 0.25, 0.25), area(0.5, 0, 0.25, 0.25), area(0.25, 0, 0.25, 0.5)]), [area(0, 0, 0.75, 0.5)]);
+});
+
+test('a choice beside a fix is sent to the engine, counted, and put back by the preset', () => {
+  const some = deck([]);
+  const size = choicesFor(checksOf(some).find((c) => c.id === 'larger-text')!)[0]!;
+  assert.deepEqual([size.options[0]!.value, size.options.at(-1)!.value], [18, 40]);
+  set(some, 'minimumPointSize', 30);
+  assert.equal(runOptions(some).settings!.minimumPointSize, 30);
+  assert.equal(editCount(some), 1);
+  choosePreset(some, some.preset);
+  assert.equal(setting(some, 'minimumPointSize'), 24);
+  assert.equal(editCount(some), 0);
+});
+
+test('every choice offers what the presets and the defaults set', () => {
+  for (const preset of PRESETS) {
+    const some = deck([]);
+    choosePreset(some, preset);
+    for (const check of checksOf(some)) for (const { setting: name, options } of choicesFor(check)) assert.ok(options.some((o) => o.value === setting(some, name)), `${preset.id}: ${name}`);
+  }
+});
+
+test('another WCAG level has its own checks and keeps the switches that were changed', () => {
+  const some = deck([]);
+  some.enabled['link-text'] = false;
+  set(some, 'wcagLevel', 'AAA');
+  assert.ok(checksOf(some).length > 0 && checksOf(some).every((c) => some.enabled[c.id] !== undefined));
+  assert.equal(some.enabled['link-text'], false);
+  choosePreset(some, presetFor('ADHD', 'Work'));
+  assert.equal(runOptions(some).settings!.wcagLevel, 'AAA', 'a new preset keeps the level');
+  assert.deepEqual(choicesFor(checksOf(some).find((c) => c.id === 'reading-level')!), []);
+});
+
+test('a description worked out from a chart is a draft until it is checked', () => {
+  const images = [{ key: 'a', slide: 1, needsAltText: true, suggestion: 'Bar chart.' }, { key: 'b', slide: 1, needsAltText: true, videoPath: 'ppt/media/media1.mp4' }] as AnalysisResult['images'];
+  const some = newDeck(1, 'Week 3.pptx', new Blob(), { slideCount: 1, items: [], images } as unknown as AnalysisResult);
+  assert.deepEqual(runOptions(some).altText, { a: { text: 'Bar chart.', decorative: false, reviewed: false } });
+  assert.deepEqual(videosToCaption(some).map((v) => v.key), ['b']);
+  some.enabled.captions = false;
+  assert.deepEqual(videosToCaption(some), []);
+});
+
+test('a change taken back needs its own tick', () => {
+  assert.equal(tickOf({ id: 'reading-order:2', status: 'needs-review' }), 'reading-order:2');
+  assert.equal(tickOf({ id: 'reading-order:2', status: 'flag' }), 'reading-order:2:flag');
 });

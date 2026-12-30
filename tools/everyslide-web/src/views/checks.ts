@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Step 3: the parts only a person can do. Image descriptions, slide titles
-// and the reading order.
+// Step 3: the parts only a person can do. Image descriptions, captions, slide
+// titles and the reading order.
 
 import { announce } from '@openuxtools/common';
 import type { ImageInfo } from '@openuxtools/accessible-slides/engine/index.ts';
+import { readCaptions, writeCaptions } from '@openuxtools/accessible-slides/engine/captions.ts';
 import type { ReadingItem } from '@openuxtools/accessible-slides/engine/reading.ts';
 import { app, changed, go, onMac, preview, step } from '../app.ts';
 import type { Screen, View } from '../app.ts';
@@ -11,10 +12,10 @@ import { button, h, icon, notice } from '../dom.ts';
 import { ask } from '../engine.ts';
 import { heading, macApp } from '../frame.ts';
 import { drawnNote, slidePicture } from '../slide.ts';
-import { imagesToDescribe, numberWord, placeWord, titleReason, titlesToCheck } from '../model.ts';
+import { imagesToDescribe, numberWord, placeWord, titleReason, titlesToCheck, videosToCaption } from '../model.ts';
 import type { Deck } from '../model.ts';
 
-const NAMES: Partial<Record<Screen, string>> = { images: 'Go to Images', titles: 'Go to Titles', order: 'Go to Reading Order', download: 'Go to Download' };
+const NAMES: Partial<Record<Screen, string>> = { images: 'Go to Images', captions: 'Go to Captions', titles: 'Go to Titles', order: 'Go to Reading Order', download: 'Go to Download' };
 const onward = (from: Screen) => {
   const next = step(from, 1);
   return button('primary', NAMES[next]!, () => go(next), undefined, 'arrow');
@@ -23,10 +24,10 @@ const back = (from: Screen) => button('quiet', 'Back', () => go(step(from, -1)))
 
 // --- Images -----------------------------------------------------------------------
 
-const TYPES: Record<string, string> = { svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
+const TYPES: Record<string, string> = { svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/mp4', webm: 'video/webm' };
 let pictures = { deck: 0, urls: new Map<string, Promise<string | null>>() };
 
-/** The address of a picture from the deck. Each is read once. */
+/** The address of a picture or video from the deck. Each is read once. */
 function pictureUrl(deck: Deck, path: string): Promise<string | null> {
   if (pictures.deck !== deck.id) {
     for (const url of pictures.urls.values()) void url.then((u) => u && URL.revokeObjectURL(u));
@@ -41,9 +42,9 @@ function pictureUrl(deck: Deck, path: string): Promise<string | null> {
   return url;
 }
 
-const KINDS = { picture: 'picture', chart: 'chart', diagram: 'diagram', video: 'video' };
+const KINDS = { picture: 'picture', chart: 'chart', diagram: 'diagram', video: 'video', equation: 'equation' };
 
-/** The picture itself. `missing` runs when the browser cannot draw it (charts, diagrams, WMF and EMF drawings). */
+/** The picture itself. `missing` runs when the browser cannot draw it (charts, equations, diagrams, WMF and EMF drawings). */
 function picture(deck: Deck, image: ImageInfo, large: boolean, missing = () => {}): HTMLElement {
   const holder = h('span', { class: large ? 'picture' : 'thumb' });
   const none = () => {
@@ -69,7 +70,7 @@ function imageOnSlide(deck: Deck, image: ImageInfo): HTMLElement {
     picture(deck, image, true, () => {
       both.classList.add('describe__see--slide');
       const name = `“${image.chartTitle || image.name}”`;
-      // Without a media file it is a chart or diagram, which the slide shows. A file type the browser cannot draw is blank on the slide too.
+      // Without a media file it is a chart, equation or diagram, which the slide shows. A file type the browser cannot draw is blank on the slide too.
       alone.replaceChildren(h('p', {}, image.mediaPath
         ? `Your browser can’t draw ${name}, so it may be missing from this slide. Open the presentation beside this page to see it.`
         : `This page can’t show this ${KINDS[image.kind]} by itself. Look for ${name} on the slide.`));
@@ -82,7 +83,7 @@ export function imagesView(): View {
   const deck = app.deck!;
   const images = imagesToDescribe(deck);
   app.image = Math.min(app.image, images.length - 1);
-  const isDone = (image: ImageInfo) => !!deck.altText[image.key];
+  const isDone = (image: ImageInfo) => !!deck.altText[image.key]?.reviewed;
   const label = (image: ImageInfo) => {
     const same = images.filter((i) => i.slide === image.slide);
     return same.length > 1 ? `Slide ${image.slide}, image ${same.indexOf(image) + 1}` : `Slide ${image.slide}`;
@@ -100,7 +101,7 @@ export function imagesView(): View {
     images.forEach((image, index) => {
       const done = isDone(image);
       const open = index === app.image;
-      states[index]!.replaceChildren(...(done ? [icon('check'), 'Done'] : [open ? 'Open now' : 'To do']));
+      states[index]!.replaceChildren(...(done ? [icon('check'), 'Done'] : [open ? 'Open now' : deck.altText[image.key] ? 'Draft to check' : 'To do']));
       states[index]!.className = `small image__state ${done ? 'success' : open ? 'accent' : 'muted'}`;
       items[index]!.setAttribute('aria-current', String(open));
     });
@@ -129,8 +130,13 @@ export function imagesView(): View {
       const text = words.value.trim();
       if (decorative.checked || text) deck.altText[image.key] = { text, decorative: decorative.checked, reviewed: true };
       else delete deck.altText[image.key];
+      show();
+    };
+    const show = () => {
+      const now = deck.altText[image.key];
       field.hidden = decorative.checked;
-      const message = decorative.checked ? 'Marked as decorative' : text ? 'Description added' : '';
+      draft.hidden = !now || now.reviewed;
+      const message = !now?.reviewed ? '' : now.decorative ? 'Marked as decorative' : 'Description added';
       if (added.textContent !== message) added.replaceChildren(...(message ? [icon('check'), message] : []));
       update();
     };
@@ -143,6 +149,9 @@ export function imagesView(): View {
       h('label', { for: 'description', class: 'strong' }, 'Description'),
       words,
       h('p', { id: 'description-help', class: 'small muted' }, `One or two sentences are enough. Leave out “image of”.${image.altText ? ` The presentation says “${image.altText}” now.` : ''}`));
+    const draft = h('div', { class: 'stack' },
+      notice('check', `EverySlide drafted this from the ${KINDS[image.kind]}’s own ${image.kind === 'chart' ? 'data' : 'content'}.`, 'Compare it with the slide. Edit it, or use it as it is.'),
+      button('secondary', 'Use This Description', () => { edit(); words.focus(); }));
     const title = h('h2', { class: 'h3 describe__title', tabindex: -1 }, `${label(image)}`, h('span', { class: 'small muted' }, `Image ${index + 1} of ${images.length}`));
     detail.replaceChildren(
       title,
@@ -150,8 +159,8 @@ export function imagesView(): View {
       h('div', {},
         h('div', { class: 'tick' }, decorative, h('label', { for: 'decorative', class: 'strong' }, 'This image is decorative')),
         h('p', { id: 'decorative-help', class: 'small muted' }, 'Screen readers will skip it. Use this for backgrounds and patterns.')),
-      field, added);
-    save();
+      field, draft, added);
+    show();
     if (focus) {
       reveal();
       title.focus({ preventScroll: true });
@@ -172,7 +181,7 @@ export function imagesView(): View {
     content: [
       heading('Step 3 of 4 · Images', 'Describe your images', 'A description tells people who can’t see the image what it shows.'),
       h('div', { class: 'images' },
-        h('div', { class: 'images__side' }, h('div', { class: 'images__fit' }, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'EverySlide for Mac'), ' can draft these for you to check.'))),
+        h('div', { class: 'images__side' }, h('div', { class: 'images__fit' }, list, onMac && h('p', { class: 'small muted images__hint' }, h('a', { href: macApp('images'), target: '_blank', rel: 'noopener noreferrer' }, 'EverySlide for Mac'), ' can draft descriptions of pictures too.'))),
         detail),
       drawnNote(),
     ],
@@ -180,6 +189,123 @@ export function imagesView(): View {
       button('quiet', 'Back', () => (app.image > 0 ? select(app.image - 1) : go(step('images', -1)))),
       progress, next,
     ],
+  };
+}
+
+// --- Captions ---------------------------------------------------------------------
+
+/** The words in a caption file. Older ones are not in UTF-8. */
+const textOf = (bytes: ArrayBuffer) => {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder('windows-1252').decode(bytes);
+  }
+};
+
+export function captionsView(): View {
+  const deck = app.deck!;
+  const videos = videosToCaption(deck);
+  const progress = h('p', { class: 'small muted actions__note' });
+  const countDone = () => { progress.textContent = `${videos.filter((v) => deck.captions[v.key]?.reviewed).length} of ${videos.length} videos checked`; };
+  countDone();
+
+  const cards = videos.map((video, index) => {
+    const id = `captions-${index}`;
+    const name = videos.filter((v) => v.slide === video.slide).length > 1 ? `Slide ${video.slide}, “${video.name}”` : `Slide ${video.slide}`;
+    let player: HTMLVideoElement | null = null;
+    const problem = h('p', { id: `${id}-problem`, class: 'small danger strong', role: 'status' });
+    const words = h('textarea', { id, rows: 8, spellcheck: true, placeholder: '00:00:01.000 --> 00:00:04.000\nWrite what is said here', 'aria-describedby': `${id}-help ${id}-problem`, oninput: () => {
+      keep();
+      clearTimeout(pause);
+      pause = setTimeout(show, 400); // so a line is not called wrong while its time is being typed
+    } });
+    let pause: ReturnType<typeof setTimeout> | undefined;
+    words.value = deck.captions[video.key]?.text ?? '';
+    const tick = h('input', { type: 'checkbox', class: 'checkbox', id: `${id}-tick`, onchange: () => {
+      deck.captions[video.key]!.reviewed = tick.checked;
+      changed();
+      countDone();
+    } });
+    /** New words have not been checked yet, so the tick goes. */
+    const keep = () => {
+      if (words.value.trim()) deck.captions[video.key] = { text: words.value, lang: '', reviewed: false };
+      else delete deck.captions[video.key];
+      tick.checked = false;
+      changed();
+      countDone();
+    };
+    const show = () => {
+      const { cues, problem: line } = readCaptions(words.value);
+      problem.textContent = line ? `Line ${line} has no time that can be used. Write each time like this: 00:00:01.000 --> 00:00:04.000` : '';
+      words.toggleAttribute('aria-invalid', !!line);
+      tick.disabled = !!line || !cues.length;
+      tick.checked = !!deck.captions[video.key]?.reviewed;
+      // The captions play with the video, so they can be checked against it.
+      const track = player?.textTracks[0];
+      if (!track) return;
+      for (const cue of [...track.cues ?? []]) track.removeCue(cue);
+      for (const { start, end, text } of cues) track.addCue(new VTTCue(start, end, text));
+    };
+    const see = h('div', { class: 'stack' }, slidePicture(deck, video.slide));
+    const failed = () => {
+      player = null;
+      see.replaceChildren(slidePicture(deck, video.slide), h('p', { class: 'small muted' }, 'Your browser can’t play this type of video. Play it in your presentation beside this page.'));
+    };
+    const play = button('secondary', 'Play Video', async () => {
+      play.setAttribute('aria-disabled', 'true');
+      const url = await pictureUrl(deck, video.videoPath!);
+      if (!url) return failed();
+      player = h('video', { class: 'captions__video', controls: true, src: url, 'aria-label': `Video on ${name.toLowerCase()}`, onerror: failed });
+      player.addTextTrack('captions', 'Captions').mode = 'showing';
+      see.replaceChildren(player);
+      show();
+      player.focus();
+      void player.play().catch(() => {}); // it can be started with its own button
+    });
+    see.append(play);
+    const file = h('input', { type: 'file', accept: '.vtt,.srt', hidden: true, onchange: async () => {
+      const chosen = file.files?.[0];
+      file.value = '';
+      if (!chosen) return;
+      words.value = textOf(await chosen.arrayBuffer());
+      keep();
+      show();
+      if (!problem.textContent) announce(`Captions added from ${chosen.name}.`);
+    } });
+    const add = () => {
+      const cues = readCaptions(words.value).cues;
+      player?.pause();
+      const start = player ? player.currentTime : cues.at(-1)?.end ?? 0;
+      const line = writeCaptions([{ start, end: start + 3, text: '' }]).replace(/^WEBVTT\s*/, '').trimEnd();
+      words.value = `${words.value.trimEnd() || 'WEBVTT'}\n\n${line}\n`;
+      keep();
+      show();
+      words.focus();
+      words.setSelectionRange(words.value.length, words.value.length);
+      words.scrollTop = words.scrollHeight;
+    };
+    show();
+    return h('li', { class: 'card title' }, see, h('div', { class: 'title__form' },
+      h('h2', { class: 'h3' }, h('label', { for: id }, `Captions for ${name[0]!.toLowerCase()}${name.slice(1)}`)),
+      h('p', { id: `${id}-help`, class: 'small muted' }, 'Write what is said, who says it, and sounds that matter. Put a time above each caption.'),
+      h('div', { class: 'row' },
+        button('secondary', 'Add a Caption Here', add),
+        button('secondary', 'Choose Caption File', () => file.click()), file),
+      words, problem,
+      h('div', { class: 'tick' }, tick, h('label', { for: tick.id, class: 'strong' }, 'I have checked these against the video'))));
+  });
+
+  return {
+    title: 'Caption your videos',
+    step: 3,
+    content: [
+      heading('Step 3 of 4 · Captions', `Caption ${videos.length === 1 ? 'your video' : `${numberWord(videos.length)} videos`}`,
+        'Captions let people follow a video without hearing it. They go into your copy with the video, and can be switched on in PowerPoint.'),
+      h('ul', { class: 'stack' }, ...cards),
+      notice('info', 'This page can’t write captions from speech.', 'EverySlide for Mac can, and the video stays on your Mac. You can also add a .vtt or .srt file made in another app.'),
+    ],
+    actions: [back('captions'), progress, onward('captions')],
   };
 }
 

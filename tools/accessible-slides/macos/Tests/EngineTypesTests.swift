@@ -58,6 +58,7 @@ check(catalogue.settings == EngineSettings.defaults, "the default settings are t
 
 let analysis = try compare(AnalysisResult.self, with: "analysis")
 check(!analysis.items.isEmpty && !analysis.images.isEmpty && !analysis.titles.isEmpty, "the test deck has items, images and titles to compare")
+check(try compare(CaptionCheck.self, with: "captions").problem == 4, "a caption line with no time is found")
 let result = try compare(ApplyResult.self, with: "result")
 check(!result.fileData.isEmpty && result.counts.changesApplied > 0, "the test deck was changed")
 
@@ -65,7 +66,8 @@ check(!result.fileData.isEmpty && result.counts.changesApplied > 0, "the test de
 let options = RunOptions(enabled: ["a": true], settings: .defaults, excluded: ["a"], reviewed: ["a"],
                          altText: ["a": AltTextDecision(text: "a", decorative: false, reviewed: false)],
                          titles: ["1": TitleDecision(text: "a", reviewed: false)], commentDate: RunOptions.commentDate(Date(timeIntervalSince1970: 0)),
-                         languageHints: ["1": "en"], pictureText: ["a": "a"], suggestAsComments: true, readingOrder: ["1": ["a"]], listed: ["a"], newWording: ["1": ["a": "b"]])
+                         languageHints: ["1": "en"], pictureText: ["a": "a"], suggestAsComments: true, readingOrder: ["1": ["a"]], listed: ["a"], newWording: ["1": ["a": "b"]],
+                         captions: ["a": CaptionDecision(text: "a", lang: "en", reviewed: false)])
 let sent = try JSONSerialization.jsonObject(with: JSONEncoder().encode(options)) as! [String: Any]
 let accepted = try JSONDecoder().decode([String].self, from: sample("options"))
 check(Set(sent.keys) == Set(accepted), "the options the app sends are the ones the engine reads: \(Set(sent.keys).symmetricDifference(accepted).sorted())")

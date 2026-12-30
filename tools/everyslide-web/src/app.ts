@@ -5,12 +5,12 @@ import { announce } from '@openuxtools/common';
 import { ask, EngineError, stop } from './engine.ts';
 import type { Answer } from './engine.ts';
 import { confirmChoice } from './dom.ts';
-import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck } from './model.ts';
+import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck, videosToCaption } from './model.ts';
 import type { Deck, FileHelp } from './model.ts';
 import { forgetSlides } from './slide.ts';
 import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
 
-export type Screen = 'start' | 'help' | 'checking' | 'fixes' | 'images' | 'titles' | 'order' | 'download' | 'done' | 'compare';
+export type Screen = 'start' | 'help' | 'checking' | 'fixes' | 'images' | 'captions' | 'titles' | 'order' | 'download' | 'done' | 'compare';
 
 export interface View {
   /** For the browser tab. */
@@ -114,6 +114,7 @@ export function path(): Screen[] {
   return [
     'fixes',
     ...(imagesToDescribe(deck).length ? ['images' as const] : []),
+    ...(videosToCaption(deck).length ? ['captions' as const] : []),
     ...(titlesToCheck(deck).length ? ['titles' as const] : []),
     'order', 'download',
   ];

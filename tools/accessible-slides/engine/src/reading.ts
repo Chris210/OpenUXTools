@@ -4,6 +4,7 @@
 // file: PowerPoint, Keynote and VoiceOver settings can word it differently.
 
 import type { Context } from './context.ts';
+import { equations } from './describe.ts';
 import { isDecorative } from './edit.ts';
 import { drawnBox } from './geometry.ts';
 import { paragraphText, shapeInfo, spTree } from './pptx.ts';
@@ -99,7 +100,10 @@ function read(wrapper: Element): Omit<ReadingItem, 'key'> | null {
     text = [about, ...desc(el, NS.a, 'tr').map((row) => kids(row, NS.a, 'tc').map((cell) => lines(kid(cell, NS.a, 'txBody')).replaceAll('\n', ' ')).filter(Boolean).join(', '))].filter(Boolean).join('\n');
   } else if (el.localName === 'sp') {
     const words = lines(path(el, NS.p, 'txBody'));
-    if (words) text = words;
+    if (equations(el).length) {
+      text = [words, about].filter(Boolean).join('\n');
+      missing = !about;
+    } else if (words) text = words;
     else if (about) kind = 'shape';
   } else {
     missing = !about && kind !== 'shape';

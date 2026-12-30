@@ -76,7 +76,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 | Reading order | 1.3.2 | Title first, then content, then date, footer and slide number last. Content that already reads sensibly, down each column or across each row, is left alone. Otherwise it goes top to bottom and across each row or, where side-by-side text could be read either way, only top to bottom within each column; if that is not enough, the slide is listed for you to check. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets and numbers typed as characters into real list formatting |
 | Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
-| Captions for video | 1.2.2 | Lists videos for you to check |
+| Captions for video | 1.2.2 | Lists videos with no caption track, and adds the captions you write, choose or check (see [Video captions](#video-captions)) |
 | Slide titles | 2.4.2 | Adds missing titles, replaces ones left over from the template and makes duplicates unique, for you to check |
 | Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
 | Timing | 2.2.2 | Removes automatic advance, looping shows and endless animation |
@@ -102,7 +102,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
-### Neurodivergent-friendly changes (24)
+### Neurodivergent-friendly changes (25)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
@@ -131,6 +131,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Slide numbers (off by default) | Adds “Slide 3 of 24” to every slide | ADHD |
 | Focus and orientation | Reward symbols | Finds stars, trophies, medals, gift boxes and pictures named or described as rewards, badges or stickers, and adds a comment suggesting gold coins. Nothing is changed | Autistic, dyslexic, ADHD |
 | Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
+| Focus and orientation | Hidden text | Removes text nobody can see but a screen reader still reads (see [Hidden text](#hidden-text)), and invisible characters between letters | |
 | Focus and orientation | Speaker notes | Lists slides with no speaker notes, once for the whole deck. Good practice, not a WCAG criterion. The first slide, other title slides and slides EverySlide added are skipped, and notes are never written for you | |
 
 Automatic makes the changes in the chosen [preset](#presets). The first one, Anyone, leaves out calmer colours, the overview slide, busy slides and, below AAA, slide numbers. Calmer colours changes how the presentation looks, and the overview slide and slide numbers add something to it, so they wait for a choice. Nothing rewrites your words: long sentences and figures of speech are listed for you, and images are never added.
@@ -260,6 +261,28 @@ Files you open are added to **File › Open Recent** and the app's Dock menu, li
 **Your answers are kept as you make them:** alt text, titles, ticks, undone changes, reading order and replaced text. If the app quits, or you open another file, open the same presentation again to carry on, even if you have moved or renamed it. Done on the saved sheet and **Start Again** delete them; otherwise they are deleted 90 days after your last change. They stay in `~/Library/Application Support/EverySlide/Answers` on this Mac, without the file's name (`SavedAnswers.swift`).
 
 Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
+
+## Hidden text
+
+EverySlide removes text that nobody can see but that a screen reader, a search or a copy and paste still finds: forgotten drafts, answers and speaker prompts.
+
+- **What counts as hidden:** text wholly off the slide, hidden in the Selection Pane, behind an object that covers at least 98% of it, at least 95% see-through, 2 pt or smaller, or no more than 1.05:1 against its background. These limits are this tool's choice; no published figure says when text stops being visible.
+- **What is kept:** titles, text an animation shows or uncovers, and characters that Thai, Chinese, Arabic and other scripts need. Text over a picture, or behind anything but a plain rectangle or a photo, is kept too, because it may be visible.
+- **Undo:** each removal is listed for you to check, and can be undone.
+- **It is never made visible by accident.** The contrast and text size fixes leave hidden text alone. WCAG 1.4.3 has no contrast requirement for text that is not visible to anyone. If you undo a removal and also change the background colour, white text on a white slide can show faintly on the new colour.
+- **Where nobody can check**, as in the Shortcuts action, hidden text is listed and stays.
+
+## Charts and equations
+
+EverySlide drafts alt text for real PowerPoint charts from the numbers saved with them: the kind of chart, its title, and its highest and lowest values or its start and end. It reads equations out in words. The same draft appears on the Mac and the web, and stays marked for review, because only a person knows the point of a chart. A chart pasted as a picture has no numbers to read, so the Mac app uses Vision for those.
+
+## Video captions
+
+In Review Each Change, Preview lists each video in the file that has no captions. You can type them, choose a .vtt or .srt file or, on macOS 26 or later, choose **Write Captions**. That uses Apple's [`SpeechTranscriber`](https://developer.apple.com/documentation/speech/speechtranscriber), which runs on the Mac. macOS may download a speech model from Apple the first time; the video is not sent anywhere.
+
+- Speech recognition makes mistakes, so written captions are marked for review until you tick that you checked them.
+- Captions are saved as WebVTT beside the video, the way PowerPoint does it ([MS-PPTX](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/efd8bb2d-d888-4e2e-af25-cad476730c9f) 2.2.4.1). People switch them on in the slide show. The video is not changed.
+- Automatic does not write captions. Videos that are links, such as YouTube, are listed only.
 
 ## Known limits
 

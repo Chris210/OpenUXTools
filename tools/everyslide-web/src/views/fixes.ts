@@ -9,7 +9,9 @@ import { ask } from '../engine.ts';
 import { button, h, icon, notice } from '../dom.ts';
 import type { IconName } from '../icons.ts';
 import { heading } from '../frame.ts';
-import { changeCounts, changedSwitches, checksIn, choosePreset, clear, count, helpsWords, rows } from '../model.ts';
+import { LEVELS } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import type { CheckDefinition, Level } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import { changeCounts, checksIn, choicesFor, choosePreset, clear, count, editCount, helpsWords, levelOf, rows, set, setting } from '../model.ts';
 import type { Row } from '../model.ts';
 import { audienceQuestion, presetName } from './audience.ts';
 
@@ -36,13 +38,26 @@ export function fixesView(): View {
     audience.update();
   };
   const draw = () => {
-    // A new answer draws the list again, with the full list left as it was.
+    // A new answer draws the list again, with the full list and the keyboard left as they were.
+    const held = list.contains(document.activeElement) ? document.activeElement!.id : '';
     const open = TABS.filter(({ standard }) => list.querySelector<HTMLDetailsElement>(`#all-${standard}`)?.open);
-    list.replaceChildren(...findings(update));
+    list.replaceChildren(...findings(update, () => void check()));
     for (const { standard } of open) list.querySelector<HTMLDetailsElement>(`#all-${standard}`)?.setAttribute('open', '');
+    if (held) document.getElementById(held)?.focus({ preventScroll: true });
     update();
   };
-  const audience = audienceCard(draw);
+  /** Checks again after an answer that decides what is found. If the engine fails, the earlier list stays, and making the copy says why. */
+  const check = async () => {
+    changed();
+    const { settings } = deck;
+    const result = await ask(deck, 'check', [{ settings }]).catch(() => null);
+    if (deck !== app.deck || deck.settings !== settings) return; // something else was chosen meanwhile
+    if (result) deck.result = result;
+    draw();
+    const { found, on } = changeCounts(deck);
+    announce(`${count(found, 'change')} found, ${on} on.`);
+  };
+  const audience = audienceCard(() => { draw(); void check(); });
   draw();
 
   return {
@@ -59,49 +74,70 @@ export function fixesView(): View {
 
 // --- Who it is for ----------------------------------------------------------------
 
-/** One line with the answer, which opens to change it. `draw` shows the list of changes again. */
-function audienceCard(draw: () => void): { card: HTMLElement; update: () => void } {
+const LEVEL_NOTES: Record<Level, string> = {
+  A: 'The minimum. It leaves out checks such as colour contrast.',
+  AA: 'The usual target. UK public sector websites and apps must meet this level.',
+  AAA: 'The strictest level. Some checks need a person, and not every presentation can pass them all.',
+};
+
+/** One line with the answers, which opens to change them. `chosen` lists the changes again. */
+function audienceCard(chosen: () => void): { card: HTMLElement; update: () => void } {
   const deck = app.deck!;
   const now = h('span', { class: 'strong' });
-  const edits = h('p', { class: 'small strong' });
-  const edited = h('div', { class: 'preset__edited' }, edits, button('quiet', 'Reset These Changes', () => {
+  const editsMade = h('p', { class: 'small strong' });
+  const edited = h('div', { class: 'preset__edited' }, editsMade, button('quiet', 'Reset These Changes', () => {
     card.querySelector('select')!.focus(); // before this button goes
-    void choose(deck.preset);
+    choose(deck.preset);
   }));
 
-  const choose = async (preset: Preset) => {
+  const choose = (preset: Preset) => {
     choosePreset(deck, preset);
     app.preset = preset;
-    changed();
-    draw();
-    // A preset's limits decide which sentences and slides are listed. If the
-    // engine fails, the earlier list stays, and making the copy says why.
-    const result = await ask(deck, 'check', [{ settings: preset.settings }]).catch(() => null);
-    if (deck !== app.deck || deck.preset !== preset) return; // something else was chosen meanwhile
-    if (result) deck.result = result;
-    draw();
-    const { found, on } = changeCounts(deck);
-    announce(`${presetName(preset)}. ${count(found, 'change')} found, ${on} on.`);
+    chosen();
   };
+  const note = h('p', { class: 'small muted', id: 'level-note' });
+  const level = h('select', { id: 'level', class: 'field', 'aria-describedby': 'level-note', onchange: () => {
+    set(deck, 'wcagLevel', level.value as Level);
+    chosen();
+  } }, ...LEVELS.map((name) => h('option', {}, name)));
 
-  const question = audienceQuestion(deck.preset, (preset) => void choose(preset));
+  const question = audienceQuestion(deck.preset, choose);
   const card = h('details', { class: 'card asks' },
     h('summary', { class: 'asks__line' }, h('span', {}, 'For: ', now), h('span', { class: 'asks__change' }, 'Change')),
-    h('div', { class: 'preset' }, question.content, edited));
+    h('div', { class: 'preset' }, question.content,
+      h('div', { class: 'preset__field' }, h('label', { class: 'strong', for: 'level' }, 'WCAG 2.2 level'), level, note), edited));
   const update = () => {
     now.textContent = presetName(deck.preset);
     question.show(deck.preset);
-    const switches = changedSwitches(deck);
-    edited.hidden = !switches;
-    edits.textContent = `You have changed ${count(switches, 'switch', 'switches')}.`;
+    level.value = levelOf(deck);
+    note.textContent = LEVEL_NOTES[levelOf(deck)];
+    const edits = editCount(deck);
+    edited.hidden = !edits;
+    editsMade.textContent = `You have changed ${count(edits, 'choice')}.`;
   };
   return { card, update };
 }
 
 // --- What was found ---------------------------------------------------------------
 
-/** The totals and the list of changes. `update` runs when a switch is pressed. */
-function findings(update: () => void): HTMLElement[] {
+/** The choices beside a fix, shown while it is on. */
+function choices(check: CheckDefinition, chosen: () => void): HTMLElement | null {
+  const deck = app.deck!;
+  const all = choicesFor(check);
+  if (!all.length) return null;
+  return h('div', { class: 'fix__choices' }, ...all.map((choice) => {
+    const id = `set-${choice.setting}`;
+    const now = setting(deck, choice.setting);
+    const menu = h('select', { id, class: 'field', onchange: () => {
+      set(deck, choice.setting, choice.options[menu.selectedIndex]!.value as never);
+      chosen();
+    } }, ...choice.options.map(({ value, label }) => h('option', { selected: value === now }, label)));
+    return h('div', { class: 'preset__field' }, h('label', { class: 'small strong', for: id }, choice.label), menu);
+  }));
+}
+
+/** The totals and the list of changes. `update` runs when a switch is pressed, and `chosen` when a choice beside one is made. */
+function findings(update: () => void, chosen: () => void): HTMLElement[] {
   const deck = app.deck!;
   const { summary } = deck.result;
 
@@ -109,10 +145,13 @@ function findings(update: () => void): HTMLElement[] {
     const [mark, label] = BADGES[check.behaviour];
     const input = h('input', { type: 'checkbox', role: 'switch', class: 'switch', id: `fix-${check.id}`, 'aria-describedby': `about-${check.id}`, onchange: () => {
       deck.enabled[check.id] = input.checked;
+      if (more) more.hidden = !input.checked;
       changed();
       update();
     } });
     input.checked = !!deck.enabled[check.id];
+    const more = choices(check, () => { update(); chosen(); });
+    if (more) more.hidden = !input.checked;
     return h('li', { class: 'fix' },
       h('div', { class: 'fix__words' },
         h('h2', { class: 'h3' }, h('label', { for: input.id }, check.title)),
@@ -120,19 +159,20 @@ function findings(update: () => void): HTMLElement[] {
           h('p', { class: 'muted' }, check.description),
           h('p', { class: 'fix__facts' },
             h('span', { class: `badge badge--${check.behaviour}` }, icon(mark), label),
-            h('span', { class: 'small muted' }, [where, helpsWords(check)].filter(Boolean).join(' '))))),
+            h('span', { class: 'small muted' }, [where, helpsWords(check)].filter(Boolean).join(' ')))),
+        more),
       input);
   };
 
   const wcag = rows(deck, 'wcag');
-  const made = checksIn('wcag').length;
+  const made = checksIn(deck, 'wcag').length;
   const panels = TABS.map(({ standard }, index) => {
     const found = index ? rows(deck, standard) : wcag;
     const rest = clear(deck, standard);
     return h('div', { role: 'tabpanel', id: `panel-${standard}`, 'aria-labelledby': `tab-${standard}`, class: 'handoff' },
       found.length ? h('ul', { class: 'card fixes' }, ...found.map(row)) : h('p', { class: 'card' }, 'Nothing was found here.'),
       rest.length > 0 && h('details', { class: 'card all', id: `all-${standard}` },
-        h('summary', { class: 'strong' }, `Show all changes (${rest.length} more)`),
+        h('summary', { class: 'strong', id: `more-${standard}` }, `Show all changes (${rest.length} more)`),
         h('ul', { class: 'fixes' }, ...rest.map((check) => row({ check, where: 'Found nothing in this presentation.' })))));
   });
   const glider = h('span', { class: 'tabs__pill', 'aria-hidden': 'true' });

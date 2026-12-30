@@ -61,6 +61,9 @@ build CopyNames
 mkdir "$out/names"
 "$out/CopyNames/tests" "$out/names"
 
+build CaptionText
+"$out/CaptionText/tests"
+
 build SlideCopies
 "$out/SlideCopies/tests" "$out"
 

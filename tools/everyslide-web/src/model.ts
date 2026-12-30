@@ -2,16 +2,13 @@
 // What the screens show, worked out from the engine's results. Nothing here
 // touches the page, so it is tested with Node (test/model.test.ts).
 
-import { checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
-import type { CheckDefinition, CheckId, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, IELTS_LIMITS, checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
+import type { CheckDefinition, CheckId, Level, Settings, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
 import type { Area } from '@openuxtools/accessible-slides/engine/areas.ts';
 import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
-import type { AltTextDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
+import type { AltTextDecision, CaptionDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
-
-/** The page checks against AA, the level the prototype and the Mac app start with. */
-const LEVEL = 'AA';
 
 /**
  * What the page does with each thing the engine can be told. It lists every
@@ -26,9 +23,10 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   commentDate: 'used',
   pictureText: 'needs the Mac', // Apple's Vision reads the words
   languageHints: 'needs the Mac', // Apple's Natural Language guesses the language
-  settings: 'used', // the limits and background colour that come with a preset
-  excluded: 'not offered', // undoing one slide's change needs a picture of the slide
-  reviewed: 'not offered',
+  settings: 'used', // the limits and background colour that come with a preset, and the ones chosen beside a fix
+  excluded: 'used',
+  reviewed: 'used',
+  captions: 'used',
   suggestAsComments: 'not offered',
   listed: 'not offered', // the person picks each fix here, so everything found is listed
   newWording: 'needs the Mac', // Apple Intelligence writes it
@@ -37,8 +35,12 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
 /** Checks that need the Mac. They are reported as not made. */
 const NEEDS_MAC: CheckId[] = ['text-pictures'];
 
-export const CHECKS: CheckDefinition[] = checksAt(LEVEL).filter((c) => !NEEDS_MAC.includes(c.id));
-export const checksIn = (standard: Standard) => CHECKS.filter((c) => c.standard === standard);
+type On = Pick<Deck, 'preset' | 'settings'>;
+/** The level to check against. AA, as the Mac app starts with, until another is chosen. */
+export const levelOf = ({ settings }: Pick<Deck, 'settings'>): Level => settings.wcagLevel ?? DEFAULT_SETTINGS.wcagLevel;
+export const checksOf = (deck: Pick<Deck, 'settings'>): CheckDefinition[] => checksAt(levelOf(deck)).filter((c) => !NEEDS_MAC.includes(c.id));
+export const checksIn = (deck: Pick<Deck, 'settings'>, standard: Standard) => checksOf(deck).filter((c) => c.standard === standard);
+export const checkTitle = (id: CheckId) => CHECKS.find((c) => c.id === id)?.title ?? id;
 
 export interface Deck {
   id: number;
@@ -47,31 +49,84 @@ export interface Deck {
   file: Blob;
   result: AnalysisResult;
   preset: Preset;
+  /** The preset's limits, and what the person chose instead. */
+  settings: Partial<Settings>;
   enabled: Partial<Record<CheckId, boolean>>;
   altText: Record<string, AltTextDecision>;
   titles: Record<string, TitleDecision>;
   readingOrder: Record<string, string[]>;
+  captions: Record<string, CaptionDecision>;
+  /** Changes the person took back, by item id. */
+  excluded: string[];
+  /** What the person has checked, as `tickOf` names it. */
+  reviewed: string[];
 }
 
-const isOn = (preset: Preset, check: CheckDefinition) => preset.on[LEVEL].includes(check.id);
-const switches = (preset: Preset): Deck['enabled'] => Object.fromEntries(CHECKS.map((c) => [c.id, isOn(preset, c)]));
+const isOn = (on: On, check: CheckDefinition) => on.preset.on[levelOf(on)].includes(check.id);
+const switches = (on: On): Deck['enabled'] => Object.fromEntries(checksOf(on).map((c) => [c.id, isOn(on, c)]));
+/** Descriptions of charts and equations that the engine worked out, for a person to check. */
+const drafts = ({ images = [] }: AnalysisResult): Deck['altText'] =>
+  Object.fromEntries(images.filter((i) => i.needsAltText && i.suggestion).map((i) => [i.key, { text: i.suggestion!, decorative: false, reviewed: false }]));
 
 export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult, preset = PRESETS[0]!): Deck {
+  const { settings } = preset;
   return {
-    id, name, file, result, preset, size: file.size,
-    enabled: switches(preset),
-    altText: {}, titles: {}, readingOrder: {},
+    id, name, file, result, preset, settings, size: file.size,
+    enabled: switches({ preset, settings }),
+    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, excluded: [], reviewed: [],
   };
 }
 
-/** Sets every switch to the preset's, including any the person changed. */
+/** Sets every switch to the preset's, including any the person changed. A new answer keeps their font and WCAG level, which no preset sets. */
 export function choosePreset(deck: Deck, preset: Preset): void {
+  const { font, wcagLevel } = deck.preset === preset ? {} as Partial<Settings> : deck.settings;
   deck.preset = preset;
-  deck.enabled = switches(preset);
+  deck.settings = { ...preset.settings, ...(font && { font }), ...(wcagLevel && { wcagLevel }) };
+  deck.enabled = switches(deck);
 }
 
-/** How many switches the person changed after choosing the preset. */
-export const changedSwitches = (deck: Deck) => CHECKS.filter((c) => deck.enabled[c.id] !== isOn(deck.preset, c)).length;
+const editedSwitches = (deck: Deck) => checksOf(deck).filter((c) => deck.enabled[c.id] !== isOn(deck, c));
+
+/** Changes one setting. Another WCAG level has other checks, and keeps the switches the person changed. */
+export function set<K extends keyof Settings>(deck: Deck, name: K, value: Settings[K]): void {
+  const edits = editedSwitches(deck).map(({ id }) => [id, deck.enabled[id]]);
+  deck.settings = { ...deck.settings, [name]: value };
+  if (name === 'wcagLevel') deck.enabled = { ...switches(deck), ...Object.fromEntries(edits) };
+}
+export const setting = <K extends keyof Settings>(deck: Deck, name: K): Settings[K] => deck.settings[name] ?? DEFAULT_SETTINGS[name];
+
+/** How many switches and settings the person changed after choosing the preset. */
+export const editCount = (deck: Deck) =>
+  editedSwitches(deck).length + (Object.keys(deck.settings) as (keyof Settings)[]).filter((name) => deck.settings[name] !== (deck.preset.settings[name as keyof Preset['settings']] ?? DEFAULT_SETTINGS[name])).length;
+
+export interface Choice {
+  setting: keyof Settings;
+  label: string;
+  options: { value: string | number; label: string }[];
+}
+const numbers = (setting: keyof Settings, label: string, unit: string, from: number, to: number, by = 1): Choice =>
+  ({ setting, label, options: Array.from({ length: (to - from) / by + 1 }, (_, i) => ({ value: from + i * by, label: `${from + i * by} ${unit}` })) });
+
+/** The choices beside a fix. The same ones, with the same limits, as in the Mac app (ChooseFixesView.swift). */
+const CHOICES: Partial<Record<CheckId, Choice[]>> = {
+  'dyslexia-font': [{ setting: 'font', label: 'Font', options: FONT_CHOICES.map((value) => ({ value, label: value })) }],
+  'larger-text': [numbers('minimumPointSize', 'Smallest size', 'pt', 18, 40, 2)],
+  'busy-slides': [numbers('busySlideWords', 'List slides over', 'words', 20, 150, 5), numbers('busySlideObjects', 'Or over', 'objects', 3, 20)],
+  'long-sentences': [numbers('longSentenceWords', 'List sentences over', 'words', 10, 40)],
+  'reading-level': [{
+    setting: 'readingLimit', label: 'Reading level limit',
+    options: [
+      ...Array.from({ length: 13 }, (_, i) => ({ value: String(i + 6), label: `${i + 6} years of schooling` })),
+      ...IELTS_LIMITS.map(({ id, bands, cefr, years }) => ({ value: id, label: `IELTS ${bands} (CEFR ${cefr}), about ${years} years` })),
+    ],
+  }],
+  'background-colour': [{
+    setting: 'backgroundColour', label: 'Colour',
+    options: [{ value: 'default', label: 'Keep each slide’s background' }, { value: 'dyslexia', label: 'Dyslexia (yellow)' }, { value: 'adhd', label: 'ADHD (blue)' }, { value: 'autism', label: 'Autism (white)' }],
+  }],
+};
+/** At AAA the reading level is WCAG's own, so there is nothing to choose. */
+export const choicesFor = (check: CheckDefinition): Choice[] => (check.id === 'reading-level' && check.standard === 'wcag' ? [] : CHOICES[check.id] ?? []);
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -79,10 +134,13 @@ export function runOptions(deck: Deck, now = new Date()): RunOptions {
   return {
     // Off, not left out, so the report lists these checks as not made.
     enabled: { ...deck.enabled, ...Object.fromEntries(NEEDS_MAC.map((id) => [id, false])) },
-    settings: deck.preset.settings,
+    settings: deck.settings,
     altText: deck.altText,
     titles: deck.titles,
     readingOrder: deck.readingOrder,
+    captions: deck.captions,
+    excluded: deck.excluded,
+    reviewed: deck.reviewed,
     commentDate: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}.000`,
   };
 }
@@ -99,7 +157,7 @@ export interface Row {
 export function rows(deck: Deck, standard: Standard): Row[] {
   const { items, slideCount } = deck.result;
   const failed = (check: CheckDefinition) => items.some((i) => i.checkId === check.id && i.severity === 'fail');
-  return checksIn(standard)
+  return checksIn(deck, standard)
     .filter((check) => items.some((i) => i.checkId === check.id))
     .sort((a, b) => Number(failed(b)) - Number(failed(a)))
     .map((check) => {
@@ -120,8 +178,8 @@ export function rows(deck: Deck, standard: Standard): Row[] {
     });
 }
 
-/** The checks that found nothing. Their switches still work, as a later answer can change what they find. Background colour is left out when the preset brings none, as it would do nothing. */
-export const clear = (deck: Deck, standard: Standard) => checksIn(standard).filter((check) => !deck.result.items.some((i) => i.checkId === check.id) && (check.id !== 'background-colour' || deck.preset.settings.backgroundColour));
+/** The checks that found nothing. Their switches still work, as a later answer can change what they find. */
+export const clear = (deck: Deck, standard: Standard) => checksIn(deck, standard).filter((check) => !deck.result.items.some((i) => i.checkId === check.id));
 
 const HELPS = { autistic: 'autistic', dyslexic: 'dyslexic', adhd: 'ADHD' };
 export const helpsWords = (check: CheckDefinition) => (check.helps.length ? `Helps: ${check.helps.map((h) => HELPS[h]).join(', ')}` : '');
@@ -136,6 +194,12 @@ export function changeCounts(deck: Deck): { found: number; on: number } {
 /** Images to describe. None when the check is off, as nothing written would be used. */
 export const imagesToDescribe = (deck: Deck) => (deck.enabled['alt-text'] ? deck.result.images.filter((i) => i.needsAltText) : []);
 export const titlesToCheck = (deck: Deck) => (deck.enabled['slide-titles'] ? deck.result.titles : []);
+
+/** Videos in the file with no captions yet. Linked and online videos can't be given any. */
+export const videosToCaption = (deck: Deck) => (deck.enabled.captions ? deck.result.images.filter((i) => i.videoPath) : []);
+
+/** The mark that a person has checked this. A change taken back has another mark, so it asks to be looked at (`sawFlag` in the engine). */
+export const tickOf = ({ id, status }: Pick<Item, 'id' | 'status'>) => (status === 'flag' ? `${id}:flag` : id);
 
 /** How many images the copy will have with no alt text. All of them when the check is off, as nothing written is used then. */
 export const withoutAltText = (deck: Deck) => deck.result.images.filter(({ needsAltText, key }) => {
@@ -167,12 +231,12 @@ export const needsChecking = (items: Item[]) =>
 
 /** One entry for each check with something left, with the slide numbers of the copy. */
 export function leftToCheck(items: Item[], slideMap: number[]): LeftToCheck[] {
-  const left = items.filter((i) => i.status === 'needs-review' || i.status === 'flag');
+  const left = items.filter((i) => i.left > 0);
   return [...new Set(left.map((i) => i.checkId))].map((id) => {
     const group = left.filter((i) => i.checkId === id);
     const slides = group.filter((i) => i.slide > 0).map((i) => slideMap[i.slide - 1] ?? i.slide);
     return {
-      title: CHECKS.find((c) => c.id === id)?.title ?? id,
+      title: checkTitle(id),
       where: slides.length ? slideWords(slides) : 'Whole presentation',
       detail: group.length === 1 ? group[0]!.detail : '',
     };

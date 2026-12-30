@@ -16,11 +16,12 @@ const post = (message: unknown, transfer: Transferable[] = []) => (self as unkno
 /** What the page can ask for. The answer to each has the same key. */
 const tasks = {
   check: ({ light }: DeckFile, options: RunOptions) => analyse(light, options),
-  /** What the copy would hold, without the file: the reading order, how much is left to check, how many slides were added, and what changed where on each slide. */
+  /** What the copy would hold, without the file: the reading order, how much is left to check, how many slides were added, and what was found and changed where. `found` holds what is about the whole deck first, then each slide. */
   preview: ({ light }: DeckFile, options: RunOptions) => {
     const { reading, counts, slideMap, slideParts, items, areas, ...copy } = trialCopy(light, options);
-    const changes = slideParts.map((_, i) => items.filter((item) => item.slide === i + 1 && item.changed > 0).map(({ id, checkId, changed, detail }) => ({ checkId, changed, detail, areas: areas[id] })));
-    return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, changes };
+    const found = [...Array(slideParts.length + 1).keys()].map((slide) => items.filter((item) => item.slide === slide && item.status !== 'off')
+      .map(({ id, checkId, status, changed, left, detail }) => ({ id, checkId, status, changed, left, detail, areas: areas[id] })));
+    return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, found };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {
     const { bytes: made, items, reportHtml, reportCsv, counts, slideMap, slideParts, commentedSlides, slidesAddedAtStart } = apply(deck.light, options, names);
