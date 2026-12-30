@@ -246,7 +246,7 @@ struct BatchCopiesView: View {
                             back: batch.cancel, next: {})
             } else {
                 StepActions(backTitle: String(localized: "Show in Finder"), nextTitle: String(localized: "Done"),
-                            back: batch.savedCount > 0 ? { showInFinder() } : nil, next: model.closeBatch)
+                            back: batch.savedCount > 0 ? showInFinder : nil, next: model.closeBatch)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

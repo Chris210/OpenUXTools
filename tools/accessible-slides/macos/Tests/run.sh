@@ -80,8 +80,8 @@ build FixProfiles EngineTypes
 "$out/FixProfiles/tests" "$samples"
 
 build Batch FolderScan DeckOpening DeckFile CopyNames FixProfiles EngineTypes
-mkdir "$out/batch"
-"$out/Batch/tests" "$out/batch" "$samples"
+mkdir "$out/batch-work"
+"$out/Batch/tests" "$out/batch-work" "$samples"
 
 build EngineTypes
 "$out/EngineTypes/tests" "$samples"
