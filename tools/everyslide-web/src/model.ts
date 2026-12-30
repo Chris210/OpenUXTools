@@ -5,7 +5,7 @@
 import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, IELTS_LIMITS, checksAt } from '@openuxtools/accessible-slides/engine/catalogue.ts';
 import type { CheckDefinition, CheckId, Level, Settings, Standard } from '@openuxtools/accessible-slides/engine/catalogue.ts';
 import type { Area } from '@openuxtools/accessible-slides/engine/areas.ts';
-import { PRESETS } from '@openuxtools/accessible-slides/engine/presets.ts';
+import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { AltTextDecision, CaptionDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
@@ -83,6 +83,17 @@ export function choosePreset(deck: Deck, preset: Preset): void {
   deck.preset = preset;
   deck.settings = { ...preset.settings, ...(font && { font }), ...(wcagLevel && { wcagLevel }) };
   deck.enabled = switches(deck);
+}
+
+/** Every need but the chosen one, for the same place of use where a need has one. */
+export const otherPresets = ({ preset }: Pick<Deck, 'preset'>): Preset[] =>
+  [...new Set(PRESETS.map((p) => p.need))].filter((need) => need !== preset.need).map((need) => presetFor(need, preset.audience));
+
+/** The deck as another profile's copy needs it: with everything the person wrote, but that profile's switches, and nothing ticked as checked, as the copy looks different. */
+export function deckFor(deck: Deck, preset: Preset): Deck {
+  const other = { ...deck, reviewed: [] };
+  choosePreset(other, preset);
+  return other;
 }
 
 const editedSwitches = (deck: Deck) => checksOf(deck).filter((c) => deck.enabled[c.id] !== isOn(deck, c));
@@ -292,8 +303,10 @@ export function sizeWords(bytes: number): string {
 }
 
 const stem = (name: string) => name.replace(/\.[^.]+$/, '');
-export const outputName = (name: string) => `${stem(name)} (accessible).pptx`;
-export const reportName = (name: string, type: 'html' | 'csv') => `${stem(name)} (accessibility report).${type}`;
+/** `need` names the profile when several copies are made together. */
+export const outputName = (name: string, need = '') => `${stem(name)} (accessible${need && `, ${need}`}).pptx`;
+export const reportName = (name: string, type: 'html' | 'csv', need = '') => `${stem(name)} (accessibility report${need && `, ${need}`}).${type}`;
+export const zipName = (name: string) => `${stem(name)} (accessible copies).zip`;
 
 // --- Files the page cannot open -----------------------------------------------------
 

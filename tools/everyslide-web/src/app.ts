@@ -4,6 +4,7 @@
 import { announce } from '@openuxtools/common';
 import { ask, EngineError, stop } from './engine.ts';
 import type { Answer } from './engine.ts';
+import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
 import { confirmChoice } from './dom.ts';
 import { helpForError, helpForName, imagesToDescribe, isMac, newDeck, runOptions, titlesToCheck, videosToCaption } from './model.ts';
 import type { Deck, FileHelp } from './model.ts';
@@ -22,7 +23,7 @@ export interface View {
   actions?: Node[];
 }
 
-export type Copy = Answer<'fix'> & { name: string; reports: ('html' | 'csv')[]; noAltText: number };
+export type Copy = Answer<'fix'> & { preset: Preset; name: string; reports: { name: string; type: string; text: string }[]; noAltText: number };
 
 export const onMac = isMac(navigator);
 
@@ -33,7 +34,14 @@ export const app = {
   /** The file being opened, shown while it is checked. */
   opening: '',
   help: null as FileHelp | null,
-  copy: null as Copy | null,
+  /** Who else to make a copy for, by need. */
+  others: [] as string[],
+  /** What was made last: one copy, or one for each profile. */
+  copies: [] as Copy[],
+  /** Several copies and their reports in one file. Null for one copy, or when they are too large together. */
+  zip: null as { name: string; file: Blob } | null,
+  /** Profiles whose copy could not be made. */
+  failed: [] as string[],
   /** True when there are choices that are not in a downloaded copy yet. */
   unsaved: false,
   /** True once a screen of step 3 has been seen, so the steps never say that skipped checks are done. */
@@ -68,7 +76,7 @@ export async function openFile(file: File): Promise<void> {
     'Keep Working', 'Open New Presentation'))) return;
   stop();
   forgetSlides();
-  Object.assign(app, { deck: null, copy: null, unsaved: false, checksSeen: false, image: 0, opening: file.name });
+  Object.assign(app, { deck: null, others: [], copies: [], zip: null, failed: [], unsaved: false, checksSeen: false, image: 0, opening: file.name });
   app.help = helpForName(file.name);
   if (app.help) return go('help', 'replace');
   go('checking', 'replace');
@@ -104,7 +112,7 @@ export async function startAgain(ask = true): Promise<void> {
   lastDeck++;
   stop();
   forgetSlides();
-  Object.assign(app, { deck: null, copy: null, unsaved: false, checksSeen: false, image: 0, opening: '' });
+  Object.assign(app, { deck: null, others: [], copies: [], zip: null, failed: [], unsaved: false, checksSeen: false, image: 0, opening: '' });
   go('start', 'replace');
 }
 

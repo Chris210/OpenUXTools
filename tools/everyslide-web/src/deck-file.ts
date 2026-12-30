@@ -5,7 +5,7 @@
 // same (DeckPackage.swift), and the engine's large-media tests hold the engine
 // to never needing them.
 
-import { inflateSync } from 'fflate';
+import { inflateSync, ZipPassThrough } from 'fflate';
 
 /** Parts the engine reads. The same rule as DeckPackage.engineReads and large-media.test.mjs. */
 const engineReads = (name: string) => /\.(xml|rels|vml|gif)$/i.test(name);
@@ -21,6 +21,7 @@ interface Entry {
   packed: Blob;
 }
 
+const PIECE = 8_000_000;
 const bytesOf = async (blob: Blob) => new Uint8Array(await blob.arrayBuffer());
 const viewOf = (bytes: Uint8Array<ArrayBuffer>) => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
@@ -110,6 +111,29 @@ function zipOf(entries: Entry[]): Blob {
   view.setUint32(12, directorySize, true);
   view.setUint32(16, at, true);
   return new Blob([...out, ...directory, end]);
+}
+
+/** Files put together in one ZIP. Each is read a piece at a time, for its checksum only. */
+export async function zipFiles(files: { name: string; file: Blob }[], now = new Date()): Promise<Blob> {
+  const entries: Entry[] = [];
+  for (const { name, file } of files) {
+    const sum = new ZipPassThrough(name);
+    sum.ondata = () => {};
+    for (let at = 0; at < file.size; at += PIECE) sum.push(await bytesOf(file.slice(at, at + PIECE)));
+    sum.push(new Uint8Array(), true);
+    const rawName = new TextEncoder().encode(name);
+    const fields = new Uint8Array(22);
+    const view = viewOf(fields);
+    view.setUint16(0, 0x0800, true); // the name is UTF-8
+    view.setUint16(4, (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1), true);
+    view.setUint16(6, ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate(), true);
+    view.setUint32(8, sum.crc, true);
+    view.setUint32(12, file.size, true);
+    view.setUint32(16, file.size, true);
+    view.setUint16(20, rawName.length, true);
+    entries.push({ name, fields, rawName, method: 0, size: file.size, packed: file });
+  }
+  return zipOf(entries);
 }
 
 async function readZip(file: Blob): Promise<Entry[] | null> {

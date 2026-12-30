@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 import type { Item } from '@openuxtools/accessible-slides/engine/context.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
-import { checksIn, checksOf, choicesFor, choosePreset, editCount, clear, helpForName, isMac, joined, leftToCheck, needsChecking, newDeck, outputName, rows, runOptions, set, setting, slideWords, tickOf, videosToCaption, withoutAltText } from '../src/model.ts';
+import { checksIn, checksOf, choicesFor, choosePreset, deckFor, editCount, clear, helpForName, isMac, joined, leftToCheck, needsChecking, newDeck, otherPresets, outputName, rows, runOptions, set, setting, slideWords, tickOf, videosToCaption, withoutAltText } from '../src/model.ts';
 
 const item = (checkId: Item['checkId'], slide: number, more: Partial<Item> = {}): Item =>
   ({ id: `${checkId}:${slide}`, checkId, slide, count: 1, changed: 0, left: 0, severity: 'fail', detail: 'Detail.', status: 'found', ...more });
@@ -53,6 +53,7 @@ test('images count as having no alt text until they are described or decorative,
 
 test('file names', () => {
   assert.equal(outputName('Week 3.v2.pptx'), 'Week 3.v2 (accessible).pptx');
+  assert.equal(outputName('Week 3.pptx', 'Low vision'), 'Week 3 (accessible, Low vision).pptx');
   assert.equal(helpForName('WEEK.PPTX'), null);
   assert.equal(helpForName('talk.key')!.keynote, true);
   assert.equal(helpForName('show.ppsx'), null);
@@ -151,4 +152,23 @@ test('a description worked out from a chart is a draft until it is checked', () 
 test('a change taken back needs its own tick', () => {
   assert.equal(tickOf({ id: 'reading-order:2', status: 'needs-review' }), 'reading-order:2');
   assert.equal(tickOf({ id: 'reading-order:2', status: 'flag' }), 'reading-order:2:flag');
+});
+
+test('another profile’s copy keeps what the person wrote, not their switches or ticks', () => {
+  const mine = deck([]);
+  choosePreset(mine, presetFor('Dyslexia', 'Work'));
+  set(mine, 'font', 'Verdana');
+  set(mine, 'minimumPointSize', 40);
+  mine.enabled['text-contrast'] = false;
+  Object.assign(mine, { titles: { 2: { text: 'Aims', reviewed: true } }, excluded: ['no-capitals:3'], reviewed: ['captions:4'] });
+  const before = structuredClone(runOptions(mine, new Date(0)));
+
+  const others = otherPresets(mine);
+  assert.deepEqual(others.map((p) => p.need), [...new Set(PRESETS.map((p) => p.need))].filter((need) => need !== 'Dyslexia'));
+  const adhd = deckFor(mine, others.find((p) => p.need === 'ADHD')!);
+  assert.equal(adhd.preset.id, 'adhd-work', 'for the same place');
+  assert.equal(adhd.enabled['text-contrast'], true);
+  assert.deepEqual(adhd.settings, { ...adhd.preset.settings, font: 'Verdana' });
+  assert.deepEqual([adhd.titles, adhd.excluded, adhd.reviewed], [mine.titles, ['no-capitals:3'], []]);
+  assert.deepEqual(runOptions(mine, new Date(0)), before, 'the chosen profile is left as it was');
 });

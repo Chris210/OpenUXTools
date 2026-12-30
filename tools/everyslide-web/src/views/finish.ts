@@ -3,25 +3,25 @@
 
 import { announce } from '@openuxtools/common';
 import { app, choicesOf, go, onMac, preview, startAgain } from '../app.ts';
-import type { View } from '../app.ts';
+import type { Copy, View } from '../app.ts';
 import { button, h, icon, notice, outsideLink, saveFile, working } from '../dom.ts';
 import { ask, EngineError, stop } from '../engine.ts';
 import type { IconName } from '../icons.ts';
 import { GITHUB, heading, macApp } from '../frame.ts';
 import { beforeAfter } from './before-after.ts';
-import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck, videosToCaption, withoutAltText } from '../model.ts';
+import { changeCounts, count, deckFor, helpForError, imagesToDescribe, leftToCheck, needsChecking, otherPresets, outputName, reportName, runOptions, slideWords, titlesToCheck, videosToCaption, withoutAltText, zipName } from '../model.ts';
+import { presetName } from './audience.ts';
 
 const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-const saveDeck = () => saveFile(app.copy!.file, app.copy!.name, PPTX);
-async function saveReports(): Promise<void> {
-  const copy = app.copy!;
-  const { name } = app.deck!; // kept now, as Start Again may be pressed while this waits
-  for (const type of copy.reports) {
+const saveDeck = (copy: Copy) => saveFile(copy.file, copy.name, PPTX);
+const saveZip = () => saveFile(app.zip!.file, app.zip!.name, 'application/zip');
+async function saveReports({ reports }: Copy): Promise<void> {
+  for (const { text, name, type } of reports) {
     // Browsers can drop a download that starts at the same moment as another.
     await wait(400);
-    saveFile(type === 'html' ? copy.reportHtml : copy.reportCsv, reportName(name, type), `text/${type};charset=utf-8`);
+    saveFile(text, name, type);
   }
 }
 
@@ -66,6 +66,19 @@ export function downloadView(): View {
   const choices = h('fieldset', { class: 'plain stack' }, h('legend', { class: 'h2' }, 'Add a report'),
     report('html', 'Report to read', 'A web page that lists every change and every item left to check (HTML)'),
     report('csv', 'Report for a spreadsheet', 'The same list, for Excel or Numbers (CSV)'));
+  const others = otherPresets(deck);
+  const ticked = () => others.filter(({ need }) => app.others.includes(need));
+  const profiles = h('fieldset', { class: 'plain stack' }, h('legend', { class: 'h2' }, 'Who else is this for?'),
+    h('p', { class: 'muted' }, 'Each profile you tick gets its own copy. Your descriptions, captions, titles and reading order go into every copy. Fixes you turned on or off yourself, and items you ticked as checked, count only for your first choice.'),
+    h('div', { class: 'card changed others' },
+      h('p', { class: 'others__chosen' }, icon('check', 'success'), h('span', {}, h('span', { class: 'strong' }, presetName(deck.preset)), h('span', { class: 'small muted' }, 'Your first choice, shown in the slides above'))),
+      ...others.map((preset) => {
+        const input = h('input', { type: 'checkbox', checked: app.others.includes(preset.need), onchange: () => {
+          app.others = input.checked ? [...app.others, preset.need] : app.others.filter((need) => need !== preset.need);
+          nameButton();
+        } });
+        return h('label', { class: 'changed__one' }, input, h('span', {}, presetName(preset)));
+      })));
   const problem = h('div', { role: 'alert' });
   let making = false;
 
@@ -75,38 +88,74 @@ export function downloadView(): View {
     stop();
   });
   const label = [...make.childNodes];
+  const nameButton = () => { label.at(-1)!.textContent = ticked().length ? `Make ${ticked().length + 1} Copies` : 'Fix and Download'; };
+  nameButton();
 
   const run = async () => {
     if (making) return;
     making = true;
+    const decks = [deck, ...ticked().map((preset) => deckFor(deck, preset))];
+    const several = decks.length > 1;
     problem.replaceChildren();
     make.style.minWidth = `${make.offsetWidth}px`;
-    make.replaceChildren(...working('Making Your Copy'));
+    make.replaceChildren(...working(several ? 'Making Your Copies' : 'Making Your Copy'));
     make.setAttribute('aria-disabled', 'true');
-    choices.disabled = true;
+    choices.disabled = profiles.disabled = true;
     leave.lastElementChild!.textContent = 'Cancel';
-    announce('Making your copy.');
+    if (!several) announce('Making your copy.');
     try {
-      const noAltText = withoutAltText(deck);
-      const names = { fileName: deck.name, outputName: outputName(deck.name), date: new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date()) };
       const chosen = JSON.stringify(choicesOf(deck));
-      const answer = await ask(deck, 'fix', [runOptions(deck), names], ({ slide, total }) => { note.textContent = `Slide ${slide} of ${total}`; });
-      app.copy = { ...answer, name: names.outputName, noAltText, reports: (['html', 'csv'] as const).filter((type) => app.reports[type]) };
+      const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date());
+      const types = (['html', 'csv'] as const).filter((type) => app.reports[type]);
+      const copies: Copy[] = [];
+      const failed: string[] = [];
+      let problemFound: unknown;
+      // One at a time, to limit memory.
+      for (const [i, each] of decks.entries()) {
+        const { preset } = each;
+        const need = several ? preset.need : '';
+        const name = outputName(deck.name, need);
+        const noAltText = withoutAltText(each);
+        if (several) announce(`Making copy ${i + 1} of ${decks.length}: ${need}.`);
+        try {
+          const answer = await ask(deck, 'fix', [runOptions(each), { fileName: deck.name, outputName: name, date }], ({ slide, total }) => {
+            note.textContent = `${several ? `Copy ${i + 1} of ${decks.length}, ${need}: slide` : 'Slide'} ${slide} of ${total}`;
+          });
+          const reports = types.map((type) => ({ name: reportName(deck.name, type, need), type: `text/${type};charset=utf-8`, text: type === 'html' ? answer.reportHtml : answer.reportCsv }));
+          copies.push({ ...answer, preset, name, reports, noAltText });
+        } catch (error) {
+          if ((error as EngineError).code === 'cancelled') throw error;
+          problemFound = error;
+          failed.push(presetName(preset));
+        }
+      }
+      if (!copies.length) throw problemFound;
+      let zip: typeof app.zip = null;
+      if (several) {
+        note.textContent = 'Putting the copies together';
+        const files = copies.flatMap((copy) => [{ name: copy.name, file: copy.file }, ...copy.reports.map(({ name, text }) => ({ name, file: new Blob([text]) }))]);
+        zip = await ask(deck, 'zip', [files]).then((file) => ({ name: zipName(deck.name), file }), (error: EngineError) => {
+          if (error.code === 'cancelled') throw error;
+          return null; // too large for one ZIP: the next screen offers each copy
+        });
+      }
+      Object.assign(app, { copies, zip, failed });
       // A change made while this ran, such as Undo, is not in the copy.
-      app.unsaved = JSON.stringify(choicesOf(deck)) !== chosen;
-      saveDeck();
+      app.unsaved = (several && !zip) || JSON.stringify(choicesOf(deck)) !== chosen;
+      if (zip) saveZip();
+      else if (!several) saveDeck(copies[0]!);
       if (make.isConnected) go('done');
-      await saveReports();
+      if (!several) await saveReports(copies[0]!);
     } catch (error) {
       const { code, message } = error as EngineError;
       if (code !== 'cancelled') {
         const help = helpForError(code, message, deck.name);
         problem.replaceChildren(notice('problem', 'Your copy was not made.', `${help.why} ${help.steps[0]}`));
-      } else announce('Stopped. No copy was made.');
+      } else announce('Stopped. Nothing was downloaded.');
       making = false;
       make.replaceChildren(...label);
       make.removeAttribute('aria-disabled');
-      choices.disabled = false;
+      choices.disabled = profiles.disabled = false;
       leave.lastElementChild!.textContent = 'Back';
       note.textContent = 'Your original file will not change';
     }
@@ -128,6 +177,7 @@ export function downloadView(): View {
         row('eye', left, 'Listed after you download')),
       growth,
       slides,
+      profiles,
       choices,
       notice('check', 'Check the layout before you share the copy.', 'This page draws the slides itself, and your presentation app may lay out some text differently. Open the copy there and look at each slide.'),
       problem,
@@ -168,34 +218,77 @@ function invitation(): HTMLElement | false {
   return panel;
 }
 
-export function doneView(): View {
-  const { counts, items, slideMap, name, reports, growth, addedNote, noAltText } = app.copy!;
+/** What was done to a copy, and what is left to check in it. */
+function about({ counts, items, slideMap, reports, growth, addedNote, noAltText, preset }: Copy, several = false): HTMLElement[] {
   const left = leftToCheck(items, slideMap);
-  const title = needsChecking(items) ? 'Your copy still needs checking' : 'Your copy is ready';
+  const id = `left-${preset.id}`;
   const total = (n: number, words: string) => h('li', { class: 'card total total--large' }, h('span', { class: 'h1' }, String(n)), h('span', { class: 'small strong muted' }, words));
+  return [
+    noAltText > 0 && notice('check', `Images with no alt text: ${noAltText}.`, 'People who use a screen reader will not know what they show. Choose Change Fixes, keep Alternative text on, then describe each image or mark it as decorative.'),
+    h('ul', { class: 'totals' },
+      total(counts.changesApplied, counts.changesApplied === 1 ? 'change made' : 'changes made'),
+      total(counts.slidesChanged, counts.slidesChanged === 1 ? 'slide changed' : 'slides changed'),
+      total(counts.needsReview, counts.needsReview === 1 ? 'item to check' : 'items to check')),
+    growth && grown(growth),
+    addedNote && notice('info', addedNote, 'Slide numbers below are the numbers in the copy. Delete a “Slides to review” slide before you present.'),
+    left.length > 0 && h('section', { class: 'stack', 'aria-labelledby': id },
+      h('div', { class: 'heading' }, h('h2', { class: 'h2', id }, several ? `Check these in the copy for ${presetName(preset)}` : 'Check these in your copy'), h('p', { class: 'muted' }, `EverySlide can’t decide these for you.${reports.length ? ' They are in your report too.' : ''}`)),
+      h('ul', { class: 'card lines' }, ...left.map((entry) => h('li', { class: 'line line--check' }, icon('eye', 'warning'),
+        h('p', {}, h('span', { class: 'strong' }, entry.title), entry.detail && h('span', { class: 'small muted' }, entry.detail)),
+        h('span', { class: 'small muted line__where' }, entry.where))))),
+  ].filter((n): n is HTMLElement => !!n);
+}
+
+/** One copy: its file, then all about it. */
+function oneCopy(copy: Copy): HTMLElement[] {
+  const { name, reports } = copy;
+  return [
+    h('div', { class: 'saved' }, icon('check', 'success'),
+      h('p', {}, h('span', { class: 'strong' }, name), h('span', { class: 'small' }, `Look in your Downloads folder${reports.length ? `. ${reports.length === 1 ? 'The report is' : 'Both reports are'} there too` : ''}.`)),
+      h('div', { class: 'saved__buttons' },
+        button('quiet', 'Download Again', () => saveDeck(copy), 'download'),
+        reports.length > 0 && button('quiet', reports.length === 1 ? 'Download Report Again' : 'Download Reports Again', () => void saveReports(copy), 'download'))),
+    ...about(copy),
+  ];
+}
+
+/** Several copies: the ZIP, then a line for each that opens to all about it. */
+function manyCopies(): HTMLElement[] {
+  const { copies, zip, failed } = app;
+  const withReports = copies[0]!.reports.length > 0;
+  return [
+    failed.length > 0 && notice('problem', `Not made: ${failed.join('; ')}.`, 'The other copies are fine. Go back to try again.'),
+    zip
+      ? h('div', { class: 'saved' }, icon('check', 'success'),
+        h('p', {}, h('span', { class: 'strong' }, zip.name), h('span', { class: 'small' }, `Look in your Downloads folder. This file holds every copy${withReports ? ' and its report' : ''}. Open it to see them.`)),
+        h('div', { class: 'saved__buttons' }, button('quiet', 'Download Again', saveZip, 'download')))
+      : notice('check', 'Download each copy below.', 'Together they are too large for one file, so nothing has been downloaded yet.'),
+    h('ul', { class: 'stack copies' }, ...copies.map((copy) => {
+      const name = presetName(copy.preset);
+      const save = button('quiet', 'Download', () => { saveDeck(copy); void saveReports(copy); }, 'download');
+      save.append(h('span', { class: 'oux-visually-hidden' }, `: ${name}`));
+      const { needsReview } = copy.counts;
+      return h('li', { class: 'card copy' },
+        h('details', {},
+          h('summary', { class: 'copy__name' }, h('span', { class: 'strong' }, name), ' ', h('span', { class: 'small muted' }, needsReview ? `${count(needsReview, 'item')} to check` : 'Nothing left on the list to check')),
+          h('div', { class: 'stack copy__about' }, ...about(copy, true))),
+        save);
+    })),
+  ].filter((n): n is HTMLElement => !!n);
+}
+
+export function doneView(): View {
+  const { copies, failed } = app;
+  const several = copies.length + failed.length > 1;
+  const still = copies.some(({ items }) => needsChecking(items));
+  const title = several ? (still ? 'Your copies still need checking' : 'Your copies are ready') : still ? 'Your copy still needs checking' : 'Your copy is ready';
   return {
     title,
     step: 5,
     content: [
       heading('Finished', title),
-      h('div', { class: 'saved' }, icon('check', 'success'),
-        h('p', {}, h('span', { class: 'strong' }, name), h('span', { class: 'small' }, `Look in your Downloads folder${reports.length ? `. ${reports.length === 1 ? 'The report is' : 'Both reports are'} there too` : ''}.`)),
-        h('div', { class: 'saved__buttons' },
-          button('quiet', 'Download Again', saveDeck, 'download'),
-          reports.length > 0 && button('quiet', reports.length === 1 ? 'Download Report Again' : 'Download Reports Again', () => void saveReports(), 'download'))),
-      noAltText > 0 && notice('check', `Images with no alt text: ${noAltText}.`, 'People who use a screen reader will not know what they show. Choose Change Fixes, keep Alternative text on, then describe each image or mark it as decorative.'),
-      h('ul', { class: 'totals' },
-        total(counts.changesApplied, counts.changesApplied === 1 ? 'change made' : 'changes made'),
-        total(counts.slidesChanged, counts.slidesChanged === 1 ? 'slide changed' : 'slides changed'),
-        total(counts.needsReview, counts.needsReview === 1 ? 'item to check' : 'items to check')),
-      growth && grown(growth),
-      addedNote && notice('info', addedNote, 'Slide numbers below are the numbers in the copy. Delete a “Slides to review” slide before you present.'),
-      left.length > 0 && h('section', { class: 'stack', 'aria-labelledby': 'left-title' },
-        h('div', { class: 'heading' }, h('h2', { class: 'h2', id: 'left-title' }, 'Check these in your copy'), h('p', { class: 'muted' }, `EverySlide can’t decide these for you.${reports.length ? ' They are in your report too.' : ''}`)),
-        h('ul', { class: 'card lines' }, ...left.map((entry) => h('li', { class: 'line line--check' }, icon('eye', 'warning'),
-          h('p', {}, h('span', { class: 'strong' }, entry.title), entry.detail && h('span', { class: 'small muted' }, entry.detail)),
-          h('span', { class: 'small muted line__where' }, entry.where))))),
-      notice('check', 'Before you share the copy, look at every slide and check the file with a screen reader.', 'Pictures of text were not checked. Automatic checks can’t prove that a presentation meets WCAG.'),
+      ...(several ? manyCopies() : oneCopy(copies[0]!)),
+      notice('check', `Before you share ${several ? 'a' : 'the'} copy, look at every slide and check the file with a screen reader.`, 'Pictures of text were not checked. Automatic checks can’t prove that a presentation meets WCAG.'),
       invitation() || (!onMac && h('p', { class: 'muted' }, 'EverySlide is free and open source. ', h('a', { href: GITHUB, target: '_blank', rel: 'noopener noreferrer' }, 'Follow the project on GitHub'), ' to hear about new versions.')),
     ].filter((n): n is HTMLElement => !!n),
     actions: [button('quiet', 'Change Fixes', () => go('fixes')), button('primary', 'Fix Another Presentation', () => void startAgain(app.unsaved), 'file')],
