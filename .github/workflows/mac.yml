@@ -39,7 +39,7 @@ jobs:
           xcodebuild test-without-building -project EverySlide.xcodeproj -scheme AccessibleSlides \
             -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/build" \
             -resultBundlePath "$RUNNER_TEMP/results.xcresult"
-      - name: Show why EverySlide quit, if it crashed
+      - name: Show why EverySlide quit, if it did
         if: failure()
         run: |
           sleep 10
@@ -48,6 +48,10 @@ jobs:
             echo "$report"
             tail -n +2 "$report" | jq -r '(.exception, .termination, .asi, .lastExceptionBacktrace // empty | tojson), (.usedImages as $i | .threads[] | select(.triggered) | .frames[:60][] | "\($i[.imageIndex].name) \(.symbol // .imageOffset) \(.sourceFile // ""):\(.sourceLine // "")")'
           done
+          # No report: macOS or another program closed it.
+          log show --last 10m --style compact --info \
+            --predicate 'eventMessage CONTAINS[c] "accessibleslides" OR process == "EverySlide"' \
+            | grep -iE 'terminat|exit|kill|quit|signal|jetsam|SIG' | cut -c1-400 | tail -150 || true
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7
