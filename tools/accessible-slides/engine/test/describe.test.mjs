@@ -33,6 +33,9 @@ test('a chart is described by its kind, title, series and the ends of its data',
 test('dates, blanks and a very long title are handled, and a chart with no data or title gets no draft', () => {
   const dated = `<c:areaChart><c:ser>${numbers('cat', [45658, 45689, 45717], 'mmm\\-yy')}${numbers('val', [1, null, 3])}</c:ser></c:areaChart>`;
   assert.equal(draft(chart(dated)), 'Area chart. From January 2025 to March 2025. Goes from 1 to 3. Highest: March 2025, 3. Lowest: January 2025, 1.');
+  const years = (format) => draft(chart(`<c:lineChart><c:ser>${numbers('cat', [2019, 2020], format)}${numbers('val', [1500, 3000])}</c:ser></c:lineChart>`));
+  assert.equal(years('General'), 'Line chart. From 2019 to 2020. Goes from 1,500 to 3,000. Highest: 2020, 3,000. Lowest: 2019, 1,500.');
+  assert.match(years('#,##0'), /From 2,019 to 2,020/);
   assert.ok(draft(chart('<c:pieChart/>', 'x'.repeat(400))).length <= 250);
   assert.equal(draft(chart('<c:pieChart/>')), undefined);
 });

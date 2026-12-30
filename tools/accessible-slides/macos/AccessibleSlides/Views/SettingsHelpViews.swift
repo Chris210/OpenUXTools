@@ -147,6 +147,9 @@ private struct AutomaticSettingsPane: View {
             Section {
                 Button {
                     model.choose(.builtIn(.both))
+                    model.settings.font = EngineSettings.defaults.font
+                    model.ownMinimumPointSize = EngineSettings.defaults.minimumPointSize
+                    model.settings.backgroundColour = EngineSettings.defaults.backgroundColour
                     unchecked = "write"
                     asksWhere = true
                     model.defaultExportFormat = nil

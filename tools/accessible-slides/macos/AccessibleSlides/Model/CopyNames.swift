@@ -20,13 +20,18 @@ enum CopyNames {
 
     /// "Talk.ppt" made for Dyslexia and other profiles: "Talk-accessible-dyslexia.pptx".
     static func suggested(for original: URL, profile: String, ending: String = "pptx") -> String {
-        let words = safeBase(profile.lowercased(), original: nil).split { $0.isWhitespace || $0 == "·" }
-        return base(suggested(for: original)) + "-" + words.joined(separator: "-") + "." + ending
+        base(suggested(for: original)) + "-" + slug(profile) + "." + ending
     }
 
-    /// Whether a file is a copy that was saved beside its original.
-    static func isCopy(_ name: String) -> Bool {
-        base(name).range(of: "-accessible( [0-9]+)?$", options: .regularExpression) != nil
+    private static func slug(_ profile: String) -> String {
+        safeBase(profile.lowercased(), original: nil).split { $0.isWhitespace || $0 == "·" }.joined(separator: "-")
+    }
+
+    /// Whether a file is a copy that was made earlier, for one of `profiles` or for none by name.
+    static func isCopy(_ name: String, profiles: [String] = []) -> Bool {
+        // A second profile of the same name has "-2", and a second copy " 2".
+        let slugs = profiles.map { "-" + NSRegularExpression.escapedPattern(for: slug($0)) + "(-[0-9]+)?" }
+        return base(name).range(of: "-accessible(" + slugs.joined(separator: "|") + ")?( [0-9]+)?$", options: .regularExpression) != nil
     }
 
     /// The file name without the ending of one of the copy's formats.

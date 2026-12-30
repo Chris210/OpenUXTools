@@ -28,15 +28,16 @@ enum FolderScan {
             && DeckOpening.route(for: url) == .notAPresentation && !isPackage(url)
     }
 
+    /// `profiles` are the names that copies made earlier may end with.
     /// Stops early, with what it has, when its task is cancelled.
-    static func scan(_ chosen: [URL], subfolders: Bool) -> Result {
+    static func scan(_ chosen: [URL], subfolders: Bool, profiles: [String] = []) -> Result {
         var result = Result()
         var seen = Set<String>()
         func add(_ url: URL, in folder: String, choseIt: Bool) {
             guard seen.insert(url.standardizedFileURL.path).inserted else { return }
             switch DeckOpening.route(for: url) {
             case .read, .convertWithKeynote, .convertWithLibreOffice:
-                if !choseIt, CopyNames.isCopy(url.lastPathComponent) { result.leftOut.append(url) } else { result.files.append(Found(url: url, folder: folder)) }
+                if !choseIt, CopyNames.isCopy(url.lastPathComponent, profiles: profiles) { result.leftOut.append(url) } else { result.files.append(Found(url: url, folder: folder)) }
             case .pdf, .macros: result.leftOut.append(url)
             case .notAPresentation: if choseIt { result.leftOut.append(url) }
             }

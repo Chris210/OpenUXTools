@@ -126,20 +126,20 @@ export function step(from: Screen, by: 1 | -1): Screen {
 }
 
 /** The choices made so far, without the time, so the same choices always read the same. */
-function choices(deck: Deck) {
+export function choicesOf(deck: Deck) {
   const { commentDate: _, ...options } = runOptions(deck);
   return options;
 }
 
 /** A deck that holds one slide of the copy these choices would make. */
-export const fixedSlide = (deck: Deck, slide: number) => ask(deck, 'fixedSlide', [choices(deck), slide]);
+export const fixedSlide = (deck: Deck, slide: number) => ask(deck, 'fixedSlide', [choicesOf(deck), slide]);
 
 let previewed: { key: string; answer: Promise<Answer<'preview'>> } | null = null;
 
 /** The reading order and what will be left to check, with the choices made so far. Worked out once for the same choices. */
 export function preview(): Promise<Answer<'preview'>> {
   const deck = app.deck!;
-  const options = choices(deck);
+  const options = choicesOf(deck);
   const key = JSON.stringify([deck.id, options]);
   if (previewed?.key !== key) {
     const answer = ask(deck, 'preview', [options]);

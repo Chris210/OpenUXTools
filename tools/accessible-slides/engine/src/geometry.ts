@@ -25,7 +25,7 @@ function xfrmOf(el: Element | null | undefined): Element | null {
   return xfrm ?? null;
 }
 
-function boxOf(xfrm: Element | null): Box | null {
+export function boxOf(xfrm: Element | null): Box | null {
   const off = xfrm ? kid(xfrm, NS.a, 'off') : null;
   const ext = xfrm ? kid(xfrm, NS.a, 'ext') : null;
   if (!off || !ext) return null;
@@ -126,6 +126,8 @@ export function drawnBox(shape: ShapeInfo, slide: Slide): DrawnBox | null {
   }
   return out;
 }
+
+export const overlaps = (a: Box, b: Box): boolean => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
 
 function overlapShare(inner: Box, outer: Box): number {
   const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);

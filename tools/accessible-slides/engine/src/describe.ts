@@ -35,8 +35,8 @@ const formatOf = (data: Element | null): string => (data && (textOf(firstDesc(da
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** A number the way the chart shows it: a date, a percentage or an amount of money. */
-export function shown(value: string | number, format: string, from1904 = false): string {
+/** A number the way the chart shows it: a date, a percentage or an amount of money. Labels are not `grouped`: a year is 2019, not 2,019. */
+export function shown(value: string | number, format: string, from1904 = false, grouped = true): string {
   const n = Number(value);
   if (value === '' || !Number.isFinite(n)) return String(value);
   // Words in quotes and brackets are not part of the pattern.
@@ -47,7 +47,7 @@ export function shown(value: string | number, format: string, from1904 = false):
   }
   const percent = pattern.includes('%');
   const size = Math.abs(percent ? n * 100 : n);
-  const digits = Number(size < 1 ? size.toPrecision(2) : size.toFixed(size < 100 ? 1 : 0)).toLocaleString('en-GB', { maximumFractionDigits: 8 });
+  const digits = Number(size < 1 ? size.toPrecision(2) : size.toFixed(size < 100 ? 1 : 0)).toLocaleString('en-GB', { maximumFractionDigits: 8, useGrouping: grouped });
   const money = /[£$€¥]/.exec(format.replace(/\[\$-[^\]]*\]/g, ''))?.[0] ?? '';
   return `${n < 0 ? 'minus ' : ''}${money}${digits}${percent ? '%' : ''}`;
 }
@@ -82,7 +82,7 @@ export function describeChart(doc: Document): string | null {
         // Labels in several levels: the first level is the one along the axis.
         const names = points(labels && (firstDesc(labels, NS.c, 'lvl') ?? labels));
         const dated = formatOf(labels);
-        return { name: textOf(firstDesc(kid(ser, NS.c, 'tx'), NS.c, 'v')).trim(), ...pair(points(numbers), names, (label) => (dated ? shown(label, dated, from1904) : label)), format: formatOf(numbers) };
+        return { name: textOf(firstDesc(kid(ser, NS.c, 'tx'), NS.c, 'v')).trim(), ...pair(points(numbers), names, (label) => (dated ? shown(label, dated, from1904, dated.includes(',')) : label)), format: formatOf(numbers) };
       })
     : modern.flatMap((ser) => {
         // These draw groups of the data, not the numbers saved with them.

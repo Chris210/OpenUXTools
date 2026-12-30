@@ -184,7 +184,7 @@ enum OnDeviceIntelligence {
     /// The same deck should get the same suggestions each time it is opened,
     /// so titles and alt text use greedy sampling (no randomness).
     @available(macOS 26.0, *)
-    static var steadyOptions: GenerationOptions { GenerationOptions(sampling: .greedy) }
+    static var steadyOptions: GenerationOptions { GenerationOptions(samplingMode: .greedy) }
 
     /// Asks the on-device model for one value of `type`. A new session is made
     /// for each request, so slides never see each other's text and the context

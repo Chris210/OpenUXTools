@@ -11,7 +11,7 @@ import type { ShapeInfo } from './pptx.ts';
 import { runFont, runStyle } from './style.ts';
 import { Context, plural } from './context.ts';
 import { readingLimit } from './catalogue.ts';
-import { averageGlyphWidth, drawnBox, setShapeBox, shapeBox } from './geometry.ts';
+import { averageGlyphWidth, drawnBox, overlaps, setShapeBox, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { markText, ownSlides, sentences, slideParagraphs } from './checks-calm.ts';
 import { inheritedParagraph, lineSpacingOf, paragraphGap, slideLanguages } from './checks-text.ts';
@@ -73,7 +73,6 @@ export function checkTextPictures(ctx: Context): void {
 const right = (b: Box) => b.x + b.cx;
 const bottom = (b: Box) => b.y + b.cy;
 const centre = (b: Box) => ({ x: b.x + b.cx / 2, y: b.y + b.cy / 2 });
-const overlaps = (a: Box, b: Box) => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
 
 /** AA allows a small target when a 24 pixel circle around its middle touches no other target, or the circle of another small one. */
 function wellSpaced(target: Box, others: Box[], least: number): boolean {

@@ -88,7 +88,7 @@ enum KeynoteConverter {
         } catch let failure as KeynoteEvents.Failure {
             switch failure.code {
             case -1743, -10004:
-                throw ConversionError(message: String(localized: "Keynote access was denied. In System Settings > Privacy & Security > Automation, allow Every Slide to control Keynote and try again."))
+                throw ConversionError(message: String(localized: "Keynote access was denied. In System Settings > Privacy & Security > Automation, allow EverySlide to control Keynote and try again."))
             case -1712:
                 throw ConversionError(message: String(localized: "Keynote timed out. Check for an open dialog in Keynote and try again."))
             case -600, -609:

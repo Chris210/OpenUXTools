@@ -20,7 +20,7 @@ import type { ShapeInfo, Slide } from './pptx.ts';
 import { blend, fillOf, hslToRgb, resolveColour, rgbToHsl, slideBackground } from './style.ts';
 import type { RGB } from './style.ts';
 import { setBackground, solidFill } from './edit.ts';
-import { shapeBox } from './geometry.ts';
+import { boxOf, overlaps, shapeBox } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import type { CheckId } from './catalogue.ts';
 import { Context, plural } from './context.ts';
@@ -272,15 +272,6 @@ function ownXfrm(shape: ShapeInfo): Element | null {
   return kid(kid(shape.el, NS.p, 'spPr'), NS.a, 'xfrm');
 }
 
-function boxFromXfrm(xfrm: Element | null): Box | null {
-  const off = xfrm ? kid(xfrm, NS.a, 'off') : null;
-  const ext = xfrm ? kid(xfrm, NS.a, 'ext') : null;
-  if (!off || !ext) return null;
-  return { x: Number(off.getAttribute('x') ?? 0), y: Number(off.getAttribute('y') ?? 0), cx: Number(ext.getAttribute('cx') ?? 0), cy: Number(ext.getAttribute('cy') ?? 0) };
-}
-
-const overlap = (a: Box, b: Box) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
-
 /**
  * Titles moved away from where the slide's layout puts them. The title goes
  * back to the layout's position (its own position is removed, so it inherits
@@ -293,7 +284,7 @@ export function checkConsistentLayout(ctx: Context): void {
     const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === 'title' && s.placeholder);
     if (!title?.placeholder) continue;
     const xfrm = ownXfrm(title);
-    const own = boxFromXfrm(xfrm);
+    const own = boxOf(xfrm);
     if (!own || own.y < 0) continue; // inherits its place already, or is a title added above the slide
     if (!shapeText(title.el).trim()) continue;
     const reference = shapeBox({ ...title, el: stripped(title.el) }, slide);
@@ -305,7 +296,7 @@ export function checkConsistentLayout(ctx: Context): void {
       .map((s) => shapeBox(s, slide))
       .filter((b): b is Box => !!b);
     const roomy = reference.cx >= own.cx * 0.9 && reference.cy >= own.cy * 0.9;
-    const safe = roomy && !others.some((b) => overlap(b, reference));
+    const safe = roomy && !others.some((b) => overlaps(b, reference));
     ctx.mark(`consistent-layout:${slide.number}`, slide, [title.el]);
     const fix = ctx.report('consistent-layout', slide.number, {
       count: 1,

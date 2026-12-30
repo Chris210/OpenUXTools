@@ -43,4 +43,12 @@ test('the line that cannot be used is named', () => {
   assert.deepEqual(read('00:01.000 --> 00:02.000\nHi\n\nNo time here'), { count: 1, problem: 5 });
   assert.deepEqual(read('00:02.000 --> 00:01.000\nHi'), { count: 0, problem: 1 });
   assert.deepEqual(read(''), { count: 0, problem: null });
+  assert.deepEqual(read('WEBVTT\nKind: captions\n00:01.000 --> 00:02.000\nHi\n\n00:03.000 --> 00:04.000\nBye'), { count: 2, problem: null });
+  assert.deepEqual(read('WEBVTT\n\n00:03.000 --> 00:01.000\nBye'), { count: 0, problem: 3 });
+});
+
+test('a less-than sign is saved so that players show it, and tags stay', () => {
+  const text = '00:01.000 --> 00:02.000\n<v Ann>Is 5 < 6 & <i>a</i> <b?';
+  const { files } = apply(deck(video(5, true)), { captions: { 's1:5': { text, lang: 'en-GB', reviewed: true } } });
+  assert.ok(part(files, 'ppt/media/captions1.vtt').endsWith('\n<v Ann>Is 5 &lt; 6 & <i>a</i> &lt;b?\n'));
 });

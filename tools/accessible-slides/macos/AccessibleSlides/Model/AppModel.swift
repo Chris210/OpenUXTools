@@ -634,7 +634,7 @@ final class AppModel {
         isSettingUp = false
         openProblem = nil
         mode = .automatic
-        batch = Batch(profile: profileChoice, canOpen: { route in
+        batch = Batch(profile: profileChoice, profileNames: copyProfiles.map(\.name), canOpen: { route in
             switch route {
             case .convertWithKeynote: KeynoteConverter.isAvailable
             case .convertWithLibreOffice: OfficeConverter.isAvailable

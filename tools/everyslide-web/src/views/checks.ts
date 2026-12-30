@@ -319,7 +319,7 @@ export function titlesView(): View {
   countAdded();
 
   const cards = titles.map(({ slide, suggestion }) => {
-    const input = h('input', { type: 'text', id: `title-${slide}`, class: 'field', 'aria-describedby': `reason-${slide} error-${slide}`, oninput: () => problem('') });
+    const input = h('input', { type: 'text', id: `title-${slide}`, class: 'field', 'aria-describedby': `reason-${slide} error-${slide}`, oninput: () => { problem(''); keep(); } });
     input.value = deck.titles[slide]?.text ?? suggestion;
     const error = h('p', { id: `error-${slide}`, class: 'small danger strong' });
     const problem = (text: string) => {
@@ -327,37 +327,45 @@ export function titlesView(): View {
       input.toggleAttribute('aria-invalid', !!text);
     };
     const state = h('span', { class: 'small' });
-    const use = button('secondary', '', () => {
+    /** Kept as it is typed, so an edit is not lost without Use This Title. */
+    const keep = () => {
+      const text = input.value.trim();
+      if (text) deck.titles[slide] = { text, reviewed: true };
+      else delete deck.titles[slide];
       changed();
-      if (deck.titles[slide]) {
-        delete deck.titles[slide];
-        update();
+      say();
+    };
+    const use = button('secondary', '', () => {
+      if (input.readOnly) {
+        update(false);
         input.focus();
         return;
       }
-      const text = input.value.trim();
-      if (!text) {
+      if (!input.value.trim()) {
         problem('Type a title first.');
         input.focus();
         return;
       }
-      deck.titles[slide] = { text, reviewed: true };
-      update();
+      keep();
+      update(true);
       announce(`Title added to slide ${slide}.`);
     });
-    const update = () => {
+    const say = () => {
       const added = !!deck.titles[slide];
-      card.classList.toggle('card--done', added);
-      input.readOnly = added;
       state.className = `small ${added ? 'success strong' : 'muted'}`;
       state.replaceChildren(...(added ? [icon('check'), 'Title added'] : ['Suggested title']));
-      use.replaceChildren(h('span', {}, added ? 'Change Title' : 'Use This Title'), h('span', { class: 'oux-visually-hidden' }, ` for slide ${slide}`));
       countAdded();
+    };
+    const update = (done: boolean) => {
+      card.classList.toggle('card--done', done);
+      input.readOnly = done;
+      use.replaceChildren(h('span', {}, done ? 'Change Title' : 'Use This Title'), h('span', { class: 'oux-visually-hidden' }, ` for slide ${slide}`));
+      say();
     };
     const card = h('li', { class: 'card title' }, slidePicture(deck, slide), h('div', { class: 'title__form' },
       h('div', { class: 'title__top' }, h('h2', { class: 'h3' }, h('label', { for: input.id }, `Slide ${slide}`)), state),
       input, h('p', { id: `reason-${slide}`, class: 'small muted' }, titleReason(deck, slide)), error, use));
-    update();
+    update(!!deck.titles[slide]);
     return card;
   });
 

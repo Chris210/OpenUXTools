@@ -6,8 +6,7 @@
 import { SOURCES, checksAt, readingLimit } from './catalogue.ts';
 import type { CheckDefinition, Level, Settings } from './catalogue.ts';
 import type { Item } from './context.ts';
-
-const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+import { escapeXml as escape } from './xml.ts';
 
 /**
  * Slide numbers as they are in the saved copy, which may start with an added

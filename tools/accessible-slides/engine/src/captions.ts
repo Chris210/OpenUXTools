@@ -37,11 +37,13 @@ export function readCaptions(source: string): { cues: Cue[]; problem: number | n
   const lines = plainText(source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')).split('\n');
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i]!.trim()) continue;
-    const from = i;
+    let from = i;
     while (i < lines.length && lines[i]!.trim()) i++;
+    // Some files have no blank line between their heading and the first caption.
+    if (/^WEBVTT\b/.test(lines[from]!)) while (from < i && !lines[from]!.includes('-->')) from++;
     const block = lines.slice(from, i);
     // The file's heading, and WebVTT's comments and styles, are not captions.
-    if (/^(WEBVTT|NOTE|STYLE|REGION)\b/.test(block[0]!)) continue;
+    if (!block.length || /^(NOTE|STYLE|REGION)\b/.test(block[0]!)) continue;
     // A name or a number may come before the time.
     const at = block[0]!.includes('-->') ? 0 : 1;
     const [start, end] = (block[at] ?? '').split('-->').map((time) => seconds(time.trim().split(/\s/)[0]!));
@@ -58,8 +60,11 @@ const clock = (time: number): string => {
   return `${two(ms / 3600000)}:${two((ms / 60000) % 60)}:${two((ms / 1000) % 60)}.${String(ms % 1000).padStart(3, '0')}`;
 };
 
+/** A "<" that starts no tag or time. Players read one as a tag and hide the words after it. */
+const LONE_LESS_THAN = /<(?!\/?(?:[bciuv]|rt|ruby|lang|font)\b[^<>]*>|[\d:.]+>)/gi;
+
 export const writeCaptions = (cues: Cue[]): string =>
-  `WEBVTT\n\n${cues.map(({ start, end, text }) => `${clock(start)} --> ${clock(end)}\n${text.replace(/-->/g, '→').replace(/\n\s*\n/g, '\n')}\n`).join('\n')}`;
+  `WEBVTT\n\n${cues.map(({ start, end, text }) => `${clock(start)} --> ${clock(end)}\n${text.replace(/-->/g, '→').replace(LONE_LESS_THAN, '&lt;').replace(/\n\s*\n/g, '\n')}\n`).join('\n')}`;
 
 const mediaOf = (video: Element): Element | null => desc(video, NS.p14, 'media').find((m) => m.getAttributeNS(NS.r, 'embed')) ?? null;
 

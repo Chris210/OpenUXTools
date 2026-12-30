@@ -66,7 +66,7 @@ second.typesLeftOut = ["pptx"]
 check(second.files.map(\.type) == ["ppt"], "a kind of file can be left out")
 second.typesLeftOut = []
 onCopy = { second.cancel() }
-second.start(for: [dyslexia])
+second.start(for: [dyslexia, autism])
 await second.work?.value
 check(second.folder?.lastPathComponent == "EverySlide copies 2", "an earlier folder of copies is never added to")
 check(second.stage == .finished && second.savedCount == 0 && second.failedCount == 0, "Cancel stops the rest, and is not a failure")

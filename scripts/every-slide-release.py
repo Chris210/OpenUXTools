@@ -39,4 +39,4 @@ ET.SubElement(new, 'description', {sparkle + 'format': 'plain-text'}).text = not
 channel.insert(list(channel).index(channel.find('item')), new)
 ET.indent(history, space='    ')
 history.write(dest, encoding='utf-8', xml_declaration=True)
-print('Prepared Every Slide', version, 'build', build)
+print('Prepared EverySlide', version, 'build', build)
