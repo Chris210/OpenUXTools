@@ -19,6 +19,8 @@ func captions(_ words: [SpokenWord]) -> [[String]] {
 
 check(CaptionText.webVTT(words("Hello there.")) == "WEBVTT\n\n00:00:00.000 --> 00:00:00.600\nHello there.\n", "words become one caption with its times")
 check(captions(words("One. Two.")).map(\.last) == ["One.", "Two."], "each sentence is a caption")
+let after = "Hello. Today we look.".split(separator: " ").enumerated().map { SpokenWord(text: $1 + " ", start: Double($0), end: Double($0) + 0.9) }
+check(captions(after).map(\.last) == ["Hello.", "Today we look."], "a space after each word keeps words apart and sentences separate")
 check(captions(words("Before") + words(" after", from: 3)).count == 2, "a pause starts a new caption")
 let long = captions(words(String(repeating: "syllable ", count: 40)))
 check(long.count > 1 && long.allSatisfy { $0.count <= 3 && $0.dropFirst().allSatisfy { $0.count <= CaptionText.longestLine } }, "a long sentence is split into two short lines at a time")
