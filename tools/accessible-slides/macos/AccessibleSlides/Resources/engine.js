@@ -154,9 +154,9 @@ var AccessibleSlidesEngine = (function(exports) {
 			level: "A",
 			group: "Perceivable",
 			title: "Captions for video",
-			description: "Flags embedded video so you can check it has captions.",
+			description: "Lists videos with no caption track, and adds the captions you write or check. They are saved with the video, so people can switch them on.",
 			reference: "SC 1.2.2 Captions (Prerecorded) · A",
-			behaviour: "flag",
+			behaviour: "review",
 			defaultOn: true
 		},
 		{
@@ -508,6 +508,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			description: "Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed.",
 			reference: COGA,
 			behaviour: "flag",
+			defaultOn: true
+		},
+		{
+			id: "hidden-text",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Hidden text",
+			description: "Removes text nobody can see but screen readers can still read: off the slide, covered by an object, hidden, see-through, tiny or the same colour as its background. Also removes invisible characters. Titles and animated text are kept.",
+			reference: "SC 1.4.3 exempts text not visible to anyone",
+			behaviour: "review",
 			defaultOn: true
 		},
 		{
@@ -1040,7 +1050,11 @@ var AccessibleSlidesEngine = (function(exports) {
 	/** The changes the audience's limits belong to. */
 	var LANGUAGE = ["long-sentences", "reading-level"];
 	/** Useful to anyone, or set by the person or the need: a background colour does nothing until there is one. */
-	var ALWAYS = ["leftover-text", "background-colour"];
+	var ALWAYS = [
+		"leftover-text",
+		"hidden-text",
+		"background-colour"
+	];
 	/** The changes that are on: every WCAG check, and the ones `wanted` picks. */
 	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" || wanted(c)).map((c) => c.id)]));
 	var these = (...ids) => ({
@@ -1118,7 +1132,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: {},
 			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
-			on: on$1(() => false),
+			on: on$1((c) => c.id === "hidden-text"),
 			lists: everything
 		}
 	];
@@ -9203,8 +9217,11 @@ var AccessibleSlidesEngine = (function(exports) {
 		r: "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 		rel: "http://schemas.openxmlformats.org/package/2006/relationships",
 		c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
+		cx: "http://schemas.microsoft.com/office/drawing/2014/chartex",
+		m: "http://schemas.openxmlformats.org/officeDocument/2006/math",
 		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
 		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
+		p173: "http://schemas.microsoft.com/office/powerpoint/2017/3/main",
 		ahyp: "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor",
 		adec: "http://schemas.microsoft.com/office/drawing/2017/decorative"
 	};
@@ -9448,6 +9465,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		excluded: true,
 		reviewed: true,
 		altText: true,
+		captions: true,
 		titles: true,
 		commentDate: true,
 		languageHints: true,
@@ -9509,6 +9527,12 @@ var AccessibleSlidesEngine = (function(exports) {
 				/** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
 				"readingKeys",
 				/* @__PURE__ */ new Map()
+			);
+			_defineProperty(
+				this,
+				/** Runs nobody can see (see checks-hidden.ts). Later checks never bring them into view: they may be answers or notes. */
+				"hiddenText",
+				/* @__PURE__ */ new Set()
 			);
 			_defineProperty(
 				this,
@@ -9904,6 +9928,11 @@ var AccessibleSlidesEngine = (function(exports) {
 			this.docs.set(partPath, doc);
 			this.touch(partPath);
 		}
+		/** Adds a new part that is not XML. */
+		putFile(partPath, bytes, contentType) {
+			this.files.set(partPath, bytes);
+			this.addContentType(partPath, contentType);
+		}
 		/** Adds a relationship from one part to another and returns its id. */
 		addRelationship(partPath, type, target) {
 			const slash = partPath.lastIndexOf("/");
@@ -10223,7 +10252,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	function where(item, at) {
 		return item.slide === 0 ? "Whole presentation" : `Slide ${at(item.slide)}`;
 	}
-	function list(items, empty, at, checks) {
+	function list$1(items, empty, at, checks) {
 		if (!items.length) return `<p>${escape$2(empty)}</p>`;
 		return `<ul>${items.map((i) => {
 			const check = checks.find((c) => c.id === i.checkId);
@@ -10379,21 +10408,21 @@ ${level === "AAA" ? "<p>W3C’s guidance on documents does not cover level AAA, 
 
 <h2>Still needs your review (${leftToCheck(review)})</h2>
 <p>Alt text and slide titles written automatically are listed here until someone checks them.</p>
-${list(review, "Nothing is waiting for review.", at, checks)}
-${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list(seen, "", at, checks)}\n` : ""}
-${outside.length ? `<h2>Outside the profile you chose, not checked by a person (${outside.length})</h2>\n<p>EverySlide found these but did not ask about them, because they are not part of the profile. They can still be accessibility problems.</p>\n${list(outside, "", at, checks)}\n` : ""}
+${list$1(review, "Nothing is waiting for review.", at, checks)}
+${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list$1(seen, "", at, checks)}\n` : ""}
+${outside.length ? `<h2>Outside the profile you chose, not checked by a person (${outside.length})</h2>\n<p>EverySlide found these but did not ask about them, because they are not part of the profile. They can still be accessibility problems.</p>\n${list$1(outside, "", at, checks)}\n` : ""}
 <h2>Only a person can check these</h2>
 <ul>${byPerson.map((t) => `<li>${escape$2(t)}</li>`).join("")}</ul>
 
 <h2>Changes applied (${fixed.length})</h2>
-${list(fixed, "No changes were applied.", at, checks)}
+${list$1(fixed, "No changes were applied.", at, checks)}
 
 <h2>Changes you undid (${excluded.length})</h2>
-${list(excluded, "You kept every change.", at, checks)}
+${list$1(excluded, "You kept every change.", at, checks)}
 
 <h2>Checks turned off (${off.length})</h2>
 ${off.length ? `<ul>${off.map((c) => `<li>${escape$2(c.title)} (${escape$2(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
-${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list(offWithIssues, "", at, checks)}` : ""}
+${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list$1(offWithIssues, "", at, checks)}` : ""}
 ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>` : ""}
 
 <h2>Settings used</h2>
@@ -10416,6 +10445,399 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	/** Turns a Harvard reference written in Markdown (*italic*, [url](url)) into HTML. */
 	function harvardHtml(markdown) {
 		return escape$2(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
+	}
+	// engine/src/describe.ts
+	/** The longest suggestion, so it stays a short description (see LONG_ALT_TEXT). */
+	var LONGEST = 250;
+	var CHART_TYPES = {
+		barChart: "Column chart",
+		bar3DChart: "Column chart",
+		lineChart: "Line chart",
+		line3DChart: "Line chart",
+		pieChart: "Pie chart",
+		pie3DChart: "Pie chart",
+		ofPieChart: "Pie chart",
+		doughnutChart: "Doughnut chart",
+		areaChart: "Area chart",
+		area3DChart: "Area chart",
+		scatterChart: "Scatter chart",
+		bubbleChart: "Bubble chart",
+		radarChart: "Radar chart",
+		stockChart: "Stock chart",
+		surfaceChart: "Surface chart",
+		surface3DChart: "Surface chart",
+		waterfall: "Waterfall chart",
+		treemap: "Treemap",
+		sunburst: "Sunburst chart",
+		funnel: "Funnel chart",
+		boxWhisker: "Box plot",
+		clusteredColumn: "Histogram",
+		regionMap: "Map chart"
+	};
+	/** The points PowerPoint saved with the chart, by position; blanks are left out. Works for both kinds of chart part. */
+	function points(data) {
+		const all = data ? [...desc(data, NS.c, "pt"), ...desc(data, NS.cx, "pt")] : [];
+		return new Map(all.map((pt) => [Number(pt.getAttribute("idx") ?? 0), (textOf(kid(pt, NS.c, "v")) || textOf(pt)).replace(/\s+/g, " ").trim()]));
+	}
+	var formatOf = (data) => data && (textOf(firstDesc(data, NS.c, "formatCode")) || firstDesc(data, NS.cx, "lvl")?.getAttribute("formatCode")) || "";
+	var MONTHS = [
+		"January",
+		"February",
+		"March",
+		"April",
+		"May",
+		"June",
+		"July",
+		"August",
+		"September",
+		"October",
+		"November",
+		"December"
+	];
+	/** A number the way the chart shows it: a date, a percentage or an amount of money. */
+	function shown(value, format, from1904 = false) {
+		const n = Number(value);
+		if (value === "" || !Number.isFinite(n)) return String(value);
+		const pattern = format.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").split(";")[0];
+		if (/[dy]|mmm/i.test(pattern)) {
+			const date = /* @__PURE__ */ new Date(Math.round(n + (from1904 ? 1462 : 0) - 25569) * 864e5);
+			return [
+				/d/i.test(pattern) && date.getUTCDate(),
+				/m/i.test(pattern) && MONTHS[date.getUTCMonth()],
+				/y/i.test(pattern) && date.getUTCFullYear()
+			].filter(Boolean).join(" ");
+		}
+		const percent = pattern.includes("%");
+		const size = Math.abs(percent ? n * 100 : n);
+		const digits = Number(size < 1 ? size.toPrecision(2) : size.toFixed(size < 100 ? 1 : 0)).toLocaleString("en-GB", { maximumFractionDigits: 8 });
+		const money = /[£$€¥]/.exec(format.replace(/\[\$-[^\]]*\]/g, ""))?.[0] ?? "";
+		return `${n < 0 ? "minus " : ""}${money}${digits}${percent ? "%" : ""}`;
+	}
+	/** The words of a title, typed on the chart or taken from a cell. */
+	function titleText(title) {
+		if (!title) return "";
+		return ([...desc(title, NS.a, "t")].map(textOf).join("") || textOf(firstDesc(title, NS.c, "v")) || textOf(firstDesc(title, NS.cx, "v"))).replace(/\s+/g, " ").trim();
+	}
+	var chartTitle = (doc) => titleText(path(doc.documentElement, NS.c, "chart", "title") ?? path(doc.documentElement, NS.cx, "chart", "title"));
+	var list = (words) => words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0] ?? "";
+	/** What kind of chart it is, its title, and the start, end, highest and lowest of its data. Null when nothing is known but its kind. */
+	function describeChart(doc) {
+		const root = doc.documentElement;
+		const area = path(root, NS.c, "chart", "plotArea");
+		const plots = area ? kids(area, NS.c).filter((k) => k.localName in CHART_TYPES) : [];
+		const modern = desc(root, NS.cx, "series").filter((s) => s.getAttribute("layoutId") in CHART_TYPES);
+		const code = plots[0]?.localName ?? modern[0]?.getAttribute("layoutId");
+		if (!code) return null;
+		const sideways = kid(plots[0], NS.c, "barDir")?.getAttribute("val") === "bar";
+		const kind = plots.some((p) => p.localName !== code) ? "Combined chart" : sideways ? "Bar chart" : CHART_TYPES[code];
+		const from1904 = kid(root, NS.c, "date1904")?.getAttribute("val") === "1";
+		const drawn = (plots.length ? plots.flatMap((plot) => kids(plot, NS.c, "ser")).map((ser) => {
+			const labels = kid(ser, NS.c, "cat") ?? kid(ser, NS.c, "xVal");
+			const numbers = kid(ser, NS.c, "val") ?? kid(ser, NS.c, "yVal");
+			const names = points(labels && (firstDesc(labels, NS.c, "lvl") ?? labels));
+			const dated = formatOf(labels);
+			return {
+				name: textOf(firstDesc(kid(ser, NS.c, "tx"), NS.c, "v")).trim(),
+				...pair(points(numbers), names, (label) => dated ? shown(label, dated, from1904) : label),
+				format: formatOf(numbers)
+			};
+		}) : modern.flatMap((ser) => {
+			if (["boxWhisker", "clusteredColumn"].includes(ser.getAttribute("layoutId"))) return [];
+			const id = kid(ser, NS.cx, "dataId")?.getAttribute("val");
+			const data = desc(root, NS.cx, "data").find((d) => d.getAttribute("id") === id) ?? null;
+			const numbers = kid(data, NS.cx, "numDim");
+			return [{
+				name: "",
+				...pair(points(numbers), points(kid(kid(data, NS.cx, "strDim"), NS.cx, "lvl")), (label) => label),
+				format: formatOf(numbers)
+			}];
+		})).filter((s) => s.values.length);
+		const title = chartTitle(doc) || (drawn.length === 1 ? drawn[0].name : "");
+		const axes = area ? kids(area, NS.c).filter((k) => k.localName.endsWith("Ax")).map((axis) => titleText(kid(axis, NS.c, "title"))).filter(Boolean) : [];
+		if (!title && !drawn.length) return null;
+		const sentences = [`${kind}${title ? `: ${title.replace(/[.\s]+$/, "")}` : ""}.`];
+		if (drawn.length > 1) sentences.push(`${drawn.length} series${drawn.every((s) => s.name) && drawn.length <= 6 ? `: ${list(drawn.map((s) => s.name))}` : ""}.`);
+		if (drawn.length) sentences.push(...facts(drawn, code));
+		if (axes.length) sentences.push(`Axes: ${list(axes)}.`);
+		return sentences.reduce((all, next) => `${all} ${next}`.length <= LONGEST ? `${all} ${next}` : all).slice(0, LONGEST);
+	}
+	function pair(values, names, name) {
+		const known = [...values].filter(([, v]) => v !== "" && Number.isFinite(Number(v)));
+		return {
+			labels: known.map(([i]) => names.has(i) ? name(names.get(i)) : ""),
+			values: known.map(([, v]) => Number(v))
+		};
+	}
+	/** What the data says, the most useful first: parts of a whole, change along a line, or the extremes. */
+	function facts(series, code) {
+		const at = (s, i) => `${s.labels[i] ? `${s.labels[i]}${series.length > 1 && s.name ? ` in ${s.name}` : ""}, ` : series.length > 1 && s.name ? `${s.name}, ` : ""}${shown(s.values[i], s.format)}`;
+		const first = series[0];
+		if (/^(pie|pie3D|ofPie|doughnut)Chart$/.test(code)) {
+			const total = first.values.reduce((a, b) => a + b, 0);
+			const share = (i) => `${first.labels[i] || `slice ${i + 1}`}, ${shown(first.values[i] / total, "0%")}`;
+			const order = first.values.map((_, i) => i).sort((a, b) => first.values[b] - first.values[a]);
+			if (!(total > 0) || first.values.some((v) => v < 0)) return [];
+			return [`${plural(order.length, "slice")}, largest first: ${order.slice(0, 5).map(share).join("; ")}${order.length > 5 ? `; and ${order.length - 5} smaller` : ""}.`];
+		}
+		const all = series.flatMap((s) => s.values.map((value, i) => ({
+			s,
+			i,
+			value
+		})));
+		const comparable = new Set(series.map((s) => s.format)).size === 1;
+		const highest = all.reduce((a, b) => b.value > a.value ? b : a);
+		const lowest = all.reduce((a, b) => b.value < a.value ? b : a);
+		const out = [];
+		if (/^(line|line3D|area|area3D|stock)Chart$/.test(code) && first.values.length > 1) {
+			const last = first.values.length - 1;
+			if (first.labels[0] && first.labels[last]) out.push(`From ${first.labels[0]} to ${first.labels[last]}.`);
+			for (const s of series.slice(0, 4)) if (s.values.length > 1) out.push(`${series.length > 1 && s.name ? `${s.name} goes from` : "Goes from"} ${shown(s.values[0], s.format)} to ${shown(s.values[s.values.length - 1], s.format)}.`);
+		} else if (first.labels[0]) out.push(`${plural(Math.max(...series.map((s) => s.values.length)), "category", "categories")}.`);
+		if (comparable && highest.value !== lowest.value) out.push(`Highest: ${at(highest.s, highest.i)}.`, `Lowest: ${at(lowest.s, lowest.i)}.`);
+		return out;
+	}
+	var equations = (el) => desc(el, NS.m, "oMath");
+	/** True for an equation made with the older Equation Editor or MathType: a picture, with nothing to describe it from. */
+	var isOldEquation = (el) => desc(el, NS.p, "oleObj").some((ole) => /^Equation\./i.test(ole.getAttribute("progId") ?? ""));
+	/** The equations of a text box in words, as they would be read aloud. Null when there is none. */
+	function describeEquations(el) {
+		const said = equations(el).map((math) => tidy(inside(math))).filter(Boolean);
+		return said.length ? `${said.length === 1 ? "Equation" : "Equations"}: ${said.join("; ")}.` : null;
+	}
+	var tidy = (words) => words.replace(/\s+([,;])/g, "$1").replace(/\s+/g, " ").trim();
+	var SYMBOLS = {
+		"+": "plus",
+		"−": "minus",
+		"-": "minus",
+		"–": "minus",
+		"±": "plus or minus",
+		"∓": "minus or plus",
+		"×": "times",
+		"⋅": "times",
+		"·": "times",
+		"∙": "times",
+		"*": "times",
+		"∗": "times",
+		"÷": "divided by",
+		"/": "divided by",
+		"∕": "divided by",
+		"=": "equals",
+		"≠": "is not equal to",
+		"≈": "is approximately equal to",
+		"≅": "is congruent to",
+		"≡": "is identical to",
+		"∼": "is distributed as",
+		"~": "is distributed as",
+		"∝": "is proportional to",
+		"<": "is less than",
+		">": "is greater than",
+		"≤": "is less than or equal to",
+		"≥": "is greater than or equal to",
+		"≪": "is much less than",
+		"≫": "is much greater than",
+		"∞": "infinity",
+		"∂": "partial",
+		"∇": "del",
+		"∆": "delta",
+		"∑": "the sum of",
+		"∏": "the product of",
+		"∫": "the integral of",
+		"√": "the square root of",
+		"%": "percent",
+		"°": "degrees",
+		"∘": "composed with",
+		"!": "factorial",
+		"′": "prime",
+		"″": "double prime",
+		"'": "prime",
+		"∈": "is in",
+		"∉": "is not in",
+		"⊂": "is a subset of",
+		"⊆": "is a subset of or equal to",
+		"∪": "union",
+		"∩": "intersection",
+		"∅": "the empty set",
+		"∀": "for all",
+		"∃": "there exists",
+		"¬": "not",
+		"∧": "and",
+		"∨": "or",
+		"→": "tends to",
+		"←": "left arrow",
+		"↔": "left and right arrow",
+		"⇒": "implies",
+		"⇔": "if and only if",
+		"∴": "therefore",
+		"∵": "because",
+		"⟂": "is perpendicular to",
+		"⊥": "is perpendicular to",
+		"∥": "is parallel to",
+		"∠": "angle",
+		"(": "open bracket",
+		")": "close bracket",
+		"[": "open square bracket",
+		"]": "close square bracket",
+		"{": "open curly bracket",
+		"}": "close curly bracket",
+		"|": "vertical bar",
+		"…": "and so on",
+		"⋯": "and so on",
+		"⋮": "and so on",
+		"⋱": "and so on",
+		"²": "squared",
+		"³": "cubed",
+		"ℝ": "the real numbers",
+		"ℕ": "the natural numbers",
+		"ℤ": "the integers",
+		"ℚ": "the rational numbers",
+		"ℂ": "the complex numbers",
+		"ℏ": "h bar",
+		"ℓ": "l"
+	};
+	var GREEK = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma sigma tau upsilon phi chi psi omega".split(" ");
+	var VARIANTS = {
+		ϵ: "epsilon",
+		ϑ: "theta",
+		ϕ: "phi",
+		ϱ: "rho",
+		ϖ: "pi",
+		ϰ: "kappa"
+	};
+	var FUNCTIONS = {
+		sin: "sine",
+		cos: "cosine",
+		tan: "tangent",
+		sinh: "hyperbolic sine",
+		cosh: "hyperbolic cosine",
+		tanh: "hyperbolic tangent",
+		ln: "natural log",
+		lim: "the limit",
+		max: "the maximum",
+		min: "the minimum",
+		exp: "exponential"
+	};
+	/**
+	* A run of an equation, in words. Letters side by side are separate values.
+	* Upright letters are a word, and so are four or more, such as "speed".
+	* shortcut: four values multiplied together with no space are read as a word, split them if that is reported.
+	*/
+	function speak(text, upright) {
+		const out = [];
+		for (const piece of text.match(/\p{L}+|\d+(?:[.,]\d+)*|\S/gu) ?? []) {
+			const plain = piece.normalize("NFKC");
+			if (FUNCTIONS[plain]) out.push(FUNCTIONS[plain]);
+			else if (/^\p{L}{2,}$/u.test(plain) && (upright || plain.length > 3)) out.push(plain);
+			else for (const one of /^\d/.test(piece) ? [piece] : [...piece]) out.push(letter(one));
+		}
+		return out.join(" ");
+	}
+	function letter(one) {
+		const plain = one.normalize("NFKC");
+		const greek = GREEK[plain.toLowerCase().codePointAt(0) - 945];
+		if (greek) return plain === plain.toLowerCase() ? greek : `capital ${greek}`;
+		return SYMBOLS[one] ?? VARIANTS[one] ?? SYMBOLS[plain] ?? VARIANTS[plain] ?? plain;
+	}
+	/** The value of a setting such as m:chr, or `otherwise` when it is not set. */
+	function setting(el, name, otherwise) {
+		const props = kids(el, NS.m).find((k) => k.localName.endsWith("Pr"));
+		const set = props ? kid(props, NS.m, name) : null;
+		return set ? set.getAttributeNS(NS.m, "val") ?? "" : otherwise;
+	}
+	var inside = (el) => el ? kids(el).map(say).filter(Boolean).join(" ") : "";
+	var isShort = (words) => !/\s/.test(words);
+	function power(sup) {
+		if (sup === "2") return "squared";
+		if (sup === "3") return "cubed";
+		if (/^(double )?prime$|^degrees$/.test(sup)) return sup;
+		if (sup === "composed with") return "degrees";
+		return `to the power of ${sup}${isShort(sup) || /^minus \S+$/.test(sup) ? "" : ", end power"}`;
+	}
+	var ACCENTS = {
+		"̂": "hat",
+		"̃": "tilde",
+		"̄": "bar",
+		"̅": "bar",
+		"̇": "dot",
+		"̈": "double dot",
+		"⃗": "vector",
+		"̌": "check",
+		"̆": "breve"
+	};
+	var SUMS = {
+		"∑": "the sum",
+		"∏": "the product",
+		"∫": "the integral",
+		"∬": "the double integral",
+		"∭": "the triple integral",
+		"∮": "the contour integral",
+		"⋃": "the union",
+		"⋂": "the intersection",
+		"": "the integral"
+	};
+	var PAIRS = {
+		"||": "the absolute value of",
+		"‖‖": "the norm of",
+		"⌊⌋": "the floor of",
+		"⌈⌉": "the ceiling of"
+	};
+	function say(el) {
+		if (el.namespaceURI !== NS.m) return "";
+		const part = (name) => inside(kid(el, NS.m, name));
+		const name = el.localName;
+		if (name === "r") {
+			const props = kid(el, NS.m, "rPr");
+			return speak(textOf(kid(el, NS.m, "t")), !!props && (!!kid(props, NS.m, "nor") || kid(props, NS.m, "sty")?.getAttributeNS(NS.m, "val") === "p"));
+		}
+		if (name.endsWith("Pr")) return "";
+		if (name === "f") {
+			const [top, bottom] = [part("num"), part("den")];
+			if (setting(el, "type", "") === "noBar") return `${top} choose ${bottom}`;
+			return isShort(top) && isShort(bottom) ? `${top} over ${bottom}` : `the fraction ${top}, over ${bottom}, end fraction`;
+		}
+		if (name === "sSup") return `${part("e")} ${power(part("sup"))}`;
+		if (name === "sSub") return `${part("e")} sub ${part("sub")}`;
+		if (name === "sSubSup") return `${part("e")} sub ${part("sub")} ${power(part("sup"))}`;
+		if (name === "sPre") return `${part("e")} with ${part("sub")} below and ${part("sup")} above, before it`;
+		if (name === "rad") {
+			const root = part("deg");
+			const words = part("e");
+			return `${root && root !== "2" ? root === "3" ? "the cube root of" : `the ${root}th root of` : "the square root of"} ${words}${isShort(words) ? "" : ", end root"}`;
+		}
+		if (name === "nary") {
+			const [from, to] = [part("sub"), part("sup")];
+			const sign = setting(el, "chr", "∫");
+			return `${SUMS[sign] ?? speak(sign, false)}${from ? ` ${to ? "from" : "over"} ${from}` : ""}${to ? ` to ${to}` : ""} of ${part("e")}`;
+		}
+		if (name === "d") {
+			const [open, close] = [setting(el, "begChr", "("), setting(el, "endChr", ")")];
+			const parts = kids(el, NS.m, "e");
+			const words = parts.map(inside).join(` ${speak(setting(el, "sepChr", "|"), false)} `);
+			const only = parts.length === 1 && kids(parts[0]).length === 1 ? kids(parts[0])[0] : null;
+			if (only && (only.localName === "m" || only.localName === "f" && setting(only, "type", "") === "noBar")) return words;
+			if (open === "{" && !close) return `the cases ${words}, end cases`;
+			if (PAIRS[open + close]) return `${PAIRS[open + close]} ${words}${isShort(words) ? "" : ", end"}`;
+			return [
+				open && speak(open, false),
+				words,
+				close && speak(close, false)
+			].filter(Boolean).join(" ");
+		}
+		if (name === "func") return `${part("fName")} of ${part("e")}`;
+		if (name === "limLow") return /^the (limit|maximum|minimum)$/.test(part("e")) ? `${part("e")} as ${part("lim")}` : `${part("e")} with ${part("lim")} below`;
+		if (name === "limUpp") return `${part("e")} with ${part("lim")} above`;
+		if (name === "acc") return `${part("e")} ${ACCENTS[setting(el, "chr", "̂")] ?? "with a mark above"}`;
+		if (name === "bar") return `${part("e")} ${setting(el, "pos", "bot") === "top" ? "bar" : "underlined"}`;
+		if (name === "phant" && [
+			"0",
+			"off",
+			"false"
+		].includes(setting(el, "show", "1"))) return "";
+		if (name === "m") {
+			const rows = kids(el, NS.m, "mr").map((row) => kids(row, NS.m, "e").map(inside));
+			return `a ${rows.length} by ${rows[0]?.length ?? 0} matrix, ${rows.map((row, i) => `row ${i + 1}: ${row.join(", ")}`).join("; ")}, end matrix`;
+		}
+		if (name === "eqArr") return kids(el, NS.m, "e").map(inside).join("; ");
+		return inside(el);
 	}
 	// engine/src/geometry.ts
 	var EMU_PER_POINT$1 = 12700;
@@ -10628,6 +11050,26 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			};
 		}
 		return null;
+	}
+	/** Shapes that overlap this one, nearest first, and how much of it each covers. One with no known place may cover it all. */
+	function overlapping(shape, slide) {
+		const box = drawnBox(shape, slide);
+		const { shapes, place } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+		const at = place.get(shape.el);
+		if (!box || at === void 0) return {
+			behind: [],
+			inFront: []
+		};
+		const overlap = ({ info, box: other }) => ({
+			info,
+			share: other ? overlapShare(box, other) : 1,
+			exact: !!other?.exact
+		});
+		const covers = (list) => list.map(overlap).filter((o) => o.share > 0);
+		return {
+			behind: covers(shapes.slice(0, at)).reverse(),
+			inFront: covers(shapes.slice(at + 1))
+		};
 	}
 	/**
 	* Average advance width of English text, in em, measured from the font files
@@ -11645,7 +12087,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		} else if (kind === "table") text = [about, ...desc(el, NS.a, "tr").map((row) => kids(row, NS.a, "tc").map((cell) => lines(kid(cell, NS.a, "txBody")).replaceAll("\n", " ")).filter(Boolean).join(", "))].filter(Boolean).join("\n");
 		else if (el.localName === "sp") {
 			const words = lines(path(el, NS.p, "txBody"));
-			if (words) text = words;
+			if (equations(el).length) {
+				text = [words, about].filter(Boolean).join("\n");
+				missing = !about;
+			} else if (words) text = words;
 			else if (about) kind = "shape";
 		} else missing = !about && kind !== "shape";
 		return text || missing ? {
@@ -11957,7 +12402,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	var PC = "http://schemas.microsoft.com/office/powerpoint/2013/main/command";
 	var COMMENT_LINK_URI = "{6950BFC3-D8DA-4A85-94F7-54DA5524770B}";
 	var MODERN_AUTHOR_ID = "{E5E27511-DE00-4C0A-9A51-0E7E5C0A11E5}";
-	/** An id for a comment, worked out from its slide and words so the same deck always gives the same file. */
+	/** An id worked out from a seed, such as a comment's slide and words, so the same deck always gives the same file. */
 	function commentId(seed) {
 		let out = "";
 		for (let block = 0; block < 4; block++) {
@@ -13056,134 +13501,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			detail: `Adds an “In this presentation” slide at the start, listing ${plan.entries.map((e) => quote(e, 40)).join(", ")}.`
 		})) ctx.overview = plan.entries;
 	}
-	// engine/src/areas.ts
-	var within = (n) => Math.min(1, Math.max(0, n));
-	var rounded = (n) => Math.round(n * 1e4) / 1e4;
-	/**
-	* The areas of every item and picture that was marked, by its id or key. An
-	* empty list means it is on the slide but its place cannot be worked out. One
-	* that cannot be seen on the slide, such as a title added above it, is left
-	* out. Call after every change to the slides, including splitting them.
-	*/
-	function markedAreas(ctx, copies) {
-		const { slideWidth, slideHeight } = ctx.pkg;
-		const parts = new Map(ctx.pkg.slides.map((slide) => [slide, [slide.doc, ...copies.filter((c) => c.source === slide).map((c) => c.doc)].map((doc) => ({
-			view: {
-				...slide,
-				doc
-			},
-			all: null
-		}))]));
-		const shapesOf = (part) => part.all ?? (part.all = shapes(part.view.doc));
-		const out = {};
-		for (const [key, { slide, marks }] of ctx.marks) {
-			const areas = [];
-			let hidden = 0;
-			let unknown = 0;
-			const pages = parts.get(slide);
-			pages.forEach((page, part) => {
-				if (marks.has("slide")) {
-					areas.push({
-						part,
-						x: 0,
-						y: 0,
-						w: 1,
-						h: 1
-					});
-					return;
-				}
-				shapesOf(pages[0]).forEach(({ el }, index) => {
-					const shape = marks.has(el) ? shapesOf(page)[index] : void 0;
-					if (!shape) return;
-					const box = drawnBox(shape, page.view);
-					if (!box) {
-						unknown++;
-						return;
-					}
-					const [x, y, right, bottom] = [
-						box.x / slideWidth,
-						box.y / slideHeight,
-						(box.x + box.cx) / slideWidth,
-						(box.y + box.cy) / slideHeight
-					];
-					if (right < 0 || bottom < 0 || x > 1 || y > 1) {
-						hidden++;
-						return;
-					}
-					areas.push({
-						part,
-						x: rounded(within(x)),
-						y: rounded(within(y)),
-						w: rounded(within(right) - within(x)),
-						h: rounded(within(bottom) - within(y))
-					});
-				});
-			});
-			if (areas.length || unknown || !hidden) out[key] = areas;
-		}
-		return out;
-	}
-	// engine/src/base64.ts
-	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
-	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
-	var native = Uint8Array;
-	/** Two characters for every 12 bits, so three bytes take two look-ups. Made on first use. */
-	var pairs;
-	function encodeBase64(bytes) {
-		if (native.prototype.toBase64) return native.prototype.toBase64.call(bytes);
-		return encodeInScript(bytes);
-	}
-	function decodeBase64(text) {
-		if (native.fromBase64) try {
-			return native.fromBase64(text);
-		} catch {}
-		return decodeInScript(text);
-	}
-	function encodeInScript(bytes) {
-		if (!pairs) {
-			pairs = [];
-			for (const a of ALPHABET) for (const b of ALPHABET) pairs.push(a + b);
-		}
-		const parts = [];
-		let chunk = "";
-		const whole = bytes.length - bytes.length % 3;
-		for (let i = 0; i < whole; i += 3) {
-			const n = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
-			chunk += pairs[n >> 12] + pairs[n & 4095];
-			if (chunk.length > 8192) {
-				parts.push(chunk);
-				chunk = "";
-			}
-		}
-		if (whole < bytes.length) {
-			const two = whole + 1 < bytes.length;
-			const n = bytes[whole] << 16 | (two ? bytes[whole + 1] << 8 : 0);
-			chunk += pairs[n >> 12] + (two ? ALPHABET[n >> 6 & 63] : "=") + "=";
-		}
-		parts.push(chunk);
-		return parts.join("");
-	}
-	function decodeInScript(text) {
-		const clean = /[^A-Za-z0-9+/]/.test(text) ? text.replace(/[^A-Za-z0-9+/]+/g, "") : text;
-		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
-		const whole = clean.length - clean.length % 4;
-		let o = 0;
-		let i = 0;
-		for (; i < whole; i += 4) {
-			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | LOOKUP[clean.charCodeAt(i + 2)] << 6 | LOOKUP[clean.charCodeAt(i + 3)];
-			out[o] = n >> 16;
-			out[o + 1] = n >> 8;
-			out[o + 2] = n;
-			o += 3;
-		}
-		if (o < out.length) {
-			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | (i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] << 6 : 0);
-			out[o++] = n >> 16;
-			if (o < out.length) out[o] = n >> 8;
-		}
-		return out;
-	}
 	// engine/src/checks-text.ts
 	function slideRuns(slide, filter = () => true) {
 		const out = [];
@@ -13307,7 +13624,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const min = ctx.minimumPoints * 100;
 		for (const slide of ctx.slides()) {
 			const sizeOf = ({ run, paragraph, shape }) => runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
-			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
+			const below = (filter) => slideRuns(slide, filter).filter((r) => runText(r.run).trim() && !ctx.hiddenText.has(r.run) && sizeOf(r) < min);
 			const safe = canGrowSafely(slide);
 			const small = below((s) => isBody(s) && safe(s));
 			const inTables = below((s) => isTableShape(s));
@@ -13788,7 +14105,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function findContrastFailures(ctx, slide, unmeasured) {
 		const failures = [];
 		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-			if (!runText(run).trim()) continue;
+			if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
 			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
 			if (background.kind !== "solid") {
 				unmeasured.push(run);
@@ -14314,6 +14631,357 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		return flagged;
 	}
+	// engine/src/checks-hidden.ts
+	/** Share of a text box an object in front must cover. */
+	var COVERED = .98;
+	/** Contrast at or below which text cannot be told from its background. */
+	var SAME_COLOUR = 1.05;
+	var SEE_THROUGH = .05;
+	var TINY_POINTS = 2;
+	/** Zero-width characters with no use between Latin letters. Joiners and direction marks change how other scripts are drawn, so they are kept. */
+	var INVISIBLE = /(\u{1F3F4}[\u{E0020}-\u{E007F}]+)|[\u200B\u2060-\u2064\u180E\uFEFF\u{E0000}-\u{E007F}]/gu;
+	/** Scripts with no spaces between words, where a zero-width space marks where a line may break. */
+	var NO_SPACES = /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+	var visible = (text) => text.replace(INVISIBLE, (found, flag) => flag ?? (found === "​" && NO_SPACES.test(text) ? found : ""));
+	var isHidden = (el) => ["1", "true"].includes(shapeInfo(el).cNvPr?.getAttribute("hidden") ?? "");
+	/** Why nobody can see the whole object, or null when it can be seen. */
+	function whyHidden(ctx, slide, shape, animated) {
+		for (let el = shape.el; el && el.localName !== "spTree"; el = el.parentNode) if ((el === shape.el || el.localName === "grpSp") && isHidden(el)) return "hidden in the Selection Pane";
+		const box = drawnBox(shape, slide);
+		if (!box) return null;
+		if (box.x + box.cx <= 0 || box.y + box.cy <= 0 || box.x >= ctx.pkg.slideWidth || box.y >= ctx.pkg.slideHeight) return "off the slide";
+		return overlapping(shape, slide).inFront.some(({ info, share, exact }) => share >= COVERED && exact && !isHidden(info.el) && !animated.has(String(info.id)) && isOpaque(info, slide)) ? "behind another object" : null;
+	}
+	/** True for a plain rectangle that lets nothing show through. shortcut: other shapes are not measured, add them if text is found behind one. */
+	function isOpaque({ el, kind }, slide) {
+		if (kid(kid(el, NS.p, "spPr"), NS.a, "prstGeom")?.getAttribute("prst") !== "rect") return false;
+		if (kind === "sp") return ownFill(el, slide)?.kind === "solid";
+		const blip = kind === "pic" ? desc(el, NS.a, "blip")[0] : void 0;
+		const target = slide.rels.find((r) => r.id === blip?.getAttributeNS(NS.r, "embed"))?.target;
+		return !!blip && !kid(blip, NS.a, "alphaModFix") && /\.jpe?g$/i.test(target ?? "");
+	}
+	/** Why a run cannot be seen although its text box can, or null. */
+	function whyRunHidden(ctx, slide, shape, body, paragraph, run) {
+		const warp = path(body, NS.a, "bodyPr", "prstTxWarp")?.getAttribute("prst") ?? "textNoShape";
+		const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
+		if (warp === "textNoShape" && style.sizeHundredths !== null && style.sizeHundredths / 100 / ctx.pkg.scale <= TINY_POINTS) return `${TINY_POINTS} pt or smaller`;
+		const rPr = kid(run, NS.a, "rPr");
+		const drawn = (el) => !!el && kids(el, NS.a).some((k) => k.localName === "ln" && !kid(k, NS.a, "noFill") && kids(k).length > 0 || /^effect/.test(k.localName) && kids(k).length > 0);
+		const spPr = kid(shape.el, NS.p, "spPr");
+		if (drawn(rPr) || spPr && kids(spPr, NS.a).some((k) => /^effect/.test(k.localName) && kids(k).length > 0)) return null;
+		if (style.alpha <= SEE_THROUGH || fillOf(rPr, slide, true)?.kind === "none") return "see-through";
+		if (!style.colour || kid(rPr, NS.a, "hlinkClick")) return null;
+		const highlight = highlightOf(run, slide);
+		const background = highlight ?? textBackground(body, shape, slide);
+		if (background.kind !== "solid" || contrast(style.colour, background.rgb) > SAME_COLOUR) return null;
+		if (!highlight && shape.kind === "sp" && (ownFill(shape.el, slide)?.kind ?? "none") === "none") {
+			const nearest = overlapping(shape, slide).behind.find(({ info }) => info.kind === "pic" || info.kind === "graphicFrame" || (ownFill(info.el, slide)?.kind ?? "none") !== "none");
+			if (nearest && (nearest.share < .9 || !nearest.exact)) return null;
+		}
+		return "the same colour as its background";
+	}
+	/** Takes out a text box, the wrapper and groups it leaves empty, and the ends of lines joined to it. */
+	function removeShape(slide, shape) {
+		let el = shape.el;
+		for (;;) {
+			const parent = el.parentNode;
+			remove(el);
+			if (parent.localName === "Choice" && !kids(parent).length) el = parent.parentNode;
+			else if (parent.localName === "grpSp" && !kids(parent).some((k) => ![
+				"nvGrpSpPr",
+				"grpSpPr",
+				"extLst"
+			].includes(k.localName))) el = parent;
+			else break;
+		}
+		if (shapes(slide.doc).some((s) => s.id === shape.id)) return;
+		for (const end of [...desc(slide.doc, NS.a, "stCxn"), ...desc(slide.doc, NS.a, "endCxn")]) if (end.getAttribute("id") === String(shape.id)) remove(end);
+	}
+	function removeRuns(slide, shape, body, hidden) {
+		for (const p of kids(body, NS.a, "p")) {
+			const found = runs(p).filter((r) => hidden.has(r));
+			for (const run of found) remove(run);
+			if (found.length && !paragraphText(p).trim() && kids(body, NS.a, "p").length > 1) remove(p);
+		}
+		if (shape.kind === "sp" && !kids(body, NS.a, "p").some((p) => kids(p).some((k) => k.localName !== "pPr" && k.localName !== "endParaRPr")) && hasInvisibleEdges(shape, slide)) return removeShape(slide, shape);
+		const choice = shape.el.parentNode;
+		if (choice.localName === "Choice") for (const copy of kids(choice.parentNode, NS.mc, "Fallback")) remove(copy);
+	}
+	/**
+	* Finds hidden text and takes it out of the copy, for a person to check. Runs
+	* first, so that no later check brings the text into view (see
+	* Context.hiddenText) or uses it, for example as a title. The analysis takes
+	* it out too, of a deck that is never saved.
+	*/
+	function checkHiddenText(ctx) {
+		for (const slide of ctx.pkg.slides) {
+			if (isAddedSlide(slide)) continue;
+			const timing = kid(slide.doc.documentElement, NS.p, "timing");
+			const animated = new Set((timing ? [...desc(timing, NS.p, "spTgt"), ...desc(timing, NS.p, "bldP")] : []).map((t) => t.getAttribute("spid") ?? ""));
+			const found = [];
+			withDrawing(slide, () => {
+				const whole = /* @__PURE__ */ new Set();
+				for (const { body, shape } of textBodies(slide.doc)) {
+					if (shape.role === "title" || shape.role === "footer" || animated.has(String(shape.id)) || whole.has(shape.el)) continue;
+					const all = (shape.kind === "sp" ? [body] : desc(shape.el, NS.a, "txBody")).flatMap((b) => kids(b, NS.a, "p")).flatMap((paragraph) => runs(paragraph).map((run) => ({
+						paragraph,
+						run
+					})));
+					const words = (list) => list.map(({ run }) => textOf(kid(run, NS.a, "t"))).join(" ").replace(/\s+/g, " ").trim();
+					const why = words(all) && whyHidden(ctx, slide, shape, animated);
+					if (why) {
+						whole.add(shape.el);
+						for (const { run } of all) ctx.hiddenText.add(run);
+						found.push({
+							text: words(all),
+							why,
+							take: () => removeShape(slide, shape)
+						});
+						continue;
+					}
+					const reasons = all.filter(({ run, paragraph }) => paragraph.parentNode === body && textOf(kid(run, NS.a, "t")).trim()).map((r) => ({
+						...r,
+						why: whyRunHidden(ctx, slide, shape, body, r.paragraph, r.run)
+					})).filter((r) => r.why);
+					if (!reasons.length) continue;
+					for (const { run } of reasons) ctx.hiddenText.add(run);
+					found.push({
+						text: words(reasons),
+						why: [...new Set(reasons.map((r) => r.why))].join(" or "),
+						take: () => removeRuns(slide, shape, body, new Set(reasons.map((r) => r.run)))
+					});
+				}
+			});
+			const marked = desc(slide.doc, NS.a, "t").filter((t) => visible(textOf(t)) !== textOf(t));
+			if (!found.length && !marked.length) continue;
+			const characters = marked.reduce((n, t) => n + [...textOf(t)].length - [...visible(textOf(t))].length, 0);
+			const quotes = found.slice(0, 5).map(({ text, why }) => `“${text.length > 80 ? `${text.slice(0, 80).trimEnd()}…` : text}” (${why})`).join(", ");
+			const id = `hidden-text:${slide.number}`;
+			const detail = [found.length ? `${plural(found.length, "piece")} of text that cannot be seen on the slide, but that screen readers and copying can still find: ${quotes}${found.length > 5 ? ` and ${found.length - 5} more` : ""}. Check that nobody needs ${found.length === 1 ? "it" : "them"}.` : "", characters ? `${plural(characters, "invisible character")} in the text, which can stop searches and screen readers finding the right words.` : ""].filter(Boolean).join(" ");
+			const fix = ctx.report("hidden-text", slide.number, {
+				count: found.length + (marked.length ? 1 : 0),
+				severity: "suggestion",
+				detail,
+				canFix: !found.length || !ctx.options.suggestAsComments,
+				reviewed: !found.length || !!ctx.options.reviewed?.includes(id)
+			});
+			if (!fix && ctx.mode === "apply") continue;
+			for (const t of marked) t.textContent = visible(textOf(t));
+			for (const { take } of found) take();
+			if (fix) ctx.pkg.touch(slide.path);
+		}
+	}
+	// engine/src/captions.ts
+	var TRACKS_URI = "{3AFAAA56-56D3-431D-BCD4-E75A35582382}";
+	var TRACK_LINK = "http://schemas.microsoft.com/office/2017/04/relationships/track";
+	/** The time a caption line gives, in seconds, or null. WebVTT writes 00:01.500 and SRT 00:00:01,500. */
+	function seconds(time) {
+		const found = /^(?:(\d+):)?([0-5]?\d):([0-5]?\d)(?:[.,](\d{1,3}))?$/.exec(time);
+		return found ? Number(found[1] ?? 0) * 3600 + Number(found[2]) * 60 + Number(found[3]) + Number(`0.${found[4] ?? 0}`) : null;
+	}
+	/**
+	* Reads captions written as WebVTT (.vtt) or SubRip (.srt). `problem` is the
+	* number of the first line that cannot be used, or null: words with no time
+	* above them, or a time that is not written the right way.
+	*/
+	function readCaptions(source) {
+		const cues = [];
+		let problem = null;
+		const lines = plainText(source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n")).split("\n");
+		for (let i = 0; i < lines.length; i++) {
+			if (!lines[i].trim()) continue;
+			const from = i;
+			while (i < lines.length && lines[i].trim()) i++;
+			const block = lines.slice(from, i);
+			if (/^(WEBVTT|NOTE|STYLE|REGION)\b/.test(block[0])) continue;
+			const at = block[0].includes("-->") ? 0 : 1;
+			const [start, end] = (block[at] ?? "").split("-->").map((time) => seconds(time.trim().split(/\s/)[0]));
+			const text = block.slice(at + 1).map((line) => line.trim()).join("\n");
+			if (start == null || end == null || end <= start) problem ?? (problem = from + at + 1);
+			else if (text) cues.push({
+				start,
+				end,
+				text
+			});
+		}
+		return {
+			cues: cues.sort((a, b) => a.start - b.start),
+			problem
+		};
+	}
+	var two = (n) => String(Math.floor(n)).padStart(2, "0");
+	var clock = (time) => {
+		const ms = Math.round(time * 1e3);
+		return `${two(ms / 36e5)}:${two(ms / 6e4 % 60)}:${two(ms / 1e3 % 60)}.${String(ms % 1e3).padStart(3, "0")}`;
+	};
+	var writeCaptions = (cues) => `WEBVTT\n\n${cues.map(({ start, end, text }) => `${clock(start)} --> ${clock(end)}\n${text.replace(/-->/g, "→").replace(/\n\s*\n/g, "\n")}\n`).join("\n")}`;
+	var mediaOf = (video) => desc(video, NS.p14, "media").find((m) => m.getAttributeNS(NS.r, "embed")) ?? null;
+	/** The video file in the deck, or null for one that is linked or online. */
+	function videoPath(slide, video) {
+		const id = mediaOf(video)?.getAttributeNS(NS.r, "embed");
+		const link = slide.rels.find((r) => r.id === id);
+		return link && !link.external ? link.target : null;
+	}
+	var hasCaptions = (video) => desc(video, NS.p173, "track").length > 0;
+	function languageName(lang) {
+		try {
+			return new Intl.DisplayNames(["en"], { type: "language" }).of(lang) ?? lang;
+		} catch {
+			return lang;
+		}
+	}
+	/** Puts captions into the copy for one embedded video that has none. */
+	function addCaptions(pkg, slide, video, cues, lang) {
+		const media = mediaOf(video);
+		const doc = slide.doc;
+		const partPath = nextFreePath(pkg, (n) => `ppt/media/captions${n}.vtt`);
+		pkg.putFile(partPath, strToU8(writeCaptions(cues)), "text/vtt");
+		const id = pkg.addRelationship(slide.path, TRACK_LINK, relative(slide.path.slice(0, slide.path.lastIndexOf("/")), partPath));
+		let extLst = kid(media, NS.p14, "extLst");
+		if (!extLst) media.appendChild(extLst = make(doc, NS.p14, "p14:extLst"));
+		for (const old of kids(extLst, NS.p, "ext")) if (old.getAttribute("uri") === TRACKS_URI) extLst.removeChild(old);
+		const ext = make(doc, NS.p, "p:ext", { uri: TRACKS_URI });
+		const info = make(doc, NS.p173, "p173:tracksInfo", { displayLoc: "media" });
+		const tracks = make(doc, NS.p173, "p173:trackLst");
+		const track = make(doc, NS.p173, "p173:track", {
+			id: commentId(partPath),
+			label: languageName(lang),
+			lang
+		});
+		track.setAttributeNS(NS.r, "r:embed", id);
+		tracks.appendChild(track);
+		info.appendChild(tracks);
+		ext.appendChild(info);
+		extLst.appendChild(ext);
+	}
+	// engine/src/areas.ts
+	var within = (n) => Math.min(1, Math.max(0, n));
+	var rounded = (n) => Math.round(n * 1e4) / 1e4;
+	/**
+	* The areas of every item and picture that was marked, by its id or key. An
+	* empty list means it is on the slide but its place cannot be worked out. One
+	* that cannot be seen on the slide, such as a title added above it, is left
+	* out. Call after every change to the slides, including splitting them.
+	*/
+	function markedAreas(ctx, copies) {
+		const { slideWidth, slideHeight } = ctx.pkg;
+		const parts = new Map(ctx.pkg.slides.map((slide) => [slide, [slide.doc, ...copies.filter((c) => c.source === slide).map((c) => c.doc)].map((doc) => ({
+			view: {
+				...slide,
+				doc
+			},
+			all: null
+		}))]));
+		const shapesOf = (part) => part.all ?? (part.all = shapes(part.view.doc));
+		const out = {};
+		for (const [key, { slide, marks }] of ctx.marks) {
+			const areas = [];
+			let hidden = 0;
+			let unknown = 0;
+			const pages = parts.get(slide);
+			pages.forEach((page, part) => {
+				if (marks.has("slide")) {
+					areas.push({
+						part,
+						x: 0,
+						y: 0,
+						w: 1,
+						h: 1
+					});
+					return;
+				}
+				shapesOf(pages[0]).forEach(({ el }, index) => {
+					const shape = marks.has(el) ? shapesOf(page)[index] : void 0;
+					if (!shape) return;
+					const box = drawnBox(shape, page.view);
+					if (!box) {
+						unknown++;
+						return;
+					}
+					const [x, y, right, bottom] = [
+						box.x / slideWidth,
+						box.y / slideHeight,
+						(box.x + box.cx) / slideWidth,
+						(box.y + box.cy) / slideHeight
+					];
+					if (right < 0 || bottom < 0 || x > 1 || y > 1) {
+						hidden++;
+						return;
+					}
+					areas.push({
+						part,
+						x: rounded(within(x)),
+						y: rounded(within(y)),
+						w: rounded(within(right) - within(x)),
+						h: rounded(within(bottom) - within(y))
+					});
+				});
+			});
+			if (areas.length || unknown || !hidden) out[key] = areas;
+		}
+		return out;
+	}
+	// engine/src/base64.ts
+	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
+	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
+	var native = Uint8Array;
+	/** Two characters for every 12 bits, so three bytes take two look-ups. Made on first use. */
+	var pairs;
+	function encodeBase64(bytes) {
+		if (native.prototype.toBase64) return native.prototype.toBase64.call(bytes);
+		return encodeInScript(bytes);
+	}
+	function decodeBase64(text) {
+		if (native.fromBase64) try {
+			return native.fromBase64(text);
+		} catch {}
+		return decodeInScript(text);
+	}
+	function encodeInScript(bytes) {
+		if (!pairs) {
+			pairs = [];
+			for (const a of ALPHABET) for (const b of ALPHABET) pairs.push(a + b);
+		}
+		const parts = [];
+		let chunk = "";
+		const whole = bytes.length - bytes.length % 3;
+		for (let i = 0; i < whole; i += 3) {
+			const n = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+			chunk += pairs[n >> 12] + pairs[n & 4095];
+			if (chunk.length > 8192) {
+				parts.push(chunk);
+				chunk = "";
+			}
+		}
+		if (whole < bytes.length) {
+			const two = whole + 1 < bytes.length;
+			const n = bytes[whole] << 16 | (two ? bytes[whole + 1] << 8 : 0);
+			chunk += pairs[n >> 12] + (two ? ALPHABET[n >> 6 & 63] : "=") + "=";
+		}
+		parts.push(chunk);
+		return parts.join("");
+	}
+	function decodeInScript(text) {
+		const clean = /[^A-Za-z0-9+/]/.test(text) ? text.replace(/[^A-Za-z0-9+/]+/g, "") : text;
+		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
+		const whole = clean.length - clean.length % 4;
+		let o = 0;
+		let i = 0;
+		for (; i < whole; i += 4) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | LOOKUP[clean.charCodeAt(i + 2)] << 6 | LOOKUP[clean.charCodeAt(i + 3)];
+			out[o] = n >> 16;
+			out[o + 1] = n >> 8;
+			out[o + 2] = n;
+			o += 3;
+		}
+		if (o < out.length) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | (i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] << 6 : 0);
+			out[o++] = n >> 16;
+			if (o < out.length) out[o] = n >> 8;
+		}
+		return out;
+	}
 	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.slides()) {
@@ -14487,12 +15155,13 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function titleShape(slide) {
 		return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
 	}
-	function suggestTitle(slide) {
+	function suggestTitle(ctx, slide) {
 		for (const shape of shapes(slide.doc)) {
 			if (shape.role !== "body" && shape.role !== "subtitle") continue;
 			const body = kid(shape.el, NS.p, "txBody");
 			if (!body) continue;
 			for (const p of kids(body, NS.a, "p")) {
+				if (runs(p).some((r) => ctx.hiddenText.has(r))) continue;
 				const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, "").trim();
 				if (!text || LEFTOVER_TEXT.test(text)) continue;
 				const link = text.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#]\S*)?$/i);
@@ -14577,16 +15246,17 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t) => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, " "))).filter(Boolean));
 		for (const slide of ctx.slides()) {
 			const shape = titleShape(slide);
+			if (shape && equations(shape.el).length) continue;
 			const current = shape ? shapeText(shape.el).replace(/\n/g, " ").trim() : "";
 			const decision = ctx.options.titles?.[String(slide.number)];
 			let problem = null;
 			let suggestion = "";
 			if (current && LEFTOVER_TITLE.test(current)) {
 				problem = `The title is still the template’s “${current}”.`;
-				suggestion = suggestTitle(slide);
+				suggestion = suggestTitle(ctx, slide);
 			} else if (!current) {
 				problem = shape ? "The title placeholder is empty." : "This slide has no title.";
-				suggestion = suggestTitle(slide);
+				suggestion = suggestTitle(ctx, slide);
 			} else {
 				const key = normalise(current);
 				const times = (seen.get(key) ?? 0) + 1;
@@ -14797,15 +15467,26 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const uri = desc(el, NS.a, "graphicData")[0]?.getAttribute("uri") ?? "";
 			if (uri.endsWith("/chart") || uri.includes("chartex")) return "chart";
 			if (uri.endsWith("/diagram")) return "diagram";
+			if (isOldEquation(el)) return "equation";
 		}
+		if (el.localName === "sp" && equations(el).length) return "equation";
 		return null;
 	}
 	function chartPart(slide, el) {
-		const rid = desc(el, NS.c, "chart")[0]?.getAttributeNS(NS.r, "id");
+		const rid = (desc(el, NS.c, "chart")[0] ?? desc(el, NS.cx, "chart")[0])?.getAttributeNS(NS.r, "id");
 		return slide.rels.find((r) => r.id === rid)?.target ?? null;
 	}
 	function listImages(ctx, slide) {
-		return slideImages(ctx, slide).map((i) => i.info);
+		return slideImages(ctx, slide).map(({ info, shape }) => {
+			if (!info.needsAltText) return info;
+			const part = info.kind === "chart" ? chartPart(slide, shape.el) : null;
+			const doc = part ? ctx.pkg.xml(part) : null;
+			const suggestion = doc ? describeChart(doc) : info.kind === "equation" ? describeEquations(shape.el) : null;
+			return suggestion ? {
+				...info,
+				suggestion
+			} : info;
+		});
 	}
 	/**
 	* Images with the shape each belongs to. The key is s{slide}:{shape id}.
@@ -14838,8 +15519,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (kind === "chart") {
 				const part = chartPart(slide, shape.el);
 				const doc = part ? ctx.pkg.xml(part) : null;
-				const title = doc ? desc(doc, NS.c, "title")[0] : void 0;
-				if (title) info.chartTitle = desc(title, NS.a, "t").map((t) => t.textContent ?? "").join("").trim();
+				const title = doc ? chartTitle(doc) : "";
+				if (title) info.chartTitle = title;
+			}
+			if (kind === "video" && !hasCaptions(shape.el)) {
+				const path = videoPath(slide, shape.el);
+				if (path) info.videoPath = path;
 			}
 			out.push({
 				info,
@@ -14922,7 +15607,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	/** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
 	function mayCarryMeaning(shape, diagrams) {
 		if (shape.kind !== "sp" || shape.placeholder || !shape.cNvPr) return false;
-		if (shapeText(shape.el).trim()) return false;
+		if (shapeText(shape.el).trim() || equations(shape.el).length) return false;
 		const spPr = kid(shape.el, NS.p, "spPr");
 		const preset = spPr ? kid(spPr, NS.a, "prstGeom") : null;
 		if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute("prst") ?? "") : !kid(spPr, NS.a, "custGeom"))) return false;
@@ -14954,10 +15639,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
 			const allReviewed = decisions.every((d) => d?.reviewed);
 			const left = decisions.filter((d) => !d?.reviewed || !(d.decorative || d.text.trim())).length;
+			const sums = missing.filter((i) => i.kind === "equation").length;
+			const images = missing.length - sums;
 			const fix = ctx.report("alt-text", slide.number, {
 				count: missing.length,
-				severity: "fail",
-				detail: `${plural(missing.length, "image")} without useful alt text.` + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
+				severity: images ? "fail" : "review",
+				detail: [images && `${plural(images, "image")} without useful alt text.`, sums && `${plural(sums, "equation")} with no description in words, which not every screen reader can read.`].filter(Boolean).join(" ") + (ctx.mode === "apply" ? ` ${answered.length} ${answered.length === 1 ? "has" : "have"} alt text now${allReviewed ? "" : "; automatic suggestions still need checking"}.` : "") + (notes.length ? ` ${notes.join(" ")}` : ""),
 				canFix: answered.length > 0,
 				changes: answered.length,
 				reviewed: !left,
@@ -14970,7 +15657,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				});
 				for (const image of unchecked) {
 					const text = ctx.options.altText[image.key].text.trim();
-					addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
+					addSlideComment(ctx.pkg, slide, `Suggested alt text for the ${image.kind === "equation" ? "equation" : "image"} “${image.name}”, not yet checked: “${text}”. Compare it with the slide, correct it, then add it as its Alt Text in PowerPoint.`, ctx.options.commentDate ?? "2026-01-01T00:00:00.000");
 				}
 				if (unchecked.length) ctx.pkg.touch(slide.path);
 			}
@@ -15038,12 +15725,12 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				const part = chartPart(slide, shape.el);
 				const doc = part ? ctx.pkg.xml(part) : null;
 				if (!doc) continue;
-				if (![
+				if (!([
 					"showVal",
 					"showCatName",
 					"showPercent",
 					"showSerName"
-				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true"))) unlabelled.push(shape.el);
+				].some((name) => desc(doc, NS.c, name).some((el) => el.getAttribute("val") === "1" || el.getAttribute("val") === "true")) || desc(doc, NS.cx, "dataLabels").length > 0)) unlabelled.push(shape.el);
 			}
 			if (!unlabelled.length) continue;
 			ctx.mark(`colour-only:${slide.number}`, slide, unlabelled);
@@ -15059,14 +15746,34 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			const images = slideImages(ctx, slide);
 			const videos = images.filter((i) => i.info.kind === "video");
-			if (videos.length) {
-				ctx.mark(`captions:${slide.number}`, slide, videos.map((i) => i.shape.el));
-				ctx.report("captions", slide.number, {
-					count: videos.length,
-					severity: "review",
-					canFix: false,
-					detail: `${plural(videos.length, "video")}. Check that each has captions.`
+			const bare = videos.filter((i) => !hasCaptions(i.shape.el));
+			if (bare.length) {
+				const written = bare.map(({ info, shape }) => {
+					const decision = info.videoPath ? ctx.options.captions?.[info.key] : void 0;
+					const cues = decision && (decision.reviewed || !ctx.options.suggestAsComments) ? readCaptions(decision.text).cues : [];
+					return {
+						shape,
+						cues,
+						lang: decision?.lang ?? "",
+						reviewed: !!decision?.reviewed && cues.length > 0
+					};
 				});
+				const added = written.filter((w) => w.cues.length);
+				const left = ctx.options.reviewed?.includes(`captions:${slide.number}`) ? 0 : written.filter((w) => !w.reviewed).length;
+				ctx.mark(`captions:${slide.number}`, slide, bare.map((i) => i.shape.el));
+				for (const { info, shape } of bare) ctx.mark(info.key, slide, [shape.el]);
+				if (ctx.report("captions", slide.number, {
+					count: bare.length,
+					severity: "review",
+					canFix: added.length > 0,
+					changes: added.length,
+					reviewed: !left,
+					left,
+					detail: `${plural(bare.length, "video")} with no caption track.` + (added.length ? ` Captions added to ${added.length}${added.some((w) => !w.reviewed) ? "; automatic captions still need checking against the video" : ""}.` : "") + (added.length < bare.length ? " Add captions, or check that they are part of the picture." : "")
+				})) {
+					for (const { shape, cues, lang } of added) addCaptions(ctx.pkg, slide, shape.el, cues, /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(lang) ? lang : mainLanguage(ctx, slide) || "en-GB");
+					ctx.pkg.touch(slide.path);
+				}
 			}
 			const gifs = images.filter(({ info: i }) => i.mediaPath?.toLowerCase().endsWith(".gif") && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
 			if (gifs.length || videos.length) {
@@ -15963,6 +16670,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const ctx = new Context(pkg, "analyse", options);
 		ctx.steps = PIPELINE.length + 2;
 		rememberImageKeys(ctx);
+		checkHiddenText(ctx);
 		PIPELINE.forEach((step, index) => {
 			ctx.step = index + 1;
 			ctx.pass = step.name.replace(/^check/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase();
@@ -15977,7 +16685,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			return {
 				slide: i.slide,
 				current: "",
-				suggestion: i.suggestion ?? suggestTitle(slide)
+				suggestion: i.suggestion ?? suggestTitle(ctx, slide)
 			};
 		});
 		const languages = slideLanguages(ctx);
@@ -16006,6 +16714,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		ctx.steps = PIPELINE.length + 3;
 		rememberImageKeys(ctx);
 		for (const slide of pkg.slides) readingKeys(ctx, slide);
+		checkHiddenText(ctx);
 		const before = snapshotText(ctx);
 		replaceWording(ctx);
 		PIPELINE.forEach((step, index) => {
@@ -16142,6 +16851,16 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					slideMap: result.slideMap,
 					slideParts: result.slideParts,
 					areas: result.areas
+				};
+			});
+		},
+		/** Checks captions as they are written: how many can be used, and the line of the first that cannot. */
+		captions(text) {
+			return wrap(() => {
+				const { cues, problem } = readCaptions(text);
+				return {
+					count: cues.length,
+					problem
 				};
 			});
 		},

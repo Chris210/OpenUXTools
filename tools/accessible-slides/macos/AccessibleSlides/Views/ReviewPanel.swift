@@ -314,6 +314,10 @@ private struct ReviewEditor: View {
                 if item.status == .flag, let check = model.catalogue?.check(item.checkId) {
                     Text(check.displayDescription).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
+                if item.checkId == "captions", state != .undone {
+                    let videos = model.videosToCaption(on: item.slide)
+                    ForEach(videos) { CaptionsField(video: $0, number: videos.firstIndex(of: $0)! + 1, focus: focus) }
+                }
             case .wording(let wording):
                 Text("Made on this Mac by Apple Intelligence. Replace Text puts one into your accessible copy. Your original file does not change.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -401,6 +405,70 @@ private struct ReviewEditor: View {
     }
 }
 
+private extension View {
+    /// Return adds a line, as Option-Return does in any Mac text field.
+    func returnAddsLine() -> some View {
+        onKeyPress(.return, phases: .down) { press in
+            guard press.modifiers.isEmpty else { return .ignored }
+            return NSApp.sendAction(#selector(NSResponder.insertNewlineIgnoringFieldEditor(_:)), to: nil, from: nil) ? .handled : .ignored
+        }
+    }
+}
+
+/// Captions for one video: written on this Mac, typed, or read from a file.
+private struct CaptionsField: View {
+    @Environment(AppModel.self) private var model
+    let video: ImageInfo
+    let number: Int
+    var focus: FocusState<ReviewFocus?>.Binding
+
+    private var name: String { "\(video.kindLabel) \(number)" }
+    private var text: String { model.captions[video.key]?.text ?? "" }
+    private var isWriting: Bool { model.captionsBeingWritten == video.key }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space2) {
+            Text(verbatim: name).ouxFont(.body, weight: .semibold).accessibilityAddTraits(.isHeader)
+            WrapRow(spacing: OUX.space2) {
+                if CaptionWriter.isAvailable {
+                    Button { isWriting ? model.stopWritingCaptions() : model.writeCaptions(for: video) } label: {
+                        Text(isWriting ? "Stop" : "Write Captions").controlText()
+                    }
+                    .disabled(model.captionsBeingWritten != nil && !isWriting)
+                    .accessibilityIdentifier("write-captions")
+                }
+                Button { model.chooseCaptions(for: video) } label: { Text("Choose Caption File…").controlText() }
+                Button { model.play(video) } label: { Text("Play Video").controlText() }
+            }
+            .controlSize(.large)
+            if isWriting {
+                HStack(spacing: OUX.space2) {
+                    ProgressView().controlSize(.small).accessibilityHidden(true)
+                    Text("Writing captions…").ouxFont(.small)
+                }
+            }
+            if let note = model.captionNote, note.key == video.key { Text(note.text).ouxFont(.small).foregroundStyle(OUX.danger) }
+            TextField("Captions for slide \(video.slide), \(name)", text: Binding(get: { text }, set: { model.typeCaptions($0, for: video) }),
+                      prompt: Text(verbatim: "00:00:01.000 --> 00:00:04.000"), axis: .vertical)
+                .lineLimit(4...10)
+                .textFieldStyle(.roundedBorder)
+                .monospacedDigit()
+                .returnAddsLine()
+                .focused(focus, equals: .field)
+                .disabled(isWriting)
+                .onChange(of: focus.wrappedValue) { if focus.wrappedValue != .field { model.finishTyping() } }
+                .task(id: text) { await model.checkCaptions(text, of: video) }
+                .accessibilityIdentifier("captions")
+            if let line = model.captionProblems[video.key] {
+                Text("Line \(line) has no time that can be used. Write each time like this: 00:00:01.000 --> 00:00:04.000")
+                    .ouxFont(.small).foregroundStyle(OUX.danger)
+            }
+            Text("Captions written on this Mac can be wrong. Play the video and correct them before you mark them as checked. The first time, macOS may download a speech model from Apple. The video stays on this Mac.")
+                .ouxFont(.small).foregroundStyle(OUX.textMuted)
+        }
+    }
+}
+
 private struct AltTextField: View {
     @Environment(AppModel.self) private var model
     let image: ImageInfo
@@ -428,11 +496,7 @@ private struct AltTextField: View {
             .textFieldStyle(.roundedBorder)
             .disabled(decision.decorative)
             .focused(focus, equals: .field)
-            // Return adds a line, as Option-Return does in any Mac text field.
-            .onKeyPress(.return, phases: .down) { press in
-                guard press.modifiers.isEmpty else { return .ignored }
-                return NSApp.sendAction(#selector(NSResponder.insertNewlineIgnoringFieldEditor(_:)), to: nil, from: nil) ? .handled : .ignored
-            }
+            .returnAddsLine()
             .onChange(of: focus.wrappedValue) { if focus.wrappedValue != .field { model.finishTyping() } }
         Text(isEmpty
              ? (model.altTextProgress != nil && model.altText[image.key] == nil

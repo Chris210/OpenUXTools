@@ -9,7 +9,7 @@ import { registerOffline } from '@openuxtools/common';
 import { app, go, onShow, openFile, path } from './app.ts';
 import type { Screen, View } from './app.ts';
 import { draw } from './frame.ts';
-import { imagesView, orderView, titlesView } from './views/checks.ts';
+import { captionsView, imagesView, orderView, titlesView } from './views/checks.ts';
 import { compareView } from './views/compare.ts';
 import { doneView, downloadView } from './views/finish.ts';
 import { fixesView } from './views/fixes.ts';
@@ -18,7 +18,7 @@ import { checkingView, helpView, startView } from './views/start.ts';
 registerOffline();
 
 const views: Record<Screen, () => View> = {
-  start: startView, help: helpView, checking: checkingView, fixes: fixesView, images: imagesView,
+  start: startView, help: helpView, checking: checkingView, fixes: fixesView, images: imagesView, captions: captionsView,
   titles: titlesView, order: orderView, download: downloadView, done: doneView, compare: compareView,
 };
 

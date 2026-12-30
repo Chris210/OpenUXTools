@@ -3862,6 +3862,648 @@
         }
       }
     },
+    "Captions could not be written for this video. Type them here, or choose a .vtt or .srt file." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذر كتابة التسميات التوضيحية لهذا الفيديو. اكتبها هنا، أو اختر ملفًا بتنسيق .vtt أو .srt."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els subtítols d'aquest vídeo no s'han pogut escriure. Escriu-los aquí o tria un fitxer .vtt o .srt."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky k tomuto videu se nepodařilo vytvořit. Zadejte je sem, nebo vyberte soubor ve formátu .vtt nebo .srt."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni ellid ysgrifennu capsiynau ar gyfer y fideo hwn. Teipiwch nhw yma, neu dewiswch ffeil .vtt neu .srt."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det var ikke muligt at skrive undertekster til denne video. Indtast dem her, eller vælg en .vtt- eller .srt-fil."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Untertitel für dieses Video konnten nicht erstellt werden. Geben Sie sie hier ein oder wählen Sie eine .vtt- oder .srt-Datei aus."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν ήταν δυνατή η δημιουργία υπότιτλων για αυτό το βίντεο. Πληκτρολογήστε τους εδώ ή επιλέξτε ένα αρχείο .vtt ή .srt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se han podido generar los subtítulos de este vídeo. Escríbelos aquí o selecciona un archivo .vtt o .srt."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tämän videon tekstitystä ei voitu luoda. Kirjoita tekstitys tähän tai valitse .vtt- tai .srt-tiedosto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les sous-titres de cette vidéo n'ont pas pu être générés. Saisissez-les ici ou sélectionnez un fichier .vtt ou .srt."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא ניתן היה לכתוב את הכתוביות לסרטון זה. הקלידו אותן כאן, או בחרו קובץ בפורמט .vtt או .srt."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस वीडियो के कैप्शन लिखे नहीं जा सके। उन्हें यहाँ टाइप करें, या .vtt या .srt फ़ाइल चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titlovi za ovaj video nisu mogli biti napisani. Upišite ih ovdje ili odaberite .vtt ili .srt datoteku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehhez a videóhoz nem sikerült feliratot készíteni. Írja be ide a feliratot, vagy válasszon egy .vtt vagy .srt fájlt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks takarir untuk video ini tidak dapat ditulis. Ketik teksnya di sini, atau pilih berkas .vtt atau .srt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è stato possibile generare i sottotitoli per questo video. Digitali qui oppure seleziona un file .vtt o .srt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この動画の字幕を作成できませんでした。ここに字幕を入力するか、.vtt または .srt ファイルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 비디오의 자막을 작성할 수 없습니다. 여기에 직접 입력하거나 .vtt 또는 .srt 파일을 선택하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari kata untuk video ini tidak dapat ditulis. Taipkan di sini, atau pilih fail .vtt atau .srt."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det var ikke mulig å lage undertekster til denne videoen. Skriv dem inn her, eller velg en .vtt- eller .srt-fil."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De ondertitels voor deze video konden niet worden aangemaakt. Typ ze hier in, of kies een .vtt- of .srt-bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się wygenerować napisów do tego filmu. Wpisz je tutaj lub wybierz plik w formacie .vtt lub .srt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível gerar as legendas para este vídeo. Digite-as aqui ou selecione um arquivo .vtt ou .srt."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível criar as legendas para este vídeo. Escreva-as aqui ou selecione um ficheiro .vtt ou .srt."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtitrările pentru acest videoclip nu au putut fi generate. Introduceți-le aici sau alegeți un fișier .vtt sau .srt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удалось создать субтитры к этому видео. Введите их здесь или выберите файл формата .vtt или .srt."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky k tomuto videu sa nepodarilo vytvoriť. Napíšte ich sem alebo vyberte súbor vo formáte .vtt alebo .srt."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podnapisov za ta videoposnetek ni bilo mogoče napisati. Vnesite jih tukaj ali izberite datoteko v formatu .vtt ali .srt."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det gick inte att skapa undertexter till den här videon. Skriv in dem här, eller välj en .vtt- eller .srt-fil."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เขียนคำบรรยายสำหรับวิดีโอนี้ไม่ได้ พิมพ์คำบรรยายที่นี่ หรือเลือกไฟล์ .vtt หรือ .srt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu videonun altyazıları yazılamadı. Altyazıları buraya yazın ya da bir .vtt veya .srt dosyası seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитри до цього відео не вдалося створити. Введіть їх тут або виберіть файл у форматі .vtt або .srt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể tạo phụ đề cho video này. Hãy nhập phụ đề vào đây hoặc chọn tệp .vtt hoặc .srt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法为该视频生成字幕。请在此处输入字幕，或选择一个 .vtt 或 .srt 文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無法為此影片撰寫字幕。請在此處輸入字幕，或選擇 .vtt 或 .srt 檔案。"
+          }
+        }
+      }
+    },
+    "Captions for slide %lld, %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التسميات التوضيحية للشريحة %lld، %@"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtítols per a la diapositiva %lld, %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky ke snímku %lld, %@"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Capsiynau ar gyfer sleid %lld, %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster til dias %lld, %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untertitel für Folie %lld, %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υπότιτλοι για τη διαφάνεια %lld, %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtítulos para la diapositiva %lld, %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekstitykset dialle %lld, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sous-titres pour la diapositive %lld, %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתוביות לשקופית %lld, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड %lld के कैप्शन, %@"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titlovi za slajd %lld, %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feliratok a(z) %lld. diához, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks takarir untuk slide %lld, %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sottotitoli per la diapositiva %lld, %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライド %lld の字幕、%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 %lld의 자막, %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari kata untuk slaid %lld, %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster til lysbilde %lld, %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitels voor dia %lld, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napisy do slajdu %lld, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legendas para o slide %lld, %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legendas para o slide %lld, %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtitrări pentru diapozitivul %lld, %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитры к слайду %lld, %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky k snímke %lld, %@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podnapisi za diapozitiv %lld, %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertexter för bild %lld, %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำบรรยายสำหรับสไลด์ %lld, %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld. slayt için altyazılar, %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитри до слайда %lld, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phụ đề cho trang chiếu %lld, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 张幻灯片的字幕，%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 張投影片的字幕，%@"
+          }
+        }
+      }
+    },
+    "Captions written on this Mac can be wrong. Play the video and correct them before you mark them as checked. The first time, macOS may download a speech model from Apple. The video stays on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قد تكون التسميات التوضيحية المكتوبة على جهاز Mac هذا غير صحيحة. قم بتشغيل الفيديو وقم بتصحيحها قبل وضع علامة «تم التحقق» عليها. في المرة الأولى، قد يقوم نظام macOS بتنزيل نموذج للتعرف على الكلام من Apple. ويبقى الفيديو مخزّنًا على جهاز Mac هذا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els subtítols escrits en aquest Mac poden contenir errors. Reprodueix el vídeo i corregeix-los abans de marcar-los com a revisats. La primera vegada, macOS pot descarregar un model de reconeixement de veu d'Apple. El vídeo es manté en aquest Mac."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky vytvořené na tomto Macu mohou obsahovat chyby. Přehrávejte video a chyby opravte, než je označíte jako zkontrolované. Při prvním spuštění může systém macOS stáhnout model rozpoznávání řeči od společnosti Apple. Video zůstane uložené na tomto Macu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gall capsiynau a ysgrifennir ar y Mac hwn fod yn anghywir. Chwaraewch y fideo a'u cywiro cyn i chi eu marcio fel rhai sydd wedi'u gwirio. Y tro cyntaf, efallai y bydd macOS yn lawrlwytho model lleferydd gan Apple. Mae'r fideo'n aros ar y Mac hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster, der er skrevet på denne Mac, kan indeholde fejl. Afspil videoen, og ret fejlene, før du markerer dem som gennemgået. Første gang kan macOS muligvis downloade en talegenkendelsesmodel fra Apple. Videoen forbliver på denne Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die auf diesem Mac erstellten Untertitel können Fehler enthalten. Spielen Sie das Video ab und korrigieren Sie diese, bevor Sie sie als geprüft markieren. Beim ersten Mal lädt macOS möglicherweise ein Spracherkennungsmodell von Apple herunter. Das Video verbleibt auf diesem Mac."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι υπότιτλοι που δημιουργούνται σε αυτό το Mac ενδέχεται να περιέχουν λάθη. Παίξτε το βίντεο και διορθώστε τους πριν τους επισημάνετε ως ελεγμένους. Την πρώτη φορά, το macOS ενδέχεται να κατεβάσει ένα μοντέλο αναγνώρισης ομιλίας από την Apple. Το βίντεο παραμένει σε αυτό το Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los subtítulos creados en este Mac pueden contener errores. Reproduce el vídeo y corrígelos antes de marcarlos como revisados. La primera vez, es posible que macOS descargue un modelo de reconocimiento de voz de Apple. El vídeo se queda en este Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tällä Macilla kirjoitetuissa tekstityksissä voi olla virheitä. Toista video ja korjaa virheet ennen kuin merkitset ne tarkistetuiksi. Ensimmäisellä kerralla macOS saattaa ladata puheentunnistusmallin Applelta. Video säilyy tällä Macilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les sous-titres créés sur ce Mac peuvent contenir des erreurs. Lancez la vidéo et corrigez-les avant de les marquer comme « vérifiés ». La première fois, macOS peut télécharger un modèle de reconnaissance vocale depuis Apple. La vidéo reste sur ce Mac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתוביות שנכתבו במחשב Mac זה עשויות להכיל טעויות. הפעילו את הסרטון ותקנו אותן לפני שתסמנו אותן כ\"נבדקו\". בפעם הראשונה, ייתכן ש-macOS יוריד מודל זיהוי דיבור מ-Apple. הסרטון נשאר במחשב Mac זה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस Mac पर लिखे गए कैप्शन में गलतियाँ हो सकती हैं। वीडियो चलाएँ और उन्हें जाँचा हुआ चिह्नित करने से पहले सुधारें। पहली बार macOS, Apple से वाक् पहचान मॉडल डाउनलोड कर सकता है। वीडियो इस Mac पर ही रहता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titlovi napisani na ovom Macu mogu sadržavati pogreške. Pustite video i ispravite ih prije nego što ih označite kao provjerene. Prvi put macOS može preuzeti model prepoznavanja govora od Applea. Video ostaje na ovom Macu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az ezen a Mac-en írt feliratok hibákat tartalmazhatnak. Játssza le a videót, és javítsa ki a hibákat, mielőtt ellenőrzöttnek jelöli őket. Első alkalommal előfordulhat, hogy a macOS letölt egy beszédfelismerő modellt az Apple-től. A videó ezen a Mac-en marad."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks takarir yang dibuat di Mac ini mungkin mengandung kesalahan. Putar videonya dan perbaiki kesalahan tersebut sebelum Anda menandainya sebagai sudah diperiksa. Pada penggunaan pertama, macOS mungkin akan mengunduh model pengenalan suara dari Apple. Video tersebut tetap tersimpan di Mac ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I sottotitoli creati su questo Mac potrebbero contenere errori. Riproduci il video e correggili prima di contrassegnarli come verificati. La prima volta, macOS potrebbe scaricare un modello di riconoscimento vocale da Apple. Il video rimane su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacで作成された字幕には誤りが含まれている可能性があります。動画を再生し、誤りを修正してから「確認済み」としてマークしてください。初回のみ、macOSがAppleから音声認識モデルをダウンロードする場合があります。動画はこのMacに保存されたままになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Mac에서 작성된 자막에는 오류가 있을 수 있습니다. 비디오를 재생하여 오류를 수정한 후 확인됨으로 표시하세요. 처음 사용할 때 macOS가 Apple에서 음성 인식 모델을 다운로드할 수 있습니다. 비디오는 이 Mac에만 남아 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari kata yang ditulis pada Mac ini mungkin mengandungi kesilapan. Mainkan video itu dan betulkan kesilapan tersebut sebelum anda menandanya sebagai telah diperiksa. Pada kali pertama, macOS mungkin memuat turun model pengecaman ucapan daripada Apple. Video itu kekal pada Mac ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster som er laget på denne Mac-en, kan inneholde feil. Spill av videoen og rett opp feilene før du merker dem som sjekket. Første gang kan det hende at macOS laster ned en talegjenkjenningsmodell fra Apple. Videoen forblir på denne Mac-en."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitels die op deze Mac zijn gemaakt, kunnen fouten bevatten. Speel de video af en corrigeer de fouten voordat je ze als gecontroleerd markeert. De eerste keer kan het zijn dat macOS een spraakherkenningsmodel van Apple downloadt. De video blijft op deze Mac staan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napisy utworzone na tym Macu mogą zawierać błędy. Odtwórz film i popraw je, zanim oznaczysz je jako sprawdzone. Przy pierwszym uruchomieniu system macOS może pobrać model rozpoznawania mowy od firmy Apple. Film pozostaje na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As legendas criadas neste Mac podem conter erros. Reproduza o vídeo e corrija-as antes de marcá-las como verificadas. Na primeira vez, o macOS pode baixar um modelo de reconhecimento de fala da Apple. O vídeo permanece neste Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As legendas criadas neste Mac podem conter erros. Reproduza o vídeo e corrija-as antes de as marcar como verificadas. Na primeira vez, o macOS poderá descarregar um modelo de reconhecimento de voz da Apple. O vídeo permanece neste Mac."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtitrările create pe acest Mac pot conține greșeli. Redați videoclipul și corectați-le înainte de a le marca ca fiind verificate. La prima utilizare, macOS ar putea descărca un model de recunoaștere a vorbirii de la Apple. Videoclipul rămâne pe acest Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитры, созданные на этом Mac, могут содержать ошибки. Просмотрите видео и исправьте ошибки, прежде чем пометить их как проверенные. При первом запуске macOS может загрузить модель распознавания речи от Apple. Видео останется на этом Mac."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky vytvorené na tomto Macu môžu obsahovať chyby. Prehrajte video a chyby opravte, než ich označíte za skontrolované. Pri prvom spustení si systém macOS môže stiahnuť model rozpoznávania reči od spoločnosti Apple. Video zostane uložené na tomto Macu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podnapisi, napisani na tem računalniku Mac, lahko vsebujejo napake. Predvajajte videoposnetek in jih popravite, preden jih označite kot pregledane. Ob prvem zagonu bo macOS morda prenesel model za prepoznavanje govora iz podjetja Apple. Videoposnetek ostane na tem računalniku Mac."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertexter som skapas på den här datorn kan innehålla fel. Spela upp videon och rätta till felen innan du markerar dem som granskade. Första gången kan macOS hämta en taligenkänningsmodell från Apple. Videon sparas på den här datorn."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำบรรยายที่เขียนบน Mac เครื่องนี้อาจผิดได้ เล่นวิดีโอและแก้ไขก่อนทำเครื่องหมายว่าตรวจแล้ว ในครั้งแรก macOS อาจดาวน์โหลดโมเดลการรู้จำเสียงพูดจาก Apple วิดีโอจะอยู่บน Mac เครื่องนี้เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu Mac’te yazılan altyazılarda hatalar olabilir. Videoyu oynatın ve “kontrol edildi” olarak işaretlemeden önce hataları düzeltin. İlk seferde, macOS Apple’dan bir konuşma tanıma modeli indirebilir. Video bu Mac’te kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитри, створені на цьому Mac, можуть містити помилки. Відтворіть відео та виправте їх, перш ніж позначити їх як перевірені. Під час першого використання macOS може завантажити модель розпізнавання мови від Apple. Відео залишається на цьому Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phụ đề được tạo trên máy Mac này có thể chứa lỗi. Hãy phát video và sửa các lỗi đó trước khi đánh dấu là đã kiểm tra. Lần đầu tiên, macOS có thể tải xuống một mô hình nhận dạng giọng nói từ Apple. Video vẫn được lưu trữ trên máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在这台 Mac 上编写的字幕可能存在错误。请先播放视频并更正错误，然后再将其标记为“已检查”。首次使用时，macOS 可能会从 Apple 下载一个语音识别模型。视频会保留在这台 Mac 上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在這台 Mac 上撰寫的字幕可能含有錯誤。請先播放影片並修正錯誤，再將其標記為「已核對」。首次使用時，macOS 可能會從 Apple 下載語音辨識模型。影片會保留在這台 Mac 上。"
+          }
+        }
+      }
+    },
     "Change…" : {
       "localizations" : {
         "ar" : {
@@ -4500,6 +5142,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已檢查。還剩 %lld 項。"
+          }
+        }
+      }
+    },
+    "Choose Caption File…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختيار ملف تسميات توضيحية…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triar un fitxer de subtítols…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrat soubor s titulky…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewis Ffeil Capsiynau…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vælg en undertekstfil…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untertiteldatei auswählen…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επιλογή αρχείου υποτίτλων…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir archivo de subtítulos…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valitse tekstitystiedosto…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir un fichier de sous-titres…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בחירת קובץ כתוביות…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कैप्शन फ़ाइल चुनें…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odaberi datoteku s titlovima…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feliratfájl kiválasztása…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih berkas teks takarir…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli un file di sottotitoli…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "字幕ファイルを選択…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자막 파일 선택…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih fail sari kata…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velg en undertekstfil…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitelingsbestand kiezen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz plik z napisami…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher arquivo de legendas…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher ficheiro de legendas…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege un fișier cu subtitrări…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Выбрать файл субтитров…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrať súbor s titulkami…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izberi datoteko s podnapisi…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Välj undertextfil…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เลือกไฟล์คำบรรยาย…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altyazı Dosyası Seç…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибрати файл субтитрів…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chọn tệp phụ đề…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择字幕文件…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選擇字幕檔…"
           }
         }
       }
@@ -5362,6 +6218,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已撰寫的描述：%lld/%lld。你可以開始檢查。"
+          }
+        }
+      }
+    },
+    "Equation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "معادلة رياضية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Equació matemàtica"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematická rovnice"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hafaliad"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematisk ligning"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mathematische Gleichung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Μαθηματική εξίσωση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ecuación matemática"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matemaattinen yhtälö"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Équation mathématique"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "משוואה מתמטית"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गणितीय समीकरण"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematička jednadžba"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematikai egyenlet"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persamaan matematika"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Equazione matematica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "数式"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "수학 방정식"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persamaan matematik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematisk ligning"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wiskundige vergelijking"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Równanie matematyczne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Equação matemática"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Equação matemática"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ecuație matematică"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Математическое уравнение"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematická rovnica"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematična enačba"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematisk ekvation"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สมการ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matematiksel denklem"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Математичне рівняння"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phương trình toán học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "数学方程"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "數學方程式"
           }
         }
       }
@@ -11786,6 +12856,220 @@
         }
       }
     },
+    "Line %lld has no time that can be used. Write each time like this: 00:00:01.000 --> 00:00:04.000" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السطر %lld لا يحتوي على وقت يمكن استخدامه. اكتب كل وقت على النحو التالي: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La línia %lld no té temps que es pugui utilitzar. Escriu cada codi de temps així: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Řádek %lld neobsahuje použitelný čas. Každý časový údaj zapište v tomto formátu: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nid oes gan linell %lld amser y gellir ei ddefnyddio. Ysgrifennwch bob amser fel hyn: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linje %lld indeholder ingen brugbar tid. Skriv hver tidskode på følgende måde: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeile %lld enthält keine verwertbare Zeitangabe. Geben Sie die Zeitangaben jeweils wie folgt ein: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Η γραμμή %lld δεν έχει χρόνο που μπορεί να χρησιμοποιηθεί. Γράψτε κάθε χρόνο έτσι: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La línea %lld no tiene un tiempo que se pueda usar. Escribe cada código de tiempo así: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rivillä %lld ei ole käyttökelpoista aikaa. Kirjoita jokainen aikakoodi seuraavasti: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La ligne %lld ne contient pas de temps utilisable. Écrivez chaque code temporel ainsi : 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בשורה %lld אין זמן שמיש. יש לכתוב כל קוד זמן כך: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइन %lld में कोई उपयोगी समय नहीं है। हर समय कोड इस तरह लिखें: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Redak %lld nema upotrebljivo vrijeme. Svaki vremenski kod napišite ovako: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A(z) %lld. sorban nincs használható idő. Minden időkódot így írjon be: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baris %lld tidak memiliki waktu yang dapat digunakan. Tulis setiap kode waktu seperti ini: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La riga %lld non contiene un tempo utilizzabile. Scrivi ogni codice temporale in questo formato: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld 行目に使用できる時刻がありません。各時刻は次のように入力してください：00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld번째 줄에 사용할 수 있는 시간이 없습니다. 각 시간을 다음과 같이 입력하세요: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Baris %lld tiada masa yang boleh digunakan. Tulis setiap kod masa seperti ini: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linje %lld har ingen brukbar tid. Skriv hver tidskode slik: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Regel %lld bevat geen bruikbare tijd. Schrijf elke tijdcode als volgt: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wiersz %lld nie zawiera czasu, który można wykorzystać. Każdy kod czasu należy zapisać w następujący sposób: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A linha %lld não contém um tempo utilizável. Escreva cada código de tempo da seguinte forma: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A linha %lld não tem tempo utilizável. Escreva cada código de tempo da seguinte forma: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linia %lld nu conține un timp utilizabil. Scrieți fiecare cod de timp în acest format: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В строке %lld отсутствует пригодный для использования временной код. Записывайте каждый временной код в следующем формате: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riadok %lld neobsahuje použiteľný čas. Každý časový kód zapíšte takto: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V vrstici %lld ni uporabnega časa. Vsako časovno kodo zapišite takole: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raden %lld innehåller ingen användbar tid. Skriv varje tidskod på följande sätt: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บรรทัดที่ %lld ไม่มีเวลาที่ใช้ได้ เขียนเวลาแต่ละช่วงแบบนี้: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld satırında kullanılabilir zaman bilgisi yok. Her zaman kodunu şu şekilde yazın: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У рядку %lld немає придатного часу. Записуйте кожен часовий код у такому форматі: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dòng %lld không có thời gian có thể sử dụng. Hãy ghi mã thời gian theo định dạng sau: 00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 行没有可用的时间。请按以下格式填写每个时间：00:00:01.000 --> 00:00:04.000"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 行沒有可用的時間。請將每個時間寫成如下格式：00:00:01.000 --> 00:00:04.000"
+          }
+        }
+      }
+    },
     "Made so that similar letters are easy to tell apart. Comes with EverySlide." : {
       "localizations" : {
         "ar" : {
@@ -14350,6 +15634,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "沒有符合「%@」的輔助說明主題。"
+          }
+        }
+      }
+    },
+    "No speech was found in this video." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يتم العثور على أي كلام في هذا الفيديو."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No s'han trobat paraules parlades en aquest vídeo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V tomto videu nebyla nalezena žádná mluvená slova."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni chanfuwyd unrhyw leferydd yn y fideo hwn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der blev ikke fundet nogen talte ord i denne video."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In diesem Video wurden keine gesprochenen Wörter gefunden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Σε αυτό το βίντεο δεν εντοπίστηκαν προφορικές λέξεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se han encontrado palabras habladas en este vídeo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tästä videosta ei löytynyt puhuttuja sanoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune parole n'a été détectée dans cette vidéo."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "בסרטון זה לא נמצאו מילים מדוברות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस वीडियो में कोई बोले गए शब्द नहीं मिले।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U ovom videu nisu pronađene izgovorene riječi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ebben a videóban nem található beszéd."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ditemukan ucapan apa pun dalam video ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In questo video non sono state rilevate parole pronunciate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この動画に話し声は見つかりませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 비디오에서 음성을 찾지 못했습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada kata-kata yang diucapkan ditemui dalam video ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det ble ikke funnet noen talte ord i denne videoen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In deze video zijn geen gesproken woorden gevonden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W tym filmie nie znaleziono żadnych wypowiedzianych słów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foram encontradas palavras faladas neste vídeo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foram encontradas palavras faladas neste vídeo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În acest videoclip nu s-au identificat cuvinte rostite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В этом видео речь не обнаружена."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V tomto videu neboli zistené žiadne hovorené slová."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V tem videoposnetku ni bilo najdenih govorjenih besed."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inga talade ord hittades i den här videon."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่พบเสียงพูดในวิดีโอนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu videoda konuşma bulunamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У цьому відео не виявлено жодних вимовлених слів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không tìm thấy lời thoại nào trong video này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未在该视频中发现任何语音内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此影片中未發現任何語音內容。"
           }
         }
       }
@@ -16922,6 +18420,220 @@
         }
       }
     },
+    "Play Video" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تشغيل الفيديو"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reproduir el vídeo"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přehrát video"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chwarae Fideo"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afspil videoen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Video abspielen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αναπαραγωγή βίντεο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reproducir vídeo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toista video"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lire la vidéo"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הפעלת הסרטון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वीडियो चलाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pusti video"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videó lejátszása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Putar Video"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riproduci video"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "動画を再生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "비디오 재생"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mainkan video"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spill av videoen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Video afspelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odtwórz film"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reproduzir vídeo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reproduzir o vídeo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Redă videoclipul"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Воспроизвести видео"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prehrať video"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predvajaj videoposnetek"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spela upp videon"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เล่นวิดีโอ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videoyu Oynat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відтворити відео"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phát video"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "播放视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "播放影片"
+          }
+        }
+      }
+    },
     "Possible issues" : {
       "localizations" : {
         "ar" : {
@@ -17346,6 +19058,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "PowerPoint 和 Keynote 需要這些字體才能正確顯示你的投影片。完成後，EverySlide 會把它們拷貝到你自己的字體檔案夾。"
+          }
+        }
+      }
+    },
+    "Preview in Review Each Change lists every video in the presentation that has no captions. Choose Write Captions, type them yourself, or choose a .vtt or .srt file. Writing captions needs macOS 26 or later. Apple’s speech recognition runs on this Mac, and macOS may first download a speech model. Check every line against the video. Your copy keeps the captions with the video, and people can switch them on in PowerPoint." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "في «مراجعة كل تغيير»، يعرض EverySlide قائمة بجميع مقاطع الفيديو في العرض التقديمي التي لا تحتوي على تسميات توضيحية. اختر «كتابة تسميات توضيحية»، أو اكتب التسميات التوضيحية بنفسك، أو اختر ملفًا بتنسيق .vtt أو .srt. تتطلب كتابة التسميات التوضيحية تلقائيًّا نظام macOS 26 أو أحدث. تعمل تقنية التعرف على الكلام من Apple على جهاز Mac هذا، وقد يقوم نظام macOS أولاً بتنزيل نموذج التعرف على الكلام. قم بمقارنة كل سطر مع الفيديو. تحتفظ نسختك بالتسميات التوضيحية مع الفيديو، ويمكن للمستخدمين تشغيلها في PowerPoint."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A \"Revisar cada canvi\", EverySlide enumera tots els vídeos de la presentació que no tenen subtítols. Tria \"Escriure subtítols\", escriu els subtítols tu mateix o tria un fitxer .vtt o .srt. Per escriure subtítols automàticament cal macOS 26 o posterior. El reconeixement de veu d'Apple s'executa en aquest Mac i macOS pot descarregar primer un model de reconeixement de veu. Comprova cada línia amb el vídeo. La teva còpia manté els subtítols amb el vídeo, i la gent els pot activar al PowerPoint."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V části „Kontrolovat každou změnu“ aplikace EverySlide zobrazí seznam všech videí v prezentaci, která nemají titulky. Vyberte možnost „Napsat titulky“, zadejte titulky ručně nebo vyberte soubor ve formátu .vtt nebo .srt. Pro automatické vytváření titulků je třeba mít nainstalován systém macOS 26 nebo novější. Na tomto Macu běží technologie rozpoznávání řeči od společnosti Apple a systém macOS může nejprve stáhnout model pro rozpoznávání řeči. Každý řádek porovnejte s videem. Vaše kopie uchovává titulky společně s videem a uživatelé si je mohou zapnout v aplikaci PowerPoint."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn \"Adolygu Pob Newid\", mae EverySlide yn rhestru pob fideo yn y cyflwyniad sydd heb gapsiynau. Dewiswch \"Ysgrifennu Capsiynau\", teipiwch y capsiynau eich hun, neu dewiswch ffeil .vtt neu .srt. Mae ysgrifennu capsiynau'n awtomatig yn gofyn am macOS 26 neu fersiwn ddiweddarach. Mae adnabod lleferydd Apple yn rhedeg ar y Mac hwn, ac efallai y bydd macOS yn lawrlwytho model adnabod lleferydd yn gyntaf. Gwiriwch bob llinell yn erbyn y fideo. Mae eich copi yn cadw'r capsiynau gyda'r fideo, a gall pobl eu troi ymlaen yn PowerPoint."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I »Gennemgå hver ændring« viser EverySlide alle videoer i præsentationen, der ikke har undertekster. Vælg »Skriv undertekster«, indtast underteksterne selv, eller vælg en .vtt- eller .srt-fil. Automatisk generering af undertekster kræver macOS 26 eller nyere. Apples talegenkendelse kører på denne Mac, og macOS skal muligvis først downloade en talegenkendelsesmodel. Sammenlign hver linje med videoen. Din kopi gemmer underteksterne sammen med videoen, og brugerne kan aktivere dem i PowerPoint."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unter „Jede Änderung prüfen“ listet EverySlide alle Videos in der Präsentation auf, die keine Untertitel haben. Wählen Sie „Untertitel schreiben“, geben Sie die Untertitel selbst ein oder wählen Sie eine .vtt- oder .srt-Datei aus. Für die automatische Erstellung von Untertiteln ist macOS 26 oder neuer erforderlich. Die Spracherkennung von Apple läuft auf diesem Mac, und macOS lädt möglicherweise zunächst ein Spracherkennungsmodell herunter. Vergleichen Sie jede Zeile mit dem Video. Ihre Kopie speichert die Untertitel zusammen mit dem Video, und die Nutzer können sie in PowerPoint aktivieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Στο «Έλεγχος κάθε αλλαγής», το EverySlide εμφανίζει όλα τα βίντεο της παρουσίασης που δεν διαθέτουν υπότιτλους. Επιλέξτε «Σύνταξη υποτίτλων», πληκτρολογήστε εσείς οι ίδιοι τους υπότιτλους ή επιλέξτε ένα αρχείο .vtt ή .srt. Για την αυτόματη δημιουργία υπότιτλων απαιτείται macOS 26 ή νεότερη έκδοση. Η αναγνώριση ομιλίας της Apple λειτουργεί σε αυτό το Mac και το macOS ενδέχεται να κατεβάσει πρώτα ένα μοντέλο αναγνώρισης ομιλίας. Ελέγξτε κάθε γραμμή σε σύγκριση με το βίντεο. Το αντίγραφό σας διατηρεί τους υπότιτλους μαζί με το βίντεο, και οι χρήστες μπορούν να τους ενεργοποιήσουν στο PowerPoint."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En «Revisar cada cambio», EverySlide muestra todos los vídeos de la presentación que no tienen subtítulos. Selecciona «Escribir subtítulos», escribe los subtítulos tú mismo o elige un archivo .vtt o .srt. Para generar subtítulos automáticamente se necesita macOS 26 o una versión posterior. El reconocimiento de voz de Apple funciona en este Mac, y es posible que macOS tenga que descargar primero un modelo de reconocimiento de voz. Comprueba cada línea comparándola con el vídeo. Tu copia guarda los subtítulos junto con el vídeo, y los usuarios pueden activarlos en PowerPoint."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kohdassa ”Tarkista jokainen muutos” EverySlide listaa kaikki esityksen videot, joissa ei ole tekstitystä. Valitse ”Kirjoita tekstitys”, kirjoita tekstitys itse tai valitse .vtt- tai .srt-tiedosto. Tekstityksen automaattinen luominen edellyttää macOS 26:ta tai uudempaa versiota. Applen puheentunnistus toimii tällä Macilla, ja macOS saattaa ensin ladata puheentunnistusmallin. Tarkista jokainen rivi videon perusteella. Kopiosi säilyttää tekstitykset videon mukana, ja käyttäjät voivat ottaa ne käyttöön PowerPointissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans « Vérifier chaque modification », EverySlide répertorie toutes les vidéos de la présentation qui ne comportent pas de sous-titres. Sélectionnez « Rédiger les sous-titres », saisissez vous-même les sous-titres ou importez un fichier .vtt ou .srt. La création automatique de sous-titres nécessite macOS 26 ou une version ultérieure. La reconnaissance vocale d’Apple fonctionne sur ce Mac, et macOS peut d’abord télécharger un modèle de reconnaissance vocale. Vérifiez chaque ligne en la comparant à la vidéo. Votre copie conserve les sous-titres avec la vidéo, et les utilisateurs peuvent les activer dans PowerPoint."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ב\"בדיקת כל שינוי\", EverySlide מפרט את כל הסרטונים במצגת שאין להם כתוביות. בחרו ב\"כתיבת כתוביות\", הקלידו את הכתוביות בעצמכם, או בחרו קובץ בפורמט .vtt או .srt. כתיבת כתוביות באופן אוטומטי דורשת את macOS 26 או גרסה מאוחרת יותר. זיהוי הדיבור של Apple פועל במחשב ה-Mac הזה, ו-macOS עשוי להוריד תחילה מודל זיהוי דיבור. בדקו כל שורה מול הסרטון. העותק שלכם שומר את הכתוביות יחד עם הסרטון, והמשתמשים יכולים להפעיל אותן ב-PowerPoint."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "\"हर बदलाव जाँचें\" में, EverySlide प्रस्तुति में मौजूद हर उस वीडियो को सूचीबद्ध करता है जिसमें कोई कैप्शन नहीं है। \"कैप्शन लिखें\" चुनें, कैप्शन स्वयं टाइप करें, या एक .vtt या .srt फ़ाइल चुनें। कैप्शन स्वचालित रूप से लिखने के लिए macOS 26 या बाद के संस्करण की आवश्यकता है। Apple की वाक् पहचान इस Mac पर चलती है, और macOS पहले एक वाक् पहचान मॉडल डाउनलोड कर सकता है। प्रत्येक पंक्ति की वीडियो से तुलना करें। आपकी प्रतिलिपि वीडियो के साथ कैप्शन रखती है, और लोग PowerPoint में उन्हें चालू कर सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U \"Provjeri svaku promjenu\", EverySlide navodi svaki video u prezentaciji koji nema titlove. Odaberite \"Napiši titlove\", sami napišite titlove ili odaberite .vtt ili .srt datoteku. Automatsko pisanje titlova zahtijeva macOS 26 ili noviji. Appleovo prepoznavanje govora radi na ovom Macu, a macOS može prvo preuzeti model za prepoznavanje govora. Provjerite svaki redak u odnosu na video. Vaša kopija čuva titlove uz video, a ljudi ih mogu uključiti u PowerPointu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A „Minden módosítás ellenőrzése” menüpontban az EverySlide felsorolja a prezentációban szereplő összes olyan videót, amelyhez nincs felirat. Válassza a „Feliratok írása” menüpontot, írja be saját maga a feliratokat, vagy válasszon egy .vtt vagy .srt fájlt. A feliratok automatikus létrehozásához macOS 26 vagy újabb verzió szükséges. Az Apple beszédfelismerője ezen a Mac-en fut, és előfordulhat, hogy a macOS először letölt egy beszédfelismerő modellt. Ellenőrizze minden sort a videóval összehasonlítva. A másolat a feliratokat a videóval együtt tárolja, és a felhasználók bekapcsolhatják őket a PowerPointban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Di “Tinjau Setiap Perubahan”, EverySlide menampilkan daftar semua video dalam presentasi yang tidak memiliki teks takarir. Pilih “Tulis teks takarir”, ketik teks takarir sendiri, atau pilih berkas .vtt atau .srt. Fitur penulisan teks takarir secara otomatis memerlukan macOS 26 atau yang lebih baru. Fitur pengenalan suara Apple berjalan di Mac ini, dan macOS mungkin akan mengunduh model pengenalan suara terlebih dahulu. Periksa setiap baris teks dengan membandingkannya dengan video. Salinan Anda akan menyimpan teks takarir bersama video, dan pengguna dapat mengaktifkannya di PowerPoint."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In “Controlla ogni modifica”, EverySlide elenca tutti i video della presentazione privi di sottotitoli. Seleziona “Scrivi i sottotitoli”, digita tu stesso i sottotitoli oppure scegli un file .vtt o .srt. La creazione automatica dei sottotitoli richiede macOS 26 o versioni successive. Il riconoscimento vocale di Apple funziona su questo Mac e macOS potrebbe dover prima scaricare un modello di riconoscimento vocale. Controlla ogni riga confrontandola con il video. La tua copia conserva i sottotitoli insieme al video e gli utenti possono attivarli in PowerPoint."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「変更を一つずつ確認」では、EverySlide がプレゼンテーション内の字幕のない動画をすべて一覧表示します。「字幕を作成」を選択し、手動で字幕を入力するか、.vtt または .srt ファイルを選択してください。字幕の自動生成には、macOS 26 以降が必要です。この Mac 上で Apple の音声認識が実行され、macOS が最初に音声認識モデルをダウンロードする場合があります。各行を動画と照らし合わせて確認してください。コピーには字幕が動画と一緒に保存され、PowerPoint で字幕をオンにできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“각 변경 검토”에서 EverySlide는 프레젠테이션에 포함된 자막이 없는 모든 비디오를 나열합니다. “자막 작성”을 선택하거나, 직접 자막을 입력하거나, .vtt 또는 .srt 파일을 선택하세요. 자막을 자동으로 작성하려면 macOS 26 이상이 필요합니다. 이 Mac에서 Apple의 음성 인식 기능이 실행되며, macOS가 먼저 음성 인식 모델을 다운로드할 수 있습니다. 각 줄을 비디오와 대조해 확인하세요. 사본에는 자막이 비디오와 함께 저장되며, 사용자는 PowerPoint에서 자막을 켤 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dalam \"Semak Setiap Perubahan\", EverySlide menyenaraikan setiap video dalam pembentangan yang tiada sari kata. Pilih \"Tulis sari kata\", taip sari kata sendiri, atau pilih fail .vtt atau .srt. Penulisan sari kata secara automatik memerlukan macOS 26 atau lebih baru. Pengecaman ucapan Apple berjalan pada Mac ini, dan macOS mungkin akan memuat turun model pengecaman ucapan terlebih dahulu. Semak setiap baris dengan video. Salinan anda mengekalkan sari kata bersama video, dan orang boleh mengaktifkannya dalam PowerPoint."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I «Gjennomgå hver endring» viser EverySlide en liste over alle videoene i presentasjonen som ikke har undertekster. Velg «Skriv undertekster», skriv inn undertekstene selv, eller velg en .vtt- eller .srt-fil. For å skrive undertekster automatisk må du ha macOS 26 eller nyere. Apples talegjenkjenning kjører på denne Mac-en, og macOS må kanskje først laste ned en talegjenkjenningsmodell. Sjekk hver linje opp mot videoen. Kopien din lagrer undertekstene sammen med videoen, og brukerne kan slå dem på i PowerPoint."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In “Elke wijziging controleren” geeft EverySlide een overzicht van alle video’s in de presentatie die geen ondertitels hebben. Kies “Ondertitels schrijven”, typ de ondertitels zelf in of selecteer een .vtt- of .srt-bestand. Voor het automatisch genereren van ondertitels is macOS 26 of hoger vereist. De spraakherkenning van Apple werkt op deze Mac, en macOS moet mogelijk eerst een spraakherkenningsmodel downloaden. Controleer elke regel aan de hand van de video. Je kopie bewaart de ondertitels samen met de video, en gebruikers kunnen ze in PowerPoint inschakelen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W sekcji „Sprawdzaj każdą zmianę” EverySlide wyświetla listę wszystkich filmów w prezentacji, które nie mają napisów. Wybierz opcję „Utwórz napisy”, wpisz napisy samodzielnie lub wybierz plik .vtt lub .srt. Automatyczne generowanie napisów wymaga systemu macOS 26 lub nowszego. Na tym Macu działa funkcja rozpoznawania mowy firmy Apple, a system macOS może najpierw pobrać model rozpoznawania mowy. Sprawdź każdą linijkę w odniesieniu do filmu. Twoja kopia zachowuje napisy wraz z filmem, a użytkownicy mogą je włączyć w programie PowerPoint."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em “Revisar cada alteração”, o EverySlide lista todos os vídeos da apresentação que não possuem legendas. Selecione “Escrever legendas”, digite as legendas manualmente ou escolha um arquivo .vtt ou .srt. A geração automática de legendas requer o macOS 26 ou versão posterior. O reconhecimento de fala da Apple funciona neste Mac, e o macOS pode baixar primeiro um modelo de reconhecimento de fala. Verifique cada linha em relação ao vídeo. Sua cópia mantém as legendas junto com o vídeo, e as pessoas podem ativá-las no PowerPoint."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em «Rever cada alteração», o EverySlide apresenta todos os vídeos da apresentação que não têm legendas. Selecione «Escrever legendas», escreva as legendas manualmente ou escolha um ficheiro .vtt ou .srt. A criação automática de legendas requer o macOS 26 ou uma versão posterior. O reconhecimento de voz da Apple funciona neste Mac e o macOS poderá ter de descarregar primeiro um modelo de reconhecimento de voz. Verifique cada linha em relação ao vídeo. A sua cópia mantém as legendas associadas ao vídeo, e os utilizadores podem ativá-las no PowerPoint."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În „Verifică fiecare modificare”, EverySlide afișează toate videoclipurile din prezentare care nu au subtitrări. Alegeți „Scrie subtitrări”, introduceți subtitrările manual sau selectați un fișier .vtt sau .srt. Generarea automată a subtitrărilor necesită macOS 26 sau o versiune ulterioară. Recunoașterea vocală de la Apple funcționează pe acest Mac, iar macOS ar putea descărca mai întâi un model de recunoaștere vocală. Verificați fiecare rând în raport cu videoclipul. Copia dvs. păstrează subtitrările împreună cu videoclipul, iar utilizatorii le pot activa în PowerPoint."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В разделе «Проверять каждое изменение» EverySlide отображает все видео в презентации, у которых отсутствуют субтитры. Выберите «Написать субтитры», введите субтитры самостоятельно или загрузите файл формата .vtt или .srt. Для автоматического создания субтитров требуется macOS 26 или более поздней версии. На этом Mac работает система распознавания речи Apple, и macOS может сначала загрузить модель распознавания речи. Сверьте каждую строку с видео. Ваша копия сохраняет субтитры вместе с видео, и пользователи могут включить их в PowerPoint."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V časti „Kontrolovať každú zmenu“ aplikácia EverySlide zobrazí zoznam všetkých videí v prezentácii, ktoré nemajú titulky. Vyberte možnosť „Napísať titulky“, zadajte titulky ručne alebo vyberte súbor vo formáte .vtt alebo .srt. Automatické vytváranie titulkov vyžaduje systém macOS 26 alebo novší. Na tomto Macu beží funkcia rozpoznávania reči od spoločnosti Apple a systém macOS si môže najskôr stiahnuť model rozpoznávania reči. Každý riadok porovnajte s videom. Vaša kópia uchováva titulky spolu s videom a používatelia si ich môžu zapnúť v programe PowerPoint."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V „Preveri vsako spremembo“ EverySlide prikaže vse videoposnetke v predstavitvi, ki nimajo podnapisov. Izberite „Napiši podnapise“, podnapise vnesite sami ali izberite datoteko .vtt ali .srt. Za samodejno pisanje podnapisov je potreben macOS 26 ali novejša različica. Na tem računalniku deluje Appleovo prepoznavanje govora, macOS pa bo morda najprej prenesel model za prepoznavanje govora. Vsako vrstico primerjajte z videoposnetkom. Vaša kopija shrani podnapise skupaj z videoposnetkom, uporabniki pa jih lahko vklopijo v PowerPointu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I ”Granska varje ändring” visar EverySlide alla videoklipp i presentationen som saknar undertexter. Välj ”Skriv undertexter”, skriv in undertexterna själv eller välj en .vtt- eller .srt-fil. För att skriva undertexter automatiskt krävs macOS 26 eller senare. Apples taligenkänning körs på den här datorn, och macOS kan först behöva ladda ner en taligenkänningsmodell. Jämför varje rad med videon. Din kopia sparar undertexterna tillsammans med videon, och användarna kan aktivera dem i PowerPoint."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ใน “ตรวจทุกการเปลี่ยนแปลง” EverySlide จะแสดงรายการวิดีโอทั้งหมดในงานนำเสนอที่ไม่มีคำบรรยาย เลือก “เขียนคำบรรยาย” พิมพ์คำบรรยายเอง หรือเลือกไฟล์ .vtt หรือ .srt การเขียนคำบรรยายอัตโนมัติต้องใช้ macOS 26 ขึ้นไป การรู้จำเสียงพูดของ Apple ทำงานบน Mac เครื่องนี้ และ macOS อาจดาวน์โหลดโมเดลการรู้จำเสียงพูดก่อน ตรวจทุกบรรทัดเทียบกับวิดีโอ สำเนาของคุณจะเก็บคำบรรยายไว้กับวิดีโอ และผู้ชมเปิดคำบรรยายใน PowerPoint ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“Her Değişikliği Gözden Geçir” bölümünde, EverySlide sunumdaki altyazısı olmayan tüm videoları listeler. “Altyazıları Yaz” seçeneğini seçin, altyazıları kendiniz yazın ya da bir .vtt veya .srt dosyası seçin. Altyazıları otomatik olarak yazmak için macOS 26 veya daha yeni bir sürüm gereklidir. Apple’ın konuşma tanıma özelliği bu Mac’te çalışır ve macOS önce bir konuşma tanıma modeli indirebilir. Her satırı videoyla karşılaştırarak kontrol edin. Kopyanız altyazıları videoyla birlikte saklar ve kullanıcılar bunları PowerPoint’te etkinleştirebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розділі «Перевіряти кожну зміну» EverySlide відображає перелік усіх відео у презентації, які не мають субтитрів. Виберіть «Написати субтитри», введіть субтитри самостійно або завантажте файл у форматі .vtt чи .srt. Для автоматичного створення субтитрів потрібна macOS 26 або новіша версія. На цьому Mac працює система розпізнавання мови від Apple, і macOS може спочатку завантажити модель розпізнавання мови. Перевірте кожен рядок, порівнюючи його з відео. Ваша копія зберігає субтитри разом із відео, і користувачі можуть увімкнути їх у PowerPoint."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trong “Xem lại từng thay đổi”, EverySlide liệt kê tất cả các video trong bản trình bày không có phụ đề. Chọn “Viết phụ đề”, tự nhập phụ đề hoặc chọn tệp .vtt hoặc .srt. Tính năng tạo phụ đề tự động yêu cầu macOS 26 trở lên. Chức năng nhận dạng giọng nói của Apple hoạt động trên máy Mac này, và macOS có thể sẽ tải xuống mô hình nhận dạng giọng nói trước tiên. Hãy kiểm tra từng dòng so với nội dung video. Bản sao của bạn sẽ lưu trữ phụ đề cùng với video, và người dùng có thể bật phụ đề trong PowerPoint."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在“逐项检查修改”中，EverySlide 会列出演示文稿中所有没有字幕的视频。选择“撰写字幕”，自行输入字幕，或选择一个 .vtt 或 .srt 文件。自动生成字幕需要 macOS 26 或更高版本。Apple 的语音识别功能在这台 Mac 上运行，macOS 可能会先下载一个语音识别模型。请对照视频逐行核对。你的副本会将字幕与视频绑定在一起，用户可以在 PowerPoint 中开启字幕。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在「逐項檢查修改」中，EverySlide 會列出簡報中所有沒有字幕的影片。選擇「撰寫字幕」，自行輸入字幕，或選擇 .vtt 或 .srt 檔案。若要自動生成字幕，需使用 macOS 26 或更新版本。Apple 的語音辨識功能會在這台 Mac 上運行，且 macOS 可能會先下載語音辨識模型。請根據影片內容逐行核對每行字幕。你的副本會將字幕與影片一併保存，使用者可在 PowerPoint 中開啟字幕。"
           }
         }
       }
@@ -37548,6 +39474,220 @@
         }
       }
     },
+    "The file could not be read." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذر قراءة الملف."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El fitxer no es va poder llegir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soubor se nepodařilo načíst."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni ellid darllen y ffeil."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Filen kunne ikke læses."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Datei konnte nicht gelesen werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido leer el archivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiedostoa ei voitu lukea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de lire le fichier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לא ניתן היה לקרוא את הקובץ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ाइल पढ़ी नहीं जा सकी।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteka nije mogla biti pročitana."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A fájl nem olvasható."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berkas tersebut tidak dapat dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile leggere il file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ファイルを読み込むことができませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "파일을 읽을 수 없습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fail itu tidak dapat dibaca."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Filen kunne ikke leses."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het bestand kon niet worden gelezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się odczytać pliku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível ler o arquivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível ler o ficheiro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fișierul nu a putut fi citit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удалось прочитать файл."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súbor sa nepodarilo prečítať."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datoteke ni bilo mogoče prebrati."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Filen kunde inte läsas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "อ่านไฟล์ไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dosya okunamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося прочитати файл."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể đọc được tệp này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法读取该文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "無法讀取該檔案。"
+          }
+        }
+      }
+    },
     "The profile is added to the “Who is this for?” menu. You can rename, edit or remove it in Settings." : {
       "localizations" : {
         "ar" : {
@@ -40116,6 +42256,220 @@
         }
       }
     },
+    "Video captions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسميات توضيحية للفيديو"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtítols per a vídeos"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky k videím"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Capsiynau fideo"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster til videoer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untertitel für Videos"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υπότιτλοι για βίντεο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtítulos para vídeos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videoiden tekstitykset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sous-titres pour les vidéos"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתוביות לסרטונים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वीडियो के लिए कैप्शन"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titlovi za videozapise"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videók feliratai"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks takarir untuk video"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sottotitoli per i video"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "動画の字幕"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "비디오 자막"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari kata untuk video"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertekster til videoer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitels voor video's"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napisy do filmów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legendas para vídeos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legendas para vídeos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Subtitrări pentru videoclipuri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитры к видео"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titulky k videám"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podnapisi za videoposnetke"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Undertexter till videoklipp"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำบรรยายวิดีโอ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videolar için altyazılar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Субтитри до відео"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Phụ đề cho video"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "视频字幕"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "影片字幕"
+          }
+        }
+      }
+    },
     "WCAG is the international standard for accessibility. It has three levels." : {
       "localizations" : {
         "ar" : {
@@ -41396,6 +43750,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "請撰寫替代文字，或將圖片標示為裝飾性。"
+          }
+        }
+      }
+    },
+    "Write Captions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كتابة تسميات توضيحية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escriure subtítols"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napsat titulky"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ysgrifennu Capsiynau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv undertekster"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untertitel schreiben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Σύνταξη υποτίτλων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escribir subtítulos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirjoita tekstitys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rédiger les sous-titres"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתיבת כתוביות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कैप्शन लिखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napiši titlove"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feliratok írása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tulis teks takarir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrivi i sottotitoli"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "字幕を作成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자막 작성"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tulis sari kata"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv undertekster"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitels schrijven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utwórz napisy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escrever legendas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escrever legendas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrie subtitrări"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Написать субтитры"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napísať titulky"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napiši podnapise"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv undertexter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เขียนคำบรรยาย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altyazıları Yaz"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Написати субтитри"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viết phụ đề"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "撰写字幕"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "撰寫字幕"
           }
         }
       }
@@ -102782,6 +105350,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在為 %lld 張圖片撰寫替代文字"
+          }
+        }
+      }
+    },
+    "Writing captions…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ كتابة التسميات التوضيحية…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S'estan escrivint els subtítols…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytváření titulků…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ysgrifennu capsiynau…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriver undertekster…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untertitel werden geschrieben…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Οι υπότιτλοι γράφονται…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escribiendo subtítulos…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirjoitetaan tekstitystä…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rédaction des sous-titres…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתיבת הכתוביות מתבצעת…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कैप्शन लिखे जा रहे हैं…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Titlovi se pišu…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A feliratok írása folyamatban…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menulis teks takarir…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrittura dei sottotitoli…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "字幕を作成中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자막 작성 중…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari kata sedang ditulis…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriver undertekster…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ondertitels worden geschreven…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trwa tworzenie napisów…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escrevendo legendas…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A escrever legendas…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se scriu subtitrările…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Создание субтитров…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vytváranie titulkov…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pisanje podnapisov…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriver undertexter…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "กำลังเขียนคำบรรยาย…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altyazılar yazılıyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Створення субтитрів…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đang viết phụ đề…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在撰写字幕…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在撰寫字幕…"
           }
         }
       }

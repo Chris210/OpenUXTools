@@ -32,9 +32,8 @@ enum AltTextSuggester {
     /// shown to the model only when the person has turned that on.
     static func suggestion(for image: ImageInfo, data: Data?, context: SlideContext? = nil) async -> String? {
         switch image.kind {
-        case "chart":
-            if let title = image.chartTitle, !title.isEmpty { return "Chart: \(title)." }
-            return nil
+        case "chart", "equation":
+            return image.suggestion
         case "video":
             return nil
         default:

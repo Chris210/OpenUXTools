@@ -37,6 +37,8 @@ import {
   checkPatternFills,
   checkSoundEffects,
 } from './checks-calm.ts';
+import { checkHiddenText } from './checks-hidden.ts';
+import { readCaptions } from './captions.ts';
 import { markedAreas } from './areas.ts';
 import type { Area } from './areas.ts';
 import { decodeBase64, encodeBase64 } from './base64.ts';
@@ -181,6 +183,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
   // Passes for the progress bar: finding pictures, every check, final layout.
   ctx.steps = PIPELINE.length + 2;
   rememberImageKeys(ctx);
+  checkHiddenText(ctx);
   PIPELINE.forEach((step, index) => {
     ctx.step = index + 1;
     ctx.pass = step.name.replace(/^check/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
@@ -194,7 +197,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
     .filter((i) => i.checkId === 'slide-titles')
     .map((i) => {
       const slide = pkg.slides.find((s) => s.number === i.slide)!;
-      return { slide: i.slide, current: '', suggestion: i.suggestion ?? suggestTitle(slide) };
+      return { slide: i.slide, current: '', suggestion: i.suggestion ?? suggestTitle(ctx, slide) };
     });
   const languages = slideLanguages(ctx);
   const slides = pkg.slides.map((slide) => ({
@@ -258,6 +261,8 @@ export function apply(bytes: Uint8Array, options: RunOptions = {}, names: ApplyN
   ctx.steps = PIPELINE.length + 3;
   rememberImageKeys(ctx);
   for (const slide of pkg.slides) readingKeys(ctx, slide);
+  // Before anything else reads or changes the text.
+  checkHiddenText(ctx);
   const before = snapshotText(ctx);
   // First, so every other change is made to the new words.
   replaceWording(ctx);
@@ -387,6 +392,10 @@ export const bridge = {
       const result = apply(decodeBase64(base64), JSON.parse(optionsJson || '{}') as RunOptions, JSON.parse(namesJson));
       return { fileBase64: encodeBase64(result.bytes), items: result.items, reportHtml: result.reportHtml, reportCsv: result.reportCsv, reading: result.reading, counts: result.counts, slidesAddedAtStart: result.slidesAddedAtStart, commentedSlides: result.commentedSlides, slideMap: result.slideMap, slideParts: result.slideParts, areas: result.areas };
     });
+  },
+  /** Checks captions as they are written: how many can be used, and the line of the first that cannot. */
+  captions(text: string): string {
+    return wrap(() => { const { cues, problem } = readCaptions(text); return { count: cues.length, problem }; });
   },
   slide(base64: string, number: number): string {
     return wrap(() => encodeBase64(singleSlide(decodeBase64(base64), number)));

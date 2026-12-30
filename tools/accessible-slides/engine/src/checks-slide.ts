@@ -5,8 +5,10 @@
 
 import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
-import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
+import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, runs, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
+import { addCaptions, hasCaptions, readCaptions, videoPath } from './captions.ts';
+import { chartTitle, describeChart, describeEquations, equations, isOldEquation } from './describe.ts';
 import { contrastFailures } from './checks-text.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
@@ -192,12 +194,13 @@ function titleShape(slide: Slide): ShapeInfo | undefined {
   return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === 'title');
 }
 
-export function suggestTitle(slide: Slide): string {
+export function suggestTitle(ctx: Context, slide: Slide): string {
   for (const shape of shapes(slide.doc)) {
     if (shape.role !== 'body' && shape.role !== 'subtitle') continue;
     const body = kid(shape.el, NS.p, 'txBody');
     if (!body) continue;
     for (const p of kids(body, NS.a, 'p')) {
+      if (runs(p).some((r) => ctx.hiddenText.has(r))) continue;
       const text = paragraphText(p).replace(/^\s*[•◦▪‣●■–\-*]\s+/u, '').trim();
       if (!text || LEFTOVER_TEXT.test(text)) continue;
       // A bare web address makes a poor title: name the site instead.
@@ -302,16 +305,18 @@ export function checkTitles(ctx: Context): void {
   const taken = new Set(ctx.pkg.slides.map((s) => titleShape(s)).filter((t): t is ShapeInfo => !!t).map((t) => normalise(shapeText(t.el).replace(/\n/g, ' '))).filter(Boolean));
   for (const slide of ctx.slides()) {
     const shape = titleShape(slide);
+    // A title that is an equation has no plain words, but writing one over it would lose it.
+    if (shape && equations(shape.el).length) continue;
     const current = shape ? shapeText(shape.el).replace(/\n/g, ' ').trim() : '';
     const decision = ctx.options.titles?.[String(slide.number)];
     let problem: string | null = null;
     let suggestion = '';
     if (current && LEFTOVER_TITLE.test(current)) {
       problem = `The title is still the template’s “${current}”.`;
-      suggestion = suggestTitle(slide);
+      suggestion = suggestTitle(ctx, slide);
     } else if (!current) {
       problem = shape ? 'The title placeholder is empty.' : 'This slide has no title.';
-      suggestion = suggestTitle(slide);
+      suggestion = suggestTitle(ctx, slide);
     } else {
       const key = normalise(current);
       const times = (seen.get(key) ?? 0) + 1;
@@ -553,12 +558,16 @@ export interface ImageInfo {
   slide: number;
   shapeId: number;
   name: string;
-  kind: 'picture' | 'chart' | 'diagram' | 'video';
+  kind: 'picture' | 'chart' | 'diagram' | 'video' | 'equation';
   mediaPath: string | null;
   altText: string;
   decorative: boolean;
   needsAltText: boolean;
   chartTitle?: string;
+  /** The video file, for a video in the deck that has no captions yet. Linked and online videos cannot be given any here. */
+  videoPath?: string;
+  /** A draft worked out from a chart's data or an equation, for a person to check. */
+  suggestion?: string;
 }
 
 const POOR_ALT = [/description automatically generated/i, /AI[- ]generated content may be incorrect/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
@@ -569,18 +578,26 @@ function graphicKind(el: Element): ImageInfo['kind'] | null {
     const uri = desc(el, NS.a, 'graphicData')[0]?.getAttribute('uri') ?? '';
     if (uri.endsWith('/chart') || uri.includes('chartex')) return 'chart';
     if (uri.endsWith('/diagram')) return 'diagram';
+    if (isOldEquation(el)) return 'equation';
   }
+  if (el.localName === 'sp' && equations(el).length) return 'equation';
   return null;
 }
 
 function chartPart(slide: Slide, el: Element): string | null {
-  const chart = desc(el, NS.c, 'chart')[0];
+  const chart = desc(el, NS.c, 'chart')[0] ?? desc(el, NS.cx, 'chart')[0];
   const rid = chart?.getAttributeNS(NS.r, 'id');
   return slide.rels.find((r) => r.id === rid)?.target ?? null;
 }
 
 export function listImages(ctx: Context, slide: Slide): ImageInfo[] {
-  return slideImages(ctx, slide).map((i) => i.info);
+  return slideImages(ctx, slide).map(({ info, shape }) => {
+    if (!info.needsAltText) return info;
+    const part = info.kind === 'chart' ? chartPart(slide, shape.el) : null;
+    const doc = part ? ctx.pkg.xml(part) : null;
+    const suggestion = doc ? describeChart(doc) : info.kind === 'equation' ? describeEquations(shape.el) : null;
+    return suggestion ? { ...info, suggestion } : info;
+  });
 }
 
 /**
@@ -615,8 +632,12 @@ export function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shap
     if (kind === 'chart') {
       const part = chartPart(slide, shape.el);
       const doc = part ? ctx.pkg.xml(part) : null;
-      const title = doc ? desc(doc, NS.c, 'title')[0] : undefined;
-      if (title) info.chartTitle = desc(title, NS.a, 't').map((t) => t.textContent ?? '').join('').trim();
+      const title = doc ? chartTitle(doc) : '';
+      if (title) info.chartTitle = title;
+    }
+    if (kind === 'video' && !hasCaptions(shape.el)) {
+      const path = videoPath(slide, shape.el);
+      if (path) info.videoPath = path;
     }
     out.push({ info, shape });
   }
@@ -709,7 +730,7 @@ function undescribedDiagrams(slide: Slide): Set<Element> {
 /** An arrow, symbol or drawing with no words that nobody has described or marked as decorative. */
 function mayCarryMeaning(shape: ShapeInfo, diagrams: Set<Element>): boolean {
   if (shape.kind !== 'sp' || shape.placeholder || !shape.cNvPr) return false;
-  if (shapeText(shape.el).trim()) return false;
+  if (shapeText(shape.el).trim() || equations(shape.el).length) return false;
   const spPr = kid(shape.el, NS.p, 'spPr');
   const preset = spPr ? kid(spPr, NS.a, 'prstGeom') : null;
   if (!spPr || (preset ? PLAIN_SHAPE.test(preset.getAttribute('prst') ?? '') : !kid(spPr, NS.a, 'custGeom'))) return false;
@@ -736,11 +757,14 @@ export function checkAltText(ctx: Context): void {
     const answered = decisions.filter((d) => d && (d.decorative || d.text.trim()));
     const allReviewed = decisions.every((d) => d?.reviewed);
     const left = decisions.filter((d) => !d?.reviewed || !(d.decorative || d.text.trim())).length;
+    const sums = missing.filter((i) => i.kind === 'equation').length;
+    const images = missing.length - sums;
     const fix = ctx.report('alt-text', slide.number, {
       count: missing.length,
-      severity: 'fail',
+      // Some screen readers read PowerPoint's own equations, so one without words is not a certain failure.
+      severity: images ? 'fail' : 'review',
       detail:
-        `${plural(missing.length, 'image')} without useful alt text.` +
+        [images && `${plural(images, 'image')} without useful alt text.`, sums && `${plural(sums, 'equation')} with no description in words, which not every screen reader can read.`].filter(Boolean).join(' ') +
         (ctx.mode === 'apply' ? ` ${answered.length} ${answered.length === 1 ? 'has' : 'have'} alt text now${allReviewed ? '' : '; automatic suggestions still need checking'}.` : '') +
         (notes.length ? ` ${notes.join(' ')}` : ''),
       // Nothing changes until someone (or the Mac's suggester) gives alt
@@ -754,7 +778,7 @@ export function checkAltText(ctx: Context): void {
       const unchecked = missing.filter((i) => { const d = ctx.options.altText?.[i.key]; return d && !d.reviewed && !d.decorative && d.text.trim(); });
       for (const image of unchecked) {
         const text = ctx.options.altText![image.key]!.text.trim();
-        addSlideComment(ctx.pkg, slide, `Suggested alt text for the image “${image.name}”, not yet checked: “${text}”. Compare it with the image and the slide, correct it, then add it in the image’s Alt Text.`, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
+        addSlideComment(ctx.pkg, slide, `Suggested alt text for the ${image.kind === 'equation' ? 'equation' : 'image'} “${image.name}”, not yet checked: “${text}”. Compare it with the slide, correct it, then add it as its Alt Text in PowerPoint.`, ctx.options.commentDate ?? '2026-01-01T00:00:00.000');
       }
       if (unchecked.length) ctx.pkg.touch(slide.path);
     }
@@ -826,7 +850,7 @@ export function checkCharts(ctx: Context): void {
       if (!doc) continue;
       const labelled = ['showVal', 'showCatName', 'showPercent', 'showSerName'].some((name) =>
         desc(doc, NS.c, name).some((el) => el.getAttribute('val') === '1' || el.getAttribute('val') === 'true'),
-      );
+      ) || desc(doc, NS.cx, 'dataLabels').length > 0;
       if (!labelled) unlabelled.push(shape.el);
     }
     if (!unlabelled.length) continue;
@@ -844,9 +868,32 @@ export function checkMedia(ctx: Context): void {
   for (const slide of ctx.slides()) {
     const images = slideImages(ctx, slide);
     const videos = images.filter((i) => i.info.kind === 'video');
-    if (videos.length) {
-      ctx.mark(`captions:${slide.number}`, slide, videos.map((i) => i.shape.el));
-      ctx.report('captions', slide.number, { count: videos.length, severity: 'review', canFix: false, detail: `${plural(videos.length, 'video')}. Check that each has captions.` });
+    const bare = videos.filter((i) => !hasCaptions(i.shape.el));
+    if (bare.length) {
+      const written = bare.map(({ info, shape }) => {
+        const decision = info.videoPath ? ctx.options.captions?.[info.key] : undefined;
+        // With no one to check them (Shortcuts), captions nobody has checked are left out.
+        const cues = decision && (decision.reviewed || !ctx.options.suggestAsComments) ? readCaptions(decision.text).cues : [];
+        return { shape, cues, lang: decision?.lang ?? '', reviewed: !!decision?.reviewed && cues.length > 0 };
+      });
+      const added = written.filter((w) => w.cues.length);
+      const left = ctx.options.reviewed?.includes(`captions:${slide.number}`) ? 0 : written.filter((w) => !w.reviewed).length;
+      ctx.mark(`captions:${slide.number}`, slide, bare.map((i) => i.shape.el));
+      for (const { info, shape } of bare) ctx.mark(info.key, slide, [shape.el]);
+      if (ctx.report('captions', slide.number, {
+        count: bare.length,
+        severity: 'review',
+        canFix: added.length > 0,
+        changes: added.length,
+        reviewed: !left,
+        left,
+        detail: `${plural(bare.length, 'video')} with no caption track.` +
+          (added.length ? ` Captions added to ${added.length}${added.some((w) => !w.reviewed) ? '; automatic captions still need checking against the video' : ''}.` : '') +
+          (added.length < bare.length ? ' Add captions, or check that they are part of the picture.' : ''),
+      })) {
+        for (const { shape, cues, lang } of added) addCaptions(ctx.pkg, slide, shape.el, cues, /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(lang) ? lang : mainLanguage(ctx, slide) || ENGINE_TEXT_LANGUAGE);
+        ctx.pkg.touch(slide.path);
+      }
     }
     const gifs = images.filter(({ info: i }) => i.mediaPath?.toLowerCase().endsWith('.gif') && isAnimatedGif(ctx.pkg.bytes(i.mediaPath)));
     if (gifs.length || videos.length) {

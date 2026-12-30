@@ -134,7 +134,7 @@ extension AppModel {
         switch row {
         case .image(let image, _): altText[image.key].map { $0.decorative || !$0.text.isBlank } ?? false
         case .title(let slide): !(titles["\(slide)"]?.text ?? "").isBlank
-        case .item: true
+        case .item(let item): item.checkId != "captions" || !videosToCaption(on: item.slide).contains { captionProblems[$0.key] != nil }
         case .wording: false
         }
     }
@@ -149,7 +149,10 @@ extension AppModel {
             undoable(name(of: "slide-titles")) { titles["\(slide)"]?.reviewed = on }
             buildPreviewSoon()
         case .item(let item):
-            undoable(name(of: item.checkId)) { if on { reviewed.insert(item.tick) } else { reviewed.remove(item.tick) } }
+            undoable(name(of: item.checkId)) {
+                if on { reviewed.insert(item.tick) } else { reviewed.remove(item.tick) }
+                if item.checkId == "captions" { setCaptionsChecked(on, slide: item.slide) }
+            }
             // This copy was made with the tick, so it does not say how much is left.
             if !on, item.left == 0 { buildPreviewSoon() }
         case .wording: break
@@ -219,6 +222,7 @@ extension ImageInfo {
         case "chart": String(localized: "Chart")
         case "diagram": String(localized: "Diagram")
         case "video": String(localized: "Video")
+        case "equation": String(localized: "Equation")
         default: String(localized: "Picture")
         }
     }

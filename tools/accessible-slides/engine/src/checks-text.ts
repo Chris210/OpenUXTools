@@ -154,7 +154,7 @@ export function checkTextSize(ctx: Context): void {
     const sizeOf = ({ run, paragraph, shape }: { run: Element; paragraph: Element; shape: ShapeInfo }) =>
       runStyle(run, paragraph, shape, slide, ctx.presentation).sizeHundredths ?? 1800;
     const below = (filter: (s: ShapeInfo) => boolean) =>
-      slideRuns(slide, filter).filter((r) => runText(r.run).trim() && sizeOf(r) < min);
+      slideRuns(slide, filter).filter((r) => runText(r.run).trim() && !ctx.hiddenText.has(r.run) && sizeOf(r) < min);
     const safe = canGrowSafely(slide);
     const small = below((s) => isBody(s) && safe(s));
     // Tables, grouped text and footers are checked too, but only reported:
@@ -628,7 +628,7 @@ function hyperlinkColour(run: Element, slide: Slide): RGB | null {
 }
 
 /** The highlighter colour behind a run, which hides whatever is behind the text box. */
-function highlightOf(run: Element, slide: Slide): Fill | null {
+export function highlightOf(run: Element, slide: Slide): Fill | null {
   const highlight = kid(kid(run, NS.a, 'rPr'), NS.a, 'highlight');
   if (!highlight) return null;
   const choice = kids(highlight, NS.a)[0];
@@ -660,7 +660,7 @@ export function contrastFailures(ctx: Context, slide: Slide, unmeasured: Element
 function findContrastFailures(ctx: Context, slide: Slide, unmeasured: Element[]): ContrastFailure[] {
   const failures: ContrastFailure[] = [];
   for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-    if (!runText(run).trim()) continue;
+    if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
     const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
     if (background.kind !== 'solid') {
       unmeasured.push(run);

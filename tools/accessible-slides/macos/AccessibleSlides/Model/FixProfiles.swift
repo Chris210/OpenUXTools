@@ -15,7 +15,8 @@ enum BuiltInProfile: String, CaseIterable, Identifiable {
     func isOn(_ check: CheckDefinition) -> Bool {
         switch self {
         case .both: check.standard == .wcag || check.defaultOn
-        case .accessibleOnly: check.standard == .wcag
+        // Removing hidden text is also in the engine's "accessibility" preset (presets.ts): left alone, contrast fixes could reveal it.
+        case .accessibleOnly: check.standard == .wcag || check.id == "hidden-text"
         case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
         }
     }
