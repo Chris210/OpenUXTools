@@ -494,16 +494,21 @@ private struct PinnedStepActions: ViewModifier {
 
 // MARK: - Drop zone
 
+/// Where presentations come in. It names both ways in, one presentation or
+/// a folder, side by side, because people did not find out that a folder
+/// works from the words "or a folder" alone (Chris, 30 December 2026).
+/// Anything can be dropped anywhere in the box.
 struct DropZone: View {
     let error: String?
-    /// Review Each Change puts the icon beside the heading when they fit.
-    var compact = false
-    let onChoose: () -> Void
+    /// What happens to one presentation, which differs between the modes.
+    let oneDetail: String
+    let onChooseOne: () -> Void
+    let onChooseSeveral: () -> Void
     let onDrop: ([URL]) -> Void
     @State private var isTargeted = false
+    @Environment(\.ouxTextScale) private var scale
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The dashed edge. While a file is held over the box the edge turns to
     /// the accent colour; with Differentiate Without Colour it also turns
@@ -515,48 +520,20 @@ struct DropZone: View {
         return StrokeStyle(lineWidth: width, dash: [6, 5])
     }
 
-    private var icon: some View {
-        // A document coming in (HIG: square.and.arrow.up means Share or
-        // Export, so it is kept for Share EverySlide… in the app menu).
-        Image(systemName: error == nil ? "arrow.down.doc" : "exclamationmark.triangle")
-            .font(.system(size: compact ? 20 : 26, weight: .medium))
-            .foregroundStyle(error == nil ? OUX.accentText : OUX.danger)
-            // The arrow hops when a file is held over the box (once, not a loop).
-            .symbolEffect(.bounce, value: reduceMotion ? false : isTargeted)
-            .frame(width: compact ? 48 : 72, height: compact ? 48 : 72)
-            // A glass lens on macOS 26 and later that swells a little while a
-            // file is held over the box; a solid circle before that and with
-            // Reduce Transparency.
-            .ouxGlass(Circle(), tint: isTargeted ? Color.accentColor.opacity(0.18) : nil, solidFill: OUX.surfaceSunken, solidEdge: .clear)
-            .scaleEffect(isTargeted && !reduceMotion ? 1.08 : 1)
-            .animation(reduceMotion ? nil : OUXMotion.glide, value: isTargeted)
-            .accessibilityHidden(true)
-    }
-
     private var errorBox: some View {
-        VStack(spacing: OUX.space1) {
+        VStack(alignment: .leading, spacing: OUX.space1) {
             HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
                 Image(systemName: "exclamationmark.circle.fill").accessibilityHidden(true)
                 Text("This file can’t be opened").ouxFont(.body, weight: .bold)
             }
             Text(LibreOfficeLink.text(error ?? "")).ouxFont(.body).readableLinks()
         }
+        .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(OUX.danger)
         .padding(OUX.space3)
         .overlay(RoundedRectangle(cornerRadius: OUX.radiusMedium).strokeBorder(OUX.danger, lineWidth: 1.5))
-        .frame(maxWidth: OUX.measure)
+        .frame(maxWidth: OUX.measure, alignment: .leading)
         .accessibilityElement(children: .combine)
-    }
-
-    private var chooseButton: some View {
-        WrapRow(packing: .center) {
-            Button(action: onChoose) { Text("Choose File…").controlText() }
-                .prominentButton()
-                .controlSize(.large)
-                .fixedSize()
-            Text("or press ⌘O").ouxFont(.small).foregroundStyle(OUX.textMuted)
-                .accessibilityLabel("or press Command O")
-        }
     }
 
     /// Which files work, and the apps some of them need.
@@ -567,58 +544,116 @@ struct DropZone: View {
             .readableLinks()
     }
 
-    var body: some View {
-        let heading = Text("Drop presentations or a folder here").ouxFont(.heading)
-        Group {
-            if compact {
-                VStack(spacing: OUX.space3) {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: OUX.space3) {
-                            icon
-                            heading
-                        }
-                        VStack(spacing: OUX.space3) {
-                            icon
-                            heading.fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    chooseButton
-                    Self.formats
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: OUX.measure)
-                    if error != nil { errorBox }
+    private func way(several: Bool, sideBySide: Bool, title: LocalizedStringKey, detail: String, @ViewBuilder button: () -> some View) -> some View {
+        HStack(alignment: .top, spacing: OUX.space4) {
+            DeckPicture(several: several, isLifted: isTargeted)
+            VStack(alignment: .leading, spacing: OUX.space1) {
+                Group {
+                    Text(title).ouxFont(.body, weight: .bold)
+                    Text(verbatim: detail).ouxFont(.body).foregroundStyle(OUX.textMuted)
                 }
-                .padding(OUX.space5)
-            } else {
-                VStack(spacing: OUX.space4) {
-                    icon
-                    heading
-                    if error != nil { errorBox }
-                    chooseButton
-                    // Which files work goes last, under the action, so the box reads
-                    // heading, action, details.
-                    Self.formats
-                        // A short window would otherwise cut the last link.
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, OUX.space2)
-                }
-                .padding(OUX.space7)
+                .fixedSize(horizontal: false, vertical: true)
+                // Keeps both buttons on one line when one text is longer.
+                Spacer(minLength: OUX.space2)
+                button().controlSize(.large)
             }
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
+        .frame(minWidth: 0, idealWidth: 340 * scale, maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: !sideBySide)
+    }
+
+    @ViewBuilder private func ways(sideBySide: Bool) -> some View {
+        way(several: false, sideBySide: sideBySide, title: "One presentation", detail: oneDetail) {
+            Button(action: onChooseOne) { Text("Choose File…").controlText() }
+                .prominentButton()
+                .accessibilityIdentifier("choose-one")
+        }
+        Divider()
+        way(several: true, sideBySide: sideBySide, title: "A folder or several files",
+            detail: String(localized: "EverySlide makes a fixed copy of each one automatically. You check the list first.")) {
+            Button(action: onChooseSeveral) { Text("Choose Files or a Folder…").controlText() }
+                .accessibilityIdentifier("choose-several")
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            WrapRow {
+                Text("Drop presentations or a folder here").ouxFont(.heading)
+                Text("or press ⌘O").ouxFont(.body).foregroundStyle(OUX.textMuted)
+                    .accessibilityLabel("or press Command O")
+            }
+            if error != nil { errorBox }
+            // One above the other where they do not fit side by side.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: OUX.space5) { ways(sideBySide: true) }
+                VStack(alignment: .leading, spacing: OUX.space5) { ways(sideBySide: false) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Self.formats
+                // A short window would otherwise cut the last link.
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(OUX.space5)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(isTargeted ? OUX.accentTint : OUX.surface)
         .clipShape(RoundedRectangle(cornerRadius: OUX.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: OUX.radiusLarge)
                 .strokeBorder(isTargeted ? OUX.accentText : OUX.border, style: edgeStyle)
         )
-        // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
+        // Dropping is never the only way: the buttons and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in
             guard !urls.isEmpty else { return false }
             onDrop(urls)
             return true
         } isTargeted: { isTargeted = $0 }
+    }
+}
+
+/// One slide, or a folder with slides in it. The slides rise a little while
+/// a file is held over the box.
+private struct DeckPicture: View {
+    let several: Bool
+    let isLifted: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var lift: CGFloat { isLifted && !reduceMotion ? 6 : 0 }
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            if several {
+                // The back of the folder. The slides sit to one side, so its tab shows.
+                VStack(alignment: .leading, spacing: -14) {
+                    RoundedRectangle(cornerRadius: 4).frame(width: 32, height: 22)
+                    RoundedRectangle(cornerRadius: 6).frame(width: 92, height: 48)
+                }
+                .foregroundStyle(OUX.accentFill)
+                ForEach([1.0, 0], id: \.self) { behind in
+                    slide.scaleEffect(0.62, anchor: .bottom)
+                        .offset(x: 9 + behind * 7, y: -25 - behind * 6 - lift / 2)
+                }
+                RoundedRectangle(cornerRadius: 6).fill(OUX.accentFill)
+                    .overlay(RoundedRectangle(cornerRadius: 6).fill(.white.opacity(0.22)))
+                    .frame(width: 92, height: 36)
+            } else {
+                // Its edge lines up with the heading above.
+                slide.offset(x: -4, y: -6 - lift)
+            }
+        }
+        .frame(width: 92, height: 76, alignment: .bottom)
+        .animation(reduceMotion ? nil : OUXMotion.glide, value: isLifted)
+        .accessibilityHidden(true)
+    }
+
+    private var slide: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Capsule().fill(OUX.accentText).frame(width: 44, height: 6)
+            ForEach([60.0, 52, 36], id: \.self) { Capsule().fill(OUX.border).frame(width: $0, height: 3) }
+        }
+        .frame(width: 84, height: 56)
+        .background(OUX.surface, in: RoundedRectangle(cornerRadius: 6))
+        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(OUX.accentText, lineWidth: 1.5))
     }
 }
 

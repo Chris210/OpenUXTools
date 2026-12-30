@@ -51,7 +51,9 @@ struct ImportView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
-            DropZone(error: model.errorMessage, compact: true, onChoose: model.chooseFile, onDrop: model.open)
+            DropZone(error: model.errorMessage,
+                     oneDetail: String(localized: "You review each change before you export."),
+                     onChooseOne: model.chooseOneFile, onChooseSeveral: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()
         }

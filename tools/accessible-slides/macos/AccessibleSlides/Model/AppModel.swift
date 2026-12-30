@@ -603,6 +603,13 @@ final class AppModel {
         if panel.runModal() == .OK { open(panel.urls) }
     }
 
+    /// The same panel for one presentation only.
+    func chooseOneFile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = Self.openableTypes
+        if panel.runModal() == .OK { open(panel.urls) }
+    }
+
     // MARK: Several copies at once
 
     /// Set while several copies are being set up, made or listed (BatchViews.swift).

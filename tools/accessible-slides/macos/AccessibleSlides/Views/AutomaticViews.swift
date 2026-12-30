@@ -56,7 +56,9 @@ private struct AutomaticUploadView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
-            DropZone(error: model.errorMessage, onChoose: model.chooseFile, onDrop: model.open)
+            DropZone(error: model.errorMessage,
+                     oneDetail: String(localized: "EverySlide fixes a copy as soon as you add it."),
+                     onChooseOne: model.chooseOneFile, onChooseSeveral: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()
         }

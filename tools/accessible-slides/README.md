@@ -254,7 +254,7 @@ The code is `Model/Setup.swift` (who is asked, and the order) and `Views/SetupVi
 
 ## Many presentations or several profiles
 
-Drop a folder or several files on the window (or press ⌘O to choose them), and EverySlide lists what it can convert, by file type. To make copies for more than one profile, choose **Several Profiles…** under "Who is this for?" in Automatic. Only the profile you already use is ticked at the start; Select All ticks the rest. Nothing is copied until you choose Make Copies.
+Drop a folder or several files on the window (or choose **Choose Files or a Folder…** on the start page, or press ⌘O), and EverySlide lists what it can convert, by file type. To make copies for more than one profile, choose **Several Profiles…** under "Who is this for?" in Automatic. Only the profile you already use is ticked at the start; Select All ticks the rest. Nothing is copied until you choose Make Copies.
 
 - Copies go in a new folder named `EverySlide copies`, with a folder for each profile. The originals are never changed.
 - Each presentation is read once and copied once for each profile. One file that fails does not stop the others, and Try Again repeats only what failed.
