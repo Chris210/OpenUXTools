@@ -136457,7 +136457,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide korrigiert eine Kopie, sobald du sie hinzufügst."
+            "value" : "EverySlide korrigiert eine Kopie, sobald Sie sie hinzufügen."
           }
         },
         "el" : {
@@ -136487,7 +136487,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide מתקן עותק מיד עם הוספת המצגת."
+            "value" : "EverySlide מתקנת עותק מיד עם הוספת המצגת."
           }
         },
         "hi" : {
@@ -136671,7 +136671,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du prüfst jede Änderung vor dem Export."
+            "value" : "Sie prüfen jede Änderung vor dem Export."
           }
         },
         "el" : {
@@ -136885,7 +136885,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide erstellt automatisch von jeder eine korrigierte Kopie. Du prüfst zuerst die Liste."
+            "value" : "EverySlide erstellt automatisch von jeder eine korrigierte Kopie. Sie prüfen zuerst die Liste."
           }
         },
         "el" : {
@@ -136915,7 +136915,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide יוצר אוטומטית עותק מתוקן של כל מצגת. קודם בודקים את הרשימה."
+            "value" : "EverySlide יוצרת אוטומטית עותק מתוקן של כל מצגת. קודם בודקים את הרשימה."
           }
         },
         "hi" : {
