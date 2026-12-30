@@ -7,7 +7,7 @@
 import Foundation
 
 enum SetupStep: Int, CaseIterable {
-    case textSize, audience, level, font, mode, summary
+    case audience, level, font, mode, summary
 
     /// The summary asks nothing.
     static let questions = allCases.count - 1

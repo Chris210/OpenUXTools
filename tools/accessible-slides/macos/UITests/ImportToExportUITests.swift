@@ -264,13 +264,16 @@ struct ImportToExportUITests {
         #expect(next.waitForExistence(timeout: 30), "The setup did not open for a new person.")
         #expect(!app.buttons["setup-back"].exists, "The first question has nothing to go back to.")
         let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
-        for _ in 0..<3 { next.click() }
+        let textSize = app.descendants(matching: .any)["setup-text-size"].firstMatch
+        #expect(textSize.exists, "The first page has no text size.")
+        for _ in 0..<2 { next.click() }
         #expect(fonts.waitForExistence(timeout: 10), "The font question does not offer to install the fonts.")
         // Off, so that the test puts nothing in the Fonts folder.
         #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
         for _ in 0..<2 { next.click() }
         // The summary asks nothing, so there is nothing left to skip.
         #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "The summary did not appear.")
+        #expect(textSize.exists, "The summary has no text size.")
         app.buttons["setup-change-level"].firstMatch.click()
         #expect(app.buttons["setup-skip"].waitForExistence(timeout: 10), "Change… did not go back to the question.")
         next.click()
