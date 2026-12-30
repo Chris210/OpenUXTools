@@ -571,4 +571,52 @@ export const SOURCES = [
     id: 'littlemore2011',
     ...harvard({ lead: 'Littlemore, J., Chen, P.T., Koester, A. and Barnden, J. (2011) ‘Difficulties in metaphor comprehension faced by international students whose first language is not English’,', title: 'Applied Linguistics', rest: ', 32(4), pp. 408–429', url: 'https://doi.org/10.1093/applin/amr009', accessed: '26 December 2026' }),
   },
+  {
+    id: 'debevc2015',
+    ...harvard({ lead: 'Debevc, M., Milošević, D. and Kožuh, I. (2015) ‘A comparison of comprehension processes in sign language interpreter videos with or without captions’,', title: 'PLoS ONE', rest: ', 10(5), e0127577', url: 'https://doi.org/10.1371/journal.pone.0127577', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'dye2014',
+    ...harvard({ lead: 'Dye, M.W.G. and Hauser, P.C. (2014) ‘Sustained attention, selective attention and cognitive control in deaf and hearing children’,', title: 'Hearing Research', rest: ', 309, pp. 94–102', url: 'https://doi.org/10.1016/j.heares.2013.12.001', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'gallego2016',
+    ...harvard({ lead: 'Gallego, C., Martín-Aragoneses, M.T., López-Higes, R. and Pisón, G. (2016) ‘Semantic and syntactic reading comprehension strategies used by deaf children with early and late cochlear implantation’,', title: 'Research in Developmental Disabilities', rest: ', 49–50, pp. 153–170', url: 'https://doi.org/10.1016/j.ridd.2015.11.020', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'gernsbacher2015',
+    ...harvard({ lead: 'Gernsbacher, M.A. (2015) ‘Video captions benefit everyone’,', title: 'Policy Insights from the Behavioral and Brain Sciences', rest: ', 2(1), pp. 195–202', url: 'https://doi.org/10.1177/2372732215602130', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'johnson2024',
+    ...harvard({ lead: 'Johnson, E.M. and Healy, E.W. (2024) ‘The optimal speech-to-background ratio for balancing speech recognition with environmental sound recognition’,', title: 'Ear and Hearing', rest: ', 45(6), pp. 1444–1460', url: 'https://doi.org/10.1097/AUD.0000000000001532', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'kushalnagar2018',
+    ...harvard({ lead: 'Kushalnagar, P., Smith, S., Hopper, M., Ryan, C., Rinkevich, M. and Kushalnagar, R. (2018) ‘Making cancer health text on the internet easier to read for deaf people who use American Sign Language’,', title: 'Journal of Cancer Education', rest: ', 33(1), pp. 134–140', url: 'https://doi.org/10.1007/s13187-016-1059-5', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'ning2026',
+    ...harvard({ lead: 'Ning, R., Marsja, E. and Holmer, E. (2026) ‘Poorer sentence reading comprehension with increased reliance on working memory in adults with hearing loss’,', title: 'Journal of Speech, Language, and Hearing Research', rest: ', 69(2), pp. 807–824', url: 'https://doi.org/10.1044/2025_JSLHR-25-00187', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'proksch2002',
+    ...harvard({ lead: 'Proksch, J. and Bavelier, D. (2002) ‘Changes in the spatial distribution of visual attention after early deafness’,', title: 'Journal of Cognitive Neuroscience', rest: ', 14(5), pp. 687–701', url: 'https://doi.org/10.1162/08989290260138591', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'ricketts2026',
+    ...harvard({ lead: 'Ricketts, T.A., Krivoshey, R., Santos-Garrido, J., Huang, H. and Picou, E.M. (2026) ‘How speaker configuration of recorded media affects subjective ratings for listeners with and without hearing loss’,', title: 'Journal of Speech, Language, and Hearing Research', rest: ', 69(8), pp. 3963–3976', url: 'https://doi.org/10.1044/2026_JSLHR-25-00127', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'stinson2009',
+    ...harvard({ lead: 'Stinson, M.S., Elliot, L.B., Kelly, R.R. and Liu, Y. (2009) ‘Deaf and hard-of-hearing students’ memory of lectures with speech-to-text and interpreting/note taking services’,', title: 'The Journal of Special Education', rest: ', 43(1), pp. 52–64', url: 'https://doi.org/10.1177/0022466907313453', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'tomazin2025',
+    ...harvard({ lead: 'Tomazin, M.O., Radošević, T. and Hrastinski, I. (2025) ‘Linguistic skills and text reading comprehension in prelingually deaf readers: a systematic review’,', title: 'Journal of Speech, Language, and Hearing Research', rest: ', 68(3), pp. 1277–1310', url: 'https://doi.org/10.1044/2024_JSLHR-24-00512', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'zhu2026',
+    ...harvard({ lead: 'Zhu, Z., Zhu, C., Zhang, X., Shi, M., Tang, T. and Yao, S. (2026) ‘Quantitative effects of image complexity on learning performance in multimedia instructional interfaces for deaf and hard-of-hearing children’,', title: 'International Journal of Human–Computer Interaction', rest: ', advance online publication', url: 'https://doi.org/10.1080/10447318.2026.2718629', accessed: '30 December 2026' }),
+  },
 ];

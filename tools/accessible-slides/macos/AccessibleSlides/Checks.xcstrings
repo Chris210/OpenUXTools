@@ -4301,6 +4301,221 @@
         }
       }
     },
+    "Deaf and hard of hearing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الصم وضعاف السمع"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persones sordes i amb pèrdua auditiva"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neslyšící a nedoslýchaví"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pobl fyddar a thrwm eu clyw"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Døve og hørehæmmede"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gehörlose und Schwerhörige"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κωφοί και βαρήκοοι"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Personas sordas y con hipoacusia"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kuurot ja huonokuuloiset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Personnes sourdes et malentendantes"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "חירשים וכבדי שמיעה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बधिर और कम सुनने वाले लोग"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gluhi i nagluhi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siketek és nagyothallók"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tuli dan kurang dengar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persone sorde e con ipoacusia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ろう者・難聴者"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "농인 및 난청인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pekak dan kurang pendengaran"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Døve og tunghørte"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doven en slechthorenden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osoby głuche i słabosłyszące"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pessoas surdas e com deficiência auditiva"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pessoas surdas e com deficiência auditiva"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Persoane surde și hipoacuzice"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Глухие и слабослышащие"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepočujúci a nedoslýchaví"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gluhi in naglušni"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Döva och hörselskadade"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คนหูหนวกและหูตึง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sağır ve işitme güçlüğü olan kişiler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Глухі та слабочуючі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Người điếc và khiếm thính"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "聋人和重听人士"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "聾人和重聽人士"
+          }
+        }
+      }
+    },
     "Dyslexia" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18702,6 +18917,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "移除動畫和音效。在開頭加入概覽投影片，並在每張投影片加上編號。保留你的字體，將長段落改為項目符號，並列出內容過多的投影片。為投影片設定藍色背景。"
+          }
+        }
+      }
+    },
+    "Removes animation and sound effects. Lists videos and sounds, so you can check their captions and transcripts. Also lists slides with no speaker notes, busy slides, long sentences and slides that may be hard to read. Keeps your font and text size." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يزيل الحركة والمؤثرات الصوتية. ويُدرج مقاطع الفيديو والأصوات، لتتمكن من التحقق من التسميات التوضيحية والنصوص المكتوبة الخاصة بها. ويُدرج أيضًا الشرائح التي لا تحتوي على ملاحظات المتحدث، والشرائح المزدحمة، والجمل الطويلة، والشرائح التي قد تصعب قراءتها. ويحافظ على خطك وحجم النص."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina l’animació i els efectes de so. Llista els vídeos i sons, perquè puguis comprovar-ne els subtítols i les transcripcions. També llista les diapositives sense notes de l’orador, les diapositives carregades, les frases llargues i les diapositives que poden ser difícils de llegir. Manté el teu tipus de lletra i la mida del text."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstraňuje animace a zvukové efekty. Vypisuje videa a zvuky, abyste mohli zkontrolovat jejich titulky a přepisy. Vypisuje také snímky bez poznámek řečníka, přeplněné snímky, dlouhé věty a snímky, které se mohou obtížně číst. Zachovává vaše písmo a velikost textu."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn tynnu animeiddio ac effeithiau sain. Yn rhestru fideos a synau, er mwyn i chi allu gwirio eu capsiynau a’u trawsgrifiadau. Hefyd yn rhestru sleidiau heb nodiadau siaradwr, sleidiau prysur, brawddegau hir a sleidiau a allai fod yn anodd eu darllen. Yn cadw eich ffont a maint eich testun."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner animationer og lydeffekter. Viser en liste over videoer og lyde, så du kan tjekke deres undertekster og transskriptioner. Viser også dias uden talernoter, overfyldte dias, lange sætninger og dias, der kan være svære at læse. Beholder din skrifttype og tekststørrelse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entfernt Animationen und Toneffekte. Listet Videos und Töne auf, damit Sie deren Untertitel und Transkripte überprüfen können. Listet außerdem Folien ohne Vortragsnotizen, überladene Folien, lange Sätze und möglicherweise schwer lesbare Folien auf. Behält Ihre Schrift und Textgröße bei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αφαιρεί κινήσεις και ηχητικά εφέ. Παραθέτει βίντεο και ήχους, ώστε να ελέγξετε τους υπότιτλους και τις μεταγραφές τους. Παραθέτει επίσης διαφάνειες χωρίς σημειώσεις ομιλητή, φορτωμένες διαφάνειες, μεγάλες προτάσεις και διαφάνειες που ίσως διαβάζονται δύσκολα. Διατηρεί τη γραμματοσειρά και το μέγεθος του κειμένου σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quita la animación y los efectos de sonido. Enumera los vídeos y sonidos, para que puedas comprobar sus subtítulos y transcripciones. También enumera las diapositivas sin notas del orador, las diapositivas recargadas, las frases largas y las diapositivas que pueden ser difíciles de leer. Mantiene tu tipo de letra y el tamaño del texto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poistaa animaatiot ja äänitehosteet. Luettelee videot ja äänet, jotta voit tarkistaa niiden tekstitykset ja tekstivastineet. Luettelee myös diat, joissa ei ole puhujan muistiinpanoja, täyteen ahdetut diat, pitkät virkkeet ja diat, joita voi olla vaikea lukea. Säilyttää fontin ja tekstikoon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retire les animations et les effets sonores. Liste les vidéos et les sons, pour que vous puissiez vérifier leurs sous-titres et leurs transcriptions. Liste aussi les diapositives sans commentaires du présentateur, les diapositives chargées, les phrases longues et les diapositives qui peuvent être difficiles à lire. Conserve votre police et la taille du texte."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מסיר הנפשה ואפקטים קוליים. מציג רשימה של סרטונים וצלילים, כדי שתוכלו לבדוק את הכתוביות והתמלולים שלהם. מציג גם שקופיות ללא הערות הדובר, שקופיות עמוסות, משפטים ארוכים ושקופיות שעלולות להיות קשות לקריאה. שומר על הגופן ועל גודל הטקסט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐनिमेशन और ध्वनि प्रभाव हटाता है। वीडियो और ध्वनियों की सूची देता है, ताकि आप उनके कैप्शन और ट्रांसक्रिप्ट जाँच सकें। बिना वक्ता के नोट्स वाली स्लाइड, भरी हुई स्लाइड, लंबे वाक्यों और पढ़ने में कठिन हो सकने वाली स्लाइड की भी सूची देता है। आपका फ़ॉन्ट और टेक्स्ट का आकार वैसा ही रखता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uklanja animacije i zvučne efekte. Navodi videozapise i zvukove, kako biste mogli provjeriti njihove titlove i prijepise. Navodi i slajdove bez bilješki govornika, pretrpane slajdove, duge rečenice i slajdove koji bi mogli biti teški za čitanje. Zadržava vaš font i veličinu teksta."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítja az animációkat és a hanghatásokat. Felsorolja a videókat és hangokat, hogy ellenőrizhesse a felirataikat és átirataikat. Felsorolja az előadói jegyzet nélküli diákat, a zsúfolt diákat, a hosszú mondatokat és a nehezen olvasható diákat is. Megtartja a betűtípust és a szövegméretet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menghapus animasi dan efek suara. Mencantumkan video dan suara, agar Anda dapat memeriksa takarir dan transkripnya. Juga mencantumkan slide tanpa catatan pembicara, slide padat, kalimat panjang, dan slide yang mungkin sulit dibaca. Mempertahankan font dan ukuran teks Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina animazioni ed effetti sonori. Elenca video e suoni, così puoi controllarne i sottotitoli e le trascrizioni. Elenca anche le slide senza note del relatore, le slide affollate, le frasi lunghe e le slide che potrebbero essere difficili da leggere. Mantiene il tuo font e la dimensione del testo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アニメーションと効果音を取り除きます。動画と音声を一覧に載せるので、字幕と文字起こしを確認できます。発表者ノートのないスライド、情報の多いスライド、長い文、読みにくい可能性のあるスライドも一覧にします。フォントと文字サイズはそのままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "애니메이션과 음향 효과를 제거합니다. 비디오와 소리를 목록에 넣어, 자막과 대본을 확인할 수 있게 합니다. 발표자 노트가 없는 슬라이드, 복잡한 슬라이드, 긴 문장, 읽기 어려울 수 있는 슬라이드도 목록으로 표시합니다. 서체와 텍스트 크기는 유지합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuang animasi dan kesan bunyi. Menyenaraikan video dan bunyi, supaya anda boleh menyemak kapsyen dan transkripnya. Juga menyenaraikan slaid tanpa nota penceramah, slaid sesak, ayat panjang dan slaid yang mungkin sukar dibaca. Mengekalkan fon dan saiz teks anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner animasjoner og lydeffekter. Lister opp videoer og lyder, så du kan sjekke tekstingen og transkripsjonene. Lister også opp lysbilder uten talernotater, overfylte lysbilder, lange setninger og lysbilder som kan være vanskelige å lese. Beholder skrifttypen og tekststørrelsen din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verwijdert animaties en geluidseffecten. Noemt video’s en geluiden, zodat je de ondertiteling en transcripties kunt controleren. Noemt ook dia’s zonder sprekersnotities, drukke dia’s, lange zinnen en dia’s die mogelijk moeilijk te lezen zijn. Behoudt je lettertype en tekstgrootte."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuwa animacje i efekty dźwiękowe. Wymienia wideo i dźwięki, aby można było sprawdzić ich napisy i transkrypcje. Wymienia też slajdy bez notatek prelegenta, przeładowane slajdy, długie zdania i slajdy, które mogą być trudne do czytania. Zachowuje krój pisma i rozmiar tekstu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove animações e efeitos sonoros. Lista vídeos e sons, para você verificar as legendas e transcrições. Também lista slides sem anotações do orador, slides carregados, frases longas e slides que podem ser difíceis de ler. Mantém sua fonte e o tamanho do texto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove animações e efeitos sonoros. Lista vídeos e sons, para que possa verificar as legendas e transcrições. Também lista diapositivos sem notas do orador, diapositivos sobrecarregados, frases longas e diapositivos que podem ser difíceis de ler. Mantém o seu tipo de letra e o tamanho do texto."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimină animațiile și efectele sonore. Listează clipurile video și sunetele, ca să le puteți verifica subtitrările și transcrierile. Listează și diapozitivele fără notele vorbitorului, diapozitivele aglomerate, propozițiile lungi și diapozitivele care ar putea fi greu de citit. Păstrează fontul și dimensiunea textului."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Убирает анимацию и звуковые эффекты. Перечисляет видео и звуки, чтобы вы могли проверить их субтитры и расшифровки. Также перечисляет слайды без заметок докладчика, перегруженные слайды, длинные предложения и слайды, которые может быть трудно читать. Сохраняет ваш шрифт и размер текста."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstraňuje animácie a zvukové efekty. Vypisuje videá a zvuky, aby ste mohli skontrolovať ich titulky a prepisy. Vypisuje aj snímky bez poznámok rečníka, preplnené snímky, dlhé vety a snímky, ktoré sa môžu ťažko čítať. Zachováva vaše písmo a veľkosť textu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrani animacije in zvočne učinke. Navede videe in zvoke, da lahko preverite njihove podnapise in prepise. Navede tudi diapozitive brez govornikovih opomb, natrpane diapozitive, dolge stavke in diapozitive, ki so morda težko berljivi. Ohrani vašo pisavo in velikost besedila."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tar bort animeringar och ljudeffekter. Listar video och ljud, så att du kan kontrollera deras undertexter och transkriptioner. Listar även bilder utan talaranteckningar, överfulla bilder, långa meningar och bilder som kan vara svåra att läsa. Behåller ditt typsnitt och din textstorlek."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เอาภาพเคลื่อนไหวและเสียงประกอบออก แสดงรายการวิดีโอและเสียง เพื่อให้คุณตรวจสอบคำบรรยายและบทถอดเสียงได้ และแสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย สไลด์ที่แน่นเกินไป ประโยคยาว และสไลด์ที่อาจอ่านยาก คงแบบอักษรและขนาดข้อความของคุณไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Animasyonları ve ses efektlerini kaldırır. Videoları ve sesleri listeler; böylece altyazılarını ve metin dökümlerini kontrol edebilirsiniz. Konuşmacı notu olmayan slaytları, kalabalık slaytları, uzun cümleleri ve okunması zor olabilecek slaytları da listeler. Yazı tipinizi ve metin boyutunuzu korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Прибирає анімацію та звукові ефекти. Перелічує відео та звуки, щоб ви могли перевірити їхні субтитри й розшифровки. Також перелічує слайди без нотаток доповідача, перевантажені слайди, довгі речення та слайди, які може бути важко читати. Зберігає ваш шрифт і розмір тексту."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bỏ hoạt hình và hiệu ứng âm thanh. Liệt kê video và âm thanh, để bạn kiểm tra phụ đề và bản chép lời. Cũng liệt kê các trang chiếu không có ghi chú của diễn giả, trang chiếu quá tải, câu dài và trang chiếu có thể khó đọc. Giữ phông chữ và cỡ chữ của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除动画和音效。列出视频和声音，方便你检查字幕和文字稿。还会列出没有演讲者备注的幻灯片、内容过多的幻灯片、长句子和可能难以阅读的幻灯片。保留你的字体和文字大小。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除動畫和音效。列出影片和聲音，方便你檢查字幕和文字稿。也會列出沒有演講者備忘稿的投影片、內容過多的投影片、長句子和可能難以閱讀的投影片。保留你的字體和文字大小。"
           }
         }
       }
