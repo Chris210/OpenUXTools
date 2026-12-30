@@ -623,23 +623,25 @@ private struct DeckPicture: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             if several {
-                // The back of the folder, with its tab.
+                // The back of the folder. The slides sit to one side, so its tab shows.
                 VStack(alignment: .leading, spacing: -6) {
-                    RoundedRectangle(cornerRadius: 4).frame(width: 34, height: 12)
-                    RoundedRectangle(cornerRadius: 6).frame(width: 88, height: 46)
+                    RoundedRectangle(cornerRadius: 4).frame(width: 32, height: 14)
+                    RoundedRectangle(cornerRadius: 6).frame(width: 92, height: 48)
                 }
-                .foregroundStyle(OUX.accentShadow)
-                ForEach([-1.0, 1, 0], id: \.self) { side in
-                    slide.scaleEffect(0.72)
-                        .rotationEffect(.degrees(side * (8 + lift)), anchor: .bottom)
-                        .offset(x: side * 12, y: -14 - lift)
+                .foregroundStyle(OUX.accentFill)
+                ForEach([1.0, 0], id: \.self) { behind in
+                    slide.scaleEffect(0.62, anchor: .bottom)
+                        .offset(x: 9 + behind * 7, y: -26 - behind * 7 - lift * (1 + behind) / 2)
                 }
-                RoundedRectangle(cornerRadius: 6).fill(OUX.accentFill).frame(width: 88, height: 34)
+                RoundedRectangle(cornerRadius: 6).fill(OUX.accentFill)
+                    .overlay(RoundedRectangle(cornerRadius: 6).fill(.white.opacity(0.22)))
+                    .frame(width: 92, height: 36)
             } else {
-                slide.offset(y: -6 - lift)
+                // Its edge lines up with the heading above.
+                slide.offset(x: -4, y: -6 - lift)
             }
         }
-        .frame(width: 96, height: 76, alignment: .bottom)
+        .frame(width: 92, height: 76, alignment: .bottom)
         .animation(reduceMotion ? nil : OUXMotion.glide, value: isLifted)
         .accessibilityHidden(true)
     }
