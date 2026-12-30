@@ -402,6 +402,10 @@ final class AppModel {
         didSet { UserDefaults.standard.set(customLimits.flatMap { try? JSONEncoder().encode($0) }, forKey: "customLimits") }
     }
 
+    private var customProfile: SavedProfile? {
+        customEnabled.isEmpty ? nil : SavedProfile(name: "", enabled: customEnabled, limits: customLimits)
+    }
+
     private static func loadSavedProfiles() -> [SavedProfile] {
         guard let data = UserDefaults.standard.data(forKey: "savedProfiles") else { return [] }
         return (try? JSONDecoder().decode([SavedProfile].self, from: data)) ?? []
@@ -413,39 +417,46 @@ final class AppModel {
     var profileChoice: ProfileChoice { switches?.choice(saved: savedProfiles) ?? .builtIn(.both) }
 
     /// The answer to "Who is this for?", in words.
-    var profileLabel: String {
-        if let id = profileChoice.presetID, let preset = catalogue?.presets.first(where: { $0.id == id }) {
+    var profileLabel: String { label(for: profileChoice) }
+
+    private func label(for choice: ProfileChoice) -> String {
+        if let id = choice.presetID, let preset = catalogue?.presets.first(where: { $0.id == id }) {
             return [preset.need, preset.audience].filter { !$0.isEmpty }.map(\.fromCatalogue).joined(separator: " · ")
         }
-        return switch profileChoice {
+        return switch choice {
         case .builtIn, .preset: String(localized: "Neurodivergent only")
         case .saved(let id): savedProfiles.first { $0.id == id }?.name ?? String(localized: "Custom")
         case .custom: String(localized: "Custom")
         }
     }
 
+    /// The profiles that copies can be made for in one go, as in the "Who is
+    /// this for?" menu: one for each need, for the audience last chosen.
+    var copyProfiles: [CopyProfile] {
+        guard let catalogue else { return [] }
+        let audience = UserDefaults.standard.string(forKey: AutomaticChoices.audienceKey) ?? ""
+        let current = profileChoice
+        let needs = catalogue.presets.filter(\.first).map { first in
+            // The one in use, whatever its audience, so it is there to be ticked.
+            let inUse = catalogue.presets.first { $0.id == current.presetID && $0.need == first.need }
+            return ProfileChoice(presetID: (inUse ?? catalogue.preset(need: first.need, audience: audience) ?? first).id)
+        }
+        var choices = needs + [.builtIn(.neurodivergentOnly)] + savedProfiles.map { .saved($0.id) }
+        if hasCustomProfile || current == .custom { choices.append(.custom) }
+        return choices.compactMap { choice in
+            // The one in use as it is now: its font or colour may have been changed by hand.
+            if choice == current {
+                return CopyProfile(choice: choice, name: label(for: choice), catalogue: catalogue, enabled: enabled, settings: settings, answer: ProfileAnswer.last)
+            }
+            guard let (values, limits) = choice.values(in: catalogue, saved: savedProfiles, custom: customProfile) else { return nil }
+            return CopyProfile(choice: choice, name: label(for: choice), catalogue: catalogue, enabled: values,
+                               settings: limits.map { ownSettings.applying($0) } ?? ownSettings, answer: choice.presetID)
+        }
+    }
+
     /// Sets the switches, for both modes and Shortcuts.
     func choose(_ choice: ProfileChoice) {
-        guard let catalogue else { return }
-        var values: [String: Bool] = [:]
-        var limits: Preset.Limits?
-        switch choice {
-        case .builtIn(let builtIn):
-            for check in catalogue.checks { values[check.id] = builtIn.isOn(check) }
-            limits = builtIn.limits
-        case .preset(let id):
-            guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return }
-            for check in catalogue.checks { values[check.id] = preset.isOn(check, at: catalogue.level) }
-            limits = preset.settings
-        case .saved(let id):
-            guard let saved = savedProfiles.first(where: { $0.id == id }) else { return }
-            limits = saved.limits
-            for check in catalogue.checks { values[check.id] = saved.enabled[check.id] ?? check.defaultOn }
-        case .custom:
-            guard !customEnabled.isEmpty else { return }
-            limits = customLimits
-            for check in catalogue.checks { values[check.id] = customEnabled[check.id] ?? check.defaultOn }
-        }
+        guard let catalogue, let (values, limits) = choice.values(in: catalogue, saved: savedProfiles, custom: customProfile) else { return }
         // First, as the copy made next asks about this profile's items.
         ProfileAnswer.last = choice.presetID
         undoable(String(localized: "Profile")) { setProfile(values, settings: ownSettings, limits: limits) }
@@ -576,10 +587,68 @@ final class AppModel {
     func chooseFile() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = Self.openableTypes
-        panel.allowsMultipleSelection = false
-        panel.message = String(localized: "Choose a presentation")
+        panel.allowsMultipleSelection = true
+        panel.canChooseDirectories = true
+        panel.message = String(localized: "Choose one or more presentations, or a folder")
         panel.prompt = String(localized: "Open")
-        if panel.runModal() == .OK, let url = panel.url { open(url) }
+        if panel.runModal() == .OK { open(panel.urls) }
+    }
+
+    // MARK: Several copies at once
+
+    /// Set while several copies are being set up, made or listed (BatchViews.swift).
+    private(set) var batch: Batch?
+    var isMakingCopies: Bool { batch?.stage == .running }
+
+    /// One presentation opens as it always has. Several, or a folder, go to
+    /// the screen that sets up copies, which also takes any file while it is open.
+    func open(_ urls: [URL]) {
+        guard let first = urls.first else { return }
+        if isMakingCopies {
+            openProblem = OpenProblem(message: String(localized: "Copies are being made. Wait until they are finished or choose Cancel, then open the file again."))
+        } else if urls.count == 1, !FolderScan.isFolder(first), batch?.stage != .setUp {
+            batch = nil
+            open(first)
+        } else {
+            setUpCopies()
+            batch?.look(in: urls)
+        }
+    }
+
+    /// Shows the screen that sets up copies, with the profile in use ticked.
+    func setUpCopies() {
+        guard batch?.stage != .setUp else { return }
+        // Closes the open file as opening another would: its answers are kept.
+        openRequest += 1
+        openTask?.cancel()
+        clearFile()
+        isSettingUp = false
+        openProblem = nil
+        mode = .automatic
+        batch = Batch(profile: profileChoice, canOpen: { route in
+            switch route {
+            case .convertWithKeynote: KeynoteConverter.isAvailable
+            case .convertWithLibreOffice: OfficeConverter.isAvailable
+            default: true
+            }
+        }, read: { url, profile in
+            func changes(_ profile: CopyProfile) -> AutomaticPipeline.Changes {
+                .init(enabled: profile.enabled, settings: profile.settings, listed: profile.listed)
+            }
+            let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile))
+            let format = ExportFormat.starting(for: url)
+            return { copy, folder in
+                let name = copy.label.map { CopyNames.suggested(for: url, profile: $0, ending: format.fileExtension) }
+                    ?? CopyNames.suggested(for: url, ending: format.fileExtension)
+                return try await AutomaticPipeline.makeCopy(of: prepared, with: changes(copy.profile), format: format,
+                                                            at: folder.appendingPathComponent(name)).needsReview
+            }
+        })
+    }
+
+    func closeBatch() {
+        batch?.cancel()
+        batch = nil
     }
 
     /// The file being converted or read. Cancelled by a newer open or close,
@@ -606,6 +675,7 @@ final class AppModel {
     }
 
     func open(_ url: URL) {
+        guard batch == nil else { return open([url]) }
         // The presentation comes first. Unfinished setup is offered at the next launch.
         isSettingUp = false
         // An error about the file that is open stays until that file is replaced.
@@ -1686,7 +1756,8 @@ final class AppModel {
 
     /// Every choice about the deck is kept, so switching does not ask first.
     func requestMode(_ newMode: Mode) {
-        guard newMode != mode else { return }
+        guard newMode != mode, !isMakingCopies else { return }
+        closeBatch()
         mode = newMode
         guard fileURL != nil else { return }
         stopWorkOnFile()

@@ -9,8 +9,8 @@ import SwiftUI
 
 /// Receives .pptx files opened from Finder (Open With) or dropped on the Dock icon.
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    var openFile: ((URL) -> Void)? {
-        didSet { if let openFile { pending.forEach(openFile); pending = [] } }
+    var openFiles: (([URL]) -> Void)? {
+        didSet { if let openFiles, !pending.isEmpty { openFiles(pending); pending = [] } }
     }
     private var pending: [URL] = []
     /// Opens the file picker, as File › Open… (⌘O) does.
@@ -57,8 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard let url = urls.first else { return }
-        if let openFile { openFile(url) } else { pending.append(url) }
+        if let openFiles { openFiles(urls) } else { pending += urls }
     }
 }
 
@@ -102,11 +101,11 @@ struct AccessibleSlidesApp: App {
                 .environment(model)
                 .opensHelpWhenRequested()
                 .onAppear {
-                    appDelegate.openFile = { url in model.open(url) }
+                    appDelegate.openFiles = { model.open($0) }
                     appDelegate.chooseFile = { model.chooseFile() }
-                    appDelegate.isExporting = { model.isExporting }
+                    appDelegate.isExporting = { model.isExporting || model.isMakingCopies }
                     // Debug builds only: the deck a UI test asked for.
-                    if let url = UITestSupport.fileToOpen { model.open(url) }
+                    if let url = UITestSupport.fileToOpen { model.open([url]) }
                     UITestSupport.runShortcut()
                 }
         }
@@ -187,10 +186,12 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Automatic", systemImage: "wand.and.stars")
                 }
                 .keyboardShortcut("1")
+                .disabled(model.isMakingCopies)
                 Toggle(isOn: Binding(get: { model.mode == .pro }, set: { if $0 { model.requestMode(.pro) } })) {
                     MenuItemLabel("Review Each Change", systemImage: "person.crop.circle.badge.checkmark")
                 }
                 .keyboardShortcut("2")
+                .disabled(model.isMakingCopies)
                 Divider()
                 Button { model.openRow(by: 1) } label: { MenuItemLabel("Next Item", systemImage: "chevron.down") }
                     .keyboardShortcut(.downArrow, modifiers: [.command, .option])
@@ -272,7 +273,7 @@ private struct SetupCommand: View {
             MenuItemLabel("Set Up EverySlide…", systemImage: "checklist")
         }
         // Not over another sheet, or while a copy is being made.
-        .disabled(model.isBusy || model.isExporting || model.saved != nil || model.isAskingToStartAgain)
+        .disabled(model.isBusy || model.isExporting || model.batch != nil || model.saved != nil || model.isAskingToStartAgain)
     }
 }
 

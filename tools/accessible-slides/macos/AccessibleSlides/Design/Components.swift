@@ -499,7 +499,7 @@ struct DropZone: View {
     /// Review Each Change puts the icon beside the heading when they fit.
     var compact = false
     let onChoose: () -> Void
-    let onDrop: (URL) -> Void
+    let onDrop: ([URL]) -> Void
     @State private var isTargeted = false
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColour
@@ -567,7 +567,7 @@ struct DropZone: View {
     }
 
     var body: some View {
-        let heading = Text("Drop a presentation here").ouxFont(.heading)
+        let heading = Text("Drop presentations or a folder here").ouxFont(.heading)
         Group {
             if compact {
                 VStack(spacing: OUX.space3) {
@@ -614,8 +614,8 @@ struct DropZone: View {
         )
         // Dropping is never the only way: Choose File… and ⌘O do the same (SC 2.5.7).
         .dropDestination(for: URL.self) { urls, _ in
-            guard let url = urls.first else { return false }
-            onDrop(url)
+            guard !urls.isEmpty else { return false }
+            onDrop(urls)
             return true
         } isTargeted: { isTargeted = $0 }
     }

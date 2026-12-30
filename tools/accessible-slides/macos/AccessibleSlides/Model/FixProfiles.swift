@@ -69,6 +69,26 @@ enum ProfileChoice: Hashable {
         case .saved, .custom: check.defaultOn
         }
     }
+
+    /// The switches this profile sets, and the limits it brings. Nil when it
+    /// has gone, such as a saved profile that was removed. `custom` is the
+    /// last set of switches that matched no profile.
+    func values(in catalogue: Catalogue, saved: [SavedProfile], custom: SavedProfile?) -> (enabled: [String: Bool], limits: Preset.Limits?)? {
+        func all(_ isOn: (CheckDefinition) -> Bool) -> [String: Bool] {
+            Dictionary(uniqueKeysWithValues: catalogue.checks.map { ($0.id, isOn($0)) })
+        }
+        switch self {
+        case .builtIn(let builtIn):
+            return (all(builtIn.isOn), builtIn.limits)
+        case .preset(let id):
+            guard let preset = catalogue.presets.first(where: { $0.id == id }) else { return nil }
+            return (all { preset.isOn($0, at: catalogue.level) }, preset.settings)
+        case .saved, .custom:
+            let own = if case .saved(let id) = self { saved.first { $0.id == id } } else { custom }
+            guard let own else { return nil }
+            return (all { own.enabled[$0.id] ?? $0.defaultOn }, own.limits)
+        }
+    }
 }
 
 /// The switches and settings as they are now, seen as a profile.

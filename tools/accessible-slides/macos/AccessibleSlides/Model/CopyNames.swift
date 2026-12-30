@@ -15,6 +15,20 @@ enum CopyNames {
         original.deletingPathExtension().lastPathComponent + "-accessible." + ending
     }
 
+    /// The folder that copies made together are saved in.
+    static let folder = "EverySlide copies"
+
+    /// "Talk.ppt" made for Dyslexia and other profiles: "Talk-accessible-dyslexia.pptx".
+    static func suggested(for original: URL, profile: String, ending: String = "pptx") -> String {
+        let words = safeBase(profile.lowercased(), original: nil).split { $0.isWhitespace || $0 == "·" }
+        return base(suggested(for: original)) + "-" + words.joined(separator: "-") + "." + ending
+    }
+
+    /// Whether a file is a copy that was saved beside its original.
+    static func isCopy(_ name: String) -> Bool {
+        base(name).range(of: "-accessible( [0-9]+)?$", options: .regularExpression) != nil
+    }
+
     /// The file name without the ending of one of the copy's formats.
     static func base(_ name: String) -> String {
         let lower = name.lowercased()
@@ -43,7 +57,7 @@ enum CopyNames {
         let base = url.deletingPathExtension().lastPathComponent
         let ext = url.pathExtension
         while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)").appendingPathExtension(ext)
+            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)" + (ext.isEmpty ? "" : "." + ext))
             n += 1
         }
         return candidate

@@ -1,0 +1,226 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Several copies made in one go: some presentations, each for one or more
+// profiles. One copy is made at a time, and one that fails does not stop the rest.
+//
+// Foundation only, so it can be tested without a Mac (macos/Tests).
+
+import Foundation
+import Observation
+
+/// A profile that a copy can be made for, with everything the copy needs.
+struct CopyProfile: Identifiable {
+    let choice: ProfileChoice
+    let name: String
+    let catalogue: Catalogue
+    let enabled: [String: Bool]
+    let settings: EngineSettings
+    /// The preset the switches came from (see `ProfileAnswer`).
+    let answer: String?
+    var id: ProfileChoice { choice }
+
+    /// The checks whose findings a person is asked about.
+    var listed: [String] { ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: answer) }
+}
+
+@MainActor
+@Observable
+final class Batch {
+    enum Stage { case setUp, running, finished }
+
+    enum CopyState: Equatable {
+        case waiting, working
+        case saved(toCheck: Int)
+        case failed(String)
+    }
+
+    struct Copy: Identifiable {
+        let profile: CopyProfile
+        /// The profile's name in file and folder names. Nil when all copies are for one profile.
+        let label: String?
+        var state = CopyState.waiting
+        var id: ProfileChoice { profile.id }
+    }
+
+    struct Item: Identifiable {
+        let file: FolderScan.Found
+        var copies: [Copy]
+        var id: URL { file.id }
+        /// Why copies failed, each reason once.
+        var problems: [String] {
+            copies.reduce(into: []) { if case .failed(let why) = $1.state, !$0.contains(why) { $0.append(why) } }
+        }
+    }
+
+    /// Makes one copy of a presentation that has been read, in `folder`. Returns how many items are left to check.
+    typealias MakeCopy = @MainActor (_ copy: Copy, _ folder: URL) async throws -> Int
+
+    private(set) var stage = Stage.setUp
+    var profiles: Set<ProfileChoice>
+
+    /// The files and folders chosen.
+    private(set) var chosen: [URL] = []
+    private(set) var found = FolderScan.Result()
+    private(set) var isLooking = false
+    var includesSubfolders = true { didSet { look(in: chosen) } }
+    var typesLeftOut: Set<String> = []
+    /// Where the folder of copies goes, when not beside the originals.
+    var savePlace: URL?
+    /// Why the copies could not be started.
+    private(set) var problem: String?
+
+    private(set) var items: [Item] = []
+    /// The folder the copies are in.
+    private(set) var folder: URL?
+    /// The presentation being worked on, from 1.
+    private(set) var current = 0
+    private(set) var isStopping = false
+
+    @ObservationIgnored private let canOpen: (DeckOpening.Route) -> Bool
+    @ObservationIgnored private let read: @MainActor (URL, CopyProfile) async throws -> MakeCopy
+    @ObservationIgnored private var looking: Task<Void, Never>?
+    @ObservationIgnored private(set) var work: Task<Void, Never>?
+
+    /// `canOpen` is false when the app a kind of file needs is not on this Mac.
+    /// `read` reads a presentation once for all its copies.
+    init(profile: ProfileChoice, canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
+        profiles = [profile]
+        self.canOpen = canOpen
+        self.read = read
+    }
+
+    // MARK: Setting up
+
+    @discardableResult
+    func look(in urls: [URL]) -> Task<Void, Never> {
+        looking?.cancel()
+        // Another set of files starts with every kind ticked.
+        if urls != chosen { typesLeftOut = []; found = .init() }
+        chosen = urls
+        problem = nil
+        isLooking = true
+        let subfolders = includesSubfolders
+        let task = Task {
+            let scan = Task.detached(priority: .userInitiated) { FolderScan.scan(urls, subfolders: subfolders) }
+            let result = await withTaskCancellationHandler { await scan.value } onCancel: { scan.cancel() }
+            guard !Task.isCancelled else { return }
+            found = result
+            isLooking = false
+        }
+        looking = task
+        return task
+    }
+
+    /// The kinds of file found, in the order a person knows them, and how many of each.
+    var types: [(type: String, count: Int, canOpen: Bool)] {
+        let counts = Dictionary(grouping: found.files, by: \.type)
+        return ["pptx", "ppsx", "potx", "ppt", "key", "odp", "dps", "dpt"].compactMap { type in
+            guard let files = counts[type] else { return nil }
+            return (type, files.count, canOpen(DeckOpening.route(for: files[0].url)))
+        }
+    }
+
+    var files: [FolderScan.Found] {
+        let types = Set(types.filter { $0.canOpen && !typesLeftOut.contains($0.type) }.map(\.type))
+        return found.files.filter { types.contains($0.type) }
+    }
+
+    /// The folder that the new folder of copies goes in.
+    var place: URL? {
+        savePlace ?? chosen.first.map { chosen.count == 1 && FolderScan.isFolder($0) ? $0 : $0.deletingLastPathComponent() }
+    }
+
+    // MARK: Making the copies
+
+    func start(for profiles: [CopyProfile]) {
+        guard stage == .setUp, let place, !profiles.isEmpty, !files.isEmpty else { return }
+        let folder = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        } catch {
+            problem = error.localizedDescription
+            return
+        }
+        self.folder = folder
+        let names = profiles.map { CopyNames.safeBase($0.name, original: nil) }
+        // A saved profile can have the same name as one that comes with EverySlide.
+        let labels = names.enumerated().map { index, name in
+            let same = names.prefix(index).filter { $0.lowercased() == name.lowercased() }.count
+            return same == 0 ? name : "\(name) \(same + 1)"
+        }
+        items = files.map { file in
+            Item(file: file, copies: zip(profiles, labels).map { Copy(profile: $0, label: profiles.count > 1 ? $1 : nil) })
+        }
+        run()
+    }
+
+    func tryAgain() {
+        guard stage == .finished else { return }
+        for item in items.indices {
+            for copy in items[item].copies.indices {
+                if case .failed = items[item].copies[copy].state { items[item].copies[copy].state = .waiting }
+            }
+        }
+        run()
+    }
+
+    /// Stops after the step being worked on. Copies already saved stay.
+    func cancel() {
+        looking?.cancel()
+        guard stage == .running else { return }
+        isStopping = true
+        work?.cancel()
+    }
+
+    var allCopies: [Copy] { items.flatMap(\.copies) }
+    var savedCount: Int { allCopies.filter { if case .saved = $0.state { true } else { false } }.count }
+    var failedCount: Int { allCopies.filter { if case .failed = $0.state { true } else { false } }.count }
+
+    private func run() {
+        stage = .running
+        isStopping = false
+        work = Task {
+            #if os(macOS)
+            // The Mac may be left alone for this, so it must not fall asleep.
+            let awake = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled], reason: "Making accessible copies")
+            defer { ProcessInfo.processInfo.endActivity(awake) }
+            #endif
+            for item in items.indices {
+                guard !Task.isCancelled else { break }
+                let waiting = items[item].copies.indices.filter { items[item].copies[$0].state == .waiting }
+                guard !waiting.isEmpty else { continue }
+                current = item + 1
+                await makeCopies(of: item, waiting)
+            }
+            // Only if it is empty.
+            if savedCount == 0, let folder { rmdir(folder.path) }
+            stage = .finished
+        }
+    }
+
+    private func makeCopies(of item: Int, _ waiting: [Int]) async {
+        let file = items[item].file
+        // A copy stopped by Cancel goes back to waiting; it did not fail.
+        func fail(_ copies: [Int], _ error: Error) {
+            for copy in copies { items[item].copies[copy].state = Task.isCancelled ? .waiting : .failed(error.localizedDescription) }
+        }
+        items[item].copies[waiting[0]].state = .working
+        let make: MakeCopy
+        do {
+            make = try await read(file.url, items[item].copies[waiting[0]].profile)
+        } catch {
+            return fail(waiting, error)
+        }
+        for copy in waiting {
+            guard !Task.isCancelled, let folder else { return fail([copy], CancellationError()) }
+            items[item].copies[copy].state = .working
+            do {
+                let place = [items[item].copies[copy].label ?? "", file.folder].filter { !$0.isEmpty }
+                    .reduce(folder) { $0.appendingPathComponent($1, isDirectory: true) }
+                try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+                items[item].copies[copy].state = .saved(toCheck: try await make(items[item].copies[copy], place))
+            } catch {
+                fail([copy], error)
+            }
+        }
+    }
+}

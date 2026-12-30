@@ -61,6 +61,10 @@ build CopyNames
 mkdir "$out/names"
 "$out/CopyNames/tests" "$out/names"
 
+build FolderScan DeckOpening DeckFile CopyNames
+mkdir "$out/scan"
+"$out/FolderScan/tests" "$out/scan"
+
 build SlideCopies
 "$out/SlideCopies/tests" "$out"
 
@@ -71,6 +75,10 @@ samples=${ENGINE_SAMPLES:-$out/samples}
 
 build FixProfiles EngineTypes
 "$out/FixProfiles/tests" "$samples"
+
+build Batch FolderScan DeckOpening DeckFile CopyNames FixProfiles EngineTypes
+mkdir "$out/batch"
+"$out/Batch/tests" "$out/batch" "$samples"
 
 build EngineTypes
 "$out/EngineTypes/tests" "$samples"

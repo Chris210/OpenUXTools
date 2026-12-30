@@ -77,6 +77,7 @@ struct RootView: View {
                         // last one was scrolled to.
                         .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
                         .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                        .onChange(of: model.batch?.stage) { proxy.scrollTo(Self.top, anchor: .top) }
                         .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                     }
                     .transition(.opacity)
@@ -190,6 +191,7 @@ struct ModeSwitch: View {
                 options: Mode.allCases.map { PillPicker<Mode>.Option(value: $0, title: $0.label) },
                 inToolbar: true
             )
+            .disabled(model.isMakingCopies)
             // The toolbar has a fixed height, so larger text is cut off. The
             // View menu has the same two choices.
             .environment(\.ouxTextScale, min(scale, 1.3))

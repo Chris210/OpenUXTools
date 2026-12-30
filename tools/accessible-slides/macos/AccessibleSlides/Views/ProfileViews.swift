@@ -38,6 +38,9 @@ struct AudienceControl: View {
         }
     }
 
+    /// Not a profile: opens the screen that makes copies for several of them.
+    private static let several = ProfileChoice.preset("several")
+
     /// One line for each need, so the place in use is kept when the need
     /// changes, and is not part of the choice shown.
     private var choice: Binding<ProfileChoice> {
@@ -45,6 +48,7 @@ struct AudienceControl: View {
             guard let need = preset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
             return ProfileChoice(presetID: first.id)
         }, set: { new in
+            if new == Self.several { return model.setUpCopies() }
             guard let need = presets.first(where: { $0.id == new.presetID })?.need,
                   let preset = model.catalogue?.preset(need: need, audience: audience) else { return model.choose(new) }
             model.choose(ProfileChoice(presetID: preset.id))
@@ -68,6 +72,10 @@ struct AudienceControl: View {
                 if model.hasCustomProfile || model.profileChoice == .custom {
                     Divider()
                     Text("Custom").menuText().tag(ProfileChoice.custom)
+                }
+                if !inFull {
+                    Divider()
+                    Text("Several Profiles…").menuText().tag(Self.several)
                 }
             }
         }
