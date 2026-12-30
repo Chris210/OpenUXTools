@@ -63260,216 +63260,216 @@
         }
       }
     },
-    "Keynote access was denied. In System Settings > Privacy & Security > Automation, allow Every Slide to control Keynote and try again." : {
+    "Keynote access was denied. In System Settings > Privacy & Security > Automation, allow EverySlide to control Keynote and try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم رفض الوصول إلى Keynote. في إعدادات النظام > الخصوصية والأمن > الأتمتة، اسمح لـ Every Slide بالتحكم في Keynote ثم حاول مرة أخرى."
+            "value" : "تم رفض الوصول إلى Keynote. في إعدادات النظام > الخصوصية والأمن > الأتمتة، اسمح لـ EverySlide بالتحكم في Keynote ثم حاول مرة أخرى."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S’ha denegat l’accés al Keynote. A Configuració del Sistema > Privacitat i seguretat > Automatització, permet que Every Slide controli el Keynote i torna-ho a provar."
+            "value" : "S’ha denegat l’accés al Keynote. A Configuració del Sistema > Privacitat i seguretat > Automatització, permet que EverySlide controli el Keynote i torna-ho a provar."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přístup ke Keynotu byl odepřen. V Nastavení systému > Soukromí a zabezpečení > Automatizace povolte aplikaci Every Slide ovládat Keynote a zkuste to znovu."
+            "value" : "Přístup ke Keynotu byl odepřen. V Nastavení systému > Soukromí a zabezpečení > Automatizace povolte aplikaci EverySlide ovládat Keynote a zkuste to znovu."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gwrthodwyd mynediad i Keynote. Yn Gosodiadau’r System > Preifatrwydd a Diogelwch > Awtomeiddio, caniatewch i Every Slide reoli Keynote a rhowch gynnig arall arni."
+            "value" : "Gwrthodwyd mynediad i Keynote. Yn Gosodiadau’r System > Preifatrwydd a Diogelwch > Awtomeiddio, caniatewch i EverySlide reoli Keynote a rhowch gynnig arall arni."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adgang til Keynote blev nægtet. Tillad Every Slide at styre Keynote under Systemindstillinger > Anonymitet & sikkerhed > Automatisering, og prøv igen."
+            "value" : "Adgang til Keynote blev nægtet. Tillad EverySlide at styre Keynote under Systemindstillinger > Anonymitet & sikkerhed > Automatisering, og prøv igen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Zugriff auf Keynote wurde verweigert. Erlauben Sie Every Slide unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, Keynote zu steuern, und versuchen Sie es erneut."
+            "value" : "Der Zugriff auf Keynote wurde verweigert. Erlauben Sie EverySlide unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, Keynote zu steuern, und versuchen Sie es erneut."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Η πρόσβαση στο Keynote απορρίφθηκε. Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια > Αυτοματοποίηση, επιτρέψτε στο Every Slide να ελέγχει το Keynote και δοκιμάστε ξανά."
+            "value" : "Η πρόσβαση στο Keynote απορρίφθηκε. Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια > Αυτοματοποίηση, επιτρέψτε στο EverySlide να ελέγχει το Keynote και δοκιμάστε ξανά."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se ha denegado el acceso a Keynote. En Ajustes del Sistema > Privacidad y seguridad > Automatización, permite que Every Slide controle Keynote y vuelve a intentarlo."
+            "value" : "Se ha denegado el acceso a Keynote. En Ajustes del Sistema > Privacidad y seguridad > Automatización, permite que EverySlide controle Keynote y vuelve a intentarlo."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pääsy Keynoteen estettiin. Salli Every Slide -apin ohjata Keynotea kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Automaatio ja yritä uudelleen."
+            "value" : "Pääsy Keynoteen estettiin. Salli EverySlide -apin ohjata Keynotea kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Automaatio ja yritä uudelleen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’accès à Keynote a été refusé. Dans Réglages Système > Confidentialité et sécurité > Automatisation, autorisez Every Slide à contrôler Keynote, puis réessayez."
+            "value" : "L’accès à Keynote a été refusé. Dans Réglages Système > Confidentialité et sécurité > Automatisation, autorisez EverySlide à contrôler Keynote, puis réessayez."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "הגישה ל-Keynote נדחתה. בהגדרות המערכת > פרטיות ואבטחה > אוטומציה, יש לאפשר ל-Every Slide לשלוט ב-Keynote ולנסות שוב."
+            "value" : "הגישה ל-Keynote נדחתה. בהגדרות המערכת > פרטיות ואבטחה > אוטומציה, יש לאפשר ל-EverySlide לשלוט ב-Keynote ולנסות שוב."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keynote तक पहुँच अस्वीकार की गई। सिस्टम सेटिंग्ज़ > गोपनीयता और सुरक्षा > ऑटोमेशन में Every Slide को Keynote नियंत्रित करने दें और फिर कोशिश करें।"
+            "value" : "Keynote तक पहुँच अस्वीकार की गई। सिस्टम सेटिंग्ज़ > गोपनीयता और सुरक्षा > ऑटोमेशन में EverySlide को Keynote नियंत्रित करने दें और फिर कोशिश करें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pristup Keynoteu je odbijen. U Postavkama sustava > Privatnost i sigurnost > Automatizacija dopustite aplikaciji Every Slide da upravlja Keynoteom i pokušajte ponovno."
+            "value" : "Pristup Keynoteu je odbijen. U Postavkama sustava > Privatnost i sigurnost > Automatizacija dopustite aplikaciji EverySlide da upravlja Keynoteom i pokušajte ponovno."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Keynote-hoz való hozzáférés megtagadva. A Rendszerbeállítások > Adatvédelem és biztonság > Automatizálás részen engedélyezze, hogy az Every Slide vezérelje a Keynote-ot, majd próbálja újra."
+            "value" : "A Keynote-hoz való hozzáférés megtagadva. A Rendszerbeállítások > Adatvédelem és biztonság > Automatizálás részen engedélyezze, hogy az EverySlide vezérelje a Keynote-ot, majd próbálja újra."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akses ke Keynote ditolak. Di Pengaturan Sistem > Privasi & Keamanan > Otomatisasi, izinkan Every Slide mengontrol Keynote, lalu coba lagi."
+            "value" : "Akses ke Keynote ditolak. Di Pengaturan Sistem > Privasi & Keamanan > Otomatisasi, izinkan EverySlide mengontrol Keynote, lalu coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’accesso a Keynote è stato negato. In Impostazioni di Sistema > Privacy e sicurezza > Automazione, consenti a Every Slide di controllare Keynote e riprova."
+            "value" : "L’accesso a Keynote è stato negato. In Impostazioni di Sistema > Privacy e sicurezza > Automazione, consenti a EverySlide di controllare Keynote e riprova."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keynote へのアクセスが拒否されました。「システム設定」>「プライバシーとセキュリティ」>「オートメーション」で Every Slide が Keynote を操作できるように許可して、もう一度試してください。"
+            "value" : "Keynote へのアクセスが拒否されました。「システム設定」>「プライバシーとセキュリティ」>「オートメーション」で EverySlide が Keynote を操作できるように許可して、もう一度試してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keynote 접근이 거부되었습니다. 시스템 설정 > 개인정보 보호 및 보안 > 자동화에서 Every Slide가 Keynote를 제어하도록 허용한 다음 다시 시도하십시오."
+            "value" : "Keynote 접근이 거부되었습니다. 시스템 설정 > 개인정보 보호 및 보안 > 자동화에서 EverySlide가 Keynote를 제어하도록 허용한 다음 다시 시도하십시오."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akses kepada Keynote ditolak. Dalam Seting Sistem > Privasi & Keselamatan > Automasi, benarkan Every Slide mengawal Keynote dan cuba lagi."
+            "value" : "Akses kepada Keynote ditolak. Dalam Seting Sistem > Privasi & Keselamatan > Automasi, benarkan EverySlide mengawal Keynote dan cuba lagi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tilgang til Keynote ble nektet. Tillat Every Slide å styre Keynote under Systeminnstillinger > Personvern og sikkerhet > Automatisering, og prøv igjen."
+            "value" : "Tilgang til Keynote ble nektet. Tillat EverySlide å styre Keynote under Systeminnstillinger > Personvern og sikkerhet > Automatisering, og prøv igjen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toegang tot Keynote is geweigerd. Sta Every Slide in Systeeminstellingen > Privacy en beveiliging > Automatisering toe Keynote te bedienen en probeer het opnieuw."
+            "value" : "Toegang tot Keynote is geweigerd. Sta EverySlide in Systeeminstellingen > Privacy en beveiliging > Automatisering toe Keynote te bedienen en probeer het opnieuw."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odmówiono dostępu do Keynote. W Ustawieniach systemowych > Prywatność i ochrona > Automatyzacja pozwól Every Slide sterować Keynote i spróbuj ponownie."
+            "value" : "Odmówiono dostępu do Keynote. W Ustawieniach systemowych > Prywatność i ochrona > Automatyzacja pozwól EverySlide sterować Keynote i spróbuj ponownie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O acesso ao Keynote foi negado. Em Ajustes do Sistema > Privacidade e Segurança > Automação, permita que o Every Slide controle o Keynote e tente novamente."
+            "value" : "O acesso ao Keynote foi negado. Em Ajustes do Sistema > Privacidade e Segurança > Automação, permita que o EverySlide controle o Keynote e tente novamente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O acesso ao Keynote foi negado. Em Definições do Sistema > Privacidade e segurança > Automatização, permita que o Every Slide controle o Keynote e tente novamente."
+            "value" : "O acesso ao Keynote foi negado. Em Definições do Sistema > Privacidade e segurança > Automatização, permita que o EverySlide controle o Keynote e tente novamente."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accesul la Keynote a fost refuzat. În Configurări sistem > Confidențialitate și securitate > Automatizare, permiteți aplicației Every Slide să controleze Keynote și încercați din nou."
+            "value" : "Accesul la Keynote a fost refuzat. În Configurări sistem > Confidențialitate și securitate > Automatizare, permiteți aplicației EverySlide să controleze Keynote și încercați din nou."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Доступ к Keynote запрещён. В Системных настройках > Конфиденциальность и безопасность > Автоматизация разрешите Every Slide управлять Keynote и повторите попытку."
+            "value" : "Доступ к Keynote запрещён. В Системных настройках > Конфиденциальность и безопасность > Автоматизация разрешите EverySlide управлять Keynote и повторите попытку."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prístup ku Keynotu bol zamietnutý. V Systémových nastaveniach > Súkromie a bezpečnosť > Automatizácia povoľte aplikácii Every Slide ovládať Keynote a skúste to znova."
+            "value" : "Prístup ku Keynotu bol zamietnutý. V Systémových nastaveniach > Súkromie a bezpečnosť > Automatizácia povoľte aplikácii EverySlide ovládať Keynote a skúste to znova."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dostop do Keynota je bil zavrnjen. V Sistemskih nastavitvah > Zasebnost in varnost > Avtomatizacija dovolite aplikaciji Every Slide upravljati Keynote in poskusite znova."
+            "value" : "Dostop do Keynota je bil zavrnjen. V Sistemskih nastavitvah > Zasebnost in varnost > Avtomatizacija dovolite aplikaciji EverySlide upravljati Keynote in poskusite znova."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Åtkomst till Keynote nekades. Tillåt Every Slide att styra Keynote under Systeminställningar > Integritet och säkerhet > Automation och försök igen."
+            "value" : "Åtkomst till Keynote nekades. Tillåt EverySlide att styra Keynote under Systeminställningar > Integritet och säkerhet > Automation och försök igen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "การเข้าถึง Keynote ถูกปฏิเสธ ใน การตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > การทำงานอัตโนมัติ ให้อนุญาตให้ Every Slide ควบคุม Keynote แล้วลองอีกครั้ง"
+            "value" : "การเข้าถึง Keynote ถูกปฏิเสธ ใน การตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > การทำงานอัตโนมัติ ให้อนุญาตให้ EverySlide ควบคุม Keynote แล้วลองอีกครั้ง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keynote erişimi reddedildi. Sistem Ayarları > Gizlilik ve Güvenlik > Otomasyon bölümünde Every Slide’ın Keynote’u denetlemesine izin verin ve yeniden deneyin."
+            "value" : "Keynote erişimi reddedildi. Sistem Ayarları > Gizlilik ve Güvenlik > Otomasyon bölümünde EverySlide’ın Keynote’u denetlemesine izin verin ve yeniden deneyin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Доступ до Keynote заборонено. У Системних параметрах > Приватність і безпека > Автоматизація дозвольте Every Slide керувати Keynote і спробуйте ще раз."
+            "value" : "Доступ до Keynote заборонено. У Системних параметрах > Приватність і безпека > Автоматизація дозвольте EverySlide керувати Keynote і спробуйте ще раз."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quyền truy cập Keynote đã bị từ chối. Trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Tự động hóa, hãy cho phép Every Slide điều khiển Keynote rồi thử lại."
+            "value" : "Quyền truy cập Keynote đã bị từ chối. Trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Tự động hóa, hãy cho phép EverySlide điều khiển Keynote rồi thử lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "访问 Keynote 被拒绝。请在“系统设置”>“隐私与安全性”>“自动化”中允许 Every Slide 控制 Keynote，然后重试。"
+            "value" : "访问 Keynote 被拒绝。请在“系统设置”>“隐私与安全性”>“自动化”中允许 EverySlide 控制 Keynote，然后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "存取 Keynote 遭拒。請在「系統設定」>「隱私權與安全性」>「自動化」中允許 Every Slide 控制 Keynote，然後再試一次。"
+            "value" : "存取 Keynote 遭拒。請在「系統設定」>「隱私權與安全性」>「自動化」中允許 EverySlide 控制 Keynote，然後再試一次。"
           }
         }
       }

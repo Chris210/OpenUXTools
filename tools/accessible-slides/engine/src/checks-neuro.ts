@@ -203,7 +203,8 @@ function positionsNow(body: Element, changes: { paragraph: Element; parts: Eleme
   return out;
 }
 
-const overlaps = (a: Box, b: Box) =>
+/** Not `overlaps` in geometry.ts: a straight line has no width or height, and the text box may touch one. */
+const covers = (a: Box, b: Box) =>
   Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 
 /**
@@ -268,7 +269,7 @@ export function convertParagraphsToBullets(ctx: Context): void {
       const onSlide = grown.x >= 0 && grown.y >= 0 && grown.x + grown.cx <= slideWidth && grown.y + grown.cy <= slideHeight;
       const obstacles = obstaclesFor(shape, slide);
       const unknown = obstacles.some((o) => o === null);
-      const touches = obstacles.some((o) => o !== null && overlaps(grown, o));
+      const touches = obstacles.some((o) => o !== null && covers(grown, o));
       if (!onSlide || unknown || touches) {
         for (const { paragraph, parts } of changes) {
           parts[0]!.parentNode!.insertBefore(paragraph, parts[0]!);

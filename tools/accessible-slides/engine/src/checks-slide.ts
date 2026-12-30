@@ -3,7 +3,7 @@
 // reading order, images, links, charts, media, busy slides, slide numbers
 // and non-text contrast.
 
-import { NS, SPPR_ORDER, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
+import { NS, SPPR_ORDER, desc, escapeXml, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Element } from './xml.ts';
 import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, paragraphText, runs, shapeInfo, shapeText, shapes, spTree, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
@@ -15,7 +15,7 @@ import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
 import { Context, plural } from './context.ts';
 import type { AltTextDecision } from './context.ts';
-import { drawnBox } from './geometry.ts';
+import { drawnBox, overlaps } from './geometry.ts';
 import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import { addSlideComment, isAddedSlide, isReviewSlide } from './review-notes.ts';
 
@@ -452,10 +452,7 @@ export function checkReadingOrder(ctx: Context): void {
       return { el, index, info, box, band, rank: 0, text: desc(el, NS.a, 't').some((t) => t.textContent?.trim()) };
     });
 
-    const overlaps = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
-      if (!a.box || !b.box) return true;
-      return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
-    };
+    const mayOverlap = (a: (typeof entries)[number], b: (typeof entries)[number]) => !a.box || !b.box || overlaps(a.box, b.box);
 
     // Desired order, ignoring stacking: band, then rows top to bottom, then
     // across each row. Shapes with no known position keep their place.
@@ -480,7 +477,7 @@ export function checkReadingOrder(ctx: Context): void {
     // wrong one is sorted into rows when that is the one possible order;
     // otherwise only shapes above and below each other are put right.
     const read = placed.filter((e) => e.text || !['sp', 'cxnSp'].includes(e.el.localName!)).sort((a, b) => a.index - b.index);
-    const first = (a: (typeof entries)[number], b: (typeof entries)[number]) => (overlaps(a, b) ? null : readFirst(a.box!, b.box!, rowTolerance, rtl));
+    const first = (a: (typeof entries)[number], b: (typeof entries)[number]) => (mayOverlap(a, b) ? null : readFirst(a.box!, b.box!, rowTolerance, rtl));
     const isWrong = (list: typeof entries) => list.some((a, i) => list.slice(i + 1).some((b) => first(a, b) === 'b'));
     const inRows = read.every((e, i) => i === 0 || read[i - 1]!.rank < e.rank);
     const wrong = !inRows && isWrong(read);
@@ -515,7 +512,7 @@ export function checkReadingOrder(ctx: Context): void {
     const holds: number[][] = entries.map(() => []);
     for (let i = 0; i < entries.length; i++) {
       for (let j = i + 1; j < entries.length; j++) {
-        if (overlaps(entries[i]!, entries[j]!)) {
+        if (mayOverlap(entries[i]!, entries[j]!)) {
           waitingFor[j]!++;
           holds[i]!.push(j);
         }
@@ -1012,7 +1009,6 @@ export function checkSlideNumbers(ctx: Context): void {
   }
 }
 
-const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // --- Non-text contrast --------------------------------------------------------------------
 

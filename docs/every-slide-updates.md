@@ -21,7 +21,7 @@ Set `SUPublicEDKey` to the public key from Sparkle's `generate_keys`. Keep the s
 
 ```sh
 # Step 2. Put the current appcast.xml in ./releases first.
-ditto -c -k --sequesterRsrc --keepParent "Every Slide.app" releases/EverySlide-1.0.1-2.zip
+ditto -c -k --sequesterRsrc --keepParent "EverySlide.app" releases/EverySlide-1.0.1-2.zip
 
 # Step 4. Use the same ZIP that you attached to the release.
 /path/to/Sparkle/bin/generate_appcast \

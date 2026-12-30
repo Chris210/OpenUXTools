@@ -9275,6 +9275,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		return text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "").replace(/[ ]*[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]+[ ]*/g, " ");
 	}
 	var DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n";
+	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	function serializeXml(doc) {
 		const text = new import_lib.XMLSerializer().serializeToString(doc);
 		return text.startsWith("<?xml") ? text.replace(/^(<\?xml[^>]*?encoding=)(["'])[^"']*\2/, "$1$2UTF-8$2") : DECLARATION + text;
@@ -10239,12 +10240,6 @@ var AccessibleSlidesEngine = (function(exports) {
 		return id;
 	}
 	// engine/src/report.ts
-	var escape$2 = (text) => text.replace(/[&<>"]/g, (c) => ({
-		"&": "&amp;",
-		"<": "&lt;",
-		">": "&gt;",
-		"\"": "&quot;"
-	})[c]);
 	/**
 	* Slide numbers as they are in the saved copy, which may start with an added
 	* review slide and have slides added where text was moved onto a new slide.
@@ -10253,10 +10248,10 @@ var AccessibleSlidesEngine = (function(exports) {
 		return item.slide === 0 ? "Whole presentation" : `Slide ${at(item.slide)}`;
 	}
 	function list$1(items, empty, at, checks) {
-		if (!items.length) return `<p>${escape$2(empty)}</p>`;
+		if (!items.length) return `<p>${escapeXml(empty)}</p>`;
 		return `<ul>${items.map((i) => {
 			const check = checks.find((c) => c.id === i.checkId);
-			return `<li><strong>${escape$2(where(i, at))}: ${escape$2(check.title)}</strong> (${escape$2(check.reference)}). ${escape$2(i.detail)}</li>`;
+			return `<li><strong>${escapeXml(where(i, at))}: ${escapeXml(check.title)}</strong> (${escapeXml(check.reference)}). ${escapeXml(i.detail)}</li>`;
 		}).join("")}</ul>`;
 	}
 	/** Criteria that apply to slides but that nothing here can detect, from the level that asks for them. */
@@ -10380,7 +10375,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessibility report: ${escape$2(input.outputName)}</title>
+<title>Accessibility report: ${escapeXml(input.outputName)}</title>
 <style>
   :root { color-scheme: light dark; --bg: #faf8f3; --text: #1d1f23; --muted: #4d525a; --rule: #d9d5cc; --note: #f1eee6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --text: #ebe8e1; --muted: #b5b1a8; --rule: #34383f; --note: #1f2227; } }
@@ -10399,7 +10394,7 @@ var AccessibleSlidesEngine = (function(exports) {
 <body lang="en-GB">
 <main>
 <h1>Accessibility report</h1>
-<p class="meta">${escape$2(input.outputName)}, made from ${escape$2(input.fileName)} on ${escape$2(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
+<p class="meta">${escapeXml(input.outputName)}, made from ${escapeXml(input.fileName)} on ${escapeXml(input.date)}. ${input.slideCount === 1 ? "1 slide" : `${input.slideCount} slides`}. Made with EverySlide (Open UX Tools). Everything was processed on this computer.</p>
 ${grew ? `<p>${grew}</p>\n` : ""}${offset ? `<p>${addedSlidesNote(input.addedSlides ?? (offset === 1 ? ["review"] : ["review", "overview"]))} The slide numbers below are the numbers in the copy.</p>` : ""}
 
 ${input.convertedFrom === "pdf" ? `${PDF_NOTE}\n` : ""}<div class="note" role="note">
@@ -10412,7 +10407,7 @@ ${list$1(review, "Nothing is waiting for review.", at, checks)}
 ${seen.length ? `\n<h2>Checked by a person, not changed (${seen.length})</h2>\n${list$1(seen, "", at, checks)}\n` : ""}
 ${outside.length ? `<h2>Outside the profile you chose, not checked by a person (${outside.length})</h2>\n<p>EverySlide found these but did not ask about them, because they are not part of the profile. They can still be accessibility problems.</p>\n${list$1(outside, "", at, checks)}\n` : ""}
 <h2>Only a person can check these</h2>
-<ul>${byPerson.map((t) => `<li>${escape$2(t)}</li>`).join("")}</ul>
+<ul>${byPerson.map((t) => `<li>${escapeXml(t)}</li>`).join("")}</ul>
 
 <h2>Changes applied (${fixed.length})</h2>
 ${list$1(fixed, "No changes were applied.", at, checks)}
@@ -10421,14 +10416,14 @@ ${list$1(fixed, "No changes were applied.", at, checks)}
 ${list$1(excluded, "You kept every change.", at, checks)}
 
 <h2>Checks turned off (${off.length})</h2>
-${off.length ? `<ul>${off.map((c) => `<li>${escape$2(c.title)} (${escape$2(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
+${off.length ? `<ul>${off.map((c) => `<li>${escapeXml(c.title)} (${escapeXml(c.reference)})</li>`).join("")}</ul>` : "<p>Every check was on.</p>"}
 ${offWithIssues.length ? `<p>These issues were found but not changed because their check was off:</p>${list$1(offWithIssues, "", at, checks)}` : ""}
 ${off.some((c) => c.standard === "wcag") ? `<p><strong>WCAG 2.2 ${level} needs every applicable success criterion.</strong> Because a WCAG check was turned off, this copy has not been checked against all of them.</p>` : ""}
 
 <h2>Settings used</h2>
 <ul>
 <li>Accessibility level: WCAG 2.2 ${level}.</li>
-<li>Font: ${escape$2(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
+<li>Font: ${escapeXml(input.settings.font)}. People who do not have this font installed will see a substitute; Arial and Verdana are installed almost everywhere.</li>
 <li>Minimum body text size: ${input.settings.minimumPointSize} pt on a standard slide, and more on larger slides (a default chosen for this tool, not a published threshold).</li>
 <li>Busy slide threshold: ${input.settings.busySlideWords} words or ${input.settings.busySlideObjects} objects (defaults chosen for this tool, not published thresholds).</li>
 <li>Long sentence threshold: ${input.settings.longSentenceWords} words (a default chosen for this tool, not a published threshold).</li>
@@ -10444,7 +10439,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	}
 	/** Turns a Harvard reference written in Markdown (*italic*, [url](url)) into HTML. */
 	function harvardHtml(markdown) {
-		return escape$2(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
+		return escapeXml(markdown).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\">$1</a>");
 	}
 	// engine/src/describe.ts
 	/** The longest suggestion, so it stays a short description (see LONG_ALT_TEXT). */
@@ -10494,8 +10489,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		"November",
 		"December"
 	];
-	/** A number the way the chart shows it: a date, a percentage or an amount of money. */
-	function shown(value, format, from1904 = false) {
+	/** A number the way the chart shows it: a date, a percentage or an amount of money. Labels are not `grouped`: a year is 2019, not 2,019. */
+	function shown(value, format, from1904 = false, grouped = true) {
 		const n = Number(value);
 		if (value === "" || !Number.isFinite(n)) return String(value);
 		const pattern = format.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").split(";")[0];
@@ -10509,7 +10504,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		const percent = pattern.includes("%");
 		const size = Math.abs(percent ? n * 100 : n);
-		const digits = Number(size < 1 ? size.toPrecision(2) : size.toFixed(size < 100 ? 1 : 0)).toLocaleString("en-GB", { maximumFractionDigits: 8 });
+		const digits = Number(size < 1 ? size.toPrecision(2) : size.toFixed(size < 100 ? 1 : 0)).toLocaleString("en-GB", {
+			maximumFractionDigits: 8,
+			useGrouping: grouped
+		});
 		const money = /[£$€¥]/.exec(format.replace(/\[\$-[^\]]*\]/g, ""))?.[0] ?? "";
 		return `${n < 0 ? "minus " : ""}${money}${digits}${percent ? "%" : ""}`;
 	}
@@ -10538,7 +10536,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const dated = formatOf(labels);
 			return {
 				name: textOf(firstDesc(kid(ser, NS.c, "tx"), NS.c, "v")).trim(),
-				...pair(points(numbers), names, (label) => dated ? shown(label, dated, from1904) : label),
+				...pair(points(numbers), names, (label) => dated ? shown(label, dated, from1904, dated.includes(",")) : label),
 				format: formatOf(numbers)
 			};
 		}) : modern.flatMap((ser) => {
@@ -10949,6 +10947,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		return out;
 	}
+	var overlaps = (a, b) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
 	function overlapShare(inner, outer) {
 		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
 		const h = Math.min(inner.y + inner.cy, outer.y + outer.cy) - Math.max(inner.y, outer.y);
@@ -12136,7 +12135,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					rank: at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
 				};
 			});
-			const overlap = (a, b) => !a.box || !b.box || a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
+			const overlap = (a, b) => !a.box || !b.box || overlaps(a.box, b.box);
 			const waiting = all.filter((e) => e.read).sort((a, b) => a.rank - b.rank);
 			const unread = all.filter((e) => !e.read);
 			const inFront = new Map(unread.map((u) => [u, all.filter((e) => e.index > u.index && overlap(u, e)).length]));
@@ -12348,7 +12347,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	var AUTHOR = "EverySlide";
 	/** The author name used before the app was called EverySlide. */
 	var OLD_AUTHOR = "Accessible Slides";
-	var escape$1 = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	var hex = (rgb) => rgb.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 	var relative = (fromDir, target) => {
 		const from = fromDir.split("/");
@@ -12470,7 +12468,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const cSld = path(slide.doc.documentElement, NS.p, "cSld");
 		const cId = (cSld ? desc(cSld, NS.p14, "creationId") : [])[0]?.getAttribute("val") ?? "0";
 		const count = kids(doc.documentElement, P188, "cm").length;
-		const cm = parseXml(`<p188:cm xmlns:p188="${P188}" xmlns:a="${NS.a}" id="${commentId(`${slide.path} ${count} ${text}`)}" authorId="${author}" created="${escape$1(date)}"><pc:sldMkLst xmlns:pc="${PC}"><pc:docMk/><pc:sldMk cId="${escape$1(cId)}" sldId="${escape$1(sldId)}"/></pc:sldMkLst><p188:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}"/><a:t>${escape$1(text)}</a:t></a:r></a:p></p188:txBody></p188:cm>`).documentElement;
+		const cm = parseXml(`<p188:cm xmlns:p188="${P188}" xmlns:a="${NS.a}" id="${commentId(`${slide.path} ${count} ${text}`)}" authorId="${author}" created="${escapeXml(date)}"><pc:sldMkLst xmlns:pc="${PC}"><pc:docMk/><pc:sldMk cId="${escapeXml(cId)}" sldId="${escapeXml(sldId)}"/></pc:sldMkLst><p188:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}"/><a:t>${escapeXml(text)}</a:t></a:r></a:p></p188:txBody></p188:cm>`).documentElement;
 		doc.documentElement.appendChild(doc.importNode(cm, true));
 		pkg.touch(commentsPath);
 	}
@@ -12578,7 +12576,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const height = pkg.slideHeight;
 		const points = (pt) => Math.round(pt * 100 * pkg.scale);
 		const size = points(Math.max(24, settings.minimumPointSize));
-		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr><a:t>${escape$1(text)}</a:t></a:r>`;
+		const run = (text, sz, bold = false) => `<a:r><a:rPr lang="${ENGINE_TEXT_LANGUAGE}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escapeXml(settings.font)}"/></a:rPr><a:t>${escapeXml(text)}</a:t></a:r>`;
 		const para = (text, sz, bold = false) => `<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="${wantedSpacing(lineHeight(settings.font)) * 1e3}"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buNone/></a:pPr>${run(text, sz, bold)}</a:p>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
 		const newNumbers = slides.map((n) => n + (reuse ? 0 : 1) + addedBefore);
@@ -12630,11 +12628,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const points = (pt) => Math.round(pt * 100 * pkg.scale);
 		const size = points(Math.max(24, settings.minimumPointSize));
 		const inch = 914400 * pkg.scale;
-		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escape$1(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escape$1(settings.font)}"/></a:rPr>`;
+		const rPr = (sz, language, bold = false) => `<a:rPr lang="${escapeXml(language)}" sz="${sz}"${bold ? " b=\"1\"" : ""} dirty="0"><a:solidFill><a:srgbClr val="${hex(DARK_TEXT)}"/></a:solidFill><a:latin typeface="${escapeXml(settings.font)}"/></a:rPr>`;
 		const box = (x, y, cx, cy) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(cx)}" cy="${Math.round(cy)}"/></a:xfrm>`;
-		const item = (text) => `<a:p><a:pPr marL="${points(36) * 127}" indent="-${points(36) * 127}" algn="l"><a:lnSpc><a:spcPct val="${wantedSpacing(lineHeight(settings.font)) * 1e3}"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escape$1([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
+		const item = (text) => `<a:p><a:pPr marL="${points(36) * 127}" indent="-${points(36) * 127}" algn="l"><a:lnSpc><a:spcPct val="${wantedSpacing(lineHeight(settings.font)) * 1e3}"/></a:lnSpc><a:spcBef><a:spcPts val="${points(6)}"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr><a:r>${rPr(size, lang)}<a:t>${escapeXml([...text].length > 70 ? `${[...text].slice(0, 70).join("").trimEnd()}…` : text)}</a:t></a:r></a:p>`;
 		const number = numbered ? `<p:sp><p:nvSpPr><p:cNvPr id="4" name="${ADDED_SLIDE_NUMBER}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${box(width - 2.8 * inch, height - .6 * inch, 2.6 * inch, .5 * inch)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" anchor="b"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:r>${rPr(points(18), ENGINE_TEXT_LANGUAGE)}<a:t>Slide 1 of ${numbered.total}</a:t></a:r></a:p></p:txBody></p:sp>` : "";
-		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escape$1("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(points(40), "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
+		return insertSlideAtStart(pkg, `<p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}" showMasterSp="0"><p:cSld name="${escapeXml("In this presentation (EverySlide)")}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex(SOFT_BACKGROUND)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .05, width * .88, height * .16)}</p:spPr><p:txBody><a:bodyPr anchor="b"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL="0" indent="0" algn="l"><a:buNone/></a:pPr><a:r>${rPr(points(40), "en-GB", true)}<a:t>In this presentation</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content 2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${box(width * .06, height * .24, width * .88, height * .66)}</p:spPr><p:txBody><a:bodyPr anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>` + entries.map(item).join("") + `</p:txBody></p:sp>${number}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`, layoutPath) ? 1 : 0;
 	}
 	// engine/src/animations.ts
 	/**
@@ -13393,18 +13391,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function ownXfrm(shape) {
 		return kid(kid(shape.el, NS.p, "spPr"), NS.a, "xfrm");
 	}
-	function boxFromXfrm(xfrm) {
-		const off = xfrm ? kid(xfrm, NS.a, "off") : null;
-		const ext = xfrm ? kid(xfrm, NS.a, "ext") : null;
-		if (!off || !ext) return null;
-		return {
-			x: Number(off.getAttribute("x") ?? 0),
-			y: Number(off.getAttribute("y") ?? 0),
-			cx: Number(ext.getAttribute("cx") ?? 0),
-			cy: Number(ext.getAttribute("cy") ?? 0)
-		};
-	}
-	var overlap = (a, b) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
 	/**
 	* Titles moved away from where the slide's layout puts them. The title goes
 	* back to the layout's position (its own position is removed, so it inherits
@@ -13417,7 +13403,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title" && s.placeholder);
 			if (!title?.placeholder) continue;
 			const xfrm = ownXfrm(title);
-			const own = boxFromXfrm(xfrm);
+			const own = boxOf(xfrm);
 			if (!own || own.y < 0) continue;
 			if (!shapeText(title.el).trim()) continue;
 			const reference = shapeBox({
@@ -13427,7 +13413,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			if (!reference) continue;
 			if (!(Math.abs(own.x - reference.x) > .05 * w || Math.abs(own.y - reference.y) > .05 * h)) continue;
 			const others = shapes(slide.doc, { intoGroups: false }).filter((s) => s.el !== title.el && s.role !== "footer" && s.cNvPr?.getAttribute("hidden") !== "1").map((s) => shapeBox(s, slide)).filter((b) => !!b);
-			const safe = reference.cx >= own.cx * .9 && reference.cy >= own.cy * .9 && !others.some((b) => overlap(b, reference));
+			const safe = reference.cx >= own.cx * .9 && reference.cy >= own.cy * .9 && !others.some((b) => overlaps(b, reference));
 			ctx.mark(`consistent-layout:${slide.number}`, slide, [title.el]);
 			if (ctx.report("consistent-layout", slide.number, {
 				count: 1,
@@ -14790,10 +14776,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const lines = plainText(source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n")).split("\n");
 		for (let i = 0; i < lines.length; i++) {
 			if (!lines[i].trim()) continue;
-			const from = i;
+			let from = i;
 			while (i < lines.length && lines[i].trim()) i++;
+			if (/^WEBVTT\b/.test(lines[from])) while (from < i && !lines[from].includes("-->")) from++;
 			const block = lines.slice(from, i);
-			if (/^(WEBVTT|NOTE|STYLE|REGION)\b/.test(block[0])) continue;
+			if (!block.length || /^(NOTE|STYLE|REGION)\b/.test(block[0])) continue;
 			const at = block[0].includes("-->") ? 0 : 1;
 			const [start, end] = (block[at] ?? "").split("-->").map((time) => seconds(time.trim().split(/\s/)[0]));
 			const text = block.slice(at + 1).map((line) => line.trim()).join("\n");
@@ -14814,7 +14801,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const ms = Math.round(time * 1e3);
 		return `${two(ms / 36e5)}:${two(ms / 6e4 % 60)}:${two(ms / 1e3 % 60)}.${String(ms % 1e3).padStart(3, "0")}`;
 	};
-	var writeCaptions = (cues) => `WEBVTT\n\n${cues.map(({ start, end, text }) => `${clock(start)} --> ${clock(end)}\n${text.replace(/-->/g, "→").replace(/\n\s*\n/g, "\n")}\n`).join("\n")}`;
+	/** A "<" that starts no tag or time. Players read one as a tag and hide the words after it. */
+	var LONE_LESS_THAN = /<(?!\/?(?:[bciuv]|rt|ruby|lang|font)\b[^<>]*>|[\d:.]+>)/gi;
+	var writeCaptions = (cues) => `WEBVTT\n\n${cues.map(({ start, end, text }) => `${clock(start)} --> ${clock(end)}\n${text.replace(/-->/g, "→").replace(LONE_LESS_THAN, "&lt;").replace(/\n\s*\n/g, "\n")}\n`).join("\n")}`;
 	var mediaOf = (video) => desc(video, NS.p14, "media").find((m) => m.getAttributeNS(NS.r, "embed")) ?? null;
 	/** The video file in the deck, or null for one that is linked or online. */
 	function videoPath(slide, video) {
@@ -15373,10 +15362,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					text: desc(el, NS.a, "t").some((t) => t.textContent?.trim())
 				};
 			});
-			const overlaps = (a, b) => {
-				if (!a.box || !b.box) return true;
-				return a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy;
-			};
+			const mayOverlap = (a, b) => !a.box || !b.box || overlaps(a.box, b.box);
 			const placed = entries.filter((e) => e.band === 1 && e.box).sort((a, b) => a.box.y - b.box.y);
 			const rows = [];
 			for (const e of placed) {
@@ -15391,7 +15377,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				for (const e of row) e.rank = ++rank;
 			}
 			const read = placed.filter((e) => e.text || !["sp", "cxnSp"].includes(e.el.localName)).sort((a, b) => a.index - b.index);
-			const first = (a, b) => overlaps(a, b) ? null : readFirst(a.box, b.box, rowTolerance, rtl);
+			const first = (a, b) => mayOverlap(a, b) ? null : readFirst(a.box, b.box, rowTolerance, rtl);
 			const isWrong = (list) => list.some((a, i) => list.slice(i + 1).some((b) => first(a, b) === "b"));
 			const inRows = read.every((e, i) => i === 0 || read[i - 1].rank < e.rank);
 			const wrong = !inRows && isWrong(read);
@@ -15416,7 +15402,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			else if (!e.box) e.rank = e.index;
 			const waitingFor = entries.map(() => 0);
 			const holds = entries.map(() => []);
-			for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) if (overlaps(entries[i], entries[j])) {
+			for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) if (mayOverlap(entries[i], entries[j])) {
 				waitingFor[j]++;
 				holds[i].push(j);
 			}
@@ -15880,7 +15866,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			ctx.pkg.touch(slide.path);
 		}
 	}
-	var escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 	function checkNonTextContrast(ctx) {
 		for (const slide of ctx.slides()) {
 			const weak = [];
@@ -16168,7 +16153,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		});
 		return out;
 	}
-	var overlaps$1 = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
+	/** Not `overlaps` in geometry.ts: a straight line has no width or height, and the text box may touch one. */
+	var covers = (a, b) => Math.min(a.x + a.cx, b.x + b.cx) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.cy, b.y + b.cy) - Math.max(a.y, b.y) > 0;
 	/**
 	* Everything the text box must not touch: every other object on the slide
 	* (text boxes, pictures, shapes, tables, groups, lines), except empty
@@ -16238,7 +16224,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				const onSlide = grown.x >= 0 && grown.y >= 0 && grown.x + grown.cx <= slideWidth && grown.y + grown.cy <= slideHeight;
 				const obstacles = obstaclesFor(shape, slide);
 				const unknown = obstacles.some((o) => o === null);
-				const touches = obstacles.some((o) => o !== null && overlaps$1(grown, o));
+				const touches = obstacles.some((o) => o !== null && covers(grown, o));
 				if (!onSlide || unknown || touches) {
 					for (const { paragraph, parts } of changes) {
 						parts[0].parentNode.insertBefore(paragraph, parts[0]);
@@ -16395,7 +16381,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		x: b.x + b.cx / 2,
 		y: b.y + b.cy / 2
 	});
-	var overlaps = (a, b) => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
 	/** AA allows a small target when a 24 pixel circle around its middle touches no other target, or the circle of another small one. */
 	function wellSpaced(target, others, least) {
 		const c = centre(target);

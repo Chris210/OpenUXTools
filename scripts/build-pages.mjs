@@ -16,7 +16,7 @@ cpSync('site/dist', 'dist', { recursive: true });
 
 for (const entry of readdirSync('tools', { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
-  // Desktop-only tools (such as the Every Slide Mac app) set
+  // Desktop-only tools (such as the EverySlide Mac app) set
   // "openuxtools": { "web": false } in package.json and have no web version.
   const manifest = `tools/${entry.name}/package.json`;
   if (existsSync(manifest)) {

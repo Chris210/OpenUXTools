@@ -3,7 +3,7 @@
 // on the slide itself, and a "Slides to review" slide at the start of the deck
 // that lists every slide with such a comment.
 
-import { NS, desc, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
+import { NS, desc, escapeXml as escape, insertOrdered, kid, kids, make, parseXml, path, remove } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import type { Package, Slide } from './pptx.ts';
 import { lineHeight, wantedSpacing } from './geometry.ts';
@@ -18,7 +18,6 @@ const AUTHOR = 'EverySlide';
 /** The author name used before the app was called EverySlide. */
 const OLD_AUTHOR = 'Accessible Slides';
 
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hex = (rgb: RGB) => rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
 export const relative = (fromDir: string, target: string) => {
   const from = fromDir.split('/');

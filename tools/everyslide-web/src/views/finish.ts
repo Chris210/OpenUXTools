@@ -2,7 +2,7 @@
 // Step 4: make the copy, download it, and say what is left to check.
 
 import { announce } from '@openuxtools/common';
-import { app, go, onMac, preview, startAgain } from '../app.ts';
+import { app, choicesOf, go, onMac, preview, startAgain } from '../app.ts';
 import type { View } from '../app.ts';
 import { button, h, icon, notice, outsideLink, saveFile, working } from '../dom.ts';
 import { ask, EngineError, stop } from '../engine.ts';
@@ -89,9 +89,11 @@ export function downloadView(): View {
     try {
       const noAltText = withoutAltText(deck);
       const names = { fileName: deck.name, outputName: outputName(deck.name), date: new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date()) };
+      const chosen = JSON.stringify(choicesOf(deck));
       const answer = await ask(deck, 'fix', [runOptions(deck), names], ({ slide, total }) => { note.textContent = `Slide ${slide} of ${total}`; });
       app.copy = { ...answer, name: names.outputName, noAltText, reports: (['html', 'csv'] as const).filter((type) => app.reports[type]) };
-      app.unsaved = false;
+      // A change made while this ran, such as Undo, is not in the copy.
+      app.unsaved = JSON.stringify(choicesOf(deck)) !== chosen;
       saveDeck();
       if (make.isConnected) go('done');
       await saveReports();

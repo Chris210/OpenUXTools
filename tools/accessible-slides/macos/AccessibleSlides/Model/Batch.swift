@@ -75,6 +75,7 @@ final class Batch {
     private(set) var current = 0
     private(set) var isStopping = false
 
+    @ObservationIgnored private let profileNames: [String]
     @ObservationIgnored private let canOpen: (DeckOpening.Route) -> Bool
     @ObservationIgnored private let read: @MainActor (URL, CopyProfile) async throws -> MakeCopy
     @ObservationIgnored private var looking: Task<Void, Never>?
@@ -82,8 +83,9 @@ final class Batch {
 
     /// `canOpen` is false when the app a kind of file needs is not on this Mac.
     /// `read` reads a presentation once for all its copies.
-    init(profile: ProfileChoice, canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
+    init(profile: ProfileChoice, profileNames: [String] = [], canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
         profiles = [profile]
+        self.profileNames = profileNames
         self.canOpen = canOpen
         self.read = read
     }
@@ -98,9 +100,9 @@ final class Batch {
         chosen = urls
         problem = nil
         isLooking = true
-        let subfolders = includesSubfolders
+        let (subfolders, names) = (includesSubfolders, profileNames)
         let task = Task {
-            let scan = Task.detached(priority: .userInitiated) { FolderScan.scan(urls, subfolders: subfolders) }
+            let scan = Task.detached(priority: .userInitiated) { FolderScan.scan(urls, subfolders: subfolders, profiles: names) }
             let result = await withTaskCancellationHandler { await scan.value } onCancel: { scan.cancel() }
             guard !Task.isCancelled else { return }
             found = result
@@ -191,8 +193,12 @@ final class Batch {
                 current = item + 1
                 await makeCopies(of: item, waiting)
             }
-            // Only if it is empty.
-            if savedCount == 0, let folder { rmdir(folder.path) }
+            // rmdir removes only empty folders. Those inside go first.
+            if savedCount == 0, let folder {
+                let inside = FileManager.default.enumerator(atPath: folder.path)?.allObjects as? [String] ?? []
+                for path in inside.reversed() { rmdir(folder.appendingPathComponent(path).path) }
+                rmdir(folder.path)
+            }
             stage = .finished
         }
     }

@@ -88,6 +88,8 @@ export function plainText(text: string): string {
 
 const DECLARATION = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';
 
+export const escapeXml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 export function serializeXml(doc: Document): string {
   const text = new XMLSerializer().serializeToString(doc);
   // Parts are always saved as UTF-8, whatever the original said.

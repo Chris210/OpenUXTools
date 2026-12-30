@@ -6,7 +6,7 @@
 import type { Context } from './context.ts';
 import { equations } from './describe.ts';
 import { isDecorative } from './edit.ts';
-import { drawnBox } from './geometry.ts';
+import { drawnBox, overlaps } from './geometry.ts';
 import { paragraphText, shapeInfo, spTree } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { NS, desc, kid, kids, path } from './xml.ts';
@@ -146,8 +146,7 @@ export function applyChosenOrder(ctx: Context): void {
       };
     });
     type Entry = (typeof all)[number];
-    const overlap = (a: Entry, b: Entry) => !a.box || !b.box
-      || (a.box.x < b.box.x + b.box.cx && b.box.x < a.box.x + a.box.cx && a.box.y < b.box.y + b.box.cy && b.box.y < a.box.y + a.box.cy);
+    const overlap = (a: Entry, b: Entry) => !a.box || !b.box || overlaps(a.box, b.box);
     // Built from the end: each unread object goes as far forward as it can
     // while staying behind what it was behind, so outlines drawn over a
     // picture stay over it too.

@@ -28,6 +28,9 @@ check(!names(FolderScan.scan([course], subfolders: false).files).contains("Intro
 
 let copy = course.appendingPathComponent("Old-accessible.pptx")
 check(names(FolderScan.scan([copy, copy], subfolders: true).files) == ["Old-accessible.pptx"], "a copy the person chose is used, once")
+try make("Moved/Talk-accessible-dyslexia-university 2.pptx")
+let moved = FolderScan.scan([course.appendingPathComponent("Moved")], subfolders: true, profiles: ["Dyslexia · University"])
+check(moved.files.isEmpty && moved.leftOut.count == 1, "a copy for one of several profiles is left out after it is moved")
 check(FolderScan.scan([course.appendingPathComponent("Notes.docx")], subfolders: true).leftOut.count == 1, "a file that is not a presentation is listed when it was chosen")
 let two = FolderScan.scan([course.appendingPathComponent("Seminars"), course.appendingPathComponent("EverySlide copies")], subfolders: true)
 check(two.files.map(\.folder) == ["EverySlide copies/Dyslexia", "Seminars/Week 1"], "two folders are kept apart, and a folder of copies can be chosen")

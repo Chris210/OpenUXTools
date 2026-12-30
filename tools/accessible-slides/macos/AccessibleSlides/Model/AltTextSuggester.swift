@@ -96,13 +96,6 @@ enum AltTextSuggester {
         return false
     }
 
-    /// "a, b and c". The suggestion is written in English, so the list is too,
-    /// whatever language the Mac uses (ListFormatter would follow the Mac).
-    private static func englishList(_ items: [String]) -> String {
-        guard items.count > 1 else { return items.first ?? "" }
-        return items.dropLast().joined(separator: ", ") + " and " + items.last!
-    }
-
     /// Decodes the picture with Image I/O first, which reads more formats
     /// than NSImage alone (TIFF, HEIC, WebP and others), then with NSImage.
     private static func cgImage(from data: Data) -> CGImage? {
@@ -221,10 +214,7 @@ enum AltTextSuggester {
         var parts: [String] = []
         if let top { parts.append("Chart titled “\(top.text)”") } else { parts.append("Chart") }
         if bottom.count >= 2 {
-            // The draft is in English, so the list is too ("a, b and c"),
-            // whatever language the Mac uses.
-            let names = bottom.prefix(8).map(\.text)
-            parts.append("showing " + names.dropLast().joined(separator: ", ") + " and " + names.last!)
+            parts.append("showing " + DocumentReading.englishList(bottom.prefix(8).map(\.text)))
         }
         if axis.count >= 3, let low = axis.min(), let high = axis.max(), low < high {
             let format: (Double) -> String = { Int(exactly: $0).map(String.init) ?? String($0) }
@@ -275,9 +265,9 @@ enum AltTextSuggester {
         // are worth keeping even when the picture itself is not recognised.
         switch (labels.isEmpty, wordCount == 0) {
         case (false, true):
-            return "Image that may show " + englishList(labels) + "."
+            return "Image that may show " + DocumentReading.englishList(labels) + "."
         case (false, false):
-            return "Image that may show " + englishList(labels) + ", with the text “\(quoted)”."
+            return "Image that may show " + DocumentReading.englishList(labels) + ", with the text “\(quoted)”."
         case (true, false):
             return "Image with the text: “\(quoted)”"
         case (true, true):

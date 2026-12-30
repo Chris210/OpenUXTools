@@ -293,7 +293,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Every Slide";
+				INFOPLIST_KEY_CFBundleDisplayName = EverySlide;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "EverySlide asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
@@ -339,7 +339,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Every Slide";
+				INFOPLIST_KEY_CFBundleDisplayName = EverySlide;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "EverySlide asks Keynote to convert Keynote files to PowerPoint and back. Your files stay on this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Open UX Tools. Free software under the GNU GPL 3.0.";
