@@ -49,9 +49,9 @@ jobs:
             tail -n +2 "$report" | jq -r '(.exception, .termination, .asi, .lastExceptionBacktrace // empty | tojson), (.usedImages as $i | .threads[] | select(.triggered) | .frames[:60][] | "\($i[.imageIndex].name) \(.symbol // .imageOffset) \(.sourceFile // ""):\(.sourceLine // "")")'
           done
           # No report: macOS or another program closed it.
-          log show --last 10m --style compact --info \
-            --predicate 'eventMessage CONTAINS[c] "accessibleslides" OR process == "EverySlide"' \
-            | grep -iE 'terminat|exit|kill|quit|signal|jetsam|SIG' | cut -c1-400 | tail -150 || true
+          log show --last 10m --style compact --info --debug \
+            --predicate '(process IN {"testmanagerd", "runningboardd", "launchservicesd", "loginwindow", "EverySlideUITests-Runner"} OR process == "EverySlide" AND subsystem != "com.apple.dt.xctest") AND (eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "timed out" OR eventMessage CONTAINS[c] "timeout" OR eventMessage CONTAINS[c] "SIGKILL" OR eventMessage CONTAINS[c] "SIGTERM" OR eventMessage CONTAINS[c] "exited")' \
+            | grep -iE 'everyslide|accessibleslides|testmanagerd' | grep -v 'MenuItem' | cut -c1-330 | head -400 || true
       - name: Keep the results of failed on-screen tests
         if: failure()
         uses: actions/upload-artifact@v7
