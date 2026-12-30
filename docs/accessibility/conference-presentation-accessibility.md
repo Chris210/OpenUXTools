@@ -1,26 +1,31 @@
 # How to make conference presentations accessible
 
-Prepare readable conference slides, accessible companion resources, and live delivery that includes audience members with different access needs.
+What to ask the organiser, how to design for the back row, what to say aloud, and what to share afterwards.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-An accessible conference presentation includes the projected deck, what the speaker says, any media and the material attendees receive afterwards. Plan for unfamiliar rooms, remote attendees and people who use assistive technology.
+At a conference you do not control the room, the screen or the seating, and you may not meet the people who read your slides later. So the accessible version of a talk has several parts: the slides, what you say, and what people can take away.
 
 ## Before the event
-- Ask the organiser about screen size, captioning, assistive listening arrangements, submission requirements and access to alternate formats.
-- Design for the furthest viewer. Use strong contrast, clear titles and large labels; provide detailed figures and references in an accessible companion resource.
-- Starting a new deck? The free [Conference template](https://everyslide.co.uk/resources/#conference) has large text and strong contrast.
-- Give images and graphs useful descriptions; supply equivalent numerical information where relevant.
-- Put what you will say about each figure in the speaker notes, so people who read the slides later can follow the argument.
-- Check your deck, send accessible materials in advance if permitted, and include a descriptive file name. Test any PDF rather than assuming it inherits slide accessibility.
+
+- Ask the organiser about screen size, captions, hearing loops, file formats and alternative formats.
+- Design for the back row. Use strong contrast and large labels, and move detailed figures and references into a handout.
+- For a new deck, the free [Conference template](https://everyslide.co.uk/resources/#conference) has large text and strong contrast.
+- Describe your images and graphs, and give the numbers where they matter.
+- Write what you will say about each figure in the speaker notes. Anyone who reads the slides afterwards can then follow the argument.
+- Send the slides in advance if you are allowed to. If you send a PDF, check the PDF itself.
 
 ## During the talk
-Use the microphone; speak important visual information rather than saying “as you can see here.” Explain colours and positions using meaningful labels. Allow time for the audience to examine dense material. Introduce slide or section changes and pause for captions when appropriate.
 
-## In the follow-up
-Share the reviewed source or approved accessible equivalent, transcript or recording captions where available, and a way for attendees to request alternative formats. Avoid releasing unpublished research without author or organiser permission.
+Use the microphone, even in a small room. Say what each figure shows: “as you can see here” excludes anyone who cannot. Name things by their labels as well as their colour or position. Give people time to look at a dense slide before you explain it, and pause so that the captions can catch up.
 
-EverySlide, on a Mac or in the [web version](https://everyslide.co.uk/check/), can apply supported fixes to an existing PowerPoint deck, produce a separate reviewed copy and provide an optional report. Review scientific results, image descriptions and layout yourself before submission. Keep the original and check that the event’s display software preserves fonts and layout.
+## Afterwards
+
+Share the checked slides, and any transcript or captioned recording. Tell people how to ask for another format. If the work is unpublished, get the agreement of your co-authors and the organiser first.
+
+## Check the deck
+
+EverySlide can apply its supported fixes to a PowerPoint deck and save a separate copy, on a Mac or in the [web version](https://everyslide.co.uk/check/). Check your results, picture descriptions and layout before you submit. Then open the file on the conference computer if you can, because missing fonts will change your layout.
 
 ## Sources and further reading
 

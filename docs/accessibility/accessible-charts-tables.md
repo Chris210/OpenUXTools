@@ -1,24 +1,30 @@
 # How to make PowerPoint charts and tables accessible
 
-Design data visuals with clear labels, meaningful descriptions, accessible data and logical table headers.
+Label charts directly, say what they show, share the numbers, and give every table a real header row.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-An accessible data slide communicates the same essential information through more than one channel. A chart must not depend on colour or vision alone, and a table needs a structure that assists navigation.
+A chart usually exists to make one comparison. Someone who cannot see it needs that comparison in words, and anyone who needs exact values needs the numbers. If you supply both, the chart no longer has to do all the work.
 
-## Build an accessible chart
-- Use a descriptive title that identifies the measure, population and comparison.
-- Label the axes, units and series directly when practical. Differentiate categories with text or line style as well as colour.
-- Supply a concise description of the main relationship and provide the accessible data behind it when the reader needs exact values.
-- Avoid charts made entirely of screenshots with tiny labels. If a static image is essential, include its equivalent text and data.
+## Charts
 
-## A sample chart alternative
-A fictional chart compares completion rates: Group A 80%, Group B 65%, Group C 40%. The text alternative might say "Group A has the highest completion rate (80%), followed by Group B (65%) and Group C (40%)." A real chart should also identify the denominator, date and context where relevant.
+- Put the measure, the population and the comparison in the title.
+- Label the axes, the units and each series. Labels beside the lines are easier to follow than a colour key.
+- Separate categories by text or line style as well as colour.
+- Describe the main finding in a sentence or two, and share the data behind it.
+- Avoid pasting a chart in as a screenshot with tiny labels. If you have no other version, add its text and data as well.
 
-## Build a usable table
-Use a real PowerPoint table, label its header row and avoid complicated merged cells or blank headers. Include units in column labels and keep comparable data aligned. If the table is too large, provide a companion spreadsheet or accessible document instead of squeezing it into a slide. Check navigation and reading order with a screen reader.
+Suppose a chart compares completion rates for three groups (these figures are invented). The text alternative could be: “Group A has the highest completion rate (80%), followed by Group B (65%) and Group C (40%).” For a real chart, say how many people were in each group and when the data was collected.
 
-EverySlide can flag charts with missing labels and turn on the header row when every cell in a table’s first row has text. It lists tables with a gap in the first row, and may miss merged cells. PowerPoint’s own checker finds merged cells, so run both. This does not establish that the labels or headers make sense. The author must inspect every chart and table that conveys important evidence.
+## Tables
+
+Insert a real PowerPoint table and mark its header row. Put units in the column headings. Avoid merged cells and blank headers, because a screen reader relies on the grid to say which heading a cell belongs to.
+
+If the table only fits at 10 pt, it does not belong on the slide. Show the few rows you will talk about, and share the rest as a spreadsheet or document.
+
+## What software can check
+
+EverySlide flags charts with missing labels. It turns on the header row when every cell in a table’s first row has text, and lists tables with a gap in that row. It may miss merged cells, which PowerPoint’s own checker does find, so run both. Neither can tell whether your labels are the right ones. Read each table with a screen reader before you share the deck.
 
 ## Sources and further reading
 

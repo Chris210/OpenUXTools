@@ -1,29 +1,31 @@
 # Best accessible fonts for PowerPoint presentations
 
-Choose legible presentation fonts, spacing and hierarchy, and avoid font substitution on other devices.
+How Arial, Verdana and Atkinson Hyperlegible Next compare, and how to test a font on your own slides.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-A good presentation font is easy to distinguish, available to viewers and legible at the expected distance. Arial, Verdana and Atkinson Hyperlegible Next are sensible candidates to test. No single typeface is proven best for every audience, and WCAG does not mandate a particular font.
+Use Arial or Verdana if other people will open your deck. Use Atkinson Hyperlegible Next if you control the computer it is shown on, or can install the font there. No typeface has been shown to be best for everyone, and WCAG does not name one.
 
-## Compare practical choices
-| Typeface | Why consider it | Trade-off |
+## Fonts compared
+
+| Typeface | In its favour | Against it |
 | --- | --- | --- |
-| Arial | Familiar sans-serif with wide availability | Some characters can be visually similar |
-| Verdana | Broad letters and relatively generous spacing | Uses more line width |
-| Atkinson Hyperlegible Next | Designed with distinguishable characters in mind | May not be installed on the recipient’s device |
-| OpenDyslexic | Weighted letters that some people prefer | Research does not show a reliable benefit; it is very wide and may not be installed on the recipient’s device |
+| Arial | Familiar, and on most computers | Some characters look alike |
+| Verdana | Wide letters with generous spacing | Takes more room on each line |
+| Atkinson Hyperlegible Next | Designed so that similar characters are easy to tell apart | May not be installed on the other person’s device |
+| OpenDyslexic | Weighted letters that some people prefer | Research does not show a reliable benefit. It is very wide, and may not be installed on the other person’s device |
 
-The British Dyslexia Association recommends clear sans-serif choices, avoiding dense blocks and giving text generous spacing. Treat these as useful starting points, alongside user preferences.
+The British Dyslexia Association also recommends clear sans-serif fonts, with plenty of space and no dense blocks of text.
 
-## Test your typography on an actual slide
-Create a sample with numbers (0, 1, 8), mixed-case letters, technical terms and a long line. Compare title, body and chart labels at the size they will be viewed. Use bold sparingly for emphasis and underline links where they need identification. Avoid long uppercase passages. Align ordinary body text to the left for English and give lists consistent spacing.
+## Test it on a real slide
 
-If font substitution changes the appearance, adjust the layout rather than letting labels clip. Test an exported PDF independently if you distribute one.
+Type the characters that cause trouble (0, 1, 8), some technical terms from your subject and one long line. Look at the title, the body text and the smallest chart label at the size your audience will see. Left-align the body text, keep bold for emphasis and avoid long passages in capitals.
 
-EverySlide offers configurable font and size adjustments. Its documentation notes that supported fonts already in use may be preserved, and fonts are not embedded automatically. The export should be checked on the device and format your audience will use.
+## When the font is missing
 
-On a Mac, Tools › Install Accessible Fonts in EverySlide installs Atkinson Hyperlegible Next and OpenDyslexic for PowerPoint, Keynote and other apps. They come with EverySlide, so nothing is downloaded. Anyone who opens your deck without the font still sees a substitute. If you will share the deck widely, Arial or Verdana is the safer choice.
+PowerPoint swaps a missing font for another one, and your line breaks move. Labels that fitted may then be cut off, so leave some slack in the layout. EverySlide can change the font and size across a deck, but it does not embed fonts in the file, and it may keep a supported font you already use. Open the exported copy on the device you will present from. If you share a PDF, check that too.
+
+On a Mac, Tools › Install Accessible Fonts in EverySlide installs Atkinson Hyperlegible Next and OpenDyslexic for PowerPoint, Keynote and other apps. They come with EverySlide, so nothing is downloaded. Anyone who opens your deck without the font will still see a substitute.
 
 ## Sources and further reading
 

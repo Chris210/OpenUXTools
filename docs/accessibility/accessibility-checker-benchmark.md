@@ -1,33 +1,36 @@
 # A reproducible presentation accessibility checker benchmark
 
-Use a common test deck and transparent scoring method to evaluate PowerPoint accessibility tools without invented results.
+Run every checker on the same deck, score them the same way, and publish enough detail for someone else to repeat the test.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-An accessibility checker benchmark should test detection quality, repair quality and review effort on the same input files. Open UX Tools makes a PowerPoint fixture available in the EverySlide engine tests. It contains deliberate problems for development testing; it is not a representative dataset or evidence of independent comparative performance.
+A feature list tells you what a checker looks for. It does not tell you how often the checker is right. To find that out, run each tool on a deck whose faults you already know, then count what it finds, what it misses and how much work it leaves you.
 
-## Start with a reproducible fixture
-Download the existing [problem-deck.pptx](https://github.com/Chris210/OpenUXTools/raw/refs/heads/main/tools/accessible-slides/engine/test/fixtures/problem-deck.pptx) from the open-source repository, or build a separate synthetic deck with known issues. Never use confidential material for a public benchmark. Inspect the input and create a ground-truth list of each problem and its location.
+We publish a deck you can start with. It was made to test EverySlide during development, so it may favour EverySlide, and it is not a representative sample of real slides. We have published no comparative results. For a benchmark that other people should trust, use independent decks and independent reviewers.
 
-## Protocol
-1. Record test deck revision, file format, operating system, app version, tool configuration and test date.
-2. For EverySlide, also record the preset, the mode and the WCAG level. The same 63-slide lecture gave 631 changes in Automatic and 633 in Review Each Change, because Automatic leaves out the least certain picture descriptions.
-3. Run each tool on equivalent untouched copies. Separate detection, suggestions and edits.
-4. Record true detections, missed known issues and findings that are not actually problems. Have a second reviewer resolve ambiguity if possible.
-5. Inspect output against the ground truth: did the repair preserve meaning, formatting, file structure and usable navigation?
-6. Record time spent reviewing and resolving issues. Include manual checks with assistive technologies on the actual output.
-7. Publish the inputs, expected findings, tool settings, per-issue results and unresolved differences so others can repeat the test.
+## Get a deck with known faults
 
-## Suggested result fields
-| Field | Example description |
+Download [problem-deck.pptx](https://github.com/Chris210/OpenUXTools/raw/refs/heads/main/tools/accessible-slides/engine/test/fixtures/problem-deck.pptx), or build your own from made-up content. Never use confidential slides in a public benchmark. Before you run anything, go through the deck by hand and list each fault with its slide number. That list is your ground truth, and every score depends on it.
+
+## Run the test
+
+1. Write down the deck version, file format, operating system, tool version, settings and date.
+2. For EverySlide, add the preset, the mode and the WCAG level. They change the result: one 63-slide lecture gave 631 changes in Automatic and 633 in Review Each Change, because Automatic leaves out the least certain picture descriptions.
+3. Give each tool a fresh copy of the deck. Score detection, suggestions and edits separately.
+4. Count the true findings, the known faults it missed and the false alarms. Where a finding is arguable, ask a second reviewer to decide.
+5. Open the repaired file. A repair that breaks the layout or changes the meaning is a failure, whatever the report says.
+6. Time the review, including the checks you do with a screen reader.
+7. Publish the deck, the fault list, the settings and the result for each fault.
+
+## What to record for each fault
+
+| Field | What to write |
 | --- | --- |
-| Known issue ID | Slide number, object and criterion |
-| Detection | Found, missed, ambiguous or not supported |
-| Repair | Correct, partial, wrong, no automatic fix |
-| Fidelity | Change to content, visual layout or navigation |
-| Review | Remaining human work and time |
-
-No comparative benchmark results are claimed here. The fixture is created by the project and may favour its test coverage; use independent decks and reviewers in a credible evaluation.
+| Fault | Slide number, object and WCAG criterion |
+| Detection | Found, missed, unclear or not supported |
+| Repair | Correct, partial, wrong or none offered |
+| Side effects | Any change to content, layout or navigation |
+| Work left | What a person still had to do, and how long it took |
 
 ## Sources and further reading
 

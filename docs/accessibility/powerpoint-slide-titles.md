@@ -1,28 +1,32 @@
 # How to add accessible slide titles in PowerPoint
 
-Give slides unique meaningful titles that help users navigate and understand the presentation.
+Why every slide needs its own title in a real placeholder, and how to write titles that help people find their way.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-A meaningful slide title helps locate information, understand context and navigate a deck. Use a real title placeholder where possible, not simply a large text box styled like a title.
+Screen reader users can jump between slides by title, much as you might skim the thumbnails. Five slides called “Results” give them five identical signposts. A large text box that only looks like a title gives them none, because PowerPoint does not know it is one.
 
-## Create useful titles
-1. Start from a layout with a title placeholder. In PowerPoint, use the Layout options and accessibility suggestions to resolve missing titles.
-2. Write a title that identifies the topic or message. “Results: change in response time” is more useful than “Results” on five consecutive slides.
-3. For sections that span slides, distinguish titles with meaningful details rather than counting alone, such as “Sampling method: participants” and “Sampling method: exclusions.”
-4. Review visual placement, the outline and screen-reader navigation.
-5. Keep the title in the actual slide structure, even when a special title treatment is required. Confirm that the title is exposed to assistive technology in your version.
+## Write and place the title
 
-## Example title review
-| Less useful | More useful |
+1. Start from a layout with a title placeholder. For a slide that has none, use the Layout menu or PowerPoint’s accessibility suggestions.
+2. Name the topic or the message. “Results: change in response time” does more than “Results”.
+3. When a topic runs over several slides, say what is different about each one, such as “Sampling method: participants” and “Sampling method: exclusions”. Numbering them is not enough.
+4. If your design hides or restyles the title, keep it in the slide’s structure. Check that a screen reader still finds it.
+5. Read the titles in Outline view. They should tell the story of the talk by themselves.
+
+## Better titles
+
+| Before | After |
 | --- | --- |
 | Next steps | Next steps: user testing and review |
 | Figure 2 | Figure 2: task completion by method |
 | Overview (repeated) | Overview: course outcomes |
 
-Don't invent an interpretation if the slide contains ambiguous or preliminary results. Ask the subject author.
+If you are tidying someone else’s deck and the results are unclear, ask the author. Do not write a conclusion for them.
 
-EverySlide can add missing titles, make duplicates unique, and replace titles left over from a template, such as “Click to add title”. Its generated titles are marked for author review, and EverySlide for Mac shows each one beside its slide. The mark is in EverySlide and the report, not in the saved copy, so check the titles before you save. Confirm accuracy, formatting and reading order in the exported copy. A title may help navigation without solving the rest of the slide's accessibility.
+## What EverySlide does
+
+EverySlide adds missing titles, makes repeated ones different, and replaces titles left over from a template, such as “Click to add title”. It marks the titles it wrote, and EverySlide for Mac shows each one beside its slide. That mark is in EverySlide and its report. It is not in the saved copy, so check the titles before you save.
 
 ## Sources and further reading
 

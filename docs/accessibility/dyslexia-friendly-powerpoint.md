@@ -1,17 +1,18 @@
 # How to make PowerPoint slides dyslexia-friendly
 
-Make PowerPoint slides more comfortable for many dyslexic readers, with practical choices for type, spacing, layout and background.
+Type, spacing, layout and background choices that suit many dyslexic readers, and what the evidence says about them.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-A dyslexia-friendly deck reduces unnecessary reading effort while preserving the subject matter. Different readers have different preferences. A readable font, consistent structure, generous spacing and clear language are useful starting points, not a treatment or a guarantee.
+Spacing, left alignment and shorter blocks of text may make slides more comfortable for many dyslexic readers. Preferences differ, so use the settings below as a starting point and let people change them.
 
-## Improve the text
-- Try a sans-serif font with distinct letterforms such as Arial, Verdana or Atkinson Hyperlegible Next. Check actual labels, figures and punctuation at presentation size.
+## Set the text
+
+- Choose a clear sans-serif font, such as Arial, Verdana or Atkinson Hyperlegible Next. Check your own labels and figures at the size people will see.
 - Offer OpenDyslexic to people who prefer it, but do not assume it helps everyone. A [review of 15 studies](https://doi.org/10.1007/s11881-026-00389-8) found no reliable improvement in reading from fonts like it (Azzarello et al., 2026).
-- Use a comfortable body text size and generous line spacing. The British Dyslexia Association suggests approximately 1.5 line spacing for written material; adapt that to projected slides.
-- Avoid justified body text and prolonged italic or uppercase passages. Use bold or a clear heading for emphasis.
-- Break long instructions into individually meaningful steps. Keep necessary technical detail in accessible supporting material.
+- Open up the lines. The British Dyslexia Association suggests about 1.5 line spacing for written material. Slides may need a different value.
+- Left-align the text. Avoid justified text, long italics and capitals. Use bold for emphasis.
+- Break long instructions into steps, and move extra detail to a handout.
 
 ## Real example
 
@@ -27,18 +28,23 @@ EverySlide changed this lecture slide to Atkinson Hyperlegible Next, widened the
 
 *One lecture slide in the EverySlide preview, before and after.*
 
-## Example layout
-If a slide presents five instructions in a single dense paragraph, separate each instruction into a short bullet with sufficient spacing. Keep the same order and meaning. If the paragraph contains an argument that depends on its full prose, retain it in an accessible companion document.
+## Break up a dense paragraph
 
-Consider a plain background, which may be tinted to suit learner preferences. Research comparing background preferences and reading performance does not establish one universal colour. Measure actual text contrast after a change and offer alternatives if needed.
+If a paragraph holds five instructions, make five bullets, in the same order. If it holds an argument, leave it as prose. An argument chopped into bullets loses its reasoning. Put the full version in a document people can read at their own pace.
 
-EverySlide offers configurable font, size, line-spacing and alignment options, as well as certain paragraph-to-list changes. It may flag content rather than change it when space or structure is uncertain. Export and review, including any names or acronyms affected by case changes.
+## Background colour
 
-To start with these settings, answer “Who is this for?” with Dyslexia. For a new deck, the free [Dyslexia Friendly template](https://everyslide.co.uk/resources/#dyslexia-friendly) already has the type and spacing in place. On a Mac, Tools › Install Accessible Fonts adds Atkinson Hyperlegible Next and OpenDyslexic, so PowerPoint can use them too. Fonts are not saved inside the presentation, so choose Arial or Verdana if you will share it widely.
+A soft tint suits some readers. Research on background colours does not point to one that works for everyone. Pick a plain background, measure the contrast again after you change it, and offer another version if someone asks.
+
+## Using EverySlide
+
+Answer “Who is this for?” with Dyslexia. You can change the font, size, line spacing and alignment. EverySlide can also turn some paragraphs into lists, and it flags text it is unsure about. Check names and acronyms in the exported copy, because changing capitals can affect them.
 
 ![Dyslexia-friendly font fix, based on the BDA Dyslexia Style Guide (2023). It is on, and lists the slides it will change. The chosen font is Atkinson Hyperlegible Next.](https://everyslide.co.uk/screenshots/case-study/fix-font.webp)
 
 *The font change in EverySlide names the guidance behind it and lets you choose the font.*
+
+For a new deck, the free [Dyslexia Friendly template](https://everyslide.co.uk/resources/#dyslexia-friendly) already has the type and spacing in place. On a Mac, Tools › Install Accessible Fonts adds Atkinson Hyperlegible Next and OpenDyslexic, so PowerPoint can use them too. Fonts are not saved inside the presentation, so choose Arial or Verdana if you will share it widely.
 
 ## Sources and further reading
 

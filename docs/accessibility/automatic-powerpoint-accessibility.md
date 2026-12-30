@@ -2,18 +2,19 @@
 
 Fix the accessibility problems software can correct for you, check the ones it cannot, and keep your original PowerPoint file.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules a program can apply. What a picture means, or whether a title makes sense, does not.
+Yes, software can fix some PowerPoint accessibility issues for you. Low contrast on a plain background, typed bullets and a muddled reading order often follow rules that a program can apply. What a picture means, or whether a title makes sense, does not.
 
-EverySlide is a free Mac app that applies the supported fixes to a whole deck, saves a separate copy, and lists what is left for you. A [web version](https://everyslide.co.uk/check/) applies its fixes to .pptx, .ppsx and .potx files in a browser. It cannot find pictures of text or draft picture descriptions. PowerPoint’s own checker is a good second opinion on the copy.
+EverySlide is a free Mac app that applies its supported fixes to a whole deck, saves a separate copy and lists what is left for you. A [web version](https://everyslide.co.uk/check/) does the same for .pptx, .ppsx and .potx files in a browser, but it cannot find pictures of text or draft picture descriptions.
 
-## Start with a copy and choose a mode
-1. Open a .pptx in EverySlide on macOS 14 or later. If the original is Keynote, converting it to PowerPoint may change some features; retain the original.
-2. Say who the slides are for. Then choose Automatic to apply the supported changes for that audience, or Review Each Change to inspect findings, select fixes and compare before and after.
-3. Review proposed slide titles and image descriptions. Correct incorrect labels or descriptions before distributing the file.
-4. Export a new presentation and, if helpful, save the optional report as HTML, CSV or PDF to keep track of remaining work. PDF needs LibreOffice.
-5. Open the new file in your intended viewer. Check clipping, diagrams, fonts, actual reading sequence and media.
+## Fix a deck
+
+1. Open a .pptx in EverySlide on macOS 14 or later. It can also convert a Keynote file, but conversion may change some features, so keep the original.
+2. Say who the slides are for. Then choose Automatic, which applies the supported changes for that audience, or Review Each Change, which lets you decide on each one.
+3. Read every suggested title and picture description, and correct the wrong ones.
+4. Export the new copy. Save the report too if you want a list of what is left. It comes as HTML, CSV or PDF, and PDF needs LibreOffice.
+5. Open the copy in the program your audience will use. Look for clipped text, changed fonts and diagrams that have moved, then listen to the reading order.
 
 ![EverySlide on a Mac at step 3 of 4, Preview changes. Slide 1 of 63 is shown before and after. Below, a list headed Before you share starts with missing alt text: 1, and suggested alt text to check: 52.](https://everyslide.co.uk/screenshots/case-study/app-preview.webp)
 
@@ -21,18 +22,20 @@ EverySlide is a free Mac app that applies the supported fixes to a whole deck, s
 
 **In Automatic, choose Review Items before you save.** That button opens everything left to check. If you save without checking, the picture descriptions and slide titles that EverySlide wrote go into the copy as they are, with nothing to mark them. To leave them as comments on their slides instead, change the setting in Settings › Automatic.
 
-## What an automatic fix looks like
-| Example problem | Possible supported correction | Human review |
+## What gets fixed, and what you still check
+
+| Problem | What the software does | What you check |
 | --- | --- | --- |
-| Pale text on a solid background | Adjust text colour to meet a contrast target | Inspect actual background and visual hierarchy |
-| Bullet characters typed into text | Convert supported text to real lists | Check nesting, meaning and layout |
-| Missing or repeated slide title | Suggest or add a distinct title | Confirm it describes the slide |
-| Images without descriptions | Offer text suggestions | Verify content, context and meaningful detail |
+| Pale text on a solid background | Changes the text colour to reach the contrast target | That headings still stand out |
+| Typed bullet characters | Turns supported text into real lists | Nesting and layout |
+| Missing or repeated title | Adds or suggests a distinct title | That it describes the slide |
+| Picture without a description | Suggests one | That it is true, and says why the picture is there |
 
-## Where automation stops
-A caption cannot be verified merely because text exists. Similarly, a spatially sorted sequence may not express the intended logic of a diagram. Links, media, complex tables and unresolved contrast on photographs may need individual review. For these, the best fix is author judgement, not a fabricated label.
+## Where it stops
 
-Finish by running your authoring application's checker and testing using a screen reader. Automation makes the first pass easier; it does not certify WCAG conformance.
+Software can see that a video needs captions. It cannot see that the captions are right. It can sort objects from top to bottom without knowing the logic of your diagram. Complex tables, links and text over photographs may need you as well.
+
+When you have finished, run PowerPoint’s own checker on the copy as a second opinion, then test it with a screen reader. Automatic fixes do not certify that a deck meets WCAG.
 
 ## Sources and further reading
 

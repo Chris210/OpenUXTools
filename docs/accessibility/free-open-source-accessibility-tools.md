@@ -1,29 +1,30 @@
 # Free and open-source presentation accessibility tools
 
-Find free tools for checking and fixing presentations, and learn why free and open source are not the same thing.
+Free tools for checking and fixing presentations, and why free and open source are not the same thing.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Free and open source are different things. Free software has no price for the relevant use; open-source software also provides source code under an appropriate licence. EverySlide is a free, GPL-licensed native macOS slide deck accessibility checker with optional contributions. You can review its source and supported fixes on GitHub.
+Free software costs nothing. Open-source software also gives you the source code, under a licence that lets you change it and pass it on. EverySlide is both: a free Mac app under the GPL, with its [source on GitHub](https://github.com/Chris210/OpenUXTools). You can donate, but you do not have to.
 
-The free [EverySlide templates](https://everyslide.co.uk/resources/) show the difference. They cost nothing, and you may present with them at work. But their licence (CC BY-NC 4.0) does not let anyone sell them, so they are not open source. EverySlide is.
+The free [EverySlide templates](https://everyslide.co.uk/resources/) show the difference. They cost nothing, and you may present with them at work. But their licence (CC BY-NC 4.0) does not let anyone sell them, so they are not open source.
 
-## A toolkit, not a single all-purpose checker
-| Option | Role | Important constraint |
+## What each tool is for
+
+| Tool | What it does | Limits |
 | --- | --- | --- |
-| EverySlide | Check a PowerPoint deck, apply supported fixes and produce a reviewed copy | macOS 14+, or a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files |
-| PowerPoint Accessibility Checker | Integrated checking for authors who already have a supported version of PowerPoint | Part of PowerPoint rather than an independent open-source product |
-| LibreOffice Impress | Free, open-source presentation authoring and conversion | Verify accessibility and formatting after moving between formats |
-| VoiceOver | Screen-reader testing on macOS | Built into macOS, not an automated deck remediator |
-| W3C and WebAIM resources | Learn the criteria and manual checks | Reference guidance, not a file checker |
+| EverySlide | Checks a PowerPoint deck, applies supported fixes and saves a separate copy | Needs macOS 14 or later, or the [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files |
+| PowerPoint Accessibility Checker | Checks while you write | Comes with PowerPoint, and is not open source |
+| LibreOffice Impress | Free, open-source software for making and converting presentations | Check accessibility and formatting after you change formats |
+| VoiceOver | Reads your slides aloud, so that you can test them | Built into macOS. It repairs nothing |
+| W3C and WebAIM | Explain the criteria and how to check by hand | Guidance, not a file checker |
 
-## Evaluate total cost
-Consider installation restrictions, administrative rights, training, the cost of review time and whether the file needs conversion. A free application can still require time to assess results. An Office-based tool may be more practical if the whole team already uses Office.
+You will probably need more than one: something to find problems, and a screen reader to test the result.
 
-If a file contains confidential data, check where any processing happens. Open-source licensing alone does not establish how a particular installation handles information. Check the actual software and settings, including optional services and update checks.
+## What free still costs
 
-## Build a repeatable review
-Keep the editable source; use the appropriate checker to find likely issues; repair, test and save the delivered version. If your audience receives a PDF, review that file separately. Record unresolved barriers and arrange alternatives. No single price point or licence guarantees accessibility.
+Someone has to install the software, learn it and spend time on the results. If you need administrator rights to install anything, that may take longer than the checking. If your whole team already works in Office, its built-in checker may be the practical choice.
+
+Open source does not tell you where your slides go, either. For confidential files, find out where the processing happens, and which optional services and update checks are switched on. The [privacy guide](privacy-accessibility-checker.md) explains this for EverySlide.
 
 ## Sources and further reading
 

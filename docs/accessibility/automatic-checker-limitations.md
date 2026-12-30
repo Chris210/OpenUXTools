@@ -1,31 +1,34 @@
 # What automated presentation accessibility checkers can and cannot fix
 
-Understand the limits of automated PowerPoint accessibility checks and which issues need a person to assess.
+What a checker can measure, what it can only guess, and the five checks you still have to do yourself.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-An automated accessibility checker can inspect properties of a presentation, identify common patterns and sometimes change those properties. It cannot decide whether every learner can understand the presentation or whether every criterion is met. A report with no findings is not proof of accessibility.
+A checker can measure contrast on a plain background. It can see that a picture has no description. It cannot tell whether a description is true, or whether a student will understand the slide. So a report with no findings means the software found nothing. It does not mean the deck is accessible.
 
 ## Three kinds of finding
-| Type | Example | How to respond |
+
+| Kind | Example | What to do |
 | --- | --- | --- |
-| Rule-based | Text is too faint against a known solid background | Correct the colours and verify rendering |
-| Suggested correction | A slide has a missing title | Supply or review a title that expresses the slide’s actual purpose |
-| Human judgement required | A diagram’s sequence or a video’s captions are meaningful | Test the content with its intended audience and assistive technology |
+| Measured | Text is too faint on a solid background | Correct the colour, then look at the slide |
+| Guessed | A slide has no title, so the software suggests one | Rewrite it until it says what the slide is for |
+| Beyond software | Whether a diagram’s order or a video’s captions make sense | Test it with people and a screen reader |
 
-## Common false reassurance
-A populated alt text field can contain the wrong description. A text box can be visually first but read last. A large font on a crowded slide can still be unreadable. A tagged PDF can still have incorrect reading order. A checklist measures parts of the task, not the total experience.
+## Slides that pass and still fail
 
-At level AA, its default, EverySlide makes 16 selected WCAG checks and offers 23 neuroinclusive adjustments; some findings are flags rather than automatic fixes. When it cannot measure something reliably, such as the contrast of text over a picture, it leaves it alone and lists it for you to check. Check the documentation for limitations.
+A description can be present and wrong. A text box can sit at the top of the slide and be read last. Large text on a crowded slide can still be unreadable. A tagged PDF can have its tags in the wrong order. A checker may pass all four.
 
-## Manual checks to retain
-- Listen to the slide sequence in the program your audience will use.
-- Read the title and text alternative without looking at the visual. Does the meaning still make sense?
-- Confirm that tables, colour keys and links can be understood without visual guessing.
-- Verify captions and other appropriate alternatives, and test any converted presentation or PDF.
-- Ask people with relevant access needs to review where possible; act on their feedback.
+EverySlide has the same limits. At level AA, its default, it makes 16 WCAG checks and offers 23 neuroinclusive adjustments. Some of these only flag a problem. When it cannot measure something reliably, such as the contrast of text over a picture, it leaves it alone and lists it for you.
 
-Avoid converting the number of findings into a percentage of compliance. For procurement or formal audits, determine the applicable requirements and use qualified review rather than relying on tool output alone.
+## Five checks to do yourself
+
+- Listen to the slides in the program your audience will use.
+- Read each title and picture description without looking at the slide. Do they still make sense?
+- Follow each table, colour key and link without guessing from its position or colour.
+- Watch the videos with captions on, and test any PDF or converted copy.
+- Ask people with access needs to try the deck, and act on what they say.
+
+Do not turn the number of findings into a compliance percentage. Ten trivial findings can matter less than one unreadable chart. For procurement or a formal audit, find out which requirements apply and use a qualified reviewer.
 
 ## Sources and further reading
 

@@ -1,26 +1,32 @@
 # Designing autism-inclusive PowerPoint presentations
 
-Use predictable layouts, concrete instructions and controllable sensory content while respecting individual preferences.
+Say what will happen, write instructions that mean what they say, and warn people about sound and movement.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Autism-inclusive presentation design can make expectations, transitions and information clearer. The UK government’s accessibility design guidance recommends simple consistent layouts, clear language and avoiding unnecessary clutter. These are adaptable practices, not a single required aesthetic for autistic people.
+“Get your heads together” is not an instruction. “Discuss one idea with your group for five minutes” is. Much of the advice on designing for autistic people comes down to that difference: say what will happen, what you want people to do and how long it will take.
 
-## Make information and expectations explicit
-1. Introduce the sequence of topics and show when the session changes activity.
-2. Use the same position for recurring instructions, titles and annotations where practical.
-3. Write precise instructions. Replace “Get your heads together” with “Discuss one idea with your group for five minutes.”
-4. Explain metaphor, technical jargon and ambiguous references when they are necessary to the content.
-5. Avoid unexpected sound effects and decorative motion. Warn learners about necessary sensory content and provide an alternative means of accessing it.
+The UK government’s design guidance for autistic users recommends simple, consistent layouts and plain language. Treat that as a starting point. Autistic people do not share one set of preferences.
 
-## Do not rely on one prescribed colour
-Use a plain, high-contrast background and avoid clutter that competes with the information. Some learners prefer muted colours; others need higher contrast or a different background. Invite individual preferences and offer accessible versions and notes.
+## Remove the guesswork
 
-If you need to include a detailed visual, preserve its meaning: accompany it with labelled steps and a text explanation, rather than removing information solely to achieve simplicity.
+1. List the topics in order at the start, and say when the activity is about to change.
+2. Keep titles, instructions and notes in the same place on each slide.
+3. Give the task, the group size and the time.
+4. Explain metaphors and jargon, or replace them.
+5. Cut surprise sounds and decorative movement. If the content itself is loud or intense, warn people first and offer another way to get it.
 
-EverySlide can flag selected idioms and long sentences and offer supported layout, background and motion adjustments. It does not rewrite the author's language automatically in these checks; review flagged wording yourself and check whether the change supports the intended audience.
+## Colour and detail
 
-To start with these options, answer “Who is this for?” with Autism. This preset also softens very bright colours, which may change your brand colours, so check any logo colours or turn off Calmer colours. For a new deck, try the free [Autism Friendly template](https://everyslide.co.uk/resources/#autism-friendly).
+Use a plain background, and keep clutter away from the content. Some people prefer muted colours. Others need stronger contrast. You cannot satisfy both with one file, so ask, and share a version people can change.
+
+Simple does not mean thin. If a detailed diagram matters, keep it and add labelled steps and a written explanation.
+
+## Using EverySlide
+
+Answer “Who is this for?” with Autism. This preset softens very bright colours, which may change your brand colours. Check your logo, or turn off Calmer colours. EverySlide also flags some idioms and long sentences. It does not rewrite them, because the wording is yours to decide.
+
+For a new deck, try the free [Autism Friendly template](https://everyslide.co.uk/resources/#autism-friendly).
 
 ## Sources and further reading
 

@@ -2,27 +2,30 @@
 
 Choose and pilot presentation accessibility software for your university, with questions for teaching, IT and procurement.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Choose software around the whole teaching job: writing slides, repairing older ones, delivering them and supporting staff. No single tool covers all four.
+Universities have four jobs here: writing new slides, repairing old ones, publishing them and supporting staff. No single tool covers all four.
 
 PowerPoint’s built-in checker helps staff as they write. EverySlide is a free option for improving existing decks. There is a Mac app, which is signed and notarised, and a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files that needs no installation and also works on Windows. The code is public and there is no service agreement. For Word documents, a task pane inside PowerPoint or contracted support, look at a commercial tool such as Grackle Office. See [the three compared](https://everyslide.co.uk/compare/).
 
-## Choose against real teaching needs
-| Requirement | What to examine |
+## Questions to ask of any tool
+
+| Area | Ask |
 | --- | --- |
-| Device coverage | Which devices staff use. EverySlide for Mac needs macOS 14 or later. Its web version runs in a browser and opens .pptx, .ppsx and .potx files |
-| File retention | Whether source files stay intact and where outputs and reports are stored |
-| Correction workflow | Whether findings are actionable; whether suggested changes are reviewable |
-| Evidence | Supported WCAG criteria, limitations, accessible exports and independent testing |
-| Procurement | License, approved software, support, accessibility of the checker itself and data handling |
+| Devices | Does it run on what staff use? EverySlide for Mac needs macOS 14 or later. Its web version runs in a browser and opens .pptx, .ppsx and .potx files |
+| Files | Does the original stay intact? Where do the copies and reports go? |
+| Fixes | Can staff act on the findings, and review a change before accepting it? |
+| Evidence | Which WCAG criteria does it cover, what are its limits, and has anyone independent tested it? |
+| Procurement | What are the licence, support and data-handling terms? Is the tool itself accessible? |
 
-## Run a fair local pilot
-Choose five non-sensitive decks from different disciplines (text-heavy, diagrams, data charts, tables, media). Prepare a baseline assessment against your institution's requirements. Let staff try the tools on copies and record missed findings, accepted and rejected fixes, review time and usability. Ask learners with different access needs to evaluate the actual files, with appropriate consent.
+## Run a pilot
 
-Compare the results in a documented pilot rather than assuming a particular product or one number is sufficient. Avoid asking staff to remove disciplinary detail; provide accessible equivalents while retaining the original learning outcomes.
+Take five decks from different subjects, with nothing sensitive in them: one mostly text, one with diagrams, one with charts, one with tables and one with media. Assess each by hand first, so that you know what is wrong with it. Then let staff use the tools on copies.
+
+Record what each tool missed, which fixes staff accepted or rejected, and how long they spent. Ask students with different access needs to try the finished files, with their consent. Do not reduce the result to one score, and do not let anyone cut subject content to improve it.
 
 ## EverySlide facts for IT and procurement
+
 | Question | Answer |
 | --- | --- |
 | Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
@@ -38,8 +41,9 @@ Compare the results in a documented pilot rather than assuming a particular prod
 | Support | Public issue list. No service agreement or guaranteed response time. |
 | Not available | No independent accessibility or security audit, conformance report (VPAT) or managed deployment guide has been published. |
 
-## Recommended rollout
-Train authors in the built-in accessibility checker and presentation design. Offer optional tools for repairing existing decks and a shared review checklist. Assign ownership for unresolved issues and arrange specialist help when necessary. Follow local policies about document accessibility, approved software and alternatives.
+## Roll it out
+
+Teach staff to use the built-in checker first, because it prevents problems. Offer a repair tool for old decks, with a shared checklist. Decide who owns the problems nobody has fixed, and who to call when a deck needs a specialist.
 
 ## Sources and further reading
 

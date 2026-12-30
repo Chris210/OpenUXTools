@@ -1,22 +1,24 @@
 # Accessible PowerPoint animations, transitions and timing
 
-Reduce distracting motion, preserve user control and provide alternatives to meaningful animation and media.
+Decide which movement earns its place, stop slides that advance by themselves, and give people a still version.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Animations can help explain a process, but movement, automatic advancement and flashing can create barriers. Assess whether motion is essential to the explanation. If not, a static slide often communicates the same content more predictably.
+Much slide animation is decoration, and you can delete it. Keep the movement that explains something, such as the order in which parts are assembled, and give people a still version of that too.
 
-## Inspect an existing deck
-1. In PowerPoint, check transitions and the animation pane. Identify automatic advance, looping effects, sounds and animated imagery.
-2. Replace decorative effects with static content or simple changes controlled by the presenter. Disable automatic advance unless the use case requires it and an accessible alternative is available.
-3. When animation explains real change, such as a sequence of assembly steps, provide a static labelled sequence or equivalent text.
-4. Review videos for captions and other appropriate alternatives. Avoid flashing visuals; WCAG has specific thresholds for flashes, so don't infer safety from the visual appearance alone.
-5. Test slide show playback and the file shared with your audience. In asynchronous learning, provide a way to pause and revisit content.
+## Go through the deck
 
-## Example: a motion-heavy diagram
-A spinning process diagram can be replaced by a still sequence of four labelled panels. In a live lecture, reveal steps manually if the sequence aids explanation, and share a static accessible resource afterwards. Retain captions or a transcript if a video contains essential spoken information.
+1. Open the transitions and the animation pane. Look for slides that advance by themselves, loops, sounds and animated pictures.
+2. Remove the decorative ones. Turn off automatic advance, unless the deck needs it and you also offer a version people can control.
+3. Where movement explains a process, add a labelled still sequence or describe the steps.
+4. Check that videos have captions. Avoid flashing altogether: WCAG sets specific thresholds, and you cannot judge them by eye.
+5. Play the slide show, then open the file your audience will receive. People studying alone need to pause and go back.
 
-EverySlide offers supported fixes for timed advancement, looping effects and optional reduction of motion and sound. It lists each video and sound, so you can check whether it needs a transcript or an audio description. It does not analyse every video for all flashing or captioning problems. Verify the final media and layout yourself.
+A spinning process diagram, for example, can become four labelled panels. In a live lecture you can still reveal them one at a time, at your own pace. Share the still version afterwards.
+
+## What EverySlide does
+
+EverySlide removes supported timed advances and looping effects, and can reduce motion and sound if you ask it to. It lists each video and sound, so that you can check whether it needs a transcript or an audio description. It does not watch your videos, so flashing and missing captions are yours to find.
 
 ## Sources and further reading
 

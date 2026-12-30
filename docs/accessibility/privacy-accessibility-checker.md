@@ -2,26 +2,29 @@
 
 Check a confidential PowerPoint deck on your own computer, without uploading it, and know which optional features go online.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-For presentations with confidential research, student information or internal business figures, choose a review workflow that is appropriate for the data. EverySlide checks and changes the slides on your own computer, and saves an improved copy without uploading the presentation to a checker service. EverySlide for Mac may still use the internet for updates and external links.
+Unpublished research, student records and internal figures should not go to an upload service that nobody has approved. EverySlide checks and changes the slides on your own computer, and saves the copy there. The [web version](https://everyslide.co.uk/check/) works the same way: your browser loads the page, then does the checking itself.
 
-The [web version](https://everyslide.co.uk/check/) also keeps the slides on your device. Your browser loads the page, then does the checking itself. It opens .pptx, .ppsx and .potx files, and the copy goes to your usual downloads folder, so check whether that folder is synced or shared.
+## What can still leave your computer
 
-## Check your data-handling boundaries
-- Work on the file in an approved location and make a separate working copy; a synced folder may itself send files to a cloud storage provider.
-- Check whether your employer or university permits the application, local conversion and any network connections.
-- In EverySlide for Mac, leave optional Apple Intelligence features disabled if your organisation requires that. Its optional language model is on-device where supported.
-- Apple Writing Tools are separate and off by default in EverySlide. If enabled, selected text may be processed by Apple's cloud or ChatGPT depending on system configuration. Do not use them for sensitive material unless approved.
-- Avoid placing confidential screenshots, sample slides or reports in public GitHub issues or support forms.
+- **Your folders.** If you save to a synced folder, your cloud service will upload the file, whatever EverySlide does. The web version saves to your downloads folder, so check whether that is synced.
+- **Updates and links.** EverySlide for Mac goes online to look for updates, and when you open an external link.
+- **Apple Writing Tools.** These are off by default in EverySlide. If you turn them on, Apple’s cloud or ChatGPT may process the text you select, depending on how your Mac is set up. Leave them off for sensitive material unless your organisation has approved them.
+- **You.** Do not put confidential screenshots, slides or reports in a public GitHub issue or a support form.
 
-## A confidential-deck workflow
-Prepare an approved local copy of a .pptx. Select Review Each Change if the original language and layout are important. Enable only the necessary changes, inspect suggested descriptions and export to your approved storage location. The optional report may contain slide information, whether you save it as HTML, CSV or PDF: protect it like the deck.
+Apple Intelligence is a separate, optional feature. EverySlide uses the language model on your Mac, where the Mac supports it. Leave it off if your organisation requires that.
 
-If a presentation needs Keynote or LibreOffice conversion, confirm both applications are approved and inspect the converted file. If you need to share a PDF, validate the final PDF locally using an approved tool.
+## Check a confidential deck
 
-## What "local" does and does not mean
-Local processing helps reduce reliance on document-upload services. It does not certify compliance with your organisation's policies, guarantee your Mac is secure or prevent unrelated system-level services from syncing files. Ask your information governance team if in doubt.
+1. Ask whether your employer or university allows the software, and any conversion it does.
+2. Put a copy of the .pptx in an approved folder.
+3. Choose Review Each Change if the wording and layout must not shift. Turn on only the changes you need, and read each suggested description.
+4. Save the copy, and the report if you want one, to approved storage. The report may contain slide information, so protect it like the deck.
+
+Keynote files need Keynote, and some other formats need LibreOffice. Check that those are approved too. If you will share a PDF, check it with an approved tool on your own computer.
+
+Local processing removes one risk, which is the upload. It does not secure your Mac, or show that you have met your organisation’s policy. If you are unsure, ask your information governance team.
 
 ## Sources and further reading
 

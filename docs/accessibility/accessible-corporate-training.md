@@ -1,27 +1,31 @@
 # Designing accessible corporate training presentations
 
-Make induction, procedures and workplace training accessible through clear instructions, editable files and a documented review.
+Write induction and procedure slides that staff can follow in the room, look up afterwards, and use with a screen reader.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Workplace training must communicate the tasks, choices and safety information staff need to perform their roles. A deck that looks polished but cannot be navigated or understood by someone using assistive technology is not adequate.
+Staff often come back to training slides when they need to do the task, with nobody there to explain. Slides that only make sense with the trainer talking are no use to them then. If a screen reader cannot follow the slides, some staff could not use them in the first place. For a safety procedure, that puts people at risk.
 
-## Design around the training task
-- Begin with learning outcomes and tell participants what action is expected.
-- For a procedure, provide a clear numbered sequence, explicit labels for controls and a text equivalent for diagrams or screenshots.
-- Do not distinguish outcomes by red or green alone. Use words, symbols and clear descriptions.
-- Caption relevant video and provide written equivalents. Keep pacing controllable and avoid unnecessary timed transitions.
-- Offer an accessible reference document so staff can revisit instructions outside the training session.
+## Write for the task
 
-## Example: induction checklist
-Instead of a visual map of five unlabelled icons, provide a list naming each step, its destination, who can help and the next action. Keep any map as a supplementary aid and give it a meaningful text equivalent. Review safety-critical wording with the responsible subject expert.
+- Say at the start what people will be able to do, and what you want them to do next.
+- Number the steps of a procedure. Name each control exactly as it appears on the machine or screen.
+- Write out what each diagram or screenshot shows.
+- Do not mark right and wrong with green and red alone. Add the words.
+- Caption videos, and provide the same information in writing. Let people move on at their own pace.
+- Give staff a reference document they can open later.
 
-## Review and sign off
-Store a versioned source and a working copy in an approved location. Use your presentation application’s checker and assess the actual material. For sensitive documents, select approved local tools. EverySlide can support selected corrections and readable formatting while preserving the source, on a Mac or in the [web version](https://everyslide.co.uk/check/). Both keep the slides on your device.
+An induction slide with five unlabelled icons on a map tells a new starter very little. A list that names each stop, where it is, who can help and what to do there works for everyone. Keep the map as an extra, with a description. Ask the person responsible for safety to check any wording that matters to it.
 
-For new material, start from the free [Company](https://everyslide.co.uk/resources/#company) or [Meetings](https://everyslide.co.uk/resources/#meetings) template. You may use them for presentations at work if you keep the credit on the last slide. You may not sell them.
+## Repair or start again
 
-Record which deck/version was reviewed, by whom, and remaining issues. The EverySlide report lists what changed and what is left, so it can start that record. It does not show that anyone has checked the result. Ask participants for feedback and ensure requested alternatives can be delivered. Automated accessibility findings do not replace training effectiveness, policy or safety review.
+For an existing deck, run your presentation software’s own checker first. EverySlide can then apply its supported fixes to a copy, on a Mac or in the [web version](https://everyslide.co.uk/check/). Both keep the slides on your device, which matters if the material is sensitive. Your organisation may still need to approve the software.
+
+For a new deck, start from the free [Company](https://everyslide.co.uk/resources/#company) or [Meetings](https://everyslide.co.uk/resources/#meetings) template. You may use them for presentations at work if you keep the credit on the last slide. You may not sell them.
+
+## Keep a record
+
+Write down which version was reviewed, who reviewed it and what is still wrong. The EverySlide report lists what changed and what is left, so it can start that record. It does not show that anyone checked the result. Then ask staff who took the training what they could not follow. A clean report says nothing about whether the training works or the procedure is safe.
 
 ## Sources and further reading
 

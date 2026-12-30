@@ -1,12 +1,12 @@
 # Before-and-after PowerPoint accessibility examples
 
-Two real lecture slides before and after EverySlide, plus illustrative examples for contrast, chart labels, alt text, reading order and instructions.
+Two real lecture slides before and after EverySlide, and four invented examples of contrast, chart labels, reading order and instructions.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-The best way to understand accessibility improvements is to compare the same information before and after a specific change. The first two examples are real slides from a 63-slide lecture, captured in the EverySlide preview. The examples after them are illustrative design scenarios, not EverySlide output.
+The first two examples are real slides from a 63-slide lecture, captured in the EverySlide preview. The four after them are invented to show one change at a time. EverySlide did not make those.
 
-## Real example: easier text
+## Real slide: easier text
 
 EverySlide changed the font, widened the line spacing and softened the background. It did not change the words.
 
@@ -20,7 +20,7 @@ EverySlide changed the font, widened the line spacing and softened the backgroun
 
 *One lecture slide in the EverySlide preview, before and after.*
 
-## Real example: one crowded slide becomes two
+## Real slide: one crowded slide becomes two
 
 With wider line spacing, the text no longer fitted. EverySlide moved the second topic to a new slide with its own title. The italic quotation became bold.
 
@@ -40,23 +40,30 @@ With wider line spacing, the text no longer fitted. EverySlide moved the second 
 
 These pictures come from EverySlide for Mac 1.1.0 with its default settings. Another version or preset may give a different result. The [web version](https://everyslide.co.uk/check/) also shows each slide before and after, so you can try this on a .pptx deck of your own.
 
-## Contrast
+## Invented example: contrast
+
 | Before | After |
 | --- | --- |
 | Pale grey text (#AAAAAA) on white | Dark grey text (#595959) on white |
-| Approximate contrast 2.32:1 | Approximate contrast 7:1 |
-The message and type hierarchy remain the same; verify the actual rendered background, especially for photographs.
+| About 2.32:1 | About 7:1 |
 
-## Chart meaning
-Before: two green and red series on a white graph with no series labels. After: the same values with direct text labels, different line styles and a companion accessible table. The chart’s interpretation should remain unchanged. Confirm that the labels do not obscure data.
+Only the colour of the text changes. Over a photograph the background varies, so measure it where the words sit.
 
-## Reading order and alt text
-Before: a slide titled “Prototype study” reads an unexplained photo before its title and context. After: title, summary, photo description and findings, in the intended order. If the photo illustrates a specific prototype feature, the author describes that feature rather than the image's generic appearance.
+## Invented example: chart labels
 
-## Instructions
-Before: “Get the ball rolling and brainstorm the best ideas, then get your heads together.” After: “List two ideas. Discuss them with a partner. Agree which one to share.” Rewritten wording is an example of a deliberate author decision, not an automatic EverySlide rewrite.
+Before, a chart has a green line and a red line and no labels. After, each line has its name beside it, one line is dashed, and a table gives the values. The data has not changed, and the chart now works in greyscale. Check that the labels do not cover any points.
 
-EverySlide can improve supported contrast, suggest descriptions, propose reading order and flag some language problems. Use Review Each Change to judge real results for your own slide, and always verify the exported output.
+## Invented example: reading order
+
+A slide called “Prototype study” reads out a photo first, before the listener knows what the study is. Reordered, it reads the title, the summary, the photo description and then the findings. If the photo shows a particular feature of the prototype, the description should name that feature.
+
+## Invented example: instructions
+
+Before: “Get the ball rolling and brainstorm the best ideas, then get your heads together.”
+
+After: “List two ideas. Discuss them with a partner. Agree which one to share.”
+
+An author has to make that change. EverySlide flags some idioms, but it does not rewrite your sentences.
 
 ## Sources and further reading
 

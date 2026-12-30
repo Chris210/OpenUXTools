@@ -1,28 +1,33 @@
 # How to test PowerPoint slides with VoiceOver on Mac
 
-A keyboard and screen-reader test protocol for presentation navigation, descriptions and the final delivered file.
+Four tasks to try with VoiceOver on a Mac, and what to write down when one of them fails.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-VoiceOver is macOS's built-in screen reader. Testing with it can reveal problems that visual inspection and automated checks miss. Use the presentation application that your audience will actually use; behaviour can differ in PowerPoint, Keynote, PDF viewers and presentation versus editing modes.
+Listen to one of your slides before your audience does. VoiceOver is built into every Mac, and a few minutes with it can show you faults that no checker reports, such as a description that is present but useless.
 
-## Prepare a test copy
-Use a working copy, start VoiceOver in System Settings → Accessibility → VoiceOver (or use the shortcut configured on your Mac). Apple's guide explains the VoiceOver modifier, usually Control–Option or Caps Lock. VO–Left/Right Arrow moves the VoiceOver cursor; use the appropriate interaction commands for grouped content.
+## Set up
 
-## Test four tasks
-1. Locate a specific slide by its title. Can you distinguish it from other slides?
-2. Navigate its contents without the mouse. Does the spoken sequence explain the slide logically?
-3. Locate a chart, informative image, table and link. Can you understand its purpose and use an appropriate alternative?
-4. Check a slide with media or animation. Verify the equivalent content and whether the learner can control their pace.
+Work on a copy. Turn VoiceOver on in System Settings → Accessibility → VoiceOver, or with the shortcut set on your Mac. The VoiceOver keys, written VO, are usually Control–Option or Caps Lock. VO–Left Arrow and VO–Right Arrow move from item to item. Grouped items need an extra command to go inside them, which Apple’s guide explains.
 
-Record the application, OS, version, slide number, observed behaviour and needed fix. A problem can come from a file, its viewer or both.
+Test in the program your audience will use. PowerPoint, Keynote and PDF viewers behave differently, and so do editing and presenting.
 
-## Interpret the result
-Do not assume all screen readers reveal identical structures. For critical material, involve people who use relevant assistive technologies in a supported test. Fix issues in the source, re-export and test the actual final version.
+## Try four tasks
 
-EverySlide can help locate and repair supported structural issues before this test, but its report does not replace listening and interacting with the deck. The aim is meaningful access, not merely getting a checker to stop reporting errors.
+1. Find a particular slide by its title. Could you confuse it with another?
+2. Go through a slide without the mouse. Does the order explain it?
+3. Find a chart, a picture, a table and a link. Do you know what each one is for?
+4. Open a slide with video or animation. Can you stop it, and is the same information available another way?
 
-For a quick check first, use **Listen** in EverySlide for Mac. It reads a slide aloud in the order saved in the file, with VoiceOver if it is on or the Mac’s own voice if it is not. This helps you hear a muddled order early. It does not replace the test above in the application your audience will use.
+## Write down what happens
+
+Note the program, the macOS version, the slide number, what you heard and what should change. The fault may lie in the file or in the program, so try another program before you spend an hour on it. Fix the source, export it again and test the new file.
+
+You know what the slide is supposed to say, which makes you a poor judge of whether it says it. Other screen readers also behave differently. For important material, ask people who use a screen reader every day.
+
+## A quicker first listen
+
+**Listen** in EverySlide for Mac reads a slide aloud in the order saved in the file. It uses VoiceOver if that is on, or the Mac’s own voice if it is not. You will hear a muddled order early. EverySlide can also repair some structural faults before you start. Neither replaces the four tasks above.
 
 ## Sources and further reading
 

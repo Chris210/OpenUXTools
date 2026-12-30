@@ -1,30 +1,33 @@
 # Presentation accessibility research and evidence library
 
-A reading list that separates accessibility standards, design guidance, empirical studies and EverySlide's configurable heuristics.
+The standards, guidance and studies behind EverySlide, and which of its limits are our own choices.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-The design of EverySlide is informed by published standards, guidance and research. Evidence of preferences, laboratory reading performance and formal accessibility criteria is not interchangeable. Use sources to inform choices, test the actual slide and ask your audience.
+Three kinds of source sit behind EverySlide, and they do not carry the same weight. A standard says what is required. Guidance says what experienced people recommend. A study says what happened to a particular group of people doing a particular task. Where none of them gave us a number, we chose one, and this page says so.
 
 ## Standards and guidance
-| Source | Why it matters |
+
+| Source | What it gives you |
 | --- | --- |
-| W3C WCAG 2.2 | Defines success criteria such as contrast and non-text alternatives for web content |
-| W3C WCAG2ICT | Informative adaptation guidance for non-web documents and software |
-| W3C COGA Content Usable | Additional cognitive accessibility patterns for clarity, focus and orientation |
-| British Dyslexia Association style guide | Practical typography, spacing and presentation-of-text guidance |
-| UK government accessibility design posters | Practical ways to reduce common design barriers |
-| Microsoft and WebAIM | Presentation-specific authoring and manual checking guidance |
+| W3C WCAG 2.2 | Testable criteria for web content, such as contrast and text alternatives |
+| W3C WCAG2ICT | How WCAG can apply to documents and software. It is informative, and adds no requirements |
+| W3C COGA Content Usable | Design patterns for cognitive accessibility: clarity, focus and orientation |
+| British Dyslexia Association style guide | Advice on type, spacing and layout |
+| UK government accessibility posters | Short lists of design dos and don’ts |
+| Microsoft and WebAIM | How to build and check accessible PowerPoint files |
 
-## Empirical evidence
-Rello and Bigham (2017) studied screen reading using different background colours with 341 participants, including 89 people with dyslexia. Their findings on reading performance in the study context do not establish a universal tint for slides or all learners.
+## Three studies, and their limits
 
-Otermans and colleagues (2026) investigated preferences for presenting information among adults with neurodevelopmental disorders. The study reports preferences; it does not establish that those preferences improve learning outcomes. Do not assume that a person with a particular diagnosis will prefer a specific colour or layout.
+Rello and Bigham (2017) studied how 341 people, 89 of them with dyslexia, read on screen with different background colours. The results describe that task. They do not give you one best colour for slides, or for every reader.
+
+Otermans and colleagues (2026) asked adults with neurodevelopmental disorders how they prefer information to be presented. A preference is worth knowing, but the study does not show that following it improves learning.
 
 Littlemore and colleagues (2011) asked international students at a British university about extracts from four lectures. About 40% of the items that were difficult, although made of familiar words, involved metaphor. When students misread a metaphor, they seemed aware of a difficulty in only about 4% of cases. The study was about lectures, not slides.
 
-## Design decisions versus research findings
-EverySlide’s adjustable 24 pt text-size minimum, 40-word or six-object busy-slide flag and sentence-length threshold are product design defaults rather than published universal requirements. Its documentation identifies the evidence underlying the choices and the limitations of their implementation.
+## Where our limits come from
+
+The 24 pt minimum text size, and the busy-slide flag at 40 words or six objects, are our own defaults. You can change them. The others are:
 
 | Limit in EverySlide | Where it comes from |
 | --- | --- |
@@ -36,7 +39,7 @@ EverySlide’s adjustable 24 pt text-size minimum, 40-word or six-object busy-sl
 | IELTS reading levels | A rough guide. It joins average scores for exam texts (Taylor and Weir, 2012) to a published comparison of IELTS and CEFR levels. The levels overlap |
 | 32 pt text for low vision | Our choice, adapted from UKAAF’s print guidance (2023) |
 
-Use the research as a basis for informed choices, not as a justification for stereotypes. Offer adaptable materials and assess real usability with people in your audience.
+None of this tells you what a particular person needs. Test your slides with the people who will use them.
 
 ## Sources and further reading
 

@@ -1,49 +1,54 @@
 # EverySlide WCAG 2.2 coverage matrix: checks, fixes and manual review
 
-A transparent mapping of EverySlide's 16 selected WCAG A/AA checks to supported actions and remaining author responsibilities.
+Which WCAG 2.2 criteria EverySlide checks, what it does about each one, and what it leaves to you.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-EverySlide 1.1.0 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest changes, others flag issues. This matrix describes documented capabilities, not a claim that EverySlide guarantees conformance.
+EverySlide 1.1.0 makes 16 checks at level AA, its default. They cover parts of the 18 WCAG 2.2 criteria below, for supported PowerPoint content. Some checks make or suggest a change. Others only flag a problem. The last column is the work that stays with you, and passing every check does not mean that a deck conforms to WCAG.
 
-## Supported checks
-| Criterion | EverySlide's documented approach | Manual review |
+## Checks at level AA
+
+| Criterion | What EverySlide does | What you check |
 | --- | --- | --- |
-| 1.4.3 Text contrast | Adjust supported text colours against known backgrounds; list text whose contrast cannot be measured, such as text over a picture | Inspect actual background, gradients, photos and rendered output |
-| 1.4.11 Non-text contrast | Improve supported outlines and lines | Verify meaningful graphics and adjacent colours |
-| 1.4.1 Use of colour | Flag charts without data labels | Check that colour-only meaning is not used |
-| 1.1.1 Non-text content | Suggest alternative text for images or mark decoration; list undescribed drawings, and grouped shapes that look like a diagram | Verify meaning and descriptions |
-| 1.3.2 Meaningful sequence | Keep an order that already reads sensibly, otherwise propose one while preserving overlaps; let you change the order of each slide | Verify the intended sequence with assistive technology |
-| 1.3.1 Structure and relationships | Convert eligible typed bullets and numbers to real lists; enable table header rows where supported | Check hierarchy, lists, tables and semantics |
-| 1.2.2 Captions (prerecorded) | Flag videos for review | Verify actual captions and other required alternatives |
-| 2.4.2 Titles | Suggest missing titles, replace leftover template titles and distinguish repeated ones | Verify meaningful titles and navigation |
-| 2.4.4 Link purpose | Flag vague links | Rewrite with meaningful destinations |
-| 2.2.2 Pause, stop, hide | Remove supported auto-advance, looping and prolonged animation | Check timing and user control |
-| 2.3.1 Three flashes or below threshold | Flag animated imagery and videos | Assess flashing content; supply alternatives |
-| 3.1.1 Language | Preserve existing language information and infer missing language from context where confident | Verify language of document |
-| 3.1.2 Language of parts | Retain mixed languages; flag uncertainty | Verify language changes and pronunciation |
-| 1.2.1, 1.2.3 and 1.2.5 Media alternatives | List each video and sound for review | Verify the transcript or audio description |
-| 1.4.5 Images of text | List pictures that hold five words or more (Latin alphabet only) | Replace with real text where possible; logos are exempt |
-| 2.5.8 Target size (minimum) | Enlarge buttons and linked shapes under 24 pixels where there is room; list the rest | Check the layout and any small targets that remain |
+| 1.4.3 Text contrast | Adjusts supported text colours against known backgrounds. Lists text it cannot measure, such as text over a picture | Gradients, photos and how the slide looks |
+| 1.4.11 Non-text contrast | Improves supported outlines and lines | Graphics that carry meaning, and the colours beside them |
+| 1.4.1 Use of colour | Flags charts without data labels | That colour is never the only cue |
+| 1.1.1 Non-text content | Suggests alternative text for images or marks decoration. Lists drawings with no description, and grouped shapes that look like a diagram | That each description is right |
+| 1.3.2 Meaningful sequence | Keeps an order that already reads sensibly. Otherwise proposes one, and preserves overlaps. Lets you change the order of each slide | The order, with a screen reader |
+| 1.3.1 Structure and relationships | Converts eligible typed bullets and numbers to real lists. Turns on table header rows where supported | List levels, tables and headings |
+| 1.2.2 Captions (prerecorded) | Flags videos for review | The captions themselves |
+| 2.4.2 Titles | Suggests missing titles, replaces leftover template titles and makes repeated ones different | That each title fits its slide |
+| 2.4.4 Link purpose | Flags vague links | Rewrite them to say where they go |
+| 2.2.2 Pause, stop, hide | Removes supported auto-advance, looping and prolonged animation | Timing, and whether people can control it |
+| 2.3.1 Three flashes or below threshold | Flags animated imagery and videos | Flashing content |
+| 3.1.1 Language | Keeps existing language information. Works out a missing language from context where it is confident | The language of the document |
+| 3.1.2 Language of parts | Keeps mixed languages, and flags uncertainty | Language changes and pronunciation |
+| 1.2.1, 1.2.3 and 1.2.5 Media alternatives | Lists each video and sound for review | The transcript or audio description |
+| 1.4.5 Images of text | Lists pictures that hold five words or more (Latin alphabet only) | Replace them with real text where you can. Logos are exempt |
+| 2.5.8 Target size (minimum) | Enlarges buttons and linked shapes under 24 pixels where there is room. Lists the rest | The layout, and any small targets that remain |
 
-EverySlide additionally offers 23 configurable neuroinclusive adjustments and flags. These are different from WCAG checks; some defaults are design heuristics.
+EverySlide also offers 23 neuroinclusive adjustments and flags, which you can change. They are separate from the WCAG checks, and some of their defaults are our own design choices.
 
-## Choose level A, AA or AAA
-Settings › General sets the WCAG 2.2 level to check against. AA is the default. Level A makes 12 checks: it leaves out text contrast, non-text contrast, images of text and target size. Level AAA makes 26 checks. Some checks also become stricter, such as text contrast of 7:1. Four count as WCAG checks only at AAA. Below it, reading level is offered as good practice, with a limit you can set:
+## Levels A and AAA
 
-| Check | Criterion | EverySlide's documented approach |
+Settings › General sets the WCAG 2.2 level. Level A makes 12 checks. It leaves out text contrast, non-text contrast, images of text and target size.
+
+Level AAA makes 26 checks. Some also become stricter: text contrast rises to 7:1. Four count as WCAG checks only at AAA. Below that, reading level is offered as good practice, with a limit you can set.
+
+| Check | Criterion | What EverySlide does |
 | --- | --- | --- |
-| Panels behind text | 1.4.6 | Lighten or darken a panel on which no text colour reaches 7:1 |
-| Line length and paragraph gaps | 1.4.8 | List long lines and paragraphs that sit too close |
-| Abbreviations | 3.1.4 | List abbreviations that are not explained |
-| Reading level | 3.1.5 | List slides in English estimated to need more than nine years of schooling |
+| Panels behind text | 1.4.6 | Lightens or darkens a panel on which no text colour reaches 7:1 |
+| Line length and paragraph gaps | 1.4.8 | Lists long lines and paragraphs that sit too close |
+| Abbreviations | 3.1.4 | Lists abbreviations that are not explained |
+| Reading level | 3.1.5 | Lists slides in English estimated to need more than nine years of schooling |
 
 The other six are neuroinclusive adjustments that also relate to an AAA criterion: line spacing, left-aligned text, reduced motion, no sound effects, slide numbers and figures of speech.
 
 W3C does not recommend AAA as a general policy, because some content cannot meet it. WCAG2ICT does not cover AAA, so how it applies to slides here is our own reading.
 
-## Scope of this matrix
-WCAG was developed for web content; WCAG2ICT provides informative guidance for applying it to non-web documents, including presentations. A presentation's applicable requirements depend on the context. Other WCAG criteria, content quality, viewer behaviour, conversion fidelity and institutional obligations may require separate evaluation. Keep the source deck, inspect the output and test with assistive technology.
+## What is not covered
+
+WCAG was written for the web. WCAG2ICT explains how it can apply to documents, including presentations, and which requirements bind you depends on where you work and who the deck is for. This table leaves out the other WCAG criteria, the quality of your content, how your audience’s software behaves, and anything lost in conversion. Keep the original, look through the copy and listen to it with a screen reader.
 
 ## Sources and further reading
 

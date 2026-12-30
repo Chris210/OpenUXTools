@@ -2,33 +2,35 @@
 
 Improve a whole PowerPoint deck in one working session: fix repeated problems first, then review the slides that need you.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Fix repeated problems before single ones. Small text or a poor template colour may affect most of a deck, and correcting it slide by slide wastes time. Look at a few typical slides and their layouts first, then review the whole presentation.
+Fix repeated problems before single ones. Small text or a poor template colour may affect most of a deck, and correcting it slide by slide wastes time.
 
 EverySlide applies its supported fixes to every slide in one deck, on a Mac or in the [web version](https://everyslide.co.uk/check/). It opens one presentation at a time. It does not process a folder.
 
-## Diagnose repeatable problems first
-1. Keep the original deck. Record the target file format, deck version and intended audience.
-2. Sample a title slide, a typical content slide, a dense chart, a table and a slide with media.
-3. In PowerPoint, check the slide master and layouts. If low-contrast titles or small text originate in a template, correct the source first.
-4. Run a checker over the entire deck. Group findings by recurring issue: missing titles, contrast, descriptions or order.
-5. Fix shared design problems and apply supported changes with EverySlide when useful. Enable the optional report and keep it with the review record.
+## Find what repeats
 
-For example, EverySlide flagged all 63 slides in one real lecture. The findings came down to 22 types of issue, which is a much shorter list to work through.
+1. Keep the original, and note which version you started from.
+2. Look at a title slide, a typical content slide, a dense chart, a table and a slide with media.
+3. Open the slide master in PowerPoint. If pale titles or small text come from there, fix them there.
+4. Run a checker over the whole deck, and group its findings by type.
+5. Apply the shared fixes, with EverySlide if it helps, and save the report.
+
+Grouping makes the job smaller. EverySlide flagged all 63 slides in one real lecture, but the findings came down to 22 types of issue.
 
 ![Full issues summary. Slides with issues: 63 of 63. Accessibility failures: 4. Possible issues: 6. Suggestions: 12.](https://everyslide.co.uk/screenshots/case-study/issues-summary.webp)
 
 *The issues summary for a 63-slide lecture, counted by type of issue.*
 
-## Prioritise the work
+## Then take the worst first
+
 | Finding | First action |
 | --- | --- |
-| Critical content only exists in an image | Supply an equivalent description or accessible data |
-| Text on many slides is unreadable | Repair common template colours and verify exceptions |
-| Reading order garbles the explanation | Repair the affected slides in context |
-| Long blocks of text | Simplify where possible or provide supplementary notes |
-| Media without alternatives | Arrange captions, transcript and other appropriate alternatives |
+| Essential content exists only in a picture | Describe it, or share the data |
+| Text is hard to read on many slides | Fix the template colours, then look for exceptions |
+| The reading order scrambles the explanation | Reorder those slides one by one |
+| Long blocks of text | Shorten them, or move detail to the notes |
+| Media without alternatives | Arrange captions and transcripts early, because they take time |
 
 ![Export summary headed What will change. Changes applied: 633. Slides added: 16. Alt text confirmed: 0. Slide titles confirmed: 0. Still need your review: 157. Turned off: 4.](https://everyslide.co.uk/screenshots/case-study/export-totals.webp)
 
@@ -36,10 +38,11 @@ For example, EverySlide flagged all 63 slides in one real lecture. The findings 
 
 In Automatic, the **Review Items** button opens everything that still needs a person. To share the work, save the report as a CSV file. It opens in Excel, where you can sort the findings by type and give each one an owner.
 
-## Verify the result systematically
-Reopen the saved copy, compare slide count and meaning with the source, and inspect a representative sample for clipping, fonts and layout. Then check every slide requiring interpretation, descriptions or unusual navigation. Test the actual distribution format. Log anything outstanding and assign an owner. If the deck is edited again, repeat the review.
+## Check the copy
 
-For teams with many presentations, a register of file name, owner, last audit date and unresolved issues is more useful than an unverified completion percentage.
+Open the saved copy beside the original. Compare the number of slides, and allow for any that EverySlide added when it split a full one. Look through a sample for clipped text and changed fonts, then check every slide with a diagram, a description or an unusual layout. Test the format you will share. If someone edits the deck later, check it again.
+
+If your team has many decks, keep a list of file names, owners, dates of last review and open problems. “80% complete” tells you nothing unless someone checked it.
 
 ## Sources and further reading
 
