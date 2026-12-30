@@ -380,20 +380,21 @@ private struct ExampleSlide: View {
         .custom(makes("dyslexia-font") ? model.settings.font : "Times New Roman", fixedSize: size)
     }
 
+    // The words hold all ten digits and the pairs people misread: I l 1, O 0 and B 8.
     var body: some View {
         let larger = makes("larger-text")
         // OpenDyslexic's own lines are already this far apart.
         let spacing: CGFloat = makes("line-spacing") && !(makes("dyslexia-font") && model.settings.font == "OpenDyslexic") ? 6 : 0
         VStack(alignment: .leading, spacing: 8) {
-            Text("How plants make food").font(font(18).weight(.bold)).foregroundStyle(colour(Self.dark))
+            Text("Lab 1: Illusions").font(font(18).weight(.bold)).foregroundStyle(colour(Self.dark))
             VStack(alignment: .leading, spacing: spacing) {
-                bullet(Text("Leaves take in light"))
-                bullet(Text("Roots take up water"))
+                bullet(Text("10:00 to 11:45, room B08"))
+                bullet(Text("Read pages 26 to 39"))
             }
             .font(font(larger ? 15 : 12))
             .foregroundStyle(colour(Self.grey))
             Spacer(minLength: 0)
-            Text("Source: course handbook")
+            Text("Module code: OPT1070")
                 .font(font(larger ? 12 : 10))
                 .italic(!makes("bold-emphasis"))
                 .foregroundStyle(colour(Self.paleGrey))
