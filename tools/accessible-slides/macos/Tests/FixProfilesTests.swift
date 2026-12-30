@@ -62,6 +62,24 @@ for level in WCAGLevel.allCases {
 let atAAA = switches(odd).moved(to: .aaa, choice: .custom).enabled
 check(changed.allSatisfy { atAAA[$0.id] == false }, "a switch turned off by hand stays off at another level")
 
+// The font picked in setup stays with the profile picked next.
+for preset in catalogue.presets {
+    let choice = ProfileChoice(presetID: preset.id)
+    let limits = settings.applying(preset.settings)
+    var own = values { choice.isOn($0, in: catalogue) }
+    own["dyslexia-font"]?.toggle()
+    check(switches(own, limits).choice(saved: []) == choice, "\(preset.id) stays itself with another font choice")
+    for level in WCAGLevel.allCases {
+        let moved = switches(own, limits).moved(to: level, choice: choice)
+        check(moved.enabled["dyslexia-font"] == own["dyslexia-font"] && switches(moved.enabled, limits, in: moved.catalogue).choice(saved: []) == choice, "and keeps both at \(level.rawValue)")
+    }
+    let mine = SavedProfile(name: "Mine", enabled: own, limits: preset.settings)
+    check(switches(own, limits).choice(saved: [mine]) == .saved(mine.id), "but a profile saved with that font is recognised first")
+    var old = own
+    old["slide-titles"] = nil
+    check(switches(old, limits).completed()["slide-titles"] == own["slide-titles"], "and an update that adds a check follows it")
+}
+
 // The one-time move of the reading level switch.
 var stored = values(BuiltInProfile.accessibleOnly.isOn)
 let reading = catalogue.check("reading-level")!
