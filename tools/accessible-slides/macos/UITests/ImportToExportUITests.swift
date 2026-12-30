@@ -52,6 +52,9 @@ struct ImportToExportUITests {
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
         app.launchEnvironment["EVERYSLIDE_UI_TEST_OPEN"] = deck.path
         app.launchEnvironment["EVERYSLIDE_UI_TEST_EXPORT_FOLDER"] = saved.path
+        // Opened under 0.2 s into the first test, EverySlide was closed after 30 s
+        // in all 5 such runs on GitHub, and in none of the 7 that opened it later.
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
         app.launch()
         return app
     }
