@@ -136,6 +136,7 @@ struct EngineSettings: Codable, Equatable {
         value.minimumPointSize = max(minimumPointSize, limits.minimumPointSize ?? 0)
         value.longSentenceWords = limits.longSentenceWords ?? longSentenceWords
         value.readingLimit = limits.readingLimit ?? readingLimit
+        value.backgroundColour = limits.backgroundColour ?? backgroundColour
         return value
     }
 
@@ -156,11 +157,12 @@ struct IELTSLimit: Codable, Hashable, Identifiable {
 
 /// One choice that decides which changes are made (engine/src/presets.ts).
 struct Preset: Codable, Identifiable {
-    /// The numbers a preset brings. Those it leaves out stay as they are in Settings.
+    /// The numbers and background colour a preset brings. Those it leaves out stay as they are in Settings.
     struct Limits: Codable, Hashable {
         var minimumPointSize: Int?
         var longSentenceWords: Int?
         var readingLimit: String?
+        var backgroundColour: String?
     }
 
     let id: String
@@ -204,6 +206,7 @@ struct ReviewLimits: Codable, Equatable {
         if now.minimumPointSize == preset.minimumPointSize { value.minimumPointSize = before.minimumPointSize }
         if now.longSentenceWords == preset.longSentenceWords { value.longSentenceWords = before.longSentenceWords }
         if now.readingLimit == preset.readingLimit { value.readingLimit = before.readingLimit }
+        if now.backgroundColour == preset.backgroundColour { value.backgroundColour = before.backgroundColour }
         return value
     }
 
@@ -219,8 +222,6 @@ struct Catalogue: Codable {
     var level = WCAGLevel.aa
     /// Changes shown on Choose fixes and in fix profiles.
     var checks: [CheckDefinition] { checks(at: level) }
-    /// Every change, including those set only in Settings (the background colour).
-    private var allChecks: [CheckDefinition] { levels[level.rawValue] ?? [] }
     let groups: [CheckGroup]
     let sources: [Source]
     let settings: EngineSettings
@@ -231,9 +232,6 @@ struct Catalogue: Codable {
     let ieltsLimits: [IELTSLimit]
     /// In menu order. The first is the one Automatic starts with.
     let presets: [Preset]
-
-    /// Changes controlled only from Settings, not switched on Choose fixes.
-    static let settingsOnly: Set<String> = ["background-colour"]
 
     private enum CodingKeys: String, CodingKey { case levels, groups, sources, settings, fonts, ieltsLimits, presets }
 
@@ -248,9 +246,7 @@ struct Catalogue: Codable {
         presets = try c.decodeIfPresent([Preset].self, forKey: .presets) ?? []
     }
 
-    func checks(at level: WCAGLevel) -> [CheckDefinition] {
-        (levels[level.rawValue] ?? []).filter { !Self.settingsOnly.contains($0.id) }
-    }
+    func checks(at level: WCAGLevel) -> [CheckDefinition] { levels[level.rawValue] ?? [] }
 
     /// The presets that Review Each Change has no profile of its own for: its
     /// own cover Anyone and Accessibility only (see `ProfileChoice`).
@@ -262,7 +258,7 @@ struct Catalogue: Codable {
         return choices.first { $0.audience == audience } ?? choices.first(where: \.first)
     }
 
-    func check(_ id: String) -> CheckDefinition? { allChecks.first { $0.id == id } }
+    func check(_ id: String) -> CheckDefinition? { checks.first { $0.id == id } }
 }
 
 enum Severity: String, Codable { case fail, review, suggestion }

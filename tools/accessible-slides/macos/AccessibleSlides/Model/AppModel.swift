@@ -349,6 +349,16 @@ final class AppModel {
                 stored = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).withReadingLevelFromProfile()
                 UserDefaults.standard.set(true, forKey: readingLevelKey)
             }
+            if !UserDefaults.standard.bool(forKey: ProfileAnswer.hasColourKey) {
+                if let limits = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).limitsMissingColour() {
+                    let own = ownSettings
+                    isSettingProfile = true
+                    reviewLimits = ReviewLimits(before: own, limits: limits)
+                    settings = own.applying(limits)
+                    isSettingProfile = false
+                }
+                UserDefaults.standard.set(true, forKey: ProfileAnswer.hasColourKey)
+            }
             enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
             if !OldAutomaticChoices.isDone {
                 if let old = OldAutomaticChoices.saved(in: catalogue) {
@@ -456,7 +466,8 @@ final class AppModel {
         reviewLimits.map { review in
             Preset.Limits(minimumPointSize: review.limits.minimumPointSize.map { _ in settings.minimumPointSize },
                           longSentenceWords: review.limits.longSentenceWords.map { _ in settings.longSentenceWords },
-                          readingLimit: review.limits.readingLimit.map { _ in settings.readingLimit })
+                          readingLimit: review.limits.readingLimit.map { _ in settings.readingLimit },
+                          backgroundColour: review.limits.backgroundColour.map { _ in settings.backgroundColour })
         }
     }
 

@@ -29,6 +29,8 @@ enum AutomaticChoices {
 /// a person's own profile.
 enum ProfileAnswer {
     static let key = "automaticPreset"
+    /// Set once the preset in use has been given its background colour (see `limitsMissingColour`).
+    static let hasColourKey = "presetHasBackgroundColour"
     static var last: String? {
         get { UserDefaults.standard.string(forKey: key) }
         set { UserDefaults.standard.set(newValue, forKey: key) }

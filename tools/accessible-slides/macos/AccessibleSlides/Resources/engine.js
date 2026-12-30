@@ -485,7 +485,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Colour and backgrounds",
 			title: "Background colour",
-			description: "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.",
+			description: "Gives every slide one background colour (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.",
 			reference: `${OTERMANS}; Rello and Bigham (2017)`,
 			behaviour: "auto",
 			defaultOn: true
@@ -919,7 +919,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	var FIRST_AUDIENCE = "university";
 	/** The changes the audience's limits belong to. */
 	var LANGUAGE = ["long-sentences", "reading-level"];
-	/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
+	/** Useful to anyone, or set by the person or the need: a background colour does nothing until there is one. */
 	var ALWAYS = ["leftover-text", "background-colour"];
 	/** The changes that are on: every WCAG check, and the ones `wanted` picks. */
 	var on$1 = (wanted) => Object.fromEntries(LEVELS.map((level) => [level, checksAt(level).filter((c) => c.standard === "wcag" || wanted(c)).map((c) => c.id)]));
@@ -938,7 +938,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
 		settings: {
 			longSentenceWords: a.words,
-			readingLimit: String(a.years)
+			readingLimit: String(a.years),
+			backgroundColour: id
 		}
 	}));
 	var PRESETS = [
@@ -953,9 +954,9 @@ var AccessibleSlidesEngine = (function(exports) {
 			on: on$1((c) => c.defaultOn),
 			lists: everything
 		},
-		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
-		...forNeed("autism", "Autism", "autistic", "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change."),
-		...forNeed("adhd", "ADHD", "adhd", "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides."),
+		...forNeed("dyslexia", "Dyslexia", "dyslexic", "Uses a clear font, larger text, more line spacing and a yellow background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points."),
+		...forNeed("autism", "Autism", "autistic", "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Gives slides a white background. Brand colours may change."),
+		...forNeed("adhd", "ADHD", "adhd", "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides. Gives slides a blue background."),
 		{
 			id: "low-vision",
 			need: "Low vision",
@@ -14259,7 +14260,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		return fill.kind === "solid" && fill.rgb.every((c) => c >= 252);
 	}
 	/**
-	* The background colour chosen in Settings, or null when the deck keeps its
+	* The background colour in the settings, or null when the deck keeps its
 	* own backgrounds (the default) or the Background colour change is off.
 	*/
 	function chosenBackground(ctx) {
@@ -15117,7 +15118,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			const slides = group.slides.filter((s) => !isAddedSlide(s));
 			if (!slides.length) continue;
 			const slideId = group.source === "slide" ? slides[0].number : 0;
-			const detail = `Background on ${slides.length === 1 ? `slide ${slides[0].number}` : `${slides.length} slides`} set to ${choice.name} (#${hex}), the colour chosen in Settings.`;
+			const detail = `Background on ${slides.length === 1 ? `slide ${slides[0].number}` : `${slides.length} slides`} set to ${choice.name} (#${hex}).`;
 			ctx.markBackground("background-colour", slideId, slides);
 			if (!ctx.report("background-colour", slideId, {
 				count: slides.length,

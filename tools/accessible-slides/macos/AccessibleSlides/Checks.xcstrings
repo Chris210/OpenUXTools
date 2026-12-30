@@ -8171,217 +8171,217 @@
         }
       }
     },
-    "Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept." : {
+    "Gives every slide one background colour (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمنح كل شريحة لون الخلفية المختار ضمن «خلفية هادئة» (أصفر أو أزرق أو أبيض)، قبل التحقق من التباين. تُترك الشرائح التي في خلفيتها أو قالبها صور كما هي. متوقف عند الاحتفاظ بخلفيات العرض الأصلية."
+            "value" : "يمنح كل شريحة لون خلفية واحدًا (أصفر أو أزرق أو أبيض)، قبل التحقق من التباين. تُترك الشرائح التي في خلفيتها أو قالبها صور كما هي. متوقف عند الاحتفاظ بخلفيات العرض الأصلية."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dona a cada diapositiva el color de fons triat a «Fons suau» (groc, blau o blanc), abans de comprovar el contrast. Les diapositives amb imatges al fons o a la plantilla es deixen com estan. Desactivat quan es conserven els fons propis de la presentació."
+            "value" : "Dona a cada diapositiva un mateix color de fons (groc, blau o blanc), abans de comprovar el contrast. Les diapositives amb imatges al fons o a la plantilla es deixen com estan. Desactivat quan es conserven els fons propis de la presentació."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dá každému snímku barvu pozadí zvolenou v části „Jemné pozadí“ (žlutou, modrou nebo bílou), než se zkontroluje kontrast. Snímky s obrázky v pozadí nebo šabloně zůstanou beze změny. Vypnuto, když se zachovávají vlastní pozadí prezentace."
+            "value" : "Dá každému snímku jednu barvu pozadí (žlutou, modrou nebo bílou), než se zkontroluje kontrast. Snímky s obrázky v pozadí nebo šabloně zůstanou beze změny. Vypnuto, když se zachovávají vlastní pozadí prezentace."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn rhoi’r lliw cefndir a ddewiswyd o dan “Cefndir meddal” (melyn, glas neu wyn) i bob sleid, cyn gwirio’r cyferbyniad. Mae sleidiau â lluniau yn eu cefndir neu eu templed yn cael eu gadael fel y maent. I ffwrdd pan gedwir cefndiroedd y cyflwyniad ei hun."
+            "value" : "Yn rhoi un lliw cefndir (melyn, glas neu wyn) i bob sleid, cyn gwirio’r cyferbyniad. Mae sleidiau â lluniau yn eu cefndir neu eu templed yn cael eu gadael fel y maent. I ffwrdd pan gedwir cefndiroedd y cyflwyniad ei hun."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Giver hvert dias den baggrundsfarve, der er valgt under “Blød baggrund” (gul, blå eller hvid), før kontrasten tjekkes. Dias med billeder i baggrunden eller skabelonen ændres ikke. Slået fra, når præsentationens egne baggrunde beholdes."
+            "value" : "Giver hvert dias én baggrundsfarve (gul, blå eller hvid), før kontrasten tjekkes. Dias med billeder i baggrunden eller skabelonen ændres ikke. Slået fra, når præsentationens egne baggrunde beholdes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gibt jeder Folie die Hintergrundfarbe, die unter „Weicher Hintergrund“ gewählt ist (Gelb, Blau oder Weiß), bevor der Kontrast geprüft wird. Folien mit Bildern im Hintergrund oder in der Vorlage bleiben unverändert. Aus, wenn die eigenen Hintergründe der Präsentation beibehalten werden."
+            "value" : "Gibt jeder Folie eine einheitliche Hintergrundfarbe (Gelb, Blau oder Weiß), bevor der Kontrast geprüft wird. Folien mit Bildern im Hintergrund oder in der Vorlage bleiben unverändert. Aus, wenn die eigenen Hintergründe der Präsentation beibehalten werden."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Δίνει σε κάθε διαφάνεια το χρώμα φόντου που επιλέχθηκε στο «Απαλό φόντο» (κίτρινο, μπλε ή λευκό), πριν ελεγχθεί η αντίθεση. Οι διαφάνειες με εικόνες στο φόντο ή στο πρότυπο μένουν όπως είναι. Ανενεργό όταν διατηρούνται τα φόντα της παρουσίασης."
+            "value" : "Δίνει σε κάθε διαφάνεια ένα χρώμα φόντου (κίτρινο, μπλε ή λευκό), πριν ελεγχθεί η αντίθεση. Οι διαφάνειες με εικόνες στο φόντο ή στο πρότυπο μένουν όπως είναι. Ανενεργό όταν διατηρούνται τα φόντα της παρουσίασης."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Da a cada diapositiva el color de fondo elegido en «Fondo suave» (amarillo, azul o blanco), antes de comprobar el contraste. Las diapositivas con imágenes en el fondo o en la plantilla se dejan como están. Desactivado cuando se conservan los fondos propios de la presentación."
+            "value" : "Da a cada diapositiva un mismo color de fondo (amarillo, azul o blanco), antes de comprobar el contraste. Las diapositivas con imágenes en el fondo o en la plantilla se dejan como están. Desactivado cuando se conservan los fondos propios de la presentación."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antaa jokaiselle dialle kohdassa ”Pehmeä tausta” valitun taustavärin (keltainen, sininen tai valkoinen) ennen kontrastin tarkistusta. Diat, joiden taustassa tai mallissa on kuvia, jätetään ennalleen. Pois käytöstä, kun esityksen omat taustat säilytetään."
+            "value" : "Antaa jokaiselle dialle saman taustavärin (keltainen, sininen tai valkoinen) ennen kontrastin tarkistusta. Diat, joiden taustassa tai mallissa on kuvia, jätetään ennalleen. Pois käytöstä, kun esityksen omat taustat säilytetään."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donne à chaque diapositive la couleur de fond choisie sous « Fond doux » (jaune, bleu ou blanc), avant la vérification du contraste. Les diapositives avec des images dans leur fond ou leur modèle restent telles quelles. Désactivé quand la présentation garde ses propres fonds."
+            "value" : "Donne à chaque diapositive une même couleur de fond (jaune, bleu ou blanc), avant la vérification du contraste. Les diapositives avec des images dans leur fond ou leur modèle restent telles quelles. Désactivé quand la présentation garde ses propres fonds."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "נותן לכל שקופית את צבע הרקע שנבחר תחת «רקע רך» (צהוב, כחול או לבן), לפני בדיקת הניגודיות. שקופיות עם תמונות ברקע או בתבנית נשארות כמו שהן. כבוי כשהרקעים של המצגת נשמרים."
+            "value" : "נותן לכל שקופית צבע רקע אחד (צהוב, כחול או לבן), לפני בדיקת הניגודיות. שקופיות עם תמונות ברקע או בתבנית נשארות כמו שהן. כבוי כשהרקעים של המצגת נשמרים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कंट्रास्ट जाँचने से पहले हर स्लाइड को “हल्का बैकग्राउंड” में चुना गया बैकग्राउंड रंग देता है (पीला, नीला या सफ़ेद)। जिन स्लाइड के बैकग्राउंड या टेम्पलेट में इमेज है, वे वैसी ही रहती हैं। जब प्रेज़ेंटेशन के अपने बैकग्राउंड रखे जाते हैं, तब यह बंद रहता है।"
+            "value" : "कंट्रास्ट जाँचने से पहले हर स्लाइड को एक ही बैकग्राउंड रंग देता है (पीला, नीला या सफ़ेद)। जिन स्लाइड के बैकग्राउंड या टेम्पलेट में इमेज है, वे वैसी ही रहती हैं। जब प्रेज़ेंटेशन के अपने बैकग्राउंड रखे जाते हैं, तब यह बंद रहता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Svakom slajdu daje boju pozadine odabranu pod „Meka pozadina” (žutu, plavu ili bijelu), prije provjere kontrasta. Slajdovi sa slikama u pozadini ili predlošku ostaju kakvi jesu. Isključeno kad se zadržavaju vlastite pozadine prezentacije."
+            "value" : "Svakom slajdu daje jednu boju pozadine (žutu, plavu ili bijelu), prije provjere kontrasta. Slajdovi sa slikama u pozadini ili predlošku ostaju kakvi jesu. Isključeno kad se zadržavaju vlastite pozadine prezentacije."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Minden diának a „Lágy háttér” alatt választott háttérszínt adja (sárga, kék vagy fehér), mielőtt a kontrasztot ellenőrizné. Azok a diák, amelyek hátterében vagy sablonjában kép van, változatlanok maradnak. Ki van kapcsolva, ha a bemutató saját hátterei megmaradnak."
+            "value" : "Minden diának ugyanazt a háttérszínt adja (sárga, kék vagy fehér), mielőtt a kontrasztot ellenőrizné. Azok a diák, amelyek hátterében vagy sablonjában kép van, változatlanok maradnak. Ki van kapcsolva, ha a bemutató saját hátterei megmaradnak."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Memberi setiap slide warna latar yang dipilih di “Latar lembut” (kuning, biru, atau putih), sebelum kontras diperiksa. Slide dengan gambar di latar atau templatnya dibiarkan apa adanya. Mati jika latar asli presentasi dipertahankan."
+            "value" : "Memberi setiap slide satu warna latar (kuning, biru, atau putih), sebelum kontras diperiksa. Slide dengan gambar di latar atau templatnya dibiarkan apa adanya. Mati jika latar asli presentasi dipertahankan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dà a ogni slide il colore di sfondo scelto in “Sfondo morbido” (giallo, blu o bianco), prima del controllo del contrasto. Le slide con immagini nello sfondo o nel modello restano come sono. Disattivato quando la presentazione mantiene i propri sfondi."
+            "value" : "Dà a ogni slide un unico colore di sfondo (giallo, blu o bianco), prima del controllo del contrasto. Le slide con immagini nello sfondo o nel modello restano come sono. Disattivato quando la presentazione mantiene i propri sfondi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "コントラストを確認する前に、「やわらかい背景」で選んだ背景色（黄、青、白）をすべてのスライドに設定します。背景やテンプレートに画像があるスライドはそのままにします。プレゼンテーション本来の背景を保つ場合はオフになります。"
+            "value" : "コントラストを確認する前に、一つの背景色（黄、青、白）をすべてのスライドに設定します。背景やテンプレートに画像があるスライドはそのままにします。プレゼンテーション本来の背景を保つ場合はオフになります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "대비를 확인하기 전에 ‘부드러운 배경’에서 선택한 배경색(노랑, 파랑 또는 흰색)을 모든 슬라이드에 적용합니다. 배경이나 템플릿에 그림이 있는 슬라이드는 그대로 둡니다. 프레젠테이션의 원래 배경을 유지하면 꺼집니다."
+            "value" : "대비를 확인하기 전에 하나의 배경색(노랑, 파랑 또는 흰색)을 모든 슬라이드에 적용합니다. 배경이나 템플릿에 그림이 있는 슬라이드는 그대로 둡니다. 프레젠테이션의 원래 배경을 유지하면 꺼집니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Memberi setiap slaid warna latar yang dipilih di bawah “Latar lembut” (kuning, biru atau putih), sebelum kontras disemak. Slaid dengan gambar pada latar atau templatnya dibiarkan seadanya. Dimatikan apabila latar asal persembahan dikekalkan."
+            "value" : "Memberi setiap slaid satu warna latar (kuning, biru atau putih), sebelum kontras disemak. Slaid dengan gambar pada latar atau templatnya dibiarkan seadanya. Dimatikan apabila latar asal persembahan dikekalkan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gir hvert lysbilde bakgrunnsfargen som er valgt under «Myk bakgrunn» (gul, blå eller hvit), før kontrasten sjekkes. Lysbilder med bilder i bakgrunnen eller malen blir som de er. Av når presentasjonens egne bakgrunner beholdes."
+            "value" : "Gir hvert lysbilde én bakgrunnsfarge (gul, blå eller hvit), før kontrasten sjekkes. Lysbilder med bilder i bakgrunnen eller malen blir som de er. Av når presentasjonens egne bakgrunner beholdes."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geeft elke dia de achtergrondkleur die onder ‘Zachte achtergrond’ is gekozen (geel, blauw of wit), voordat het contrast wordt gecontroleerd. Dia’s met afbeeldingen in de achtergrond of sjabloon blijven zoals ze zijn. Uit als de eigen achtergronden van de presentatie behouden blijven."
+            "value" : "Geeft elke dia één achtergrondkleur (geel, blauw of wit), voordat het contrast wordt gecontroleerd. Dia’s met afbeeldingen in de achtergrond of sjabloon blijven zoals ze zijn. Uit als de eigen achtergronden van de presentatie behouden blijven."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nadaje każdemu slajdowi kolor tła wybrany w opcji „Miękkie tło” (żółty, niebieski lub biały), zanim zostanie sprawdzony kontrast. Slajdy z obrazami w tle lub szablonie pozostają bez zmian. Wyłączone, gdy zachowywane są własne tła prezentacji."
+            "value" : "Nadaje każdemu slajdowi jeden kolor tła (żółty, niebieski lub biały), zanim zostanie sprawdzony kontrast. Slajdy z obrazami w tle lub szablonie pozostają bez zmian. Wyłączone, gdy zachowywane są własne tła prezentacji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dá a cada slide a cor de fundo escolhida em “Fundo suave” (amarelo, azul ou branco), antes de verificar o contraste. Slides com imagens no fundo ou no modelo ficam como estão. Desativado quando os fundos próprios da apresentação são mantidos."
+            "value" : "Dá a cada slide uma única cor de fundo (amarelo, azul ou branco), antes de verificar o contraste. Slides com imagens no fundo ou no modelo ficam como estão. Desativado quando os fundos próprios da apresentação são mantidos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dá a cada diapositivo a cor de fundo escolhida em “Fundo suave” (amarelo, azul ou branco), antes de verificar o contraste. Os diapositivos com imagens no fundo ou no modelo ficam como estão. Desativado quando se mantêm os fundos próprios da apresentação."
+            "value" : "Dá a cada diapositivo uma única cor de fundo (amarelo, azul ou branco), antes de verificar o contraste. Os diapositivos com imagens no fundo ou no modelo ficam como estão. Desativado quando se mantêm os fundos próprios da apresentação."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dă fiecărui diapozitiv culoarea de fundal aleasă la „Fundal delicat” (galben, albastru sau alb), înainte de verificarea contrastului. Diapozitivele cu imagini în fundal sau în șablon rămân neschimbate. Dezactivat când se păstrează fundalurile proprii ale prezentării."
+            "value" : "Dă fiecărui diapozitiv o singură culoare de fundal (galben, albastru sau alb), înainte de verificarea contrastului. Diapozitivele cu imagini în fundal sau în șablon rămân neschimbate. Dezactivat când se păstrează fundalurile proprii ale prezentării."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Даёт каждому слайду цвет фона, выбранный в разделе «Мягкий фон» (жёлтый, голубой или белый), до проверки контраста. Слайды с изображениями в фоне или шаблоне не меняются. Выключено, если сохраняется собственный фон презентации."
+            "value" : "Даёт каждому слайду один цвет фона (жёлтый, голубой или белый), до проверки контраста. Слайды с изображениями в фоне или шаблоне не меняются. Выключено, если сохраняется собственный фон презентации."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dá každej snímke farbu pozadia zvolenú v časti „Jemné pozadie“ (žltú, modrú alebo bielu), skôr než sa skontroluje kontrast. Snímky s obrázkami v pozadí alebo šablóne zostanú bez zmeny. Vypnuté, keď sa zachovávajú vlastné pozadia prezentácie."
+            "value" : "Dá každej snímke jednu farbu pozadia (žltú, modrú alebo bielu), skôr než sa skontroluje kontrast. Snímky s obrázkami v pozadí alebo šablóne zostanú bez zmeny. Vypnuté, keď sa zachovávajú vlastné pozadia prezentácie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vsakemu diapozitivu da barvo ozadja, izbrano pod »Mehko ozadje« (rumena, modra ali bela), preden se preveri kontrast. Diapozitivi s slikami v ozadju ali predlogi ostanejo nespremenjeni. Izklopljeno, kadar se ohranijo lastna ozadja predstavitve."
+            "value" : "Vsakemu diapozitivu da eno barvo ozadja (rumena, modra ali bela), preden se preveri kontrast. Diapozitivi s slikami v ozadju ali predlogi ostanejo nespremenjeni. Izklopljeno, kadar se ohranijo lastna ozadja predstavitve."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ger varje bild den bakgrundsfärg som valts under ”Mjuk bakgrund” (gul, blå eller vit) innan kontrasten kontrolleras. Bilder med foton i bakgrunden eller mallen lämnas som de är. Av när presentationens egna bakgrunder behålls."
+            "value" : "Ger varje bild en och samma bakgrundsfärg (gul, blå eller vit) innan kontrasten kontrolleras. Bilder med foton i bakgrunden eller mallen lämnas som de är. Av när presentationens egna bakgrunder behålls."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ให้ทุกสไลด์ใช้สีพื้นหลังที่เลือกไว้ใน “พื้นหลังนุ่มนวล” (เหลือง ฟ้า หรือขาว) ก่อนตรวจคอนทราสต์ สไลด์ที่มีรูปภาพในพื้นหลังหรือแม่แบบจะคงเดิม ปิดเมื่อเก็บพื้นหลังเดิมของงานนำเสนอไว้"
+            "value" : "ให้ทุกสไลด์ใช้สีพื้นหลังเดียวกัน (เหลือง ฟ้า หรือขาว) ก่อนตรวจคอนทราสต์ สไลด์ที่มีรูปภาพในพื้นหลังหรือแม่แบบจะคงเดิม ปิดเมื่อเก็บพื้นหลังเดิมของงานนำเสนอไว้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontrast denetlenmeden önce her slayta “Yumuşak arka plan” altında seçilen arka plan rengini verir (sarı, mavi veya beyaz). Arka planında veya şablonunda resim olan slaytlar olduğu gibi bırakılır. Sunumun kendi arka planları korunduğunda kapalıdır."
+            "value" : "Kontrast denetlenmeden önce her slayta tek bir arka plan rengi verir (sarı, mavi veya beyaz). Arka planında veya şablonunda resim olan slaytlar olduğu gibi bırakılır. Sunumun kendi arka planları korunduğunda kapalıdır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Дає кожному слайду колір тла, вибраний у розділі «М’яке тло» (жовтий, блакитний або білий), до перевірки контрасту. Слайди із зображеннями в тлі або шаблоні не змінюються. Вимкнено, якщо зберігається власне тло презентації."
+            "value" : "Дає кожному слайду один колір тла (жовтий, блакитний або білий), до перевірки контрасту. Слайди із зображеннями в тлі або шаблоні не змінюються. Вимкнено, якщо зберігається власне тло презентації."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Đặt cho mỗi trang chiếu màu nền đã chọn trong “Nền dịu” (vàng, xanh lam hoặc trắng), trước khi kiểm tra độ tương phản. Các trang chiếu có hình trong nền hoặc mẫu được giữ nguyên. Tắt khi giữ nền riêng của bài thuyết trình."
+            "value" : "Đặt cho mỗi trang chiếu cùng một màu nền (vàng, xanh lam hoặc trắng), trước khi kiểm tra độ tương phản. Các trang chiếu có hình trong nền hoặc mẫu được giữ nguyên. Tắt khi giữ nền riêng của bài thuyết trình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在检查对比度之前，为每张幻灯片设置在“柔和背景”中选择的背景颜色（黄色、蓝色或白色）。背景或模板中有图片的幻灯片保持不变。保留演示文稿原有背景时关闭。"
+            "value" : "在检查对比度之前，为每张幻灯片设置同一种背景颜色（黄色、蓝色或白色）。背景或模板中有图片的幻灯片保持不变。保留演示文稿原有背景时关闭。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在檢查對比之前，為每張投影片設定在「柔和背景」中選擇的背景顏色（黃色、藍色或白色）。背景或範本中有圖片的投影片維持不變。保留簡報原有背景時關閉。"
+            "value" : "在檢查對比之前，為每張投影片設定同一種背景顏色（黃色、藍色或白色）。背景或範本中有圖片的投影片維持不變。保留簡報原有背景時關閉。"
           }
         }
       }
@@ -18491,217 +18491,217 @@
         }
       }
     },
-    "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides." : {
+    "Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides. Gives slides a blue background." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يزيل الحركة والمؤثرات الصوتية. ويضيف شريحة نظرة عامة في البداية ورقمًا على كل شريحة. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالشرائح المزدحمة."
+            "value" : "يزيل الحركة والمؤثرات الصوتية. ويضيف شريحة نظرة عامة في البداية ورقمًا على كل شريحة. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالشرائح المزدحمة. يمنح الشرائح خلفية زرقاء."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elimina l’animació i els efectes de so. Afegeix una diapositiva de resum al principi i un número a cada diapositiva. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les diapositives carregades."
+            "value" : "Elimina l’animació i els efectes de so. Afegeix una diapositiva de resum al principi i un número a cada diapositiva. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les diapositives carregades. Dona a les diapositives un fons blau."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odstraňuje animace a zvukové efekty. Na začátek přidá přehledový snímek a na každý snímek číslo. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje přeplněné snímky."
+            "value" : "Odstraňuje animace a zvukové efekty. Na začátek přidá přehledový snímek a na každý snímek číslo. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje přeplněné snímky. Dá snímkům modré pozadí."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn tynnu animeiddio ac effeithiau sain. Yn ychwanegu sleid trosolwg ar y dechrau a rhif ar bob sleid. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru sleidiau prysur."
+            "value" : "Yn tynnu animeiddio ac effeithiau sain. Yn ychwanegu sleid trosolwg ar y dechrau a rhif ar bob sleid. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru sleidiau prysur. Yn rhoi cefndir glas i’r sleidiau."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fjerner animationer og lydeffekter. Tilføjer et oversigtsdias i starten og et nummer på hvert dias. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over overfyldte dias."
+            "value" : "Fjerner animationer og lydeffekter. Tilføjer et oversigtsdias i starten og et nummer på hvert dias. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over overfyldte dias. Giver dias en blå baggrund."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entfernt Animationen und Toneffekte. Fügt am Anfang eine Übersichtsfolie und auf jeder Folie eine Nummer hinzu. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet überladene Folien auf."
+            "value" : "Entfernt Animationen und Toneffekte. Fügt am Anfang eine Übersichtsfolie und auf jeder Folie eine Nummer hinzu. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet überladene Folien auf. Gibt Folien einen blauen Hintergrund."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αφαιρεί κινήσεις και ηχητικά εφέ. Προσθέτει διαφάνεια επισκόπησης στην αρχή και αριθμό σε κάθε διαφάνεια. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις φορτωμένες διαφάνειες."
+            "value" : "Αφαιρεί κινήσεις και ηχητικά εφέ. Προσθέτει διαφάνεια επισκόπησης στην αρχή και αριθμό σε κάθε διαφάνεια. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις φορτωμένες διαφάνειες. Δίνει στις διαφάνειες μπλε φόντο."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quita la animación y los efectos de sonido. Añade una diapositiva de resumen al principio y un número en cada diapositiva. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las diapositivas recargadas."
+            "value" : "Quita la animación y los efectos de sonido. Añade una diapositiva de resumen al principio y un número en cada diapositiva. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las diapositivas recargadas. Da a las diapositivas un fondo azul."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poistaa animaatiot ja äänitehosteet. Lisää alkuun yleiskatsausdian ja jokaiseen diaan numeron. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee täyteen ahdetut diat."
+            "value" : "Poistaa animaatiot ja äänitehosteet. Lisää alkuun yleiskatsausdian ja jokaiseen diaan numeron. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee täyteen ahdetut diat. Antaa dioille sinisen taustan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retire les animations et les effets sonores. Ajoute une diapositive de présentation du plan au début et un numéro sur chaque diapositive. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des diapositives chargées."
+            "value" : "Retire les animations et les effets sonores. Ajoute une diapositive de présentation du plan au début et un numéro sur chaque diapositive. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des diapositives chargées. Donne aux diapositives un arrière-plan bleu."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מסיר הנפשה ואפקטים קוליים. מוסיף שקופית סקירה בהתחלה ומספר בכל שקופית. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של שקופיות עמוסות."
+            "value" : "מסיר הנפשה ואפקטים קוליים. מוסיף שקופית סקירה בהתחלה ומספר בכל שקופית. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של שקופיות עמוסות. נותן לשקופיות רקע כחול."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऐनिमेशन और ध्वनि प्रभाव हटाता है। शुरुआत में एक सारांश स्लाइड और हर स्लाइड पर नंबर जोड़ता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और भरी हुई स्लाइड की सूची बनाता है।"
+            "value" : "ऐनिमेशन और ध्वनि प्रभाव हटाता है। शुरुआत में एक सारांश स्लाइड और हर स्लाइड पर नंबर जोड़ता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और भरी हुई स्लाइड की सूची बनाता है। स्लाइडों को नीला बैकग्राउंड देता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uklanja animacije i zvučne efekte. Dodaje pregledni slajd na početak i broj na svaki slajd. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi pretrpane slajdove."
+            "value" : "Uklanja animacije i zvučne efekte. Dodaje pregledni slajd na početak i broj na svaki slajd. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi pretrpane slajdove. Slajdovima daje plavu pozadinu."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eltávolítja az animációkat és a hanghatásokat. Áttekintő diát tesz az elejére és számot minden diára. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a zsúfolt diákat."
+            "value" : "Eltávolítja az animációkat és a hanghatásokat. Áttekintő diát tesz az elejére és számot minden diára. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a zsúfolt diákat. Kék hátteret ad a diáknak."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menghapus animasi dan efek suara. Menambahkan slide ikhtisar di awal dan nomor di setiap slide. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar slide padat."
+            "value" : "Menghapus animasi dan efek suara. Menambahkan slide ikhtisar di awal dan nomor di setiap slide. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar slide padat. Memberi slide latar belakang biru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elimina animazioni ed effetti sonori. Aggiunge una slide di panoramica all’inizio e un numero su ogni slide. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le slide affollate."
+            "value" : "Elimina animazioni ed effetti sonori. Aggiunge una slide di panoramica all’inizio e un numero su ogni slide. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le slide affollate. Dà alle slide uno sfondo blu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "アニメーションと効果音を取り除きます。最初に概要スライドを、すべてのスライドに番号を追加します。フォントはそのままで、長い段落を箇条書きにし、情報の多いスライドを一覧にします。"
+            "value" : "アニメーションと効果音を取り除きます。最初に概要スライドを、すべてのスライドに番号を追加します。フォントはそのままで、長い段落を箇条書きにし、情報の多いスライドを一覧にします。スライドの背景を青にします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "애니메이션과 음향 효과를 제거합니다. 맨 앞에 개요 슬라이드를, 모든 슬라이드에 번호를 추가합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 복잡한 슬라이드를 목록으로 표시합니다."
+            "value" : "애니메이션과 음향 효과를 제거합니다. 맨 앞에 개요 슬라이드를, 모든 슬라이드에 번호를 추가합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 복잡한 슬라이드를 목록으로 표시합니다. 슬라이드 배경을 파란색으로 바꿉니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuang animasi dan kesan bunyi. Menambahkan slaid gambaran keseluruhan pada permulaan dan nombor pada setiap slaid. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan slaid sesak."
+            "value" : "Membuang animasi dan kesan bunyi. Menambahkan slaid gambaran keseluruhan pada permulaan dan nombor pada setiap slaid. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan slaid sesak. Memberi slaid latar belakang biru."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fjerner animasjoner og lydeffekter. Legger til et oversiktslysbilde i starten og et nummer på hvert lysbilde. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over overfylte lysbilder."
+            "value" : "Fjerner animasjoner og lydeffekter. Legger til et oversiktslysbilde i starten og et nummer på hvert lysbilde. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over overfylte lysbilder. Gir lysbildene blå bakgrunn."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verwijdert animaties en geluidseffecten. Voegt aan het begin een overzichtsdia toe en op elke dia een nummer. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van drukke dia’s."
+            "value" : "Verwijdert animaties en geluidseffecten. Voegt aan het begin een overzichtsdia toe en op elke dia een nummer. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van drukke dia’s. Geeft dia’s een blauwe achtergrond."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usuwa animacje i efekty dźwiękowe. Dodaje slajd z przeglądem na początku i numer na każdym slajdzie. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przeładowane slajdy."
+            "value" : "Usuwa animacje i efekty dźwiękowe. Dodaje slajd z przeglądem na początku i numer na każdym slajdzie. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przeładowane slajdy. Nadaje slajdom niebieskie tło."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remove animações e efeitos sonoros. Adiciona um slide de visão geral no início e um número em cada slide. Mantém sua fonte, transforma parágrafos longos em marcadores e lista os slides carregados."
+            "value" : "Remove animações e efeitos sonoros. Adiciona um slide de visão geral no início e um número em cada slide. Mantém sua fonte, transforma parágrafos longos em marcadores e lista os slides carregados. Dá aos slides um fundo azul."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remove animações e efeitos sonoros. Adiciona um diapositivo de resumo no início e um número em cada diapositivo. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista os diapositivos sobrecarregados."
+            "value" : "Remove animações e efeitos sonoros. Adiciona um diapositivo de resumo no início e um número em cada diapositivo. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista os diapositivos sobrecarregados. Dá aos diapositivos um fundo azul."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elimină animațiile și efectele sonore. Adaugă un diapozitiv de prezentare generală la început și un număr pe fiecare diapozitiv. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează diapozitivele aglomerate."
+            "value" : "Elimină animațiile și efectele sonore. Adaugă un diapozitiv de prezentare generală la început și un număr pe fiecare diapozitiv. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează diapozitivele aglomerate. Dă diapozitivelor un fundal albastru."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Убирает анимацию и звуковые эффекты. Добавляет обзорный слайд в начало и номер на каждый слайд. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список перегруженных слайдов."
+            "value" : "Убирает анимацию и звуковые эффекты. Добавляет обзорный слайд в начало и номер на каждый слайд. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список перегруженных слайдов. Делает фон слайдов голубым."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odstraňuje animácie a zvukové efekty. Na začiatok pridá prehľadovú snímku a na každú snímku číslo. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje preplnené snímky."
+            "value" : "Odstraňuje animácie a zvukové efekty. Na začiatok pridá prehľadovú snímku a na každú snímku číslo. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje preplnené snímky. Dá snímkam modré pozadie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odstrani animacije in zvočne učinke. Na začetek doda pregledni diapozitiv in na vsak diapozitiv številko. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede natrpane diapozitive."
+            "value" : "Odstrani animacije in zvočne učinke. Na začetek doda pregledni diapozitiv in na vsak diapozitiv številko. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede natrpane diapozitive. Diapozitivom da modro ozadje."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tar bort animeringar och ljudeffekter. Lägger till en översiktsbild i början och ett nummer på varje bild. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar överfulla bilder."
+            "value" : "Tar bort animeringar och ljudeffekter. Lägger till en översiktsbild i början och ett nummer på varje bild. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar överfulla bilder. Ger bilderna en blå bakgrund."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เอาภาพเคลื่อนไหวและเสียงประกอบออก เพิ่มสไลด์ภาพรวมที่ตอนต้นและหมายเลขบนทุกสไลด์ คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสไลด์ที่แน่นเกินไป"
+            "value" : "เอาภาพเคลื่อนไหวและเสียงประกอบออก เพิ่มสไลด์ภาพรวมที่ตอนต้นและหมายเลขบนทุกสไลด์ คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสไลด์ที่แน่นเกินไป ให้สไลด์มีพื้นหลังสีฟ้า"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Animasyonları ve ses efektlerini kaldırır. Başa bir genel bakış slaytı ve her slayta bir numara ekler. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve kalabalık slaytları listeler."
+            "value" : "Animasyonları ve ses efektlerini kaldırır. Başa bir genel bakış slaytı ve her slayta bir numara ekler. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve kalabalık slaytları listeler. Slaytlara mavi bir arka plan verir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Прибирає анімацію та звукові ефекти. Додає оглядовий слайд на початку й номер на кожному слайді. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список перевантажених слайдів."
+            "value" : "Прибирає анімацію та звукові ефекти. Додає оглядовий слайд на початку й номер на кожному слайді. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список перевантажених слайдів. Робить тло слайдів блакитним."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bỏ hoạt hình và hiệu ứng âm thanh. Thêm trang chiếu tổng quan ở đầu và số trên mỗi trang chiếu. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các trang chiếu quá tải."
+            "value" : "Bỏ hoạt hình và hiệu ứng âm thanh. Thêm trang chiếu tổng quan ở đầu và số trên mỗi trang chiếu. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các trang chiếu quá tải. Đặt nền xanh dương cho các trang chiếu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "移除动画和音效。在开头添加概览幻灯片，并在每张幻灯片上添加编号。保留你的字体，将长段落改为项目符号，并列出内容过多的幻灯片。"
+            "value" : "移除动画和音效。在开头添加概览幻灯片，并在每张幻灯片上添加编号。保留你的字体，将长段落改为项目符号，并列出内容过多的幻灯片。为幻灯片设置蓝色背景。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "移除動畫和音效。在開頭加入概覽投影片，並在每張投影片加上編號。保留你的字體，將長段落改為項目符號，並列出內容過多的投影片。"
+            "value" : "移除動畫和音效。在開頭加入概覽投影片，並在每張投影片加上編號。保留你的字體，將長段落改為項目符號，並列出內容過多的投影片。為投影片設定藍色背景。"
           }
         }
       }
@@ -22361,217 +22361,217 @@
         }
       }
     },
-    "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change." : {
+    "Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Gives slides a white background. Brand colours may change." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يخفف الألوان الساطعة، ويجعل الخلفيات بسيطة، ويزيل الحركة والمؤثرات الصوتية. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالتعابير المجازية. قد تتغير ألوان العلامة التجارية."
+            "value" : "يخفف الألوان الساطعة، ويجعل الخلفيات بسيطة، ويزيل الحركة والمؤثرات الصوتية. ويحافظ على خطك، ويحوّل الفقرات الطويلة إلى نقاط، ويُعدّ قائمة بالتعابير المجازية. قد تتغير ألوان العلامة التجارية. يمنح الشرائح خلفية بيضاء."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suavitza els colors vius, deixa els fons llisos i elimina l’animació i els efectes de so. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les expressions figurades. Els colors de marca poden canviar."
+            "value" : "Suavitza els colors vius, deixa els fons llisos i elimina l’animació i els efectes de so. Manté el teu tipus de lletra, converteix els paràgrafs llargs en llistes de punts i fa una llista de les expressions figurades. Els colors de marca poden canviar. Dona a les diapositives un fons blanc."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zjemňuje výrazné barvy, zjednodušuje pozadí a odstraňuje animace a zvukové efekty. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje obrazná vyjádření. Barvy značky se mohou změnit."
+            "value" : "Zjemňuje výrazné barvy, zjednodušuje pozadí a odstraňuje animace a zvukové efekty. Zachovává vaše písmo, dlouhé odstavce mění na odrážky a vypisuje obrazná vyjádření. Barvy značky se mohou změnit. Dá snímkům bílé pozadí."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn meddalu lliwiau llachar, yn gwneud cefndiroedd yn blaen ac yn tynnu animeiddio ac effeithiau sain. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru ymadroddion ffigurol. Gall lliwiau brand newid."
+            "value" : "Yn meddalu lliwiau llachar, yn gwneud cefndiroedd yn blaen ac yn tynnu animeiddio ac effeithiau sain. Yn cadw eich ffont, yn troi paragraffau hir yn bwyntiau bwled ac yn rhestru ymadroddion ffigurol. Gall lliwiau brand newid. Yn rhoi cefndir gwyn i’r sleidiau."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dæmper stærke farver, gør baggrunde ensfarvede og fjerner animationer og lydeffekter. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over billedlige udtryk. Brandfarver kan ændre sig."
+            "value" : "Dæmper stærke farver, gør baggrunde ensfarvede og fjerner animationer og lydeffekter. Beholder din skrifttype, laver lange afsnit om til punktopstillinger og laver en liste over billedlige udtryk. Brandfarver kan ændre sig. Giver dias en hvid baggrund."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mildert leuchtende Farben, macht Hintergründe einfarbig und entfernt Animationen und Toneffekte. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet Redewendungen auf. Markenfarben können sich ändern."
+            "value" : "Mildert leuchtende Farben, macht Hintergründe einfarbig und entfernt Animationen und Toneffekte. Behält Ihre Schrift bei, macht aus langen Absätzen Aufzählungspunkte und listet Redewendungen auf. Markenfarben können sich ändern. Gibt Folien einen weißen Hintergrund."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Απαλύνει τα έντονα χρώματα, κάνει τα φόντα απλά και αφαιρεί κινήσεις και ηχητικά εφέ. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις μεταφορικές εκφράσεις. Τα χρώματα της επωνυμίας μπορεί να αλλάξουν."
+            "value" : "Απαλύνει τα έντονα χρώματα, κάνει τα φόντα απλά και αφαιρεί κινήσεις και ηχητικά εφέ. Διατηρεί τη γραμματοσειρά σας, μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες και καταγράφει τις μεταφορικές εκφράσεις. Τα χρώματα της επωνυμίας μπορεί να αλλάξουν. Δίνει στις διαφάνειες λευκό φόντο."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suaviza los colores vivos, deja los fondos lisos y quita la animación y los efectos de sonido. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las expresiones figuradas. Los colores de marca pueden cambiar."
+            "value" : "Suaviza los colores vivos, deja los fondos lisos y quita la animación y los efectos de sonido. Mantiene tu tipo de letra, convierte los párrafos largos en viñetas y hace una lista de las expresiones figuradas. Los colores de marca pueden cambiar. Da a las diapositivas un fondo blanco."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pehmentää kirkkaita värejä, yksinkertaistaa taustat ja poistaa animaatiot ja äänitehosteet. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee kielikuvat. Brändivärit voivat muuttua."
+            "value" : "Pehmentää kirkkaita värejä, yksinkertaistaa taustat ja poistaa animaatiot ja äänitehosteet. Säilyttää fontin, muuttaa pitkät kappaleet luetteloiksi ja luettelee kielikuvat. Brändivärit voivat muuttua. Antaa dioille valkoisen taustan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adoucit les couleurs vives, rend les arrière-plans unis et retire les animations et les effets sonores. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des expressions figurées. Les couleurs de marque peuvent changer."
+            "value" : "Adoucit les couleurs vives, rend les arrière-plans unis et retire les animations et les effets sonores. Conserve votre police, transforme les longs paragraphes en listes à puces et dresse la liste des expressions figurées. Les couleurs de marque peuvent changer. Donne aux diapositives un arrière-plan blanc."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מרכך צבעים בוהקים, הופך רקעים לחלקים ומסיר הנפשה ואפקטים קוליים. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של ביטויים ציוריים. צבעי המותג עשויים להשתנות."
+            "value" : "מרכך צבעים בוהקים, הופך רקעים לחלקים ומסיר הנפשה ואפקטים קוליים. שומר על הגופן, הופך פסקאות ארוכות לרשימות תבליטים ומציג רשימה של ביטויים ציוריים. צבעי המותג עשויים להשתנות. נותן לשקופיות רקע לבן."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चमकीले रंगों को हल्का करता है, बैकग्राउंड सादा बनाता है और ऐनिमेशन व ध्वनि प्रभाव हटाता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और मुहावरेदार भाषा की सूची बनाता है। ब्रैंड के रंग बदल सकते हैं।"
+            "value" : "चमकीले रंगों को हल्का करता है, बैकग्राउंड सादा बनाता है और ऐनिमेशन व ध्वनि प्रभाव हटाता है। आपका फ़ॉन्ट वैसा ही रखता है, लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है और मुहावरेदार भाषा की सूची बनाता है। ब्रैंड के रंग बदल सकते हैं। स्लाइडों को सफ़ेद बैकग्राउंड देता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ublažava jarke boje, pojednostavljuje pozadine te uklanja animacije i zvučne efekte. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi izraze s prenesenim značenjem. Boje marke mogu se promijeniti."
+            "value" : "Ublažava jarke boje, pojednostavljuje pozadine te uklanja animacije i zvučne efekte. Zadržava vaš font, duge odlomke pretvara u natuknice i navodi izraze s prenesenim značenjem. Boje marke mogu se promijeniti. Slajdovima daje bijelu pozadinu."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tompítja az élénk színeket, egyszerűvé teszi a háttereket, és eltávolítja az animációkat és a hanghatásokat. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a képes kifejezéseket. A márkaszínek változhatnak."
+            "value" : "Tompítja az élénk színeket, egyszerűvé teszi a háttereket, és eltávolítja az animációkat és a hanghatásokat. Megtartja a betűtípust, a hosszú bekezdéseket felsorolássá alakítja, és listázza a képes kifejezéseket. A márkaszínek változhatnak. Fehér hátteret ad a diáknak."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melembutkan warna cerah, membuat latar belakang polos, serta menghapus animasi dan efek suara. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar ungkapan kiasan. Warna merek dapat berubah."
+            "value" : "Melembutkan warna cerah, membuat latar belakang polos, serta menghapus animasi dan efek suara. Mempertahankan font Anda, mengubah paragraf panjang menjadi poin-poin, dan membuat daftar ungkapan kiasan. Warna merek dapat berubah. Memberi slide latar belakang putih."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Attenua i colori vivaci, rende gli sfondi semplici ed elimina animazioni ed effetti sonori. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le espressioni figurate. I colori del marchio possono cambiare."
+            "value" : "Attenua i colori vivaci, rende gli sfondi semplici ed elimina animazioni ed effetti sonori. Mantiene il tuo font, trasforma i paragrafi lunghi in elenchi puntati ed elenca le espressioni figurate. I colori del marchio possono cambiare. Dà alle slide uno sfondo bianco."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "鮮やかな色を和らげ、背景を無地にし、アニメーションと効果音を取り除きます。フォントはそのままで、長い段落を箇条書きにし、比喩的な表現を一覧にします。ブランドカラーが変わることがあります。"
+            "value" : "鮮やかな色を和らげ、背景を無地にし、アニメーションと効果音を取り除きます。フォントはそのままで、長い段落を箇条書きにし、比喩的な表現を一覧にします。ブランドカラーが変わることがあります。スライドの背景を白にします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "밝은 색을 부드럽게 하고, 배경을 단순하게 만들고, 애니메이션과 음향 효과를 제거합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 비유적 표현을 목록으로 표시합니다. 브랜드 색상이 바뀔 수 있습니다."
+            "value" : "밝은 색을 부드럽게 하고, 배경을 단순하게 만들고, 애니메이션과 음향 효과를 제거합니다. 서체는 유지하고, 긴 문단을 글머리 기호로 바꾸고, 비유적 표현을 목록으로 표시합니다. 브랜드 색상이 바뀔 수 있습니다. 슬라이드 배경을 흰색으로 바꿉니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melembutkan warna terang, menjadikan latar belakang kosong dan membuang animasi serta kesan bunyi. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan ungkapan kiasan. Warna jenama mungkin berubah."
+            "value" : "Melembutkan warna terang, menjadikan latar belakang kosong dan membuang animasi serta kesan bunyi. Mengekalkan fon anda, menukar perenggan panjang kepada senarai berpoin dan menyenaraikan ungkapan kiasan. Warna jenama mungkin berubah. Memberi slaid latar belakang putih."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demper sterke farger, gjør bakgrunner ensfargede og fjerner animasjoner og lydeffekter. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over billedlige uttrykk. Merkevarefarger kan endre seg."
+            "value" : "Demper sterke farger, gjør bakgrunner ensfargede og fjerner animasjoner og lydeffekter. Beholder skrifttypen din, gjør lange avsnitt om til punktlister og lager en liste over billedlige uttrykk. Merkevarefarger kan endre seg. Gir lysbildene hvit bakgrunn."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verzacht felle kleuren, maakt achtergronden effen en verwijdert animaties en geluidseffecten. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van beeldspraak. Merkkleuren kunnen veranderen."
+            "value" : "Verzacht felle kleuren, maakt achtergronden effen en verwijdert animaties en geluidseffecten. Behoudt je lettertype, maakt van lange alinea’s opsommingen en maakt een lijst van beeldspraak. Merkkleuren kunnen veranderen. Geeft dia’s een witte achtergrond."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Łagodzi jaskrawe kolory, upraszcza tła oraz usuwa animacje i efekty dźwiękowe. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przenośnie i idiomy. Kolory marki mogą się zmienić."
+            "value" : "Łagodzi jaskrawe kolory, upraszcza tła oraz usuwa animacje i efekty dźwiękowe. Zachowuje krój pisma, zamienia długie akapity w listy punktowane i wypisuje przenośnie i idiomy. Kolory marki mogą się zmienić. Nadaje slajdom białe tło."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suaviza cores vivas, deixa os fundos lisos e remove animações e efeitos sonoros. Mantém sua fonte, transforma parágrafos longos em marcadores e lista as figuras de linguagem. As cores da marca podem mudar."
+            "value" : "Suaviza cores vivas, deixa os fundos lisos e remove animações e efeitos sonoros. Mantém sua fonte, transforma parágrafos longos em marcadores e lista as figuras de linguagem. As cores da marca podem mudar. Dá aos slides um fundo branco."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suaviza as cores vivas, torna os fundos lisos e remove animações e efeitos sonoros. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista as expressões figuradas. As cores da marca podem mudar."
+            "value" : "Suaviza as cores vivas, torna os fundos lisos e remove animações e efeitos sonoros. Mantém o seu tipo de letra, transforma parágrafos longos em listas com marcas e lista as expressões figuradas. As cores da marca podem mudar. Dá aos diapositivos um fundo branco."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuează culorile vii, simplifică fundalurile și elimină animațiile și efectele sonore. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează expresiile figurate. Culorile mărcii se pot schimba."
+            "value" : "Atenuează culorile vii, simplifică fundalurile și elimină animațiile și efectele sonore. Păstrează fontul, transformă paragrafele lungi în liste cu marcatori și listează expresiile figurate. Culorile mărcii se pot schimba. Dă diapozitivelor un fundal alb."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Смягчает яркие цвета, делает фоны простыми, убирает анимацию и звуковые эффекты. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список образных выражений. Фирменные цвета могут измениться."
+            "value" : "Смягчает яркие цвета, делает фоны простыми, убирает анимацию и звуковые эффекты. Сохраняет ваш шрифт, превращает длинные абзацы в маркированные списки и составляет список образных выражений. Фирменные цвета могут измениться. Делает фон слайдов белым."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zjemňuje výrazné farby, zjednodušuje pozadia a odstraňuje animácie a zvukové efekty. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje obrazné vyjadrenia. Farby značky sa môžu zmeniť."
+            "value" : "Zjemňuje výrazné farby, zjednodušuje pozadia a odstraňuje animácie a zvukové efekty. Zachováva vaše písmo, dlhé odseky mení na odrážky a vypisuje obrazné vyjadrenia. Farby značky sa môžu zmeniť. Dá snímkam biele pozadie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Omili žive barve, poenostavi ozadja ter odstrani animacije in zvočne učinke. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede izraze s prenesenim pomenom. Barve blagovne znamke se lahko spremenijo."
+            "value" : "Omili žive barve, poenostavi ozadja ter odstrani animacije in zvočne učinke. Ohrani vašo pisavo, dolge odstavke spremeni v alineje in navede izraze s prenesenim pomenom. Barve blagovne znamke se lahko spremenijo. Diapozitivom da belo ozadje."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dämpar starka färger, gör bakgrunder enfärgade och tar bort animeringar och ljudeffekter. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar bildliga uttryck. Varumärkesfärger kan ändras."
+            "value" : "Dämpar starka färger, gör bakgrunder enfärgade och tar bort animeringar och ljudeffekter. Behåller ditt typsnitt, gör om långa stycken till punktlistor och listar bildliga uttryck. Varumärkesfärger kan ändras. Ger bilderna en vit bakgrund."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ลดความจัดของสีสด ทำพื้นหลังให้เรียบ และเอาภาพเคลื่อนไหวและเสียงประกอบออก คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสำนวนโวหาร สีของแบรนด์อาจเปลี่ยน"
+            "value" : "ลดความจัดของสีสด ทำพื้นหลังให้เรียบ และเอาภาพเคลื่อนไหวและเสียงประกอบออก คงแบบอักษรของคุณไว้ เปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย และแสดงรายการสำนวนโวหาร สีของแบรนด์อาจเปลี่ยน ให้สไลด์มีพื้นหลังสีขาว"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parlak renkleri yumuşatır, arka planları sadeleştirir, animasyonları ve ses efektlerini kaldırır. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve mecazlı ifadeleri listeler. Marka renkleri değişebilir."
+            "value" : "Parlak renkleri yumuşatır, arka planları sadeleştirir, animasyonları ve ses efektlerini kaldırır. Yazı tipinizi korur, uzun paragrafları madde işaretlerine dönüştürür ve mecazlı ifadeleri listeler. Marka renkleri değişebilir. Slaytlara beyaz bir arka plan verir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пом’якшує яскраві кольори, робить тло простим, прибирає анімацію та звукові ефекти. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список образних висловів. Фірмові кольори можуть змінитися."
+            "value" : "Пом’якшує яскраві кольори, робить тло простим, прибирає анімацію та звукові ефекти. Зберігає ваш шрифт, перетворює довгі абзаци на марковані списки й складає список образних висловів. Фірмові кольори можуть змінитися. Робить тло слайдів білим."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Làm dịu các màu rực rỡ, làm nền đơn giản và bỏ hoạt hình cùng hiệu ứng âm thanh. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các cách nói bóng bẩy. Màu thương hiệu có thể thay đổi."
+            "value" : "Làm dịu các màu rực rỡ, làm nền đơn giản và bỏ hoạt hình cùng hiệu ứng âm thanh. Giữ phông chữ của bạn, chuyển các đoạn dài thành gạch đầu dòng và liệt kê các cách nói bóng bẩy. Màu thương hiệu có thể thay đổi. Đặt nền trắng cho các trang chiếu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "柔化鲜艳的颜色，将背景改为纯色，并移除动画和音效。保留你的字体，将长段落改为项目符号，并列出比喻说法。品牌颜色可能会改变。"
+            "value" : "柔化鲜艳的颜色，将背景改为纯色，并移除动画和音效。保留你的字体，将长段落改为项目符号，并列出比喻说法。品牌颜色可能会改变。为幻灯片设置白色背景。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "柔化鮮豔的顏色，將背景改為純色，並移除動畫和音效。保留你的字體，將長段落改為項目符號，並列出比喻說法。品牌顏色可能會改變。"
+            "value" : "柔化鮮豔的顏色，將背景改為純色，並移除動畫和音效。保留你的字體，將長段落改為項目符號，並列出比喻說法。品牌顏色可能會改變。為投影片設定白色背景。"
           }
         }
       }
@@ -25586,217 +25586,217 @@
         }
       }
     },
-    "Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points." : {
+    "Uses a clear font, larger text, more line spacing and a yellow background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستخدم خطًا واضحًا ونصًا أكبر وتباعدًا أكبر بين الأسطر وخلفية بيضاء مائلة إلى الدفء. ويزيل الخط المائل والتسطير والأحرف الكبيرة، ويحوّل الفقرات الطويلة إلى نقاط."
+            "value" : "يستخدم خطًا واضحًا ونصًا أكبر وتباعدًا أكبر بين الأسطر وخلفية صفراء. ويزيل الخط المائل والتسطير والأحرف الكبيرة، ويحوّل الفقرات الطويلة إلى نقاط."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fa servir un tipus de lletra clar, text més gran, més espai entre línies i un fons blanc trencat. Elimina la cursiva, el subratllat i les majúscules, i converteix els paràgrafs llargs en llistes de punts."
+            "value" : "Fa servir un tipus de lletra clar, text més gran, més espai entre línies i un fons groc. Elimina la cursiva, el subratllat i les majúscules, i converteix els paràgrafs llargs en llistes de punts."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Používá čitelné písmo, větší text, větší řádkování a krémově bílé pozadí. Odstraňuje kurzívu, podtržení a velká písmena a dlouhé odstavce mění na odrážky."
+            "value" : "Používá čitelné písmo, větší text, větší řádkování a žluté pozadí. Odstraňuje kurzívu, podtržení a velká písmena a dlouhé odstavce mění na odrážky."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn defnyddio ffont clir, testun mwy, mwy o fwlch rhwng llinellau a chefndir gwyn meddal. Yn tynnu italig, tanlinellu a phriflythrennau, ac yn troi paragraffau hir yn bwyntiau bwled."
+            "value" : "Yn defnyddio ffont clir, testun mwy, mwy o fwlch rhwng llinellau a chefndir melyn. Yn tynnu italig, tanlinellu a phriflythrennau, ac yn troi paragraffau hir yn bwyntiau bwled."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bruger en tydelig skrifttype, større tekst, større linjeafstand og en råhvid baggrund. Fjerner kursiv, understregning og store bogstaver og laver lange afsnit om til punktopstillinger."
+            "value" : "Bruger en tydelig skrifttype, større tekst, større linjeafstand og en gul baggrund. Fjerner kursiv, understregning og store bogstaver og laver lange afsnit om til punktopstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verwendet eine klare Schrift, größeren Text, mehr Zeilenabstand und einen cremeweißen Hintergrund. Entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter und macht aus langen Absätzen Aufzählungspunkte."
+            "value" : "Verwendet eine klare Schrift, größeren Text, mehr Zeilenabstand und einen gelben Hintergrund. Entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter und macht aus langen Absätzen Aufzählungspunkte."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Χρησιμοποιεί ευανάγνωστη γραμματοσειρά, μεγαλύτερο κείμενο, μεγαλύτερο διάστιχο και υπόλευκο φόντο. Αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία και μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες."
+            "value" : "Χρησιμοποιεί ευανάγνωστη γραμματοσειρά, μεγαλύτερο κείμενο, μεγαλύτερο διάστιχο και κίτρινο φόντο. Αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία και μετατρέπει τις μεγάλες παραγράφους σε κουκκίδες."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa un tipo de letra claro, texto más grande, más interlineado y un fondo blanco roto. Quita la cursiva, el subrayado y las mayúsculas, y convierte los párrafos largos en viñetas."
+            "value" : "Usa un tipo de letra claro, texto más grande, más interlineado y un fondo amarillo. Quita la cursiva, el subrayado y las mayúsculas, y convierte los párrafos largos en viñetas."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Käyttää selkeää fonttia, suurempaa tekstiä, väljempää riviväliä ja luonnonvalkoista taustaa. Poistaa kursiivin, alleviivaukset ja suuraakkoset sekä muuttaa pitkät kappaleet luetteloiksi."
+            "value" : "Käyttää selkeää fonttia, suurempaa tekstiä, väljempää riviväliä ja keltaista taustaa. Poistaa kursiivin, alleviivaukset ja suuraakkoset sekä muuttaa pitkät kappaleet luetteloiksi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Utilise une police claire, un texte plus grand, un interligne plus large et un arrière-plan blanc cassé. Retire l’italique, le soulignement et les majuscules, et transforme les longs paragraphes en listes à puces."
+            "value" : "Utilise une police claire, un texte plus grand, un interligne plus large et un arrière-plan jaune. Retire l’italique, le soulignement et les majuscules, et transforme les longs paragraphes en listes à puces."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "משתמש בגופן ברור, בטקסט גדול יותר, במרווח שורות גדול יותר וברקע לבן־שבור. מסיר הטיה, קו תחתון ואותיות גדולות, והופך פסקאות ארוכות לרשימות תבליטים."
+            "value" : "משתמש בגופן ברור, בטקסט גדול יותר, במרווח שורות גדול יותר וברקע צהוב. מסיר הטיה, קו תחתון ואותיות גדולות, והופך פסקאות ארוכות לרשימות תבליטים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साफ़ फ़ॉन्ट, बड़ा टेक्स्ट, पंक्तियों के बीच ज़्यादा जगह और हल्का सफ़ेद बैकग्राउंड इस्तेमाल करता है। इटैलिक, रेखांकन और बड़े अक्षर हटाता है, और लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है।"
+            "value" : "साफ़ फ़ॉन्ट, बड़ा टेक्स्ट, पंक्तियों के बीच ज़्यादा जगह और पीला बैकग्राउंड इस्तेमाल करता है। इटैलिक, रेखांकन और बड़े अक्षर हटाता है, और लंबे पैराग्राफ़ को बुलेट पॉइंट में बदलता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Koristi jasan font, veći tekst, veći prored i prljavobijelu pozadinu. Uklanja kurziv, podcrtavanje i velika slova te duge odlomke pretvara u natuknice."
+            "value" : "Koristi jasan font, veći tekst, veći prored i žutu pozadinu. Uklanja kurziv, podcrtavanje i velika slova te duge odlomke pretvara u natuknice."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jól olvasható betűtípust, nagyobb szöveget, nagyobb sorközt és törtfehér hátteret használ. Eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt, a hosszú bekezdéseket pedig felsorolássá alakítja."
+            "value" : "Jól olvasható betűtípust, nagyobb szöveget, nagyobb sorközt és sárga hátteret használ. Eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt, a hosszú bekezdéseket pedig felsorolássá alakítja."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menggunakan font yang jelas, teks lebih besar, spasi baris lebih lebar, dan latar belakang putih gading. Menghapus huruf miring, garis bawah, dan huruf kapital semua, serta mengubah paragraf panjang menjadi poin-poin."
+            "value" : "Menggunakan font yang jelas, teks lebih besar, spasi baris lebih lebar, dan latar belakang kuning. Menghapus huruf miring, garis bawah, dan huruf kapital semua, serta mengubah paragraf panjang menjadi poin-poin."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa un font chiaro, testo più grande, interlinea più ampia e uno sfondo bianco sporco. Elimina corsivo, sottolineature e maiuscole e trasforma i paragrafi lunghi in elenchi puntati."
+            "value" : "Usa un font chiaro, testo più grande, interlinea più ampia e uno sfondo giallo. Elimina corsivo, sottolineature e maiuscole e trasforma i paragrafi lunghi in elenchi puntati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "読みやすいフォント、大きめの文字、広めの行間、オフホワイトの背景を使用します。斜体、下線、すべて大文字の表記を取り除き、長い段落を箇条書きにします。"
+            "value" : "読みやすいフォント、大きめの文字、広めの行間、黄色の背景を使用します。斜体、下線、すべて大文字の表記を取り除き、長い段落を箇条書きにします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "읽기 쉬운 서체, 더 큰 텍스트, 더 넓은 줄 간격, 미색 배경을 사용합니다. 기울임꼴, 밑줄, 전체 대문자를 없애고 긴 문단을 글머리 기호로 바꿉니다."
+            "value" : "읽기 쉬운 서체, 더 큰 텍스트, 더 넓은 줄 간격, 노란색 배경을 사용합니다. 기울임꼴, 밑줄, 전체 대문자를 없애고 긴 문단을 글머리 기호로 바꿉니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menggunakan fon yang jelas, teks yang lebih besar, jarak baris yang lebih luas dan latar belakang putih pudar. Membuang huruf condong, garis bawah dan huruf besar semua, serta menukar perenggan panjang kepada senarai berpoin."
+            "value" : "Menggunakan fon yang jelas, teks yang lebih besar, jarak baris yang lebih luas dan latar belakang kuning. Membuang huruf condong, garis bawah dan huruf besar semua, serta menukar perenggan panjang kepada senarai berpoin."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bruker en tydelig skrifttype, større tekst, større linjeavstand og en offwhite bakgrunn. Fjerner kursiv, understreking og store bokstaver, og gjør lange avsnitt om til punktlister."
+            "value" : "Bruker en tydelig skrifttype, større tekst, større linjeavstand og en gul bakgrunn. Fjerner kursiv, understreking og store bokstaver, og gjør lange avsnitt om til punktlister."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gebruikt een duidelijk lettertype, grotere tekst, meer regelafstand en een gebroken witte achtergrond. Verwijdert cursief, onderstreping en hoofdletters en maakt van lange alinea’s opsommingen."
+            "value" : "Gebruikt een duidelijk lettertype, grotere tekst, meer regelafstand en een gele achtergrond. Verwijdert cursief, onderstreping en hoofdletters en maakt van lange alinea’s opsommingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stosuje czytelny krój pisma, większy tekst, większe odstępy między wierszami i złamaną biel w tle. Usuwa kursywę, podkreślenia i wielkie litery oraz zamienia długie akapity w listy punktowane."
+            "value" : "Stosuje czytelny krój pisma, większy tekst, większe odstępy między wierszami i żółte tło. Usuwa kursywę, podkreślenia i wielkie litery oraz zamienia długie akapity w listy punktowane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa uma fonte clara, texto maior, mais espaço entre linhas e fundo branco suave. Remove itálico, sublinhado e maiúsculas e transforma parágrafos longos em marcadores."
+            "value" : "Usa uma fonte clara, texto maior, mais espaço entre linhas e fundo amarelo. Remove itálico, sublinhado e maiúsculas e transforma parágrafos longos em marcadores."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa um tipo de letra claro, texto maior, mais espaço entre linhas e um fundo branco suave. Remove o itálico, o sublinhado e as maiúsculas e transforma parágrafos longos em listas com marcas."
+            "value" : "Usa um tipo de letra claro, texto maior, mais espaço entre linhas e um fundo amarelo. Remove o itálico, o sublinhado e as maiúsculas e transforma parágrafos longos em listas com marcas."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Folosește un font clar, text mai mare, spațiere mai mare între rânduri și un fundal alb-crem. Elimină cursivele, sublinierile și majusculele și transformă paragrafele lungi în liste cu marcatori."
+            "value" : "Folosește un font clar, text mai mare, spațiere mai mare între rânduri și un fundal galben. Elimină cursivele, sublinierile și majusculele și transformă paragrafele lungi în liste cu marcatori."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Использует чёткий шрифт, более крупный текст, больший межстрочный интервал и кремово-белый фон. Убирает курсив, подчёркивание и прописные буквы, превращает длинные абзацы в маркированные списки."
+            "value" : "Использует чёткий шрифт, более крупный текст, больший межстрочный интервал и жёлтый фон. Убирает курсив, подчёркивание и прописные буквы, превращает длинные абзацы в маркированные списки."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Používa čitateľné písmo, väčší text, väčšie riadkovanie a krémovobiele pozadie. Odstraňuje kurzívu, podčiarknutie a veľké písmená a dlhé odseky mení na odrážky."
+            "value" : "Používa čitateľné písmo, väčší text, väčšie riadkovanie a žlté pozadie. Odstraňuje kurzívu, podčiarknutie a veľké písmená a dlhé odseky mení na odrážky."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uporabi jasno pisavo, večje besedilo, večji razmik med vrsticami in umazano belo ozadje. Odstrani ležeči tisk, podčrtavanje in velike črke ter dolge odstavke spremeni v alineje."
+            "value" : "Uporabi jasno pisavo, večje besedilo, večji razmik med vrsticami in rumeno ozadje. Odstrani ležeči tisk, podčrtavanje in velike črke ter dolge odstavke spremeni v alineje."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Använder ett tydligt typsnitt, större text, större radavstånd och en benvit bakgrund. Tar bort kursiv stil, understrykningar och versaler och gör om långa stycken till punktlistor."
+            "value" : "Använder ett tydligt typsnitt, större text, större radavstånd och en gul bakgrund. Tar bort kursiv stil, understrykningar och versaler och gör om långa stycken till punktlistor."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ใช้แบบอักษรที่ชัดเจน ข้อความใหญ่ขึ้น ระยะห่างระหว่างบรรทัดมากขึ้น และพื้นหลังสีขาวนวล เอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก และเปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย"
+            "value" : "ใช้แบบอักษรที่ชัดเจน ข้อความใหญ่ขึ้น ระยะห่างระหว่างบรรทัดมากขึ้น และพื้นหลังสีเหลือง เอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก และเปลี่ยนย่อหน้ายาวเป็นหัวข้อย่อย"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Net bir yazı tipi, daha büyük metin, daha geniş satır aralığı ve kırık beyaz arka plan kullanır. İtalikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır, uzun paragrafları madde işaretlerine dönüştürür."
+            "value" : "Net bir yazı tipi, daha büyük metin, daha geniş satır aralığı ve sarı arka plan kullanır. İtalikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır, uzun paragrafları madde işaretlerine dönüştürür."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Використовує чіткий шрифт, більший текст, більший міжрядковий інтервал і кремово-біле тло. Прибирає курсив, підкреслення й великі літери та перетворює довгі абзаци на марковані списки."
+            "value" : "Використовує чіткий шрифт, більший текст, більший міжрядковий інтервал і жовте тло. Прибирає курсив, підкреслення й великі літери та перетворює довгі абзаци на марковані списки."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dùng phông chữ rõ ràng, chữ lớn hơn, giãn dòng rộng hơn và nền trắng ngà. Bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ, đồng thời chuyển các đoạn dài thành gạch đầu dòng."
+            "value" : "Dùng phông chữ rõ ràng, chữ lớn hơn, giãn dòng rộng hơn và nền màu vàng. Bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ, đồng thời chuyển các đoạn dài thành gạch đầu dòng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使用清晰的字体、更大的文字、更宽的行距和米白色背景。去除斜体、下划线和全大写，并将长段落改为项目符号。"
+            "value" : "使用清晰的字体、更大的文字、更宽的行距和黄色背景。去除斜体、下划线和全大写，并将长段落改为项目符号。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使用清晰的字體、較大的文字、較寬的行距和米白色背景。移除斜體、底線和全大寫，並將長段落改為項目符號。"
+            "value" : "使用清晰的字體、較大的文字、較寬的行距和黃色背景。移除斜體、底線和全大寫，並將長段落改為項目符號。"
           }
         }
       }

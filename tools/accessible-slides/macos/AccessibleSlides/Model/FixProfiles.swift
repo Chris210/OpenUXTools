@@ -145,6 +145,19 @@ struct ProfileSwitches {
         return values
     }
 
+    /// Presets brought no background colour until 30 December 2026. The limits
+    /// of the preset in use, when only its colour is missing, so an update adds
+    /// the colour and does not turn the profile into Custom.
+    func limitsMissingColour() -> Preset.Limits? {
+        guard !enabled.isEmpty, settings.backgroundColour == EngineSettings.defaults.backgroundColour else { return nil }
+        return catalogue.reviewPresets.first { preset in
+            var old = preset.settings
+            old.backgroundColour = nil
+            return preset.settings.backgroundColour != nil && hasLimits(old)
+                && catalogue.checks.allSatisfy { enabled[$0.id] == nil || enabled[$0.id] == preset.isOn($0, at: catalogue.level) }
+        }?.settings
+    }
+
     /// Reading level was made only at AAA until it joined A and AA as good
     /// practice. The switch saved for AAA must not turn a built-in profile
     /// into Custom, so once, at A or AA, it follows the profile in use.

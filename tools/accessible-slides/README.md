@@ -102,7 +102,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
-### Neurodivergent-friendly changes (23, plus background colour in Settings)
+### Neurodivergent-friendly changes (24)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
@@ -118,7 +118,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Language | Reading level | At A and AA, lists slides in English that need more than nine years of schooling (adjustable up to 18, or to an [IELTS band](#ielts-bands-as-a-reading-level-limit)), by the Flesch–Kincaid formula (Kincaid et al., 1975). Good practice, not a WCAG A or AA criterion. An estimate, for slides with 30 words or more. Wording is never changed. At AAA it is the accessibility check above, always at nine years | |
 | Language | Paragraphs as bullet points | Turns a paragraph of three or more sentences into bullet points, one sentence each, only where the text box (grown downwards if needed) stays on the slide and touches no other object. Otherwise the paragraph stays and gets a comment. Wording is never changed | Autistic, dyslexic, ADHD |
 | Language | Figures of speech | Lists idioms such as “piece of cake” that may be read literally, with a plainer alternative, from a list of about 85 UK idioms kept in the app. Wording is never changed | Autistic |
-| Colour and backgrounds | Background colour (set in Settings) | Gives every slide the colour chosen in Settings before contrast is checked: Default (the deck’s own), Dyslexia (yellow), ADHD (blue) or Autism (white). See [Background colours](#background-colours) | Autistic, dyslexic, ADHD |
+| Colour and backgrounds | Background colour | Gives every slide one colour before contrast is checked: Dyslexia (yellow), ADHD (blue) or Autism (white). The Dyslexia, ADHD and Autism presets bring their own; otherwise slides keep their backgrounds until you choose one. See [Background colours](#background-colours) | Autistic, dyslexic, ADHD |
 | Colour and backgrounds | Soft background | Off-white instead of pure white behind every slide with text to read, including slides that also hold a picture. A slide that is only a picture stays white. A picture or logo with a white box around it can show against the off-white | Dyslexic |
 | Colour and backgrounds | Plain backgrounds behind text | Replaces picture, pattern and gradient slide backgrounds with a plain colour, for you to check | Autistic, dyslexic |
 | Colour and backgrounds | Plain fills instead of patterns | Replaces striped, dotted and checked fills with a plain colour that looks like the pattern from a distance | Autistic |
@@ -156,7 +156,7 @@ The limits are the average Flesch–Kincaid grade of the reading texts in the Ca
 
 #### Background colours
 
-Settings › Slide background colour applies one colour to every slide before any contrast check, so text contrast is measured against it. Slides whose background, layout or master holds a picture keep their own background, as with Plain backgrounds behind text. Picture, pattern and gradient backgrounds are only replaced when Plain backgrounds behind text is on. When Text contrast is off, a slide keeps its background if the new colour would leave text below the contrast minimum. Soft background is not used when a colour is chosen.
+The Dyslexia, ADHD and Autism [presets](#presets) give slides the matching colour. To keep the deck’s own backgrounds, switch **Background colour** off on Choose fixes (in the Mac app also in Settings › Automatic). In the Mac app, the menu under the switch offers the other colours. The change applies one colour to every slide before any contrast check, so text contrast is measured against it. Slides whose background, layout or master holds a picture keep their own background, as with Plain backgrounds behind text. Picture, pattern and gradient backgrounds are only replaced when Plain backgrounds behind text is on. When Text contrast is off, a slide keeps its background if the new colour would leave text below the contrast minimum. Soft background is not used when a colour is chosen.
 
 | Option | Colour | Where the colour comes from |
 | --- | --- | --- |
@@ -189,7 +189,8 @@ Every preset makes every accessibility (WCAG) change. This table shows the neuro
 | Left-aligned text | Yes | Yes | – | – | Yes | – | – |
 | Bold for emphasis | Yes | Yes | – | – | Yes | – | – |
 | No continuous capitals | Yes | Yes | – | – | Yes | – | – |
-| Soft background | Yes | Yes | – | – | – | – | – |
+| Background colour | Your choice | Yellow | White | Blue | Your choice | Your choice | – |
+| Soft background | Yes | If Background colour is off | – | – | – | – | – |
 | Plain backgrounds behind text | Yes | Yes | Yes | – | Yes | – | – |
 | Reduce motion | Yes | – | Yes | Yes | – | – | – |
 | Busy slides | – | Yes | Yes | Yes | – | – | – |
@@ -223,13 +224,13 @@ At WCAG level AAA, the reading level limit is always nine years.
 
 **Where these come from**
 
-- **Dyslexia, Autism and ADHD** make the changes with that tag in the table [above](#neurodivergent-friendly-changes-23-plus-background-colour-in-settings), plus Leftover text, Long sentences and Reading level. A new change joins the right presets when it is given its tags.
+- **Dyslexia, Autism and ADHD** make the changes with that tag in the table [above](#neurodivergent-friendly-changes-24), plus Leftover text, Long sentences and Reading level. A new change joins the right presets when it is given its tags.
 - **25 words** is the GOV.UK limit for a sentence (Vincent, 2014). **10 words** for primary schools, **15** for secondary schools and **20** for work are our choices.
 - **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5, used for secondary schools and for work, where readers' education varies. **6 years** for primary schools is our choice, as primary school in England ends after Year 6. It is an upper limit, so it does not suit the youngest classes. Reading level only checks slides with 30 words or more, so it says nothing about many primary school slides. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
 - **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 
-**What a preset leaves alone:** your font, background colour and WCAG level. These stay as chosen in Settings, except that Accessibility only does not apply a background colour. Choosing a preset sets every switch. In the Mac app the answer and the switches are remembered and shared by both modes and Shortcuts; Settings › Automatic shows the same switches as Choose fixes.
+**What a preset leaves alone:** your font and WCAG level. Presets without a background colour of their own keep the one you chose, except that Accessibility only does not apply any. Choosing a preset sets every switch. In the Mac app the answer and the switches are remembered and shared by both modes and Shortcuts; Settings › Automatic shows the same switches as Choose fixes.
 
 ### Large slides
 

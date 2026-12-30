@@ -48,6 +48,27 @@ test('dyslexia, autism and ADHD make every change tagged as helping, and none ta
   }
 });
 
+test('dyslexia, autism and ADHD give slides their own background colour, unless it is switched off', () => {
+  const files = { ...deckFiles(), 'ppt/slides/slide1.xml': slideXml(box({ id: 2, name: 'Body', paras: para(run('Words')) })) };
+  const colour = (p, enabled = {}) => {
+    const o = options(p);
+    return /<p:bg>.*?srgbClr val="(\w{6})"/.exec(apply(files, { ...o, enabled: { ...o.enabled, ...enabled } }, 1).slide)?.[1].toUpperCase();
+  };
+  for (const [need, hex, word] of [['dyslexia', 'F8FD89', 'yellow'], ['adhd', 'D6E9F8', 'blue'], ['autism', 'FFFFFF', 'white']]) {
+    for (const audience of AUDIENCES) {
+      const p = preset(`${need}-${audience}`);
+      assert.equal(p.settings.backgroundColour, need);
+      assert.match(p.description, new RegExp(`a ${word} background`));
+    }
+    const p = preset(`${need}-university`);
+    // A deck that is white already needs no change for autism.
+    if (need === 'autism') continue;
+    assert.equal(colour(p), hex);
+    assert.notEqual(colour(p, { 'background-colour': false }), hex);
+  }
+  for (const p of presets.filter((p) => !p.audience)) assert.equal(p.settings.backgroundColour, undefined, p.id);
+});
+
 test('the words match the changes', () => {
   assert.ok(on('autism-secondary').includes('calm-colours') && !on('autism-secondary').includes('dyslexia-font'));
   assert.ok(['overview-slide', 'slide-numbers', 'busy-slides'].every((id) => on('adhd-secondary').includes(id)) && !on('adhd-secondary').includes('dyslexia-font'));
