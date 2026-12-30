@@ -365,7 +365,10 @@ private struct ExampleSlide: View {
         isFixed && model.catalogue?.checks.contains { $0.id == id } == true && model.isOn(id)
     }
 
-    private var background: Contrast.RGB { makes("soft-background") ? Self.offWhite : Self.white }
+    private var background: Contrast.RGB {
+        if makes("background-colour"), let chosen = SlideBackground(rawValue: model.settings.backgroundColour)?.rgb { return chosen }
+        return makes("soft-background") ? Self.offWhite : Self.white
+    }
 
     private func colour(_ original: Contrast.RGB) -> Color {
         let needed: CGFloat = model.settings.wcagLevel == .aaa ? 7 : 4.5

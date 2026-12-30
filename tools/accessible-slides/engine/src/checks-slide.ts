@@ -87,7 +87,7 @@ function isWhite(fill: Fill): boolean {
 }
 
 /**
- * The background colour chosen in Settings, or null when the deck keeps its
+ * The background colour in the settings, or null when the deck keeps its
  * own backgrounds (the default) or the Background colour change is off.
  */
 export function chosenBackground(ctx: Context): RGB | null {
@@ -165,7 +165,7 @@ export function checkPlainBackgrounds(ctx: Context): void {
 }
 
 export function checkSoftBackground(ctx: Context): void {
-  // A background colour chosen in Settings wins, including white for autistic readers.
+  // A chosen background colour wins, including white for autistic readers.
   if (chosenBackground(ctx)) return;
   // Text always gets the soft background, even beside a picture (Chris, 25
   // December 2026). A slide that is only a picture stays white.

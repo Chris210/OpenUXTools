@@ -5,7 +5,7 @@ import AppKit
 import AVFoundation
 import SwiftUI
 
-/// The background colours offered in Settings. The colour values live in
+/// The background colours offered on Choose fixes. The colour values live in
 /// the engine (BACKGROUND_COLOURS in catalogue.ts); these are the names and
 /// the evidence shown beside the menu.
 enum SlideBackground: String, CaseIterable, Identifiable {
@@ -22,13 +22,13 @@ enum SlideBackground: String, CaseIterable, Identifiable {
         }
     }
 
-    /// The colour, for the swatch beside the menu. Matches BACKGROUND_COLOURS in the engine.
-    var swatch: Color? {
+    /// The colour, for the swatch beside the menu and the example slide in setup. Matches BACKGROUND_COLOURS in the engine.
+    var rgb: Contrast.RGB? {
         switch self {
         case .deckDefault: nil
-        case .dyslexia: Color(red: 0xF8 / 255, green: 0xFD / 255, blue: 0x89 / 255)
-        case .adhd: Color(red: 0xD6 / 255, green: 0xE9 / 255, blue: 0xF8 / 255)
-        case .autism: .white
+        case .dyslexia: Contrast.RGB(r: 0xF8 / 255, g: 0xFD / 255, b: 0x89 / 255)
+        case .adhd: Contrast.RGB(r: 0xD6 / 255, g: 0xE9 / 255, b: 0xF8 / 255)
+        case .autism: Contrast.RGB(r: 1, g: 1, b: 1)
         }
     }
 
@@ -354,8 +354,7 @@ private struct ProfilesSettingsPane: View {
 }
 
 /// The background colour for every slide, with its swatch and evidence.
-/// Shown on Choose fixes under Soft background, where the slide background
-/// is decided.
+/// Shown on Choose fixes while Background colour is on.
 struct BackgroundColourControl: View {
     @Environment(AppModel.self) private var model
 
@@ -366,15 +365,15 @@ struct BackgroundColourControl: View {
             TitledMenu(title: "Background colour") {
                 Picker("Background colour", selection: Binding(
                     get: { choice },
-                    set: { model.binding(\.backgroundColour, for: "soft-background").wrappedValue = $0.rawValue }
+                    set: { model.binding(\.backgroundColour, for: "background-colour").wrappedValue = $0.rawValue }
                 )) {
                     ForEach(SlideBackground.allCases) { Text($0.label).menuText().tag($0) }
                 }
             }
             HStack(alignment: .firstTextBaseline, spacing: OUX.space2) {
-                if let swatch = choice.swatch {
+                if let rgb = choice.rgb {
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(swatch)
+                        .fill(Color(red: rgb.r, green: rgb.g, blue: rgb.b))
                         .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(OUX.border, lineWidth: 1))
                         .frame(width: 20, height: 20)
                         .accessibilityHidden(true)
@@ -414,7 +413,7 @@ struct HelpTopic: Identifiable {
             HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes the changes chosen in Settings › Automatic and takes you straight to saving. Suggested alt text and titles are written into the copy unless you choose there to leave them as comments, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. EverySlide remembers your choice.")),
             HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2. Alt text and titles suggested by EverySlide may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
             HelpTopic(id: "formats", title: String(localized: "Keynote and OpenDocument"), text: String(localized: "EverySlide reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it.")),
-            HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Soft background, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),
+            HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Background colour, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),
             HelpTopic(id: "bullets", title: String(localized: "Bullet points and reward symbols"), text: String(localized: "A paragraph of three or more sentences becomes bullet points, one sentence each, only where the longer list still fits without touching anything else on the slide. Otherwise it is left as it is and gets a comment. Stars, trophies, medals and similar symbols that may be used as rewards get a comment suggesting gold coins, the reward icon most preferred in Otermans et al. (2026). Nothing is changed for them.")),
             HelpTopic(id: "pdf", title: String(localized: "PDF files"), text: String(localized: "A PDF has lost the slide titles, reading order and structure that EverySlide needs, so choose the original presentation whenever you can. If you only have the PDF, the Import screen offers to convert it to slides with LibreOffice, which is free. The result is a guess: slide titles will be missing, text may be split into separate boxes and the layout may change, so check every slide carefully. The PDF itself is not changed. The Make Slides Accessible action does not convert PDFs.")),
             HelpTopic(id: "shortcuts", title: String(localized: "Shortcuts, Siri, Spotlight and Finder"), text: String(localized: "The Make Slides Accessible action applies every Automatic Mode fix to a presentation without opening a window, and saves the copy next to the original. No one checks this copy before it is saved, so suggested alt text and slide titles are never written into it: each is left as a comment on its slide for you to check. Find it in the Shortcuts app, ask Siri to “Make slides accessible with EverySlide”, or search for it in Spotlight. To use it in Finder, make a shortcut with this action, then in the shortcut’s details turn on Use as Quick Action and Finder. You can then Control-click a presentation and choose Quick Actions.")),

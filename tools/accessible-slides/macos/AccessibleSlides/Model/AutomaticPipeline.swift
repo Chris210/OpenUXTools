@@ -57,6 +57,10 @@ enum AutomaticPipeline {
         catalogue.level = settings.wcagLevel
         // The same profile as in the window.
         let stored = UserDefaults.standard.dictionary(forKey: "profile") as? [String: Bool] ?? [:]
+        if !UserDefaults.standard.bool(forKey: ProfileAnswer.hasColourKey),
+           let limits = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).limitsMissingColour() {
+            settings = settings.applying(limits)
+        }
         var enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
         if let old = OldAutomaticChoices.saved(in: catalogue) {
             enabled = old.enabled

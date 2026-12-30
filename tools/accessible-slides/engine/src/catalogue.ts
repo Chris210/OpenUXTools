@@ -319,7 +319,7 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
   },
   {
     id: 'background-colour', standard: 'neurodivergent', group: 'Colour and backgrounds', title: 'Background colour',
-    description: 'Gives every slide the background colour chosen under Soft background (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.',
+    description: 'Gives every slide one background colour (yellow, blue or white), before contrast is checked. Slides with pictures in their background or template are left as they are. Off when the presentation’s own backgrounds are kept.',
     reference: `${OTERMANS}; ${RELLO}`, behaviour: 'auto', defaultOn: true,
   },
   {
@@ -471,7 +471,8 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 /**
- * Background colours offered in Settings (Chris, 16 December 2026). The
+ * Background colours, each brought by the preset for its need (Chris, 16 and
+ * 29 December 2026), or chosen on Choose fixes in the Mac app. The
  * colour each group preferred comes from Otermans et al. (2026), who named
  * colours but gave no colour values:
  *   - dyslexia: yellow, preferred by the dyslexia, dyscalculia and dyspraxia

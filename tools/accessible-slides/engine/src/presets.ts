@@ -7,13 +7,13 @@
 // A preset holds no list of its own for dyslexia, autism or ADHD: it makes
 // the changes tagged "Helps: …" in catalogue.ts, so a new change joins the
 // right presets when it is given its tags. Every preset makes every WCAG
-// check. None changes the font, the background colour or the WCAG level
-// chosen in Settings, because those are the person's own.
+// check. Dyslexia, autism and ADHD bring their background colour. None changes
+// the font or the WCAG level, because those are the person's own.
 
 import { CHECKS, LEVELS, checksAt } from './catalogue.ts';
-import type { CheckDefinition, CheckId, Helps, Level, Settings } from './catalogue.ts';
+import type { BackgroundChoice, CheckDefinition, CheckId, Helps, Level, Settings } from './catalogue.ts';
 
-type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceWords' | 'readingLimit'>>;
+type PresetSettings = Partial<Pick<Settings, 'minimumPointSize' | 'longSentenceWords' | 'readingLimit' | 'backgroundColour'>>;
 
 export interface Preset {
   id: string;
@@ -46,7 +46,7 @@ const FIRST_AUDIENCE = 'university';
 /** The changes the audience's limits belong to. */
 const LANGUAGE: CheckId[] = ['long-sentences', 'reading-level'];
 
-/** Useful to anyone, or set by the person: a background colour does nothing until one is chosen. */
+/** Useful to anyone, or set by the person or the need: a background colour does nothing until there is one. */
 const ALWAYS: CheckId[] = ['leftover-text', 'background-colour'];
 
 /** The changes that are on: every WCAG check, and the ones `wanted` picks. */
@@ -56,12 +56,12 @@ const on = (wanted: (check: CheckDefinition) => boolean): Preset['on'] =>
 const these = (...ids: CheckId[]) => ({ on: on((c) => [...ALWAYS, ...ids].includes(c.id)), lists: [...new Set([...ALWAYS, ...ids])] });
 const everything = CHECKS.map((c) => c.id);
 
-const forNeed = (id: string, need: string, helps: Helps, description: string): Preset[] =>
+const forNeed = (id: Exclude<BackgroundChoice, 'default'>, need: string, helps: Helps, description: string): Preset[] =>
   AUDIENCES.map((a) => ({
     ...these(...CHECKS.filter((c) => c.helps.includes(helps)).map((c) => c.id), ...LANGUAGE),
     id: `${id}-${a.id}`, need, audience: a.audience, first: a.id === FIRST_AUDIENCE, description,
     note: `Lists sentences of more than ${a.words} words, and slides that need more than ${a.years} years of schooling to read.`,
-    settings: { longSentenceWords: a.words, readingLimit: String(a.years) },
+    settings: { longSentenceWords: a.words, readingLimit: String(a.years), backgroundColour: id },
   }));
 
 /** The preset for a need: for the same audience as now if it has one. */
@@ -77,11 +77,11 @@ export const PRESETS: Preset[] = [
     on: on((c) => c.defaultOn), lists: everything,
   },
   ...forNeed('dyslexia', 'Dyslexia', 'dyslexic',
-    'Uses a clear font, larger text, more line spacing and an off-white background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),
+    'Uses a clear font, larger text, more line spacing and a yellow background. Removes italics, underlining and capitals, and turns long paragraphs into bullet points.'),
   ...forNeed('autism', 'Autism', 'autistic',
-    'Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Brand colours may change.'),
+    'Softens bright colours, makes backgrounds plain and removes animation and sound effects. Keeps your font, turns long paragraphs into bullet points and lists figures of speech. Gives slides a white background. Brand colours may change.'),
   ...forNeed('adhd', 'ADHD', 'adhd',
-    'Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides.'),
+    'Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides. Gives slides a blue background.'),
   {
     id: 'low-vision', need: 'Low vision', audience: '', first: true, note: '', settings: { minimumPointSize: 32 },
     description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.',

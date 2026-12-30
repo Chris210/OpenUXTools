@@ -205,9 +205,7 @@ private struct SettingRow: View {
                     .accessibilityIdentifier("fix-\(check.id)")
             }
             if !check.helps.isEmpty { HelpsTags(helps: check.helps).padding(.top, OUX.space1) }
-            // The background colour is its own choice, so it stays visible
-            // when Soft background is off.
-            if model.isOn(check.id) || check.id == "soft-background" { extraControl }
+            if model.isOn(check.id) { extraControl }
         }
         .padding(.horizontal, OUX.space5)
         .padding(.vertical, OUX.space4)
@@ -258,9 +256,7 @@ private struct SettingRow: View {
             }
             .ouxFont(.body)
             .padding(.top, OUX.space2)
-        case "soft-background":
-            // The slide background colour is chosen here, beside the change
-            // that softens white backgrounds (one place for backgrounds).
+        case "background-colour":
             BackgroundColourControl()
                 .padding(.top, OUX.space2)
         case "long-sentences":

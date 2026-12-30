@@ -77,6 +77,9 @@ test('every check is listed once: with what it found, or as finding nothing', ()
   const some = deck([item('text-contrast', 1)]);
   assert.deepEqual(rows(some, 'wcag').map((r) => r.check.id), ['text-contrast']);
   assert.equal(clear(some, 'wcag').length + 1, checksIn('wcag').length);
+  // Anyone brings no background colour, so that switch is not listed.
+  assert.equal(clear(some, 'neurodivergent').length + 1, checksIn('neurodivergent').length);
+  choosePreset(some, presetFor('ADHD', 'Work'));
   assert.equal(clear(some, 'neurodivergent').length, checksIn('neurodivergent').length);
 });
 
@@ -88,6 +91,8 @@ test('choosing a preset sets every switch and its limits, and counts later chang
   assert.equal(chosen.enabled['larger-text'], true);
   assert.equal(chosen.enabled['overview-slide'], false);
   assert.equal(runOptions(chosen).settings!.longSentenceWords, 25);
+  assert.equal(runOptions(chosen).settings!.backgroundColour, 'dyslexia');
+  assert.equal(chosen.enabled['background-colour'], true);
   assert.equal(changedSwitches(chosen), 0);
   chosen.enabled['larger-text'] = false;
   assert.equal(changedSwitches(chosen), 1);

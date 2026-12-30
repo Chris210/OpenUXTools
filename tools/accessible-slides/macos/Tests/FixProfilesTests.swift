@@ -78,6 +78,23 @@ for preset in catalogue.presets {
 }
 check(ProfileChoice.custom.presetID == nil && ProfileChoice.saved(UUID()).presetID == nil, "a person's own profile is not a preset")
 
+// The one-time gift of a preset's background colour to a person who already used it.
+for preset in catalogue.reviewPresets {
+    var before = values { preset.isOn($0, at: .aa) }
+    before["background-colour"] = nil
+    var old = preset.settings
+    old.backgroundColour = nil
+    let given = switches(before, settings.applying(old)).limitsMissingColour()
+    check(given == (preset.settings.backgroundColour == nil ? nil : preset.settings), "\(preset.id) is given its colour if it has one")
+    guard let given else { continue }
+    check(switches(before, settings.applying(given)).limitsMissingColour() == nil, "and only once")
+    before["larger-text"]?.toggle()
+    check(switches(before, settings.applying(old)).limitsMissingColour() == nil, "but Custom is left alone")
+    let review = ReviewLimits(before: settings, limits: given)
+    check(review.own(settings.applying(given)) == settings, "and the colour does not become the person's own setting")
+}
+check(switches([:]).limitsMissingColour() == nil, "nothing is given when nothing is saved")
+
 // What a person is asked to check, the same in both modes.
 let dyslexia = catalogue.presets.first { $0.id == "dyslexia-university" }!
 let chosen = values { dyslexia.isOn($0, at: .aa) }

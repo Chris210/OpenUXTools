@@ -2,7 +2,7 @@
 // Changes that follow Otermans et al. (2026), who asked adults with ADHD,
 // autism, and dyslexia, dyscalculia or dyspraxia how they prefer
 // information to be presented:
-//   - a background colour for every slide, chosen in Settings;
+//   - a background colour for every slide;
 //   - paragraphs of three or more sentences as bullet points;
 //   - gold coins rather than other reward symbols.
 
@@ -43,7 +43,7 @@ export function checkBackgroundColour(ctx: Context): void {
     if (!slides.length) continue;
     const slideId = group.source === 'slide' ? slides[0]!.number : 0;
     const where = slides.length === 1 ? `slide ${slides[0]!.number}` : `${slides.length} slides`;
-    const detail = `Background on ${where} set to ${choice.name} (#${hex}), the colour chosen in Settings.`;
+    const detail = `Background on ${where} set to ${choice.name} (#${hex}).`;
     ctx.markBackground('background-colour', slideId, slides);
     if (!ctx.report('background-colour', slideId, { count: slides.length, severity: 'suggestion', detail })) continue;
     const kept: number[] = [];
