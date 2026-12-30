@@ -262,7 +262,8 @@ final class ImportToExportUITests: XCTestCase {
 
         let folder = saved.appendingPathComponent("EverySlide copies")
         let profiles = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        XCTAssert(profiles.count >= 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
+        // Nine come with EverySlide. A Mac that has been used can have Custom and saved ones too.
+        XCTAssert(profiles.count >= 9, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
         for profile in profiles {
             let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
             XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
