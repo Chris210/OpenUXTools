@@ -310,6 +310,15 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .changed__row .changed__one { flex: 1; min-width: 0; }
 .changed__row .button, .changed__check .button { flex: none; margin-right: calc(-0.75rem - 2px); }
 .changed__check { padding-block: var(--oux-space-2); }
+.others__chosen { display: flex; gap: var(--oux-space-3); padding-block: var(--oux-space-2); }
+.others__chosen .icon { margin-top: 0.3rem; }
+.others__chosen .muted { display: block; }
+/* The button stays beside the name while the rest opens below both. */
+.copy { position: relative; }
+.copy__name { min-height: var(--oux-target-min); margin-right: 9rem; cursor: pointer; }
+.copy__name .muted { display: block; }
+.copy__about { margin-top: var(--oux-space-4); }
+.copy > .button { position: absolute; top: 1rem; right: calc(1.5rem - 0.75rem - 2px); }
 .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oux-space-4); }
 .total { display: flex; align-items: center; gap: var(--oux-space-3); padding: 1rem 1.25rem; border-radius: var(--oux-radius-box); line-height: 1.4; }
 .total .h1, .total .h2 { flex: none; }

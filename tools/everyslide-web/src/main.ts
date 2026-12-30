@@ -28,7 +28,7 @@ function possible(screen: Screen): Screen {
   if (screen === 'help') return app.help ? screen : 'start';
   if (screen === 'checking') return app.opening && !app.deck ? screen : app.deck ? 'fixes' : 'start';
   if (!app.deck) return 'start';
-  if (screen === 'done') return app.copy ? screen : 'download';
+  if (screen === 'done') return app.copies.length ? screen : 'download';
   return path().includes(screen) ? screen : 'fixes';
 }
 

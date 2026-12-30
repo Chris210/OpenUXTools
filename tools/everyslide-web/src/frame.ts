@@ -22,7 +22,7 @@ const HOME = 'https://everyslide.co.uk/';
 async function leave(event: MouseEvent): Promise<void> {
   // These open a new tab or window, so the deck stays open here.
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (!app.deck || (app.copy && !app.unsaved)) return;
+  if (!app.deck || (app.copies.length && !app.unsaved)) return;
   event.preventDefault();
   if (!(await confirmChoice(
     'Leave this presentation?',

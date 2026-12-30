@@ -9,7 +9,7 @@ import { OpenError } from '@openuxtools/accessible-slides/engine/pptx.ts';
 import { addedSlidesNote, growthNote } from '@openuxtools/accessible-slides/engine/report.ts';
 import { SlideCopier } from '@openuxtools/accessible-slides/engine/slidecopy.ts';
 import type { ApplyNames } from '@openuxtools/accessible-slides/engine/index.ts';
-import { DeckFile, FileChanged } from './deck-file.ts';
+import { DeckFile, FileChanged, zipFiles } from './deck-file.ts';
 
 const post = (message: unknown, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(message, transfer);
 
@@ -29,6 +29,8 @@ const tasks = {
     const added = slidesAddedAtStart > review.length ? [...review, 'overview' as const] : [...review];
     return { file: await deck.filled(made as Uint8Array<ArrayBuffer>), items, reportHtml, reportCsv, counts, slideMap, growth: growthNote({ slideParts, slidesAddedAtStart }), addedNote: added.length ? addedSlidesNote(added) : '' };
   },
+  /** Several copies and their reports as one download. */
+  zip: (_: DeckFile, files: { name: string; file: Blob }[]) => zipFiles(files),
   picture: (deck: DeckFile, path: string) => deck.part(path),
   /** A deck that holds only this slide, for drawing it. Video and sound are left out. */
   slide: async (deck: DeckFile, number: number) => {

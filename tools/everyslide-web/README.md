@@ -15,6 +15,12 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 7. **See each slide before and after**, starting with the one that changed most, or pick a slide. Choose a change from the list to outline it on the After slide, undo it, or tick it as checked.
 8. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
+**Several profiles at once.** Before you download, tick anyone else the deck is for. Each profile gets its own copy, and they download together as one ZIP file.
+
+- Every copy gets your image descriptions, captions, titles, reading order, font, WCAG level and undone changes.
+- Fixes you turned on or off yourself, and items you ticked as checked, count only for the profile chosen in step 1 or 2. The before and after pictures show that profile too.
+- Copies that come to 4 GB or more together are downloaded one at a time.
+
 While you check images, titles and reading order, the page shows the slide in question. Select the picture to see it larger.
 
 ## What it does not do
