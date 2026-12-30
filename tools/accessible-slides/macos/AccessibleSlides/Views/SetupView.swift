@@ -13,11 +13,15 @@ struct SetupView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @AppStorage("textScale") private var textScale = 1.0
     @AppStorage(IntelligenceSettings.useAppleIntelligenceKey) private var useAppleIntelligence = false
-    @State private var step = SetupStep.audience
+    @State private var step = SetupStep.font
     @State private var isForward = true
     /// Set by Change… on the summary, so the next button goes back there.
     @State private var isChanging = false
     @State private var installsFonts = true
+    /// The font chosen, kept here because the next question picks a profile,
+    /// and a profile can switch the font change on or off.
+    /// Outer nil is not answered yet; inner nil keeps each presentation's own.
+    @State private var fontAnswer: String??
 
     var body: some View {
         VStack(spacing: 0) {
@@ -110,11 +114,11 @@ struct SetupView: View {
         }
     }
 
-    private var intro: String {
+    private var intro: String? {
         switch step {
-        case .audience: String(localized: "Four short questions set EverySlide up for you. You can skip them, and change any answer later.")
+        case .font: String(localized: "Four short questions set EverySlide up for you. You can skip them, and change any answer later.")
         case .level: String(localized: "WCAG is the international standard for accessibility. It has three levels.")
-        case .font: String(localized: "It replaces other fonts in your accessible copy. Text already in one of these fonts stays as it is.")
+        case .audience: nil
         case .mode: String(localized: "You can switch at any time, at the top of the window.")
         case .summary: String(localized: "These are your choices. Change them here, or later in Settings.")
         }
@@ -159,13 +163,13 @@ struct SetupView: View {
             }
         case .summary:
             Card {
-                row(.audience, String(localized: "Who is this for?"), model.profileLabel)
-                CardDivider()
-                row(.level, String(localized: "WCAG 2.2 level"), model.settings.wcagLevel.rawValue)
-                CardDivider()
                 row(.font, String(localized: "Font"), font.wrappedValue ?? String(localized: "Keep each presentation’s own fonts"))
                 CardDivider()
                 row(.font, String(localized: "Install Accessible Fonts"), installsFonts ? String(localized: "On") : String(localized: "Off"))
+                CardDivider()
+                row(.audience, String(localized: "Who is this for?"), model.profileLabel)
+                CardDivider()
+                row(.level, String(localized: "WCAG 2.2 level"), model.settings.wcagLevel.rawValue)
                 CardDivider()
                 row(.mode, String(localized: "Mode"), model.mode.label)
             }
@@ -214,7 +218,7 @@ struct SetupView: View {
 
     private var example: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            ExampleSlide()
+            ExampleSlide(chosenFont: step == .audience ? fontAnswer ?? font.wrappedValue : font.wrappedValue)
             Text(exampleNote).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -271,13 +275,22 @@ struct SetupView: View {
         return isChanging ? String(localized: "Done") : String(localized: "Continue")
     }
 
+    /// Called on leaving a question, so the font chosen outlasts the profile.
+    private func keepFont() {
+        // Before the catalogue loads, the font change always reads as off.
+        if step == .font, model.catalogue != nil { fontAnswer = .some(font.wrappedValue) }
+        if step == .audience, let fontAnswer { font.wrappedValue = fontAnswer }
+    }
+
     private func go(to new: SetupStep) {
+        keepFont()
         isForward = new.rawValue > step.rawValue
         if new == .summary { isChanging = false }
         withAnimation(OUXMotion.page) { step = new }
     }
 
     private func finish(installing: Bool) {
+        keepFont()
         UserDefaults.standard.set(true, forKey: Setup.doneKey)
         model.isSettingUp = false
         if installing { FontInstaller.run(offered: model.fontChoices, onlySaysProblems: true) }
@@ -367,6 +380,8 @@ private struct ChoiceList<Value: Hashable>: View {
 /// grow with the text size.
 private struct ExampleSlide: View {
     @Environment(AppModel.self) private var model
+    /// Nil keeps the presentation's own font.
+    let chosenFont: String?
 
     private static let dark = Contrast.RGB(r: 0x1D / 255, g: 0x1F / 255, b: 0x23 / 255)
     private static let grey = Contrast.RGB(r: 0x6B / 255, g: 0x6B / 255, b: 0x6B / 255)
@@ -392,14 +407,14 @@ private struct ExampleSlide: View {
     }
 
     private func font(_ size: CGFloat) -> Font {
-        .custom(makes("dyslexia-font") ? model.settings.font : "Times New Roman", fixedSize: size)
+        .custom(chosenFont ?? "Times New Roman", fixedSize: size)
     }
 
     // The words hold all ten digits and the pairs people misread: I l 1, O 0 and B 8.
     var body: some View {
         let larger = makes("larger-text")
         // OpenDyslexic's own lines are already this far apart.
-        let spacing: CGFloat = makes("line-spacing") && !(makes("dyslexia-font") && model.settings.font == "OpenDyslexic") ? 6 : 0
+        let spacing: CGFloat = makes("line-spacing") && chosenFont != "OpenDyslexic" ? 6 : 0
         VStack(alignment: .leading, spacing: 8) {
             Text("Lab 1: Illusions").font(font(18).weight(.bold)).foregroundStyle(colour(Self.dark))
             VStack(alignment: .leading, spacing: spacing) {

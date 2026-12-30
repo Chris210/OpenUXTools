@@ -266,11 +266,10 @@ struct ImportToExportUITests {
         let fonts = app.descendants(matching: .any)["setup-install-fonts"].firstMatch
         let textSize = app.descendants(matching: .any)["setup-text-size"].firstMatch
         #expect(textSize.exists, "The first page has no text size.")
-        for _ in 0..<2 { next.click() }
         #expect(fonts.waitForExistence(timeout: 10), "The font question does not offer to install the fonts.")
         // Off, so that the test puts nothing in the Fonts folder.
         #expect(changes(fonts) { fonts.click() }, "The font switch did not change.")
-        for _ in 0..<2 { next.click() }
+        for _ in 0..<4 { next.click() }
         // The summary asks nothing, so there is nothing left to skip.
         #expect(app.buttons["setup-skip"].waitForNonExistence(timeout: 10), "The summary did not appear.")
         #expect(textSize.exists, "The summary has no text size.")
