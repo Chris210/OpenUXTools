@@ -294,6 +294,8 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .all[open] summary { border-bottom: 1px solid var(--oux-color-border-subtle); }
 .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
 .both__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--oux-space-3); text-align: center; }
+/* The slide's own words are cut short before the buttons move to another line. */
+.both__bar select { flex: 1 1 12rem; min-width: 0; min-height: 3rem; border-radius: var(--oux-radius-pill); font-weight: 700; text-overflow: ellipsis; }
 .both__bar .button[aria-disabled="true"] { cursor: default; opacity: 0.5; }
 /* The list of changes goes under Before, so it is beside the outlines however many slides After has. */
 @media (min-width: 48.01rem) { .both { grid-template-rows: auto 1fr; } .both > :nth-child(2) { grid-area: 1 / 2 / span 2; } }
@@ -302,7 +304,12 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .changed__one { display: flex; gap: var(--oux-space-3); align-items: start; min-height: var(--oux-target-min); margin-inline: calc(-1 * var(--oux-space-3)); padding: var(--oux-space-2) var(--oux-space-3); border-radius: var(--oux-radius-lg); cursor: pointer; }
 .changed__one:hover, .changed__one:has(:checked) { background: var(--oux-color-accent-tint); }
 .changed__one input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.3rem 0 0; accent-color: var(--oux-color-accent-fill); }
-.changed__one .muted { display: block; }
+.changed__one .muted, .changed__check .muted { display: block; }
+/* The change's own row, with the button that takes it back at the end. */
+.changed__row, .changed__check { display: flex; align-items: start; justify-content: space-between; gap: var(--oux-space-3); }
+.changed__row .changed__one { flex: 1; min-width: 0; }
+.changed__row .button, .changed__check .button { flex: none; margin-right: calc(-0.75rem - 2px); }
+.changed__check { padding-block: var(--oux-space-2); }
 .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oux-space-4); }
 .total { display: flex; align-items: center; gap: var(--oux-space-3); padding: 1rem 1.25rem; border-radius: var(--oux-radius-box); line-height: 1.4; }
 .total .h1, .total .h2 { flex: none; }
@@ -322,6 +329,7 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .fix__about { display: grid; gap: var(--oux-space-3); }
 .fix__facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oux-space-2) var(--oux-space-3); max-width: none; }
 .fix__facts .small { flex: 1 1 12rem; }
+.fix__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--oux-space-3) var(--oux-space-4); margin-top: var(--oux-space-4); }
 .badge { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; padding: 0.25rem 0.875rem; border: 1.5px solid currentColor; border-radius: var(--oux-radius-pill); font-size: 1rem; font-weight: 700; line-height: 1.6; }
 .badge .icon { width: 1.125rem; height: 1.125rem; }
 .badge--auto { color: var(--oux-color-accent); }
@@ -405,6 +413,9 @@ figure { margin: 0; }
 .title__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 .title__top span { display: flex; align-items: center; gap: 0.375rem; }
 .title .danger:empty { display: none; }
+.captions__video { display: block; width: 100%; border-radius: var(--oux-radius-lg); background: #000; }
+textarea[aria-invalid] { border-color: var(--oux-color-danger); }
+.checkbox:disabled { opacity: 0.5; cursor: not-allowed; }
 .card--done { border-color: var(--oux-color-success); }
 
 .order__pick { display: flex; gap: var(--oux-space-3); }
@@ -527,7 +538,7 @@ figure { margin: 0; }
   .actions__note { flex-basis: 100%; order: -1; margin: 0; text-align: left; }
   /* A button takes the next row before its words take a second line. */
   .actions__row > .button--primary:last-child:not(:only-child), .actions__next { flex: 1 0 auto; max-width: 100%; }
-  .both__bar > div { flex-basis: 100%; order: -1; text-align: start; }
+  .both__bar select { flex-basis: 100%; order: -1; }
   .actions__row > .button, .both__bar .button { padding-inline: 1rem; }
   .actions__row > .button--quiet:first-child { margin-left: calc(-1rem - 2px); }
   .actions__next .button { width: 100%; }

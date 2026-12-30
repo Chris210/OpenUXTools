@@ -152,7 +152,11 @@ actor Engine {
         return try restoringMedia(of: file, in: data)
     }
 
-    /// The deck's pictures by package path, for alt text suggestions and thumbnails.
+    func captions(_ text: String) throws -> CaptionCheck {
+        try call("captions", [text], as: CaptionCheck.self)
+    }
+
+    /// The deck's pictures or videos by package path.
     func pictures(_ file: Data, paths: [String]) -> DeckPictures {
         let deck = DeckPackage(file)
         // PowerPoint stores pictures without compressing them again, so

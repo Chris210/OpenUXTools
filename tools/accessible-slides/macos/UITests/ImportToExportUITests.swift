@@ -251,6 +251,29 @@ struct ImportToExportUITests {
         #expect(try Data(contentsOf: copy).range(of: Data("ppt/comments/".utf8)) != nil, "The suggestions were not left as comments.")
     }
 
+    @Test("A folder: every presentation in it is copied for every profile")
+    func folderForEveryProfile() throws {
+        let (deck, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: deck)
+        let app = launch(mode: "automatic", deck: deck.deletingLastPathComponent(), saveIn: saved)
+        defer { app.terminate() }
+
+        let all = app.buttons["select-all-profiles"].firstMatch
+        #expect(all.waitForExistence(timeout: Self.workTimeout), "The screen that sets up copies did not appear.")
+        all.click()
+        pressNext(in: app, expecting: ["Make Copies"], "The folder was not searched.")
+        pressNext(in: app, expecting: ["Done"], "The copies were not finished.")
+
+        let folder = saved.appendingPathComponent("EverySlide copies")
+        let profiles = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        #expect(profiles.count >= 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
+        for profile in profiles {
+            let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
+            #expect(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
+        }
+        #expect(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
+    }
+
     @Test("Setup: the questions run in order, a choice can be changed, and it closes")
     func setup() {
         let app = XCUIApplication()

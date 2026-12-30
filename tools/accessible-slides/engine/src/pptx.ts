@@ -122,6 +122,12 @@ export class Package {
     this.touch(partPath);
   }
 
+  /** Adds a new part that is not XML. */
+  putFile(partPath: string, bytes: Uint8Array, contentType: string): void {
+    this.files.set(partPath, bytes);
+    this.addContentType(partPath, contentType);
+  }
+
   /** Adds a relationship from one part to another and returns its id. */
   addRelationship(partPath: string, type: string, target: string): string {
     const slash = partPath.lastIndexOf('/');

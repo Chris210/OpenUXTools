@@ -79,8 +79,8 @@ const PC = 'http://schemas.microsoft.com/office/powerpoint/2013/main/command';
 const COMMENT_LINK_URI = '{6950BFC3-D8DA-4A85-94F7-54DA5524770B}';
 const MODERN_AUTHOR_ID = '{E5E27511-DE00-4C0A-9A51-0E7E5C0A11E5}';
 
-/** An id for a comment, worked out from its slide and words so the same deck always gives the same file. */
-function commentId(seed: string): string {
+/** An id worked out from a seed, such as a comment's slide and words, so the same deck always gives the same file. */
+export function commentId(seed: string): string {
   let out = '';
   for (let block = 0; block < 4; block++) {
     let hash = 0x811c9dc5 ^ (block * 0x9e3779b1);

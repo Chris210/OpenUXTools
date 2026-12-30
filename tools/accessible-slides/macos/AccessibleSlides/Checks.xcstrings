@@ -6881,221 +6881,6 @@
         }
       }
     },
-    "Flags embedded video so you can check it has captions." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يعلّم الفيديو المضمّن لتتحقق من وجود تسميات توضيحية."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Marca els vídeos incrustats perquè pugueu comprovar si tenen subtítols."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Označí vložená videa, abyste mohli zkontrolovat, zda mají titulky."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yn fflagio fideo sydd wedi’i fewnosod er mwyn i chi allu gwirio bod ganddo gapsiynau."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Markerer indlejret video, så du kan tjekke, om den har undertekster."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Markiert eingebettete Videos, damit Sie prüfen können, ob sie Untertitel haben."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Επισημαίνει ενσωματωμένα βίντεο για να ελέγξετε αν έχουν υπότιτλους."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Marca los vídeos incrustados para que pueda comprobar si tienen subtítulos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Merkitsee upotetut videot, jotta voit tarkistaa, onko niissä tekstitys."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Signale les vidéos intégrées pour que vous puissiez vérifier qu’elles ont des sous-titres."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "מסמן סרטונים מוטבעים כדי שתוכלו לבדוק אם יש להם כתוביות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एम्बेड किए गए वीडियो को चिह्नित करता है ताकि आप जाँच सकें कि उनमें कैप्शन हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Označava ugrađene videozapise kako biste mogli provjeriti imaju li titlove."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Megjelöli a beágyazott videókat, hogy ellenőrizhesse, van-e hozzájuk felirat."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Menandai video yang disematkan agar Anda dapat memeriksa apakah ada takarirnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Segnala i video incorporati così puoi controllare che abbiano i sottotitoli."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "埋め込み動画に印を付け、字幕があるか確認できるようにします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "포함된 비디오를 표시하여 자막이 있는지 확인할 수 있게 합니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Menandai video terbenam supaya anda boleh menyemak sama ada ia mempunyai sari kata."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Flagger innebygd video så du kan sjekke at den er tekstet."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Markeert ingesloten video, zodat je kunt controleren of er ondertiteling is."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Oznacza osadzone wideo, aby można było sprawdzić, czy ma napisy."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sinaliza vídeos incorporados para você verificar se eles têm legendas."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Assinala os vídeos incorporados para que possa verificar se têm legendas."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Semnalează clipurile video încorporate, ca să verificați dacă au subtitrări."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Отмечает встроенные видео, чтобы вы могли проверить, есть ли у них субтитры."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Označí vložené videá, aby ste mohli skontrolovať, či majú titulky."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Označi vdelane videe, da lahko preverite, ali imajo podnapise."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Flaggar inbäddad video så att du kan kontrollera att den har undertexter."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ทำเครื่องหมายวิดีโอที่ฝังไว้เพื่อให้คุณตรวจว่ามีคำบรรยายหรือไม่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Altyazısı olup olmadığını denetleyebilmeniz için gömülü videoları işaretler."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Позначає вбудовані відео, щоб ви могли перевірити, чи є в них субтитри."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đánh dấu video được nhúng để bạn kiểm tra xem có phụ đề không."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "标记嵌入的视频，方便你检查是否有字幕。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "標示內嵌的影片，方便你檢查是否有字幕。"
-          }
-        }
-      }
-    },
     "Flags links such as “click here” or bare web addresses, so you can say where the link goes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8812,6 +8597,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "標題與列表"
+          }
+        }
+      }
+    },
+    "Hidden text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نص مخفي"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text ocult"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skrytý text"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testun cudd"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skjult tekst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versteckter Text"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Κρυφό κείμενο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto oculto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Piilotettu teksti"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texte masqué"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "טקסט מוסתר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "छिपा हुआ टेक्स्ट"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriveni tekst"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rejtett szöveg"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks tersembunyi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Testo nascosto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "非表示のテキスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "숨겨진 텍스트"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teks tersembunyi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skjult tekst"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verborgen tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukryty tekst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto oculto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto oculto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text ascuns"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скрытый текст"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skrytý text"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skrito besedilo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dold text"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ข้อความที่ซ่อนอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gizli metin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Прихований текст"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Văn bản ẩn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "隐藏文本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "隱藏文字"
           }
         }
       }
@@ -14187,6 +14187,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "列出範本中殘留的文字，例如「Lorem ipsum」或「Click to add text」，方便你取代或刪除。不會更改任何內容。"
+          }
+        }
+      }
+    },
+    "Lists videos with no caption track, and adds the captions you write or check. They are saved with the video, so people can switch them on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعرض قائمة بمقاطع الفيديو التي لا تحتوي على مسار تسميات توضيحية، ويضيف التسميات التوضيحية التي تكتبها أو تتحقق منها. ويتم حفظها مع الفيديو، بحيث يمكن للمشاهدين تشغيلها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista els vídeos que no tenen pista de subtítols i hi afegeix els subtítols que escrius o revises. Es guarden amb el vídeo perquè la gent els pugui activar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobrazí seznam videí bez titulků a přidá titulky, které napíšete nebo zkontrolujete. Titulky se uloží společně s videem, takže si je diváci mohou zapnout."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae'n rhestru fideos heb drac capsiynau, ac yn ychwanegu'r capsiynau rydych chi'n eu hysgrifennu neu'n eu gwirio. Maen nhw'n cael eu cadw gyda'r fideo, fel y gall pobl eu troi ymlaen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser en liste over videoer uden undertekstspor og tilføjer de undertekster, du skriver eller tjekker. De gemmes sammen med videoen, så seerne kan slå dem til."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Videos ohne Untertitel-Spur auf und fügt die von Ihnen verfassten oder geprüften Untertitel hinzu. Diese werden zusammen mit dem Video gespeichert, sodass die Nutzer sie aktivieren können."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Εμφανίζει βίντεο που δεν διαθέτουν κομμάτι υποτίτλων και προσθέτει τους υποτίτλους που γράφετε ή ελέγχετε. Αυτοί αποθηκεύονται μαζί με το βίντεο, ώστε οι χρήστες να μπορούν να τους ενεργοποιήσουν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muestra una lista de vídeos que no tienen pista de subtítulos y añade los subtítulos que escribas o revises. Se guardan junto con el vídeo, para que los usuarios puedan activarlos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee videot, joissa ei ole tekstitysraitaa, ja lisää niihin tekstityksen, jonka olet kirjoittanut tai tarkistanut. Tekstitys tallennetaan videon mukana, jotta katsojat voivat ottaa sen käyttöön."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Répertorie les vidéos ne comportant aucune piste de sous-titres et ajoute les sous-titres que vous rédigez ou vérifiez. Ceux-ci sont enregistrés avec la vidéo, ce qui permet aux utilisateurs de les activer."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג רשימת סרטונים שאין בהם רצועת כתוביות, ומוסיף את הכתוביות שאתם כותבים או בודקים. הכתוביות נשמרות יחד עם הסרטון, כך שהצופים יכולים להפעיל אותן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐसे वीडियो की सूची दिखाता है जिनमें कोई कैप्शन ट्रैक नहीं है, और आपके लिखे या जांचे कैप्शन जोड़ता है। ये वीडियो के साथ सहेजे जाते हैं, ताकि लोग इन्हें चालू कर सकें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prikazuje videozapise bez titlova i dodaje titlove koje napišete ili provjerite. Titlovi se spremaju zajedno s videozapisom, pa ih ljudi mogu uključiti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja azokat a videókat, amelyekhez nincs feliratsáv, és hozzáadja az Ön által írt vagy ellenőrzött feliratokat. Ezeket a videóval együtt menti el, így a nézők bekapcsolhatják őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menampilkan daftar video yang tidak memiliki trek teks takarir, lalu menambahkan teks takarir yang Anda tulis atau periksa. Teks takarir tersebut disimpan bersama video, sehingga pengguna dapat mengaktifkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca i video privi di traccia dei sottotitoli e aggiunge i sottotitoli che scrivi o verifichi. Questi vengono salvati insieme al video, in modo che gli utenti possano attivarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "字幕トラックがない動画をリストアップし、あなたが作成または確認した字幕を追加します。これらは動画と一緒に保存されるため、視聴者は字幕をオンにすることができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자막 트랙이 없는 비디오를 나열하고, 사용자가 작성하거나 검토한 자막을 추가합니다. 자막은 비디오와 함께 저장되므로 시청자가 켤 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan video yang tiada trek sari kata, dan menambah sari kata yang anda tulis atau semak. Sari kata tersebut disimpan bersama video, supaya orang boleh mengaktifkannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser en liste over videoer uten undertekstspor, og legger til undertekstene du skriver eller sjekker. De lagres sammen med videoen, slik at seerne kan slå dem på."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geeft een overzicht van video's zonder ondertitelingsspoor en voegt de ondertitels toe die je zelf schrijft of controleert. Deze worden samen met de video opgeslagen, zodat kijkers ze kunnen inschakelen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wyświetla listę filmów bez ścieżki z napisami i dodaje napisy, które napiszesz lub sprawdzisz. Są one zapisywane wraz z filmem, dzięki czemu użytkownicy mogą je włączyć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista vídeos sem faixa de legenda e adiciona as legendas que você escreve ou revisa. Elas são salvas junto com o vídeo, para que as pessoas possam ativá-las."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista os vídeos que não têm faixa de legendas e adiciona as legendas que escrever ou verificar. Estas são guardadas juntamente com o vídeo, para que as pessoas possam ativá-las."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afișează videoclipurile care nu au piste de subtitrare și adaugă subtitrările pe care le scrieți sau le verificați. Acestea sunt salvate împreună cu videoclipul, astfel încât utilizatorii să le poată activa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отображает видео без дорожки субтитров и добавляет субтитры, которые вы создаете или проверяете. Они сохраняются вместе с видео, чтобы пользователи могли их включить."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobrazuje zoznam videí bez stopy s titulkami a pridáva titulky, ktoré napíšete alebo skontrolujete. Titulky sa uložia spolu s videom, takže si ich diváci môžu zapnúť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prikaže seznam videoposnetkov brez podnapisov in doda podnapise, ki jih napišete ali preverite. Ti se shranijo skupaj z videoposnetkom, tako da jih lahko uporabniki vklopijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visar en lista över videoklipp utan undertexter och lägger till de undertexter som du skriver eller granskar. De sparas tillsammans med videoklippet, så att tittarna kan aktivera dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการวิดีโอที่ไม่มีแทร็กคำบรรยาย และเพิ่มคำบรรยายที่คุณเขียนหรือตรวจ คำบรรยายจะบันทึกไว้กับวิดีโอ เพื่อให้ผู้ชมเปิดได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altyazı izi bulunmayan videoları listeler ve sizin yazdığınız veya kontrol ettiğiniz altyazıları ekler. Bu altyazılar videoyla birlikte kaydedilir, böylece kullanıcılar bunları etkinleştirebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Створює список відео без доріжки субтитрів і додає субтитри, які ви пишете або перевіряєте. Вони зберігаються разом із відео, тож користувачі можуть їх увімкнути."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các video không có bản phụ đề và thêm các bản phụ đề do bạn soạn thảo hoặc kiểm tra. Các bản phụ đề này được lưu cùng với video, nhờ đó người xem có thể bật chúng lên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出没有字幕轨道的视频，并添加你编写或校对的字幕。这些字幕会与视频一同保存，以便观众可以开启字幕。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出沒有字幕軌的影片，並加入你撰寫或核對過的字幕。這些字幕會與影片一同儲存，讓觀眾可以開啟它們。"
           }
         }
       }
@@ -19992,6 +20207,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "移除隨轉場和動畫播放的聲音。列出會自行開始的影片和聲音，方便你設為按一下時播放。"
+          }
+        }
+      }
+    },
+    "Removes text nobody can see but screen readers can still read: off the slide, covered by an object, hidden, see-through, tiny or the same colour as its background. Also removes invisible characters. Titles and animated text are kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يزيل النص الذي لا يمكن لأحد رؤيته، لكن برامج قراءة الشاشة لا تزال قادرة على قراءته: النص الموجود خارج الشريحة، أو المغطى بكائن ما، أو المخفي، أو الشفاف، أو الصغير جدًّا، أو الذي يتطابق لونه مع لون الخلفية. كما يزيل الأحرف غير المرئية. ويتم الاحتفاظ بالعناوين والنصوص المتحركة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina el text que ningú no pot veure però que els lectors de pantalla encara poden llegir: fora de la diapositiva, cobert per un objecte, ocult, transparent, diminut o del mateix color que el seu fons. També elimina els caràcters invisibles. Els títols i el text animat es conserven."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstraní text, který nikdo nevidí, ale který mohou stále přečíst čtečky obrazovky: text mimo snímek, zakrytý objektem, skrytý, průhledný, velmi malý nebo ve stejné barvě jako pozadí. Odstraní také neviditelné znaky. Nadpisy a animovaný text zůstanou zachovány."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn tynnu testun na all neb ei weld ond y gall darllenwyr sgrin ei ddarllen o hyd: oddi ar y sleid, wedi'i orchuddio gan wrthrych, wedi'i guddio, tryloyw, bach iawn neu'r un lliw â'i gefndir. Hefyd yn tynnu nodau anweledig. Caiff teitlau a thestun wedi'i animeiddio ei gadw."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner tekst, som ingen kan se, men som skærmlæsere stadig kan læse: tekst, der ligger uden for diaset, er dækket af et objekt, er skjult, gennemsigtig, meget lille eller har samme farve som baggrunden. Fjerner også usynlige tegn. Titler og animeret tekst bevares."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entfernt Text, den niemand sehen kann, der aber von Bildschirmleseprogrammen dennoch gelesen werden kann: Text, der sich außerhalb der Folie befindet, von einem Objekt verdeckt ist, ausgeblendet ist, transparent ist, sehr klein ist oder dieselbe Farbe wie der Hintergrund hat. Außerdem werden unsichtbare Zeichen entfernt. Titel und animierter Text bleiben erhalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αφαιρεί κείμενο που δεν είναι ορατό σε κανέναν, αλλά το οποίο μπορούν να διαβάσουν τα προγράμματα ανάγνωσης οθόνης: κείμενο που βρίσκεται εκτός της διαφάνειας, καλύπτεται από κάποιο αντικείμενο, είναι κρυμμένο, διαφανές, πολύ μικρό ή έχει το ίδιο χρώμα με το φόντο του. Αφαιρεί επίσης τους αόρατους χαρακτήρες. Οι τίτλοι και το κινούμενο κείμενο διατηρούνται."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina el texto que nadie puede ver, pero que los lectores de pantalla sí pueden leer: el que se encuentra fuera de la diapositiva, el que está cubierto por un objeto, el que está oculto, el que es transparente, el que es muy pequeño o el que tiene el mismo color que el fondo. También elimina los caracteres invisibles. Se conservan los títulos y el texto animado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poistaa tekstin, jota kukaan ei näe, mutta jonka näytönlukijat pystyvät silti lukemaan: dian ulkopuolella olevan, objektin peittämän, piilotetun, läpinäkyvän, hyvin pienen tai taustan kanssa samanvärisen tekstin. Poistaa myös näkymättömät merkit. Otsikot ja animoitu teksti säilytetään."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprime le texte que personne ne peut voir mais que les lecteurs d'écran peuvent tout de même lire : situé en dehors de la diapositive, recouvert par un objet, masqué, transparent, minuscule ou de la même couleur que son arrière-plan. Supprime également les caractères invisibles. Les titres et le texte animé sont conservés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מסיר טקסט שאיש אינו יכול לראות, אך תוכנות הקראת מסך עדיין יכולות לקרוא: טקסט הנמצא מחוץ לשקופית, מכוסה על ידי אובייקט, מוסתר, שקוף, זעיר או באותו צבע כמו הרקע שלו. כמו כן, מסיר תווים בלתי נראים. כותרות וטקסט מונפש נשמרים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐसा टेक्स्ट हटाया जाता है जिसे कोई भी नहीं देख सकता लेकिन स्क्रीन रीडर्स अभी भी पढ़ सकते हैं: स्लाइड के बाहर, किसी ऑब्जेक्ट से ढका हुआ, छिपा हुआ, पारदर्शी, बहुत छोटा या पृष्ठभूमि के समान रंग का। अदृश्य वर्ण भी हटा दिए जाते हैं। शीर्षक और एनिमेटेड टेक्स्ट बनाए रखे जाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uklanja tekst koji nitko ne može vidjeti, ali ga čitači zaslona i dalje mogu pročitati: izvan slajda, prekriven objektom, skriven, proziran, sićušan ili iste boje kao pozadina. Također uklanja nevidljive znakove. Naslovi i animirani tekst ostaju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítja azokat a szövegeket, amelyeket senki sem lát, de a képernyőolvasók még így is felolvashatnak: a dián kívül elhelyezkedő, objektummal eltakart, elrejtett, átlátszó, apró vagy a háttérrel azonos színű szövegeket. A láthatatlan karaktereket is eltávolítja. A címek és az animált szövegek megmaradnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menghapus teks yang tidak dapat dilihat oleh siapa pun, tetapi masih dapat dibaca oleh pembaca layar: teks yang berada di luar slide, tertutupi oleh objek, tersembunyi, transparan, berukuran sangat kecil, atau berwarna sama dengan latar belakangnya. Karakter tak terlihat juga dihapus. Judul dan teks animasi tetap dipertahankan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rimuove il testo che nessuno può vedere ma che gli screen reader sono comunque in grado di leggere: testo situato al di fuori della diapositiva, coperto da un oggetto, nascosto, trasparente, di dimensioni minime o dello stesso colore dello sfondo. Rimuove anche i caratteri invisibili. I titoli e il testo animato vengono mantenuti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "誰も見ることができないが、スクリーンリーダーでは読み取れるテキスト（スライドの外側にあるもの、オブジェクトで覆われているもの、非表示になっているもの、透明なもの、極小のもの、または背景色と同じ色のもの）を削除します。また、不可視文字も削除します。タイトルやアニメーション付きのテキストは残されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "누구도 볼 수 없지만 스크린 리더가 여전히 읽을 수 있는 텍스트를 제거합니다. 여기에는 슬라이드 외부에 있는 텍스트, 개체에 가려진 텍스트, 숨겨진 텍스트, 투명한 텍스트, 매우 작은 텍스트, 또는 배경과 같은 색상의 텍스트가 포함됩니다. 또한 보이지 않는 문자도 제거됩니다. 제목과 애니메이션이 적용된 텍스트는 유지됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengalihkan teks yang tiada siapa boleh lihat tetapi masih boleh dibaca oleh pembaca skrin: di luar slaid, ditutup oleh objek, disembunyikan, telus, terlalu kecil atau berwarna sama dengan latar belakangnya. Juga mengalihkan aksara tidak kelihatan. Tajuk dan teks beranimasi dikekalkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fjerner tekst som ingen kan se, men som skjermlesere likevel kan lese: tekst som ligger utenfor lysbildet, som er dekket av et objekt, skjult, gjennomsiktig, svært liten eller har samme farge som bakgrunnen. Fjerner også usynlige tegn. Titler og animert tekst beholdes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verwijdert tekst die niemand kan zien, maar die schermlezers wel kunnen voorlezen: tekst die buiten de dia valt, door een object wordt bedekt, verborgen is, transparant is, heel klein is of dezelfde kleur heeft als de achtergrond. Ook onzichtbare tekens worden verwijderd. Titels en geanimeerde tekst blijven behouden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuwa tekst, którego nikt nie widzi, ale który nadal może zostać odczytany przez czytniki ekranu: znajdujący się poza slajdem, zakryty przez obiekt, ukryty, przezroczysty, bardzo mały lub w tym samym kolorze co tło. Usuwa również niewidoczne znaki. Tytuły i tekst animowany pozostają zachowane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove o texto que ninguém consegue ver, mas que os leitores de tela ainda conseguem ler: texto fora do slide, coberto por um objeto, oculto, transparente, minúsculo ou da mesma cor do fundo. Também remove caracteres invisíveis. Títulos e textos animados são mantidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove o texto que ninguém consegue ver, mas que os leitores de ecrã ainda conseguem ler: texto que se encontra fora do diapositivo, coberto por um objeto, oculto, transparente, muito pequeno ou da mesma cor que o fundo. Também remove os caracteres invisíveis. Os títulos e o texto animado são mantidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimină textul pe care nimeni nu îl poate vedea, dar pe care cititoarele de ecran îl pot citi în continuare: textul situat în afara diapozitivului, acoperit de un obiect, ascuns, transparent, de dimensiuni foarte mici sau de aceeași culoare cu fundalul. De asemenea, elimină caracterele invizibile. Titlurile și textul animat sunt păstrate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Удаляет текст, который никто не может увидеть, но который по-прежнему могут прочитать программы чтения с экрана: расположенный за пределами слайда, закрытый каким-либо объектом, скрытый, прозрачный, очень мелкий или имеющий тот же цвет, что и фон. Также удаляются невидимые символы. Заголовки и анимированный текст сохраняются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstráni text, ktorý nikto nevidí, ale ktorý dokážu prečítať čítačky obrazovky: text mimo snímky, zakrytý objektom, skrytý, priehľadný, veľmi malý alebo v rovnakej farbe ako pozadie. Odstráni tiež neviditeľné znaky. Názvy a animovaný text zostanú zachované."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrani besedilo, ki ga nihče ne more videti, a ga bralniki zaslona še vedno lahko preberejo: besedilo, ki je zunaj diapozitiva, prekrito z objektom, skrito, prosojno, zelo majhno ali enake barve kot ozadje. Odstrani tudi nevidne znake. Naslovi in animirano besedilo ostanejo ohranjeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tar bort text som ingen kan se men som skärmläsare fortfarande kan läsa: text som ligger utanför bilden, som täcks av ett objekt, som är dold, genomskinlig, mycket liten eller har samma färg som bakgrunden. Tar även bort osynliga tecken. Rubriker och animerad text behålls."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ลบข้อความที่ไม่มีใครมองเห็นแต่โปรแกรมอ่านหน้าจอยังอ่านได้: อยู่นอกสไลด์ ถูกวัตถุบัง ถูกซ่อน โปร่งใส เล็กมาก หรือมีสีเดียวกับพื้นหลัง และลบอักขระที่มองไม่เห็นด้วย ส่วนชื่อเรื่องและข้อความที่มีภาพเคลื่อนไหวจะคงไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kimsenin göremeyeceği ancak ekran okuyucuların yine de okuyabileceği metinleri kaldırır: slaydın dışında bulunan, bir nesneyle örtülü, gizlenmiş, saydam, çok küçük veya arka planıyla aynı renkteki metinler. Ayrıca görünmez karakterleri de kaldırır. Başlıklar ve hareketli metinler korunur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видаляє текст, який ніхто не бачить, але який все ж можуть прочитати екранні зчитувачі: текст, розташований за межами слайда, прикритий об’єктом, прихований, прозорий, дуже дрібний або такого самого кольору, як і фон. Також видаляє невидимі символи. Заголовки та анімований текст зберігаються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Loại bỏ các đoạn văn bản mà người dùng không thể nhìn thấy nhưng phần mềm đọc màn hình vẫn có thể đọc được: nằm ngoài trang chiếu, bị che khuất bởi một đối tượng, bị ẩn, trong suốt, có kích thước rất nhỏ hoặc có cùng màu với nền. Đồng thời, các ký tự vô hình cũng sẽ bị loại bỏ. Các tiêu đề và văn bản động vẫn được giữ lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除那些肉眼不可见但屏幕阅读器仍能读取的文本：位于幻灯片外部、被对象遮盖、被隐藏、呈透明状态、字号极小或与背景颜色相同的文本。同时删除不可见字符。标题和动画文本将被保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除那些肉眼無法看見、但螢幕閱讀器仍能讀取的文字：位於投影片外部、被物件遮蓋、隱藏、透明、極小或與背景顏色相同的文字。同時移除不可見字元。標題和動畫文字則予以保留。"
           }
         }
       }

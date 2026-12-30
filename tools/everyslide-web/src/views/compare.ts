@@ -10,8 +10,12 @@ const ROWS = [
   ['Check and fix presentations', 'Yes', 'Yes'],
   ['Download a new copy and a report', 'Yes', 'Yes'],
   ['Keep slides on your computer', 'Yes', 'Yes'],
-  ['See slides before and after', 'Yes, before you download', 'Yes, and you can undo one change at a time'],
-  ['Image descriptions', 'You write them', 'It drafts them and you check'],
+  ['See slides before and after', 'Yes, before you download', 'Yes, as you work'],
+  ['Undo one change on one slide', 'Yes', 'Yes'],
+  ['Hidden text', 'Found and removed', 'Found and removed'],
+  ['Chart and equation descriptions', 'It drafts them and you check', 'It drafts them and you check'],
+  ['Picture descriptions', 'You write them', 'It drafts them and you check'],
+  ['Video captions', 'You write them or add a file', 'It writes them from speech and you check (macOS 26 or later)'],
   ['Words inside pictures', 'Not checked', 'Checked'],
   ['Keynote files', 'Save as PowerPoint first', 'Yes, with Keynote installed'],
   ['What you need', 'A computer with a web browser', 'A Mac with macOS 14 or later'],
@@ -24,7 +28,7 @@ export function compareView(): View {
   return {
     title: 'Web or Mac?',
     content: [
-      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your presentation. Use the web page for a quick job on any computer. Use EverySlide for Mac when you want to check and undo changes slide by slide.'),
+      heading('', 'Web or Mac?', 'Both are free and open source. Both fix your presentation. Use the web page for a quick job on any computer. Use EverySlide for Mac when you want drafts of picture descriptions and captions, or have Keynote files.'),
       h('table', { class: 'card compare', role: 'table' },
         h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, ...COLUMNS.map((name) => h('th', { scope: 'col', role: 'columnheader' }, name)))),
         h('tbody', { role: 'rowgroup' }, ...ROWS.map(([what, web, mac]) => h('tr', { role: 'row' },

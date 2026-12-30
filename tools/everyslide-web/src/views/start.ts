@@ -39,8 +39,8 @@ export function startView(): View {
         h('p', { class: 'small muted' }, 'Opens .pptx, .ppsx and .potx files'),
         h('p', { class: 'small muted lock' }, icon('lock'), STAYS_HERE)),
       h('ul', { class: 'features' },
-        feature(count(checksIn('wcag').length, 'accessibility check'), 'Contrast, titles, reading order, image descriptions and more, at WCAG 2.2 level AA.'),
-        feature(count(checksIn('neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Say who your presentation is for, or choose each change yourself.'),
+        feature(count(checksIn({ settings: {} }, 'wcag').length, 'accessibility check'), 'Contrast, titles, reading order, image descriptions and more, at WCAG 2.2 level AA.'),
+        feature(count(checksIn({ settings: {} }, 'neurodivergent').length, 'easier-reading change'), 'Clear fonts, larger text and calmer slides. Say who your presentation is for, or choose each change yourself.'),
         feature('A new copy to download', 'Your original file stays as it was. Check the copy before you share it.')),
     ],
   };

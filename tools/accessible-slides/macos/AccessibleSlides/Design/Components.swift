@@ -559,7 +559,8 @@ struct DropZone: View {
         }
     }
 
-    private var formats: some View {
+    /// Which files work, and the apps some of them need.
+    static var formats: some View {
         Text(LibreOfficeLink.text(String(localized: "PowerPoint (.pptx or .ppt), Keynote (.key), OpenDocument (.odp) or WPS (.dps). Opening .key files needs Keynote. Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")))
             .ouxFont(.small)
             .foregroundStyle(OUX.textMuted)
@@ -582,7 +583,7 @@ struct DropZone: View {
                         }
                     }
                     chooseButton
-                    formats
+                    Self.formats
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: OUX.measure)
                     if error != nil { errorBox }
@@ -596,7 +597,7 @@ struct DropZone: View {
                     chooseButton
                     // Which files work goes last, under the action, so the box reads
                     // heading, action, details.
-                    formats
+                    Self.formats
                         // A short window would otherwise cut the last link.
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, OUX.space2)

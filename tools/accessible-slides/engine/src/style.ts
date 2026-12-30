@@ -291,7 +291,7 @@ function groupFill(el: Element, slide: Slide): Fill | undefined {
 }
 
 /** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
-function ownFill(el: Element, slide: Slide): Fill | undefined {
+export function ownFill(el: Element, slide: Slide): Fill | undefined {
   const own = fillOf(kid(el, NS.p, 'spPr'), slide);
   if (own) return own;
   if (kid(kid(el, NS.p, 'spPr'), NS.a, 'grpFill')) return groupFill(el, slide);

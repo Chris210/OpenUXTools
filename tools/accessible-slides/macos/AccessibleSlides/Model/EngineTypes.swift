@@ -285,12 +285,16 @@ struct ImageInfo: Codable, Identifiable, Hashable {
     let slide: Int
     let shapeId: Int
     let name: String
-    let kind: String // picture, chart, diagram or video
+    let kind: String // picture, chart, diagram, video or equation
     let mediaPath: String?
     let altText: String
     let decorative: Bool
     let needsAltText: Bool
     let chartTitle: String?
+    /// The video file, for a video in the deck with no captions yet.
+    var videoPath: String? = nil
+    /// A draft the engine worked out from a chart's data or an equation.
+    var suggestion: String? = nil
 }
 
 struct TitleSuggestion: Codable, Hashable {
@@ -334,6 +338,21 @@ struct AltTextDecision: Codable, Equatable {
     var reviewed: Bool
 }
 
+struct CaptionDecision: Codable, Equatable {
+    /// WebVTT or SRT.
+    var text: String
+    /// The language spoken, such as en-GB. Empty uses the slide's.
+    var lang: String
+    var reviewed: Bool
+}
+
+/// What the engine makes of captions (see `readCaptions` in engine/src/captions.ts).
+struct CaptionCheck: Codable, Equatable {
+    let count: Int
+    /// The first line that can't be used, from 1.
+    let problem: Int?
+}
+
 struct TitleDecision: Codable, Equatable {
     var text: String
     var reviewed: Bool
@@ -362,6 +381,8 @@ struct RunOptions: Codable {
     var listed: [String]? = nil
     /// Plain-English wording to use, by slide number: each paragraph as written, and its new words.
     var newWording: [String: [String: String]]? = nil
+    /// Captions for videos in the deck, by `ImageInfo.key`.
+    var captions: [String: CaptionDecision]? = nil
 
     /// A time in the form PowerPoint uses for comment dates.
     static func commentDate(_ date: Date) -> String {

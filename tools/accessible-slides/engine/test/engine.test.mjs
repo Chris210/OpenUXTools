@@ -10,10 +10,10 @@ const { call } = loadEngine();
 const deck = fixture('problem-deck.pptx').toString('base64');
 const names = JSON.stringify({ fileName: 'problem-deck.pptx', outputName: 'problem-deck-accessible.pptx', date: '9 December 2026' });
 
-test('the catalogue lists 16 WCAG checks and 24 neurodivergent changes', () => {
+test('the catalogue lists 16 WCAG checks and 25 neurodivergent changes', () => {
   const { checks } = call('catalogue');
   assert.equal(checks.filter((c) => c.standard === 'wcag').length, 16);
-  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 24);
+  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 25);
   assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers,calm-colours,overview-slide');
 });
 

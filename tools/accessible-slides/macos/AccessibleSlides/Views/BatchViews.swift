@@ -23,7 +23,7 @@ struct BatchSetupView: View {
                 intro: String(localized: "Choose who the copies are for and which files to use. Your originals stay as they are.")
             )
             if let problem = batch.problem {
-                Callout(symbol: "exclamationmark.triangle", title: String(localized: "The copies could not be started"), text: problem)
+                Callout(symbol: "exclamationmark.triangle", text: problem)
             }
             // One above the other where they do not fit side by side.
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 380 * scale), spacing: OUX.space4, alignment: .top)], alignment: .leading, spacing: OUX.space4) {
@@ -75,6 +75,7 @@ struct BatchSetupView: View {
             .toggleStyle(.squashCheckbox)
         }
         Button { batch.profiles = Set(all.map(\.id)) } label: { Text("Select All").controlText() }
+            .accessibilityIdentifier("select-all-profiles")
             .controlSize(.large)
             .disabled(profiles.count == all.count)
         if all.contains(where: { background(of: $0) != nil }) {
@@ -96,14 +97,12 @@ struct BatchSetupView: View {
 
     // MARK: Files
 
+    private var folders: [URL] { batch.chosen.filter(FolderScan.isFolder) }
+
     @ViewBuilder private var fileList: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            if batch.chosen.isEmpty {
-                Text("Drop presentations or a folder here, or choose them.")
-            } else {
-                ForEach(batch.chosen.prefix(3), id: \.self) { path($0) }
-                if batch.chosen.count > 3 { Text("and more: \(batch.chosen.count - 3)").foregroundStyle(OUX.textMuted) }
-            }
+            if batch.chosen.isEmpty { Text("Drop presentations or a folder here") }
+            ForEach(folders, id: \.self) { path($0) }
             Button(action: model.chooseFile) { Text("Choose Files or a Folder…").controlText() }
                 .controlSize(.large)
             if batch.isLooking {
@@ -134,31 +133,21 @@ struct BatchSetupView: View {
     }
 
     @ViewBuilder private var foundFiles: some View {
-        if batch.chosen.contains(where: FolderScan.isFolder) {
+        if !folders.isEmpty {
             Toggle("Include folders inside this one", isOn: $batch.includesSubfolders).toggleStyle(.squashCheckbox)
         }
         Divider()
-        if batch.types.isEmpty {
-            Text("No presentations were found here.")
-        } else {
-            Text("Presentations found: \(batch.found.files.count)").fontWeight(.semibold)
-            ForEach(batch.types, id: \.type) { kind in
-                // Product names, so not translated.
-                Toggle(isOn: tick(kind.type, in: $batch.typesLeftOut, inverted: true)) {
-                    Text(verbatim: "\(name(of: kind.type)) (.\(kind.type)): \(kind.count.formatted())")
-                }
-                .toggleStyle(.squashCheckbox)
-                .disabled(!kind.canOpen)
+        Text("Presentations found: \(batch.found.files.count)").fontWeight(.semibold)
+        ForEach(batch.types, id: \.type) { kind in
+            // Product names, so not translated.
+            Toggle(isOn: tick(kind.type, in: $batch.typesLeftOut, inverted: true)) {
+                Text(verbatim: "\(name(of: kind.type)) (.\(kind.type)): \(kind.count.formatted())")
             }
-            // Each says which app is missing, so a greyed row is never a puzzle.
-            if batch.types.contains(where: { !$0.canOpen && $0.type != "key" }) {
-                Text(LibreOfficeLink.text(String(localized: "Opening .ppt, .odp and .dps files needs LibreOffice, which is free.")))
-                    .ouxFont(.small).readableLinks()
-            }
-            if batch.types.contains(where: { !$0.canOpen && $0.type == "key" }) {
-                Text("Opening .key files needs Keynote.").ouxFont(.small)
-            }
+            .toggleStyle(.squashCheckbox)
+            .disabled(!kind.canOpen)
         }
+        // Says which app is missing, so a greyed row is never a puzzle.
+        if batch.types.contains(where: { !$0.canOpen }) { DropZone.formats }
         if !batch.found.leftOut.isEmpty {
             DisclosureGroup(isExpanded: $showsLeftOut) {
                 VStack(alignment: .leading, spacing: OUX.space1) {
@@ -253,7 +242,7 @@ struct BatchCopiesView: View {
             }
             if isRunning {
                 StepActions(backTitle: String(localized: "Cancel"), nextTitle: String(localized: "Make Copies"),
-                            isWorking: true, workingTitle: batch.isStopping ? String(localized: "Stopping…") : String(localized: "Making Copies…"),
+                            isWorking: true, workingTitle: batch.isStopping ? String(localized: "Stopping…") : title,
                             back: batch.cancel, next: {})
             } else {
                 StepActions(backTitle: String(localized: "Show in Finder"), nextTitle: String(localized: "Done"),

@@ -65,6 +65,9 @@ build FolderScan DeckOpening DeckFile CopyNames
 mkdir "$out/scan"
 "$out/FolderScan/tests" "$out/scan"
 
+build CaptionText
+"$out/CaptionText/tests"
+
 build SlideCopies
 "$out/SlideCopies/tests" "$out"
 

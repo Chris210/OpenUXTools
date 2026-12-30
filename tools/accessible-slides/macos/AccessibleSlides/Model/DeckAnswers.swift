@@ -12,6 +12,7 @@ struct DeckAnswers: Codable {
     var kept: Set<String> = []
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
+    var captions: [String: CaptionDecision] = [:]
     /// The reading order chosen for a slide, by slide number.
     var readingOrder: [String: [String]] = [:]
     /// Plain-English wording to use, by slide number, then the paragraph as written.
@@ -23,7 +24,7 @@ struct DeckAnswers: Codable {
 
     /// What `SavedAnswers` keeps: not the switches and settings, which are
     /// remembered for every deck.
-    private enum CodingKeys: CodingKey { case undone, kept, altText, titles, readingOrder, newWording }
+    private enum CodingKeys: CodingKey { case undone, kept, altText, titles, captions, readingOrder, newWording }
 
     /// Puts back what one step changed, from `after` to `before`, and nothing
     /// else: suggestions still being written may have arrived since, and
@@ -33,6 +34,7 @@ struct DeckAnswers: Codable {
         Self.putBack(&kept, before.kept, after.kept)
         Self.putBack(&altText, before.altText, after.altText)
         Self.putBack(&titles, before.titles, after.titles)
+        Self.putBack(&captions, before.captions, after.captions)
         Self.putBack(&readingOrder, before.readingOrder, after.readingOrder)
         Self.putBack(&newWording, before.newWording, after.newWording)
         Self.putBack(&enabled, before.enabled, after.enabled)
@@ -52,7 +54,7 @@ struct DeckAnswers: Codable {
 
     /// True when a step changed nothing, so there is nothing to undo.
     func isSame(as other: DeckAnswers) -> Bool {
-        undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles
+        undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles && captions == other.captions
             && readingOrder == other.readingOrder && newWording == other.newWording && enabled == other.enabled && settings == other.settings && limits == other.limits
     }
 
@@ -63,5 +65,20 @@ struct DeckAnswers: Codable {
 
     private static func putBack<Value: Equatable>(_ now: inout [String: Value], _ before: [String: Value], _ after: [String: Value]) {
         for key in Set(before.keys).union(after.keys) where before[key] != after[key] { now[key] = before[key] }
+    }
+}
+
+extension DeckAnswers {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        undone = try c.decode(Set<String>.self, forKey: .undone)
+        kept = try c.decode(Set<String>.self, forKey: .kept)
+        altText = try c.decode([String: AltTextDecision].self, forKey: .altText)
+        titles = try c.decode([String: TitleDecision].self, forKey: .titles)
+        // Answers kept by an earlier version have none.
+        captions = try c.decodeIfPresent([String: CaptionDecision].self, forKey: .captions) ?? [:]
+        readingOrder = try c.decode([String: [String]].self, forKey: .readingOrder)
+        newWording = try c.decode([String: [String: String]].self, forKey: .newWording)
     }
 }

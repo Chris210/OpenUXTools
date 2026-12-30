@@ -52,6 +52,7 @@ export type CheckId =
   | 'background-colour'
   | 'reward-symbols'
   | 'leftover-text'
+  | 'hidden-text'
   | 'speaker-notes'
   | 'media-alternatives'
   | 'text-pictures'
@@ -118,6 +119,7 @@ const COGA = 'W3C Making Content Usable (2021)';
 const HOME_OFFICE = 'Home Office accessibility posters (2016)';
 const OTERMANS = 'Otermans et al. (2026)';
 const WAI_EVENTS = 'W3C Making Events Accessible (2022)';
+const WCAG_HIDDEN = 'SC 1.4.3 exempts text not visible to anyone';
 const RELLO = 'Rello and Bigham (2017)';
 
 const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
@@ -158,8 +160,8 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
   },
   {
     id: 'captions', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Captions for video',
-    description: 'Flags embedded video so you can check it has captions.',
-    reference: 'SC 1.2.2 Captions (Prerecorded) · A', behaviour: 'flag', defaultOn: true,
+    description: 'Lists videos with no caption track, and adds the captions you write or check. They are saved with the video, so people can switch them on.',
+    reference: 'SC 1.2.2 Captions (Prerecorded) · A', behaviour: 'review', defaultOn: true,
   },
   {
     id: 'slide-titles', standard: 'wcag', level: 'A', group: 'Operable', title: 'Slide titles',
@@ -331,6 +333,11 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
     id: 'leftover-text', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Leftover text',
     description: 'Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed.',
     reference: COGA, behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'hidden-text', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Hidden text',
+    description: 'Removes text nobody can see but screen readers can still read: off the slide, covered by an object, hidden, see-through, tiny or the same colour as its background. Also removes invisible characters. Titles and animated text are kept.',
+    reference: WCAG_HIDDEN, behaviour: 'review', defaultOn: true,
   },
   {
     id: 'speaker-notes', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Speaker notes',

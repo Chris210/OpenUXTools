@@ -155,7 +155,7 @@ final class AppModel {
     private var slideRequest = 0
     private var previewRequest = 0
     /// Changes whenever another file is opened or the file is closed.
-    private var fileGeneration = 0
+    private(set) var fileGeneration = 0
     /// Changes each time the person asks to open or close a file. A file
     /// still being converted or read when a newer request comes is dropped,
     /// so a slow .ppt, Keynote or iCloud file can never replace the one the
@@ -224,6 +224,15 @@ final class AppModel {
     var rowSteps = 0
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
+    // Captions for videos (see AppModelCaptions.swift).
+    var captions: [String: CaptionDecision] = [:]
+    /// The first line of each video's captions that can't be used.
+    var captionProblems: [String: Int] = [:]
+    var captionTask: Task<Void, Never>?
+    /// The video whose captions are being written.
+    var captionsBeingWritten: String?
+    /// Why captions could not be written or read, and for which video.
+    var captionNote: (key: String, text: String)?
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
     /// Plain-English wording to use, by slide number, then the paragraph as written.
@@ -246,7 +255,7 @@ final class AppModel {
     /// again when the last one is written, and exporting waits for them (see
     /// `finishSuggestions`), so the saved file still matches the preview.
     private var altTextTask: Task<Void, Never>?
-    var isWritingSuggestions: Bool { altTextTask != nil || titleTask != nil }
+    var isWritingSuggestions: Bool { altTextTask != nil || titleTask != nil || captionTask != nil }
     /// How many of the images that need alt text have a suggestion so far,
     /// while `altTextTask` runs; nil otherwise. The first run after a macOS
     /// update can take a minute while the Mac prepares text recognition, so
@@ -644,6 +653,7 @@ final class AppModel {
                                                             at: folder.appendingPathComponent(name)).needsReview
             }
         })
+        batch?.savePlace = UITestSupport.exportFolder
     }
 
     func closeBatch() {
@@ -795,6 +805,7 @@ final class AppModel {
             reviewed = kept.kept
             altText = kept.altText
             titles = kept.titles
+            captions = kept.captions
             readingOrder = kept.readingOrder
             newWording = kept.newWording
         }
@@ -875,6 +886,9 @@ final class AppModel {
         triedScreenReader = false
         altText = [:]
         titles = [:]
+        captions = [:]
+        captionProblems = [:]
+        captionNote = nil
         readingOrder = [:]
         newWording = [:]
         previewRebuild.cancel()
@@ -883,6 +897,7 @@ final class AppModel {
         suggestionTask = nil
         stopTitleSuggestions()
         stopAltTextSuggestions()
+        stopWritingCaptions()
         languageHints = [:]
         pictureText = [:]
         plainEnglish = []
@@ -953,6 +968,7 @@ final class AppModel {
         // A person is asked only about what belongs to the profile in use.
         options.listed = switches?.listed(answer: ProfileAnswer.last)
         if !newWording.isEmpty { options.newWording = newWording }
+        if !captions.isEmpty { options.captions = captions }
         return options
     }
 
@@ -1409,7 +1425,7 @@ final class AppModel {
 
     private var answers: DeckAnswers {
         get {
-            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, readingOrder: readingOrder, newWording: newWording,
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
                         enabled: enabled, settings: settings, limits: reviewLimits)
         }
         set {
@@ -1417,6 +1433,7 @@ final class AppModel {
             reviewed = newValue.kept
             altText = newValue.altText
             titles = newValue.titles
+            captions = newValue.captions
             readingOrder = newValue.readingOrder
             newWording = newValue.newWording
             // Together, so a half-set profile is never kept as Custom.
@@ -1804,6 +1821,7 @@ final class AppModel {
         suggestionTask = nil
         stopTitleSuggestions()
         stopAltTextSuggestions()
+        stopWritingCaptions()
     }
 
     // MARK: Helpers

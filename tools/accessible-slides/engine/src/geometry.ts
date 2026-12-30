@@ -231,6 +231,25 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
   return null;
 }
 
+/** Shapes that overlap this one, nearest first, and how much of it each covers. One with no known place may cover it all. */
+export function overlapping(shape: ShapeInfo, slide: Slide): { behind: Overlap[]; inFront: Overlap[] } {
+  const box = drawnBox(shape, slide);
+  const { shapes, place } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+  const at = place.get(shape.el);
+  if (!box || at === undefined) return { behind: [], inFront: [] };
+  const overlap = ({ info, box: other }: (typeof shapes)[number]): Overlap => ({ info, share: other ? overlapShare(box, other) : 1, exact: !!other?.exact });
+  const covers = (list: typeof shapes) => list.map(overlap).filter((o) => o.share > 0);
+  return { behind: covers(shapes.slice(0, at)).reverse(), inFront: covers(shapes.slice(at + 1)) };
+}
+
+export interface Overlap {
+  info: ShapeInfo;
+  /** Share of the shape it covers, from 0 to 1. */
+  share: number;
+  /** False when it is turned at an angle, or its place is not known. */
+  exact: boolean;
+}
+
 // --- How much room text needs ------------------------------------------------
 
 export interface TextNeeds {

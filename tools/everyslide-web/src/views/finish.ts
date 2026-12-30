@@ -9,7 +9,7 @@ import { ask, EngineError, stop } from '../engine.ts';
 import type { IconName } from '../icons.ts';
 import { GITHUB, heading, macApp } from '../frame.ts';
 import { beforeAfter } from './before-after.ts';
-import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck, withoutAltText } from '../model.ts';
+import { changeCounts, count, helpForError, imagesToDescribe, leftToCheck, needsChecking, outputName, reportName, runOptions, slideWords, titlesToCheck, videosToCaption, withoutAltText } from '../model.ts';
 
 const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -32,10 +32,14 @@ export function downloadView(): View {
   const deck = app.deck!;
   const { found, on } = changeCounts(deck);
   const images = imagesToDescribe(deck);
-  const described = images.map((i) => deck.altText[i.key]).filter((d) => !!d);
+  const answers = images.map((i) => deck.altText[i.key]).filter((d) => !!d);
+  const described = answers.filter((d) => d.reviewed);
+  const drafts = answers.length - described.length;
   const decorative = described.filter((d) => d.decorative).length;
   const titles = titlesToCheck(deck);
   const checked = titles.filter((t) => deck.titles[t.slide]).length;
+  const videos = videosToCaption(deck);
+  const captioned = videos.filter((v) => deck.captions[v.key]).length;
   const orders = Object.keys(deck.readingOrder).map(Number);
 
   const row = (mark: IconName, title: string | Node, text: string) => h('li', { class: 'line' }, icon(mark), h('p', {}, h('span', { class: 'strong' }, title), h('span', { class: 'small muted' }, text)));
@@ -43,10 +47,10 @@ export function downloadView(): View {
   const growth = h('div', { role: 'status' });
   const slides = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Making a trial copy to show you…'));
   void preview().then((answer) => {
-    const { needsReview, growth: words } = answer;
-    slides.replaceChildren(beforeAfter(deck, answer));
-    if (words) growth.replaceChildren(grown(words));
-    left.textContent = needsReview ? `${count(needsReview, 'item is', 'items are')} left for you to check` : 'Nothing is left on the list to check';
+    slides.replaceChildren(beforeAfter(deck, answer, ({ growth: words }, needsReview) => {
+      growth.replaceChildren(...(words ? [grown(words)] : []));
+      left.textContent = needsReview ? `${count(needsReview, 'item is', 'items are')} left for you to check` : 'Nothing is left on the list to check';
+    }));
   }, () => {
     slides.remove();
     left.textContent = 'Some items may be left for you to check';
@@ -114,7 +118,8 @@ export function downloadView(): View {
       h('ul', { class: 'card lines' },
         row('wand', `${count(on, 'type of change is', 'types of change are')} on`, found > on ? `${found - on} ${found - on === 1 ? 'is' : 'are'} off` : 'Every change that was found is on'),
         images.length && row('image', `${described.length} of ${images.length} images ${images.length === 1 ? 'is' : 'are'} done`,
-          [`${described.length - decorative} described, ${decorative} decorative`, images.length > described.length && `${images.length - described.length} still ${images.length - described.length === 1 ? 'needs' : 'need'} a description`].filter(Boolean).join('. ')),
+          [`${described.length - decorative} described, ${decorative} decorative`, drafts > 0 && `${count(drafts, 'draft')} you have not checked`, images.length > answers.length && `${images.length - answers.length} still ${images.length - answers.length === 1 ? 'needs' : 'need'} a description`].filter(Boolean).join('. ')),
+        videos.length && row('eye', `${captioned} of ${videos.length} videos ${videos.length === 1 ? 'has' : 'have'} captions from you`, slideWords(videos.map((v) => v.slide))),
         titles.length && row('title', `${count(titles.length, 'slide title is', 'slide titles are')} added`,
           [slideWords(titles.map((t) => t.slide)), titles.length > checked && `${titles.length - checked} ${titles.length - checked === 1 ? 'is a suggestion' : 'are suggestions'} you have not checked`].filter(Boolean).join('. ')),
         orders.length && row('order', `The reading order is changed on ${count(orders.length, 'slide')}`, slideWords(orders)),
@@ -143,7 +148,7 @@ function invitation(): HTMLElement | false {
     h('div', { class: 'invite__top' },
       h('div', {},
         h('h2', { class: 'h2', id: 'invite-title' }, 'Watch each slide change as you fix it'),
-        h('p', {}, 'EverySlide for Mac shows before and after with the list of changes, and you can undo any one of them. It also reads words inside pictures and drafts image descriptions for you to check.'),
+        h('p', {}, 'EverySlide for Mac keeps before and after beside the list of changes while you work. It also reads words inside pictures, and drafts picture descriptions and video captions for you to check.'),
         h('p', { class: 'small muted' }, 'Free. Needs macOS 14 or later.')),
       h('div', { class: 'window', 'aria-hidden': 'true' },
         h('p', { class: 'window__bar' }, h('i'), h('i'), h('i'), h('b', {}, 'Slide 3 of 13')),
