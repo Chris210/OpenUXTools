@@ -242,7 +242,7 @@ A slide is shown at the size of the screen, whatever its own size, so 24 pt on a
 The first time EverySlide opens, it asks four short questions, one at a time: font, who the slides are for, WCAG 2.2 level, and Automatic or Review Each Change. An example slide beside them changes with each answer. Everything has a default, so pressing Continue four times is enough. **Skip Setup** (Escape) is always there and keeps any answer already given.
 
 - The answers are the same settings as in the Settings window and at the top of the window, so any of them can be changed later. The last screen lists them all with **Change…**.
-- The font chosen is kept whoever the slides are for. If that person's profile would leave fonts alone, the profile then shows as Custom.
+- The font chosen is kept whoever the slides are for, even if that person's profile would leave fonts alone.
 - **Text size** (100% to 200%) is at the top of every page, so anyone who needs larger text can set it before reading on.
 - The recommended WCAG level (AA) and font (Atkinson Hyperlegible Next) are flagged.
 - The font question has a switch, **Install Accessible Fonts**, on to start with, that copies the fonts EverySlide includes to your own Fonts folder when you finish. Nothing is copied if you skip, or switch it off.
@@ -397,7 +397,7 @@ When the app opens, the sidebar is shown in Review Each Change. In Automatic it 
 
 ## Fix profiles
 
-**Who is this for?** is asked above the box where a presentation is added. In Review Each Change one line at the top of Choose fixes shows the answer, with a **Change…** button. The answer sets which fixes are on. Changing any switch sets it to **Custom**. The menu has the [presets](#presets), then **Neurodivergent only** (the recommended neurodivergent changes), then your saved profiles under **My profiles**. A preset's limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another answer brings back your own. In the **Profile** menu on Choose fixes, choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to My profiles by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
+**Who is this for?** is asked above the box where a presentation is added. In Review Each Change one line at the top of Choose fixes shows the answer, with a **Change…** button. The answer sets which fixes are on. Changing any switch except Dyslexia-friendly font sets it to **Custom**. The menu has the [presets](#presets), then **Neurodivergent only** (the recommended neurodivergent changes), then your saved profiles under **My profiles**. A preset's limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another answer brings back your own. In the **Profile** menu on Choose fixes, choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to My profiles by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
 
 ## Languages
 

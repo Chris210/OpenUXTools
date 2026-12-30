@@ -69,6 +69,10 @@ enum ProfileChoice: Hashable {
 
 /// The switches and settings as they are now, seen as a profile.
 struct ProfileSwitches {
+    /// The font is a person's own choice, asked for apart from the profile in
+    /// setup, so on its own it does not make a profile Custom.
+    private static let ownChoice = "dyslexia-font"
+
     let catalogue: Catalogue
     /// By check id. A check that is not here follows its default.
     let enabled: [String: Bool]
@@ -76,20 +80,24 @@ struct ProfileSwitches {
 
     func isOn(_ check: CheckDefinition) -> Bool { enabled[check.id] ?? check.defaultOn }
 
-    /// Which profile the switches match. Changing a switch by hand moves
-    /// this to Custom.
+    /// Which profile the switches match. Changing any switch but the font by
+    /// hand moves this to Custom.
     func choice(saved: [SavedProfile]) -> ProfileChoice {
-        for builtIn in BuiltInProfile.allCases where catalogue.checks.allSatisfy({ builtIn.isOn($0) == isOn($0) }) {
-            return .builtIn(builtIn)
-        }
-        // Audiences share their switches and differ only in their limits.
-        if let preset = catalogue.reviewPresets.first(where: { preset in
-            hasLimits(preset.settings) && catalogue.checks.allSatisfy { preset.isOn($0, at: catalogue.level) == isOn($0) }
-        }) { return .preset(preset.id) }
+        if let exact = builtInChoice(among: catalogue.checks) { return exact }
         if let match = saved.first(where: { profile in
             hasLimits(profile.limits) && catalogue.checks.allSatisfy { (profile.enabled[$0.id] ?? $0.defaultOn) == isOn($0) }
         }) { return .saved(match.id) }
-        return .custom
+        return builtInChoice(among: catalogue.checks.filter { $0.id != Self.ownChoice }) ?? .custom
+    }
+
+    private func builtInChoice(among checks: [CheckDefinition]) -> ProfileChoice? {
+        for builtIn in BuiltInProfile.allCases where checks.allSatisfy({ builtIn.isOn($0) == isOn($0) }) {
+            return .builtIn(builtIn)
+        }
+        // Audiences share their switches and differ only in their limits.
+        return catalogue.reviewPresets.first { preset in
+            hasLimits(preset.settings) && checks.allSatisfy { preset.isOn($0, at: catalogue.level) == isOn($0) }
+        }.map { .preset($0.id) }
     }
 
     /// The checks to ask a person about, the same in both modes: those of the
@@ -108,12 +116,13 @@ struct ProfileSwitches {
     }
 
     /// The switches at another WCAG level. A profile stays the same profile;
-    /// a switch nobody chose follows the new level's default.
+    /// a switch nobody chose follows the new level's default. The font change
+    /// is the same at every level, so its switch stays as it is.
     func moved(to level: WCAGLevel, choice: ProfileChoice) -> (catalogue: Catalogue, enabled: [String: Bool]) {
         var new = catalogue
         new.level = level
         var values = enabled
-        for check in new.checks {
+        for check in new.checks where check.id != Self.ownChoice {
             if case .builtIn(let builtIn) = choice {
                 values[check.id] = builtIn.isOn(check)
             } else if case .preset(let id) = choice, let preset = new.presets.first(where: { $0.id == id }) {
@@ -129,12 +138,10 @@ struct ProfileSwitches {
     /// Checks added since they were saved follow the profile in use, so an
     /// update does not turn it into Custom.
     func completed() -> [String: Bool] {
-        let profile = BuiltInProfile.allCases.first { profile in
-            catalogue.checks.allSatisfy { enabled[$0.id] == nil || enabled[$0.id] == profile.isOn($0) }
-        }
+        let known = catalogue.checks.filter { enabled[$0.id] != nil && $0.id != Self.ownChoice }
+        let profile = BuiltInProfile.allCases.first { profile in known.allSatisfy { enabled[$0.id] == profile.isOn($0) } }
         let preset = catalogue.reviewPresets.first { preset in
-            hasLimits(preset.settings)
-                && catalogue.checks.allSatisfy { enabled[$0.id] == nil || enabled[$0.id] == preset.isOn($0, at: catalogue.level) }
+            hasLimits(preset.settings) && known.allSatisfy { enabled[$0.id] == preset.isOn($0, at: catalogue.level) }
         }
         // AAA has every check, so the switches of the other levels are kept too.
         var values = enabled

@@ -10,7 +10,7 @@ import UniformTypeIdentifiers
 
 /// The question, the follow-up for the needs that have one, and what the
 /// answer does. Both modes and Shortcuts share the answer. It shows Custom once
-/// a switch or a limit is changed by hand.
+/// a switch other than the font, or a limit, is changed by hand.
 struct AudienceControl: View {
     @Environment(AppModel.self) private var model
     /// Automatic's start page leaves the place and the advice about presets
