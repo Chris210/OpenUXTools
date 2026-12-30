@@ -252,6 +252,16 @@ The first time EverySlide opens, it asks four short questions, one at a time: fo
 
 The code is `Model/Setup.swift` (who is asked, and the order) and `Views/SetupView.swift`.
 
+## Many presentations or several profiles
+
+Drop a folder or several files on the window (or press ⌘O to choose them), and EverySlide lists what it can convert, by file type. To make copies for more than one profile, choose **Several Profiles…** under "Who is this for?" in Automatic. Only the profile you already use is ticked at the start; Select All ticks the rest. Nothing is copied until you choose Make Copies.
+
+- Copies go in a new folder named `EverySlide copies`, with a folder for each profile. The originals are never changed.
+- Each presentation is read once and copied once for each profile. One file that fails does not stop the others, and Try Again repeats only what failed.
+- Nobody checks these copies before they are saved, so suggested alt text and slide titles are left as comments on their slides.
+- PDFs, files with macros and earlier copies are left out. No accessibility report is saved with these copies.
+- This is in the Mac app only. The web version still takes one presentation at a time.
+
 ## Shortcuts, Siri, Spotlight and Finder
 
 The **Make Slides Accessible** action applies the changes in your [profile](#presets) to a presentation without opening a window, saves the copy next to the original (in the same format Automatic Mode uses) and returns the new file. It appears in the Shortcuts app, in Spotlight, and to Siri ("Make slides accessible with Accessible Slides"). For Finder, make a shortcut with the action and turn on **Use as Quick Action** and **Finder** in its details. Because no one checks the copy before it is saved, suggested alt text and slide titles are never written into the file: each is left as a comment on its slide, for you to check and add yourself. A PDF copy has no slide comments, so there the action only says how many items are left to review. Label-only image guesses are left out.
