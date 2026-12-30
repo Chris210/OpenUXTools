@@ -3,7 +3,7 @@
 // menu afterwards. One question at a time, with an example slide beside it
 // that changes as each one is answered. The answers are the same settings as
 // in the Settings window, so nothing here is final. It can be skipped at any
-// point.
+// point. The text size is on every page, for anyone who needs it to read them.
 
 import SwiftUI
 
@@ -13,7 +13,7 @@ struct SetupView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @AppStorage("textScale") private var textScale = 1.0
     @AppStorage(IntelligenceSettings.useAppleIntelligenceKey) private var useAppleIntelligence = false
-    @State private var step = SetupStep.textSize
+    @State private var step = SetupStep.audience
     @State private var isForward = true
     /// Set by Change… on the summary, so the next button goes back there.
     @State private var isChanging = false
@@ -23,30 +23,39 @@ struct SetupView: View {
         VStack(spacing: 0) {
             // Side by side, so the answer and its effect are seen together.
             // Large text needs the whole width, so the slide goes underneath.
-            if scale > 1.25 {
-                ZStack {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 0) {
-                            question
-                            if step != .textSize, step != .summary { example }
-                        }
-                    }
-                    .id(step)
-                    .transition(.page(forward: isForward, layoutDirection: layoutDirection))
-                }
-            } else {
-                HStack(spacing: 0) {
-                    // Stacked, so the old and new question overlap as they change.
-                    ZStack {
-                        ScrollView { question }
-                            .scrollBounceBehavior(.basedOnSize)
+            ZStack {
+                if scale > 1.25 {
+                    VStack(spacing: 0) {
+                        // Keeps the page clear of the control drawn over it.
+                        textSize.hidden()
+                        ZStack {
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    question
+                                    if step != .summary { example }
+                                }
+                            }
                             .id(step)
                             .transition(.page(forward: isForward, layoutDirection: layoutDirection))
+                        }
                     }
-                    example.frame(width: 384).frame(maxHeight: .infinity)
-                        .background(OUX.surfaceSunken)
+                } else {
+                    HStack(spacing: 0) {
+                        // Stacked, so the old and new question overlap as they change.
+                        ZStack {
+                            ScrollView { question }
+                                .scrollBounceBehavior(.basedOnSize)
+                                .id(step)
+                                .transition(.page(forward: isForward, layoutDirection: layoutDirection))
+                        }
+                        example.frame(width: 384).frame(maxHeight: .infinity)
+                            .background(OUX.surfaceSunken)
+                    }
                 }
             }
+            // One control over both layouts, so it stays put and keeps the
+            // keyboard focus when a larger size changes the layout.
+            .overlay(alignment: .topTrailing) { textSize }
             Divider()
             buttons
         }
@@ -55,6 +64,26 @@ struct SetupView: View {
         .interactiveDismissDisabled()
         .onChange(of: step) { model.announce(title) }
     }
+
+    // MARK: The text size
+
+    private var textSize: some View {
+        TitledMenu(title: "Text size") {
+            Picker("Text size", selection: $textScale) {
+                // The same steps as the slider in Settings.
+                ForEach([1, 1.25, 1.5, 1.75, 2], id: \.self) { size in
+                    Text(size, format: .percent).menuText().tag(size)
+                }
+            }
+            .accessibilityIdentifier("setup-text-size")
+        }
+        .ouxFont(.body)
+        .padding(.horizontal, sidePadding)
+        .padding(.top, OUX.space5)
+    }
+
+    /// Lines the text size up with the edge of the example slide.
+    private var sidePadding: CGFloat { scale > 1.25 ? OUX.space6 : OUX.space5 }
 
     // MARK: The question
 
@@ -73,7 +102,6 @@ struct SetupView: View {
 
     private var title: String {
         switch step {
-        case .textSize: String(localized: "Make EverySlide easy to read")
         case .audience: String(localized: "Who do you make slides for?")
         case .level: String(localized: "How strict should the checks be?")
         case .font: String(localized: "Which font should slides use?")
@@ -84,8 +112,7 @@ struct SetupView: View {
 
     private var intro: String {
         switch step {
-        case .textSize: String(localized: "Five short questions set EverySlide up for you. You can skip them, and change any answer later.")
-        case .audience: String(localized: "Your answer decides which changes EverySlide makes.")
+        case .audience: String(localized: "Four short questions set EverySlide up for you. You can skip them, and change any answer later.")
         case .level: String(localized: "WCAG is the international standard for accessibility. It has three levels.")
         case .font: String(localized: "It replaces other fonts in your accessible copy. Text already in one of these fonts stays as it is.")
         case .mode: String(localized: "You can switch at any time, at the top of the window.")
@@ -96,14 +123,6 @@ struct SetupView: View {
     @ViewBuilder private var answer: some View {
         @Bindable var model = model
         switch step {
-        case .textSize:
-            VStack(alignment: .leading, spacing: OUX.space2) {
-                // The list says this itself.
-                Text("Text size").ouxFont(.body, weight: .semibold).accessibilityHidden(true)
-                ChoiceList(label: String(localized: "Text size"), selection: $textScale, options: [1, 1.25, 1.5, 2].map {
-                    .init(value: $0, title: $0.formatted(.percent))
-                }, recommended: 1)
-            }
         case .audience:
             AudienceControl()
         case .level:
@@ -140,8 +159,6 @@ struct SetupView: View {
             }
         case .summary:
             Card {
-                row(.textSize, String(localized: "Text size"), textScale.formatted(.percent))
-                CardDivider()
                 row(.audience, String(localized: "Who is this for?"), model.profileLabel)
                 CardDivider()
                 row(.level, String(localized: "WCAG 2.2 level"), model.settings.wcagLevel.rawValue)
@@ -197,11 +214,11 @@ struct SetupView: View {
 
     private var example: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
-            ExampleSlide(isFixed: step != .textSize)
+            ExampleSlide()
             Text(exampleNote).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, scale > 1.25 ? OUX.space6 : OUX.space5)
+        .padding(.horizontal, sidePadding)
         .padding(.vertical, OUX.space5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(OUXMotion.handoff, value: step)
@@ -210,7 +227,6 @@ struct SetupView: View {
     }
 
     private var exampleNote: String {
-        if step == .textSize { return String(localized: "An example slide, before EverySlide changes it.") }
         if step == .font, let chosen = font.wrappedValue, let note = Self.fontNotes[chosen] { return note }
         guard step == .level else { return String(localized: "The same slide with your choices.") }
         if model.settings.wcagLevel == .a { return String(localized: "Level A does not check contrast, so the grey text stays pale.") }
@@ -351,7 +367,6 @@ private struct ChoiceList<Value: Hashable>: View {
 /// grow with the text size.
 private struct ExampleSlide: View {
     @Environment(AppModel.self) private var model
-    let isFixed: Bool
 
     private static let dark = Contrast.RGB(r: 0x1D / 255, g: 0x1F / 255, b: 0x23 / 255)
     private static let grey = Contrast.RGB(r: 0x6B / 255, g: 0x6B / 255, b: 0x6B / 255)
@@ -362,7 +377,7 @@ private struct ExampleSlide: View {
 
     /// A level that does not have a check never makes its change.
     private func makes(_ id: String) -> Bool {
-        isFixed && model.catalogue?.checks.contains { $0.id == id } == true && model.isOn(id)
+        model.catalogue?.checks.contains { $0.id == id } == true && model.isOn(id)
     }
 
     private var background: Contrast.RGB {

@@ -1716,220 +1716,6 @@
         }
       }
     },
-    "An example slide, before EverySlide changes it." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "شريحة مثال قبل أن يغيّرها EverySlide."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Una diapositiva d’exemple, abans que EverySlide la canviï."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ukázkový snímek, než ho EverySlide změní."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sleid enghreifftiol, cyn i EverySlide ei newid."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Et eksempeldias, før EverySlide ændrer det."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eine Beispielfolie, bevor EverySlide sie ändert."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Μια διαφάνεια-παράδειγμα, πριν την αλλάξει το EverySlide."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Una diapositiva de ejemplo, antes de que EverySlide la cambie."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esimerkkidia ennen kuin EverySlide muuttaa sitä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Une diapositive d’exemple, avant qu’EverySlide ne la modifie."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "שקופית לדוגמה, לפני ש-EverySlide משנה אותה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एक उदाहरण स्लाइड, EverySlide के बदलने से पहले।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Primjer slajda prije nego što ga EverySlide promijeni."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Egy példadia, mielőtt az EverySlide módosítja."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Contoh slide, sebelum EverySlide mengubahnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Una slide di esempio, prima che EverySlide la modifichi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide が変更する前のスライドの例です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide가 변경하기 전의 예시 슬라이드입니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Contoh slaid, sebelum EverySlide mengubahnya."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Et eksempellysbilde, før EverySlide endrer det."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Een voorbeelddia, voordat EverySlide die wijzigt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Przykładowy slajd, zanim EverySlide go zmieni."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um slide de exemplo, antes de o EverySlide alterá-lo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um slide de exemplo, antes de o EverySlide o alterar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un diapozitiv de exemplu, înainte ca EverySlide să îl modifice."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Пример слайда до изменений EverySlide."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ukážková snímka predtým, než ju EverySlide zmení."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Primer diapozitiva, preden ga EverySlide spremeni."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "En exempelbild, innan EverySlide ändrar den."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "สไลด์ตัวอย่าง ก่อนที่ EverySlide จะเปลี่ยนแปลง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide değiştirmeden önceki örnek slayt."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Приклад слайда до змін EverySlide."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Một trang chiếu mẫu, trước khi EverySlide thay đổi."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一张示例幻灯片，EverySlide 尚未更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一張範例投影片，EverySlide 尚未更改。"
-          }
-        }
-      }
-    },
     "All changes" : {
       "localizations" : {
         "ar" : {
@@ -7292,220 +7078,6 @@
         }
       }
     },
-    "Five short questions set EverySlide up for you. You can skip them, and change any answer later." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "خمسة أسئلة قصيرة تهيّئ EverySlide لك. يمكنك تخطيها وتغيير أي إجابة لاحقًا."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinc preguntes breus configuren EverySlide per a tu. Pots ometre-les i canviar qualsevol resposta més endavant."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pět krátkých otázek vám EverySlide nastaví. Můžete je přeskočit a kteroukoli odpověď později změnit."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae pum cwestiwn byr yn gosod EverySlide i chi. Gallwch eu hepgor, a newid unrhyw ateb yn nes ymlaen."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fem korte spørgsmål indstiller EverySlide til dig. Du kan springe dem over og ændre alle svar senere."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fünf kurze Fragen richten EverySlide für Sie ein. Sie können sie überspringen und jede Antwort später ändern."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Πέντε σύντομες ερωτήσεις ρυθμίζουν το EverySlide για εσάς. Μπορείτε να τις παραλείψετε και να αλλάξετε οποιαδήποτε απάντηση αργότερα."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinco preguntas breves configuran EverySlide para ti. Puedes omitirlas y cambiar cualquier respuesta más adelante."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Viisi lyhyttä kysymystä ottaa EverySliden käyttöön. Voit ohittaa ne ja muuttaa mitä tahansa vastausta myöhemmin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinq questions courtes configurent EverySlide pour vous. Vous pouvez les ignorer et modifier vos réponses plus tard."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "חמש שאלות קצרות מגדירות את EverySlide בשבילך. אפשר לדלג עליהן ולשנות כל תשובה מאוחר יותר."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "पाँच छोटे सवाल EverySlide को आपके लिए सेट कर देते हैं। आप इन्हें छोड़ सकते हैं और कोई भी जवाब बाद में बदल सकते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pet kratkih pitanja postavlja EverySlide za vas. Možete ih preskočiti i svaki odgovor promijeniti kasnije."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Öt rövid kérdés beállítja Önnek az EverySlide-ot. Kihagyhatja őket, és később bármelyik választ módosíthatja."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lima pertanyaan singkat menyiapkan EverySlide untuk Anda. Anda bisa melewatinya dan mengubah jawaban apa pun nanti."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinque brevi domande configurano EverySlide per te. Puoi saltarle e modificare qualsiasi risposta in seguito."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "5つの短い質問で EverySlide を設定します。質問はスキップでき、答えは後でいつでも変更できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "짧은 질문 다섯 개로 EverySlide를 설정합니다. 질문을 건너뛸 수 있고, 답변은 나중에 언제든지 바꿀 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lima soalan ringkas menyediakan EverySlide untuk anda. Anda boleh melangkaunya dan mengubah sebarang jawapan kemudian."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fem korte spørsmål setter opp EverySlide for deg. Du kan hoppe over dem og endre alle svar senere."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vijf korte vragen stellen EverySlide voor je in. Je kunt ze overslaan en elk antwoord later wijzigen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pięć krótkich pytań skonfiguruje EverySlide dla Ciebie. Możesz je pominąć i później zmienić każdą odpowiedź."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinco perguntas curtas configuram o EverySlide para você. Você pode ignorá-las e mudar qualquer resposta depois."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinco perguntas curtas configuram o EverySlide para si. Pode ignorá-las e mudar qualquer resposta mais tarde."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cinci întrebări scurte configurează EverySlide pentru dvs. Le puteți omite și puteți schimba orice răspuns mai târziu."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Пять коротких вопросов помогут настроить EverySlide. Их можно пропустить, а любой ответ изменить позже."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Päť krátkych otázok vám EverySlide nastaví. Môžete ich preskočiť a ktorúkoľvek odpoveď neskôr zmeniť."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pet kratkih vprašanj nastavi EverySlide za vas. Lahko jih preskočite in vsak odgovor pozneje spremenite."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fem korta frågor ställer in EverySlide åt dig. Du kan hoppa över dem och ändra alla svar senare."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "คำถามสั้น ๆ ห้าข้อจะตั้งค่า EverySlide ให้คุณ คุณข้ามได้ และเปลี่ยนคำตอบใดก็ได้ในภายหลัง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Beş kısa soru EverySlide’ı sizin için ayarlar. Soruları atlayabilir, her yanıtı sonra değiştirebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "П’ять коротких запитань допоможуть налаштувати EverySlide. Їх можна пропустити, а будь-яку відповідь змінити пізніше."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Năm câu hỏi ngắn sẽ thiết lập EverySlide cho bạn. Bạn có thể bỏ qua và thay đổi bất kỳ câu trả lời nào sau này."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "五个简短的问题帮你设置 EverySlide。你可以跳过，以后也可以更改任何答案。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "五個簡短的問題幫你設定 EverySlide。你可以略過，以後也可以更改任何答案。"
-          }
-        }
-      }
-    },
     "Fixes this presentation needs: %lld. Checks that found nothing: %lld." : {
       "localizations" : {
         "ar" : {
@@ -8144,6 +7716,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "格式："
+          }
+        }
+      }
+    },
+    "Four short questions set EverySlide up for you. You can skip them, and change any answer later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أربعة أسئلة قصيرة تهيّئ EverySlide لك. يمكنك تخطيها وتغيير أي إجابة لاحقًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quatre preguntes breus configuren EverySlide per a tu. Pots ometre-les i canviar qualsevol resposta més endavant."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Čtyři krátké otázky vám EverySlide nastaví. Můžete je přeskočit a kteroukoli odpověď později změnit."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae pedwar cwestiwn byr yn gosod EverySlide i chi. Gallwch eu hepgor, a newid unrhyw ateb yn nes ymlaen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fire korte spørgsmål indstiller EverySlide til dig. Du kan springe dem over og ændre alle svar senere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vier kurze Fragen richten EverySlide für Sie ein. Sie können sie überspringen und jede Antwort später ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τέσσερις σύντομες ερωτήσεις ρυθμίζουν το EverySlide για εσάς. Μπορείτε να τις παραλείψετε και να αλλάξετε οποιαδήποτε απάντηση αργότερα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuatro preguntas breves configuran EverySlide para ti. Puedes omitirlas y cambiar cualquier respuesta más adelante."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neljä lyhyttä kysymystä ottaa EverySliden käyttöön. Voit ohittaa ne ja muuttaa mitä tahansa vastausta myöhemmin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quatre questions courtes configurent EverySlide pour vous. Vous pouvez les ignorer et modifier vos réponses plus tard."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ארבע שאלות קצרות מגדירות את EverySlide בשבילך. אפשר לדלג עליהן ולשנות כל תשובה מאוחר יותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चार छोटे सवाल EverySlide को आपके लिए सेट कर देते हैं। आप इन्हें छोड़ सकते हैं और कोई भी जवाब बाद में बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Četiri kratka pitanja postavljaju EverySlide za vas. Možete ih preskočiti i svaki odgovor promijeniti kasnije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Négy rövid kérdés beállítja Önnek az EverySlide-ot. Kihagyhatja őket, és később bármelyik választ módosíthatja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empat pertanyaan singkat menyiapkan EverySlide untuk Anda. Anda bisa melewatinya dan mengubah jawaban apa pun nanti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quattro brevi domande configurano EverySlide per te. Puoi saltarle e modificare qualsiasi risposta in seguito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "4つの短い質問で EverySlide を設定します。質問はスキップでき、答えは後でいつでも変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "짧은 질문 네 개로 EverySlide를 설정합니다. 질문을 건너뛸 수 있고, 답변은 나중에 언제든지 바꿀 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empat soalan ringkas menyediakan EverySlide untuk anda. Anda boleh melangkaunya dan mengubah sebarang jawapan kemudian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fire korte spørsmål setter opp EverySlide for deg. Du kan hoppe over dem og endre alle svar senere."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vier korte vragen stellen EverySlide voor je in. Je kunt ze overslaan en elk antwoord later wijzigen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cztery krótkie pytania skonfigurują EverySlide dla Ciebie. Możesz je pominąć i później zmienić każdą odpowiedź."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quatro perguntas curtas configuram o EverySlide para você. Você pode ignorá-las e mudar qualquer resposta depois."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quatro perguntas curtas configuram o EverySlide para si. Pode ignorá-las e mudar qualquer resposta mais tarde."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Patru întrebări scurte configurează EverySlide pentru dvs. Le puteți omite și puteți schimba orice răspuns mai târziu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Четыре коротких вопроса помогут настроить EverySlide. Их можно пропустить, а любой ответ изменить позже."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Štyri krátke otázky vám EverySlide nastavia. Môžete ich preskočiť a ktorúkoľvek odpoveď neskôr zmeniť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Štiri kratka vprašanja nastavijo EverySlide za vas. Lahko jih preskočite in vsak odgovor pozneje spremenite."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fyra korta frågor ställer in EverySlide åt dig. Du kan hoppa över dem och ändra alla svar senare."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำถามสั้น ๆ สี่ข้อจะตั้งค่า EverySlide ให้คุณ คุณข้ามได้ และเปลี่ยนคำตอบใดก็ได้ในภายหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dört kısa soru EverySlide’ı sizin için ayarlar. Soruları atlayabilir, her yanıtı sonra değiştirebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Чотири короткі запитання допоможуть налаштувати EverySlide. Їх можна пропустити, а будь-яку відповідь змінити пізніше."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bốn câu hỏi ngắn sẽ thiết lập EverySlide cho bạn. Bạn có thể bỏ qua và thay đổi bất kỳ câu trả lời nào sau này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "四个简短的问题帮你设置 EverySlide。你可以跳过，以后也可以更改任何答案。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "四個簡短的問題幫你設定 EverySlide。你可以略過，以後也可以更改任何答案。"
           }
         }
       }
@@ -12424,220 +12210,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "專為容易分辨相似字母而設計。隨 EverySlide 提供。"
-          }
-        }
-      }
-    },
-    "Make EverySlide easy to read" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اجعل EverySlide سهل القراءة"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fes que EverySlide sigui fàcil de llegir"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ať se vám EverySlide dobře čte"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gwneud EverySlide yn hawdd ei ddarllen"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gør EverySlide let at læse"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide gut lesbar machen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Κάντε το EverySlide ευανάγνωστο"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Haz que EverySlide sea fácil de leer"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tee EverySlidesta helppolukuinen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Rendre EverySlide facile à lire"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "להפוך את EverySlide לקל לקריאה"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide को पढ़ने में आसान बनाएँ"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neka EverySlide bude lako čitljiv"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Legyen könnyen olvasható az EverySlide"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Buat EverySlide mudah dibaca"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Rendi EverySlide facile da leggere"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide を読みやすくする"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide를 읽기 쉽게 만들기"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jadikan EverySlide mudah dibaca"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gjør EverySlide lett å lese"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Maak EverySlide goed leesbaar"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Niech EverySlide będzie łatwy do czytania"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deixe o EverySlide fácil de ler"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Torne o EverySlide fácil de ler"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Faceți EverySlide ușor de citit"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Сделайте EverySlide удобным для чтения"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nech sa vám EverySlide dobre číta"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Naj bo EverySlide lahko berljiv"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gör EverySlide lätt att läsa"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ทำให้ EverySlide อ่านง่าย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EverySlide’ı kolay okunur yapın"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Зробіть EverySlide зручним для читання"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Làm cho EverySlide dễ đọc"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "让 EverySlide 易于阅读"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "讓 EverySlide 容易閱讀"
           }
         }
       }
@@ -105350,220 +104922,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的無障礙副本已準備就緒"
-          }
-        }
-      }
-    },
-    "Your answer decides which changes EverySlide makes." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تحدد إجابتك التغييرات التي يُجريها EverySlide."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La teva resposta decideix quins canvis fa EverySlide."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaše odpověď určuje, které změny EverySlide provede."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eich ateb sy’n penderfynu pa newidiadau mae EverySlide yn eu gwneud."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dit svar afgør, hvilke ændringer EverySlide foretager."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ihre Antwort bestimmt, welche Änderungen EverySlide vornimmt."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Η απάντησή σας καθορίζει ποιες αλλαγές κάνει το EverySlide."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu respuesta decide qué cambios hace EverySlide."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vastauksesi ratkaisee, mitä muutoksia EverySlide tekee."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre réponse détermine les modifications apportées par EverySlide."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "התשובה שלך קובעת אילו שינויים EverySlide יבצע."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपका जवाब तय करता है कि EverySlide कौन-से बदलाव करे।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaš odgovor određuje koje promjene provodi EverySlide."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A válasza határozza meg, milyen módosításokat végez az EverySlide."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jawaban Anda menentukan perubahan yang dibuat EverySlide."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La tua risposta decide quali modifiche apporta EverySlide."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "あなたの答えによって、EverySlide が行う変更が決まります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "답변에 따라 EverySlide가 적용할 변경 사항이 정해집니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jawapan anda menentukan perubahan yang dibuat oleh EverySlide."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Svaret ditt avgjør hvilke endringer EverySlide gjør."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Je antwoord bepaalt welke wijzigingen EverySlide aanbrengt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Twoja odpowiedź decyduje, jakie zmiany wprowadza EverySlide."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sua resposta decide quais alterações o EverySlide faz."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A sua resposta decide que alterações o EverySlide faz."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Răspunsul dvs. decide ce modificări face EverySlide."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "От ответа зависит, какие изменения вносит EverySlide."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaša odpoveď určuje, ktoré zmeny EverySlide vykoná."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaš odgovor določa, katere spremembe naredi EverySlide."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ditt svar avgör vilka ändringar EverySlide gör."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "คำตอบของคุณกำหนดว่า EverySlide จะเปลี่ยนแปลงอะไร"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yanıtınız, EverySlide’ın hangi değişiklikleri yapacağını belirler."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Від відповіді залежить, які зміни вносить EverySlide."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Câu trả lời của bạn quyết định những thay đổi mà EverySlide thực hiện."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的回答决定 EverySlide 做出哪些更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的回答決定 EverySlide 做出哪些更改。"
           }
         }
       }

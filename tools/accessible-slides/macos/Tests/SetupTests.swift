@@ -19,5 +19,5 @@ check(!Setup.isDue(defaults), "but not once they have")
 defaults.removeObject(forKey: Setup.doneKey)
 check(!Setup.isDue(defaults), "someone who used an earlier version is not asked")
 
-check(SetupStep.questions == 5 && SetupStep.textSize.previous == nil && SetupStep.mode.next == .summary && SetupStep.summary.next == .summary, "the steps run in order")
+check(SetupStep.questions == 4 && SetupStep.audience.previous == nil && SetupStep.mode.next == .summary && SetupStep.summary.next == .summary, "the steps run in order")
 print("Setup: all checks passed")
