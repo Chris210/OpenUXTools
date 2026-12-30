@@ -1,12 +1,13 @@
 # Accessible PowerPoint colour palettes: five starting combinations
 
-Use tested solid colour pairs, contrast references and non-colour cues to build your own accessible presentation theme.
+Five background and text pairs with measured contrast, and how to turn them into a PowerPoint theme.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-A palette cannot make a deck accessible by itself. Choose colours for specific roles, measure each foreground/background combination and label information that colour represents. The examples below are original starting points for solid fills with opaque text. They are not validated presentation templates.
+These five pairs give you readable text to start from. They work for opaque text on a solid background. As soon as you add an accent colour, a link or a chart line, you have a new pair to measure.
 
-## Five example combinations
+## Five pairs to start from
+
 | Role | Background | Text | Contrast (approx.) |
 | --- | --- | --- | --- |
 | Neutral light | #FFFFFF | #1F2937 | 14.7:1 |
@@ -15,17 +16,18 @@ A palette cannot make a deck accessible by itself. Choose colours for specific r
 | Soft grey | #F3F4F6 | #374151 | 9.4:1 |
 | Dark | #111827 | #F9FAFB | 17.0:1 |
 
-These ratios are calculated from WCAG sRGB relative luminance for the specified pairs, rounded to one decimal. Normal text should meet 4.5:1 and large text 3:1 when applying WCAG contrast guidance. For each accent, label, chart series or link you add, measure the actual pair separately.
+We calculated the ratios with the WCAG formula and rounded them to one decimal place. For comparison, WCAG level AA asks for 4.5:1 for normal text and 3:1 for large text.
 
-## Set up a reusable theme
-1. In PowerPoint, configure theme colours in the theme or slide master; use named roles such as background, title and body.
-2. Use accent colours sparingly, without relying on hue alone. Add labels to categories and outcomes.
-3. Create a content, chart, table and title example. Test each and check the rendered slide.
-4. Use a muted or tinted alternative if requested; do not presume everyone prefers the same tint.
+## Build them into a theme
 
-EverySlide offers optional background and contrast adjustments. It doesn't establish that a palette is universally suitable; recheck contrast and preserve chart distinctions when applying a colour change.
+1. Set the colours in the theme or the slide master, so that every new slide uses them. Give each one a job: background, title or body.
+2. Keep accent colours to a few, and put a label on anything they represent.
+3. Make a title slide, a content slide, a chart and a table. Measure the contrast on each one.
+4. Offer a tinted version if someone asks for it. Do not guess the tint, because people differ.
 
-If you would rather start from a finished file, the free [EverySlide templates](https://everyslide.co.uk/resources/) have text contrast of at least 7:1. Measure the contrast again if you change their colours.
+If you would rather start from a finished file, the free [EverySlide templates](https://everyslide.co.uk/resources/) have text contrast of at least 7:1. Measure again if you change their colours.
+
+EverySlide can also change backgrounds and correct contrast in an existing deck. Look at your charts afterwards, because two series that were easy to tell apart may no longer be.
 
 ## Sources and further reading
 

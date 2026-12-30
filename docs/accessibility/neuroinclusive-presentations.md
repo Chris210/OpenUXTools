@@ -4,26 +4,27 @@ No slide style suits everyone. Clear type, steady layouts and less movement may 
 
 ## Make text easier to read
 
-Choose a legible sans-serif typeface, such as Atkinson Hyperlegible Next, Arial or Verdana. Use a font size suitable for the room and screen; EverySlide's configurable default of 24 pt is a design choice, not a universal WCAG requirement. Keep body text left-aligned, allow breathing room, and use consistent hierarchy. Prefer bold over long stretches of italics, underlining or capitals.
+Use a clear sans-serif font, such as Atkinson Hyperlegible Next, Arial or Verdana. Left-align it, leave space around it, and use bold where you might have used italics, underlining or capitals. The British Dyslexia Association also recommends generous line spacing and avoiding dense text.
 
-The British Dyslexia Association recommends generous line spacing, accessible fonts and avoiding dense text. Use its recommendations alongside slide-specific viewing needs.
+Size depends on the room. EverySlide starts at 24 pt, which is our choice. WCAG does not set a minimum.
 
-## Reduce unnecessary cognitive load
+## Cut the effort of following along
 
-- Introduce the purpose and structure of the session before detailed material.
-- Give each slide a clear focus and break complex instructions into short steps.
-- Prefer concrete language where possible; explain technical terms and idioms when necessary.
-- Label diagrams and charts directly and provide equivalent text.
-- Use consistent slide layouts and meaningful headings.
-- Avoid unrelated movement, sound effects and clutter; keep control of pace with the presenter or learner.
+- Say what the session is for, and what is coming, before the detail.
+- Give each slide one focus. Break complex instructions into short steps.
+- Use concrete words. Explain technical terms and idioms when you need them.
+- Label diagrams and charts directly, and describe them in text.
+- Keep the layout the same from slide to slide.
+- Remove movement, sound and clutter that has nothing to do with the point.
+- Send the slides out early, in a form people can edit.
 
-For lecture slides, distribute materials in advance and offer an editable or accessible alternative where possible.
+## Ask people what they prefer
 
-## Use preferences, not stereotypes
+A diagnosis does not tell you which background colour someone likes. Ask your audience. [W3C’s cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) has more ways to help people with cognitive and learning disabilities.
 
-Different people may prefer different background colours, text sizes and levels of information density. Ask your audience and avoid assuming that a colour scheme or font uniquely benefits a diagnostic group. [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) provides additional approaches to reducing barriers for people with cognitive and learning disabilities.
+## Presets in EverySlide
 
-EverySlide starts with one question, **Who is this for?** Each answer is a preset that decides which changes are made. A preset is a starting point. It is not a claim about everyone with a diagnosis, and you can change every switch.
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=neuroinclusive-presentations) starts with one question, **Who is this for?** Each answer is a preset that decides which changes are made. A preset is a starting point. It is not a claim about everyone with a diagnosis, and you can change every switch.
 
 | Preset | Main readability changes |
 | --- | --- |
@@ -34,9 +35,9 @@ EverySlide starts with one question, **Who is this for?** Each answer is a prese
 | International students | Keeps your fonts, sizes and colours. Lists figures of speech, sentences over 20 words and slides that are hard to read |
 | Accessibility only | None. Makes the WCAG changes and keeps the rest of your design |
 
-Dyslexia, Autism, ADHD and International students also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else. Some limits come from published guidance and others are our own choices. The technical documentation says which.
+Dyslexia, Autism, ADHD and International students also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else.
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=neuroinclusive-presentations) offers configurable neuroinclusive adjustments and flags content that requires human judgement. Its [technical documentation](../../tools/accessible-slides/README.md) explains the sources and separates published recommendations from adjustable design defaults.
+Some limits come from published guidance and others are our own choices. The [technical documentation](../../tools/accessible-slides/README.md) says which.
 
 ## Further reading
 

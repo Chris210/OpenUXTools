@@ -1,30 +1,36 @@
 # What font size makes a PowerPoint presentation accessible?
 
-Distinguish WCAG contrast thresholds from practical slide typography and room-size recommendations.
+WCAG sets no minimum font size for slides. Use these sizes as a start, then test from the back of the room.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-There is no universal WCAG minimum font size for PowerPoint slides. Choose size according to viewing distance, screen dimensions, typeface and the information's importance. A 24 pt body-text starting point and larger titles can be useful, but a large lecture theatre may need much bigger type. A handout has different viewing conditions.
+There is no minimum. WCAG does not set a font size for slides. Start with body text at 24 pt or more, then stand at the back of the room and see whether you can read it. A large lecture theatre may need much bigger type. A handout can use less.
 
-## A practical starting scale
-| Text role | Starting point for testing |
+## Sizes to start from
+
+| Text | Try |
 | --- | --- |
 | Title | 32–44 pt |
 | Body | 24–32 pt |
-| Chart labels and tables | As large as the available layout allows; aim for body size where practical |
-| Supplementary citations | Provide a legible source or an accessible companion reference list |
+| Chart labels and tables | Body size if you can, or as large as the layout allows |
+| Citations | A size people can read, or a separate reference list |
 
-These are proposed design starting points, not standards or a guarantee. Avoid solving small labels by making the entire slide an image.
+These are our suggestions, and no standard requires them.
 
-## Try an audience-view test
-1. Present a sample slide at the real screen size; test at the furthest expected distance and on a laptop.
-2. Check capital height and narrow characters, not merely the font-size number.
-3. If important text doesn't fit, split the slide, shorten labels or move detail to accessible notes. Preserve necessary evidence and units.
-4. Test zoom and text alternatives in the file your audience receives, not just the projected version.
+## Test from the back row
 
-WCAG's large-text contrast definition (18 pt normal or 14 pt bold or equivalent) determines which contrast ratio applies; it is not a slide readability recommendation.
+1. Show a real slide on the real screen. Look at it from the furthest seat, and then on a laptop.
+2. Look at the letters, not the number in the font menu. Two fonts at 24 pt can differ a lot in size.
+3. If the text does not fit, split the slide or shorten the labels. Do not cut evidence or units to save space.
+4. Zoom in on the file you will send out. Text saved as a picture will blur.
 
-EverySlide's adjustable larger-text default is 24 pt. On landscape slides taller than PowerPoint's standard 7.5 inches, it raises that figure to match, because the whole slide is scaled to fit the screen. When larger text would run off a slide, EverySlide continues it on a new slide where it can. Where it cannot, it keeps a smaller size and leaves a comment on the slide. Review labels in grouped objects, tables and footers individually.
+## Why WCAG mentions 18 pt
+
+WCAG counts text as large from 18 pt, or 14 pt in bold. That definition decides which contrast ratio applies. It is not advice on how big your text should be.
+
+## What EverySlide does
+
+EverySlide’s default minimum is 24 pt, and you can change it. On landscape slides taller than PowerPoint’s standard 7.5 inches, it raises that figure to match, because the whole slide is scaled to fit the screen. When larger text would run off a slide, EverySlide continues it on a new slide where it can. Where it cannot, it keeps a smaller size and leaves a comment on the slide. Check labels in grouped objects, tables and footers yourself.
 
 If you answer “Who is this for?” with Low vision, the smallest body text becomes 32 pt. That figure is our own choice. UKAAF sets clear print at 12 pt or more and large print at 16 pt or more, and we applied the same ratio to the 24 pt default. UKAAF’s guidance is about print, not slides.
 

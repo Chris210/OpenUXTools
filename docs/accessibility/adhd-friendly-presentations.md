@@ -1,26 +1,36 @@
 # Designing ADHD-friendly PowerPoint presentations
 
-Help learners orient, focus and return to the task through structure, pace and reduced unnecessary distraction.
+Show people where they are, give each slide one job, and write instructions they can return to.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-An ADHD-friendly presentation supports attention and orientation without assuming that every person with ADHD prefers the same slide design. W3C cognitive accessibility guidance encourages predictable structure, clear tasks and reducing unnecessary interruptions. Apply those principles to presentation design.
+Attention drifts in any long session. A good deck makes it easy to come back: the title says what the slide is for, the layout has not moved, and the task is still on the screen. That may help people with ADHD in particular. It does not follow that they all want the same design, so ask.
 
-## Design for orientation
-- Begin with a clear purpose and a short overview of sections. Show where you are in the session and signpost transitions.
-- Give each slide one main purpose, with a title that communicates the task or takeaway.
-- Keep layouts consistent. Use whitespace and hierarchy to distinguish essential material from supporting details.
-- Remove ornamental movement, looping effects and sounds that compete with the explanation. Keep necessary animated explanations controllable and provide a static alternative.
-- Make instructions actionable: name the task, material, time available and desired output.
+W3C’s guidance on cognitive accessibility recommends predictable structure, clear tasks and fewer interruptions. It was written for the web. The advice below applies it to slides.
 
-## Example: a workshop instruction slide
-Instead of “Think about concepts and discuss,” write “1. Choose one concept. 2. Explain it to a partner using an example. 3. Agree one question to share.” Show the time allowance separately and allow people to refer back to the instructions.
+## Make it easy to return
 
-For longer sessions, include explicit pauses, provide accessible materials in advance and maintain a consistent navigation structure. Invite preferences instead of prescribing colours or a fixed word limit.
+- Open with the purpose and a short list of sections, and show which section you are in.
+- Give each slide one job, and let the title state it.
+- Keep things in the same place from slide to slide.
+- Remove movement, loops and sounds that compete with you. If an animation explains something, control it yourself and offer a still version.
+- Build in breaks, and send the slides out beforehand.
 
-EverySlide offers optional overview slides, slide numbering, busy-slide flags and reduced motion. Some options are off by default or depend on supported layouts and sections. Its busy-slide thresholds are configurable design heuristics, not clinically validated limits. Check that automated changes preserve your teaching intent.
+## Write instructions people can act on
 
-To start with these options, answer “Who is this for?” with ADHD. This preset adds an overview slide and slide numbers, and reduces motion and sound. It is a starting point, and you can turn any change off. For a new deck, try the free [ADHD Friendly template](https://everyslide.co.uk/resources/#adhd-friendly).
+“Think about concepts and discuss” leaves people to work out the task. Try this:
+
+1. Choose one concept.
+2. Explain it to a partner using an example.
+3. Agree one question to share.
+
+Show the time allowed next to the steps, and leave the slide up while people work.
+
+## Using EverySlide
+
+Answer “Who is this for?” with ADHD. This preset adds an overview slide and slide numbers, and reduces motion and sound. EverySlide also flags busy slides. Its thresholds are our design choices, which you can change, and they are not clinical limits. Some options depend on the deck’s layouts and sections. You can turn any change off.
+
+For a new deck, try the free [ADHD Friendly template](https://everyslide.co.uk/resources/#adhd-friendly).
 
 ## Sources and further reading
 

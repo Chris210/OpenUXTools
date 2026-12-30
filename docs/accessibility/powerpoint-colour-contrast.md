@@ -2,26 +2,32 @@
 
 Find pale or low-contrast text in PowerPoint, measure it, and fix it, including text over photographs.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Contrast compares the relative luminance of foreground and background colours. When applying WCAG 2.2 principles to slide documents, aim for at least 4.5:1 for normal text and 3:1 for large text (18 pt regular or 14 pt bold or equivalent). Meaningful graphical details generally need 3:1 against adjacent colours. These are contrast thresholds, not recommendations for type size in a lecture theatre.
+Pale grey text can look elegant on your own screen and vanish on a projector. Measure it. WCAG 2.2 level AA asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text, which means 18 pt, or 14 pt bold. Chart lines, icons and other graphics that carry meaning generally need 3:1 against the colours next to them.
 
-## Fix a slide in four steps
-1. Select the text, shape or chart label in PowerPoint and identify the actual background behind it, including the theme, transparency or photograph.
-2. For solid colours, measure the colour pair with a contrast calculator. Use the displayed values rather than judging the colour names.
-3. Change the foreground or background while keeping the intended hierarchy. If a picture creates variable contrast, place text in an opaque, solid panel or outside the image.
-4. Verify against the new background, export and view from the back of the room or at a small screen size.
+Those sizes only decide which ratio applies. They are far too small to recommend for a lecture theatre.
 
-## Worked colour examples
-| Foreground | Background | Contrast (approximately) | Meaning |
+## Fix a slide
+
+1. Select the text, and find out what is behind it. It might be the theme background, a shape, something transparent or a photograph.
+2. If both colours are solid, put their values into a contrast calculator. Do not trust the names: “dark grey” covers a lot of greys.
+3. Change the text or the background. Over a photograph, put the text on a solid panel or move it off the picture.
+4. Look at the slide from the back of the room, or on a small screen.
+
+## Three greys measured
+
+| Text | Background | Contrast (approx.) | Result |
 | --- | --- | --- | --- |
-| #595959 | #FFFFFF | 7:1 | Exceeds normal-text AA minimum |
-| #AAAAAA | #FFFFFF | 2.32:1 | Below the normal and large-text thresholds |
-| #000000 | #FFFFFF | 21:1 | Maximum contrast; offer personal preferences if needed |
+| #595959 | #FFFFFF | 7:1 | Passes AA for normal text |
+| #AAAAAA | #FFFFFF | 2.32:1 | Fails, even for large text |
+| #000000 | #FFFFFF | 21:1 | The highest possible. Some people prefer something softer |
 
-Do not treat a visual simulation or hex pair as proof that every pixel on a complex slide meets the threshold. Gradients, photos, patterns and transparency require inspection.
+A single pair of colours only describes a solid background. Over a gradient, a pattern or a photograph, the contrast changes from one letter to the next. Measure the worst part.
 
-EverySlide can adjust supported text and graphical colours when it can confidently determine them. When it cannot measure the contrast of text, such as text over a picture, it leaves the text unchanged and lists it for you to check. Recheck the actual slide, and maintain labels and non-colour cues.
+## What EverySlide does
+
+EverySlide corrects text and graphic colours where it can work out both of them. Where it cannot, as with text over a picture, it changes nothing and lists the text for you.
 
 ![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. It is on, and will change slide 62. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
 

@@ -1,24 +1,29 @@
 # How to publish accessible PowerPoint teaching materials in Moodle and Canvas
 
-An accessible virtual learning environment workflow for slide files, accessible alternatives and student-view checks.
+Prepare the slides, publish them in Moodle or Canvas with a clear link, then check the page as a student would.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Uploading a PowerPoint or PDF to a learning management system does not make the file accessible. Accessibility depends both on the course page and the document the student opens. Check each independently and follow your university’s platform configuration and guidance.
+Moodle and Canvas deliver the file you give them. They do not repair it. That leaves you two things to check: the course page, and the document that opens when a student clicks. Your university may have its own rules for both, so read those first.
 
-## Prepare before upload
-1. Retain the editable source and make an accessible working copy. Check titles, structure, contrast, descriptions, media and reading order.
-2. Provide meaningful equivalent information in the file, supporting notes or an accessible course page. Where a student needs detail from a graph, include the actual values in a usable form.
-3. If distributing PDF, inspect its tags, spoken sequence and text alternatives after export. Put the editable slides beside the PDF where you can. [W3C notes](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) that even a tagged PDF does not suit people with low vision or cognitive disabilities who need to change how the text looks.
-4. Use a descriptive filename, for example "Week 4 – Interview methods – slides.pptx."
+## Prepare the file
 
-## Moodle and Canvas
-In Moodle, a File resource can provide a presentation with a descriptive title. A Page or Book resource can present supporting material as accessible HTML. In Canvas, use clear course-page links or file links, with a descriptive name and format. If your platform offers an editor accessibility checker, use it for the page itself; do not assume it evaluates every uploaded file.
+1. Keep the editable original, and work on a copy. Check titles, contrast, picture descriptions, media and reading order.
+2. Where students need values from a graph, give them the numbers, either in the file or on the course page.
+3. If you publish a PDF, check its tags, reading order and descriptions after export. Put the PowerPoint file beside it if you can. [W3C notes](https://www.w3.org/WAI/teach-advocate/accessible-presentations/) that even a tagged PDF does not suit people with low vision or cognitive disabilities who need to change how the text looks.
+4. Name the file so that it makes sense in a downloads folder: “Week 4 – Interview methods – slides.pptx”.
 
-## Student-view test
-Open the course as a learner would. Check that the link is discoverable and readable, the intended file opens, the text and sequence work with keyboard and assistive technology, and any supporting alternative is linked beside it. Update or replace old versions when you fix issues.
+## Publish it
 
-EverySlide can support the PowerPoint review before upload, on a Mac or in the [web version](https://everyslide.co.uk/check/). Both check the slides on your own device. It does not audit Moodle or Canvas course pages. Test both the file and its delivery context.
+In Moodle, add the deck as a File resource with a descriptive title. Supporting material often works better as a Page or Book, because it becomes accessible HTML that students can resize. In Canvas, link to the file from the course page, and put its name and format in the link.
+
+The accessibility checker in the page editor checks the page. Do not assume it has looked inside the files you uploaded.
+
+## Look at it as a student
+
+Open the course in student view. Find the link, open the file, and move through it with the keyboard and a screen reader. Check that any alternative format sits next to the original. When you fix a fault, replace the old file, so that two versions are not left in the course.
+
+EverySlide can check the PowerPoint file before you upload it, on a Mac or in the [web version](https://everyslide.co.uk/check/). Both work on your own device. Neither checks Moodle or Canvas pages.
 
 ## Sources and further reading
 

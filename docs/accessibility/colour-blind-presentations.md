@@ -1,28 +1,30 @@
 # How to design PowerPoint slides for colour blindness
 
-Make charts, maps and status information understandable without relying on colour alone.
+Print the slide in greyscale. If you can no longer read it, add labels, patterns or words.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-People must not need to distinguish a particular colour to understand essential information. WCAG 2.2 criterion 1.4.1 addresses this principle; contrast also matters. Apply both to the actual visual, including labels and chart lines.
+Print your slide in greyscale, or imagine it. If you can no longer tell which line is which, neither can some of your audience. WCAG 2.2 covers this in criterion 1.4.1: colour must not be the only way you convey something. You can keep the colour. You need to add a second cue.
 
-## Replace colour-only meaning
-| Avoid using colour alone for | Add a redundant cue |
+## Add a second cue
+
+| Where colour works alone | What to add |
 | --- | --- |
-| Red and green status dots | Words such as Complete and Remaining, plus distinct symbols |
-| Two chart lines | Direct series labels and different line styles |
-| A shaded map | A labelled legend, categories and accessible data |
-| Correct vs incorrect answer | Text explanation, not just a colour change |
-| A highlighted table cell | Bold label or explicit value and status |
+| Red and green status dots | Words such as Complete and Remaining, and different symbols |
+| Two chart lines | A name beside each line, and different line styles |
+| A shaded map | A labelled legend, and the data |
+| Right and wrong answers | A written explanation |
+| A highlighted table cell | Bold text, or the status in words |
 
-## Review a graph
-Imagine a slide showing two monthly series. If you print it in greyscale, can you tell which belongs to each group? Directly label the final points, add one solid and one dashed line and ensure each has sufficient contrast against the background. Do not use patterns so dense that they obscure the data. Provide the underlying values in accessible text or a separate table.
+## Fix a two-line chart
 
-Use a colour-vision simulation as an additional design check, not a substitute for contrast measurement or feedback from people with colour-vision differences.
+Label the last point of each line with its name. Make one line solid and the other dashed. Check that both stand out from the background, because contrast is a separate problem and a label will not solve it. Avoid patterns so busy that they hide the data. Then share the values in a table.
+
+A colour-vision simulator is a useful extra check. It does not measure contrast, and it is no substitute for asking someone who is colour blind.
 
 For a worked example, open the free [Colour Blind Friendly template](https://everyslide.co.uk/resources/#colour-blind-friendly). It uses shape, pattern and labels as well as colour.
 
-EverySlide flags charts without data labels for review and can improve supported non-text contrast. It cannot infer whether a colour actually carries meaning or whether a chart's legend is sufficient. A person should inspect every colour-coded chart, diagram and callout.
+EverySlide flags charts without data labels, and can improve the contrast of supported lines and outlines. It cannot tell whether a colour means something. Look at every colour-coded chart, diagram and callout yourself.
 
 ## Sources and further reading
 

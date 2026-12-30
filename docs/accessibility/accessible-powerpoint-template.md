@@ -1,32 +1,38 @@
 # How to build a reusable accessible PowerPoint template
 
-A slide-master specification for readable titles, content, comparison and chart layouts, with a repeatable template acceptance test.
+Which layouts to build in the slide master, which placeholders each one needs, and how to test the template before anyone uses it.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-A good reusable PowerPoint template helps authors begin with sound structure rather than repairing every new deck. It cannot guarantee accessibility once content is added. Create the following starter layouts in PowerPoint's Slide Master, using real placeholders rather than pre-rendered images.
+A template decides how much repair work every later deck will need. If the title is a real placeholder and the body text starts at a readable size, most authors will leave them that way. If the title is a loose text box, every deck made from the template inherits the fault.
 
-## Template layout specification
-| Layout | Required placeholders |
+This page is a specification for building your own. If you want a finished file, [download the free EverySlide templates](https://everyslide.co.uk/resources/).
+
+## Layouts to build
+
+Build these in PowerPoint’s Slide Master. Use real placeholders, and never a picture of a layout.
+
+| Layout | What it needs |
 | --- | --- |
-| Title | Presentation title and subtitle, with distinct text hierarchy |
-| Content | Unique title and main body placeholder with real list formatting |
-| Comparison | Title, two labelled content regions with an intentional reading sequence |
-| Chart or diagram | Title, visual, source and summary or accessible data link |
-| Section divider | Meaningful section title and optional short orientation statement |
+| Title | Presentation title and subtitle, clearly different in size or weight |
+| Content | Title and a body placeholder with real list formatting |
+| Comparison | Title and two labelled content areas, read one after the other |
+| Chart or diagram | Title, visual, source, and a summary or a link to the data |
+| Section divider | Section title, with an optional line on what comes next |
 | Summary | Title, key findings and next steps |
 
-Choose a legible font, strong foreground/background contrast, generous spacing and a theme with defined text and accent roles. Try body text at 24 pt or larger as a starting point, adapting for room size; do not treat this as a required standard. Label colour-coded information and avoid excessive decorative imagery.
+Choose a legible font, strong contrast and generous spacing, and give each theme colour a job. Try body text at 24 pt or larger, then adjust it for your rooms. That size is our suggestion, and no standard requires it.
 
-## Acceptance test
-1. Add sample content with varied title length, a chart, a table and an image that needs alternative text.
-2. Check for clipping, actual reading order, title placeholders, descriptions and accessible links.
-3. Use the built-in checker and review the sample with VoiceOver or another relevant screen reader.
-4. Save it as a reusable PowerPoint template and document the authoring rules.
-5. Re-test new presentations made with the template. Content can introduce barriers that the template itself did not have.
-6. Look for prompts that nobody replaced, such as “Click to add text”. EverySlide lists leftover text in the slides and replaces leftover titles.
+## Test it before you share it
 
-EverySlide can support checking completed decks using the template. It is not a template certification tool. This page is a build specification. If you want a ready-made template, [download the free EverySlide templates](https://everyslide.co.uk/resources/).
+1. Fill it with awkward content: a very long title, a chart, a table and a picture that needs a description.
+2. Look for clipped text. Check the reading order, the title placeholders and the links.
+3. Run PowerPoint’s checker, then listen to the slides with VoiceOver or another screen reader.
+4. Save it as a PowerPoint template, with a short page of rules for authors.
+5. Check the first few decks people make with it. They will do things you did not plan for.
+6. Look for prompts nobody replaced, such as “Click to add text”. EverySlide lists leftover text in the slides and replaces leftover titles.
+
+EverySlide checks finished decks. It does not certify templates.
 
 ## Sources and further reading
 

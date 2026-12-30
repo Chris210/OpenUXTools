@@ -2,33 +2,37 @@
 
 Which PowerPoint accessibility checker should you use on a Mac? Compare EverySlide, PowerPoint’s own checker, Grackle Office and manual review.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-There is no single best checker. Start with the job in front of you.
+Which checker is best depends on what you are doing.
 
-Writing a new deck? Use PowerPoint’s own checker, because it works while you write. Improving a finished deck? EverySlide is free, applies its supported fixes across the presentation and saves a separate copy. Use EverySlide for Mac, or the [web version](https://everyslide.co.uk/check/) on another computer. Working in Word, want fixes inside PowerPoint, or need a supplier with support? Look at Grackle Office. Every option still needs a person to review the result.
+- **Writing a new deck:** use PowerPoint’s own checker, because it works while you write.
+- **Improving a finished deck:** use EverySlide. It is free, applies its supported fixes across the presentation and saves a separate copy. There is a Mac version, and a [web version](https://everyslide.co.uk/check/) for other computers.
+- **Working in Word, wanting fixes inside PowerPoint, or needing a supplier with support:** look at Grackle Office.
 
-For prices, platforms and features side by side, see [the full comparison](https://everyslide.co.uk/compare/).
+We make EverySlide, so read this as a comparison by one of the makers. It is based on published features. We have not tested the tools against each other, and we have not run Grackle Office. For prices, platforms and features side by side, see [the full comparison](https://everyslide.co.uk/compare/).
 
-## Compare the options
-| Tool or approach | Best suited to | What to verify |
+## The options
+
+| Tool or approach | Best for | Limits |
 | --- | --- | --- |
-| PowerPoint Accessibility Checker | Finding and correcting problems while you write in PowerPoint | Checks vary by version. Current versions can check contrast over pictures. Review automatic picture descriptions |
-| EverySlide | Improving a finished .pptx deck on macOS 14 or later, including type, spacing and layout | Selected checks only. Contrast over pictures is listed, not measured. Review suggested descriptions, titles and layout |
+| PowerPoint Accessibility Checker | Finding and correcting problems while you write in PowerPoint | Checks vary by version. Current versions can check contrast over pictures. Review its automatic picture descriptions |
+| EverySlide | Improving a finished .pptx deck on macOS 14 or later, including type, spacing and layout | Makes selected checks. Lists contrast over pictures but does not measure it. Review suggested descriptions, titles and layout |
 | EverySlide web version | Improving a finished .pptx deck [in a browser](https://everyslide.co.uk/check/), without installing anything or uploading the slides | Makes 15 of the 16 AA checks. It cannot look for pictures of text or draft picture descriptions. Not yet tested in Safari on a Mac, on an iPhone or with a screen reader |
-| Grackle Office | People who work in Word and PowerPoint on Windows, Mac or the web, and want fixes in a task pane | Listed at US$20 a month or US$120 a year for each user on 26 December 2026, with a trial. We have not run it. Confirm the terms with Grackle |
-| VoiceOver and manual review | Finding out whether people can follow the actual content | It takes time and judgement. It is not a bulk fixer |
+| Grackle Office | People who work in Word and PowerPoint on Windows, Mac or the web, and want fixes in a task pane | Listed at US$20 a month or US$120 a year for each user on 26 December 2026, with a trial. Confirm the terms with Grackle |
+| VoiceOver and manual review | Finding out whether people can follow the content | Takes time and judgement, and fixes nothing for you |
 
-## Pick the right workflow
-- Already editing a single deck? Run the built-in checker, resolve its findings and test the slide order.
-- Received a legacy or visually inconsistent deck? Save a copy and consider EverySlide’s Review Each Change mode to assess supported fixes and readability settings.
-- Need institutional reporting? Compare exported reports, procurement requirements, supported versions and access to manual review.
-- Sharing PDF? Inspect the final PDF with an appropriate PDF accessibility tool, regardless of which tool checked its source.
+## Three other situations
 
-## A fair way to evaluate a checker
-Use the same small test deck with a missing title, low-contrast text, an informative image without a description and a reordered diagram. Record true findings, false alarms, missed issues, changes to layout and review time. Don't count a reassuring report as a successful outcome unless the exported content is usable.
+**Someone sent you an old or untidy deck.** Save a copy, open it in EverySlide and choose Review Each Change, so that you can see what it proposes before you accept it.
 
-This is a documented-feature comparison by Open UX Tools, the maker of EverySlide; it is not an independent ranking or a laboratory benchmark.
+**Your institution needs reports.** Compare what each tool exports, which versions of Office it supports and what procurement will ask for. The [guide for universities](university-accessibility-software.md) lists the questions.
+
+**You will share a PDF.** Check the final PDF with a PDF accessibility tool, whichever tool checked the slides.
+
+## Test them on your own slides
+
+Make a small deck with a missing title, some pale text, a picture without a description and a diagram in the wrong reading order. Run each tool on a copy. Note what it found, what it missed, what it broke and how long you spent afterwards. Judge the exported file, because a reassuring report is easy to produce. There is a fuller method in the [benchmark guide](accessibility-checker-benchmark.md).
 
 ## Sources and further reading
 

@@ -1,13 +1,16 @@
 # How to reduce unnecessary cognitive load in presentation slides
 
-Use hierarchy, chunking and clear instructions without removing important evidence or disciplinary complexity.
+Cut the effort of finding and decoding a slide, and keep the effort of learning the subject.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Good presentation design reduces effort spent locating, interpreting and navigating information, while preserving the effort needed to learn the subject. W3C's cognitive accessibility guidance supports clear language, purpose, structure and fewer distractions.
+Learning a difficult idea takes effort, and a slide should not add to it. Hunting for the right label, decoding a legend or rereading a tangled instruction uses attention that your audience needs for the subject. Remove that work and leave the subject alone.
+
+W3C’s guidance on cognitive accessibility says much the same: clear language, clear purpose, clear structure and fewer distractions.
 
 ## Redesign a busy slide
-Imagine a slide with an entire research-method paragraph, five photographs, a chart and a long citation. First identify the slide's purpose: compare methods. Keep a meaningful comparison table with clear labels and a concise main takeaway. Move explanation, extra images and references to subsequent slides or accessible notes where the learner can revisit them.
+
+Imagine a slide with a full paragraph on research methods, five photographs, a chart and a long citation. Decide what it is for. If the answer is “compare the methods”, keep a small table that compares them and one sentence that says what to notice. The paragraph, the photographs and the citation can move to other slides or the notes, where people can go back to them.
 
 ## Real example: split a full slide
 
@@ -27,22 +30,23 @@ This lecture slide covered two topics. When the line spacing was widened, EveryS
 
 *One lecture slide in the EverySlide preview, before and after.*
 
-## Use a review framework
-| Question | Action |
+## Questions to ask of each slide
+
+| Question | What to do |
 | --- | --- |
-| What should the reader learn or do? | Give the slide a specific title and clear focal content |
-| What do they need at the same time? | Keep related labels and evidence close together |
-| Is there redundant information? | Remove decoration, repeated labels and unnecessary words |
-| Is an instruction sequential? | Use short ordered steps that preserve logic |
-| Does the detail need to stay available? | Provide supplementary notes or a linked accessible resource |
+| What should people learn or do here? | Say it in the title |
+| What do they need to see at the same time? | Put labels and evidence next to each other |
+| What could go? | Remove decoration, repeated labels and spare words |
+| Is there an order to follow? | Number the steps |
+| Will they need the detail later? | Put it in the notes or a linked document |
 
-A fixed maximum number of words or items is not a universal accessibility requirement. Dense data may be essential; split it logically, or let users examine a companion resource.
+WCAG does not set a maximum number of words for a slide. Some data is dense because the subject is. Split it where the logic allows, or hand it out.
 
-Speaker notes are a good place for detail that goes beyond the slide. Share them with the slides, so people can go back to the explanation. EverySlide can list slides that have no notes, but it never writes notes for you.
+Speaker notes are a good home for detail, but only if you share them with the slides. EverySlide can list the slides that have no notes. It never writes notes for you.
 
-EverySlide can flag busy slides, long sentences and certain figurative language, with configurable defaults. It also offers optional formatting changes. It cannot decide which scientific or teaching details can be omitted. Use the flags to start a human review, not as a reason to delete necessary content.
+## What EverySlide flags
 
-It also lists slides that are hard to read, using a formula based on the length of words and sentences. The formula knows nothing about your subject, so a slide with necessary technical terms can score badly and still be clear to your audience.
+EverySlide flags busy slides, long sentences and some figures of speech, using limits you can change. It also lists slides that are hard to read, using a formula based on the length of words and sentences. That formula knows nothing about your subject. A slide full of necessary technical terms can score badly and be perfectly clear to your audience. Treat a flag as a reason to look, and decide for yourself what to cut.
 
 ## Sources and further reading
 

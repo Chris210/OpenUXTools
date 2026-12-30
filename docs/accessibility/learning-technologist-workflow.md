@@ -1,27 +1,32 @@
 # Presentation accessibility workflow for learning technologists
 
-A repeatable triage, remediation and publication workflow for supporting teams with large teaching collections.
+How to triage a large collection of slides, share the repairs with authors, and record what was checked.
 
-Open UX Tools · Updated 27 December 2026
+Open UX Tools · Updated 30 December 2026
 
-Learning technologists often need to support many authors rather than repair every slide personally. Use a consistent workflow that separates detection, remediation and manual verification, and helps staff work independently.
+You cannot repair every lecture yourself, and you should not try. The author knows what a diagram means, and you do not. Your part is to find the problems that repeat, fix the templates that cause them and give authors a process they can follow.
 
-## A practical review pipeline
-| Stage | Output |
+## Five stages, and what each leaves behind
+
+| Stage | What you have at the end |
 | --- | --- |
-| Intake | File, owner, audience, format, publication date and approved handling |
-| Triage | Common recurring barriers and high-impact content needing review |
-| Remediation | New version with supported fixes and owner-reviewed descriptions |
-| Verification | Tested final output plus notes on unresolved issues |
-| Publication | Named link in the VLE, alternative formats and review record |
+| Intake | File, owner, audience, format, publication date and how it may be handled |
+| Triage | A list of repeated problems, and the slides that matter most |
+| Repair | A new version with supported fixes, and descriptions the author has checked |
+| Checking | The final file tested, with open problems noted |
+| Publishing | A clearly named link in the VLE, other formats and a record of the review |
 
-Start with a representative set: standard lecture, chart-heavy deck, recorded lecture, diagrams and bilingual slides. Repair shared templates as well as individual files. Set a review date that fits the teaching schedule; track overdue or unresolved material, not only the number of files scanned.
+Start with a small, varied set: a standard lecture, one full of charts, a recorded one, one with diagrams and one in two languages. Set review dates around the teaching calendar. Then keep track of what is overdue or unresolved, because the number of files scanned will look good whatever state they are in.
 
-## Choose and document a toolkit
-PowerPoint's integrated checker supports authors. Staff can consider EverySlide for checking and supported changes on their own device. There is a Mac app, and a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files on other computers. Use appropriate PDF checking tools when the output is PDF. Train reviewers to listen to reading order and check descriptions, tables and colour meaning. Agree who fixes subject-specific content, and who verifies exported files.
+## Agree the tools and who does what
 
-## Measure outcomes responsibly
-Track completed reviews per version, remaining barriers, repeat findings in new materials and learner feedback. Measure time to complete a verified review. Do not infer that all files meet accessibility standards from a zero-error automated report. Provide a clear escalation route for requests and inaccessible legacy content.
+PowerPoint’s own checker suits staff while they write. For decks that already exist, staff can use EverySlide on their own device: there is a Mac app, and a [web version](https://everyslide.co.uk/check/) for .pptx, .ppsx and .potx files on other computers. PDFs need a PDF checker.
+
+Decide who corrects subject content and who tests the exported file. Teach reviewers to listen to the reading order, and to check descriptions, tables and colour. Staff also need somewhere to send the decks they cannot fix, and students need a way to ask for another format.
+
+## Measure the right thing
+
+Count finished reviews, the problems still open, and the faults that keep coming back in new material. Time how long a checked review takes. Ask students. A report with no errors is not evidence that a file meets the standard.
 
 EverySlide can save its report as a CSV file, which opens in Excel. Sort it by type of issue to find problems that repeat across a deck, and add columns for the owner and the date each item was closed.
 
