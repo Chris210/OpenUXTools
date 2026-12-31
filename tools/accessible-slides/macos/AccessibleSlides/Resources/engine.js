@@ -11671,6 +11671,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		pictureText: true,
 		suggestAsComments: true,
 		readingOrder: true,
+		readingSkipped: true,
 		listed: true,
 		newWording: true,
 		pictureColours: true,
@@ -12627,20 +12628,24 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	*/
 	function applyChosenOrder(ctx) {
 		for (const slide of ctx.pkg.slides) {
-			const chosen = ctx.options.readingOrder?.[String(slide.number)];
-			if (!chosen) continue;
+			const chosen = ctx.options.readingOrder?.[String(slide.number)] ?? [];
+			const skip = ctx.options.readingSkipped?.[String(slide.number)] ?? [];
+			if (!chosen.length && !skip.length) continue;
 			const keys = readingKeys(ctx, slide);
 			const all = topLevel(slide.doc).map((el, index) => {
 				const item = read(el);
 				const shape = shapeInfo(unwrapped(el));
 				const at = chosen.indexOf(keys.get(el));
+				const skipped = skip.includes(keys.get(el)) && shape.role !== "title" && !!shape.cNvPr && !item?.skipped;
 				return {
+					skipped,
+					cNvPr: shape.cNvPr,
 					el,
 					index,
 					name: shape.name,
 					box: drawnBox(shape, slide),
-					read: !!item && !item.skipped,
-					rank: at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
+					read: !!item && !item.skipped && !skipped,
+					rank: !chosen.length ? index : at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
 				};
 			});
 			const overlap = (a, b) => !a.box || !b.box || overlaps(a.box, b.box);
@@ -12655,9 +12660,15 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				for (const u of unread) if (next.index > u.index && overlap(u, next)) inFront.set(u, inFront.get(u) - 1);
 				order.unshift(next);
 			}
-			if (order.every((e, i) => e.index === i)) continue;
+			const silenced = all.filter((e) => e.skipped);
+			const moved = !order.every((e, i) => e.index === i);
+			if (!moved && !silenced.length) continue;
 			const swapped = order.some((a, i) => order.slice(i + 1).some((b) => a.index > b.index && a.box && b.box && overlap(a, b)));
-			const detail = `Screen readers will read this slide in the order you chose.${swapped ? " Some objects that overlap have swapped places, so check that nothing is hidden." : ""}`;
+			const detail = [
+				moved ? "Screen readers will read this slide in the order you chose." : "",
+				silenced.length ? `Marked as decorative, so screen readers skip it: ${silenced.map((e) => e.name).join(", ")}.` : "",
+				swapped ? "Some objects that overlap have swapped places, so check that nothing is hidden." : ""
+			].filter(Boolean).join(" ");
 			if (ctx.report("reading-order", slide.number, {
 				count: 1,
 				severity: "fail",
@@ -12667,6 +12678,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			})) {
 				const tree = spTree(slide.doc);
 				const anchor = kids(tree).find((k) => k.localName === "extLst") ?? null;
+				for (const e of silenced) setDecorative(e.cNvPr, true);
 				for (const e of order) tree.insertBefore(e.el, anchor);
 				ctx.pkg.touch(slide.path);
 			}

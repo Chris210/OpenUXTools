@@ -409,6 +409,8 @@ struct RunOptions: Codable {
     var suggestAsComments: Bool? = nil
     /// The reading order chosen in Preview, by slide number: `ReadingItem` keys.
     var readingOrder: [String: [String]]? = nil
+    /// Objects not to be read out, by slide number: `ReadingItem` keys.
+    var readingSkipped: [String: [String]]? = nil
     /// The checks whose findings a person is asked about. Nil for all of them.
     var listed: [String]? = nil
     /// Plain-English wording to use, by slide number: each paragraph as written, and its new words.

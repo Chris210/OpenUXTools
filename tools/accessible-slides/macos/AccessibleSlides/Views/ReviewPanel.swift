@@ -197,7 +197,8 @@ private struct ReviewRows: View {
             .listStyle(.inset)
             .focused(focus, equals: .list)
             .onKeyPress(.return) { focusEditor(); return .handled }
-            .onChange(of: model.openRowID, initial: true) { if let id = model.openRowID { proxy.scrollTo(id) } }
+            .onAppear { if let id = model.openRowID { proxy.scrollTo(id) } }
+            .onChange(of: model.rowOpens) { if let id = model.openRowID { proxy.scrollTo(id) } }
         }
     }
 

@@ -81,3 +81,13 @@ test('a wrong order with one possible answer is still fixed, once', () => {
   // A grid of pictures with no text reads across each row.
   assert.deepEqual(check(['Rb', 'Lb', 'Rh', 'Lh'], { draw: photo }).order, ['Title', 'Lh', 'Rh', 'Lb', 'Rb']);
 });
+
+test('an object the person does not want read is marked decorative, never the title', () => {
+  const files = deckFiles();
+  files['ppt/slides/slide1.xml'] = slideXml(TITLE + text(place('Lh'), 0));
+  const listed = apply(files, only, 1).result.reading[0][0];
+  const { result, slide } = apply(files, { ...only, readingSkipped: { 1: listed.map((item) => item.key) } }, 1);
+  assert.deepEqual(result.reading[0][0].map((item) => item.skipped), [false, true]);
+  assert.equal(slide.match(/adec:decorative/g).length, 1);
+  assert.match(result.items.find((i) => i.id === 'reading-order:1').detail, /screen readers skip it: Lh/);
+});

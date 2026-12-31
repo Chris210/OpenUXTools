@@ -18,9 +18,12 @@ enum CopyNames {
     /// The folder that copies made together are saved in.
     static let folder = "EverySlide copies"
 
-    /// "Talk.ppt" made for Dyslexia and other profiles: "Talk-accessible-dyslexia.pptx".
-    static func suggested(for original: URL, profile: String, ending: String = "pptx") -> String {
-        base(suggested(for: original)) + "-" + slug(profile) + "." + ending
+    /// "Talk.ppt" made for Dyslexia: "Talk-accessible (dyslexic).pptx".
+    /// Nil for a copy for anyone, which has no words in brackets.
+    static func suggested(for original: URL, profile: String?, ending: String = "pptx") -> String {
+        guard let profile else { return suggested(for: original, ending: ending) }
+        let words = safeBase(profile, original: nil).filter { $0 != "(" && $0 != ")" }
+        return base(suggested(for: original)) + " (" + words + ")." + ending
     }
 
     private static func slug(_ profile: String) -> String {
@@ -29,9 +32,10 @@ enum CopyNames {
 
     /// Whether a file is a copy that was made earlier, for one of `profiles` or for none by name.
     static func isCopy(_ name: String, profiles: [String] = []) -> Bool {
-        // A second profile of the same name has "-2", and a second copy " 2".
+        // A second copy has " 2". Copies made before the brackets ended in the
+        // profile's name, with "-2" for a second profile of that name.
         let slugs = profiles.map { "-" + NSRegularExpression.escapedPattern(for: slug($0)) + "(-[0-9]+)?" }
-        return base(name).range(of: "-accessible(" + slugs.joined(separator: "|") + ")?( [0-9]+)?$", options: .regularExpression) != nil
+        return base(name).range(of: "-accessible(" + (slugs + [" \\([^()]*\\)"]).joined(separator: "|") + ")?( [0-9]+)?$", options: .regularExpression) != nil
     }
 
     /// The file name without the ending of one of the copy's formats.

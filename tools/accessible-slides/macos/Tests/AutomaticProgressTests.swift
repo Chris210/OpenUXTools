@@ -13,14 +13,14 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
 
 @MainActor func tests() {
     // 100 pictures of 1 second each, on a Mac at the expected pace.
-    var one = AutomaticProgress(now: start)
+    var one = AutomaticProgress(now: start, store: nil)
     check(one.fraction == 0 && one.endsAt == nil, "nothing is claimed before the slides are checked")
     one.plan(writing: 100, slides: 50, now: at(2))
-    check(one.fraction == 0 && near(one.endsAt, 103, 0.01), "the first estimate comes from the plan")
+    check(one.fraction == 0 && near(one.endsAt, 113.1, 0.01), "the first estimate comes from the plan")
     var last = 0.0
     for n in 1...100 {
         one.add(1, now: at(2 + Double(n)))
-        check(one.fraction > last && near(one.endsAt, 103, 5), "picture \(n) moves the bar on and leaves the end alone")
+        check(one.fraction > last && one.endsAt! <= at(113.2) && one.endsAt! >= at(100), "picture \(n) moves the bar on and never puts the end back")
         last = one.fraction
     }
     one.finishCopy(now: at(103))
@@ -29,23 +29,47 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
     check(one.fraction == 1, "and stays there")
 
     // The same on a Mac three times slower: 303 seconds from the plan.
-    one = AutomaticProgress(now: start)
+    one = AutomaticProgress(now: start, store: nil)
     one.plan(writing: 100, slides: 50, now: start)
-    for n in 1...50 { one.add(1, now: at(Double(n) * 3)) }
-    check(near(one.endsAt, 303, 40), "half way, a slow Mac is mostly allowed for")
-    for n in 51...95 { one.add(1, now: at(Double(n) * 3)) }
-    check(near(one.endsAt, 303, 8), "near the end it is right")
+    var raises = 0
+    var end = one.endsAt!
+    for n in 1...95 {
+        one.add(1, now: at(Double(n) * 3))
+        if one.endsAt! > end { raises += 1 }
+        end = one.endsAt!
+    }
+    check(raises <= 3, "a slow Mac puts the end back only a few times: \(raises)")
+    check(near(one.endsAt, 310, 50), "near the end it is about right: \(String(describing: one.endsAt))")
+
+    // The pace is kept, so the next run on that Mac starts from the right time.
+    let store = UserDefaults(suiteName: "AutomaticProgressTests")!
+    store.removePersistentDomain(forName: "AutomaticProgressTests")
+    one = AutomaticProgress(now: start, store: store)
+    one.plan(writing: 100, slides: 50, now: start)
+    for n in 1...100 { one.add(1, now: at(Double(n) * 3)) }
+    one = AutomaticProgress(now: start, store: store)
+    one.plan(writing: 100, slides: 50, now: start)
+    check(near(one.endsAt, 333, 10), "the second run expects this Mac's pace: \(String(describing: one.endsAt))")
+    end = one.endsAt!
+    var later = false
+    for n in 1...100 {
+        one.add(1, now: at(Double(n) * 3))
+        if one.endsAt! > end { later = true }
+        end = one.endsAt!
+    }
+    check(!later, "and its countdown never goes up")
+    store.removePersistentDomain(forName: "AutomaticProgressTests")
 
     // Four presentations of 10 seconds; the second one fails before it is planned.
-    let four = AutomaticProgress(files: 4, now: start)
+    let four = AutomaticProgress(files: 4, now: start, store: nil)
     four.plan(writing: 8.5, slides: 50, copies: 1, now: at(0.5))
-    check(near(four.endsAt, 40, 1), "the others are expected to take as long as the first: \(String(describing: four.endsAt))")
+    check(near(four.endsAt, 44, 1.5), "the others are expected to take as long as the first: \(String(describing: four.endsAt))")
     four.add(8.5, now: at(9))
     four.finishCopy(now: at(10))
     four.finishFile(now: at(10))
-    check(four.fraction == 0.25 && near(four.endsAt, 40, 5), "a quarter done")
+    check(four.fraction == 0.25 && near(four.endsAt, 42, 5), "a quarter done")
     four.finishFile(now: at(10))
-    check(four.fraction == 0.5 && near(four.endsAt, 20, 5), "one that fails counts as done")
+    check(four.fraction == 0.5 && near(four.endsAt, 21, 5), "one that fails counts as done")
     four.plan(writing: 0, slides: 50, copies: 2, now: at(11))
     four.finishCopy(now: at(12))
     check(four.fraction == 0.625, "each copy is part of its presentation")

@@ -44,6 +44,14 @@ enum FontInstaller {
         var isComplete: Bool { notIncluded.isEmpty && inactive.isEmpty && failed.isEmpty }
     }
 
+    /// True when every included font file is in a Fonts folder.
+    static var isInstalled: Bool {
+        let folders = [FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Fonts").path, "/Library/Fonts"]
+        return included.values.joined().allSatisfy { name in
+            folders.contains { folder in ["ttf", "otf"].contains { FileManager.default.fileExists(atPath: "\(folder)/\(name).\($0)") } }
+        }
+    }
+
     /// Copies the missing files of each offered family to `folder`.
     /// - Parameters:
     ///   - families: families other apps can use now.
@@ -51,21 +59,22 @@ enum FontInstaller {
     ///   - source: finds a font file in the app by its name.
     /// A file already in the folder is never replaced: it may be one the
     /// person chose.
-    static func install(_ offered: [String], families: Set<String>, names: Set<String>, to folder: URL, source: (String) -> URL?) -> Report {
+    /// With `replacing`, EverySlide's own files are all copied again.
+    static func install(_ offered: [String], families: Set<String>, names: Set<String>, to folder: URL, replacing: Bool = false, source: (String) -> URL?) -> Report {
         var report = Report()
         for family in offered {
             guard let files = included[family] else {
                 if families.contains(family) { report.alreadyThere.append(family) } else { report.notIncluded.append(family) }
                 continue
             }
-            let missing = files.filter { !names.contains($0) }
+            let missing = replacing ? files : files.filter { !names.contains($0) }
             if missing.isEmpty { report.alreadyThere.append(family); continue }
             do {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
                 for name in missing {
                     guard let file = source(name) else { throw CocoaError(.fileNoSuchFile) }
                     let target = folder.appendingPathComponent(file.lastPathComponent)
-                    if FileManager.default.fileExists(atPath: target.path) { continue }
+                    if !replacing, FileManager.default.fileExists(atPath: target.path) { continue }
                     try Data(contentsOf: file).write(to: target, options: .atomic)
                 }
                 report.installed.append(family)
@@ -96,22 +105,23 @@ extension FontInstaller {
     /// Installs what is missing, then says what happened, or only what went
     /// wrong.
     @MainActor
-    static func run(offered: [String], onlySaysProblems: Bool = false) {
+    static func run(offered: [String], onlySaysProblems: Bool = false, replacing: Bool = false, then: @escaping @MainActor () -> Void = {}) {
         guard !isRunning else { return }
         isRunning = true
         Task {
             let families = Set(NSFontManager.shared.availableFontFamilies)
             let report = await Task.detached(priority: .userInitiated) {
-                await installAndConfirm(offered, families: families)
+                await installAndConfirm(offered, families: families, replacing: replacing)
             }.value
             isRunning = false
+            then()
             if !onlySaysProblems || !report.isComplete { show(report) }
         }
     }
 
-    private static func installAndConfirm(_ offered: [String], families: Set<String>) async -> Report {
+    private static func installAndConfirm(_ offered: [String], families: Set<String>, replacing: Bool) async -> Report {
         let folder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Fonts", isDirectory: true)
-        let report = install(offered, families: families, names: namesForOtherApps(), to: folder) {
+        let report = install(offered, families: families, names: namesForOtherApps(), to: folder, replacing: replacing) {
             Bundle.main.url(forResource: $0, withExtension: "ttf") ?? Bundle.main.url(forResource: $0, withExtension: "otf")
         }
         // macOS notices new files in the Fonts folder within a moment.

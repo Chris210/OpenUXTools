@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Menu icons follow Settings › Menus; see MenuIcons.swift.
         MenuIcons.keepInStep()
+        SlideSpeaker.chooseFirstVoice()
         // The Help menu's search field also finds Help topics.
         HelpSearch.register()
         #if DEBUG
@@ -61,6 +62,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// What the Tools menu has to offer again rather than for the first time.
+@MainActor
+private final class InstalledTools: ObservableObject {
+    @Published private(set) var libreOffice = OfficeConverter.isAvailable
+    @Published private(set) var fonts = FontInstaller.isInstalled
+    private var activation: AnyCancellable?
+
+    init() {
+        // Either can be installed or removed while EverySlide is in the background.
+        activation = NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
+            .sink { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
+    }
+
+    func refresh() {
+        libreOffice = OfficeConverter.isAvailable
+        fonts = FontInstaller.isInstalled
+    }
+}
+
 /// Keep one Sparkle controller for the app, even when the main window closes.
 @MainActor
 private final class AppUpdater: ObservableObject {
@@ -88,6 +108,7 @@ struct AccessibleSlidesApp: App {
     private let importedOldSettings = SandboxMigration.importSandboxedSettings()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var updates = AppUpdater()
+    @StateObject private var installed = InstalledTools()
     @State private var model = AppModel()
 
     init() {
@@ -214,10 +235,12 @@ struct AccessibleSlidesApp: App {
             // always get the current templates.
             CommandMenu("Tools") {
                 Button { NSWorkspace.shared.open(OfficeConverter.downloadPage) } label: {
-                    MenuItemLabel("Install LibreOffice", systemImage: "arrow.down.circle")
+                    MenuItemLabel(installed.libreOffice ? "Reinstall LibreOffice" : "Install LibreOffice", systemImage: "arrow.down.circle")
                 }
-                Button { FontInstaller.run(offered: model.catalogue?.fonts ?? [EngineSettings.defaults.font]) } label: {
-                    MenuItemLabel("Install Accessible Fonts", systemImage: "textformat")
+                Button {
+                    FontInstaller.run(offered: model.catalogue?.fonts ?? [EngineSettings.defaults.font], replacing: installed.fonts) { installed.refresh() }
+                } label: {
+                    MenuItemLabel(installed.fonts ? "Reinstall Accessible Fonts" : "Install Accessible Fonts", systemImage: "textformat")
                 }
                 Button { NSWorkspace.shared.open(AppInfo.slideTemplates) } label: {
                     MenuItemLabel("Download Slide Templates", systemImage: "rectangle.on.rectangle")

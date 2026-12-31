@@ -333,6 +333,9 @@ private struct SlideNavigator: View {
 
     private func controls(iconsOnly: Bool) -> some View {
         HStack(spacing: OUX.space3) {
+            end("First Slide", "chevron.backward.2", slide: 1)
+                .help("First slide (⌥⌘[)")
+                .keyboardShortcut("[", modifiers: [.command, .option])
             Button {
                 Task { await model.showSlide(model.previewSlide - 1) }
             } label: {
@@ -367,12 +370,24 @@ private struct SlideNavigator: View {
             .disabled(model.previewSlide >= model.slideCount)
             .help("Next slide (⌘])")
             .accessibilityIdentifier("preview-next-slide")
+            end("Last Slide", "chevron.forward.2", slide: model.slideCount)
+                .help("Last slide (⌥⌘])")
+                .keyboardShortcut("]", modifiers: [.command, .option])
         }
         // macOS 26 and later: one floating Liquid Glass capsule holding both
         // buttons and the slide number, like the playback controls in
         // QuickTime and Photos. Solid on earlier systems and with Reduce
         // Transparency (see Glass.swift).
         .modifier(GlassNavigator())
+    }
+
+    private func end(_ title: LocalizedStringKey, _ symbol: String, slide: Int) -> some View {
+        Button { Task { await model.showSlide(slide) } } label: {
+            Label(title, systemImage: symbol)
+                .labelStyle(NavigatorLabelStyle(iconOnly: true))
+                .controlLabel()
+        }
+        .disabled(model.previewSlide == slide)
     }
 }
 

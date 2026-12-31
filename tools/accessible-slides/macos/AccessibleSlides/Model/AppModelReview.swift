@@ -83,6 +83,8 @@ extension AppModel {
     func open(_ row: ReviewRow, announcing: Bool = true) {
         if openRowID != row.id { finishTyping() }
         openRowID = row.id
+        // The list moves to a row only when it is opened, not when the slide changes.
+        rowOpens += 1
         let parts = (preview?.areas?[row.areaKey] ?? []).map { $0.part + 1 }
         let isHere = row.slide == previewSlide
         guard !isHere || !(parts.isEmpty || parts.contains(previewPart)) else { return }

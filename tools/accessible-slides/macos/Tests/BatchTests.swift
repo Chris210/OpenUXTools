@@ -31,7 +31,7 @@ var onCopy: () -> Void = {}
         return { copy, folder in
             onCopy()
             try Task.checkCancellation()
-            try Data().write(to: folder.appendingPathComponent(CopyNames.suggested(for: url, profile: copy.label ?? "one")))
+            try Data().write(to: folder.appendingPathComponent(CopyNames.suggested(for: url, profile: copy.label)))
             return 3
         }
     }
@@ -47,8 +47,8 @@ check(batch.types.map(\.type) == ["pptx", "ppt"] && batch.files.count == 3, "a k
 batch.start(for: [dyslexia, own, autism])
 await batch.work?.value
 check(reads == ["A.pptx", "Bad.pptx", "C.pptx"], "each presentation is read once for all its copies")
-check(saved(batch) == ["Dyslexia/A-accessible-dyslexia.pptx", "dyslexia 2/A-accessible-dyslexia-2.pptx", "Autism/A-accessible-autism.pptx",
-                       "Dyslexia/Week 1/C-accessible-dyslexia.pptx", "dyslexia 2/Week 1/C-accessible-dyslexia-2.pptx", "Autism/Week 1/C-accessible-autism.pptx"],
+check(saved(batch) == ["Dyslexia/A-accessible (Dyslexia).pptx", "dyslexia 2/A-accessible (dyslexia 2).pptx", "Autism/A-accessible (Autism).pptx",
+                       "Dyslexia/Week 1/C-accessible (Dyslexia).pptx", "dyslexia 2/Week 1/C-accessible (dyslexia 2).pptx", "Autism/Week 1/C-accessible (Autism).pptx"],
       "a folder for each profile, with the original folders inside: \(saved(batch).sorted())")
 check(batch.stage == .finished && batch.savedCount == 6 && batch.failedCount == 3, "one that fails does not stop the rest")
 check(batch.progress.fraction == 1, "the bar ends full, also when one fails")

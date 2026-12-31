@@ -28,6 +28,8 @@ enum AutomaticPipeline {
         let settings: EngineSettings
         /// The checks whose findings a person is asked about.
         let listed: [String]
+        /// The words in brackets in the copy's file name.
+        var tag: String? = nil
     }
 
     /// A presentation that has been read, with suggestions that suit every copy of it.
@@ -44,7 +46,7 @@ enum AutomaticPipeline {
         let prepared = try await prepare(url, with: changes)
         let format = ExportFormat.starting(for: url)
         return try await makeCopy(of: prepared, with: changes, format: format,
-                                  at: url.deletingLastPathComponent().appendingPathComponent(CopyNames.suggested(for: url, ending: format.fileExtension)))
+                                  at: url.deletingLastPathComponent().appendingPathComponent(CopyNames.suggested(for: url, profile: changes.tag, ending: format.fileExtension)))
     }
 
     /// Reads the presentation and writes the suggestions, once for all its copies.
@@ -146,7 +148,12 @@ enum AutomaticPipeline {
         }
         // The same items are counted as in the window.
         let listed = ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: ProfileAnswer.last)
-        return Changes(enabled: enabled, settings: settings, listed: listed)
+        let switches = ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings)
+        let savedProfiles = UserDefaults.standard.data(forKey: "savedProfiles").flatMap { try? JSONDecoder().decode([SavedProfile].self, from: $0) } ?? []
+        let choice = switches.choice(saved: savedProfiles)
+        let name = if case .saved(let id) = choice { savedProfiles.first { $0.id == id }?.name ?? "" } else { "" }
+        let tag = CopyProfile(choices: [choice], name: name, catalogue: catalogue, enabled: enabled, settings: settings, answer: nil).fileTag
+        return Changes(enabled: enabled, settings: settings, listed: listed, tag: tag)
     }
 
     /// Makes one copy and saves it at `place`, or beside it if that name is taken.
