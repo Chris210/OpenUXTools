@@ -53,6 +53,9 @@ build ProfileFile
 build DelayedWork
 "$out/DelayedWork/tests"
 
+build FewAtATime
+"$out/FewAtATime/tests"
+
 # DeckOpening reads files through DeckFile on a Mac.
 build DeckOpening DeckFile
 "$out/DeckOpening/tests" "$sample"

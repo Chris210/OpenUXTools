@@ -1412,18 +1412,21 @@ final class AppModel {
         guard OnDeviceIntelligence.isOn else { return }
         let slides = Dictionary((result.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
         let languages = SlideContext.all(result.slides ?? [], hints: languageHints)
-        for (index, title) in result.titles.enumerated() {
-            if Task.isCancelled { return }
-            guard titleGeneration == fileGeneration else { return }
-            if case .working(step: 2, detail: _) = automaticStage { reportSlide(title.slide, result.slideCount) }
-            // Only set (and so only counted) for Review Each Change's task.
-            if let progress = titleProgress { titleProgress = (index, progress.total) }
-            // Asked before the model writes, so Review Items does not wait for titles Automatic has improved.
-            guard isUnchanged(title), let paragraphs = slides[title.slide],
-                  let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: languages[title.slide]?.language) else { continue }
+        // Asked before the model writes, so Review Items does not wait for titles Automatic has improved.
+        let toWrite = result.titles.filter { isUnchanged($0) }
+        var written = 0
+        await fewAtATime(toWrite) { title in
+            await OnDeviceIntelligence.suggestTitle(paragraphs: slides[title.slide] ?? [], language: languages[title.slide]?.language)
+        } done: { title, better in
             // Another file may have been opened while the model was writing.
-            if Task.isCancelled { return }
-            if isUnchanged(title) { titles[String(title.slide)] = TitleDecision(text: better, reviewed: false) }
+            guard titleGeneration == fileGeneration else { return false }
+            // Titles are not finished in slide order, but the slide number shown only goes up.
+            if case .working(step: 2, detail: _) = automaticStage { reportSlide(toWrite[written].slide, result.slideCount) }
+            written += 1
+            // Only set (and so only counted) for Review Each Change's task.
+            if let progress = titleProgress { titleProgress = (progress.total - toWrite.count + written, progress.total) }
+            if let better, isUnchanged(title) { titles[String(title.slide)] = TitleDecision(text: better, reviewed: false) }
+            return true
         }
     }
 
@@ -1610,26 +1613,27 @@ final class AppModel {
         // A logo on every slide is one picture, so it needs one thumbnail.
         var made: [String: NSImage] = [:]
         let slides = SlideContext.all(analysis.slides ?? [], hints: languageHints)
-        let toSuggest = suggest ? analysis.images.filter { $0.needsAltText && altText[$0.key] == nil }.count : 0
+        let toSuggest = suggest ? analysis.images.filter { $0.needsAltText && altText[$0.key] == nil } : []
         var suggested = 0
-        if showProgress, toSuggest > 0 { altTextProgress = (0, toSuggest) }
+        if showProgress, !toSuggest.isEmpty { altTextProgress = (0, toSuggest.count) }
         for image in analysis.images {
             guard generation == fileGeneration else { return }
-            if case .working(step: 3, detail: _) = automaticStage {
-                reportSlide(image.slide, analysis.slideCount)
-            }
-            let data = pictures.data(image.mediaPath)
-            if thumbnails[image.key] == nil, let path = image.mediaPath, let data {
+            if thumbnails[image.key] == nil, let path = image.mediaPath, let data = pictures.data(path) {
                 if made[path] == nil { made[path] = await Thumbnail.make(from: data) }
                 guard generation == fileGeneration else { return }
                 if let thumbnail = made[path] { thumbnails[image.key] = thumbnail }
             }
-            guard suggest, image.needsAltText, altText[image.key] == nil else { continue }
-            let text = await AltTextSuggester.suggestion(for: image, data: data, context: slides[image.slide])
-            guard generation == fileGeneration else { return }
+        }
+        await fewAtATime(toSuggest) { image in
+            await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
+        } done: { image, text in
+            guard generation == fileGeneration else { return false }
+            // Pictures are not finished in slide order, but the slide number shown only goes up.
+            if case .working(step: 3, detail: _) = automaticStage { reportSlide(toSuggest[suggested].slide, analysis.slideCount) }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
             suggested += 1
-            if showProgress { altTextProgress = (min(suggested, toSuggest), toSuggest) }
+            if showProgress { altTextProgress = (suggested, toSuggest.count) }
+            return true
         }
     }
 
