@@ -71,7 +71,7 @@ struct RecentFiles: View {
                 Card {
                     ForEach(model.recents) { recent in
                         Button {
-                            model.open(URL(fileURLWithPath: recent.path))
+                            model.open([URL(fileURLWithPath: recent.path)])
                         } label: {
                             HStack {
                                 Image(systemName: "doc.richtext").accessibilityHidden(true)
@@ -89,7 +89,7 @@ struct RecentFiles: View {
                         .buttonStyle(HoverRowStyle())
                         // Secondary actions on Control-click, as in Finder.
                         .contextMenu {
-                            Button("Open") { model.open(URL(fileURLWithPath: recent.path)) }
+                            Button("Open") { model.open([URL(fileURLWithPath: recent.path)]) }
                             Button("Show in Finder") {
                                 NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: recent.path)])
                             }

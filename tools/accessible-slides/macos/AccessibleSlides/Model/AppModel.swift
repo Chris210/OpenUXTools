@@ -616,18 +616,39 @@ final class AppModel {
     private(set) var batch: Batch?
     var isMakingCopies: Bool { batch?.stage == .running }
 
-    /// One presentation opens as it always has. Several, or a folder, go to
-    /// the screen that sets up copies, which also takes any file while it is open.
+    /// The finished copies, while one of their presentations is open in Preview.
+    private(set) var finishedCopies: Batch?
+
+    /// In Automatic, one presentation and a folder both go to the screen that
+    /// sets up copies (Chris, 31 December 2026). Review Each Change opens one
+    /// presentation itself, as does a file that cannot be copied, to say why.
     func open(_ urls: [URL]) {
         guard let first = urls.first else { return }
         if isMakingCopies {
             openProblem = OpenProblem(message: String(localized: "Copies are being made. Wait until they are finished or choose Cancel, then open the file again."))
-        } else if urls.count == 1, !FolderScan.isFolder(first), batch?.stage != .setUp {
+        } else if urls.count == 1, !FolderScan.isFolder(first), batch?.stage != .setUp, mode == .pro || !Self.canCopy(first) {
             batch = nil
-            open(first)
+            finishedCopies = nil
+            openFile(first)
         } else {
             setUpCopies()
             batch?.look(in: urls)
+        }
+    }
+
+    /// The file is there, and so is the app that its kind needs.
+    private static func canCopy(_ url: URL) -> Bool {
+        switch DeckOpening.route(for: url) {
+        case .pdf, .macros, .notAPresentation: false
+        case let route: FileManager.default.fileExists(atPath: url.path) && hasApp(for: route)
+        }
+    }
+
+    private static func hasApp(for route: DeckOpening.Route) -> Bool {
+        switch route {
+        case .convertWithKeynote: KeynoteConverter.isAvailable
+        case .convertWithLibreOffice: OfficeConverter.isAvailable
+        default: true
         }
     }
 
@@ -640,24 +661,24 @@ final class AppModel {
         clearFile()
         isSettingUp = false
         openProblem = nil
+        finishedCopies = nil
         mode = .automatic
-        batch = Batch(profile: profileChoice, profileNames: copyProfiles.map(\.name), canOpen: { route in
-            switch route {
-            case .convertWithKeynote: KeynoteConverter.isAvailable
-            case .convertWithLibreOffice: OfficeConverter.isAvailable
-            default: true
-            }
-        }, read: { url, profile in
+        batch = Batch(profile: profileChoice, profileNames: copyProfiles.map(\.name), canOpen: Self.hasApp, read: { [weak self] url, profile in
             func changes(_ profile: CopyProfile) -> AutomaticPipeline.Changes {
                 .init(enabled: profile.enabled, settings: profile.settings, listed: profile.listed)
             }
             let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile))
             let format = ExportFormat.starting(for: url)
-            return { copy, folder in
+            // A whole folder would push everything else out of the short list.
+            let isOnlyOne = self?.batch?.items.count == 1
+            if isOnlyOne { self?.noteRecentDocument(url) }
+            return { [weak self] copy, folder in
                 let name = copy.label.map { CopyNames.suggested(for: url, profile: $0, ending: format.fileExtension) }
                     ?? CopyNames.suggested(for: url, ending: format.fileExtension)
-                return try await AutomaticPipeline.makeCopy(of: prepared, with: changes(copy.profile), format: format,
-                                                            at: folder.appendingPathComponent(name)).needsReview
+                let made = try await AutomaticPipeline.makeCopy(of: prepared, with: changes(copy.profile), format: format,
+                                                                at: folder.appendingPathComponent(name))
+                if isOnlyOne { self?.addRecent(note: String(localized: "Exported \(Self.displayDate) · \(made.changes) changes"), for: url) }
+                return made.needsReview
             }
         })
         batch?.savePlace = UITestSupport.exportFolder
@@ -666,6 +687,37 @@ final class AppModel {
     func closeBatch() {
         batch?.cancel()
         batch = nil
+    }
+
+    /// Opens a presentation from the finished copies, to see what a profile
+    /// changes in it and check what is left. The copies stay in the list.
+    func previewCopy(of url: URL, for profile: ProfileChoice) {
+        guard let batch, batch.stage == .finished else { return }
+        finishedCopies = batch
+        self.batch = nil
+        // Choosing it again would undo switches changed by hand.
+        if profile != profileChoice { choose(profile) }
+        automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
+        openFile(url)
+    }
+
+    /// Back from Preview, keeping the answers given there.
+    func backToCopies() {
+        openRequest += 1
+        openTask?.cancel()
+        clearFile()
+        showFinishedCopies()
+    }
+
+    /// Returns to the list of copies that the file was opened from, if any.
+    @discardableResult
+    private func showFinishedCopies() -> Bool {
+        guard let finishedCopies else { return false }
+        self.finishedCopies = nil
+        automaticStage = .upload
+        mode = .automatic
+        batch = finishedCopies
+        return true
     }
 
     /// The file being converted or read. Cancelled by a newer open or close,
@@ -683,7 +735,7 @@ final class AppModel {
     /// says it. Otherwise an alert does, because the open file's screens stay
     /// as they are and may have nowhere to show it.
     private func failToOpen(_ message: String, pdf: URL? = nil) {
-        if fileURL == nil {
+        if fileURL == nil, !showFinishedCopies() {
             fail(message)
             pdfToConvert = pdf
         } else {
@@ -691,8 +743,7 @@ final class AppModel {
         }
     }
 
-    func open(_ url: URL) {
-        guard batch == nil else { return open([url]) }
+    private func openFile(_ url: URL) {
         // The presentation comes first. Unfinished setup is offered at the next launch.
         isSettingUp = false
         // An error about the file that is open stays until that file is replaced.
@@ -846,6 +897,7 @@ final class AppModel {
         openTask?.cancel()
         if let answersKey { SavedAnswers.standard.remove(answersKey) }
         clearFile()
+        showFinishedCopies()
     }
 
     /// The file that was opened cannot be checked: back to the start page,
@@ -853,7 +905,7 @@ final class AppModel {
     /// closing, this leaves that alone.
     private func abandonFile(_ message: String) {
         clearFile()
-        fail(message)
+        if showFinishedCopies() { openProblem = OpenProblem(message: message) } else { fail(message) }
     }
 
     private func clearFile() {
@@ -1781,8 +1833,11 @@ final class AppModel {
     /// Every choice about the deck is kept, so switching does not ask first.
     func requestMode(_ newMode: Mode) {
         guard newMode != mode, !isMakingCopies else { return }
+        // One presentation being set up goes along to the other mode.
+        let only = batch?.stage == .setUp && batch?.chosen.count == 1 ? batch?.chosen.first : nil
         closeBatch()
         mode = newMode
+        if let only, !FolderScan.isFolder(only) { return openFile(only) }
         guard fileURL != nil else { return }
         stopWorkOnFile()
         if newMode == .pro {

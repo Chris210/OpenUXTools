@@ -50,14 +50,14 @@ private struct AutomaticUploadView: View {
                 title: String(localized: "Make your presentation accessible"),
                 intro: String(localized: "Add a presentation. EverySlide fixes a copy of it, and your original stays as it is.")
             )
-            // Before the file, because Automatic starts as soon as it has one.
+            // Ticked when the copies are set up, once there is a file.
             Card {
                 AudienceControl(inFull: false)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(OUX.space4)
             }
             DropZone(error: model.errorMessage,
-                     oneDetail: String(localized: "EverySlide fixes a copy as soon as you add it."),
+                     oneDetail: String(localized: "EverySlide makes a fixed copy automatically. You choose who it is for first."),
                      onChooseOne: model.chooseOneFile, onChooseSeveral: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()
@@ -203,6 +203,7 @@ private struct AutomaticReadyView: View {
                 nextDisabled: model.isBusy && !model.isExporting,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Exporting…"),
+                back: model.finishedCopies == nil || model.isExporting ? nil : model.backToCopies,
                 next: { Task { await model.export() } }
             )
         }
