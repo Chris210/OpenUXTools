@@ -95,7 +95,7 @@ export const PRESETS: Preset[] = [
     ...these('reduce-motion', 'sound-effects', 'busy-slides', 'long-sentences', 'reading-level', 'speaker-notes', 'captions', 'media-alternatives'),
   },
   {
-    id: 'international-students', need: 'International students', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
+    id: 'international-students', need: 'English as a Second Language', audience: '', first: true, note: '', settings: { longSentenceWords: 20, readingLimit: 'ielts-b2' },
     description: 'Lists figures of speech, sentences of more than 20 words and slides that may be hard to read at IELTS 5.5 to 6.5. Keeps your design, and turns long paragraphs into bullet points.',
     ...these('figurative-language', 'long-sentences', 'reading-level', 'paragraph-bullets'),
   },

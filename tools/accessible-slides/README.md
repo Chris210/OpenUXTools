@@ -187,7 +187,7 @@ A preset is a starting point, not a claim that it suits everyone in that audienc
 
 Every preset makes every accessibility (WCAG) change. This table shows the neurodivergent-friendly changes. Dyslexia, Autism and ADHD also ask **Where will they use it?**: Primary school, Secondary school, University or Work. On Automatic's start page this question is left to Settings › Automatic, and University is used until you change it. The place changes only the two limits below. The design changes stay the same, because we found no evidence that one need calls for a different design in each setting.
 
-| Change | Anyone | Dyslexia | Autism | ADHD | Low vision | Deaf and hard of hearing | International students | Accessibility only |
+| Change | Anyone | Dyslexia | Autism | ADHD | Low vision | Deaf and hard of hearing | English as a Second Language | Accessibility only |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dyslexia-friendly font | Yes | Yes | – | – | Yes | – | – | – |
 | Larger text | Yes | Yes | – | – | Yes | – | – | – |
@@ -225,7 +225,7 @@ Both modes, the Make Slides Accessible action and the web version start from the
 | University (Dyslexia, Autism, ADHD) | 25 words | 13 years of schooling | Your setting |
 | Work (Dyslexia, Autism, ADHD) | 20 words | 9 years of schooling | Your setting |
 | Low vision | Not listed | Not listed | 32 pt, or your setting if larger |
-| International students | 20 words | IELTS 5.5–6.5 | Your setting |
+| English as a Second Language | 20 words | IELTS 5.5–6.5 | Your setting |
 
 At WCAG level AAA, the reading level limit is always nine years.
 
@@ -236,7 +236,7 @@ At WCAG level AAA, the reading level limit is always nine years.
 - **9 years** is the end of lower secondary education, the limit in WCAG success criterion 3.1.5, used for secondary schools and for work, where readers' education varies. **6 years** for primary schools is our choice, as primary school in England ends after Year 6. It is an upper limit, so it does not suit the youngest classes. Reading level only checks slides with 30 words or more, so it says nothing about many primary school slides. **13 years** for universities is our choice: a student who starts a UK degree at 18 has usually had 13 years of schooling.
 - **32 pt** for low vision is our choice. UKAAF (2023) sets clear print at 12 pt or more and large print at 16 pt or more. We applied the same ratio (four thirds) to this tool's 24 pt minimum. UKAAF's guidance is about print, not slides.
 - **Deaf and hard of hearing** lists videos because captions improve comprehension (Gernsbacher, 2015; Debevc et al., 2015). It removes sound effects because background sound can mask speech, and more so for listeners with hearing loss (Johnson and Healy, 2024; Ricketts et al., 2026). It removes motion and lists busy slides because early deafness can move attention towards the edge of vision (Proksch and Bavelier, 2002; Dye and Hauser, 2014), and because images and animation affected the attention of deaf and hard of hearing children (Zhu et al., 2026). It lists long sentences and hard slides because of studies of sentence reading (Ning et al., 2026; Gallego et al., 2016), simplified text (Kushalnagar et al., 2018) and vocabulary (Tomazin et al., 2025). None of these gives a limit, so your own settings are used. It lists slides without speaker notes because studying notes or a transcript helped school students, though not college students (Stinson et al., 2009). None of the studies tested slides changed by software, so applying them to slides is our judgement. Many deaf people read very well, and needs differ widely.
-- **International students** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
+- **English as a Second Language** lists figures of speech because Littlemore et al. (2011) found that about 40% of the items that students found difficult, although made of familiar words, involved metaphor, and that students rarely noticed when they had misread one. The IELTS limit is a [rough guide](#ielts-bands-as-a-reading-level-limit).
 
 **What a preset leaves alone:** your font and WCAG level. Presets without a background colour of their own keep the one you chose, except that Accessibility only does not apply any. Choosing a preset sets every switch. In the Mac app the answer and the switches are remembered and shared by both modes and Shortcuts; Settings › Automatic shows the same switches as Choose fixes.
 

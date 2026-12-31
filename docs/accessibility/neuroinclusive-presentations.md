@@ -32,10 +32,10 @@ A diagnosis does not tell you which background colour someone likes. Ask your au
 | Autism | Calmer colours, less motion, no sound effects, plain backgrounds and a consistent layout. Lists figures of speech |
 | ADHD | An overview slide, slide numbers, less motion and no sound effects |
 | Low vision | Clearer font, body text of at least 32 pt, wider line spacing and plain backgrounds behind text |
-| International students | Keeps your fonts, sizes and colours. Lists figures of speech, sentences over 20 words and slides that are hard to read |
+| English as a Second Language | Keeps your fonts, sizes and colours. Lists figures of speech, sentences over 20 words and slides that are hard to read |
 | Accessibility only | None. Makes the WCAG changes and keeps the rest of your design |
 
-Dyslexia, Autism, ADHD and International students also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else.
+Dyslexia, Autism, ADHD and English as a Second Language also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else.
 
 Some limits come from published guidance and others are our own choices. The [technical documentation](../../tools/accessible-slides/README.md) says which.
 
