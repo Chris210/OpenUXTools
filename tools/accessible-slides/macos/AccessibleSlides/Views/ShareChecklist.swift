@@ -123,7 +123,7 @@ struct ShareSummary: View {
             if review.total > 0 {
                 Button { model.reviewItems() } label: {
                     Label("Review Items: \(review.total)", systemImage: "arrow.right.circle")
-                        .labelStyle(.titleAndIcon).controlText().foregroundStyle(OUX.accentText)
+                        .labelStyle(.titleAndIcon).controlLabel().foregroundStyle(OUX.accentText)
                 }
                     .controlSize(.large)
                     .disabled(model.isBusy || model.isExporting)

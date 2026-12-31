@@ -213,7 +213,7 @@ private struct SupportSettingsPane: View {
                 Text("If it has saved you an evening of fixing slides, or helped one student read them, please consider paying something towards it. People who can pay keep it free for people who cannot.")
                     .ouxFont(.body).readableWidth()
                 Button { AppInfo.openSupportPage() } label: {
-                    Label("Support EverySlide on Gumroad", systemImage: "heart.fill").controlText()
+                    Label("Support EverySlide on Gumroad", systemImage: "heart.fill").controlLabel()
                 }
                 .controlSize(.large)
                 .buttonStyle(.borderedProminent)
@@ -277,7 +277,7 @@ private struct GeneralSettingsPane: View {
                     }
                 }
                 .menuTextSize()
-                Button { speaker.sample(voice) } label: { Label("Hear This Voice", systemImage: "speaker.wave.2").controlText() }
+                Button { speaker.sample(voice) } label: { Label("Hear This Voice", systemImage: "speaker.wave.2").controlLabel() }
                     .controlSize(.large)
                 Text("Reads slides in the voice’s own language. Other languages, and VoiceOver, use their own voices.")
                     .noteStyle()
