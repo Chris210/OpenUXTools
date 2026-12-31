@@ -1521,8 +1521,8 @@ final class AppModel {
 
     private var answers: DeckAnswers {
         get {
-            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording, speakingPrompts: speakingPrompts,
-                        offers: offers, headings: headings, enabled: enabled, settings: settings, limits: reviewLimits)
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
+                        offers: offers, headings: headings, speakingPrompts: speakingPrompts, enabled: enabled, settings: settings, limits: reviewLimits)
         }
         set {
             excluded = newValue.undone
