@@ -502,6 +502,7 @@ struct DropZone: View {
     let error: String?
     /// What happens to one presentation, which differs between the modes.
     let oneDetail: String
+    let severalDetail: String
     let onChooseOne: () -> Void
     let onChooseSeveral: () -> Void
     let onDrop: ([URL]) -> Void
@@ -570,7 +571,7 @@ struct DropZone: View {
         }
         Divider()
         way(several: true, sideBySide: sideBySide, title: "A folder or several files",
-            detail: String(localized: "EverySlide makes a fixed copy of each one automatically. You check the list first.")) {
+            detail: severalDetail) {
             Button(action: onChooseSeveral) { Text("Choose Files or a Folder…").controlText() }
                 .accessibilityIdentifier("choose-several")
         }

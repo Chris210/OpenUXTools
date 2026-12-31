@@ -1,117 +1,153 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// "Who is this for?": one question that decides which changes are made, asked
-// before a deck is added. Below it, the menu that saves and loads fix
-// profiles, and the Settings list where saved profiles are renamed, edited
-// and removed. Saved profiles stay on this Mac.
+// The profiles: ticked in setup, in Settings and, for one presentation, in
+// Review Each Change. Elsewhere they are named, with a way to change them.
+// Below them, the menu that saves and loads fix profiles, and the Settings
+// list where saved profiles are renamed, edited and removed. Saved profiles
+// stay on this Mac.
 
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The question, the follow-up for the needs that have one, and what the
-/// answer does. Both modes and Shortcuts share the answer. It shows Custom once
-/// a switch other than the font, or a limit, is changed by hand.
+/// Who slides are for, in setup and Settings. Both modes and Shortcuts share
+/// the answer. It shows Custom once a switch other than the font, or a limit,
+/// is changed by hand, unless several profiles are ticked.
 struct AudienceControl: View {
     @Environment(AppModel.self) private var model
-    /// Automatic's start page leaves the place and the advice about presets
-    /// to Settings › Automatic.
-    var inFull = true
-    /// Remembered across needs that have no follow-up, such as Low vision.
-    @AppStorage(AutomaticChoices.audienceKey) private var audience = ""
 
-    private var presets: [Preset] { model.catalogue?.presets ?? [] }
-    private var preset: Preset? { presets.first { $0.id == model.profileChoice.presetID } }
-
-    var body: some View {
-        // An empty line's height, so the questions stand apart from the details.
-        VStack(alignment: .leading, spacing: OUX.space5) {
-            WrapRow(spacing: OUX.space4) {
-                who
-                if inFull, let preset, !preset.audience.isEmpty { place(preset) }
-            }
-            if let preset { PresetNotes(preset: preset, withAdvice: inFull) }
-        }
-        .ouxFont(.body)
-        // Whatever ends the preset, such as changing a switch by hand.
-        .onChange(of: preset?.audience, initial: true) { _, now in
-            if let now, !now.isEmpty { audience = now }
-        }
-    }
-
-    /// Not a profile: opens the screen that makes copies for several of them.
-    private static let several = ProfileChoice.preset("several")
-
-    /// One line for each need, so the place in use is kept when the need
-    /// changes, and is not part of the choice shown.
-    private var choice: Binding<ProfileChoice> {
-        Binding(get: {
-            guard let need = preset?.need, let first = presets.first(where: { $0.need == need && $0.first }) else { return model.profileChoice }
-            return ProfileChoice(presetID: first.id)
-        }, set: { new in
-            if new == Self.several { return model.setUpCopies() }
-            guard let need = presets.first(where: { $0.id == new.presetID })?.need,
-                  let preset = model.catalogue?.preset(need: need, audience: audience) else { return model.choose(new) }
-            model.choose(ProfileChoice(presetID: preset.id))
+    /// Anyone already covers everybody, and Custom is a set of its own, so here
+    /// each is ticked alone. With nothing ticked, it is Anyone again.
+    private var ticked: Binding<Set<ProfileChoice>> {
+        Binding(get: { Set(model.profileChoices) }, set: { new in
+            let alone: Set<ProfileChoice> = [.builtIn(.both), .custom]
+            let added = new.subtracting(model.profileChoices)
+            let next = added.isDisjoint(with: alone) ? new.subtracting(alone) : added
+            model.choose(next.isEmpty ? [.builtIn(.both)] : next)
         })
     }
 
-    private var who: some View {
-        TitledMenu(title: "Who is this for?") {
-            Picker("Who is this for?", selection: choice) {
-                ForEach(presets.filter(\.first)) { preset in
-                    Text(verbatim: preset.need.fromCatalogue).menuText().tag(ProfileChoice(presetID: preset.id))
-                }
-                Text("Neurodivergent only").menuText().tag(ProfileChoice.builtIn(.neurodivergentOnly))
-                if !model.savedProfiles.isEmpty {
-                    Section("My profiles") {
-                        ForEach(model.savedProfiles) { profile in
-                            Text(profile.name).menuText().tag(ProfileChoice.saved(profile.id))
+    var body: some View {
+        VStack(alignment: .leading, spacing: OUX.space5) {
+            ProfileTicks(ticked: ticked)
+            PlaceMenu(ticked: ticked)
+            ProfileNotes(ticked: ticked.wrappedValue)
+            Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
+                .ouxFont(.small)
+                .foregroundStyle(OUX.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .ouxFont(.body)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A tick for each profile, with the background colour it brings.
+struct ProfileTicks: View {
+    @Environment(AppModel.self) private var model
+    @Binding var ticked: Set<ProfileChoice>
+
+    var body: some View {
+        let all = model.copyProfiles(with: ticked)
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            ForEach(all) { profile in
+                Toggle(isOn: tick(profile.choices[0], in: $ticked)) {
+                    HStack(spacing: OUX.space2) {
+                        Text(verbatim: profile.name)
+                        if let rgb = profile.background.flatMap(SlideBackground.init(rawValue:))?.rgb {
+                            Circle().fill(Color(red: rgb.r, green: rgb.g, blue: rgb.b)).strokeBorder(OUX.border)
+                                .frame(width: 16, height: 16)
+                                .accessibilityHidden(true)
                         }
                     }
                 }
-                if model.hasCustomProfile || model.profileChoice == .custom {
-                    Divider()
-                    Text("Custom").menuText().tag(ProfileChoice.custom)
-                }
-                if !inFull {
-                    Divider()
-                    Text("Several Profiles…").menuText().tag(Self.several)
-                }
+                .toggleStyle(.squashCheckbox)
+                // The first is Anyone.
+                .accessibilityIdentifier("profile-\(all.firstIndex { $0.id == profile.id } ?? 0)")
             }
-        }
-    }
-
-    private func place(_ preset: Preset) -> some View {
-        TitledMenu(title: "Where will they use it?") {
-            Picker("Where will they use it?", selection: Binding(get: { preset.id }, set: { model.choose(ProfileChoice(presetID: $0)) })) {
-                ForEach(presets.filter { $0.need == preset.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.id) }
+            if all.contains(where: { $0.background != nil }) {
+                Text("A circle shows the background colour that the profile gives every slide.")
+                    .ouxFont(.small).foregroundStyle(OUX.textMuted)
             }
         }
     }
 }
 
-/// The answer on one line at the top of Choose fixes, with a way to change it.
-struct AudienceLine: View {
+func tick<Value: Hashable>(_ value: Value, in set: Binding<Set<Value>>, inverted: Bool = false) -> Binding<Bool> {
+    Binding(get: { set.wrappedValue.contains(value) != inverted },
+            set: { if $0 != inverted { set.wrappedValue.insert(value) } else { set.wrappedValue.remove(value) } })
+}
+
+/// Where the slides will be used, when a ticked profile has a version for each place.
+struct PlaceMenu: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.ouxTextScale) private var scale
-    @State private var isChanging = false
+    @Binding var ticked: Set<ProfileChoice>
 
     var body: some View {
-        WrapRow {
-            Label {
-                Text("For: \(model.profileLabel)").ouxFont(.body, weight: .semibold)
-            } icon: {
-                Image(systemName: "person.2").foregroundStyle(OUX.textMuted).accessibilityHidden(true)
-            }
-            Button { isChanging = true } label: { Text("Change…").controlText() }
-                .accessibilityLabel(Text(verbatim: "\(String(localized: "Change…")), \(String(localized: "Who is this for?"))"))
-                .popover(isPresented: $isChanging, arrowEdge: .bottom) {
-                    AudienceControl()
-                        .padding(OUX.space5)
-                        .frame(width: 460 * min(scale, 1.5), alignment: .leading)
-                        .followsAppTextSize()
+        let presets = model.catalogue?.presets ?? []
+        if let now = presets.first(where: { !$0.audience.isEmpty && ticked.contains(ProfileChoice(presetID: $0.id)) }) {
+            TitledMenu(title: "Where will they use it?") {
+                Picker("Where will they use it?", selection: Binding(get: { now.audience }, set: { place in
+                    ticked = model.moving(ticked, to: place)
+                })) {
+                    ForEach(presets.filter { $0.need == now.need }) { Text(verbatim: $0.audience.fromCatalogue).menuText().tag($0.audience) }
                 }
-            ProfileMenu()
+            }
+        }
+    }
+}
+
+/// What the ticked profiles do: the description of one, or how several are combined.
+struct ProfileNotes: View {
+    @Environment(AppModel.self) private var model
+    let ticked: Set<ProfileChoice>
+
+    var body: some View {
+        if ticked.count > 1 {
+            let colours = model.copyProfiles(with: ticked).filter { ticked.isSuperset(of: $0.choices) && $0.background != nil }
+            VStack(alignment: .leading, spacing: OUX.space2) {
+                Text("One copy for all of them has every change that any of them needs, with the largest text and the strictest limits.")
+                if let first = colours.first, Set(colours.map(\.background)).count > 1 {
+                    Text("They bring different background colours, and a slide can have only one. That copy uses the colour for \(first.name).")
+                }
+            }
+            .ouxFont(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if let id = ticked.first?.presetID, let preset = model.catalogue?.presets.first(where: { $0.id == id }) {
+            PresetNotes(preset: preset)
+        }
+    }
+}
+
+/// Names the profiles in use, with a way to change them: in Settings for
+/// Automatic, on the step before for Review Each Change.
+struct AudienceLine<Extra: View>: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
+    let title: String
+    let change: () -> Void
+    @ViewBuilder var extra: Extra
+
+    var body: some View {
+        TextWithControls(scale: scale, centred: true) {
+            HStack(spacing: OUX.space3) {
+                Image(systemName: "person.2").ouxFont(.heading).foregroundStyle(OUX.accentText).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: title).ouxFont(.small).foregroundStyle(OUX.textMuted)
+                    Text(verbatim: model.profileLabel).ouxFont(.bodyLarge, weight: .bold)
+                    if model.hasOwnChanges { Text("With changes you made yourself").ouxFont(.small).foregroundStyle(OUX.textMuted) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .multilineTextAlignment(.leading)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("audience-line")
+            HStack(spacing: OUX.space3) {
+                Button(action: change) { Text("Change…").controlText() }
+                    .accessibilityLabel(Text(verbatim: "\(String(localized: "Change…")), \(title)"))
+                    .accessibilityIdentifier("audience-change")
+                extra
+            }
         }
         .controlSize(.large)
     }
@@ -119,7 +155,7 @@ struct AudienceLine: View {
 
 /// Saves the current switches as a named profile, or as a file so colleagues
 /// can share it, and loads one from a file.
-private struct ProfileMenu: View {
+struct ProfileMenu: View {
     @Environment(AppModel.self) private var model
     @State private var isNaming = false
     @State private var name = ""
@@ -144,7 +180,7 @@ private struct ProfileMenu: View {
                 .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The profile is added to the “Who is this for?” menu. You can rename, edit or remove it in Settings.")
+            Text("The profile is added to the list of profiles. You can rename, edit or remove it in Settings.")
         }
     }
 

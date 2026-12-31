@@ -10,7 +10,7 @@ struct AutomaticScreens: View {
     /// Which screen is showing, ignoring progress within the working screen,
     /// so only a move to a different screen animates.
     private var screen: Int {
-        if let batch = model.batch { return batch.stage == .setUp ? 3 : 4 }
+        if model.batch != nil { return 3 }
         return switch model.automaticStage {
         case .upload: 0
         case .working: 1
@@ -22,7 +22,7 @@ struct AutomaticScreens: View {
         ZStack(alignment: .topLeading) {
             Group {
                 if let batch = model.batch {
-                    if batch.stage == .setUp { BatchSetupView(batch: batch) } else { BatchCopiesView(batch: batch) }
+                    BatchCopiesView(batch: batch)
                 } else {
                     switch model.automaticStage {
                     case .upload: AutomaticUploadView()
@@ -43,6 +43,8 @@ struct AutomaticScreens: View {
 
 private struct AutomaticUploadView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage(SettingsView.tabKey) private var settingsTab = "automatic"
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
@@ -50,14 +52,18 @@ private struct AutomaticUploadView: View {
                 title: String(localized: "Make your presentation accessible"),
                 intro: String(localized: "Add a presentation. EverySlide fixes a copy of it, and your original stays as it is.")
             )
-            // Ticked when the copies are set up, once there is a file.
+            // Said, not asked: the choice is made in setup or Settings
+            // (Chris, 31 December 2026).
             Card {
-                AudienceControl(inFull: false)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                AudienceLine(title: String(localized: "Copies are made for")) {
+                    settingsTab = "automatic"
+                    openSettings()
+                } extra: {}
                     .padding(OUX.space4)
             }
             DropZone(error: model.errorMessage,
-                     oneDetail: String(localized: "EverySlide makes a fixed copy automatically. You choose who it is for first."),
+                     oneDetail: String(localized: "EverySlide makes a fixed copy automatically."),
+                     severalDetail: String(localized: "EverySlide makes a fixed copy of each one automatically."),
                      onChooseOne: model.chooseOneFile, onChooseSeveral: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()
@@ -65,13 +71,12 @@ private struct AutomaticUploadView: View {
     }
 }
 
-/// What a preset does. Used in Automatic and in Review Each Change.
+/// What a preset does.
 /// Each text keeps its full height: a short window would otherwise cut a
 /// description to one line.
 struct PresetNotes: View {
     @Environment(AppModel.self) private var model
     let preset: Preset
-    var withAdvice = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
@@ -79,11 +84,6 @@ struct PresetNotes: View {
             // At AAA the reading level is always nine years, so the note would be wrong.
             if !preset.note.isEmpty, model.catalogue?.level != .aaa {
                 bullet(preset.note.fromCatalogue)
-            }
-            if withAdvice {
-                Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
-                    .ouxFont(.small)
-                    .foregroundStyle(OUX.textMuted)
             }
         }
         .ouxFont(.body)

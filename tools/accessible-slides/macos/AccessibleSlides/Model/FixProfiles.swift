@@ -7,7 +7,7 @@
 import Foundation
 
 /// The profiles built into the app. rawValue is stored, so it stays English.
-enum BuiltInProfile: String, CaseIterable, Identifiable {
+enum BuiltInProfile: String, Codable, CaseIterable, Identifiable {
     case both, accessibleOnly, neurodivergentOnly
     var id: String { rawValue }
     /// Every accessibility check is on unless the profile leaves them out.
@@ -36,7 +36,7 @@ struct SavedProfile: Codable, Identifiable, Hashable {
     var limits: Preset.Limits?
 }
 
-enum ProfileChoice: Hashable {
+enum ProfileChoice: Hashable, Codable {
     case builtIn(BuiltInProfile)
     /// The id of one of the catalogue's `reviewPresets`.
     case preset(String)
@@ -97,7 +97,7 @@ enum ProfileChoice: Hashable {
 struct ProfileSwitches {
     /// The font is a person's own choice, asked for apart from the profile in
     /// setup, so on its own it does not make a profile Custom.
-    private static let ownChoice = "dyslexia-font"
+    static let ownChoice = "dyslexia-font"
 
     let catalogue: Catalogue
     /// By check id. A check that is not here follows its default.
@@ -129,12 +129,15 @@ struct ProfileSwitches {
     /// The checks to ask a person about, the same in both modes: those of the
     /// need they chose, and any they switched on themselves. The rest are
     /// still made, and are listed apart. `answer` is the preset the switches
-    /// came from; without one, it is every change that is on.
+    /// came from, or several with commas between them (see `ProfileAnswer`);
+    /// without one, it is every change that is on.
     func listed(answer: String?) -> [String] {
         let on = catalogue.checks.filter(isOn)
-        guard let preset = catalogue.presets.first(where: { $0.id == answer }) else { return on.map(\.id).sorted() }
-        let own = on.filter { !ProfileChoice(presetID: preset.id).isOn($0, in: catalogue) }
-        return preset.lists.union(own.map(\.id)).sorted()
+        let ids = answer?.split(separator: ",").map(String.init) ?? []
+        let presets = catalogue.presets.filter { ids.contains($0.id) }
+        guard !presets.isEmpty else { return on.map(\.id).sorted() }
+        let own = on.filter { check in !presets.contains { ProfileChoice(presetID: $0.id).isOn(check, in: catalogue) } }
+        return presets.reduce(into: Set(own.map(\.id))) { $0.formUnion($1.lists) }.sorted()
     }
 
     private func hasLimits(_ limits: Preset.Limits?) -> Bool {
@@ -202,5 +205,83 @@ struct ProfileSwitches {
         var values = enabled
         values[check.id] = profile.isOn(check)
         return values
+    }
+}
+
+/// A profile that a copy can be made for, with everything the copy needs.
+struct CopyProfile: Identifiable {
+    /// More than one for a copy that suits several profiles at once.
+    let choices: [ProfileChoice]
+    let name: String
+    let catalogue: Catalogue
+    var enabled: [String: Bool]
+    var settings: EngineSettings
+    /// The limits it brings, which are in `settings` too.
+    var limits: Preset.Limits?
+    /// The preset the switches came from (see `ProfileAnswer`).
+    let answer: String?
+    var id: [ProfileChoice] { choices }
+
+    /// The checks whose findings a person is asked about.
+    var listed: [String] { ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: answer) }
+
+    private func isOn(_ id: String) -> Bool { enabled[id] ?? catalogue.check(id)?.defaultOn ?? false }
+
+    /// The background colour every slide gets. Nil when slides keep their own.
+    var background: String? {
+        isOn("background-colour") && settings.backgroundColour != EngineSettings.defaults.backgroundColour ? settings.backgroundColour : nil
+    }
+}
+
+extension CopyProfile {
+    /// The profiles together: every change that any of them makes, the largest
+    /// text and the strictest limits. A slide has one background, so the first
+    /// profile that brings a colour decides it. `own` is the person's settings
+    /// without any profile's limits. `profiles` is never empty.
+    init(all profiles: [CopyProfile], name: String, own: EngineSettings) {
+        let catalogue = profiles[0].catalogue
+        func brings<Value>(_ limit: KeyPath<Preset.Limits, Value?>) -> Bool { profiles.contains { $0.limits?[keyPath: limit] != nil } }
+        func years(_ limit: String) -> Double { Double(limit) ?? catalogue.ieltsLimits.first { $0.id == limit }?.years ?? .infinity }
+        // A profile that does not make a change has no say in its limit.
+        func settings(_ check: String) -> [EngineSettings] { profiles.filter { $0.isOn(check) }.map(\.settings) }
+        let limits = Preset.Limits(
+            minimumPointSize: profiles.compactMap { $0.limits?.minimumPointSize }.max(),
+            longSentenceWords: brings(\.longSentenceWords) ? settings("long-sentences").map(\.longSentenceWords).min() : nil,
+            readingLimit: brings(\.readingLimit) ? settings("reading-level").map(\.readingLimit).min { years($0) < years($1) } : nil,
+            backgroundColour: brings(\.backgroundColour) ? profiles.compactMap(\.background).first : nil
+        )
+        let answers = profiles.compactMap(\.answer)
+        self.init(choices: profiles.flatMap(\.choices), name: name, catalogue: catalogue,
+                  enabled: profiles.reduce(into: [:]) { $0.merge($1.enabled) { $0 || $1 } },
+                  settings: own.applying(limits), limits: limits,
+                  // A profile that is no preset lists every change it makes, so they all do.
+                  answer: answers.count == profiles.count ? answers.joined(separator: ",") : nil)
+    }
+
+    /// This profile after changes made by hand to `together`, the profiles
+    /// combined. A change reaches each copy that had the old value: larger text
+    /// goes to the profile that asked for large text, not to the others, and a
+    /// change switched off is off in every copy.
+    func adjusted(from together: CopyProfile, to enabled: [String: Bool], _ settings: EngineSettings) -> CopyProfile {
+        var mine = self
+        for (id, on) in enabled where self.enabled[id] == together.enabled[id] { mine.enabled[id] = on }
+        func setting<Value: Equatable>(_ path: WritableKeyPath<EngineSettings, Value>) {
+            if self.settings[keyPath: path] == together.settings[keyPath: path] { mine.settings[keyPath: path] = settings[keyPath: path] }
+        }
+        setting(\.font)
+        setting(\.minimumPointSize)
+        setting(\.busySlideWords)
+        setting(\.busySlideObjects)
+        setting(\.longSentenceWords)
+        setting(\.backgroundColour)
+        setting(\.readingLimit)
+        mine.settings.wcagLevel = settings.wcagLevel
+        return mine
+    }
+
+    /// Whether switches and settings differ from this profile's, apart from the font.
+    func isChanged(in enabled: [String: Bool], _ settings: EngineSettings) -> Bool {
+        catalogue.checks.contains { $0.id != ProfileSwitches.ownChoice && isOn($0.id) != (enabled[$0.id] ?? $0.defaultOn) }
+            || limits.map { settings.applying($0) != settings } ?? false
     }
 }

@@ -108,7 +108,7 @@ private struct AutomaticSettingsPane: View {
         @Bindable var model = model
         Form {
             // First, because it sets the switches at the end.
-            Section { AudienceControl() }
+            Section("Who is this for?") { AudienceControl() }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")
@@ -146,7 +146,7 @@ private struct AutomaticSettingsPane: View {
             }
             Section {
                 Button {
-                    model.choose(.builtIn(.both))
+                    model.restoreDefaultProfile()
                     model.settings.font = EngineSettings.defaults.font
                     model.ownMinimumPointSize = EngineSettings.defaults.minimumPointSize
                     model.settings.backgroundColour = EngineSettings.defaults.backgroundColour
@@ -263,8 +263,9 @@ private struct GeneralSettingsPane: View {
                     model.restoreDefaultSettings()
                     model.defaultExportFormat = nil
                     model.defaultReportFormats = []
-                    model.choose(.builtIn(.both))
-                    for key in [AutomaticChoices.uncheckedKey, AutomaticChoices.asksWhereKey, AutomaticChoices.audienceKey] {
+                    model.restoreDefaultProfile()
+                    model.audience = ""
+                    for key in [AutomaticChoices.uncheckedKey, AutomaticChoices.asksWhereKey] {
                         UserDefaults.standard.removeObject(forKey: key)
                     }
                     textScale = 1

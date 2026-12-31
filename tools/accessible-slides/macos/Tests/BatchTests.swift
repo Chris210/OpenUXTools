@@ -17,7 +17,7 @@ try FileManager.default.createDirectory(at: course.appendingPathComponent("Week 
 for path in ["A.pptx", "Bad.pptx", "Week 1/C.pptx", "D.ppt"] { try Data().write(to: course.appendingPathComponent(path)) }
 
 func profile(_ choice: ProfileChoice, _ name: String) -> CopyProfile {
-    CopyProfile(choice: choice, name: name, catalogue: catalogue, enabled: [:], settings: .defaults, answer: nil)
+    CopyProfile(choices: [choice], name: name, catalogue: catalogue, enabled: [:], settings: .defaults, answer: nil)
 }
 let dyslexia = profile(.preset("dyslexia-university"), "Dyslexia"), own = profile(.saved(UUID()), "dyslexia"), autism = profile(.preset("autism"), "Autism")
 
@@ -25,7 +25,7 @@ var reads: [String] = []
 var isMended = false
 var onCopy: () -> Void = {}
 @MainActor func makeBatch(libreOffice: Bool = true) -> Batch {
-    Batch(profile: dyslexia.id, canOpen: { $0 != .convertWithLibreOffice || libreOffice }) { url, _ in
+    Batch(canOpen: { $0 != .convertWithLibreOffice || libreOffice }) { url, _ in
         reads.append(url.lastPathComponent)
         if url.lastPathComponent == "Bad.pptx", !isMended { throw Broken() }
         return { copy, folder in
@@ -42,7 +42,6 @@ var onCopy: () -> Void = {}
 }
 
 let batch = makeBatch(libreOffice: false)
-check(batch.profiles == [dyslexia.id], "only the profile in use is ticked at first")
 await batch.look(in: [course]).value
 check(batch.types.map(\.type) == ["pptx", "ppt"] && batch.files.count == 3, "a kind of file that cannot be opened is shown, not used")
 batch.start(for: [dyslexia, own, autism])

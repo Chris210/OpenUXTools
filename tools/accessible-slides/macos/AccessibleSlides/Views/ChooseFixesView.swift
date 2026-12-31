@@ -28,12 +28,12 @@ struct ChooseFixesView: View {
             let checks = catalogue.checks.filter { $0.standard == tab }
             VStack(alignment: .leading, spacing: OUX.space5) {
                 PageHeading(
-                    stepLabel: String(localized: "Step 2 of 4"),
+                    stepLabel: ProStep.chooseFixes.label,
                     title: String(localized: "Choose fixes"),
                     intro: String(localized: "Turn each change on or off. Changes marked “Needs your review” wait for your decision in Preview. Nothing is applied until you export.")
                 )
                 ConvertedFromPDFNote()
-                AudienceLine()
+                AudienceLine(title: String(localized: "Copies are made for")) { model.go(to: .profiles) } extra: { ProfileMenu() }
                 IssueSummaryView()
                 WrapRow(packing: .spread) {
                     PillPicker(

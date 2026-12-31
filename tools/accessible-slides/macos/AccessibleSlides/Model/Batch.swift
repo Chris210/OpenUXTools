@@ -7,21 +7,6 @@
 import Foundation
 import Observation
 
-/// A profile that a copy can be made for, with everything the copy needs.
-struct CopyProfile: Identifiable {
-    let choice: ProfileChoice
-    let name: String
-    let catalogue: Catalogue
-    let enabled: [String: Bool]
-    let settings: EngineSettings
-    /// The preset the switches came from (see `ProfileAnswer`).
-    let answer: String?
-    var id: ProfileChoice { choice }
-
-    /// The checks whose findings a person is asked about.
-    var listed: [String] { ProfileSwitches(catalogue: catalogue, enabled: enabled, settings: settings).listed(answer: answer) }
-}
-
 @MainActor
 @Observable
 final class Batch {
@@ -38,7 +23,7 @@ final class Batch {
         /// The profile's name in file and folder names. Nil when all copies are for one profile.
         let label: String?
         var state = CopyState.waiting
-        var id: ProfileChoice { profile.id }
+        var id: [ProfileChoice] { profile.id }
     }
 
     struct Item: Identifiable {
@@ -55,7 +40,6 @@ final class Batch {
     typealias MakeCopy = @MainActor (_ copy: Copy, _ folder: URL) async throws -> Int
 
     private(set) var stage = Stage.setUp
-    var profiles: Set<ProfileChoice>
 
     /// The files and folders chosen.
     private(set) var chosen: [URL] = []
@@ -83,8 +67,7 @@ final class Batch {
 
     /// `canOpen` is false when the app a kind of file needs is not on this Mac.
     /// `read` reads a presentation once for all its copies.
-    init(profile: ProfileChoice, profileNames: [String] = [], canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
-        profiles = [profile]
+    init(profileNames: [String] = [], canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
         self.profileNames = profileNames
         self.canOpen = canOpen
         self.read = read
@@ -133,6 +116,16 @@ final class Batch {
 
     // MARK: Making the copies
 
+    /// The profiles' names in file and folder names.
+    static func labels(for profiles: [CopyProfile]) -> [String] {
+        let names = profiles.map { CopyNames.safeBase($0.name, original: nil) }
+        // A saved profile can have the same name as one that comes with EverySlide.
+        return names.enumerated().map { index, name in
+            let same = names.prefix(index).filter { $0.lowercased() == name.lowercased() }.count
+            return same == 0 ? name : "\(name) \(same + 1)"
+        }
+    }
+
     func start(for profiles: [CopyProfile]) {
         guard stage == .setUp, let place, !profiles.isEmpty, !files.isEmpty else { return }
         let folder = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
@@ -143,12 +136,7 @@ final class Batch {
             return
         }
         self.folder = folder
-        let names = profiles.map { CopyNames.safeBase($0.name, original: nil) }
-        // A saved profile can have the same name as one that comes with EverySlide.
-        let labels = names.enumerated().map { index, name in
-            let same = names.prefix(index).filter { $0.lowercased() == name.lowercased() }.count
-            return same == 0 ? name : "\(name) \(same + 1)"
-        }
+        let labels = Self.labels(for: profiles)
         items = files.map { file in
             Item(file: file, copies: zip(profiles, labels).map { Copy(profile: $0, label: profiles.count > 1 ? $1 : nil) })
         }

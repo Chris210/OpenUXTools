@@ -98,7 +98,7 @@ struct PreviewHeader: View {
 
     @ViewBuilder private var heading: some View {
         if isStep {
-            PageHeading(stepLabel: String(localized: "Step 3 of 4"), title: String(localized: "Preview changes"))
+            PageHeading(stepLabel: ProStep.preview.label, title: String(localized: "Preview changes"))
         } else {
             GroupHeading(title: String(localized: "Before and after"))
         }
@@ -476,7 +476,7 @@ struct ExportView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
-            PageHeading(stepLabel: String(localized: "Step 4 of 4"), title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
+            PageHeading(stepLabel: ProStep.export.label, title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .cardTop, spacing: OUX.space6) {
@@ -497,8 +497,8 @@ struct ExportView: View {
             }
 
             StepActions(
-                nextTitle: String(localized: "Export Accessible Copy…"),
-                nextDisabled: (model.isBusy && !model.isExporting) || model.preview == nil,
+                nextTitle: isSeveral ? String(localized: "Export Copies…") : String(localized: "Export Accessible Copy…"),
+                nextDisabled: (model.isBusy && !model.isExporting) || model.preview == nil || model.copiesToExport.isEmpty,
                 isWorking: model.isExporting,
                 workingTitle: String(localized: "Exporting…"),
                 back: { model.back() }
@@ -508,9 +508,41 @@ struct ExportView: View {
         }
     }
 
+    private var isSeveral: Bool { model.exportCopies.count > 1 }
+
+    /// Every profile chosen, and one copy that suits them all.
+    private var copies: some View {
+        @Bindable var model = model
+        return VStack(alignment: .leading, spacing: OUX.space3) {
+            GroupHeading(title: String(localized: "Copies to export"))
+            Card {
+                VStack(alignment: .leading, spacing: OUX.space3) {
+                    if isSeveral {
+                        ForEach(model.exportCopies) { copy in
+                            Toggle(isOn: tick(copy.id, in: $model.copiesLeftOut, inverted: true)) { Text(verbatim: copy.name) }
+                                .toggleStyle(.squashCheckbox)
+                                .accessibilityIdentifier(copy.choices.count > 1 ? "export-all-profiles" : "export-profile")
+                        }
+                        Text("The copy for each profile has only the changes that it needs. All selected profiles has every change, in one copy.")
+                            .ouxFont(.small).foregroundStyle(OUX.textMuted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text(verbatim: model.profileLabel)
+                    }
+                }
+                .ouxFont(.body)
+                .padding(OUX.space4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .alignmentGuide(.cardTop) { $0[.top] }
+            .disabled(model.isExporting)
+        }
+    }
+
     private var options: some View {
         @Bindable var model = model
         return VStack(alignment: .leading, spacing: OUX.space5) {
+            copies
             VStack(alignment: .leading, spacing: OUX.space3) {
                 GroupHeading(title: String(localized: "Format"))
                 Card {
@@ -519,7 +551,6 @@ struct ExportView: View {
                         formatRow(format)
                     }
                 }
-                .alignmentGuide(.cardTop) { $0[.top] }
                 if let note = model.automaticFormatNote {
                     Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -595,6 +626,8 @@ struct ExportView: View {
         Card {
             VStack(alignment: .leading, spacing: OUX.space3) {
                 Text("What will change").ouxFont(.heading).accessibilityAddTraits(.isHeader)
+                // Preview and these numbers are for the copy with every change.
+                if isSeveral { Text("All selected profiles").ouxFont(.small).foregroundStyle(OUX.textMuted) }
                 if let counts = model.preview?.counts {
                     row("wand.and.stars", String(localized: "Changes applied"), counts.changesApplied)
                     if let growth = model.growth { row("rectangle.stack.badge.plus", String(localized: "Slides added"), growth.after - growth.before) }
@@ -703,6 +736,8 @@ struct SavedSheet: View {
     @Environment(\.ouxTextScale) private var scale
     let saved: SavedCopy
 
+    private var isSeveral: Bool { !saved.profiles.isEmpty }
+
     /// Whole sentences, so each language can word them its own way.
     private var savedMessage: String {
         let name = saved.file.lastPathComponent
@@ -733,12 +768,16 @@ struct SavedSheet: View {
 
     private var result: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
-            Text("Accessible copy saved").ouxFont(.title).accessibilityAddTraits(.isHeader)
+            Text(isSeveral ? String(localized: "Your copies are saved") : String(localized: "Accessible copy saved")).ouxFont(.title).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("saved-heading")
             HStack(spacing: OUX.space3) {
                 SavedTick()
                 VStack(alignment: .leading, spacing: OUX.space1) {
-                    Text(savedMessage).ouxFont(.body, weight: .semibold)
+                    if isSeveral {
+                        ForEach(saved.profiles, id: \.self) { Text(verbatim: $0).ouxFont(.body, weight: .semibold) }
+                    } else {
+                        Text(savedMessage).ouxFont(.body, weight: .semibold)
+                    }
                     // A path always reads left to right, in Arabic and Hebrew too.
                     Text(saved.file.path(percentEncoded: false))
                         .environment(\.layoutDirection, .leftToRight)
@@ -751,11 +790,12 @@ struct SavedSheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(OUX.successTint, in: RoundedRectangle(cornerRadius: OUX.radiusLarge))
             .contrastOutline(RoundedRectangle(cornerRadius: OUX.radiusLarge))
-            StatTiles {
+            // Each copy has its own numbers, in its report.
+            if !isSeveral { StatTiles {
                 StatTile(value: saved.counts.changesApplied, label: String(localized: "Changes applied"))
                 StatTile(value: saved.counts.slidesChanged, label: String(localized: "Slides changed"))
                 StatTile(value: saved.counts.needsReview, label: String(localized: "Items to check"))
-            }
+            } }
             if let growth = saved.growth { Callout(symbol: "rectangle.stack.badge.plus", text: growth.sentence) }
             if !toCheck.isEmpty { checkList }
         }
@@ -767,8 +807,10 @@ struct SavedSheet: View {
             if let report = saved.report {
                 Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
             }
-            Button(action: openCopy) { Text("Open").controlText() }
-                .accessibilityLabel(Text("Open the accessible copy"))
+            if !isSeveral {
+                Button(action: openCopy) { Text("Open").controlText() }
+                    .accessibilityLabel(Text("Open the accessible copy"))
+            }
             Button(action: finish) { Text("Done").controlText() }
                 .accessibilityIdentifier("saved-done")
                 .prominentButton()

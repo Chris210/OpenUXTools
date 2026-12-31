@@ -43,6 +43,8 @@ final class ImportToExportUITests: XCTestCase {
             "-useAppleIntelligence", "NO",
             "-reportFormats", reports,
             "-setupDone", "YES",
+            // One profile, whatever is chosen on this Mac ("[]" as data).
+            "-chosenProfiles", "<5b5d>",
             "-ApplePersistenceIgnoreState", "YES",
         ]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
@@ -101,13 +103,14 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
     }
 
-    /// Review Each Change: import, choose fixes, preview and export.
+    /// Review Each Change: import, choose profiles and fixes, preview and export.
     func testReviewEachChange() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "pro", deck: deck, saveIn: saved, reports: "(html, csv)")
         defer { app.terminate() }
 
+        pressNext(in: app, expecting: ["Continue"], "The profiles were not asked for after the import.")
         // ⌘Z puts a switch back, and ⇧⌘Z changes it again.
         let fix = app.descendants(matching: .any)["fix-text-contrast"].firstMatch
         XCTAssert(fix.waitForExistence(timeout: Self.workTimeout), "Choose fixes did not show the text contrast switch.")
@@ -128,7 +131,7 @@ final class ImportToExportUITests: XCTestCase {
         // page once grew taller than it and pushed them out of sight.
         let back = app.buttons["step-back"].firstMatch
         let slide = app.buttons["preview-next-slide"].firstMatch
-        let step = app.buttons["sidebar-step-3"].firstMatch
+        let step = app.buttons["sidebar-step-4"].firstMatch
         XCTAssert(slide.waitForExistence(timeout: Self.workTimeout), "The preview slides did not appear.")
         let window = app.windows.firstMatch.frame
         for element in [step, slide, back] {
@@ -151,14 +154,44 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(heading.waitForNonExistence(timeout: 10), "The saved sheet did not close.")
     }
 
-    /// Automatic: one presentation is set up, copied and listed as a folder is.
+    /// Review Each Change: every profile ticked is on Export, with one copy for them all.
+    func testReviewForEveryProfile() throws {
+        let (deck, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: deck)
+        let app = launch(mode: "pro", deck: deck, saveIn: saved)
+        defer { app.terminate() }
+
+        let all = app.buttons["select-all-profiles"].firstMatch
+        XCTAssert(all.waitForExistence(timeout: Self.workTimeout), "The profiles were not asked for after the import.")
+        all.click()
+        pressNext(in: app, expecting: ["Continue"], "The profiles could not be used.")
+        pressNext(in: app, expecting: ["Preview Changes"], "Choose fixes did not appear.")
+        pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
+        let together = app.descendants(matching: .any)["export-all-profiles"].firstMatch
+        XCTAssert(together.waitForExistence(timeout: Self.workTimeout), "Export has no copy for all the profiles.")
+        let each = app.descendants(matching: .any).matching(identifier: "export-profile")
+        XCTAssert(each.count >= 9, "Export lists only \(each.count) profiles.")
+        // One left out is not saved.
+        let expected = each.count
+        each.firstMatch.click()
+        pressNext(in: app, expecting: ["Export Copies…"], "Export was not ready.")
+        XCTAssert(app.descendants(matching: .any)["saved-heading"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The saved sheet did not appear.")
+
+        let copies = try FileManager.default.contentsOfDirectory(at: saved.appendingPathComponent("EverySlide copies"), includingPropertiesForKeys: nil)
+        XCTAssert(copies.count == expected, "\(expected) copies were expected: \(copies.map(\.lastPathComponent))")
+        // Each has its own changes, so no two of the needs give the same file.
+        let bytes = try copies.map { try Data(contentsOf: $0) }
+        XCTAssert(bytes.allSatisfy { $0.prefix(2) == Data([0x50, 0x4B]) } && Set(bytes).count > 1, "The copies are all the same.")
+        XCTAssert(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
+    }
+
+    /// Automatic: one presentation is copied and listed as a folder is, with nothing to set up.
     func testAutomatic() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
 
-        pressNext(in: app, expecting: ["Make Copies"], "The screen that sets up copies did not appear for one presentation.")
         let done = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Done'")).firstMatch
         XCTAssert(done.waitForExistence(timeout: Self.workTimeout), "The copy was not finished.")
         let copies = saved.appendingPathComponent("EverySlide copies")
@@ -177,7 +210,6 @@ final class ImportToExportUITests: XCTestCase {
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
 
-        pressNext(in: app, expecting: ["Make Copies"], "The screen that sets up copies did not appear for one presentation.")
         let preview = app.buttons["preview-copy"].firstMatch
         XCTAssert(preview.waitForExistence(timeout: Self.workTimeout), "The saved copy has no Preview button.")
         preview.click()
@@ -258,7 +290,7 @@ final class ImportToExportUITests: XCTestCase {
     func testFolderForEveryProfile() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
-        let app = launch(mode: "automatic", deck: deck.deletingLastPathComponent(), saveIn: saved)
+        let app = launch(mode: "pro", deck: deck.deletingLastPathComponent(), saveIn: saved)
         defer { app.terminate() }
 
         let all = app.buttons["select-all-profiles"].firstMatch
@@ -269,8 +301,8 @@ final class ImportToExportUITests: XCTestCase {
 
         let folder = saved.appendingPathComponent("EverySlide copies")
         let profiles = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        // Nine come with EverySlide. A Mac that has been used can have Custom and saved ones too.
-        XCTAssert(profiles.count >= 9, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
+        // Nine come with EverySlide, and one is for them all. A Mac that has been used can have Custom and saved ones too.
+        XCTAssert(profiles.count >= 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
         for profile in profiles {
             let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
             XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
