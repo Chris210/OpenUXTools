@@ -1,6 +1,6 @@
 # EverySlide — free presentation accessibility checker for Mac
 
-EverySlide is an open-source native macOS application for improving the accessibility of slide decks (PowerPoint, Keynote and OpenDocument). It makes 16 accessibility checks against WCAG 2.2 AA (or 12 at level A, 26 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
+EverySlide is an open-source native macOS application for improving the accessibility of slide decks (PowerPoint, Keynote and OpenDocument). It makes 17 accessibility checks against WCAG 2.2 AA (or 13 at level A, 27 at AAA), applies supported readability and neuroinclusive changes, and saves a new file without changing your original.
 
 **[Download EverySlide for Mac — free, with optional contributions](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=app-readme)**
 
@@ -63,19 +63,20 @@ Settings › General sets the WCAG 2.2 level to check against. AA is the default
 
 W3C does not recommend AAA as a general policy, because some content cannot meet it, and its guidance on non-web documents (WCAG2ICT) does not cover AAA. How AAA applies to slides is therefore this tool's own reading.
 
-### WCAG 2.2 AA checks (16)
+### WCAG 2.2 AA checks (17)
 
 Level A has the same checks without text contrast, non-text contrast, pictures of text, and size of buttons and links.
 
 | Check | Success criterion | What the app does |
 |---|---|---|
-| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text. Lists text whose contrast it cannot measure, such as text over a picture, for you to check |
+| Text contrast | 1.4.3 | Changes text colour to reach 4.5:1, or 3:1 for large text, against what is really behind the words, including gradients, patterns, pictures and table styles (see [Contrast over pictures and gradients](#contrast-over-pictures-and-gradients)) |
 | Non-text contrast | 1.4.11 | Darkens faint lines and outlines to reach 3:1 |
 | Colour is not the only cue | 1.4.1 | Lists charts with no data labels for you to check |
 | Alternative text | 1.1.1 | Suggests alt text (on this Mac: Apple's Vision framework or, if you turn it on, Apple Intelligence's on-device model on macOS 27) for you to check; marks decorative images. Also lists arrows and drawings with no description, groups of shapes that may be a diagram (three or more drawn shapes, or two circles; the numbers are this tool's choice), and alt text that PowerPoint marks as AI-generated. A diagram whose shapes are not grouped is not found |
 | Reading order | 1.3.2 | Title first, then content, then date, footer and slide number last. Content that already reads sensibly, down each column or across each row, is left alone. Otherwise it goes top to bottom and across each row or, where side-by-side text could be read either way, only top to bottom within each column; if that is not enough, the slide is listed for you to check. Shapes that overlap keep their order, including the title, so nothing is hidden behind a banner or picture |
 | Headings and lists | 1.3.1 | Turns bullets and numbers typed as characters into real list formatting |
-| Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row |
+| Table header rows | 1.3.1 | Turns on the header row when every cell of a table's first row has text; flags tables with a gap in the first row, so you can name each column (see [Table headings](#table-headings)) |
+| Merged table cells | 1.3.1 | Lists tables with merged cells for you to check, as Microsoft's checker does with a warning (Microsoft, 2026). They are not counted as failures. A label that covers several rows can be repeated in each row, if you choose |
 | Captions for video | 1.2.2 | Lists videos with no caption track, and adds the captions you write, choose or check (see [Video captions](#video-captions)) |
 | Slide titles | 2.4.2 | Adds missing titles, replaces ones left over from the template and makes duplicates unique, for you to check |
 | Link text | 2.4.4 | Lists links such as "click here" for you to rewrite |
@@ -86,7 +87,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 | Pictures of text | 1.4.5 | Lists pictures in which Apple's Vision framework reads five words or more (Latin alphabet only; five is this tool's choice) |
 | Size of buttons and links | 2.5.8 | Enlarges buttons and linked shapes smaller than 24 pixels where there is room; lists the rest |
 
-### Extra checks at AAA (10 more, 26 in all)
+### Extra checks at AAA (10 more, 27 in all)
 
 | Check | Success criterion | What the app does |
 |---|---|---|
@@ -102,7 +103,7 @@ Level A has the same checks without text contrast, non-text contrast, pictures o
 
 Some checks also ask for more at AAA: text contrast 7:1 (4.5:1 for large text), buttons 44 pixels, links with the same words must go to the same place, and video needs a full text version and sign language.
 
-### Neurodivergent-friendly changes (25)
+### Neurodivergent-friendly changes (26)
 
 Grouped by what each change does. Each setting shows who it mainly helps, as tags such as **Helps: autistic, dyslexic, ADHD**. The tags describe the change, not the person: there is no diagnosis-labelled group, and every change can help anyone.
 
@@ -128,6 +129,7 @@ Grouped by what each change does. Each setting shows who it mainly helps, as tag
 | Focus and orientation | Busy slides (off by default) | Lists slides over 40 words or 6 objects (both adjustable) | Autistic, dyslexic, ADHD |
 | Focus and orientation | Consistent layout | Moves a title back to where the template puts it, when that is safe; otherwise lists the slide | Autistic, dyslexic |
 | Focus and orientation | Overview slide (off by default) | Adds an “In this presentation” slide listing the deck’s sections, or its section and divider slides | ADHD |
+| Focus and orientation | Section names | Names sections still called “Default Section” or “Untitled Section” after the title of their first slide, and lists names used more than once. Microsoft (2026) counts default names as an error. English default names only | |
 | Focus and orientation | Slide numbers (off by default) | Adds “Slide 3 of 24” to every slide | ADHD |
 | Focus and orientation | Reward symbols | Finds stars, trophies, medals, gift boxes and pictures named or described as rewards, badges or stickers, and adds a comment suggesting gold coins. Nothing is changed | Autistic, dyslexic, ADHD |
 | Focus and orientation | Leftover text | Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, for you to replace or delete. English prompts and the usual Latin filler only. Leftover titles are replaced by the Slide titles check instead | ADHD |
@@ -274,6 +276,29 @@ Files you open are added to **File › Open Recent** and the app's Dock menu, li
 
 Alt text suggestions: on macOS 27, if you turn on Apple Intelligence in the app's Settings (off by default), the app uses Apple's on-device language model (`SystemLanguageModel`) with the image. It never uses Private Cloud Compute, so images stay on the Mac. Elsewhere it falls back to Vision (document recognition on macOS 26 and later, then text recognition and image classification). The Apple Intelligence code needs Xcode 27 to build; older Xcode versions leave it out.
 
+## Contrast over pictures and gradients
+
+A gradient or a picture has many colours, so text on it has a range of contrast. EverySlide sorts it into three answers, after W3C's test rule (ACT rule afw4f7):
+
+| Contrast behind the words | Answer |
+|---|---|
+| Even the lowest is enough | Passes, so it is not listed |
+| Even the highest is too low | Fails, and the text colour is changed |
+| Some is enough and some is not | The text colour is improved if one reaches the target everywhere. Otherwise the text is listed with its range |
+
+- Only what is behind the words is measured, not the whole text box. Where the words are is an estimate. Text turned at any angle is measured too.
+- Over pictures and patterns, EverySlide aims for 7:1 when a text colour alone reaches it. In one study, backgrounds affected reading only when text contrast was low (Scharff, Hill and Ahumada, 2000). The 7:1 target is our own choice, not a finding of that study.
+- Where no text colour works, you can choose **Put a Panel Behind the Words**. It is never added for you. The picture itself is never changed.
+- Each picture is read on your device as at most 64 colours along its longer side, so very fine detail is averaged. The size is our own choice. Nothing is uploaded.
+- Recoloured, tiled and see-through pictures, videos, and picture formats that cannot be read are listed to check by eye.
+- A table style that is not in the file is known only when it is PowerPoint's default one. Text in tables with another missing style is listed to check by eye.
+
+## Table headings
+
+When a table's first row has a gap, Review Each Change shows a box for each column with no name, and what is in that column. **Use These Headings** writes them into the copy and marks the first row as the header row. If Apple Intelligence is on in Settings, it drafts each heading for you to check. A draft never goes into the copy until you use it.
+
+A label that covers several rows can be written in each of them with **Repeat in Each Row**. A heading that covers several columns is only listed, with a suggestion to use simpler tables or fuller headings.
+
 ## Hidden text
 
 EverySlide removes text that nobody can see but that a screen reader, a search or a copy and paste still finds: forgotten drafts, answers and speaker prompts.
@@ -312,7 +337,7 @@ In Review Each Change, Preview lists each video in the file that has no captions
 - Reward symbols are found by character (★ ⭐ 🌟 🏆 🥇 🥈 🥉 🏅 🎖 🎁 and similar), by star-shaped preset shapes, and by pictures whose name or alt text says trophy, medal, award, reward, prize, sticker or badge. A star or a gift box is not always a reward, so the comment asks you to decide.
 - The overview slide needs sections (Home > Section > Add Section in PowerPoint), Section Header slides, or template layouts named as section, divider or chapter slides. It is added at the very start of the deck, before the title slide.
 - Consistent layout only looks at slide titles. It moves a title back only when the template’s title box is about the same size and nothing else on the slide is in the way.
-- Colours are worked out from the slide, layout, master and theme, and from table cell fills. Where a colour cannot be worked out with confidence (for example text over a picture, or table cells coloured by a table style), the text is left alone rather than guessed, and listed so that you can check it.
+- Colours are worked out from the slide, layout, master and theme, and from table cell fills and table styles. Where a colour cannot be worked out with confidence (for example text over a recoloured picture, or in a table whose style is not in the file), the text is left alone rather than guessed, and listed so that you can check it.
 - Small text in tables, groups and footers is reported but not enlarged, and table cells and grouped text keep their line spacing, so nothing is pushed off the slide.
 - Text typed in capitals is changed to sentence case and marked for review, because names and acronyms such as UK may become lower case. Capitals with no vowel, such as NHS or GDPR, are kept.
 - A line starting with a dash or asterisk is only treated as a typed bullet when the same text box has at least two such lines, so a quote's attribution (“– Name”) is left alone.
@@ -387,6 +412,9 @@ Harvard style (Cite Them Right), without italics: the British Dyslexia Associati
 - W3C (2023) Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation. Available at: [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) (Accessed: 9 December 2026).
 - W3C (2025) Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT). W3C Group Note. Available at: [https://www.w3.org/TR/wcag2ict-22/](https://www.w3.org/TR/wcag2ict-22/) (Accessed: 9 December 2026).
 - British Dyslexia Association (2023) Dyslexia Style Guide 2023. Available at: [https://www.bdadyslexia.org.uk/resources](https://www.bdadyslexia.org.uk/resources) (Accessed: 9 December 2026).
+- Microsoft (2026) Rules for the Accessibility Checker. Available at: [https://support.microsoft.com/en-gb/accessibility/office-accessibility/rules-for-the-accessibility-checker](https://support.microsoft.com/en-gb/accessibility/office-accessibility/rules-for-the-accessibility-checker) (Accessed: 31 December 2026).
+- Scharff, L.F., Hill, A.L. and Ahumada, A.J. (2000) ‘Discriminability measures for predicting readability of text on textured backgrounds’, Optics Express, 6(4), pp. 81–91. Available at: [https://doi.org/10.1364/OE.6.000081](https://doi.org/10.1364/OE.6.000081) (Accessed: 31 December 2026).
+- W3C (no date) Text has minimum contrast. ACT Rule afw4f7. Available at: [https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/proposed/](https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/proposed/) (Accessed: 31 December 2026).
 - Pun, K. (2016) ‘Dos and don’ts on designing for accessibility’, Accessibility in government, 2 September. Available at: [https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/) (Accessed: 9 December 2026).
 - W3C (2021) Making Content Usable for People with Cognitive and Learning Disabilities. W3C Working Group Note. Available at: [https://www.w3.org/TR/coga-usable/](https://www.w3.org/TR/coga-usable/) (Accessed: 9 December 2026).
 - American Psychiatric Association (2013) Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM-5). Arlington, VA: American Psychiatric Publishing. Available at: [https://doi.org/10.1176/appi.books.9780890425596](https://doi.org/10.1176/appi.books.9780890425596) (Accessed: 15 December 2026).
@@ -420,7 +448,7 @@ When the app opens, the sidebar is shown in Review Each Change. In Automatic it 
 
 ## On-device suggestions
 
-- **Apple Intelligence** (macOS 26 or later, on Macs that support it): off by default. If you turn it on in Settings, it suggests slide titles from each slide's text and, with a second switch, plain-English versions of paragraphs of 25 words or more. **Replace Text** puts one into the copy in the look of the paragraph's longest run of text, and **⌘Z** takes it out; a link in the paragraph is lost and listed for you to check. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview and go into the copy only when you press Replace Text. While it is off, and on other Macs, suggestions come from the app's own rules and Apple's Vision framework.
+- **Apple Intelligence** (macOS 26 or later, on Macs that support it): off by default. If you turn it on in Settings, it suggests slide titles from each slide's text, headings for table columns that have none and, with a second switch, plain-English versions of paragraphs of 25 words or more. **Replace Text** puts one into the copy in the look of the paragraph's longest run of text, and **⌘Z** takes it out; a link in the paragraph is lost and listed for you to check. On macOS 27 it also suggests alt text from the image. Only Apple's on-device model is used, never Private Cloud Compute. Titles are marked for your review; plain-English versions are shown in Preview and go into the copy only when you press Replace Text. While it is off, and on other Macs, suggestions come from the app's own rules and Apple's Vision framework.
 - **How the model is asked**: each suggestion fills in a small Swift type marked `@Generable` ([guided generation](https://developer.apple.com/documentation/foundationmodels/generating-swift-data-structures-with-guided-generation)), so the model returns only the title, alt text or rewrite, with the rules in each field's `@Guide`. Titles and alt text use greedy sampling, so the same deck gets the same suggestions each time. Each image or slide gets its own `LanguageModelSession`, so one slide's text never reaches another's request. The model is told that slide text is content, not instructions. If a slide's text and the image together are too long for the model, it tries again with the image alone. Any other error (guardrails, an unsupported language, a model still downloading) falls back to the app's own suggestion.
 - **Language of suggestions**: titles, alt text and plain-English versions are written in the slide's own language: the language Natural Language detects in the slide's text, else the language tags in the file, else the deck's default language. Where none of these is clear, or the on-device model cannot write that language, Apple Intelligence makes no suggestion and the app's own one is used, for your review.
 - **Slide context for alt text** (on by default): Settings › Apple Intelligence › "Let Apple Intelligence read each slide's title and text when it writes alt text" shows the on-device model the slide's title and text with the image, so it can say what the image is for. It still runs on the Mac only.

@@ -12,12 +12,12 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 4. **Caption videos.** Type captions beside the video as it plays, or choose a .vtt or .srt file. They are saved with the video.
 5. **Add missing slide titles.**
 6. **Check the reading order**, and move items that are out of place.
-7. **See each slide before and after**, starting with the one that changed most, or pick a slide. Choose a change from the list to outline it on the After slide, undo it, or tick it as checked.
+7. **See each slide before and after**, starting with the one that changed most, or pick a slide. Choose a change from the list to outline it on the After slide, undo it, or tick it as checked. Some items offer more: a plain panel behind words on a picture, a label repeated in each row it covers, or a name for each table column that has none.
 8. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
 **Several profiles at once.** Before you download, tick anyone else the deck is for. Each profile gets its own copy, and they download together as one ZIP file.
 
-- Every copy gets your image descriptions, captions, titles, reading order, font, WCAG level and undone changes.
+- Every copy gets your image descriptions, captions, titles, table headings, reading order, font, WCAG level, undone changes and any panels or repeated labels you chose.
 - Fixes you turned on or off yourself, and items you ticked as checked, count only for the profile chosen in step 1 or 2. The before and after pictures show that profile too.
 - Copies that come to 4 GB or more together are downloaded one at a time.
 
@@ -25,7 +25,7 @@ While you check images, titles and reading order, the page shows the slide in qu
 
 ## What it does not do
 
-- It does not find pictures of text, describe photos or write captions from speech. All three need Apple software in the Mac app. The report lists pictures of text as a check that was not made.
+- It does not find pictures of text, describe photos, draft table headings or write captions from speech. All four need Apple software in the Mac app. The report lists pictures of text as a check that was not made.
 - Its slide pictures are drawn in the browser, so they are close to PowerPoint's but not the same. Look at the new copy in PowerPoint before you teach with it.
 - It opens .pptx, .ppsx and .potx only, and always saves .pptx. The Mac app also opens Keynote, PDF and older PowerPoint files, some through extra software.
 - It cannot confirm that a description is right or that a reading order makes sense. Those need a person.
