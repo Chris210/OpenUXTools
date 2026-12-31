@@ -2358,216 +2358,216 @@
         }
       }
     },
-    "Automatic makes the changes chosen in Settings › Automatic and takes you straight to saving. Suggested alt text and titles are written into the copy unless you choose there to leave them as comments, so check them before you save. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. EverySlide remembers your choice." : {
+    "Automatic makes a copy for each profile you tick. Suggested alt text and slide titles are left as comments on their slides for you to check. Choose Preview beside a copy to compare the slides, check what is left and export a new copy. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. EverySlide remembers your choice." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُجري الوضع التلقائي التغييرات المختارة في الإعدادات › تلقائي وينقلك مباشرة إلى الحفظ. يُكتب النص البديل والعناوين المقترحة في النسخة ما لم تختر هناك تركها تعليقات، لذا افحصها قبل الحفظ. يتيح لك وضع مراجعة كل تغيير فحص المشكلات واختيار التغييرات ومعاينتها وتأكيد النص البديل والعناوين قبل التصدير. يتذكر EverySlide اختيارك."
+            "value" : "يُنشئ الوضع التلقائي نسخة لكل ملف تعريف تحدده. يُترك النص البديل وعناوين الشرائح المقترحة تعليقاتٍ على شرائحها لتتحقق منها. اختر «معاينة» بجانب نسخة لمقارنة الشرائح وفحص ما تبقى وتصدير نسخة جديدة. يتيح لك وضع مراجعة كل تغيير فحص المشكلات واختيار التغييرات ومعاينتها وتأكيد النص البديل والعناوين قبل التصدير. يتذكر EverySlide اختيارك."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automàtic fa els canvis triats a Configuració › Automàtic i us porta directament a desar. El text alternatiu i els títols suggerits s’escriuen a la còpia, tret que hi trieu deixar-los com a comentaris, així que reviseu-los abans de desar. Revisar cada canvi us permet revisar els problemes, triar canvis, previsualitzar-los i confirmar el text alternatiu i els títols abans d’exportar. EverySlide recorda la vostra tria."
+            "value" : "Automàtic fa una còpia per a cada perfil que marques. El text alternatiu i els títols de diapositiva suggerits es deixen com a comentaris a les diapositives perquè els revisis. Tria «Previsualització» al costat d’una còpia per comparar les diapositives, revisar el que queda i exportar una còpia nova. Revisar cada canvi us permet revisar els problemes, triar canvis, previsualitzar-los i confirmar el text alternatiu i els títols abans d’exportar. EverySlide recorda la vostra tria."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatický režim provede změny vybrané v Nastavení › Automatický a přenese vás rovnou k uložení. Navržené alternativní texty a nadpisy se zapíšou do kopie, pokud tam nezvolíte, že je chcete nechat jako komentáře, proto je před uložením zkontrolujte. Kontrolovat každou změnu vám umožní projít problémy, vybrat změny, zobrazit jejich náhled a potvrdit alternativní texty a nadpisy před exportem. EverySlide si vaši volbu pamatuje."
+            "value" : "Automatický režim vytvoří kopii pro každý profil, který zaškrtnete. Navržený alternativní text a nadpisy snímků zůstanou jako komentáře na snímcích, abyste je zkontrolovali. Volbou „Náhled“ vedle kopie porovnáte snímky, zkontrolujete, co zbývá, a exportujete novou kopii. Kontrolovat každou změnu vám umožní projít problémy, vybrat změny, zobrazit jejich náhled a potvrdit alternativní texty a nadpisy před exportem. EverySlide si vaši volbu pamatuje."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae Awtomatig yn gwneud y newidiadau a ddewiswyd yn Gosodiadau › Awtomatig ac yn mynd â chi’n syth i gadw. Mae testun amgen a theitlau a awgrymir yn cael eu hysgrifennu i’r copi oni bai eich bod yn dewis yno eu gadael fel sylwadau, felly gwiriwch nhw cyn cadw. Mae Adolygu Pob Newid yn gadael i chi wirio problemau, dewis newidiadau, eu rhagweld a chadarnhau testun amgen a theitlau cyn allforio. Mae EverySlide yn cofio’ch dewis."
+            "value" : "Mae Awtomatig yn gwneud copi ar gyfer pob proffil rydych yn ei dicio. Mae testun amgen a theitlau sleidiau a awgrymir yn cael eu gadael fel sylwadau ar eu sleidiau i chi eu gwirio. Dewiswch “Rhagolwg” wrth ymyl copi i gymharu’r sleidiau, gwirio beth sydd ar ôl ac allforio copi newydd. Mae Adolygu Pob Newid yn gadael i chi wirio problemau, dewis newidiadau, eu rhagweld a chadarnhau testun amgen a theitlau cyn allforio. Mae EverySlide yn cofio’ch dewis."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatisk foretager de ændringer, der er valgt under Indstillinger › Automatisk, og fører dig direkte til at gemme. Foreslået alternativ tekst og titler skrives i kopien, medmindre du der vælger at lade dem stå som kommentarer, så kontrollér dem, før du gemmer. Gennemgå hver ændring lader dig kontrollere problemer, vælge ændringer, se dem og bekræfte alternativ tekst og titler, før du eksporterer. EverySlide husker dit valg."
+            "value" : "Automatisk laver en kopi til hver profil, du markerer. Foreslået alternativ tekst og diastitler efterlades som kommentarer på diasene, så du kan tjekke dem. Vælg “Eksempel” ud for en kopi for at sammenligne slidesene, kontrollere det, der mangler, og eksportere en ny kopi. Gennemgå hver ændring lader dig kontrollere problemer, vælge ændringer, se dem og bekræfte alternativ tekst og titler, før du eksporterer. EverySlide husker dit valg."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Automatisch“ nimmt die unter „Einstellungen › Automatisch“ gewählten Änderungen vor und führt Sie direkt zum Sichern. Vorgeschlagene Alt-Texte und Titel werden in die Kopie geschrieben, sofern Sie dort nicht wählen, sie als Kommentare zu lassen; prüfen Sie sie also vor dem Sichern. „Jede Änderung prüfen“ lässt Sie Probleme prüfen, Änderungen auswählen, sie in der Vorschau ansehen und Alt-Texte und Titel bestätigen, bevor Sie exportieren. EverySlide merkt sich Ihre Wahl."
+            "value" : "„Automatisch“ erstellt eine Kopie für jedes Profil, das Sie ankreuzen. Vorgeschlagene Alternativtexte und Folientitel werden als Kommentare auf den Folien hinterlassen, damit Sie sie prüfen können. Wählen Sie „Vorschau“ neben einer Kopie, um die Folien zu vergleichen, Verbleibendes zu prüfen und eine neue Kopie zu exportieren. „Jede Änderung prüfen“ lässt Sie Probleme prüfen, Änderungen auswählen, sie in der Vorschau ansehen und Alt-Texte und Titel bestätigen, bevor Sie exportieren. EverySlide merkt sich Ihre Wahl."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Η Αυτόματη λειτουργία κάνει τις αλλαγές που επιλέχθηκαν στις Ρυθμίσεις › Αυτόματη και σας πηγαίνει κατευθείαν στην αποθήκευση. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι γράφονται στο αντίγραφο, εκτός αν επιλέξετε εκεί να μείνουν ως σχόλια, οπότε ελέγξτε τα πριν αποθηκεύσετε. Ο Έλεγχος κάθε αλλαγής σάς επιτρέπει να ελέγξετε προβλήματα, να επιλέξετε αλλαγές, να τις προεπισκοπήσετε και να επιβεβαιώσετε εναλλακτικό κείμενο και τίτλους πριν από την εξαγωγή. Το EverySlide θυμάται την επιλογή σας."
+            "value" : "Η λειτουργία «Αυτόματη» δημιουργεί ένα αντίγραφο για κάθε προφίλ που επιλέγετε. Το προτεινόμενο εναλλακτικό κείμενο και οι τίτλοι διαφανειών αφήνονται ως σχόλια στις διαφάνειες για να τα ελέγξετε. Επιλέξτε «Προεπισκόπηση» δίπλα σε ένα αντίγραφο για να συγκρίνετε τις διαφάνειες, να ελέγξετε ό,τι απομένει και να εξαγάγετε νέο αντίγραφο. Ο Έλεγχος κάθε αλλαγής σάς επιτρέπει να ελέγξετε προβλήματα, να επιλέξετε αλλαγές, να τις προεπισκοπήσετε και να επιβεβαιώσετε εναλλακτικό κείμενο και τίτλους πριν από την εξαγωγή. Το EverySlide θυμάται την επιλογή σας."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automático aplica los cambios elegidos en Ajustes › Automático y le lleva directamente a guardar. El texto alternativo y los títulos sugeridos se escriben en la copia, salvo que allí elija dejarlos como comentarios, así que revíselos antes de guardar. Revisar cada cambio le permite revisar los problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. EverySlide recuerda su elección."
+            "value" : "Automático crea una copia para cada perfil que marcas. El texto alternativo y los títulos de diapositiva sugeridos se dejan como comentarios en sus diapositivas para que los revises. Elige «Previsualizar» junto a una copia para comparar las diapositivas, revisar lo que queda y exportar una copia nueva. Revisar cada cambio le permite revisar los problemas, elegir cambios, previsualizarlos y confirmar el texto alternativo y los títulos antes de exportar. EverySlide recuerda su elección."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automaattinen tekee kohdassa Asetukset › Automaattinen valitut muutokset ja vie sinut suoraan tallentamaan. Ehdotetut vaihtoehtoiset tekstit ja otsikot kirjoitetaan kopioon, ellet valitse siellä jättää niitä kommenteiksi, joten tarkista ne ennen tallentamista. Tarkista jokainen muutos -tilassa voit tarkistaa ongelmat, valita muutokset, esikatsella niitä ja vahvistaa vaihtoehtoiset tekstit ja otsikot ennen vientiä. EverySlide muistaa valintasi."
+            "value" : "Automaattinen tekee kopion jokaiselle valitsemallesi profiilille. Ehdotetut vaihtoehtoiset tekstit ja diojen otsikot jätetään kommenteiksi dioihin tarkistettaviksi. Valitse kopion vierestä ”Esikatselu”, kun haluat vertailla dioja, tarkistaa jäljellä olevat kohdat ja viedä uuden kopion. Tarkista jokainen muutos -tilassa voit tarkistaa ongelmat, valita muutokset, esikatsella niitä ja vahvistaa vaihtoehtoiset tekstit ja otsikot ennen vientiä. EverySlide muistaa valintasi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatique applique les modifications choisies dans Réglages › Automatique et vous mène directement à l’enregistrement. Les textes alternatifs et titres suggérés sont écrits dans la copie, sauf si vous choisissez là de les laisser en commentaires : vérifiez-les avant d’enregistrer. Vérifier chaque modification vous permet d’examiner les problèmes, de choisir les modifications, de les prévisualiser et de confirmer les textes alternatifs et les titres avant l’exportation. EverySlide mémorise votre choix."
+            "value" : "Le mode Automatique crée une copie pour chaque profil que vous cochez. Les textes alternatifs et titres de diapositive suggérés sont laissés en commentaires sur leurs diapositives pour que vous les vérifiiez. Choisissez « Aperçu » à côté d’une copie pour comparer les diapositives, vérifier ce qui reste et exporter une nouvelle copie. Vérifier chaque modification vous permet d’examiner les problèmes, de choisir les modifications, de les prévisualiser et de confirmer les textes alternatifs et les titres avant l’exportation. EverySlide mémorise votre choix."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "המצב האוטומטי מבצע את השינויים שנבחרו בהגדרות › אוטומטי ומעביר אתכם ישר לשמירה. טקסט חלופי וכותרות מוצעים נכתבים לתוך העותק, אלא אם תבחרו שם להשאיר אותם כהערות, לכן בדקו אותם לפני השמירה. בדיקת כל שינוי מאפשרת לבדוק בעיות, לבחור שינויים, לצפות בהם מראש ולאשר טקסט חלופי וכותרות לפני הייצוא. EverySlide זוכר את הבחירה שלכם."
+            "value" : "במצב אוטומטי נוצר עותק לכל פרופיל שמסומן. טקסט חלופי וכותרות שקפים מוצעים נשארים כהערות בשקפים לבדיקה. יש לבחור ״תצוגה מקדימה״ ליד עותק כדי להשוות את השקופיות, לבדוק מה נשאר ולייצא עותק חדש. בדיקת כל שינוי מאפשרת לבדוק בעיות, לבחור שינויים, לצפות בהם מראש ולאשר טקסט חלופי וכותרות לפני הייצוא. EverySlide זוכר את הבחירה שלכם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑटोमैटिक सेटिंग्स › ऑटोमैटिक में चुने गए बदलाव करता है और आपको सीधे सेव करने पर ले जाता है। सुझाया गया ऑल्ट टेक्स्ट और शीर्षक कॉपी में लिखे जाते हैं, जब तक आप वहाँ उन्हें कमेंट के रूप में छोड़ना नहीं चुनते, इसलिए सेव करने से पहले उन्हें जाँचें। हर बदलाव जाँचें से आप समस्याएँ देख सकते हैं, बदलाव चुन सकते हैं, उनका प्रीव्यू देख सकते हैं और एक्सपोर्ट से पहले ऑल्ट टेक्स्ट और शीर्षक पक्के कर सकते हैं। EverySlide आपकी पसंद याद रखता है।"
+            "value" : "ऑटोमैटिक आपके चुने हर प्रोफ़ाइल के लिए एक कॉपी बनाता है। सुझाया गया वैकल्पिक टेक्स्ट और स्लाइड शीर्षक आपकी जाँच के लिए उनकी स्लाइडों पर टिप्पणियों के रूप में छोड़े जाते हैं। स्लाइड की तुलना करने, बची हुई चीज़ें जाँचने और नई कॉपी एक्सपोर्ट करने के लिए किसी कॉपी के पास “प्रीव्यू” चुनें। हर बदलाव जाँचें से आप समस्याएँ देख सकते हैं, बदलाव चुन सकते हैं, उनका प्रीव्यू देख सकते हैं और एक्सपोर्ट से पहले ऑल्ट टेक्स्ट और शीर्षक पक्के कर सकते हैं। EverySlide आपकी पसंद याद रखता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatski način unosi promjene odabrane u Postavke › Automatski i vodi vas ravno na spremanje. Predloženi zamjenski tekst i naslovi upisuju se u kopiju, osim ako ondje ne odaberete da ostanu kao komentari, pa ih provjerite prije spremanja. Provjeri svaku promjenu omogućuje vam da pregledate probleme, odaberete promjene, pogledate ih i potvrdite zamjenski tekst i naslove prije eksporta. EverySlide pamti vaš izbor."
+            "value" : "Automatski izrađuje kopiju za svaki profil koji označite. Predloženi zamjenski tekst i naslovi slajdova ostavljaju se kao komentari na slajdovima kako biste ih provjerili. Odaberite „Pregled” pokraj kopije da biste usporedili slajdove, provjerili što je preostalo i izvezli novu kopiju. Provjeri svaku promjenu omogućuje vam da pregledate probleme, odaberete promjene, pogledate ih i potvrdite zamjenski tekst i naslove prije eksporta. EverySlide pamti vaš izbor."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az Automatikus mód a Beállítások › Automatikus részen kiválasztott módosításokat végzi el, és egyenesen a mentéshez visz. A javasolt alternatív szövegek és címek bekerülnek a másolatba, hacsak ott nem választja, hogy megjegyzésként maradjanak, ezért mentés előtt ellenőrizze őket. A Minden módosítás ellenőrzése módban áttekintheti a problémákat, kiválaszthatja a módosításokat, megtekintheti őket, és exportálás előtt jóváhagyhatja az alternatív szövegeket és címeket. Az EverySlide megjegyzi a választását."
+            "value" : "Az Automatikus mód minden bejelölt profilhoz készít egy másolatot. A javasolt helyettesítő szövegek és diacímek megjegyzésként kerülnek a diákra, hogy ellenőrizhesse őket. A másolat melletti „Előnézet” gombbal összehasonlíthatja a diákat, ellenőrizheti, mi van még hátra, és új másolatot exportálhat. A Minden módosítás ellenőrzése módban áttekintheti a problémákat, kiválaszthatja a módosításokat, megtekintheti őket, és exportálás előtt jóváhagyhatja az alternatív szövegeket és címeket. Az EverySlide megjegyzi a választását."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatis membuat perubahan yang dipilih di Pengaturan › Otomatis dan langsung membawa Anda ke penyimpanan. Teks alt dan judul yang disarankan ditulis ke dalam salinan, kecuali Anda memilih di sana untuk membiarkannya sebagai komentar, jadi periksa sebelum menyimpan. Tinjau Setiap Perubahan memungkinkan Anda memeriksa masalah, memilih perubahan, mempratinjaunya, dan mengonfirmasi teks alt serta judul sebelum mengekspor. EverySlide mengingat pilihan Anda."
+            "value" : "Otomatis membuat salinan untuk setiap profil yang Anda centang. Teks alternatif dan judul slide yang disarankan ditinggalkan sebagai komentar di slidenya agar Anda periksa. Pilih “Pratinjau” di samping salinan untuk membandingkan slide, memeriksa yang tersisa, dan mengekspor salinan baru. Tinjau Setiap Perubahan memungkinkan Anda memeriksa masalah, memilih perubahan, mempratinjaunya, dan mengonfirmasi teks alt serta judul sebelum mengekspor. EverySlide mengingat pilihan Anda."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatica applica le modifiche scelte in Impostazioni › Automatica e ti porta subito al salvataggio. Il testo alternativo e i titoli suggeriti vengono scritti nella copia, a meno che lì tu scelga di lasciarli come commenti, quindi controllali prima di salvare. Controlla ogni modifica ti permette di esaminare i problemi, scegliere le modifiche, vederne l’anteprima e confermare testo alternativo e titoli prima di esportare. EverySlide ricorda la tua scelta."
+            "value" : "Automatica crea una copia per ogni profilo che selezioni. Il testo alternativo e i titoli delle slide suggeriti vengono lasciati come commenti sulle slide perché tu li controlli. Scegli “Anteprima” accanto a una copia per confrontare le diapositive, controllare ciò che resta ed esportare una nuova copia. Controlla ogni modifica ti permette di esaminare i problemi, scegliere le modifiche, vederne l’anteprima e confermare testo alternativo e titoli prima di esportare. EverySlide ricorda la tua scelta."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「自動」は「設定 › 自動」で選んだ変更を行い、すぐに保存に進みます。提案された代替テキストとタイトルは、そこでコメントとして残すことを選ばない限りコピーに書き込まれるので、保存する前に確認してください。「変更を一つずつ確認」では、問題の確認、変更の選択、プレビュー、代替テキストとタイトルの確定を書き出し前に行えます。選んだモードは記憶されます。"
+            "value" : "「自動」では、チェックを入れたプロファイルごとにコピーを作成します。提案された代替テキストとスライドタイトルは、確認用のコメントとして各スライドに残されます。コピーの横にある「プレビュー」を選択すると、スライドを比較し、残りの項目を確認して、新しいコピーを書き出せます。「変更を一つずつ確認」では、問題の確認、変更の選択、プレビュー、代替テキストとタイトルの確定を書き出し前に行えます。選んだモードは記憶されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "자동은 설정 › 자동에서 선택한 변경을 적용하고 바로 저장 단계로 이동합니다. 제안된 대체 텍스트와 제목은 그곳에서 메모로 남기도록 선택하지 않는 한 사본에 기록되므로 저장하기 전에 확인하십시오. 각 변경 검토에서는 내보내기 전에 문제를 확인하고, 변경을 선택하고, 미리 보고, 대체 텍스트와 제목을 확정할 수 있습니다. EverySlide가 선택을 기억합니다."
+            "value" : "자동에서는 체크한 프로필마다 사본을 만듭니다. 제안된 대체 텍스트와 슬라이드 제목은 확인할 수 있도록 해당 슬라이드에 메모로 남겨집니다. 사본 옆의 ‘미리 보기’를 선택하면 슬라이드를 비교하고, 남은 항목을 확인하고, 새 사본을 내보낼 수 있습니다. 각 변경 검토에서는 내보내기 전에 문제를 확인하고, 변경을 선택하고, 미리 보고, 대체 텍스트와 제목을 확정할 수 있습니다. EverySlide가 선택을 기억합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatik membuat perubahan yang dipilih dalam Seting › Automatik dan membawa anda terus ke simpanan. Teks alt dan tajuk yang dicadangkan ditulis ke dalam salinan melainkan anda memilih di situ untuk membiarkannya sebagai ulasan, jadi semaknya sebelum anda menyimpan. Semak Setiap Perubahan membolehkan anda menyemak isu, memilih perubahan, mempratonton dan mengesahkan teks alt serta tajuk sebelum mengeksport. EverySlide mengingati pilihan anda."
+            "value" : "Automatik membuat salinan untuk setiap profil yang anda tandakan. Teks alternatif dan tajuk slaid yang dicadangkan ditinggalkan sebagai ulasan pada slaidnya untuk anda semak. Pilih “Pratonton” di sebelah salinan untuk membandingkan slaid, menyemak apa yang tinggal dan mengeksport salinan baharu. Semak Setiap Perubahan membolehkan anda menyemak isu, memilih perubahan, mempratonton dan mengesahkan teks alt serta tajuk sebelum mengeksport. EverySlide mengingati pilihan anda."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatisk gjør endringene som er valgt under Innstillinger › Automatisk, og tar deg rett til lagring. Foreslått alternativ tekst og titler skrives inn i kopien med mindre du der velger å la dem stå som kommentarer, så kontroller dem før du lagrer. Gjennomgå hver endring lar deg kontrollere problemer, velge endringer, forhåndsvise dem og bekrefte alternativ tekst og titler før du eksporterer. EverySlide husker valget ditt."
+            "value" : "Automatisk lager en kopi for hver profil du krysser av. Foreslått alternativ tekst og lysbildetitler legges igjen som kommentarer på lysbildene, slik at du kan sjekke dem. Velg «Forhåndsvis» ved siden av en kopi for å sammenligne lysbildene, kontrollere det som gjenstår og eksportere en ny kopi. Gjennomgå hver endring lar deg kontrollere problemer, velge endringer, forhåndsvise dem og bekrefte alternativ tekst og titler før du eksporterer. EverySlide husker valget ditt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatisch voert de wijzigingen uit die bij Instellingen › Automatisch zijn gekozen en brengt je meteen naar bewaren. Voorgestelde alt-tekst en titels worden in de kopie geschreven, tenzij je daar kiest ze als opmerkingen te laten staan, dus controleer ze voordat je bewaart. Met Elke wijziging controleren kun je problemen bekijken, wijzigingen kiezen, ze vooraf bekijken en alt-tekst en titels bevestigen voordat je exporteert. EverySlide onthoudt je keuze."
+            "value" : "Automatisch maakt een kopie voor elk profiel dat je aanvinkt. Voorgestelde alt-tekst en diatitels worden als opmerkingen op de dia’s gezet, zodat je ze kunt controleren. Kies ‘Voorvertoning’ naast een kopie om de dia’s te vergelijken, te controleren wat er nog over is en een nieuwe kopie te exporteren. Met Elke wijziging controleren kun je problemen bekijken, wijzigingen kiezen, ze vooraf bekijken en alt-tekst en titels bevestigen voordat je exporteert. EverySlide onthoudt je keuze."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tryb automatyczny wprowadza zmiany wybrane w Ustawienia › Automatyczny i od razu przechodzi do zapisywania. Sugerowany tekst alternatywny i tytuły są zapisywane w kopii, chyba że wybierzesz tam zostawienie ich jako komentarzy, więc sprawdź je przed zapisaniem. Sprawdzaj każdą zmianę pozwala przejrzeć problemy, wybrać zmiany, zobaczyć ich podgląd i zatwierdzić tekst alternatywny i tytuły przed eksportem. EverySlide zapamiętuje Twój wybór."
+            "value" : "Tryb Automatyczny tworzy kopię dla każdego zaznaczonego profilu. Sugerowany tekst alternatywny i tytuły slajdów zostają jako komentarze na slajdach do sprawdzenia. Wybierz „Podgląd” obok kopii, aby porównać slajdy, sprawdzić, co zostało, i wyeksportować nową kopię. Sprawdzaj każdą zmianę pozwala przejrzeć problemy, wybrać zmiany, zobaczyć ich podgląd i zatwierdzić tekst alternatywny i tytuły przed eksportem. EverySlide zapamiętuje Twój wybór."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Automático faz as alterações escolhidas em Ajustes › Automático e leva você direto para salvar. O texto alternativo e os títulos sugeridos são gravados na cópia, a menos que você escolha ali deixá-los como comentários, então confira-os antes de salvar. Revisar cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O EverySlide lembra sua escolha."
+            "value" : "O modo Automático cria uma cópia para cada perfil que você marca. O texto alternativo e os títulos de slide sugeridos ficam como comentários nos slides para você verificar. Escolha “Visualizar” ao lado de uma cópia para comparar os slides, verificar o que falta e exportar uma nova cópia. Revisar cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O EverySlide lembra sua escolha."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Automático faz as alterações escolhidas em Definições › Automático e leva-o diretamente a guardar. O texto alternativo e os títulos sugeridos são escritos na cópia, a menos que aí escolha deixá-los como comentários, por isso verifique-os antes de guardar. Rever cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O EverySlide lembra a sua escolha."
+            "value" : "O modo Automático cria uma cópia para cada perfil que assinalar. O texto alternativo e os títulos de diapositivo sugeridos ficam como comentários nos diapositivos para os verificar. Escolha “Pré-visualizar” ao lado de uma cópia para comparar os diapositivos, verificar o que falta e exportar uma nova cópia. Rever cada alteração permite verificar problemas, escolher alterações, pré-visualizá-las e confirmar o texto alternativo e os títulos antes de exportar. O EverySlide lembra a sua escolha."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modul Automat face modificările alese în Configurări › Automat și vă duce direct la salvare. Textul alternativ și titlurile sugerate sunt scrise în copie, dacă nu alegeți acolo să le lăsați ca comentarii, așa că verificați-le înainte de salvare. Verifică fiecare modificare vă permite să analizați problemele, să alegeți modificările, să le previzualizați și să confirmați textul alternativ și titlurile înainte de export. EverySlide vă reține alegerea."
+            "value" : "Modul Automat creează o copie pentru fiecare profil pe care îl bifați. Textul alternativ și titlurile de diapozitiv sugerate sunt lăsate ca comentarii pe diapozitive ca să le verifici. Alegeți „Previzualizare” lângă o copie pentru a compara diapozitivele, a verifica ce a rămas și a exporta o copie nouă. Verifică fiecare modificare vă permite să analizați problemele, să alegeți modificările, să le previzualizați și să confirmați textul alternativ și titlurile înainte de export. EverySlide vă reține alegerea."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматический режим вносит изменения, выбранные в разделе «Настройки › Автоматический», и сразу переходит к сохранению. Предложенный альтернативный текст и заголовки записываются в копию, если вы не выбрали там оставлять их комментариями, поэтому проверьте их перед сохранением. Режим «Проверять каждое изменение» позволяет просмотреть проблемы, выбрать изменения, посмотреть их и подтвердить альтернативный текст и заголовки перед экспортом. EverySlide запоминает ваш выбор."
+            "value" : "Автоматический режим создаёт копию для каждого отмеченного вами профиля. Предложенный альтернативный текст и заголовки слайдов остаются комментариями на слайдах, чтобы вы их проверили. Нажмите «Просмотр» рядом с копией, чтобы сравнить слайды, проверить оставшееся и экспортировать новую копию. Режим «Проверять каждое изменение» позволяет просмотреть проблемы, выбрать изменения, посмотреть их и подтвердить альтернативный текст и заголовки перед экспортом. EverySlide запоминает ваш выбор."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatický režim urobí zmeny vybrané v Nastavenia › Automatický a prenesie vás priamo k uloženiu. Navrhované alternatívne texty a nadpisy sa zapíšu do kópie, ak tam nezvolíte, že ich chcete nechať ako komentáre, preto ich pred uložením skontrolujte. Kontrolovať každú zmenu vám umožní prejsť problémy, vybrať zmeny, zobraziť ich ukážku a potvrdiť alternatívne texty a nadpisy pred exportom. EverySlide si vašu voľbu pamätá."
+            "value" : "Automatický režim vytvorí kópiu pre každý profil, ktorý začiarknete. Navrhnutý alternatívny text a nadpisy snímok zostanú ako komentáre na snímkach, aby ste ich skontrolovali. Výberom „Náhľad“ vedľa kópie porovnáte snímky, skontrolujete, čo zostáva, a exportujete novú kópiu. Kontrolovať každú zmenu vám umožní prejsť problémy, vybrať zmeny, zobraziť ich ukážku a potvrdiť alternatívne texty a nadpisy pred exportom. EverySlide si vašu voľbu pamätá."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Samodejni način naredi spremembe, izbrane v Nastavitve › Samodejno, in vas takoj pripelje do shranjevanja. Predlagano nadomestno besedilo in naslovi se zapišejo v kopijo, razen če tam izberete, da ostanejo kot komentarji, zato jih pred shranjevanjem preverite. Preveri vsako spremembo vam omogoča, da pregledate težave, izberete spremembe, si jih ogledate in potrdite nadomestno besedilo in naslove pred izvozom. EverySlide si zapomni vašo izbiro."
+            "value" : "Način Samodejno ustvari kopijo za vsak profil, ki ga označite. Predlagano nadomestno besedilo in naslovi diapozitivov ostanejo kot komentarji na diapozitivih, da jih preverite. Izberite »Predogled« ob kopiji, da primerjate prosojnice, preverite, kaj je ostalo, in izvozite novo kopijo. Preveri vsako spremembo vam omogoča, da pregledate težave, izberete spremembe, si jih ogledate in potrdite nadomestno besedilo in naslove pred izvozom. EverySlide si zapomni vašo izbiro."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatiskt gör de ändringar som valts under Inställningar › Automatiskt och tar dig direkt till att spara. Föreslagen alternativtext och föreslagna rubriker skrivs in i kopian om du inte där väljer att lämna dem som kommentarer, så kontrollera dem innan du sparar. Granska varje ändring låter dig kontrollera problem, välja ändringar, förhandsgranska dem och bekräfta alternativtext och rubriker innan du exporterar. EverySlide kommer ihåg ditt val."
+            "value" : "Automatiskt skapar en kopia för varje profil du markerar. Föreslagen alternativtext och bildrubriker lämnas som kommentarer på bilderna så att du kan kontrollera dem. Välj ”Förhandsvisa” bredvid en kopia för att jämföra bilderna, granska det som återstår och exportera en ny kopia. Granska varje ändring låter dig kontrollera problem, välja ändringar, förhandsgranska dem och bekräfta alternativtext och rubriker innan du exporterar. EverySlide kommer ihåg ditt val."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "อัตโนมัติจะทำการเปลี่ยนแปลงที่เลือกไว้ในการตั้งค่า › อัตโนมัติ และพาคุณไปบันทึกทันที ข้อความแทนภาพและชื่อเรื่องที่แนะนำจะถูกเขียนลงในสำเนา เว้นแต่คุณเลือกที่นั่นให้ปล่อยไว้เป็นความคิดเห็น จึงควรตรวจก่อนบันทึก ตรวจทุกการเปลี่ยนแปลงช่วยให้คุณตรวจปัญหา เลือกการเปลี่ยนแปลง ดูตัวอย่าง และยืนยันข้อความแทนภาพและชื่อเรื่องก่อนส่งออก EverySlide จะจำตัวเลือกของคุณ"
+            "value" : "อัตโนมัติจะสร้างสำเนาสำหรับแต่ละโปรไฟล์ที่คุณเลือก ข้อความแสดงแทนและชื่อสไลด์ที่แนะนำจะถูกเก็บไว้เป็นความคิดเห็นบนสไลด์ให้คุณตรวจสอบ เลือก “แสดงตัวอย่าง” ข้างสำเนาเพื่อเปรียบเทียบสไลด์ ตรวจสิ่งที่เหลือ และส่งออกสำเนาใหม่ ตรวจทุกการเปลี่ยนแปลงช่วยให้คุณตรวจปัญหา เลือกการเปลี่ยนแปลง ดูตัวอย่าง และยืนยันข้อความแทนภาพและชื่อเรื่องก่อนส่งออก EverySlide จะจำตัวเลือกของคุณ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otomatik, Ayarlar › Otomatik’te seçilen değişiklikleri yapar ve sizi doğrudan kaydetmeye götürür. Önerilen alternatif metin ve başlıklar, orada yorum olarak bırakmayı seçmedikçe kopyaya yazılır, bu yüzden kaydetmeden önce bunları denetleyin. Her Değişikliği Gözden Geçir, dışa aktarmadan önce sorunları incelemenizi, değişiklikleri seçmenizi, önizlemenizi ve alternatif metin ile başlıkları onaylamanızı sağlar. EverySlide seçiminizi hatırlar."
+            "value" : "Otomatik, işaretlediğiniz her profil için bir kopya oluşturur. Önerilen alternatif metinler ve slayt başlıkları, kontrol etmeniz için slaytlarına yorum olarak bırakılır. Slaytları karşılaştırmak, kalanları denetlemek ve yeni bir kopya dışa aktarmak için bir kopyanın yanındaki “Önizleme” seçeneğini belirleyin. Her Değişikliği Gözden Geçir, dışa aktarmadan önce sorunları incelemenizi, değişiklikleri seçmenizi, önizlemenizi ve alternatif metin ile başlıkları onaylamanızı sağlar. EverySlide seçiminizi hatırlar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Автоматичний режим вносить зміни, вибрані в розділі «Параметри › Автоматичний», і одразу переходить до збереження. Запропонований альтернативний текст і заголовки записуються в копію, якщо ви не вибрали там залишати їх коментарями, тож перевірте їх перед збереженням. Режим «Перевіряти кожну зміну» дає змогу переглянути проблеми, вибрати зміни, переглянути їх і підтвердити альтернативний текст і заголовки перед експортом. EverySlide запам’ятовує ваш вибір."
+            "value" : "Автоматичний режим створює копію для кожного позначеного вами профілю. Запропонований альтернативний текст і заголовки слайдів залишаються коментарями на слайдах, щоб ви їх перевірили. Натисніть «Перегляд» поруч із копією, щоб порівняти слайди, перевірити те, що залишилося, і експортувати нову копію. Режим «Перевіряти кожну зміну» дає змогу переглянути проблеми, вибрати зміни, переглянути їх і підтвердити альтернативний текст і заголовки перед експортом. EverySlide запам’ятовує ваш вибір."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tự động thực hiện các thay đổi đã chọn trong Cài đặt › Tự động và đưa bạn thẳng đến bước lưu. Văn bản thay thế và tiêu đề được đề xuất sẽ được ghi vào bản sao, trừ khi bạn chọn ở đó để lại chúng dưới dạng nhận xét, vì vậy hãy kiểm tra trước khi lưu. Xem lại từng thay đổi cho phép bạn kiểm tra vấn đề, chọn thay đổi, xem trước và xác nhận văn bản thay thế cùng tiêu đề trước khi xuất. EverySlide ghi nhớ lựa chọn của bạn."
+            "value" : "Chế độ Tự động tạo một bản sao cho mỗi hồ sơ bạn đánh dấu. Văn bản thay thế và tiêu đề trang chiếu được đề xuất sẽ được để lại dưới dạng nhận xét trên trang chiếu để bạn kiểm tra. Chọn “Xem trước” bên cạnh một bản sao để so sánh các trang chiếu, kiểm tra những gì còn lại và xuất một bản sao mới. Xem lại từng thay đổi cho phép bạn kiểm tra vấn đề, chọn thay đổi, xem trước và xác nhận văn bản thay thế cùng tiêu đề trước khi xuất. EverySlide ghi nhớ lựa chọn của bạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“自动”会进行在“设置 › 自动”中选择的修改，并直接带你进入保存。建议的替代文本和标题会写入副本，除非你在那里选择将其留作批注，因此请在保存前检查。“逐项检查修改”让你在导出前检查问题、选择修改、预览，并确认替代文本和标题。EverySlide 会记住你的选择。"
+            "value" : "“自动”模式会为你勾选的每个配置制作一个副本。建议的替代文本和幻灯片标题会作为批注留在相应幻灯片上，供你检查。选择副本旁边的“预览”，即可比较幻灯片、检查剩余事项并导出新副本。“逐项检查修改”让你在导出前检查问题、选择修改、预览，并确认替代文本和标题。EverySlide 会记住你的选择。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "「自動」會進行在「設定 › 自動」中選擇的修改，並直接帶你進入儲存。建議的替代文字和標題會寫入副本，除非你在那裡選擇將其留作註解，因此請在儲存前檢查。「逐項檢查修改」讓你在輸出前檢查問題、選擇修改、預覽，並確認替代文字和標題。EverySlide 會記住你的選擇。"
+            "value" : "「自動」模式會為你勾選的每個設定檔製作一份副本。建議的替代文字和投影片標題會以註解形式留在相應投影片上，供你檢查。選擇副本旁邊的「預覽」，即可比較幻燈片、檢查剩餘事項並輸出新副本。「逐項檢查修改」讓你在輸出前檢查問題、選擇修改、預覽，並確認替代文字和標題。EverySlide 會記住你的選擇。"
           }
         }
       }
@@ -129782,216 +129782,216 @@
         }
       }
     },
-    "Make several copies" : {
+    "Make accessible copies" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إنشاء عدة نسخ"
+            "value" : "إنشاء نسخ يسهل الوصول إليها"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fer diverses còpies"
+            "value" : "Fer còpies accessibles"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vytvořit více kopií"
+            "value" : "Vytvořit přístupné kopie"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gwneud sawl copi"
+            "value" : "Gwneud copïau hygyrch"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lav flere kopier"
+            "value" : "Lav tilgængelige kopier"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mehrere Kopien erstellen"
+            "value" : "Barrierefreie Kopien erstellen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Δημιουργία πολλών αντιγράφων"
+            "value" : "Δημιουργία προσβάσιμων αντιγράφων"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crear varias copias"
+            "value" : "Crear copias accesibles"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tee useita kopioita"
+            "value" : "Tee saavutettavia kopioita"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créer plusieurs copies"
+            "value" : "Créer des copies accessibles"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "יצירת כמה עותקים"
+            "value" : "יצירת עותקים נגישים"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कई कॉपी बनाएँ"
+            "value" : "सुलभ कॉपी बनाएँ"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Izradi više kopija"
+            "value" : "Izradi pristupačne kopije"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Több másolat készítése"
+            "value" : "Akadálymentes másolatok készítése"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buat beberapa salinan"
+            "value" : "Buat salinan yang aksesibel"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea più copie"
+            "value" : "Crea copie accessibili"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "複数のコピーを作成"
+            "value" : "アクセシブルなコピーを作成"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "여러 사본 만들기"
+            "value" : "접근성 높은 사본 만들기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buat beberapa salinan"
+            "value" : "Buat salinan boleh akses"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lag flere kopier"
+            "value" : "Lag tilgjengelige kopier"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meerdere kopieën maken"
+            "value" : "Toegankelijke kopieën maken"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Utwórz kilka kopii"
+            "value" : "Utwórz dostępne kopie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Criar várias cópias"
+            "value" : "Criar cópias acessíveis"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Criar várias cópias"
+            "value" : "Criar cópias acessíveis"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Creează mai multe copii"
+            "value" : "Creează copii accesibile"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Создать несколько копий"
+            "value" : "Создать доступные копии"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vytvoriť viac kópií"
+            "value" : "Vytvoriť prístupné kópie"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ustvari več kopij"
+            "value" : "Ustvari dostopne kopije"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skapa flera kopior"
+            "value" : "Skapa tillgängliga kopior"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "สร้างหลายสำเนา"
+            "value" : "สร้างสำเนาที่เข้าถึงได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Birden çok kopya oluştur"
+            "value" : "Erişilebilir kopyalar oluştur"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Створити кілька копій"
+            "value" : "Створити доступні копії"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tạo nhiều bản sao"
+            "value" : "Tạo bản sao dễ tiếp cận"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "制作多个副本"
+            "value" : "制作无障碍副本"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "製作多個副本"
+            "value" : "製作無障礙副本"
           }
         }
       }
@@ -131710,6 +131710,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "選擇檔案或檔案夾⋯"
+          }
+        }
+      }
+    },
+    "Choose Preview beside a copy to compare the slides, check what is left and export a new copy." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختر «معاينة» بجانب نسخة لمقارنة الشرائح وفحص ما تبقى وتصدير نسخة جديدة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tria «Previsualització» al costat d’una còpia per comparar les diapositives, revisar el que queda i exportar una còpia nova."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Volbou „Náhled“ vedle kopie porovnáte snímky, zkontrolujete, co zbývá, a exportujete novou kopii."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dewiswch “Rhagolwg” wrth ymyl copi i gymharu’r sleidiau, gwirio beth sydd ar ôl ac allforio copi newydd."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vælg “Eksempel” ud for en kopi for at sammenligne slidesene, kontrollere det, der mangler, og eksportere en ny kopi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wählen Sie „Vorschau“ neben einer Kopie, um die Folien zu vergleichen, Verbleibendes zu prüfen und eine neue Kopie zu exportieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Επιλέξτε «Προεπισκόπηση» δίπλα σε ένα αντίγραφο για να συγκρίνετε τις διαφάνειες, να ελέγξετε ό,τι απομένει και να εξαγάγετε νέο αντίγραφο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige «Previsualizar» junto a una copia para comparar las diapositivas, revisar lo que queda y exportar una copia nueva."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valitse kopion vierestä ”Esikatselu”, kun haluat vertailla dioja, tarkistaa jäljellä olevat kohdat ja viedä uuden kopion."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez « Aperçu » à côté d’une copie pour comparer les diapositives, vérifier ce qui reste et exporter une nouvelle copie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "יש לבחור ״תצוגה מקדימה״ ליד עותק כדי להשוות את השקופיות, לבדוק מה נשאר ולייצא עותק חדש."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड की तुलना करने, बची हुई चीज़ें जाँचने और नई कॉपी एक्सपोर्ट करने के लिए किसी कॉपी के पास “प्रीव्यू” चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odaberite „Pregled” pokraj kopije da biste usporedili slajdove, provjerili što je preostalo i izvezli novu kopiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A másolat melletti „Előnézet” gombbal összehasonlíthatja a diákat, ellenőrizheti, mi van még hátra, és új másolatot exportálhat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih “Pratinjau” di samping salinan untuk membandingkan slide, memeriksa yang tersisa, dan mengekspor salinan baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli “Anteprima” accanto a una copia per confrontare le diapositive, controllare ciò che resta ed esportare una nuova copia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コピーの横にある「プレビュー」を選択すると、スライドを比較し、残りの項目を確認して、新しいコピーを書き出せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "사본 옆의 ‘미리 보기’를 선택하면 슬라이드를 비교하고, 남은 항목을 확인하고, 새 사본을 내보낼 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih “Pratonton” di sebelah salinan untuk membandingkan slaid, menyemak apa yang tinggal dan mengeksport salinan baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Velg «Forhåndsvis» ved siden av en kopi for å sammenligne lysbildene, kontrollere det som gjenstår og eksportere en ny kopi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kies ‘Voorvertoning’ naast een kopie om de dia’s te vergelijken, te controleren wat er nog over is en een nieuwe kopie te exporteren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz „Podgląd” obok kopii, aby porównać slajdy, sprawdzić, co zostało, i wyeksportować nową kopię."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha “Visualizar” ao lado de uma cópia para comparar os slides, verificar o que falta e exportar uma nova cópia."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha “Pré-visualizar” ao lado de uma cópia para comparar os diapositivos, verificar o que falta e exportar uma nova cópia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alegeți „Previzualizare” lângă o copie pentru a compara diapozitivele, a verifica ce a rămas și a exporta o copie nouă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нажмите «Просмотр» рядом с копией, чтобы сравнить слайды, проверить оставшееся и экспортировать новую копию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Výberom „Náhľad“ vedľa kópie porovnáte snímky, skontrolujete, čo zostáva, a exportujete novú kópiu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izberite »Predogled« ob kopiji, da primerjate prosojnice, preverite, kaj je ostalo, in izvozite novo kopijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Välj ”Förhandsvisa” bredvid en kopia för att jämföra bilderna, granska det som återstår och exportera en ny kopia."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เลือก “แสดงตัวอย่าง” ข้างสำเนาเพื่อเปรียบเทียบสไลด์ ตรวจสิ่งที่เหลือ และส่งออกสำเนาใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytları karşılaştırmak, kalanları denetlemek ve yeni bir kopya dışa aktarmak için bir kopyanın yanındaki “Önizleme” seçeneğini belirleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Натисніть «Перегляд» поруч із копією, щоб порівняти слайди, перевірити те, що залишилося, і експортувати нову копію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chọn “Xem trước” bên cạnh một bản sao để so sánh các trang chiếu, kiểm tra những gì còn lại và xuất một bản sao mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择副本旁边的“预览”，即可比较幻灯片、检查剩余事项并导出新副本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選擇副本旁邊的「預覽」，即可比較幻燈片、檢查剩餘事項並輸出新副本。"
           }
         }
       }
@@ -135566,216 +135780,216 @@
         }
       }
     },
-    "To copy many presentations at once, drop a folder or several files on the window, or press ⌘O to choose them. For more than one profile, choose “Several Profiles…” under “Who is this for?” in Automatic. Nothing is copied until you choose “Make Copies”. The copies go in a new folder named EverySlide copies, with a folder for each profile. PDFs, files with macros and earlier copies are left out, and no accessibility reports are saved." : {
+    "In Automatic, drop one presentation, several files or a whole folder on the window, or press ⌘O to choose them. Then tick who the copies are for. Nothing is copied until you choose “Make Copies”. The copies go in a new folder named EverySlide copies, with a folder for each profile. PDFs, files with macros and earlier copies are left out, and no accessibility reports are saved." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لنسخ عروض تقديمية كثيرة دفعة واحدة، أفلت مجلدًا أو عدة ملفات في النافذة، أو اضغط على ⌘O لاختيارها. لأكثر من ملف تعريف واحد، اختر «ملفات تعريف متعددة…» ضمن «لمن هذا؟» في وضع «تلقائي». لا يُنسخ أي شيء حتى تختار «إنشاء النسخ». توضع النسخ في مجلد جديد اسمه EverySlide copies، وفيه مجلد لكل ملف تعريف. تُستبعد ملفات PDF والملفات التي تحتوي على وحدات ماكرو والنسخ السابقة، ولا تُحفظ تقارير إمكانية الوصول."
+            "value" : "في وضع «تلقائي»، أفلت عرضًا تقديميًا واحدًا أو عدة ملفات أو مجلدًا كاملًا في النافذة، أو اضغط على ⌘O لاختيارها. ثم حدد لمن هذه النسخ. لا يُنسخ أي شيء حتى تختار «إنشاء النسخ». توضع النسخ في مجلد جديد اسمه EverySlide copies، وفيه مجلد لكل ملف تعريف. تُستبعد ملفات PDF والملفات التي تحتوي على وحدات ماكرو والنسخ السابقة، ولا تُحفظ تقارير إمكانية الوصول."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per copiar moltes presentacions alhora, deixa anar una carpeta o diversos fitxers a la finestra, o prem ⌘O per triar-los. Per a més d’un perfil, tria «Diversos perfils…» a «Per a qui és?» en el mode «Automàtic». No es copia res fins que tries «Fes les còpies». Les còpies van a una carpeta nova anomenada EverySlide copies, amb una carpeta per a cada perfil. Els PDF, els fitxers amb macros i les còpies anteriors s’exclouen, i no es desen informes d’accessibilitat."
+            "value" : "En el mode «Automàtic», deixa anar una presentació, diversos fitxers o una carpeta sencera a la finestra, o prem ⌘O per triar-los. Després marca per a qui són les còpies. No es copia res fins que tries «Fes les còpies». Les còpies van a una carpeta nova anomenada EverySlide copies, amb una carpeta per a cada perfil. Els PDF, els fitxers amb macros i les còpies anteriors s’exclouen, i no es desen informes d’accessibilitat."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chcete-li zkopírovat mnoho prezentací najednou, přetáhněte do okna složku nebo více souborů, nebo je vyberte pomocí ⌘O. Pro více než jeden profil zvolte „Více profilů…“ v části „Pro koho to je?“ v režimu „Automatický“. Nic se nezkopíruje, dokud nezvolíte „Vytvořit kopie“. Kopie se uloží do nové složky s názvem EverySlide copies, kde má každý profil vlastní složku. Soubory PDF, soubory s makry a dřívější kopie se vynechají a zprávy o přístupnosti se neukládají."
+            "value" : "V režimu „Automatický“ přetáhněte do okna jednu prezentaci, více souborů nebo celou složku, nebo je vyberte pomocí ⌘O. Potom zaškrtněte, pro koho kopie jsou. Nic se nezkopíruje, dokud nezvolíte „Vytvořit kopie“. Kopie se uloží do nové složky s názvem EverySlide copies, kde má každý profil vlastní složku. Soubory PDF, soubory s makry a dřívější kopie se vynechají a zprávy o přístupnosti se neukládají."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I gopïo llawer o gyflwyniadau ar unwaith, gollyngwch ffolder neu sawl ffeil ar y ffenestr, neu pwyswch ⌘O i’w dewis. Ar gyfer mwy nag un proffil, dewiswch “Sawl Proffil…” o dan “Ar gyfer pwy mae hwn?” yn “Awtomatig”. Ni chaiff dim ei gopïo nes i chi ddewis “Gwneud Copïau”. Mae’r copïau’n mynd i ffolder newydd o’r enw EverySlide copies, gyda ffolder ar gyfer pob proffil. Mae PDFs, ffeiliau â macros a chopïau cynharach yn cael eu gadael allan, ac nid oes adroddiadau hygyrchedd yn cael eu cadw."
+            "value" : "Yn “Awtomatig”, gollyngwch un cyflwyniad, sawl ffeil neu ffolder gyfan ar y ffenestr, neu pwyswch ⌘O i’w dewis. Yna ticiwch ar gyfer pwy mae’r copïau. Ni chaiff dim ei gopïo nes i chi ddewis “Gwneud Copïau”. Mae’r copïau’n mynd i ffolder newydd o’r enw EverySlide copies, gyda ffolder ar gyfer pob proffil. Mae PDFs, ffeiliau â macros a chopïau cynharach yn cael eu gadael allan, ac nid oes adroddiadau hygyrchedd yn cael eu cadw."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hvis du vil kopiere mange præsentationer på én gang, skal du slippe en mappe eller flere filer i vinduet eller trykke på ⌘O for at vælge dem. Vælg “Flere profiler…” under “Hvem er den til?” i “Automatisk” for at bruge mere end én profil. Intet kopieres, før du vælger “Lav kopier”. Kopierne lægges i en ny mappe med navnet EverySlide copies med en mappe til hver profil. PDF-filer, filer med makroer og tidligere kopier udelades, og der gemmes ingen tilgængelighedsrapporter."
+            "value" : "I “Automatisk” kan du slippe én præsentation, flere filer eller en hel mappe i vinduet eller trykke på ⌘O for at vælge dem. Markér derefter, hvem kopierne er til. Intet kopieres, før du vælger “Lav kopier”. Kopierne lægges i en ny mappe med navnet EverySlide copies med en mappe til hver profil. PDF-filer, filer med makroer og tidligere kopier udelades, og der gemmes ingen tilgængelighedsrapporter."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um viele Präsentationen auf einmal zu kopieren, legen Sie einen Ordner oder mehrere Dateien im Fenster ab oder drücken Sie ⌘O, um sie auszuwählen. Für mehr als ein Profil wählen Sie „Mehrere Profile …“ unter „Für wen ist das?“ in „Automatisch“. Es wird nichts kopiert, bis Sie „Kopien erstellen“ wählen. Die Kopien kommen in einen neuen Ordner namens EverySlide copies mit einem Ordner für jedes Profil. PDFs, Dateien mit Makros und frühere Kopien werden ausgelassen, und es werden keine Berichte zur Barrierefreiheit gesichert."
+            "value" : "Legen Sie in „Automatisch“ eine Präsentation, mehrere Dateien oder einen ganzen Ordner im Fenster ab oder drücken Sie ⌘O, um sie auszuwählen. Kreuzen Sie dann an, für wen die Kopien sind. Es wird nichts kopiert, bis Sie „Kopien erstellen“ wählen. Die Kopien kommen in einen neuen Ordner namens EverySlide copies mit einem Ordner für jedes Profil. PDFs, Dateien mit Makros und frühere Kopien werden ausgelassen, und es werden keine Berichte zur Barrierefreiheit gesichert."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Για να αντιγράψετε πολλές παρουσιάσεις μαζί, αποθέστε έναν φάκελο ή πολλά αρχεία στο παράθυρο ή πατήστε ⌘O για να τα επιλέξετε. Για περισσότερα από ένα προφίλ, επιλέξτε «Πολλά προφίλ…» στο «Για ποιον είναι;» στη λειτουργία «Αυτόματη». Τίποτα δεν αντιγράφεται μέχρι να επιλέξετε «Δημιουργία αντιγράφων». Τα αντίγραφα μπαίνουν σε νέο φάκελο με όνομα EverySlide copies, με έναν φάκελο για κάθε προφίλ. Τα PDF, τα αρχεία με μακροεντολές και τα προηγούμενα αντίγραφα παραλείπονται και δεν αποθηκεύονται αναφορές προσβασιμότητας."
+            "value" : "Στη λειτουργία «Αυτόματη», αποθέστε μία παρουσίαση, πολλά αρχεία ή έναν ολόκληρο φάκελο στο παράθυρο ή πατήστε ⌘O για να τα επιλέξετε. Έπειτα επιλέξτε για ποιον είναι τα αντίγραφα. Τίποτα δεν αντιγράφεται μέχρι να επιλέξετε «Δημιουργία αντιγράφων». Τα αντίγραφα μπαίνουν σε νέο φάκελο με όνομα EverySlide copies, με έναν φάκελο για κάθε προφίλ. Τα PDF, τα αρχεία με μακροεντολές και τα προηγούμενα αντίγραφα παραλείπονται και δεν αποθηκεύονται αναφορές προσβασιμότητας."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para copiar muchas presentaciones a la vez, suelta una carpeta o varios archivos en la ventana, o pulsa ⌘O para elegirlos. Para más de un perfil, elige «Varios perfiles…» en «¿Para quién es?», en el modo «Automático». No se copia nada hasta que eliges «Crear copias». Las copias van a una carpeta nueva llamada EverySlide copies, con una carpeta para cada perfil. Los PDF, los archivos con macros y las copias anteriores se excluyen, y no se guardan informes de accesibilidad."
+            "value" : "En el modo «Automático», suelta una presentación, varios archivos o una carpeta entera en la ventana, o pulsa ⌘O para elegirlos. Después marca para quién son las copias. No se copia nada hasta que eliges «Crear copias». Las copias van a una carpeta nueva llamada EverySlide copies, con una carpeta para cada perfil. Los PDF, los archivos con macros y las copias anteriores se excluyen, y no se guardan informes de accesibilidad."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jos haluat kopioida monta esitystä kerralla, pudota kansio tai useita tiedostoja ikkunaan tai valitse ne painamalla ⌘O. Jos profiileja on useampi kuin yksi, valitse ”Useita profiileja…” kohdassa ”Kenelle tämä on?” tilassa ”Automaattinen”. Mitään ei kopioida, ennen kuin valitset ”Tee kopiot”. Kopiot tulevat uuteen kansioon nimeltä EverySlide copies, jossa on kansio jokaiselle profiilille. PDF:t, makroja sisältävät tiedostot ja aiemmat kopiot jätetään pois, eikä saavutettavuusraportteja tallenneta."
+            "value" : "Pudota tilassa ”Automaattinen” yksi esitys, useita tiedostoja tai kokonainen kansio ikkunaan tai valitse ne painamalla ⌘O. Valitse sitten, kenelle kopiot ovat. Mitään ei kopioida, ennen kuin valitset ”Tee kopiot”. Kopiot tulevat uuteen kansioon nimeltä EverySlide copies, jossa on kansio jokaiselle profiilille. PDF:t, makroja sisältävät tiedostot ja aiemmat kopiot jätetään pois, eikä saavutettavuusraportteja tallenneta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour copier de nombreuses présentations à la fois, déposez un dossier ou plusieurs fichiers sur la fenêtre, ou appuyez sur ⌘O pour les choisir. Pour plusieurs profils, choisissez « Plusieurs profils… » sous « À qui est-ce destiné ? » en mode « Automatique ». Rien n’est copié tant que vous n’avez pas choisi « Créer les copies ». Les copies vont dans un nouveau dossier nommé EverySlide copies, avec un dossier pour chaque profil. Les PDF, les fichiers avec macros et les copies précédentes sont exclus, et aucun rapport d’accessibilité n’est enregistré."
+            "value" : "En mode « Automatique », déposez une présentation, plusieurs fichiers ou un dossier entier sur la fenêtre, ou appuyez sur ⌘O pour les choisir. Cochez ensuite à qui les copies sont destinées. Rien n’est copié tant que vous n’avez pas choisi « Créer les copies ». Les copies vont dans un nouveau dossier nommé EverySlide copies, avec un dossier pour chaque profil. Les PDF, les fichiers avec macros et les copies précédentes sont exclus, et aucun rapport d’accessibilité n’est enregistré."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "כדי להעתיק מצגות רבות בבת אחת, יש לשחרר תיקייה או כמה קבצים בחלון, או להקיש ⌘O כדי לבחור אותם. ליותר מפרופיל אחד, יש לבחור ״כמה פרופילים…״ תחת ״למי זה מיועד?״ במצב ״אוטומטי״. דבר אינו מועתק עד לבחירה ב״יצירת עותקים״. העותקים נשמרים בתיקייה חדשה בשם EverySlide copies, עם תיקייה לכל פרופיל. קובצי PDF, קבצים עם פקודות מאקרו ועותקים קודמים אינם נכללים, ולא נשמרים דוחות נגישות."
+            "value" : "במצב ״אוטומטי״, יש לשחרר מצגת אחת, כמה קבצים או תיקייה שלמה בחלון, או להקיש ⌘O כדי לבחור אותם. לאחר מכן יש לסמן למי מיועדים העותקים. דבר אינו מועתק עד לבחירה ב״יצירת עותקים״. העותקים נשמרים בתיקייה חדשה בשם EverySlide copies, עם תיקייה לכל פרופיל. קובצי PDF, קבצים עם פקודות מאקרו ועותקים קודמים אינם נכללים, ולא נשמרים דוחות נגישות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक साथ कई प्रेज़ेंटेशन कॉपी करने के लिए, विंडो पर कोई फ़ोल्डर या कई फ़ाइलें छोड़ें, या उन्हें चुनने के लिए ⌘O दबाएँ। एक से ज़्यादा प्रोफ़ाइल के लिए, “ऑटोमैटिक” में “यह किसके लिए है?” के नीचे “कई प्रोफ़ाइलें…” चुनें। जब तक आप “कॉपी बनाएँ” नहीं चुनते, कुछ भी कॉपी नहीं होता। कॉपी EverySlide copies नाम के नए फ़ोल्डर में जाती हैं, जिसमें हर प्रोफ़ाइल का अपना फ़ोल्डर होता है। PDF, मैक्रो वाली फ़ाइलें और पहले की कॉपी छोड़ दी जाती हैं, और सुलभता रिपोर्ट नहीं सहेजी जातीं।"
+            "value" : "“ऑटोमैटिक” में, विंडो पर एक प्रेज़ेंटेशन, कई फ़ाइलें या पूरा फ़ोल्डर छोड़ें, या उन्हें चुनने के लिए ⌘O दबाएँ। फिर चुनें कि कॉपी किसके लिए हैं। जब तक आप “कॉपी बनाएँ” नहीं चुनते, कुछ भी कॉपी नहीं होता। कॉपी EverySlide copies नाम के नए फ़ोल्डर में जाती हैं, जिसमें हर प्रोफ़ाइल का अपना फ़ोल्डर होता है। PDF, मैक्रो वाली फ़ाइलें और पहले की कॉपी छोड़ दी जाती हैं, और सुलभता रिपोर्ट नहीं सहेजी जातीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Da biste odjednom kopirali mnogo prezentacija, ispustite mapu ili više datoteka u prozor ili pritisnite ⌘O da ih odaberete. Za više od jednog profila odaberite „Više profila…” pod „Za koga je ovo?” u načinu „Automatski”. Ništa se ne kopira dok ne odaberete „Izradi kopije”. Kopije idu u novu mapu naziva EverySlide copies, s mapom za svaki profil. PDF-ovi, datoteke s makronaredbama i ranije kopije izostavljaju se, a izvješća o pristupačnosti se ne spremaju."
+            "value" : "U načinu „Automatski” ispustite jednu prezentaciju, više datoteka ili cijelu mapu u prozor ili pritisnite ⌘O da ih odaberete. Zatim označite za koga su kopije. Ništa se ne kopira dok ne odaberete „Izradi kopije”. Kopije idu u novu mapu naziva EverySlide copies, s mapom za svaki profil. PDF-ovi, datoteke s makronaredbama i ranije kopije izostavljaju se, a izvješća o pristupačnosti se ne spremaju."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ha egyszerre sok bemutatót szeretne másolni, húzzon egy mappát vagy több fájlt az ablakra, vagy a ⌘O megnyomásával válassza ki őket. Több profilhoz válassza a „Több profil…” lehetőséget a „Kinek szól?” résznél, „Automatikus” módban. Semmi sem másolódik, amíg nem választja a „Másolatok készítése” gombot. A másolatok egy új, EverySlide copies nevű mappába kerülnek, profilonként külön mappával. A PDF-ek, a makrót tartalmazó fájlok és a korábbi másolatok kimaradnak, és akadálymentességi jelentés nem készül."
+            "value" : "„Automatikus” módban húzzon egy bemutatót, több fájlt vagy egy teljes mappát az ablakra, vagy a ⌘O megnyomásával válassza ki őket. Ezután jelölje be, kinek szólnak a másolatok. Semmi sem másolódik, amíg nem választja a „Másolatok készítése” gombot. A másolatok egy új, EverySlide copies nevű mappába kerülnek, profilonként külön mappával. A PDF-ek, a makrót tartalmazó fájlok és a korábbi másolatok kimaradnak, és akadálymentességi jelentés nem készül."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk menyalin banyak presentasi sekaligus, letakkan folder atau beberapa file di jendela, atau tekan ⌘O untuk memilihnya. Untuk lebih dari satu profil, pilih “Beberapa Profil…” di bawah “Untuk siapa ini?” dalam “Otomatis”. Tidak ada yang disalin sampai Anda memilih “Buat Salinan”. Salinan disimpan di folder baru bernama EverySlide copies, dengan satu folder untuk setiap profil. PDF, file dengan makro, dan salinan sebelumnya tidak disertakan, dan laporan aksesibilitas tidak disimpan."
+            "value" : "Dalam “Otomatis”, letakkan satu presentasi, beberapa file, atau seluruh folder di jendela, atau tekan ⌘O untuk memilihnya. Lalu centang untuk siapa salinannya. Tidak ada yang disalin sampai Anda memilih “Buat Salinan”. Salinan disimpan di folder baru bernama EverySlide copies, dengan satu folder untuk setiap profil. PDF, file dengan makro, dan salinan sebelumnya tidak disertakan, dan laporan aksesibilitas tidak disimpan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per copiare molte presentazioni insieme, trascina una cartella o più file nella finestra, oppure premi ⌘O per sceglierli. Per più di un profilo, scegli “Più profili…” sotto “Per chi è?” in modalità “Automatica”. Non viene copiato nulla finché non scegli “Crea copie”. Le copie vanno in una nuova cartella chiamata EverySlide copies, con una cartella per ogni profilo. I PDF, i file con macro e le copie precedenti sono esclusi e non vengono salvati rapporti di accessibilità."
+            "value" : "In modalità “Automatica”, trascina una presentazione, più file o un’intera cartella nella finestra, oppure premi ⌘O per sceglierli. Poi seleziona per chi sono le copie. Non viene copiato nulla finché non scegli “Crea copie”. Le copie vanno in una nuova cartella chiamata EverySlide copies, con una cartella per ogni profilo. I PDF, i file con macro e le copie precedenti sono esclusi e non vengono salvati rapporti di accessibilità."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "多くのプレゼンテーションを一度にコピーするには、フォルダまたは複数のファイルをウインドウにドロップするか、⌘Oを押して選択します。複数のプロファイルを使うには、「自動」の「誰のためのものですか？」で「複数のプロファイル…」を選択します。「コピーを作成」を選択するまで、何もコピーされません。コピーは「EverySlide copies」という新しいフォルダに入り、プロファイルごとにフォルダが作られます。PDF、マクロを含むファイル、以前のコピーは除外され、アクセシビリティレポートは保存されません。"
+            "value" : "「自動」では、1つのプレゼンテーション、複数のファイル、またはフォルダ全体をウインドウにドロップするか、⌘Oを押して選択します。次に、誰のためのコピーかにチェックを入れます。「コピーを作成」を選択するまで、何もコピーされません。コピーは「EverySlide copies」という新しいフォルダに入り、プロファイルごとにフォルダが作られます。PDF、マクロを含むファイル、以前のコピーは除外され、アクセシビリティレポートは保存されません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "많은 프레젠테이션을 한 번에 복사하려면 폴더나 여러 파일을 윈도우에 놓거나 ⌘O를 눌러 선택하십시오. 둘 이상의 프로필을 사용하려면 ‘자동’의 ‘누구를 위한 것인가요?’에서 ‘여러 프로필…’을(를) 선택하십시오. ‘사본 만들기’을(를) 선택할 때까지 아무것도 복사되지 않습니다. 사본은 EverySlide copies라는 새 폴더에 저장되며 프로필마다 폴더가 있습니다. PDF, 매크로가 있는 파일, 이전 사본은 제외되며 손쉬운 사용 보고서는 저장되지 않습니다."
+            "value" : "‘자동’에서 프레젠테이션 하나, 여러 파일 또는 폴더 전체를 윈도우에 놓거나 ⌘O를 눌러 선택하십시오. 그런 다음 누구를 위한 사본인지 체크하십시오. ‘사본 만들기’을(를) 선택할 때까지 아무것도 복사되지 않습니다. 사본은 EverySlide copies라는 새 폴더에 저장되며 프로필마다 폴더가 있습니다. PDF, 매크로가 있는 파일, 이전 사본은 제외되며 손쉬운 사용 보고서는 저장되지 않습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk menyalin banyak persembahan sekali gus, lepaskan folder atau beberapa fail pada tetingkap, atau tekan ⌘O untuk memilihnya. Untuk lebih daripada satu profil, pilih “Beberapa Profil…” di bawah “Untuk siapa ini?” dalam “Automatik”. Tiada apa-apa disalin sehingga anda memilih “Buat Salinan”. Salinan dimasukkan ke dalam folder baharu bernama EverySlide copies, dengan satu folder untuk setiap profil. PDF, fail dengan makro dan salinan terdahulu ditinggalkan, dan laporan kebolehcapaian tidak disimpan."
+            "value" : "Dalam “Automatik”, lepaskan satu persembahan, beberapa fail atau seluruh folder pada tetingkap, atau tekan ⌘O untuk memilihnya. Kemudian tandakan untuk siapa salinan itu. Tiada apa-apa disalin sehingga anda memilih “Buat Salinan”. Salinan dimasukkan ke dalam folder baharu bernama EverySlide copies, dengan satu folder untuk setiap profil. PDF, fail dengan makro dan salinan terdahulu ditinggalkan, dan laporan kebolehcapaian tidak disimpan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hvis du vil kopiere mange presentasjoner samtidig, slipper du en mappe eller flere filer i vinduet eller trykker på ⌘O for å velge dem. For mer enn én profil velger du «Flere profiler…» under «Hvem er dette for?» i «Automatisk». Ingenting kopieres før du velger «Lag kopier». Kopiene legges i en ny mappe med navnet EverySlide copies, med en mappe for hver profil. PDF-er, filer med makroer og tidligere kopier utelates, og ingen tilgjengelighetsrapporter arkiveres."
+            "value" : "I «Automatisk» slipper du én presentasjon, flere filer eller en hel mappe i vinduet eller trykker på ⌘O for å velge dem. Kryss deretter av hvem kopiene er for. Ingenting kopieres før du velger «Lag kopier». Kopiene legges i en ny mappe med navnet EverySlide copies, med en mappe for hver profil. PDF-er, filer med makroer og tidligere kopier utelates, og ingen tilgjengelighetsrapporter arkiveres."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Om veel presentaties tegelijk te kopiëren, sleep je een map of meerdere bestanden naar het venster of druk je op ⌘O om ze te kiezen. Kies voor meer dan één profiel ‘Meerdere profielen…’ onder ‘Voor wie is dit?’ in ‘Automatisch’. Er wordt niets gekopieerd totdat je ‘Maak kopieën’ kiest. De kopieën komen in een nieuwe map met de naam EverySlide copies, met een map voor elk profiel. Pdf’s, bestanden met macro’s en eerdere kopieën worden weggelaten en er worden geen toegankelijkheidsrapporten bewaard."
+            "value" : "Sleep in ‘Automatisch’ één presentatie, meerdere bestanden of een hele map naar het venster of druk op ⌘O om ze te kiezen. Vink daarna aan voor wie de kopieën zijn. Er wordt niets gekopieerd totdat je ‘Maak kopieën’ kiest. De kopieën komen in een nieuwe map met de naam EverySlide copies, met een map voor elk profiel. Pdf’s, bestanden met macro’s en eerdere kopieën worden weggelaten en er worden geen toegankelijkheidsrapporten bewaard."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aby skopiować wiele prezentacji naraz, upuść folder lub kilka plików w oknie albo naciśnij ⌘O, aby je wybrać. Aby użyć więcej niż jednego profilu, wybierz „Kilka profili…” w menu „Dla kogo to jest?” w trybie „Automatyczny”. Nic nie zostanie skopiowane, dopóki nie wybierzesz „Utwórz kopie”. Kopie trafiają do nowego folderu o nazwie EverySlide copies, z osobnym folderem dla każdego profilu. Pliki PDF, pliki z makrami i wcześniejsze kopie są pomijane, a raporty dostępności nie są zachowywane."
+            "value" : "W trybie „Automatyczny” upuść jedną prezentację, kilka plików lub cały folder w oknie albo naciśnij ⌘O, aby je wybrać. Następnie zaznacz, dla kogo są kopie. Nic nie zostanie skopiowane, dopóki nie wybierzesz „Utwórz kopie”. Kopie trafiają do nowego folderu o nazwie EverySlide copies, z osobnym folderem dla każdego profilu. Pliki PDF, pliki z makrami i wcześniejsze kopie są pomijane, a raporty dostępności nie są zachowywane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para copiar muitas apresentações de uma vez, solte uma pasta ou vários arquivos na janela, ou pressione ⌘O para escolhê-los. Para mais de um perfil, escolha “Vários Perfis…” em “Para quem é?” no modo “Automático”. Nada é copiado até você escolher “Criar Cópias”. As cópias vão para uma nova pasta chamada EverySlide copies, com uma pasta para cada perfil. PDFs, arquivos com macros e cópias anteriores ficam de fora, e nenhum relatório de acessibilidade é salvo."
+            "value" : "No modo “Automático”, solte uma apresentação, vários arquivos ou uma pasta inteira na janela, ou pressione ⌘O para escolhê-los. Depois marque para quem são as cópias. Nada é copiado até você escolher “Criar Cópias”. As cópias vão para uma nova pasta chamada EverySlide copies, com uma pasta para cada perfil. PDFs, arquivos com macros e cópias anteriores ficam de fora, e nenhum relatório de acessibilidade é salvo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para copiar muitas apresentações de uma vez, largue uma pasta ou vários ficheiros na janela, ou prima ⌘O para os escolher. Para mais de um perfil, escolha “Vários perfis…” em “Para quem é?” no modo “Automático”. Nada é copiado até escolher “Criar cópias”. As cópias vão para uma nova pasta chamada EverySlide copies, com uma pasta para cada perfil. Os PDF, os ficheiros com macros e as cópias anteriores ficam de fora, e não são guardados relatórios de acessibilidade."
+            "value" : "No modo “Automático”, largue uma apresentação, vários ficheiros ou uma pasta inteira na janela, ou prima ⌘O para os escolher. Depois assinale para quem são as cópias. Nada é copiado até escolher “Criar cópias”. As cópias vão para uma nova pasta chamada EverySlide copies, com uma pasta para cada perfil. Os PDF, os ficheiros com macros e as cópias anteriores ficam de fora, e não são guardados relatórios de acessibilidade."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pentru a copia multe prezentări deodată, trageți un dosar sau mai multe fișiere în fereastră sau apăsați ⌘O pentru a le alege. Pentru mai mult de un profil, alegeți „Mai multe profiluri…” la „Pentru cine este?” în modul „Automat”. Nu se copiază nimic până nu alegeți „Creează copiile”. Copiile ajung într-un dosar nou numit EverySlide copies, cu câte un dosar pentru fiecare profil. Fișierele PDF, fișierele cu macrocomenzi și copiile anterioare sunt omise și nu se salvează rapoarte de accesibilitate."
+            "value" : "În modul „Automat”, trageți o prezentare, mai multe fișiere sau un dosar întreg în fereastră sau apăsați ⌘O pentru a le alege. Apoi bifați pentru cine sunt copiile. Nu se copiază nimic până nu alegeți „Creează copiile”. Copiile ajung într-un dosar nou numit EverySlide copies, cu câte un dosar pentru fiecare profil. Fișierele PDF, fișierele cu macrocomenzi și copiile anterioare sunt omise și nu se salvează rapoarte de accesibilitate."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Чтобы скопировать сразу много презентаций, перетащите в окно папку или несколько файлов либо нажмите ⌘O, чтобы выбрать их. Чтобы использовать несколько профилей, выберите «Несколько профилей…» в разделе «Для кого это?» в режиме «Автоматический». Ничего не копируется, пока вы не выберете «Создать копии». Копии помещаются в новую папку с именем EverySlide copies, где у каждого профиля своя папка. Файлы PDF, файлы с макросами и прежние копии пропускаются, а отчёты о доступности не сохраняются."
+            "value" : "В режиме «Автоматический» перетащите в окно одну презентацию, несколько файлов или целую папку либо нажмите ⌘O, чтобы выбрать их. Затем отметьте, для кого эти копии. Ничего не копируется, пока вы не выберете «Создать копии». Копии помещаются в новую папку с именем EverySlide copies, где у каждого профиля своя папка. Файлы PDF, файлы с макросами и прежние копии пропускаются, а отчёты о доступности не сохраняются."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ak chcete naraz skopírovať veľa prezentácií, presuňte do okna priečinok alebo viac súborov, alebo ich vyberte stlačením ⌘O. Pre viac ako jeden profil vyberte „Viac profilov…“ v časti „Pre koho to je?“ v režime „Automatický“. Nič sa neskopíruje, kým nevyberiete „Vytvoriť kópie“. Kópie sa uložia do nového priečinka s názvom EverySlide copies, kde má každý profil vlastný priečinok. Súbory PDF, súbory s makrami a staršie kópie sa vynechajú a správy o prístupnosti sa neukladajú."
+            "value" : "V režime „Automatický“ presuňte do okna jednu prezentáciu, viac súborov alebo celý priečinok, alebo ich vyberte stlačením ⌘O. Potom začiarknite, pre koho sú kópie. Nič sa neskopíruje, kým nevyberiete „Vytvoriť kópie“. Kópie sa uložia do nového priečinka s názvom EverySlide copies, kde má každý profil vlastný priečinok. Súbory PDF, súbory s makrami a staršie kópie sa vynechajú a správy o prístupnosti sa neukladajú."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Če želite hkrati kopirati veliko predstavitev, spustite mapo ali več datotek v okno ali pritisnite ⌘O, da jih izberete. Za več kot en profil izberite »Več profilov …« pod »Za koga je to?« v načinu »Samodejno«. Nič se ne kopira, dokler ne izberete »Ustvari kopije«. Kopije gredo v novo mapo z imenom EverySlide copies, z mapo za vsak profil. Datoteke PDF, datoteke z makri in prejšnje kopije so izpuščene, poročila o dostopnosti pa se ne shranijo."
+            "value" : "V načinu »Samodejno« spustite eno predstavitev, več datotek ali celo mapo v okno ali pritisnite ⌘O, da jih izberete. Nato označite, za koga so kopije. Nič se ne kopira, dokler ne izberete »Ustvari kopije«. Kopije gredo v novo mapo z imenom EverySlide copies, z mapo za vsak profil. Datoteke PDF, datoteke z makri in prejšnje kopije so izpuščene, poročila o dostopnosti pa se ne shranijo."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Om du vill kopiera många presentationer på en gång släpper du en mapp eller flera filer i fönstret, eller trycker på ⌘O för att välja dem. För mer än en profil väljer du ”Flera profiler…” under ”Vem är den till för?” i ”Automatiskt”. Inget kopieras förrän du väljer ”Skapa kopior”. Kopiorna hamnar i en ny mapp som heter EverySlide copies, med en mapp för varje profil. PDF-filer, filer med makron och tidigare kopior utelämnas, och inga tillgänglighetsrapporter sparas."
+            "value" : "I ”Automatiskt” släpper du en presentation, flera filer eller en hel mapp i fönstret, eller trycker på ⌘O för att välja dem. Markera sedan vem kopiorna är till för. Inget kopieras förrän du väljer ”Skapa kopior”. Kopiorna hamnar i en ny mapp som heter EverySlide copies, med en mapp för varje profil. PDF-filer, filer med makron och tidigare kopior utelämnas, och inga tillgänglighetsrapporter sparas."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ในการทำสำเนางานนำเสนอหลายรายการพร้อมกัน ให้วางโฟลเดอร์หรือหลายไฟล์ลงบนหน้าต่าง หรือกด ⌘O เพื่อเลือก หากต้องการมากกว่าหนึ่งโปรไฟล์ ให้เลือก “หลายโปรไฟล์…” ใต้ “สิ่งนี้สำหรับใคร” ในโหมด “อัตโนมัติ” จะไม่มีการทำสำเนาจนกว่าคุณจะเลือก “สร้างสำเนา” สำเนาจะอยู่ในโฟลเดอร์ใหม่ชื่อ EverySlide copies โดยมีโฟลเดอร์สำหรับแต่ละโปรไฟล์ ไม่รวม PDF ไฟล์ที่มีมาโคร และสำเนาก่อนหน้า และจะไม่บันทึกรายงานการช่วยการเข้าถึง"
+            "value" : "ในโหมด “อัตโนมัติ” ให้วางงานนำเสนอหนึ่งรายการ หลายไฟล์ หรือทั้งโฟลเดอร์ลงบนหน้าต่าง หรือกด ⌘O เพื่อเลือก จากนั้นเลือกว่าสำเนาสำหรับใคร จะไม่มีการทำสำเนาจนกว่าคุณจะเลือก “สร้างสำเนา” สำเนาจะอยู่ในโฟลเดอร์ใหม่ชื่อ EverySlide copies โดยมีโฟลเดอร์สำหรับแต่ละโปรไฟล์ ไม่รวม PDF ไฟล์ที่มีมาโคร และสำเนาก่อนหน้า และจะไม่บันทึกรายงานการช่วยการเข้าถึง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Birçok sunuyu aynı anda kopyalamak için pencereye bir klasör veya birden çok dosya bırakın ya da seçmek için ⌘O tuşlarına basın. Birden fazla profil için “Otomatik” modunda “Bu kimin için?” altında “Birden Çok Profil…” seçeneğini belirleyin. “Kopyaları Oluştur” seçeneğini belirleyene kadar hiçbir şey kopyalanmaz. Kopyalar, her profil için bir klasör içeren EverySlide copies adlı yeni bir klasöre konur. PDF’ler, makro içeren dosyalar ve önceki kopyalar dışarıda bırakılır ve erişilebilirlik raporu kaydedilmez."
+            "value" : "“Otomatik” modunda pencereye tek bir sunu, birden çok dosya veya bütün bir klasör bırakın ya da seçmek için ⌘O tuşlarına basın. Ardından kopyaların kimin için olduğunu işaretleyin. “Kopyaları Oluştur” seçeneğini belirleyene kadar hiçbir şey kopyalanmaz. Kopyalar, her profil için bir klasör içeren EverySlide copies adlı yeni bir klasöre konur. PDF’ler, makro içeren dosyalar ve önceki kopyalar dışarıda bırakılır ve erişilebilirlik raporu kaydedilmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Щоб скопіювати багато презентацій одразу, перетягніть у вікно папку або кілька файлів чи натисніть ⌘O, щоб вибрати їх. Щоб використати кілька профілів, виберіть «Кілька профілів…» у розділі «Для кого це?» в режимі «Автоматичний». Нічого не копіюється, доки ви не виберете «Створити копії». Копії потрапляють у нову папку з назвою EverySlide copies, де кожен профіль має власну папку. Файли PDF, файли з макросами та попередні копії пропускаються, а звіти про доступність не зберігаються."
+            "value" : "У режимі «Автоматичний» перетягніть у вікно одну презентацію, кілька файлів чи цілу папку або натисніть ⌘O, щоб вибрати їх. Потім позначте, для кого ці копії. Нічого не копіюється, доки ви не виберете «Створити копії». Копії потрапляють у нову папку з назвою EverySlide copies, де кожен профіль має власну папку. Файли PDF, файли з макросами та попередні копії пропускаються, а звіти про доступність не зберігаються."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Để sao chép nhiều bản trình chiếu cùng lúc, hãy thả một thư mục hoặc nhiều tệp vào cửa sổ, hoặc nhấn ⌘O để chọn. Để dùng nhiều hồ sơ, hãy chọn “Nhiều hồ sơ…” trong mục “Dành cho ai?” ở chế độ “Tự động”. Không có gì được sao chép cho đến khi bạn chọn “Tạo bản sao”. Các bản sao nằm trong một thư mục mới tên là EverySlide copies, với một thư mục cho mỗi hồ sơ. Tệp PDF, tệp có macro và các bản sao trước đó được bỏ qua, và không có báo cáo trợ năng nào được lưu."
+            "value" : "Ở chế độ “Tự động”, hãy thả một bản trình chiếu, nhiều tệp hoặc cả một thư mục vào cửa sổ, hoặc nhấn ⌘O để chọn. Sau đó đánh dấu các bản sao dành cho ai. Không có gì được sao chép cho đến khi bạn chọn “Tạo bản sao”. Các bản sao nằm trong một thư mục mới tên là EverySlide copies, với một thư mục cho mỗi hồ sơ. Tệp PDF, tệp có macro và các bản sao trước đó được bỏ qua, và không có báo cáo trợ năng nào được lưu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "要一次复制多个演示文稿，请将文件夹或多个文件拖到窗口中，或按 ⌘O 选择它们。要使用多个配置，请在“自动”模式的“这是给谁用的？”中选择“多个配置…”。在你选择“制作副本”之前，不会复制任何内容。副本会放在名为 EverySlide copies 的新文件夹中，每个配置各有一个文件夹。PDF、含宏的文件和之前的副本不包括在内，也不会存储辅助功能报告。"
+            "value" : "在“自动”模式中，将一个演示文稿、多个文件或整个文件夹拖到窗口中，或按 ⌘O 选择它们。然后勾选副本是给谁用的。在你选择“制作副本”之前，不会复制任何内容。副本会放在名为 EverySlide copies 的新文件夹中，每个配置各有一个文件夹。PDF、含宏的文件和之前的副本不包括在内，也不会存储辅助功能报告。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "若要一次拷貝多個簡報，請將檔案夾或多個檔案拖移到視窗中，或按下 ⌘O 來選擇。若要使用多個設定檔，請在「自動」模式的「這是給誰用的？」中選擇「多個設定檔⋯」。在你選擇「製作副本」之前，不會拷貝任何內容。副本會放在名為 EverySlide copies 的新檔案夾中，每個設定檔各有一個檔案夾。PDF、含巨集的檔案和先前的副本不包含在內，也不會儲存輔助使用報告。"
+            "value" : "在「自動」模式中，將一個簡報、多個檔案或整個檔案夾拖移到視窗中，或按下 ⌘O 來選擇。然後勾選副本是給誰用的。在你選擇「製作副本」之前，不會拷貝任何內容。副本會放在名為 EverySlide copies 的新檔案夾中，每個設定檔各有一個檔案夾。PDF、含巨集的檔案和先前的副本不包含在內，也不會儲存輔助使用報告。"
           }
         }
       }
@@ -136422,216 +136636,216 @@
         }
       }
     },
-    "EverySlide fixes a copy as soon as you add it." : {
+    "EverySlide makes a fixed copy automatically. You choose who it is for first." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يصلح EverySlide نسخة منه فور إضافته."
+            "value" : "ينشئ EverySlide نسخة مصححة تلقائيًا. تختار أولًا لمن هي."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide en corregeix una còpia tan bon punt l’afegeixes."
+            "value" : "EverySlide fa una còpia corregida automàticament. Primer tries per a qui és."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide opraví kopii, jakmile prezentaci přidáte."
+            "value" : "EverySlide automaticky vytvoří opravenou kopii. Nejprve zvolíte, pro koho je."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mae EverySlide yn trwsio copi cyn gynted ag y byddwch yn ei ychwanegu."
+            "value" : "Mae EverySlide yn gwneud copi wedi’i drwsio yn awtomatig. Chi sy’n dewis ar gyfer pwy y mae yn gyntaf."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide retter en kopi, så snart du tilføjer den."
+            "value" : "EverySlide laver automatisk en rettet kopi. Du vælger først, hvem den er til."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide korrigiert eine Kopie, sobald Sie sie hinzufügen."
+            "value" : "EverySlide erstellt automatisch eine korrigierte Kopie. Sie wählen zuerst, für wen sie ist."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Το EverySlide διορθώνει ένα αντίγραφο μόλις την προσθέσετε."
+            "value" : "Το EverySlide δημιουργεί αυτόματα ένα διορθωμένο αντίγραφο. Πρώτα επιλέγετε για ποιον είναι."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide corrige una copia en cuanto la añades."
+            "value" : "EverySlide crea una copia corregida automáticamente. Primero eliges para quién es."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide korjaa kopion heti, kun lisäät esityksen."
+            "value" : "EverySlide tekee korjatun kopion automaattisesti. Valitset ensin, kenelle se on."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide corrige une copie dès que vous l’ajoutez."
+            "value" : "EverySlide crée automatiquement une copie corrigée. Vous choisissez d’abord à qui elle est destinée."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide מתקנת עותק מיד עם הוספת המצגת."
+            "value" : "EverySlide יוצרת עותק מתוקן באופן אוטומטי. קודם בוחרים למי הוא מיועד."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जोड़ते ही EverySlide उसकी एक कॉपी ठीक कर देता है।"
+            "value" : "EverySlide अपने-आप एक ठीक की हुई कॉपी बनाता है। पहले आप चुनते हैं कि वह किसके लिए है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide ispravlja kopiju čim je dodate."
+            "value" : "EverySlide automatski izrađuje ispravljenu kopiju. Najprije odabirete za koga je."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az EverySlide a hozzáadás után azonnal kijavít egy másolatot."
+            "value" : "Az EverySlide automatikusan készít egy javított másolatot. Először Ön kiválasztja, kinek szól."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide memperbaiki salinannya begitu Anda menambahkannya."
+            "value" : "EverySlide membuat salinan yang diperbaiki secara otomatis. Anda memilih dahulu untuk siapa salinan itu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide corregge una copia appena la aggiungi."
+            "value" : "EverySlide crea automaticamente una copia corretta. Prima scegli per chi è."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "追加するとすぐに、EverySlideがコピーを修正します。"
+            "value" : "EverySlideが修正済みのコピーを自動で作成します。最初に、誰のためのコピーかを選択します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "추가하면 EverySlide가 바로 사본을 수정합니다."
+            "value" : "EverySlide가 수정된 사본을 자동으로 만듭니다. 먼저 누구를 위한 사본인지 선택합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide membetulkan salinannya sebaik sahaja anda menambahkannya."
+            "value" : "EverySlide membuat salinan yang dibetulkan secara automatik. Anda pilih dahulu untuk siapa salinan itu."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide retter en kopi så snart du legger den til."
+            "value" : "EverySlide lager en rettet kopi automatisk. Du velger først hvem den er for."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide verbetert een kopie zodra je de presentatie toevoegt."
+            "value" : "EverySlide maakt automatisch een verbeterde kopie. Je kiest eerst voor wie die is."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide poprawia kopię, gdy tylko dodasz prezentację."
+            "value" : "EverySlide automatycznie tworzy poprawioną kopię. Najpierw wybierasz, dla kogo ona jest."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O EverySlide corrige uma cópia assim que você a adiciona."
+            "value" : "O EverySlide cria uma cópia corrigida automaticamente. Primeiro você escolhe para quem ela é."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O EverySlide corrige uma cópia assim que a adiciona."
+            "value" : "O EverySlide cria automaticamente uma cópia corrigida. Primeiro escolhe para quem é."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide corectează o copie imediat ce o adăugați."
+            "value" : "EverySlide creează automat o copie corectată. Mai întâi alegeți pentru cine este."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide исправит копию, как только вы её добавите."
+            "value" : "EverySlide автоматически создаёт исправленную копию. Сначала вы выбираете, для кого она."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide opraví kópiu hneď, ako prezentáciu pridáte."
+            "value" : "EverySlide automaticky vytvorí opravenú kópiu. Najprv vyberiete, pre koho je."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide popravi kopijo takoj, ko jo dodate."
+            "value" : "EverySlide samodejno ustvari popravljeno kopijo. Najprej izberete, za koga je."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide rättar en kopia så snart du lägger till den."
+            "value" : "EverySlide skapar automatiskt en rättad kopia. Du väljer först vem den är till för."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide จะแก้ไขสำเนาทันทีที่คุณเพิ่มงานนำเสนอ"
+            "value" : "EverySlide สร้างสำเนาที่แก้ไขแล้วโดยอัตโนมัติ คุณเลือกก่อนว่าสำเนานั้นสำหรับใคร"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide, siz ekler eklemez bir kopyayı düzeltir."
+            "value" : "EverySlide otomatik olarak düzeltilmiş bir kopya oluşturur. Önce kimin için olduğunu siz seçersiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide виправить копію, щойно ви її додасте."
+            "value" : "EverySlide автоматично створює виправлену копію. Спочатку ви вибираєте, для кого вона."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EverySlide sửa một bản sao ngay khi bạn thêm vào."
+            "value" : "EverySlide tự động tạo một bản sao đã sửa. Trước tiên, bạn chọn bản sao dành cho ai."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "添加后，EverySlide 会立即修复一个副本。"
+            "value" : "EverySlide 会自动制作一个修复后的副本。你先选择它是给谁用的。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "加入後，EverySlide 會立即修正一份副本。"
+            "value" : "EverySlide 會自動製作一份修正後的副本。你先選擇它是給誰用的。"
           }
         }
       }

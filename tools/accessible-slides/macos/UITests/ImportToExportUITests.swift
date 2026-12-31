@@ -151,38 +151,43 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(heading.waitForNonExistence(timeout: 10), "The saved sheet did not close.")
     }
 
-    /// Automatic: import and save with no decisions.
+    /// Automatic: one presentation is set up, copied and listed as a folder is.
     func testAutomatic() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
 
-        // Automatic checks, writes titles and alt text, and fixes the deck,
-        // then offers to save.
-        // Suggestions are still unchecked, and the button works all the same.
-        let save = app.buttons["step-next"].firstMatch
-        XCTAssert(save.waitForExistence(timeout: Self.workTimeout), "Automatic did not reach the ready screen.")
-        XCTAssert(save.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "The save button never became available.")
-
-        // The sidebar opened with the file, and has Start Again.
-        XCTAssert(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
-        save.click()
-
-        let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
-        XCTAssert(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
-        try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
-        // No report unless the person asks for one.
-        let report = saved.appendingPathComponent("problem-deck-accessible.report.html")
-        XCTAssert(!FileManager.default.fileExists(atPath: report.path), "A report was saved although it was not asked for.")
+        pressNext(in: app, expecting: ["Make Copies"], "The screen that sets up copies did not appear for one presentation.")
+        let done = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Done'")).firstMatch
+        XCTAssert(done.waitForExistence(timeout: Self.workTimeout), "The copy was not finished.")
+        let copies = saved.appendingPathComponent("EverySlide copies")
+        try checkSavedCopy(in: copies, original: deck, originalBytes: originalBytes)
+        // One copy, with no report or folder for the profile beside it.
+        XCTAssert(try FileManager.default.contentsOfDirectory(atPath: copies.path) == ["problem-deck-accessible.pptx"], "Something else was saved with the copy.")
+        done.click()
+        XCTAssert(app.buttons["choose-one"].firstMatch.waitForExistence(timeout: 10), "Done did not go back to the start page.")
     }
 
-    /// Automatic: Review Items opens Preview, its list works, and the checklist on Export leads back to it.
+    /// Automatic: a saved copy opens in Preview and leads back to the list. Review Items
+    /// opens Review Each Change, its list works, and the checklist on Export leads back to it.
     func testReviewFromAutomatic() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
         let app = launch(mode: "automatic", deck: deck, saveIn: saved)
         defer { app.terminate() }
+
+        pressNext(in: app, expecting: ["Make Copies"], "The screen that sets up copies did not appear for one presentation.")
+        let preview = app.buttons["preview-copy"].firstMatch
+        XCTAssert(preview.waitForExistence(timeout: Self.workTimeout), "The saved copy has no Preview button.")
+        preview.click()
+        let back = app.buttons["step-back"].firstMatch
+        XCTAssert(app.buttons["review-items"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The copy did not open.")
+        // The sidebar opened with the file, and has Start Again.
+        XCTAssert(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
+        back.click()
+        XCTAssert(preview.waitForExistence(timeout: 10), "Back did not return to the list of copies.")
+        preview.click()
 
         let review = app.buttons["review-items"].firstMatch
         XCTAssert(review.waitForExistence(timeout: Self.workTimeout), "Automatic did not offer to review the items.")
@@ -221,6 +226,8 @@ final class ImportToExportUITests: XCTestCase {
         pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
         XCTAssert(app.descendants(matching: .any)["saved-heading"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")
         try checkSavedCopy(in: saved, original: deck, originalBytes: originalBytes)
+        app.buttons["saved-done"].firstMatch.click()
+        XCTAssert(preview.waitForExistence(timeout: 10), "Done did not return to the list of copies.")
     }
 
     /// Shortcuts: the action saves a copy beside the original, with its suggestions as comments.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Several copies at once: choosing the files and profiles, then the list of
-// copies while they are made and when they are finished. Opens only for a
-// folder, several files, or "Several Profiles…".
+// Automatic's copies: choosing the files and profiles, then the list of copies
+// while they are made and when they are finished. One presentation and a whole
+// folder take the same steps.
 
 import AppKit
 import SwiftUI
@@ -19,7 +19,7 @@ struct BatchSetupView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                title: String(localized: "Make several copies"),
+                title: String(localized: "Make accessible copies"),
                 intro: String(localized: "Choose who the copies are for and which files to use. Your originals stay as they are.")
             )
             if let problem = batch.problem {
@@ -99,10 +99,15 @@ struct BatchSetupView: View {
 
     private var folders: [URL] { batch.chosen.filter(FolderScan.isFolder) }
 
+    /// One presentation on its own is named. There is nothing to count or untick.
+    private var onlyFile: URL? {
+        batch.chosen.count == 1 && folders.isEmpty && batch.files.count == 1 ? batch.chosen.first : nil
+    }
+
     @ViewBuilder private var fileList: some View {
         VStack(alignment: .leading, spacing: OUX.space3) {
             if batch.chosen.isEmpty { Text("Drop presentations or a folder here") }
-            ForEach(folders, id: \.self) { path($0) }
+            ForEach(onlyFile.map { [$0] } ?? folders, id: \.self) { path($0) }
             Button(action: model.chooseFile) { Text("Choose Files or a Folder…").controlText() }
                 .controlSize(.large)
             if batch.isLooking {
@@ -136,6 +141,19 @@ struct BatchSetupView: View {
         if !folders.isEmpty {
             Toggle("Include folders inside this one", isOn: $batch.includesSubfolders).toggleStyle(.squashCheckbox)
         }
+        if onlyFile == nil { kinds }
+        if let place = batch.place {
+            Divider()
+            Text("Save copies in").fontWeight(.semibold)
+            path(place.appendingPathComponent(CopyNames.folder))
+            Button { choosePlace() } label: { Text("Change…").controlText() }
+                .controlSize(.large)
+                .accessibilityLabel(Text(verbatim: "\(String(localized: "Change…")), \(String(localized: "Save copies in"))"))
+        }
+    }
+
+    /// What was found, by kind of file.
+    @ViewBuilder private var kinds: some View {
         Divider()
         Text("Presentations found: \(batch.found.files.count)").fontWeight(.semibold)
         ForEach(batch.types, id: \.type) { kind in
@@ -158,14 +176,6 @@ struct BatchSetupView: View {
             } label: {
                 Text("PDFs, files with macros and earlier copies are left out: \(batch.found.leftOut.count)")
             }
-        }
-        if let place = batch.place {
-            Divider()
-            Text("Save copies in").fontWeight(.semibold)
-            path(place.appendingPathComponent(CopyNames.folder))
-            Button { choosePlace() } label: { Text("Change…").controlText() }
-                .controlSize(.large)
-                .accessibilityLabel(Text(verbatim: "\(String(localized: "Change…")), \(String(localized: "Save copies in"))"))
         }
     }
 
@@ -199,17 +209,23 @@ struct BatchSetupView: View {
 /// Every presentation with its copies: being made, saved or not saved.
 struct BatchCopiesView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.ouxTextScale) private var scale
     let batch: Batch
 
     private var isRunning: Bool { batch.stage == .running }
 
+    private var isOneCopy: Bool { batch.allCopies.count == 1 }
+
     private var title: String {
-        if isRunning { return String(localized: "Making your copies") }
-        return batch.savedCount == batch.allCopies.count ? String(localized: "Your copies are saved") : String(localized: "Some copies were not made")
+        if isRunning { return isOneCopy ? String(localized: "Making your copy") : String(localized: "Making your copies") }
+        guard batch.savedCount == batch.allCopies.count else { return String(localized: "Some copies were not made") }
+        return isOneCopy ? String(localized: "Accessible copy saved") : String(localized: "Your copies are saved")
     }
 
     private var intro: String {
-        isRunning ? String(localized: "Presentation \(batch.current) of \(batch.items.count). You can use other apps while EverySlide works.")
+        // One copy has nothing to count.
+        if isOneCopy, isRunning || batch.savedCount == 1 { return String(localized: "\(batch.items[0].file.url.lastPathComponent). Your original file is not changed.") }
+        return isRunning ? String(localized: "Presentation \(batch.current) of \(batch.items.count). You can use other apps while EverySlide works.")
             : String(localized: "Copies saved: \(batch.savedCount) of \(batch.allCopies.count). Your originals have not changed.")
     }
 
@@ -222,8 +238,10 @@ struct BatchCopiesView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(title: title, intro: intro)
             if isRunning {
-                ProgressView(value: Double(batch.savedCount + batch.failedCount), total: Double(max(batch.allCopies.count, 1)))
-                    .accessibilityLabel("Making your copies")
+                // One copy has no steps to count, so its bar only shows that work goes on.
+                ProgressView(value: isOneCopy ? nil : Double(batch.savedCount + batch.failedCount), total: Double(max(batch.allCopies.count, 1)))
+                    .progressViewStyle(.linear)
+                    .accessibilityLabel(title)
             } else if batch.failedCount > 0 {
                 Button(action: batch.tryAgain) { Text("Try Again").controlText() }.controlSize(.large)
             }
@@ -236,9 +254,12 @@ struct BatchCopiesView: View {
                 }
             }
             if !isRunning, batch.savedCount > 0 {
-                Text("Suggested alt text and slide titles are left as comments on their slides for you to check.")
-                    .ouxFont(.body)
-                    .foregroundStyle(OUX.textMuted)
+                VStack(alignment: .leading, spacing: OUX.space2) {
+                    Text("Suggested alt text and slide titles are left as comments on their slides for you to check.")
+                    Text("Choose Preview beside a copy to compare the slides, check what is left and export a new copy.")
+                }
+                .ouxFont(.body)
+                .foregroundStyle(OUX.textMuted)
             }
             if isRunning {
                 StepActions(backTitle: String(localized: "Cancel"), nextTitle: String(localized: "Make Copies"),
@@ -259,7 +280,44 @@ struct BatchCopiesView: View {
         if let folder = batch.folder { NSWorkspace.shared.activateFileViewerSelecting([folder]) }
     }
 
-    private func row(_ item: Batch.Item) -> some View {
+    @ViewBuilder private func row(_ item: Batch.Item) -> some View {
+        let saved = isRunning ? [] : item.copies.filter { if case .saved = $0.state { true } else { false } }
+        Group {
+            if saved.isEmpty {
+                details(item)
+            } else {
+                TextWithControls(scale: scale, centred: true) {
+                    details(item)
+                    preview(saved, of: item.file.url)
+                }
+            }
+        }
+        .padding(OUX.space4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Several profiles change the slides differently, so the button asks which one to see.
+    private func preview(_ copies: [Batch.Copy], of file: URL) -> some View {
+        Group {
+            if copies.count == 1 {
+                Button { model.previewCopy(of: file, for: copies[0].id) } label: { Text("Preview").controlText() }
+            } else {
+                Menu {
+                    ForEach(copies) { copy in
+                        Button { model.previewCopy(of: file, for: copy.id) } label: { Text(verbatim: copy.profile.name).menuText() }
+                    }
+                } label: {
+                    Text("Preview").controlText()
+                }
+            }
+        }
+        .controlSize(.large)
+        .fixedSize()
+        .accessibilityLabel(Text(verbatim: "\(String(localized: "Preview")), \(file.lastPathComponent)"))
+        .accessibilityIdentifier("preview-copy")
+    }
+
+    private func details(_ item: Batch.Item) -> some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: item.file.url.lastPathComponent).ouxFont(.body, weight: .semibold)
@@ -275,8 +333,6 @@ struct BatchCopiesView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(OUX.space4)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 

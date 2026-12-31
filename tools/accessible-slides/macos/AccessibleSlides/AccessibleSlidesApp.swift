@@ -156,7 +156,7 @@ struct AccessibleSlidesApp: App {
                 // is a document, and Clear Menu empties the list.
                 Menu {
                     ForEach(model.recentDocuments, id: \.self) { url in
-                        Button { model.open(url) } label: {
+                        Button { model.open([url]) } label: {
                             MenuItemLabel(verbatim: url.lastPathComponent, systemImage: "doc")
                         }
                     }
