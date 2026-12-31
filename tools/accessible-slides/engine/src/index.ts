@@ -83,6 +83,7 @@ import {
   rememberImageKeys,
   suggestTitle,
 } from './checks-slide.ts';
+import { checkSpeakingPrompts } from './speaking-prompts.ts';
 import type { ImageInfo } from './checks-slide.ts';
 
 export type { CheckId, Item, RunOptions, ImageInfo };
@@ -132,6 +133,7 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkRewardSymbols,
   checkLeftoverText,
   checkSpeakerNotes,
+  checkSpeakingPrompts, // After the alt text, which the prompts quote.
   checkOverviewSlide,
   checkSlideNumbers,
   checkLanguage,

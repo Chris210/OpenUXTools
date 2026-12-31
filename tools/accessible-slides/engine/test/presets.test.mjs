@@ -106,6 +106,7 @@ test('a preset lists only its own changes for a person, and Anyone and Accessibi
   assert.ok(['long-sentences', 'busy-slides', 'reading-level', 'leftover-text'].every((id) => lists('dyslexia-university').includes(id)));
   assert.ok(!['reading-order', 'link-text', 'text-contrast', 'figurative-language'].some((id) => lists('dyslexia-university').includes(id)));
   assert.ok(lists('low-vision').includes('text-contrast'));
+  for (const { id, on } of call('catalogue').presets) assert.equal(on.AA.includes('speaking-prompts'), ['low-vision', 'accessibility'].includes(id), id);
   assert.ok(['captions', 'media-alternatives', 'speaker-notes'].every((id) => lists('deaf-hard-of-hearing').includes(id)));
   for (const id of ['recommended', 'accessibility']) assert.deepEqual([...lists(id)].sort(), levels.AAA.map((c) => c.id).sort());
 });

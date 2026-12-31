@@ -153,7 +153,7 @@ struct SetupView: View {
             })
             if OnDeviceIntelligence.isSupported {
                 VStack(alignment: .leading, spacing: OUX.space1) {
-                    Toggle("Suggest alt text and slide titles with Apple Intelligence", isOn: $useAppleIntelligence)
+                    Toggle("Suggest alt text, slide titles and easier speaking prompts with Apple Intelligence", isOn: $useAppleIntelligence)
                         .toggleStyle(.squashSwitch())
                         .ouxFont(.body)
                     Text("These run on this Mac only, with Apple’s on-device model. Your slides are not sent anywhere. Every suggestion is marked for your review.")

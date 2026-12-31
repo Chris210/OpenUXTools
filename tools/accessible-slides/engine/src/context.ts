@@ -70,6 +70,8 @@ export interface RunOptions {
   listed?: string[];
   /** Plainer wording a person chose, by slide number: each paragraph as written, and its new words. */
   newWording?: Record<string, Record<string, string>>;
+  /** Speaking prompts a person rewrote, by slide number, one on each line. Slides not named get the engine's own. */
+  speakingPrompts?: Record<string, string>;
 }
 
 /**
@@ -91,6 +93,7 @@ export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
   readingOrder: true,
   listed: true,
   newWording: true,
+  speakingPrompts: true,
 };
 
 export type Severity = 'fail' | 'review' | 'suggestion';
@@ -176,6 +179,7 @@ export class Context {
       ...options,
       ...(options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '') }])) } : {}),
       ...(options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, { ...d, text: plainText(d.text ?? '').replace(/\s+/g, ' ') }])) } : {}),
+      ...(options.speakingPrompts ? { speakingPrompts: Object.fromEntries(Object.entries(options.speakingPrompts).map(([slide, text]) => [slide, plainText(text)])) } : {}),
     };
     this.settings = { ...DEFAULT_SETTINGS, ...(options.settings ?? {}) };
     if (!LEVELS.includes(this.settings.wcagLevel)) this.settings.wcagLevel = DEFAULT_SETTINGS.wcagLevel;

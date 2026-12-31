@@ -30,6 +30,7 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   suggestAsComments: 'not offered',
   listed: 'not offered', // the person picks each fix here, so everything found is listed
   newWording: 'needs the Mac', // Apple Intelligence writes it
+  speakingPrompts: 'used',
 };
 
 /** Checks that need the Mac. They are reported as not made. */
@@ -56,6 +57,8 @@ export interface Deck {
   titles: Record<string, TitleDecision>;
   readingOrder: Record<string, string[]>;
   captions: Record<string, CaptionDecision>;
+  /** Speaking prompts the person rewrote, by slide number, one on each line. */
+  speakingPrompts: Record<string, string>;
   /** Changes the person took back, by item id. */
   excluded: string[];
   /** What the person has checked, as `tickOf` names it. */
@@ -73,7 +76,7 @@ export function newDeck(id: number, name: string, file: Blob, result: AnalysisRe
   return {
     id, name, file, result, preset, settings, size: file.size,
     enabled: switches({ preset, settings }),
-    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, excluded: [], reviewed: [],
+    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, speakingPrompts: {}, excluded: [], reviewed: [],
   };
 }
 
@@ -150,6 +153,7 @@ export function runOptions(deck: Deck, now = new Date()): RunOptions {
     titles: deck.titles,
     readingOrder: deck.readingOrder,
     captions: deck.captions,
+    speakingPrompts: deck.speakingPrompts,
     excluded: deck.excluded,
     reviewed: deck.reviewed,
     commentDate: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}.000`,
