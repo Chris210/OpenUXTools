@@ -60,7 +60,9 @@ export type CheckId =
   | 'panel-colour'
   | 'line-length'
   | 'abbreviations'
-  | 'reading-level';
+  | 'reading-level'
+  | 'merged-cells'
+  | 'section-names';
 
 export type Behaviour = 'auto' | 'review' | 'flag';
 export type Standard = 'wcag' | 'neurodivergent';
@@ -121,11 +123,12 @@ const OTERMANS = 'Otermans et al. (2026)';
 const WAI_EVENTS = 'W3C Making Events Accessible (2022)';
 const WCAG_HIDDEN = 'SC 1.4.3 exempts text not visible to anyone';
 const RELLO = 'Rello and Bigham (2017)';
+const MICROSOFT = 'Microsoft Accessibility Checker rules (2026)';
 
 const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
   {
     id: 'text-contrast', standard: 'wcag', level: 'AA', group: 'Perceivable', title: 'Text contrast',
-    description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
+    description: 'Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check.',
     reference: 'SC 1.4.3 Contrast (Minimum) · AA', behaviour: 'auto', defaultOn: true,
   },
   {
@@ -157,6 +160,11 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
     id: 'table-headers', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Table header rows',
     description: 'Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.',
     reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'auto', defaultOn: true,
+  },
+  {
+    id: 'merged-cells', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Merged table cells',
+    description: 'Lists tables with merged cells, because some screen readers lose their place in them. A label that covers several rows can be repeated in each row, if you choose.',
+    reference: 'SC 1.3.1 Info and Relationships · A', behaviour: 'flag', defaultOn: true,
   },
   {
     id: 'captions', standard: 'wcag', level: 'A', group: 'Perceivable', title: 'Captions for video',
@@ -344,6 +352,11 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
     description: 'Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you.',
     reference: WAI_EVENTS, behaviour: 'flag', defaultOn: true,
   },
+  {
+    id: 'section-names', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Section names',
+    description: 'Names sections still called “Default Section” or “Untitled Section” after the title of their first slide. Names used more than once are listed.',
+    reference: MICROSOFT, behaviour: 'auto', defaultOn: true,
+  },
 ];
 
 /** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -385,7 +398,7 @@ const AT_LEVEL: Partial<Record<Level, Partial<Record<CheckId, Partial<CheckDefin
   },
   AAA: {
     'text-contrast': {
-      description: 'Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.',
+      description: 'Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check.',
       reference: 'SC 1.4.6 Contrast (Enhanced) · AAA',
     },
     'link-text': {
@@ -625,5 +638,9 @@ export const SOURCES = [
   {
     id: 'zhu2026',
     ...harvard({ lead: 'Zhu, Z., Zhu, C., Zhang, X., Shi, M., Tang, T. and Yao, S. (2026) ‘Quantitative effects of image complexity on learning performance in multimedia instructional interfaces for deaf and hard-of-hearing children’,', title: 'International Journal of Human–Computer Interaction', rest: ', advance online publication', url: 'https://doi.org/10.1080/10447318.2026.2718629', accessed: '30 December 2026' }),
+  },
+  {
+    id: 'microsoft-checker',
+    ...harvard({ lead: 'Microsoft (2026)', title: 'Rules for the Accessibility Checker', url: 'https://support.microsoft.com/en-gb/accessibility/office-accessibility/rules-for-the-accessibility-checker', accessed: '31 December 2026' }),
   },
 ];

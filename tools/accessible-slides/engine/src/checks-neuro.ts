@@ -19,7 +19,7 @@ import type { Box } from './geometry.ts';
 import { addSlideComment, isAddedSlide } from './review-notes.ts';
 import { animatesParagraphs, moveParagraphAnimations } from './animations.ts';
 import { backgroundSources, chosenBackground } from './checks-slide.ts';
-import { contrastFailures, inheritedParagraph, measure } from './checks-text.ts';
+import { watchContrast, inheritedParagraph, measure } from './checks-text.ts';
 
 const commentDate = (ctx: Context) => ctx.options.commentDate ?? '2026-01-01T00:00:00.000';
 
@@ -51,12 +51,12 @@ export function checkBackgroundColour(ctx: Context): void {
       const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld');
       const before = cSld ? kid(cSld, NS.p, 'bg') : null;
       const saved = before ? (before.cloneNode(true) as Element) : null;
-      const failingBefore = contrastFailures(ctx, slide).length;
+      const harderToRead = watchContrast(ctx, slide);
       setBackground(slide.doc, rgb);
       // Never leave text unreadable. When text contrast will not be fixed
       // afterwards, keep the old background on any slide whose text would
       // fall below the minimum against the new colour.
-      if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failingBefore) {
+      if (!ctx.enabled('text-contrast') && harderToRead()) {
         const added = cSld ? kid(cSld, NS.p, 'bg') : null;
         if (added) remove(added);
         if (saved && cSld) cSld.insertBefore(saved, cSld.firstChild);

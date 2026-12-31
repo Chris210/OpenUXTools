@@ -22,7 +22,7 @@ const px = 9525;
 test('each level has its own checks, and AA is the default', () => {
   assert.deepEqual(checks, levels.AA);
   const wcag = (l) => levels[l].filter((c) => c.standard === 'wcag').map((c) => c.id);
-  assert.deepEqual([wcag('A').length, wcag('AA').length, wcag('AAA').length], [12, 16, 26]);
+  assert.deepEqual([wcag('A').length, wcag('AA').length, wcag('AAA').length], [13, 17, 27]);
   assert.ok(wcag('A').every((id) => wcag('AA').includes(id)) && wcag('AA').every((id) => wcag('AAA').includes(id)));
   assert.ok(!wcag('A').includes('text-contrast') && !wcag('A').includes('non-text-contrast'));
   // At AAA six changes made for neurodivergent people count as WCAG checks, and none are lost.

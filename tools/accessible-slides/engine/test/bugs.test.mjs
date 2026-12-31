@@ -80,15 +80,18 @@ test('images with no alt text and no answer are listed, not counted as changed',
 
 // --- Contrast: what is really behind the text -----------------------------------
 
-test('text on a see-through shape is left alone, because what shows through is unknown', () => {
+test('text on a see-through shape is measured against what shows through it', () => {
   // Bug: alpha was ignored, so a 20% white overlay counted as solid white
   // and white text on it was turned dark.
   const overlay = rect({ id: 70, name: 'Overlay', x: 0, y: 1000000, cx: 12191695, cy: 2000000, fill: 'FFFFFF', alpha: '20000' });
   const words = textBox({ id: 71, name: 'Words on overlay', y: 1200000, run: run('White words', { colour: 'FFFFFF' }) });
   const result = call('apply', deckWith(5, overlay + words), '{}', names);
-  assert.match(shapeXml(text(unzip(result.fileBase64), 'ppt/slides/slide5.xml'), 'Words on overlay'), /val="FFFFFF"/);
-  const item = result.items.find((i) => i.id === 'text-contrast:5');
-  assert.deepEqual([item.status, item.changed], ['flag', 0]);
+  // White on 20% white over a pale slide cannot be read, whatever the overlay's own colour.
+  assert.match(shapeXml(text(unzip(result.fileBase64), 'ppt/slides/slide5.xml'), 'Words on overlay'), /val="1D1F23"/);
+  const band = rect({ id: 72, name: 'Band', x: 0, y: 1000000, cx: 12191695, cy: 2000000, fill: '111111' });
+  const dark = call('apply', deckWith(5, band + overlay + words), '{}', names);
+  assert.match(shapeXml(text(unzip(dark.fileBase64), 'ppt/slides/slide5.xml'), 'Words on overlay'), /val="FFFFFF"/);
+  assert.equal(dark.items.find((i) => i.id === 'text-contrast:5'), undefined);
 });
 
 test('see-through text is measured as it looks, blended with the background', () => {

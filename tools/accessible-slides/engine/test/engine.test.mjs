@@ -10,10 +10,10 @@ const { call } = loadEngine();
 const deck = fixture('problem-deck.pptx').toString('base64');
 const names = JSON.stringify({ fileName: 'problem-deck.pptx', outputName: 'problem-deck-accessible.pptx', date: '9 December 2026' });
 
-test('the catalogue lists 16 WCAG checks and 25 neurodivergent changes', () => {
+test('the catalogue lists 17 WCAG checks and 26 neurodivergent changes', () => {
   const { checks } = call('catalogue');
-  assert.equal(checks.filter((c) => c.standard === 'wcag').length, 16);
-  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 25);
+  assert.equal(checks.filter((c) => c.standard === 'wcag').length, 17);
+  assert.equal(checks.filter((c) => c.standard === 'neurodivergent').length, 26);
   assert.equal(checks.filter((c) => !c.defaultOn).map((c) => c.id).join(), 'busy-slides,slide-numbers,calm-colours,overview-slide');
 });
 
@@ -319,9 +319,8 @@ test('white text on dark table cells is measured against the cell, and table cel
   const slide = slideXml(result);
   const header = slide.slice(slide.indexOf('Table 100'));
   assert.equal([...header.matchAll(/<a:srgbClr val="FFFFFF"\/><\/a:solidFill><\/a:rPr><a:t>(Name|Score)</g)].length, 2, 'header text stays white');
-  // The second row takes its fill from the table style, which is not read.
-  const item = result.items.find((i) => i.id === 'text-contrast:5');
-  assert.deepEqual([item.status, item.count, item.changed], ['flag', 2, 0]);
+  // The second row takes its fill from the table style, which dark text stands out on.
+  assert.equal(result.items.find((i) => i.id === 'text-contrast:5'), undefined);
   assert.doesNotMatch(header.slice(0, header.indexOf('</p:graphicFrame>')), /<a:lnSpc>/, 'no line spacing added in the table');
 });
 

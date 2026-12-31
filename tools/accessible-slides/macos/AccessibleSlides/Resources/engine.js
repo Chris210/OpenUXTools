@@ -77,7 +77,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			level: "AA",
 			group: "Perceivable",
 			title: "Text contrast",
-			description: "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.",
+			description: "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check.",
 			reference: "SC 1.4.3 Contrast (Minimum) · AA",
 			behaviour: "auto",
 			defaultOn: true
@@ -146,6 +146,17 @@ var AccessibleSlidesEngine = (function(exports) {
 			description: "Turns on the header row for tables whose first row has text in every cell, so screen readers announce the column headings. Tables with a gap in the first row are flagged for you to check.",
 			reference: "SC 1.3.1 Info and Relationships · A",
 			behaviour: "auto",
+			defaultOn: true
+		},
+		{
+			id: "merged-cells",
+			standard: "wcag",
+			level: "A",
+			group: "Perceivable",
+			title: "Merged table cells",
+			description: "Lists tables with merged cells, because some screen readers lose their place in them. A label that covers several rows can be repeated in each row, if you choose.",
+			reference: "SC 1.3.1 Info and Relationships · A",
+			behaviour: "flag",
 			defaultOn: true
 		},
 		{
@@ -529,6 +540,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: "W3C Making Events Accessible (2022)",
 			behaviour: "flag",
 			defaultOn: true
+		},
+		{
+			id: "section-names",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Section names",
+			description: "Names sections still called “Default Section” or “Untitled Section” after the title of their first slide. Names used more than once are listed.",
+			reference: "Microsoft Accessibility Checker rules (2026)",
+			behaviour: "auto",
+			defaultOn: true
 		}
 	];
 	/** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -587,7 +608,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		},
 		AAA: {
 			"text-contrast": {
-				description: "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check.",
+				description: "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check.",
 				reference: "SC 1.4.6 Contrast (Enhanced) · AAA"
 			},
 			"link-text": {
@@ -1015,6 +1036,15 @@ var AccessibleSlidesEngine = (function(exports) {
 				url: "https://doi.org/10.1080/10447318.2026.2718629",
 				accessed: "30 December 2026"
 			})
+		},
+		{
+			id: "microsoft-checker",
+			...harvard({
+				lead: "Microsoft (2026)",
+				title: "Rules for the Accessibility Checker",
+				url: "https://support.microsoft.com/en-gb/accessibility/office-accessibility/rules-for-the-accessibility-checker",
+				accessed: "31 December 2026"
+			})
 		}
 	];
 	// engine/src/presets.ts
@@ -1053,6 +1083,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	var ALWAYS = [
 		"leftover-text",
 		"hidden-text",
+		"section-names",
 		"background-colour"
 	];
 	/** The changes that are on: every WCAG check, and the ones `wanted` picks. */
@@ -1132,7 +1163,7 @@ var AccessibleSlidesEngine = (function(exports) {
 			note: "",
 			settings: {},
 			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
-			on: on$1((c) => c.id === "hidden-text"),
+			on: on$1((c) => ["hidden-text", "section-names"].includes(c.id)),
 			lists: everything
 		}
 	];
@@ -9220,6 +9251,7 @@ var AccessibleSlidesEngine = (function(exports) {
 		cx: "http://schemas.microsoft.com/office/drawing/2014/chartex",
 		m: "http://schemas.openxmlformats.org/officeDocument/2006/math",
 		mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
+		a14: "http://schemas.microsoft.com/office/drawing/2010/main",
 		p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
 		p173: "http://schemas.microsoft.com/office/powerpoint/2017/3/main",
 		ahyp: "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor",
@@ -9421,6 +9453,67 @@ var AccessibleSlidesEngine = (function(exports) {
 		"sp3d",
 		"extLst"
 	];
+	// engine/src/base64.ts
+	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
+	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
+	var native = Uint8Array;
+	/** Two characters for every 12 bits, so three bytes take two look-ups. Made on first use. */
+	var pairs;
+	function encodeBase64(bytes) {
+		if (native.prototype.toBase64) return native.prototype.toBase64.call(bytes);
+		return encodeInScript(bytes);
+	}
+	function decodeBase64(text) {
+		if (native.fromBase64) try {
+			return native.fromBase64(text);
+		} catch {}
+		return decodeInScript(text);
+	}
+	function encodeInScript(bytes) {
+		if (!pairs) {
+			pairs = [];
+			for (const a of ALPHABET) for (const b of ALPHABET) pairs.push(a + b);
+		}
+		const parts = [];
+		let chunk = "";
+		const whole = bytes.length - bytes.length % 3;
+		for (let i = 0; i < whole; i += 3) {
+			const n = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+			chunk += pairs[n >> 12] + pairs[n & 4095];
+			if (chunk.length > 8192) {
+				parts.push(chunk);
+				chunk = "";
+			}
+		}
+		if (whole < bytes.length) {
+			const two = whole + 1 < bytes.length;
+			const n = bytes[whole] << 16 | (two ? bytes[whole + 1] << 8 : 0);
+			chunk += pairs[n >> 12] + (two ? ALPHABET[n >> 6 & 63] : "=") + "=";
+		}
+		parts.push(chunk);
+		return parts.join("");
+	}
+	function decodeInScript(text) {
+		const clean = /[^A-Za-z0-9+/]/.test(text) ? text.replace(/[^A-Za-z0-9+/]+/g, "") : text;
+		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
+		const whole = clean.length - clean.length % 4;
+		let o = 0;
+		let i = 0;
+		for (; i < whole; i += 4) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | LOOKUP[clean.charCodeAt(i + 2)] << 6 | LOOKUP[clean.charCodeAt(i + 3)];
+			out[o] = n >> 16;
+			out[o + 1] = n >> 8;
+			out[o + 2] = n;
+			o += 3;
+		}
+		if (o < out.length) {
+			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | (i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] << 6 : 0);
+			out[o++] = n >> 16;
+			if (o < out.length) out[o] = n >> 8;
+		}
+		return out;
+	}
 	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
 	function _typeof(o) {
 		"@babel/helpers - typeof";
@@ -9454,242 +9547,6 @@ var AccessibleSlidesEngine = (function(exports) {
 			configurable: !0,
 			writable: !0
 		}) : e[r] = t, e;
-	}
-	// engine/src/context.ts
-	/**
-	* The name of every option. The type makes sure none is missing, and
-	* macos/Tests/EngineTypesTests.swift checks that the Mac app sends the same ones.
-	*/
-	var RUN_OPTIONS = {
-		enabled: true,
-		settings: true,
-		excluded: true,
-		reviewed: true,
-		altText: true,
-		captions: true,
-		titles: true,
-		commentDate: true,
-		languageHints: true,
-		pictureText: true,
-		suggestAsComments: true,
-		readingOrder: true,
-		listed: true,
-		newWording: true
-	};
-	var Context = class {
-		*slides() {
-			const total = this.pkg.slides.length;
-			for (const slide of this.pkg.slides) {
-				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
-				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
-				yield slide;
-			}
-		}
-		constructor(pkg, mode, options) {
-			_defineProperty(this, "pkg", void 0);
-			_defineProperty(this, "mode", void 0);
-			_defineProperty(this, "pass", "Preparing slides");
-			_defineProperty(
-				this,
-				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
-				"step",
-				0
-			);
-			_defineProperty(this, "steps", 1);
-			_defineProperty(this, "items", []);
-			_defineProperty(
-				this,
-				/** Entries for the overview slide, set when one will be added at the end of the run. */
-				"overview",
-				null
-			);
-			_defineProperty(this, "options", void 0);
-			_defineProperty(this, "settings", void 0);
-			_defineProperty(
-				this,
-				/** The checks at the WCAG level chosen in Settings, by id. A check above the level is not here, and is never made. */
-				"checks",
-				void 0
-			);
-			_defineProperty(this, "presentation", void 0);
-			_defineProperty(
-				this,
-				/**
-				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
-				* the slides as they were opened. Later checks reorder shapes (reading
-				* order), so keys worked out again afterwards could swap between images
-				* that share a shape id, and alt text would land on the wrong image.
-				*/
-				"imageKeys",
-				/* @__PURE__ */ new Map()
-			);
-			_defineProperty(
-				this,
-				/** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
-				"readingKeys",
-				/* @__PURE__ */ new Map()
-			);
-			_defineProperty(
-				this,
-				/** Runs nobody can see (see checks-hidden.ts). Later checks never bring them into view: they may be answers or notes. */
-				"hiddenText",
-				/* @__PURE__ */ new Set()
-			);
-			_defineProperty(
-				this,
-				/** What each item, or picture by its key, was found on: the shapes, or 'slide' for the whole slide. */
-				"marks",
-				/* @__PURE__ */ new Map()
-			);
-			this.pkg = pkg;
-			this.mode = mode;
-			this.options = {
-				...options,
-				...options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, {
-					...d,
-					text: plainText(d.text ?? "")
-				}])) } : {},
-				...options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, {
-					...d,
-					text: plainText(d.text ?? "").replace(/\s+/g, " ")
-				}])) } : {}
-			};
-			this.settings = {
-				...DEFAULT_SETTINGS,
-				...options.settings ?? {}
-			};
-			if (!LEVELS.includes(this.settings.wcagLevel)) this.settings.wcagLevel = DEFAULT_SETTINGS.wcagLevel;
-			this.checks = new Map(checksAt(this.settings.wcagLevel).map((c) => [c.id, c]));
-			this.presentation = pkg.xml("ppt/presentation.xml");
-		}
-		/** The smallest body text, in points on these slides: the size chosen in Settings, scaled up on slides larger than standard. */
-		get minimumPoints() {
-			return Math.round(this.settings.minimumPointSize * this.pkg.scale);
-		}
-		/** The least contrast text may have at the chosen level. */
-		contrastNeeded(large) {
-			if (this.settings.wcagLevel === "AAA") return large ? 4.5 : 7;
-			return large ? 3 : 4.5;
-		}
-		enabled(checkId) {
-			const check = this.checks.get(checkId);
-			return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
-		}
-		/**
-		* True when a person has looked at something that was not changed and ticked
-		* it. The mark is not the one for keeping a change, so a change that was
-		* kept and later taken back still asks to be looked at.
-		*/
-		sawFlag(id) {
-			return !!this.options.reviewed?.includes(`${id}:flag`);
-		}
-		/** True when a person is asked about what this check found. */
-		lists(checkId) {
-			const { listed } = this.options;
-			return !listed || listed.includes(checkId) || checkId === "alt-text" || checkId === "slide-titles";
-		}
-		isLeft({ id, checkId, status }) {
-			return this.lists(checkId) && (status === "needs-review" || status === "flag" && !this.sawFlag(id));
-		}
-		/** Marks a change that was taken back: nothing was fixed, so a person has to look. */
-		flag(item) {
-			item.status = "flag";
-			item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
-		}
-		/**
-		* Remembers where an item is, for the outline in Preview (see areas.ts).
-		* Call before changing the file: the shape each element is in is kept, as
-		* the change may replace the element.
-		*/
-		mark(key, slide, found) {
-			if (this.mode === "analyse") return;
-			const entry = this.marks.get(key) ?? {
-				slide,
-				marks: /* @__PURE__ */ new Set()
-			};
-			this.marks.set(key, entry);
-			if (found === "slide") entry.marks.add("slide");
-			else for (const el of found) {
-				const shape = enclosingShape(el);
-				if (shape) entry.marks.add(shape);
-			}
-		}
-		/**
-		* Marks a change to the background of `slides`. One made in the template is
-		* listed under the first slide, so it is only marked if it can be seen there.
-		*/
-		markBackground(checkId, slideId, slides) {
-			const shown = slides.find((s) => s.number === (slideId || 1));
-			if (shown) this.mark(`${checkId}:${slideId}`, shown, "slide");
-		}
-		/**
-		* Records a finding and says whether the caller should change the file.
-		* `reviewed` overrides the default review state for checks whose changes
-		* need a person to confirm them. `changes` is how many of the things found
-		* the caller will change, when that is not all of them. `chosen` marks what
-		* a person asked for themselves, which is done even if the check is off. `left` is how many are
-		* left to check, when that can be more than one.
-		*/
-		report(checkId, slide, finding) {
-			const check = this.checks.get(checkId);
-			if (!check) return false;
-			const id = `${checkId}:${slide}`;
-			const { behaviour } = check;
-			const severity = finding.severity === "suggestion" && check.standard === "wcag" ? behaviour === "auto" ? "fail" : "review" : finding.severity;
-			const canFix = finding.canFix ?? behaviour !== "flag";
-			let status;
-			let fix = false;
-			if (this.mode === "analyse") status = "found";
-			else if (!finding.chosen && !this.enabled(checkId)) status = "off";
-			else if (this.options.excluded?.includes(id)) status = "excluded";
-			else if (!canFix) status = "flag";
-			else {
-				fix = true;
-				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
-			}
-			const changed = fix ? finding.changes ?? finding.count : 0;
-			const left = this.isLeft({
-				id,
-				checkId,
-				status
-			}) ? finding.left ?? 1 : 0;
-			const existing = this.items.find((i) => i.id === id);
-			if (existing) {
-				existing.count += finding.count;
-				existing.changed += changed;
-				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
-				if ([existing.status, status].sort().join() === "fixed,flag") existing.status = this.options.reviewed?.includes(id) ? "fixed" : "needs-review";
-				else if (existing.status === "flag" || status === "needs-review") existing.status = status;
-				existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
-			} else this.items.push({
-				id,
-				checkId,
-				slide,
-				count: finding.count,
-				changed,
-				left,
-				severity,
-				detail: finding.detail,
-				status,
-				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {}
-			});
-			return fix;
-		}
-	};
-	/** The shape an element belongs to, or the element itself when it is one. */
-	function enclosingShape(el) {
-		let node = el ?? null;
-		while (node && ![
-			"sp",
-			"pic",
-			"graphicFrame",
-			"cxnSp",
-			"grpSp"
-		].includes(node.localName ?? "")) node = node.parentNode;
-		return node;
-	}
-	function plural(n, one, many = `${one}s`) {
-		return `${n} ${n === 1 ? one : many}`;
 	}
 	// engine/src/zip.ts
 	var UTF8_NAME = 2048;
@@ -9990,6 +9847,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		}
 		loadSlides(pres) {
 			const presRels = this.rels("ppt/presentation.xml");
+			const stylesPath = presRels.find((r) => r.type.endsWith("/tableStyles"))?.target;
+			const tableStyles = stylesPath ? this.xml(stylesPath) : null;
 			const list = path(pres.documentElement, NS.p, "sldIdLst");
 			(list ? kids(list, NS.p, "sldId") : []).forEach((sldId) => {
 				const rid = sldId.getAttributeNS(NS.r, "id");
@@ -10008,7 +9867,8 @@ var AccessibleSlidesEngine = (function(exports) {
 					layoutPath,
 					master: masterPath ? this.xml(masterPath) : null,
 					masterPath,
-					theme: themePath ? this.xml(themePath) : null
+					theme: themePath ? this.xml(themePath) : null,
+					tableStyles
 				});
 			});
 		}
@@ -10238,6 +10098,1809 @@ var AccessibleSlidesEngine = (function(exports) {
 		let id = Math.max(255, ...used) + 1;
 		if (id >= 0x80000000) for (id = 256; used.has(id);) id++;
 		return id;
+	}
+	// engine/src/geometry.ts
+	var EMU_PER_POINT$1 = 12700;
+	function xfrmOf(el) {
+		if (!el) return null;
+		const spPr = kid(el, NS.p, "spPr") ?? kid(el, NS.p, "grpSpPr");
+		return (spPr ? kid(spPr, NS.a, "xfrm") : kid(el, NS.p, "xfrm")) ?? null;
+	}
+	function boxOf(xfrm) {
+		const off = xfrm ? kid(xfrm, NS.a, "off") : null;
+		const ext = xfrm ? kid(xfrm, NS.a, "ext") : null;
+		if (!off || !ext) return null;
+		const box = {
+			x: Number(off.getAttribute("x") ?? 0),
+			y: Number(off.getAttribute("y") ?? 0),
+			cx: Number(ext.getAttribute("cx") ?? 0),
+			cy: Number(ext.getAttribute("cy") ?? 0)
+		};
+		return [
+			box.x,
+			box.y,
+			box.cx,
+			box.cy
+		].every(Number.isFinite) ? box : null;
+	}
+	/**
+	* True when the shape sits inside a group, whose coordinates are scaled,
+	* including inside a group's mc:AlternateContent.
+	*/
+	function inGroup(el) {
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName === "grpSp") return true;
+			if (node.localName === "spTree") return false;
+		}
+		return false;
+	}
+	/**
+	* True when the shape's text runs across the slide the ordinary way: the box
+	* is not rotated (rot) and the text is not vertical or turned (bodyPr vert or
+	* rot). Room for text is only measured for upright text.
+	*/
+	function isUpright(shape) {
+		if (Number(xfrmOf(shape.el)?.getAttribute("rot") ?? 0) % 216e5 !== 0) return false;
+		const bodyPr = kid(kid(shape.el, NS.p, "txBody"), NS.a, "bodyPr");
+		const vert = bodyPr?.getAttribute("vert");
+		if (vert && vert !== "horz") return false;
+		return Number(bodyPr?.getAttribute("rot") ?? 0) % 216e5 === 0;
+	}
+	/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
+	function placedBy(shape, slide) {
+		const own = xfrmOf(shape.el);
+		if (boxOf(own) || !shape.placeholder) return own;
+		const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
+		if (boxOf(fromLayout)) return fromLayout;
+		return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
+	}
+	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
+	function shapeBox(shape, slide) {
+		return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
+	}
+	/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
+	function turned(box, rot) {
+		const angle = rot / 6e4 % 180 * (Math.PI / 180);
+		if (!angle) return {
+			...box,
+			exact: true
+		};
+		const cos = Math.abs(Math.cos(angle));
+		const sin = Math.abs(Math.sin(angle));
+		const cx = box.cx * cos + box.cy * sin;
+		const cy = box.cx * sin + box.cy * cos;
+		return {
+			x: box.x + (box.cx - cx) / 2,
+			y: box.y + (box.cy - cy) / 2,
+			cx,
+			cy,
+			exact: rot % 54e5 === 0
+		};
+	}
+	/**
+	* Where the shape is drawn on the slide, with its rotation and the scaling of
+	* any groups it is in worked out. Null if unknown, including inside a group
+	* that is itself turned. For seeing what lies behind what; text is only ever
+	* resized using shapeBox().
+	*/
+	function drawnBox(shape, slide) {
+		const xfrm = placedBy(shape, slide);
+		const box = boxOf(xfrm);
+		if (!box) return null;
+		let out = turned(box, Number(xfrm?.getAttribute("rot") ?? 0));
+		for (let node = shape.el.parentNode; node && node.localName !== "spTree"; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const group = xfrmOf(node);
+			if (!group) continue;
+			const at = boxOf(group);
+			const chOff = kid(group, NS.a, "chOff");
+			const chExt = kid(group, NS.a, "chExt");
+			if (!at || !chOff || !chExt || Number(group.getAttribute("rot") ?? 0) || ["1", "true"].includes(group.getAttribute("flipH") ?? "") || ["1", "true"].includes(group.getAttribute("flipV") ?? "")) return null;
+			const scale = (size, inside) => inside > 0 ? size / inside : 1;
+			const sx = scale(at.cx, Number(chExt.getAttribute("cx")));
+			const sy = scale(at.cy, Number(chExt.getAttribute("cy")));
+			out = {
+				x: at.x + (out.x - Number(chOff.getAttribute("x"))) * sx,
+				y: at.y + (out.y - Number(chOff.getAttribute("y"))) * sy,
+				cx: out.cx * sx,
+				cy: out.cy * sy,
+				exact: out.exact
+			};
+		}
+		return out;
+	}
+	function placeOf(shape, slide) {
+		const xfrm = placedBy(shape, slide);
+		const grouped = inGroup(shape.el);
+		const box = grouped ? drawnBox(shape, slide) : boxOf(xfrm);
+		if (!box || box.cx <= 0 || box.cy <= 0) return null;
+		const rot = Number(xfrm?.getAttribute("rot") ?? 0);
+		const flipped = (name) => ["1", "true"].includes(xfrm?.getAttribute(name) ?? "");
+		return {
+			box,
+			rot: grouped ? 0 : rot,
+			flipH: flipped("flipH"),
+			flipV: flipped("flipV"),
+			sure: !grouped || rot % 216e5 === 0
+		};
+	}
+	var overlaps = (a, b) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
+	function overlapShare(inner, outer) {
+		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
+		const h = Math.min(inner.y + inner.cy, outer.y + outer.cy) - Math.max(inner.y, outer.y);
+		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
+		return w * h / (inner.cx * inner.cy);
+	}
+	var DRAWN = [
+		"sp",
+		"pic",
+		"graphicFrame",
+		"cxnSp"
+	];
+	/**
+	* Every shape in the order it is drawn, with the shapes in groups and in
+	* mc:AlternateContent (whose first choice PowerPoint draws) in their place.
+	*/
+	function drawingOrder(parent, out = []) {
+		for (const el of kids(parent)) if (el.namespaceURI === NS.mc && el.localName === "AlternateContent") {
+			const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
+			if (choice) drawingOrder(choice, out);
+		} else if (el.localName === "grpSp") drawingOrder(el, out);
+		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
+		return out;
+	}
+	function drawingOf(slide) {
+		const drawn = (doc) => {
+			const tree = doc ? spTree(doc) : null;
+			return tree ? drawingOrder(tree).map(shapeInfo) : [];
+		};
+		const showMaster = (doc) => doc?.documentElement?.getAttribute("showMasterSp") !== "0";
+		const artwork = (doc) => drawn(doc).filter((info) => !info.placeholder);
+		const layout = showMaster(slide.doc) ? artwork(slide.layout) : [];
+		const master = showMaster(slide.doc) && showMaster(slide.layout) ? artwork(slide.master) : [];
+		const shapes = [
+			...master,
+			...layout,
+			...drawn(slide.doc)
+		].map((info) => ({
+			info,
+			box: drawnBox(info, slide)
+		}));
+		return {
+			shapes,
+			place: new Map(shapes.map(({ info }, i) => [info.el, i])),
+			own: master.length + layout.length
+		};
+	}
+	var kept = null;
+	/**
+	* Runs `read` with the slide's drawing worked out once, not again for each
+	* text box. `read` must not change the slide.
+	*/
+	function withDrawing(slide, read) {
+		kept = {
+			slide,
+			drawing: drawingOf(slide)
+		};
+		try {
+			return read();
+		} finally {
+			kept = null;
+		}
+	}
+	/**
+	* What is drawn directly behind the text box: a solid shape colour, 'complex'
+	* for a photo, chart, gradient or anything that cannot be measured, or null
+	* when nothing covers it (so the slide background shows).
+	*/
+	/** Share of a text box a shape must cover to count as the whole background. */
+	var FULLY_BEHIND = .9;
+	function whatIsBehind(shape, slide, fillKind) {
+		const drawn = drawnBox(shape, slide);
+		if (!drawn) return { kind: "complex" };
+		const box = {
+			...drawn,
+			cx: Math.max(1, drawn.cx),
+			cy: Math.max(1, drawn.cy)
+		};
+		const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+		for (let i = (place.get(shape.el) ?? own) - 1; i >= 0; i--) {
+			const { info, box: other } = shapes[i];
+			if (!other) {
+				if (info.kind === "cxnSp") continue;
+				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
+				if (fillKind(info.el) === "none") continue;
+				return { kind: "complex" };
+			}
+			const share = overlapShare(box, other);
+			if (share < .25) continue;
+			if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
+			if (info.kind === "cxnSp") continue;
+			const kind = fillKind(info.el);
+			if (kind === "none") continue;
+			if (kind === "complex") return { kind: "complex" };
+			if (share < FULLY_BEHIND || !other.exact) return { kind: "complex" };
+			return {
+				kind: "solid",
+				el: info.el
+			};
+		}
+		return null;
+	}
+	/** Everything drawn under a shape that touches it, the furthest back first, and whether it lies under all of it. */
+	function shapesUnder(shape, slide) {
+		const box = drawnBox(shape, slide);
+		const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+		return shapes.slice(0, place.get(shape.el) ?? own).flatMap(({ info, box: other }) => {
+			const share = box && other ? overlapShare(box, other) : 1;
+			return share > 0 ? [{
+				info,
+				fully: !!other?.exact && share >= FULLY_BEHIND
+			}] : [];
+		});
+	}
+	/** Shapes that overlap this one, nearest first, and how much of it each covers. One with no known place may cover it all. */
+	function overlapping(shape, slide) {
+		const box = drawnBox(shape, slide);
+		const { shapes, place } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+		const at = place.get(shape.el);
+		if (!box || at === void 0) return {
+			behind: [],
+			inFront: []
+		};
+		const overlap = ({ info, box: other }) => ({
+			info,
+			share: other ? overlapShare(box, other) : 1,
+			exact: !!other?.exact
+		});
+		const covers = (list) => list.map(overlap).filter((o) => o.share > 0);
+		return {
+			behind: covers(shapes.slice(0, at)).reverse(),
+			inFront: covers(shapes.slice(at + 1))
+		};
+	}
+	/**
+	* Average advance width of English text, in em, measured from the font files
+	* (or from a metric-compatible font with the same widths). Used so a change
+	* of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
+	* when deciding whether text still fits. Fonts not listed use 0.6 em, which
+	* is wider than any listed font but OpenDyslexic, so unknown fonts are
+	* measured cautiously.
+	*/
+	var AVERAGE_WIDTH = {
+		"atkinson hyperlegible next": .441,
+		"atkinson hyperlegible": .441,
+		calibri: .408,
+		"calibri light": .408,
+		arial: .443,
+		helvetica: .443,
+		"helvetica neue": .443,
+		"times new roman": .406,
+		verdana: .506,
+		"open sans": .465,
+		lexend: .486,
+		lato: .44,
+		"comic neue": .429,
+		opendyslexic: .776
+	};
+	/** True when the font's width has been measured, so an estimate can rely on it. */
+	var isMeasuredFont = (font) => !!font && font.trim().toLowerCase() in AVERAGE_WIDTH;
+	/** The width used for unlisted fonts when a low estimate is the cautious one: that of the narrowest listed font. */
+	var NARROWEST_WIDTH = Math.min(...Object.values(AVERAGE_WIDTH));
+	/** Average glyph width in em for a font name (theme font names resolved first). */
+	function averageGlyphWidth(font, unlisted = .6) {
+		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || unlisted;
+	}
+	/**
+	* Height of a line of single-spaced text, in em, read from the font files
+	* (or from a metric-compatible font). Fonts not listed use 1.2 em.
+	*/
+	var LINE_HEIGHT = {
+		"atkinson hyperlegible next": 1.3,
+		"atkinson hyperlegible": 1.24,
+		calibri: 1.22,
+		arial: 1.15,
+		"times new roman": 1.15,
+		verdana: 1.16,
+		"open sans": 1.36,
+		lexend: 1.25,
+		"comic neue": 1.15,
+		opendyslexic: 1.82
+	};
+	/** Height of a single-spaced line in em for a font name (theme font names resolved first). */
+	function lineHeight(font) {
+		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
+	}
+	/**
+	* The line spacing to aim for, in percent, for text with this line height.
+	* 1.5 lines of a font with the usual 1.2 em is 1.8 em. OpenDyslexic has that
+	* at single spacing, and at 1.5 its lines would be 2.7 em apart.
+	*/
+	var wantedSpacing = (lineEm) => lineEm >= 1.8 ? 100 : 150;
+	/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
+	var FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
+	/**
+	* An estimate of the height the text needs. Each run's characters are given
+	* the average width of its font (bold 6% wider) with a 5% margin for
+	* caution, and lines break between words, as PowerPoint does, so a long word
+	* that does not fit on a line starts the next one. Lines are 1.2 em, or the
+	* height `lineOf` gives, times the line spacing. Paragraph indents and the space before and after
+	* paragraphs are counted when `roomOf` is given.
+	*/
+	function estimateText(txBody, width, sizeOf, spacingOf, glyphOf = () => .6, roomOf = () => ({
+		indent: 0,
+		before: 0,
+		after: 0
+	}), lineOf = () => 1.2) {
+		const bodyPr = kid(txBody, NS.a, "bodyPr");
+		const wrap = bodyPr?.getAttribute("wrap") !== "none";
+		const lIns = Number(bodyPr?.getAttribute("lIns") ?? 91440);
+		const rIns = Number(bodyPr?.getAttribute("rIns") ?? 91440);
+		let height = Number(bodyPr?.getAttribute("tIns") ?? 45720) + Number(bodyPr?.getAttribute("bIns") ?? 45720);
+		let widest = 0;
+		const widths = /* @__PURE__ */ new Map();
+		paragraphs(txBody).forEach((paragraph, index) => {
+			const room = roomOf(paragraph, index);
+			const usable = Math.max(1, width - lIns - rIns - room.indent);
+			const sizes = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld").map((r) => sizeOf(r, paragraph));
+			const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, "endParaRPr") ?? paragraph, paragraph);
+			const stretches = [{
+				words: [0],
+				spaces: [0]
+			}];
+			let i = 0;
+			for (const child of kids(paragraph, NS.a)) if (child.localName === "br") stretches.push({
+				words: [0],
+				spaces: [0]
+			});
+			else if (child.localName === "r" || child.localName === "fld") {
+				const t = textOf(kid(child, NS.a, "t"));
+				const rPr = kid(child, NS.a, "rPr");
+				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
+				const em = sizes[i] * EMU_PER_POINT$1;
+				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
+				const stretch = stretches[stretches.length - 1];
+				for (const ch of t) if (ch === " " || ch === "	") {
+					stretch.spaces[stretch.spaces.length - 1] += glyph;
+					if (stretch.words[stretch.words.length - 1] > 0) {
+						stretch.words.push(0);
+						stretch.spaces.push(0);
+					}
+				} else stretch.words[stretch.words.length - 1] += FULL_WIDTH.test(ch) ? em : glyph;
+				i++;
+			}
+			let lines = 0;
+			for (const { words, spaces } of stretches) {
+				const unwrapped = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0) + lIns + rIns + room.indent;
+				widest = Math.max(widest, unwrapped);
+				widths.set(paragraph, Math.max(widths.get(paragraph) ?? 0, unwrapped));
+				if (!wrap) {
+					lines += 1;
+					continue;
+				}
+				let count = 1;
+				let line = 0;
+				words.forEach((word, n) => {
+					if (line > 0 && line + word > usable) {
+						count++;
+						line = 0;
+					}
+					if (word > usable) {
+						count += Math.ceil(word / usable) - 1;
+						line = word % usable;
+					} else line += word;
+					line += spaces[n];
+				});
+				lines += count;
+			}
+			height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT$1 + room.after;
+		});
+		return {
+			height,
+			widest,
+			widths
+		};
+	}
+	/** Gives the shape its own position (copied from its placeholder if inherited) and sets its height. */
+	function setShapeBox(shape, box) {
+		const spPr = kid(shape.el, NS.p, "spPr");
+		if (!spPr) return;
+		let xfrm = kid(spPr, NS.a, "xfrm");
+		if (!xfrm) {
+			xfrm = make(spPr.ownerDocument, NS.a, "a:xfrm");
+			insertOrdered(spPr, xfrm, SPPR_ORDER);
+		}
+		let off = kid(xfrm, NS.a, "off");
+		let ext = kid(xfrm, NS.a, "ext");
+		if (!off) {
+			off = make(xfrm.ownerDocument, NS.a, "a:off");
+			xfrm.insertBefore(off, xfrm.firstChild);
+		}
+		if (!ext) {
+			ext = make(xfrm.ownerDocument, NS.a, "a:ext");
+			xfrm.appendChild(ext);
+		}
+		off.setAttribute("x", String(Math.round(box.x)));
+		off.setAttribute("y", String(Math.round(box.y)));
+		ext.setAttribute("cx", String(Math.round(box.cx)));
+		ext.setAttribute("cy", String(Math.round(box.cy)));
+	}
+	// engine/src/edit.ts
+	/** a:rPr must be the first child of a:r, a:fld and a:br. */
+	function ensureRunProps(run) {
+		const existing = kid(run, NS.a, "rPr");
+		if (existing) return existing;
+		const rPr = make(run.ownerDocument, NS.a, "a:rPr");
+		run.insertBefore(rPr, run.firstChild);
+		return rPr;
+	}
+	/** a:pPr must be the first child of a:p. */
+	function ensureParagraphProps(p) {
+		const existing = kid(p, NS.a, "pPr");
+		if (existing) return existing;
+		const pPr = make(p.ownerDocument, NS.a, "a:pPr");
+		p.insertBefore(pPr, p.firstChild);
+		return pPr;
+	}
+	function solidFill(doc, rgb) {
+		const fill = make(doc, NS.a, "a:solidFill");
+		fill.appendChild(make(doc, NS.a, "a:srgbClr", { val: rgbToHex(rgb) }));
+		return fill;
+	}
+	/** Replaces whatever fill an a:rPr, p:spPr or a:ln has with a solid colour. */
+	function setFill(parent, rgb, order) {
+		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
+		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
+	}
+	var LINK_COLOUR_URI = "{A12FA001-AC4F-418D-AE19-62706E023703}";
+	/**
+	* True when a link is drawn in its text's own colour. PowerPoint draws links
+	* in the theme's link colour, whatever colour the text has, unless the link
+	* has this setting (PowerPoint 2019 and later).
+	*/
+	function linkUsesTextColour(link) {
+		return kids(kid(link, NS.a, "extLst") ?? link, NS.a, "ext").some((ext) => kids(ext, NS.ahyp, "hlinkClr").some((c) => c.getAttribute("val") === "tx"));
+	}
+	function useTextColour(link) {
+		if (linkUsesTextColour(link)) return;
+		const doc = link.ownerDocument;
+		let extLst = kid(link, NS.a, "extLst");
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			link.appendChild(extLst);
+		}
+		for (const old of kids(extLst, NS.a, "ext")) if (old.getAttribute("uri") === LINK_COLOUR_URI) remove(old);
+		const ext = make(doc, NS.a, "a:ext", { uri: LINK_COLOUR_URI });
+		ext.appendChild(make(doc, NS.ahyp, "ahyp:hlinkClr", { val: "tx" }));
+		extLst.appendChild(ext);
+	}
+	function setRunColour(run, rgb) {
+		const rPr = ensureRunProps(run);
+		setFill(rPr, rgb, RPR_ORDER);
+		const link = kid(rPr, NS.a, "hlinkClick");
+		if (link) useTextColour(link);
+	}
+	function setLatinFont(rPr, typeface) {
+		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
+		latin.setAttribute("typeface", typeface);
+		latin.removeAttribute("panose");
+		latin.removeAttribute("pitchFamily");
+		latin.removeAttribute("charset");
+	}
+	function setLineSpacing(pPr, percent) {
+		const old = kid(pPr, NS.a, "lnSpc");
+		if (old) remove(old);
+		const doc = pPr.ownerDocument;
+		const lnSpc = make(doc, NS.a, "a:lnSpc");
+		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
+		insertOrdered(pPr, lnSpc, PPR_ORDER);
+	}
+	/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
+	var BULLET_INDENT = 342900;
+	/**
+	* Gives a paragraph a real bullet of its own, in place of any other bullet
+	* settings (a second choice of either kind would make the file invalid).
+	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
+	* the bullet against the first letter, so an indent with no room is replaced.
+	*/
+	function setBullet(pPr, number) {
+		const doc = pPr.ownerDocument;
+		for (const old of kids(pPr, NS.a)) if ([
+			"buNone",
+			"buAutoNum",
+			"buChar",
+			"buBlip",
+			"buFontTx"
+		].includes(old.localName ?? "")) remove(old);
+		const margin = Number(pPr.getAttribute("marL") ?? 0);
+		const left = margin > 0 ? margin : BULLET_INDENT;
+		if (left !== margin) pPr.setAttribute("marL", String(left));
+		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
+		if (number) {
+			insertOrdered(pPr, make(doc, NS.a, "a:buAutoNum", number), PPR_ORDER);
+			return;
+		}
+		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
+		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
+	}
+	/** Replaces the slide, layout or master background with a solid colour. */
+	function setBackground(doc, rgb) {
+		const cSld = kid(doc.documentElement, NS.p, "cSld");
+		if (!cSld) return;
+		const old = kid(cSld, NS.p, "bg");
+		if (old) remove(old);
+		const bg = make(doc, NS.p, "p:bg");
+		const bgPr = make(doc, NS.p, "p:bgPr");
+		bgPr.appendChild(solidFill(doc, rgb));
+		bgPr.appendChild(make(doc, NS.a, "a:effectLst"));
+		bg.appendChild(bgPr);
+		cSld.insertBefore(bg, cSld.firstChild);
+	}
+	var DECORATIVE_URI = "{C183D7F6-B498-43B3-948B-1728B52AA6E4}";
+	function isDecorative(cNvPr) {
+		const extLst = kid(cNvPr, NS.a, "extLst");
+		if (!extLst) return false;
+		return kids(extLst, NS.a, "ext").some((ext) => {
+			if (ext.getAttribute("uri") !== DECORATIVE_URI) return false;
+			return kids(ext).find((k) => k.localName === "decorative")?.getAttribute("val") === "1";
+		});
+	}
+	/** Marks an image as decorative the way PowerPoint 365 does. */
+	function setDecorative(cNvPr, decorative) {
+		const doc = cNvPr.ownerDocument;
+		let extLst = kid(cNvPr, NS.a, "extLst");
+		const existing = extLst ? kids(extLst, NS.a, "ext").find((e) => e.getAttribute("uri") === DECORATIVE_URI) : void 0;
+		if (existing) remove(existing);
+		if (!decorative) {
+			if (extLst && kids(extLst).length === 0) remove(extLst);
+			return;
+		}
+		if (!extLst) {
+			extLst = make(doc, NS.a, "a:extLst");
+			cNvPr.appendChild(extLst);
+		}
+		const ext = make(doc, NS.a, "a:ext", { uri: DECORATIVE_URI });
+		const flag = make(doc, NS.adec, "adec:decorative", { val: "1" });
+		ext.appendChild(flag);
+		extLst.appendChild(ext);
+	}
+	/** Replaces the text of a text body with one paragraph. */
+	function setBodyText(txBody, text, lang) {
+		const doc = txBody.ownerDocument;
+		const existing = kids(txBody, NS.a, "p");
+		const keepPPr = existing[0] ? kid(existing[0], NS.a, "pPr") : null;
+		for (const p of existing) remove(p);
+		const p = make(doc, NS.a, "a:p");
+		if (keepPPr) p.appendChild(keepPPr);
+		const r = make(doc, NS.a, "a:r");
+		r.appendChild(make(doc, NS.a, "a:rPr", lang ? {
+			lang,
+			dirty: "0"
+		} : { dirty: "0" }));
+		const t = make(doc, NS.a, "a:t");
+		t.appendChild(doc.createTextNode(text));
+		r.appendChild(t);
+		p.appendChild(r);
+		txBody.appendChild(p);
+	}
+	// engine/src/table-style.ts
+	/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
+	var NO_TABLE_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
+	/** "Medium Style 2 – Accent 1", which PowerPoint gives every new table, as PowerPoint writes it. */
+	var DEFAULT_STYLE_ID = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}";
+	var part = (name, colour, fill, tint = "", bold = "") => `<a:${name}><a:tcTxStyle${bold}><a:schemeClr val="${colour}"/></a:tcTxStyle><a:tcStyle><a:fill><a:solidFill><a:schemeClr val="${fill}">${tint}</a:schemeClr></a:solidFill></a:fill></a:tcStyle></a:${name}>`;
+	var DEFAULT_STYLE = `<a:tblStyle xmlns:a="${NS.a}">${part("wholeTbl", "dk1", "accent1", "<a:tint val=\"20000\"/>")}` + ["band1H", "band1V"].map((band) => part(band, "dk1", "accent1", "<a:tint val=\"40000\"/>")).join("") + [
+		"lastCol",
+		"firstCol",
+		"lastRow",
+		"firstRow"
+	].map((edge) => part(edge, "lt1", "accent1", "", " b=\"on\"")).join("") + "</a:tblStyle>";
+	var defaultStyle = null;
+	function styleOf(table, slide) {
+		const id = path(table, NS.a, "tblPr", "tableStyleId")?.textContent?.trim();
+		if (!id) return null;
+		return (slide.tableStyles ? desc(slide.tableStyles, NS.a, "tblStyle").find((s) => s.getAttribute("styleId") === id) : null) ?? (id === DEFAULT_STYLE_ID ? defaultStyle ?? (defaultStyle = parseXml(DEFAULT_STYLE).documentElement) : null);
+	}
+	/** The table a cell is in, or null when this is not a cell. */
+	function tableOf(cell) {
+		let table = cell?.localName === "tc" ? cell : null;
+		while (table && table.localName !== "tbl") table = table.parentNode;
+		return table;
+	}
+	/**
+	* The parts of the table style that colour a cell, the strongest first: a
+	* header row wins over a first column, and both win over bands. Null when the
+	* style is not known, so its colours cannot be worked out. Empty for a table with no style.
+	*/
+	function styleParts(cell, slide) {
+		const table = tableOf(cell);
+		if (path(table, NS.a, "tblPr", "tableStyleId")?.textContent?.trim() === NO_TABLE_STYLE) return [];
+		const style = styleOf(table, slide);
+		if (!style) return null;
+		const tblPr = kid(table, NS.a, "tblPr");
+		const on = (name) => ["1", "true"].includes(tblPr?.getAttribute(name) ?? "");
+		const rows = kids(table, NS.a, "tr");
+		const cells = kids(cell.parentNode, NS.a, "tc");
+		const row = rows.indexOf(cell.parentNode);
+		const column = cells.indexOf(cell);
+		const band = (index) => index % 2 ? "band2" : "band1";
+		return [
+			on("firstRow") && row === 0 && "firstRow",
+			on("lastRow") && row === rows.length - 1 && "lastRow",
+			on("firstCol") && column === 0 && "firstCol",
+			on("lastCol") && column === cells.length - 1 && "lastCol",
+			on("bandRow") && `${band(row - (on("firstRow") ? 1 : 0))}H`,
+			on("bandCol") && `${band(column - (on("firstCol") ? 1 : 0))}V`,
+			"wholeTbl"
+		].flatMap((name) => name ? kids(style, NS.a, name) : []);
+	}
+	// engine/src/style.ts
+	function hexToRgb(hex) {
+		const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+		if (!m) return null;
+		const n = parseInt(m[1], 16);
+		return [
+			n >> 16 & 255,
+			n >> 8 & 255,
+			n & 255
+		];
+	}
+	function rgbToHex([r, g, b]) {
+		return [
+			r,
+			g,
+			b
+		].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+	}
+	function channel(v) {
+		const s = v / 255;
+		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+	}
+	/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
+	function fromLinear(v) {
+		return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
+	}
+	function luminance([r, g, b]) {
+		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
+	}
+	function contrast(a, b) {
+		const la = luminance(a);
+		const lb = luminance(b);
+		return (Math.max(la, lb) + .05) / (Math.min(la, lb) + .05);
+	}
+	/** Dark text from the shared design tokens, and white. */
+	var DARK_TEXT = [
+		29,
+		31,
+		35
+	];
+	var LIGHT_TEXT = [
+		255,
+		255,
+		255
+	];
+	var BLACK = [
+		0,
+		0,
+		0
+	];
+	var SOFT_BACKGROUND = [
+		250,
+		248,
+		243
+	];
+	/**
+	* Dark text or white, whichever stands out more. On a mid-tone neither may
+	* reach `needed`; pure black is used there if it stands out more still. (One
+	* of black and white always reaches 4.5:1, but not 7:1.)
+	*/
+	function bestTextColour(background, needed = 4.5) {
+		const best = contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
+		return contrast(best, background) < needed && contrast(BLACK, background) > contrast(best, background) ? BLACK : best;
+	}
+	/** `background` lightened or darkened just far enough for black or white text to reach `needed`. */
+	function panelColour(background, needed) {
+		for (let step = 0; step <= 100; step++) for (const towards of [LIGHT_TEXT, BLACK]) {
+			const colour = blend(towards, step / 100, background);
+			if (contrast(bestTextColour(colour, needed), colour) >= needed) return colour;
+		}
+		return LIGHT_TEXT;
+	}
+	function rgbToHsl([r, g, b]) {
+		const rr = r / 255, gg = g / 255, bb = b / 255;
+		const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
+		const l = (max + min) / 2;
+		if (max === min) return [
+			0,
+			0,
+			l
+		];
+		const d = max - min;
+		const s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		let h = 0;
+		if (max === rr) h = (gg - bb) / d + (gg < bb ? 6 : 0);
+		else if (max === gg) h = (bb - rr) / d + 2;
+		else h = (rr - gg) / d + 4;
+		return [
+			h / 6,
+			s,
+			l
+		];
+	}
+	function hslToRgb([h, s, l]) {
+		if (s === 0) return [
+			l * 255,
+			l * 255,
+			l * 255
+		];
+		const hue = (p, q, t) => {
+			if (t < 0) t += 1;
+			if (t > 1) t -= 1;
+			if (t < 1 / 6) return p + (q - p) * 6 * t;
+			if (t < .5) return q;
+			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+			return p;
+		};
+		const q = l < .5 ? l * (1 + s) : l + s - l * s;
+		const p = 2 * l - q;
+		return [
+			hue(p, q, h + 1 / 3) * 255,
+			hue(p, q, h) * 255,
+			hue(p, q, h - 1 / 3) * 255
+		];
+	}
+	function applyModifiers(rgb, colourEl) {
+		let out = rgb;
+		for (const mod of kids(colourEl, NS.a)) {
+			const val = Number(mod.getAttribute("val") ?? 0) / 1e5;
+			switch (mod.localName) {
+				case "lumMod": {
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
+						h,
+						s,
+						Math.min(1, l * val)
+					]);
+					break;
+				}
+				case "lumOff": {
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
+						h,
+						s,
+						Math.min(1, Math.max(0, l + val))
+					]);
+					break;
+				}
+				case "satMod": {
+					const [h, s, l] = rgbToHsl(out);
+					out = hslToRgb([
+						h,
+						Math.min(1, s * val),
+						l
+					]);
+					break;
+				}
+				case "shade":
+					out = out.map((c) => fromLinear(channel(c) * val));
+					break;
+				case "tint": out = out.map((c) => fromLinear(channel(c) * val + (1 - val)));
+			}
+		}
+		return out.map((c) => Math.round(c));
+	}
+	var PRESET = {
+		black: [
+			0,
+			0,
+			0
+		],
+		white: [
+			255,
+			255,
+			255
+		],
+		red: [
+			255,
+			0,
+			0
+		],
+		blue: [
+			0,
+			0,
+			255
+		],
+		green: [
+			0,
+			128,
+			0
+		],
+		yellow: [
+			255,
+			255,
+			0
+		]
+	};
+	function colourMap(slide) {
+		const map = {
+			bg1: "lt1",
+			tx1: "dk1",
+			bg2: "lt2",
+			tx2: "dk2"
+		};
+		const masterMap = path(slide.master?.documentElement, NS.p, "clrMap");
+		const apply = (el) => {
+			if (!el) return;
+			for (let i = 0; i < el.attributes.length; i++) {
+				const attr = el.attributes.item(i);
+				if (attr) map[attr.localName ?? attr.name] = attr.value;
+			}
+		};
+		apply(masterMap);
+		for (const doc of [slide.layout, slide.doc]) apply(firstDesc(path(doc?.documentElement, NS.p, "clrMapOvr"), NS.a, "overrideClrMapping"));
+		return map;
+	}
+	function themeColour(slide, name) {
+		const scheme = firstDesc(slide.theme, NS.a, "clrScheme");
+		if (!scheme) return null;
+		const mapped = colourMap(slide)[name] ?? name;
+		const el = kid(scheme, NS.a, mapped);
+		const choice = el ? kids(el, NS.a)[0] : null;
+		if (!choice) return null;
+		if (choice.localName === "srgbClr") return hexToRgb(choice.getAttribute("val") ?? "");
+		if (choice.localName === "sysClr") return hexToRgb(choice.getAttribute("lastClr") ?? "");
+		return null;
+	}
+	/** Resolves a colour choice element (a:srgbClr, a:schemeClr and so on). */
+	function resolveColour(el, slide, placeholderColour) {
+		if (!el) return null;
+		let base = null;
+		switch (el.localName) {
+			case "srgbClr":
+				base = hexToRgb(el.getAttribute("val") ?? "");
+				break;
+			case "sysClr":
+				base = hexToRgb(el.getAttribute("lastClr") ?? "");
+				break;
+			case "prstClr":
+				base = PRESET[el.getAttribute("val") ?? ""] ?? null;
+				break;
+			case "schemeClr": {
+				const val = el.getAttribute("val") ?? "";
+				base = val === "phClr" ? placeholderColour ?? null : themeColour(slide, val);
+				break;
+			}
+			default: base = null;
+		}
+		return base ? applyModifiers(base, el) : null;
+	}
+	/** Opacity of a colour choice element, from 0 to 1 (a:alpha, a:alphaMod, a:alphaOff). */
+	function opacity(colourEl) {
+		if (!colourEl) return 1;
+		let value = 1;
+		for (const mod of kids(colourEl, NS.a)) {
+			const val = Number(mod.getAttribute("val") ?? 1e5) / 1e5;
+			if (mod.localName === "alpha") value = val;
+			else if (mod.localName === "alphaMod") value *= val;
+			else if (mod.localName === "alphaOff") value += val;
+		}
+		return Math.min(1, Math.max(0, value));
+	}
+	/** The colour seen when `top` is drawn at `alpha` over `under`. */
+	function blend(top, alpha, under) {
+		return top.map((c, i) => Math.round(c * alpha + under[i] * (1 - alpha)));
+	}
+	/**
+	* Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. A
+	* see-through solid colour lets whatever is underneath show through, so it is
+	* 'complex' unless the caller asks for its opacity (`withAlpha`), as text
+	* colours do so that they can be blended with a known background.
+	*/
+	function fillOf(parent, slide, withAlpha = false) {
+		if (!parent) return void 0;
+		for (const child of kids(parent, NS.a)) {
+			if (!FILL.includes(child.localName ?? "")) continue;
+			if (child.localName === "noFill") return { kind: "none" };
+			if (child.localName === "solidFill") {
+				const choice = kids(child, NS.a)[0];
+				const rgb = resolveColour(choice, slide);
+				if (!rgb) return {
+					kind: "complex",
+					type: "unresolved"
+				};
+				const alpha = opacity(choice);
+				if (alpha >= 1) return {
+					kind: "solid",
+					rgb
+				};
+				if (alpha <= 0) return { kind: "none" };
+				return withAlpha ? {
+					kind: "solid",
+					rgb,
+					alpha
+				} : {
+					kind: "complex",
+					type: "transparent",
+					el: child
+				};
+			}
+			if (child.localName === "grpFill") return void 0;
+			return {
+				kind: "complex",
+				type: child.localName ?? "unknown",
+				el: child
+			};
+		}
+	}
+	function backgroundOf(doc, slide) {
+		const bg = path(doc?.documentElement, NS.p, "cSld", "bg");
+		if (!bg) return void 0;
+		const bgPr = kid(bg, NS.p, "bgPr");
+		if (bgPr) return fillOf(bgPr, slide);
+		const bgRef = kid(bg, NS.p, "bgRef");
+		if (bgRef) {
+			const idx = Number(bgRef.getAttribute("idx") ?? 0);
+			const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
+			return themeFill(slide, "bgFillStyleLst", idx - 1e3, colour);
+		}
+	}
+	/** A fill from one of the theme's lists, counted from 1, in the colour given. */
+	function themeFill(slide, name, index, colour) {
+		const list = firstDesc(slide.theme, NS.a, name);
+		const style = list && index > 0 ? kids(list, NS.a)[index - 1] : null;
+		if (style?.localName === "solidFill") {
+			const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
+			return rgb ? {
+				kind: "solid",
+				rgb
+			} : {
+				kind: "complex",
+				type: "unresolved"
+			};
+		}
+		return {
+			kind: "complex",
+			type: style?.localName ?? "theme",
+			...style ? {
+				el: style,
+				colour
+			} : {}
+		};
+	}
+	/** Where the effective background is defined, and what it is. */
+	function slideBackground(slide) {
+		for (const [doc, source] of [
+			[slide.doc, "slide"],
+			[slide.layout, "layout"],
+			[slide.master, "master"]
+		]) {
+			const fill = backgroundOf(doc, slide);
+			if (fill) return {
+				fill,
+				source
+			};
+		}
+		const lt1 = themeColour(slide, "bg1");
+		return {
+			fill: lt1 ? {
+				kind: "solid",
+				rgb: lt1
+			} : {
+				kind: "solid",
+				rgb: [
+					255,
+					255,
+					255
+				]
+			},
+			source: "default"
+		};
+	}
+	/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
+	function groupFill(el, slide) {
+		for (let node = el.parentNode; node; node = node.parentNode) {
+			if (node.localName !== "grpSp") continue;
+			const props = kid(node, NS.p, "grpSpPr");
+			if (!kid(props, NS.a, "grpFill")) return fillOf(props, slide);
+		}
+	}
+	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
+	function ownFill(el, slide) {
+		const own = fillOf(kid(el, NS.p, "spPr"), slide);
+		if (own) return own;
+		if (kid(kid(el, NS.p, "spPr"), NS.a, "grpFill")) return groupFill(el, slide);
+		const fillRef = path(el, NS.p, "style", "fillRef");
+		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
+			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
+			return rgb ? {
+				kind: "solid",
+				rgb
+			} : {
+				kind: "complex",
+				type: "style"
+			};
+		}
+	}
+	/**
+	* The fill a shape shows. A placeholder with none of its own takes that of its
+	* layout or master placeholder (for example a title box coloured in the template).
+	*/
+	var shownFill = (shape, slide) => lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f);
+	/**
+	* Fill behind a shape's text: its own fill, else whatever is drawn under it
+	* (a coloured band, a photo), else the slide background. A photo, gradient or
+	* anything that cannot be measured comes back as 'complex', so contrast fixes
+	* leave that text alone rather than guess.
+	*/
+	function shapeBackground(shape, slide) {
+		const own = shownFill(shape, slide);
+		if (own && own.kind !== "none") return own;
+		return fillBehind(shape, slide);
+	}
+	/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
+	function fillBehind(shape, slide) {
+		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
+		if (behind?.kind === "complex") return {
+			kind: "complex",
+			type: "behind"
+		};
+		if (behind?.kind === "solid") return ownFill(behind.el, slide);
+		return slideBackground(slide).fill;
+	}
+	/** The shape itself and the layout and master placeholders it takes its look from. */
+	function lookFrom(shape, slide) {
+		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
+		return [shape.el, ...inherited].filter((el) => !!el);
+	}
+	/**
+	* Changes the colour text sits on: a table cell, the text's own shape, a
+	* shape behind it, or the slide's background. The same places as
+	* textBackground(), in the same order. Returns null, for the caller to leave
+	* alone, when the colour comes from the layout or master, which other slides share.
+	*/
+	function backgroundPainter(body, shape, slide) {
+		const cell = shape.kind === "graphicFrame" ? body.parentNode : null;
+		if (cell && cellFill(cell, slide)?.kind === "solid") return (rgb) => paintCell(cell, rgb);
+		const paint = (el) => {
+			const spPr = kid(el, NS.p, "spPr");
+			return spPr && el.ownerDocument === slide.doc ? (rgb) => setFill(spPr, rgb, SPPR_ORDER) : null;
+		};
+		if (shape.kind === "sp" && shownFill(shape, slide)?.kind === "solid") return paint(shape.el);
+		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
+		if (behind) return behind.kind === "solid" ? paint(behind.el) : null;
+		return (rgb) => setBackground(slide.doc, rgb);
+	}
+	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
+	function hasInvisibleEdges(shape, slide) {
+		const looks = lookFrom(shape, slide);
+		const outline = (el) => {
+			const own = fillOf(path(el, NS.p, "spPr") && kid(path(el, NS.p, "spPr"), NS.a, "ln"), slide);
+			if (own) return own;
+			return Number(path(el, NS.p, "style", "lnRef")?.getAttribute("idx") ?? 0) > 0 ? {
+				kind: "complex",
+				type: "style"
+			} : void 0;
+		};
+		const shown = (read) => (looks.map(read).find((f) => f !== void 0)?.kind ?? "none") !== "none";
+		return !shown((el) => ownFill(el, slide)) && !shown(outline);
+	}
+	var TCPR_ORDER = [
+		"lnL",
+		"lnR",
+		"lnT",
+		"lnB",
+		"lnTlToBr",
+		"lnBlToTr",
+		"cell3D",
+		FILL,
+		"headers",
+		"extLst"
+	];
+	/** Gives a table cell a plain colour of its own. */
+	function paintCell(cell, rgb) {
+		let tcPr = kid(cell, NS.a, "tcPr");
+		if (!tcPr) {
+			tcPr = make(cell.ownerDocument, NS.a, "a:tcPr");
+			insertOrdered(cell, tcPr, [
+				"txBody",
+				"tcPr",
+				"extLst"
+			]);
+		}
+		setFill(tcPr, rgb, TCPR_ORDER);
+	}
+	/** A table cell's own fill, else the one its table style gives it. */
+	var cellFill = (cell, slide) => cell.localName === "tc" ? fillOf(kid(cell, NS.a, "tcPr"), slide) ?? styleFill(cell, slide) : void 0;
+	/** The fill the table style gives a cell that sets none. Undefined when the style leaves the cell unfilled. */
+	function styleFill(cell, slide) {
+		const parts = styleParts(cell, slide);
+		if (!parts) return {
+			kind: "complex",
+			type: "table style"
+		};
+		for (const part of parts) {
+			const tcStyle = kid(part, NS.a, "tcStyle");
+			const fill = fillOf(kid(tcStyle, NS.a, "fill"), slide);
+			if (fill) return fill;
+			const ref = kid(tcStyle, NS.a, "fillRef");
+			if (ref) return Number(ref.getAttribute("idx") ?? 0) > 0 ? themeFill(slide, "fillStyleLst", Number(ref.getAttribute("idx")), resolveColour(kids(ref, NS.a)[0], slide)) : { kind: "none" };
+		}
+	}
+	/**
+	* Fill behind one text body. Text in a table cell sits on the cell's own fill
+	* (a:tcPr), else on the one its table style gives it (header row, banded
+	* rows). A style that is not in the file is 'complex', so contrast fixes leave
+	* the text alone.
+	*/
+	function textBackground(body, shape, slide) {
+		if (shape.kind !== "graphicFrame") return shapeBackground(shape, slide);
+		const cell = body.parentNode;
+		if (!cell || cell.localName !== "tc") return {
+			kind: "complex",
+			type: "table"
+		};
+		const fill = cellFill(cell, slide);
+		return fill && fill.kind !== "none" ? fill : shapeBackground(shape, slide);
+	}
+	function levelStyle(container, level) {
+		return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
+	}
+	/** A shape's own list style. Its text body is in the p: namespace, the list style inside it in a:. */
+	var listStyle = (el) => path(path(el, NS.p, "txBody"), NS.a, "lstStyle");
+	/**
+	* The paragraph-level styles that apply to text in this shape, most specific
+	* first. Each entry is an a:lvlNpPr element and where it came from.
+	*/
+	function levelChain(shape, slide, presentation, level) {
+		const chain = [];
+		chain.push({
+			el: levelStyle(listStyle(shape.el), level),
+			origin: "shape"
+		});
+		if (shape.placeholder) {
+			for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), "layout"], [findMasterPlaceholder(slide.master, shape.placeholder), "master"]]) chain.push({
+				el: levelStyle(ph ? listStyle(ph.el) : null, level),
+				origin
+			});
+			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
+			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
+			chain.push({
+				el: levelStyle(kid(styles, NS.p, which), level),
+				origin: "txStyles"
+			});
+		} else chain.push({
+			el: levelStyle(path(presentation?.documentElement, NS.p, "defaultTextStyle"), level),
+			origin: "presentation"
+		});
+		return chain.filter((e) => !!e.el);
+	}
+	var DEFAULT_TEXT = parseXml(`<a:schemeClr xmlns:a="${NS.a}" val="tx1"/>`).documentElement;
+	function runStyle(run, paragraph, shape, slide, presentation) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		const rPr = run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr");
+		const props = [];
+		if (rPr) props.push({
+			el: rPr,
+			origin: "run"
+		});
+		const pDef = kid(pPr, NS.a, "defRPr");
+		if (pDef) props.push({
+			el: pDef,
+			origin: "paragraph"
+		});
+		for (const entry of levelChain(shape, slide, presentation, level)) {
+			const def = kid(entry.el, NS.a, "defRPr");
+			if (def) props.push({
+				el: def,
+				origin: entry.origin
+			});
+		}
+		let size = null;
+		let template = null;
+		let bold = null;
+		for (const { el, origin } of props) {
+			if (size === null && el.getAttribute("sz")) size = Number(el.getAttribute("sz"));
+			if (template === null && origin !== "paragraph" && el.getAttribute("sz")) template = Number(el.getAttribute("sz"));
+			if (bold === null && el.getAttribute("b")) bold = el.getAttribute("b") === "1" || el.getAttribute("b") === "true";
+		}
+		const scale = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit")?.getAttribute("fontScale");
+		const scaled = (value) => scale ? Math.round(value * Number(scale) / 1e5) : value;
+		const sizeToWrite = size === null ? null : scaled(Math.max(size, template ?? 0));
+		if (size !== null) size = scaled(size);
+		const near = props.filter((p) => p.origin === "run" || p.origin === "paragraph" || p.origin === "shape");
+		const far = props.filter((p) => !near.includes(p));
+		const fontRef = path(shape.el, NS.p, "style", "fontRef");
+		const fontRefColour = fontRef ? kids(fontRef, NS.a)[0] : void 0;
+		let colour;
+		let alpha = 1;
+		const take = (fill) => {
+			colour = fill.kind === "solid" ? fill.rgb : null;
+			alpha = fill.kind === "solid" ? fill.alpha ?? 1 : 1;
+		};
+		for (const { el } of near) {
+			const fill = fillOf(el, slide, true);
+			if (fill) {
+				take(fill);
+				break;
+			}
+		}
+		if (colour === void 0 && fontRefColour) {
+			colour = resolveColour(fontRefColour, slide);
+			alpha = opacity(fontRefColour);
+		}
+		const cell = paragraph.parentNode?.parentNode;
+		const styles = tableOf(cell) ? (styleParts(cell, slide) ?? []).map((part) => kid(part, NS.a, "tcTxStyle")) : [];
+		for (const style of styles) {
+			if (bold === null && ["on", "off"].includes(style?.getAttribute("b") ?? "")) bold = style.getAttribute("b") === "on";
+			const choice = style && kids(style, NS.a).find((k) => /Clr$/.test(k.localName ?? ""));
+			if (colour === void 0 && choice) colour = resolveColour(choice, slide);
+		}
+		if (colour === void 0) for (const { el } of far) {
+			const fill = fillOf(el, slide, true);
+			if (fill) {
+				take(fill);
+				break;
+			}
+		}
+		if (colour === void 0) colour = resolveColour(DEFAULT_TEXT, slide);
+		return {
+			sizeHundredths: size,
+			sizeToWrite,
+			bold: bold ?? false,
+			colour,
+			alpha
+		};
+	}
+	/** WCAG's large text, 18 pt or 14 pt bold, judged by how large it looks: `scale` is the size of the slides (Package.scale). */
+	function isLargeText(style, scale) {
+		const pt = (style.sizeHundredths ?? 1800) / 100 / scale;
+		return pt >= 18 || style.bold && pt >= 14;
+	}
+	/**
+	* The Latin font a run is drawn in: its own, else the paragraph's, shape's,
+	* layout's or master's, else the theme's heading or body font. Null when
+	* none is named anywhere.
+	*/
+	function runFont(run, paragraph, shape, slide, presentation) {
+		const pPr = kid(paragraph, NS.a, "pPr");
+		const level = Number(pPr?.getAttribute("lvl") ?? 0);
+		const candidates = [
+			run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr"),
+			kid(pPr, NS.a, "defRPr"),
+			...levelChain(shape, slide, presentation, level).map((e) => kid(e.el, NS.a, "defRPr"))
+		];
+		let face = null;
+		for (const el of candidates) {
+			const named = kid(el, NS.a, "latin")?.getAttribute("typeface");
+			if (named) {
+				face = named;
+				break;
+			}
+		}
+		if (face && !face.startsWith("+")) return face;
+		const heading = face ? face.startsWith("+mj") : shape.role === "title";
+		return kid(firstDesc(slide.theme, NS.a, heading ? "majorFont" : "minorFont"), NS.a, "latin")?.getAttribute("typeface") || null;
+	}
+	// engine/src/backdrop.ts
+	var COLUMNS = 48;
+	var ROWS = 24;
+	/** Steps a gradient is read in when it cannot be told which part is behind the words. */
+	var STEPS = 16;
+	/** Shapes that fill their box, or all but its corners. */
+	var BOXY = /^(rect|roundRect|round\d\w*Rect|snip\w*Rect|flowChartProcess|flowChartAlternateProcess)$/;
+	var share = (el, name) => Number(el?.getAttribute(name) ?? 0) / 1e5;
+	function gradientPaint(fill, slide, colour, box, straight) {
+		const stops = [];
+		for (const gs of kids(kid(fill, NS.a, "gsLst") ?? fill, NS.a, "gs")) {
+			const choice = kids(gs, NS.a)[0];
+			const rgb = resolveColour(choice, slide, colour);
+			if (!rgb) return null;
+			stops.push({
+				at: share(gs, "pos"),
+				rgb,
+				alpha: opacity(choice)
+			});
+		}
+		if (!stops.length) return null;
+		stops.sort((a, b) => a.at - b.at);
+		const colourAt = (at) => {
+			const next = stops.findIndex((s) => s.at >= at);
+			if (next === 0) return stops[0];
+			if (next < 0) return stops[stops.length - 1];
+			const [from, to] = [stops[next - 1], stops[next]];
+			const part = (at - from.at) / (to.at - from.at);
+			return {
+				rgb: blend(to.rgb, part, from.rgb),
+				alpha: from.alpha + (to.alpha - from.alpha) * part
+			};
+		};
+		const lin = kid(fill, NS.a, "lin");
+		if (!lin || !straight) {
+			const all = Array.from({ length: 17 }, (_, i) => colourAt(i / STEPS));
+			return () => all;
+		}
+		const angle = Number(lin.getAttribute("ang") ?? 0) / 6e4 * (Math.PI / 180);
+		const square = ["1", "true"].includes(lin.getAttribute("scaled") ?? "");
+		const across = Math.cos(angle) * (square ? 1 : box.cx);
+		const down = Math.sin(angle) * (square ? 1 : box.cy);
+		const length = Math.abs(across) + Math.abs(down) || 1;
+		return (u, v) => [colourAt(Math.min(1, Math.max(0, ((u - .5) * across + (v - .5) * down) / length + .5)))];
+	}
+	function picturePaint(ctx, fill, slide, place) {
+		const blip = kid(fill, NS.a, "blip");
+		if (!blip || !place.sure || kid(fill, NS.a, "tile") || kids(blip).some((k) => k.localName !== "extLst") || desc(blip, NS.a14, "imgEffect").length) return null;
+		const doc = fill.ownerDocument;
+		const part = doc === slide.doc ? slide.path : doc === slide.layout ? slide.layoutPath : doc === slide.master ? slide.masterPath : null;
+		const rel = part ? ctx.pkg.rels(part).find((r) => r.id === blip.getAttributeNS(NS.r, "embed")) : null;
+		if (!rel || rel.external) return null;
+		ctx.backdrops.add(rel.target);
+		const picture = ctx.pictureColours(rel.target);
+		if (!picture) return null;
+		const { width, height, pixels } = picture;
+		const crop = kid(fill, NS.a, "srcRect");
+		const stretch = kid(kid(fill, NS.a, "stretch"), NS.a, "fillRect");
+		const [l, t, r, b] = [
+			"l",
+			"t",
+			"r",
+			"b"
+		].map((side) => share(crop, side));
+		const [sl, st, sr, sb] = [
+			"l",
+			"t",
+			"r",
+			"b"
+		].map((side) => share(stretch, side));
+		return (u, v) => {
+			const x = l + ((place.flipH ? 1 - u : u) - sl) / (1 - sl - sr) * (1 - l - r);
+			const y = t + ((place.flipV ? 1 - v : v) - st) / (1 - st - sb) * (1 - t - b);
+			if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return [];
+			const at = 4 * (Math.min(height - 1, Math.floor(y * height)) * width + Math.min(width - 1, Math.floor(x * width)));
+			return [{
+				rgb: [
+					pixels[at],
+					pixels[at + 1],
+					pixels[at + 2]
+				],
+				alpha: pixels[at + 3] / 255
+			}];
+		};
+	}
+	/** How a fill is drawn, or null when it cannot be worked out. */
+	function paintOf(ctx, fill, slide, place) {
+		if (fill.kind === "solid") return () => [{
+			rgb: fill.rgb,
+			alpha: 1
+		}];
+		if (fill.kind === "none") return () => [];
+		const { el } = fill;
+		switch (el?.localName) {
+			case "solidFill": {
+				const choice = kids(el, NS.a)[0];
+				const rgb = resolveColour(choice, slide, fill.colour);
+				return rgb ? () => [{
+					rgb,
+					alpha: opacity(choice)
+				}] : null;
+			}
+			case "gradFill": return gradientPaint(el, slide, fill.colour, place.box, place.sure && !place.rot && !place.flipH && !place.flipV);
+			case "pattFill": {
+				const colours = ["fgClr", "bgClr"].map((name) => resolveColour(kids(kid(el, NS.a, name) ?? el, NS.a)[0], slide, fill.colour));
+				return colours.every((c) => c) ? () => colours.map((rgb) => ({
+					rgb,
+					alpha: 1
+				})) : null;
+			}
+			case "blipFill": return picturePaint(ctx, el, slide, place);
+			default: return null;
+		}
+	}
+	var isBusy = (fill) => fill.kind === "complex" && ["blipFill", "pattFill"].includes(fill.el?.localName ?? "");
+	/** The fill of anything on a slide. Null when what it shows cannot be known, such as a chart. */
+	function drawnFill(info, slide) {
+		if (info.kind === "cxnSp") return { kind: "none" };
+		if (info.kind === "graphicFrame") return null;
+		if (info.kind !== "pic") return ownFill(info.el, slide) ?? { kind: "none" };
+		if (desc(info.el, NS.a, "videoFile").length) return null;
+		const el = kid(info.el, NS.p, "blipFill");
+		return el ? {
+			kind: "complex",
+			type: "blipFill",
+			el
+		} : null;
+	}
+	/** A point turned about another by an angle in 60000ths of a degree. */
+	function turn({ x, y }, about, rot) {
+		const angle = rot / 6e4 * (Math.PI / 180);
+		const [dx, dy] = [x - about.x, y - about.y];
+		return {
+			x: about.x + dx * Math.cos(angle) - dy * Math.sin(angle),
+			y: about.y + dx * Math.sin(angle) + dy * Math.cos(angle)
+		};
+	}
+	/** Where a point is within a shape: 0 to 1 each way inside it. */
+	function within$1({ box, rot }, point) {
+		const p = turn(point, {
+			x: box.x + box.cx / 2,
+			y: box.y + box.cy / 2
+		}, -rot);
+		return {
+			u: (p.x - box.x) / box.cx,
+			v: (p.y - box.y) / box.cy
+		};
+	}
+	var keyOf = ([r, g, b]) => r << 16 | g << 8 | b;
+	/**
+	* The colours behind the words, or null when any of them cannot be known.
+	* `own` is the fill of the text's own shape or table cell.
+	*/
+	function backdropOf(ctx, area, own, shape, slide) {
+		/** `paint` is null for something that cannot be read. `certain` is false when the layer may not reach every point of its box. */
+		const layers = [];
+		const whole = {
+			box: {
+				x: 0,
+				y: 0,
+				cx: ctx.pkg.slideWidth,
+				cy: ctx.pkg.slideHeight
+			},
+			rot: 0,
+			flipH: false,
+			flipV: false,
+			sure: true
+		};
+		const add = (fill, place, certain, everywhere = false) => layers.push({
+			paint: fill && paintOf(ctx, fill, slide, place),
+			place,
+			certain,
+			busy: !!fill && isBusy(fill),
+			everywhere
+		});
+		add(slideBackground(slide).fill, whole, true, true);
+		for (const { info, fully } of shapesUnder(shape, slide)) {
+			const fill = drawnFill(info, slide);
+			if (fill?.kind === "none") continue;
+			const place = placeOf(info, slide);
+			if (!place) return null;
+			const spPr = kid(info.el, NS.p, "spPr");
+			const preset = kid(spPr, NS.a, "prstGeom")?.getAttribute("prst");
+			add(fill, place, place.sure && (fully || (preset ? BOXY.test(preset) : !kid(spPr, NS.a, "custGeom"))));
+		}
+		if (own && own.kind !== "none") {
+			const place = placeOf(shape, slide);
+			if (!place) return null;
+			add(own, {
+				...place,
+				sure: place.sure && shape.kind !== "graphicFrame"
+			}, true, true);
+		}
+		const found = /* @__PURE__ */ new Map();
+		let busy = false;
+		for (let i = 0; i < 1152; i++) {
+			const { box } = area;
+			const point = turn({
+				x: box.x + (i % COLUMNS + .5) / COLUMNS * box.cx,
+				y: box.y + (Math.floor(i / COLUMNS) + .5) / ROWS * box.cy
+			}, area.about, area.rot);
+			let under = [[
+				255,
+				255,
+				255
+			]];
+			let mixed = false;
+			for (const { paint, place, certain, busy: layerBusy, everywhere } of layers) {
+				let { u, v } = within$1(place, point);
+				if (everywhere) [u, v] = [Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))];
+				if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1)) continue;
+				const tops = paint && paint(u, v);
+				if (tops && !tops.some((top) => top.alpha > 0)) continue;
+				if (!!tops && certain && tops.every((top) => top.alpha >= 1)) {
+					under = tops.map((top) => top.rgb);
+					mixed = layerBusy;
+				} else if (!tops || !under) under = null;
+				else {
+					const below = under;
+					const over = tops.flatMap(({ rgb, alpha }) => alpha >= 1 ? [rgb] : below.map((c) => blend(rgb, alpha, c)));
+					under = [...new Map([...certain ? [] : below, ...over].map((rgb) => [keyOf(rgb), rgb])).values()];
+					mixed || (mixed = layerBusy);
+				}
+			}
+			if (!under) return null;
+			busy || (busy = mixed);
+			for (const rgb of under) found.set(keyOf(rgb), rgb);
+		}
+		return {
+			colours: [...found.values()],
+			busy
+		};
+	}
+	/** A setting of the text box (a:bodyPr), from the shape or the placeholder it follows. */
+	var boxSetting = (shape, slide, name) => lookFrom(shape, slide).map((el) => kid(kid(el, NS.p, "txBody"), NS.a, "bodyPr")?.getAttribute(name) ?? null).find((v) => v !== null) ?? null;
+	/** The whole of the shape, for words whose place in it cannot be worked out. */
+	function wholeShape(shape, slide) {
+		const box = drawnBox(shape, slide);
+		return box && {
+			box,
+			rot: 0,
+			about: {
+				x: 0,
+				y: 0
+			}
+		};
+	}
+	/** Null when the squares do not match the size given. */
+	var decodePicture = ({ width, height, rgba }) => {
+		const pixels = decodeBase64(rgba);
+		return width > 0 && height > 0 && pixels.length >= width * height * 4 ? {
+			width,
+			height,
+			pixels
+		} : null;
+	};
+	// engine/src/context.ts
+	/**
+	* The name of every option. The type makes sure none is missing, and
+	* macos/Tests/EngineTypesTests.swift checks that the Mac app sends the same ones.
+	*/
+	var RUN_OPTIONS = {
+		enabled: true,
+		settings: true,
+		excluded: true,
+		reviewed: true,
+		altText: true,
+		captions: true,
+		titles: true,
+		commentDate: true,
+		languageHints: true,
+		pictureText: true,
+		suggestAsComments: true,
+		readingOrder: true,
+		listed: true,
+		newWording: true,
+		pictureColours: true,
+		offers: true,
+		headings: true
+	};
+	var Context = class {
+		*slides() {
+			const total = this.pkg.slides.length;
+			for (const slide of this.pkg.slides) {
+				const done = Math.min(1, (this.step * total + slide.number - 1) / Math.max(1, this.steps * total));
+				if (typeof reportSlide === "function") reportSlide(slide.number, total, this.pass, done);
+				yield slide;
+			}
+		}
+		/** A picture's colours, or null when they were not sent. */
+		pictureColours(path) {
+			const sent = this.options.pictureColours?.[path];
+			if (sent && !this.decoded.has(path)) this.decoded.set(path, decodePicture(sent));
+			return this.decoded.get(path) ?? null;
+		}
+		constructor(pkg, mode, options) {
+			_defineProperty(this, "pkg", void 0);
+			_defineProperty(this, "mode", void 0);
+			_defineProperty(this, "pass", "Preparing slides");
+			_defineProperty(
+				this,
+				/** Which pass over the slides is running (from 0), and how many there are, for the progress bar. */
+				"step",
+				0
+			);
+			_defineProperty(this, "steps", 1);
+			_defineProperty(this, "items", []);
+			_defineProperty(
+				this,
+				/** Gaps in the first rows of tables. */
+				"headings",
+				[]
+			);
+			_defineProperty(
+				this,
+				/** Pictures behind text, by path in the deck, whose colours are needed to measure contrast. */
+				"backdrops",
+				/* @__PURE__ */ new Set()
+			);
+			_defineProperty(this, "decoded", /* @__PURE__ */ new Map());
+			_defineProperty(
+				this,
+				/** Entries for the overview slide, set when one will be added at the end of the run. */
+				"overview",
+				null
+			);
+			_defineProperty(this, "options", void 0);
+			_defineProperty(this, "settings", void 0);
+			_defineProperty(
+				this,
+				/** The checks at the WCAG level chosen in Settings, by id. A check above the level is not here, and is never made. */
+				"checks",
+				void 0
+			);
+			_defineProperty(this, "presentation", void 0);
+			_defineProperty(
+				this,
+				/**
+				* Each image's key (s{slide}:{shape id}), by its p:cNvPr, worked out from
+				* the slides as they were opened. Later checks reorder shapes (reading
+				* order), so keys worked out again afterwards could swap between images
+				* that share a shape id, and alt text would land on the wrong image.
+				*/
+				"imageKeys",
+				/* @__PURE__ */ new Map()
+			);
+			_defineProperty(
+				this,
+				/** Each object's key in the reading list (see reading.ts), kept while objects are moved. */
+				"readingKeys",
+				/* @__PURE__ */ new Map()
+			);
+			_defineProperty(
+				this,
+				/** Runs nobody can see (see checks-hidden.ts). Later checks never bring them into view: they may be answers or notes. */
+				"hiddenText",
+				/* @__PURE__ */ new Set()
+			);
+			_defineProperty(
+				this,
+				/** What each item, or picture by its key, was found on: the shapes, or 'slide' for the whole slide. */
+				"marks",
+				/* @__PURE__ */ new Map()
+			);
+			this.pkg = pkg;
+			this.mode = mode;
+			this.options = {
+				...options,
+				...options.altText ? { altText: Object.fromEntries(Object.entries(options.altText).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "")
+				}])) } : {},
+				...options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, {
+					...d,
+					text: plainText(d.text ?? "").replace(/\s+/g, " ")
+				}])) } : {}
+			};
+			this.settings = {
+				...DEFAULT_SETTINGS,
+				...options.settings ?? {}
+			};
+			if (!LEVELS.includes(this.settings.wcagLevel)) this.settings.wcagLevel = DEFAULT_SETTINGS.wcagLevel;
+			this.checks = new Map(checksAt(this.settings.wcagLevel).map((c) => [c.id, c]));
+			this.presentation = pkg.xml("ppt/presentation.xml");
+		}
+		/** The smallest body text, in points on these slides: the size chosen in Settings, scaled up on slides larger than standard. */
+		get minimumPoints() {
+			return Math.round(this.settings.minimumPointSize * this.pkg.scale);
+		}
+		/** The least contrast text may have at the chosen level. */
+		contrastNeeded(large) {
+			if (this.settings.wcagLevel === "AAA") return large ? 4.5 : 7;
+			return large ? 3 : 4.5;
+		}
+		/** True when the person took up the offer made with this item. */
+		took(id) {
+			return !!this.options.offers?.includes(id);
+		}
+		enabled(checkId) {
+			const check = this.checks.get(checkId);
+			return !!check && (this.options.enabled?.[checkId] ?? check.defaultOn);
+		}
+		/**
+		* True when a person has looked at something that was not changed and ticked
+		* it. The mark is not the one for keeping a change, so a change that was
+		* kept and later taken back still asks to be looked at.
+		*/
+		sawFlag(id) {
+			return !!this.options.reviewed?.includes(`${id}:flag`);
+		}
+		/** True when a person is asked about what this check found. */
+		lists(checkId) {
+			const { listed } = this.options;
+			return !listed || listed.includes(checkId) || checkId === "alt-text" || checkId === "slide-titles";
+		}
+		isLeft({ id, checkId, status }) {
+			return this.lists(checkId) && (status === "needs-review" || status === "flag" && !this.sawFlag(id));
+		}
+		/** Marks a change that was taken back: nothing was fixed, so a person has to look. */
+		flag(item) {
+			item.status = "flag";
+			item.left = this.isLeft(item) ? Math.max(item.left, 1) : 0;
+		}
+		/**
+		* Remembers where an item is, for the outline in Preview (see areas.ts).
+		* Call before changing the file: the shape each element is in is kept, as
+		* the change may replace the element.
+		*/
+		mark(key, slide, found) {
+			if (this.mode === "analyse") return;
+			const entry = this.marks.get(key) ?? {
+				slide,
+				marks: /* @__PURE__ */ new Set()
+			};
+			this.marks.set(key, entry);
+			if (found === "slide") entry.marks.add("slide");
+			else for (const el of found) {
+				const shape = enclosingShape(el);
+				if (shape) entry.marks.add(shape);
+			}
+		}
+		/**
+		* Marks a change to the background of `slides`. One made in the template is
+		* listed under the first slide, so it is only marked if it can be seen there.
+		*/
+		markBackground(checkId, slideId, slides) {
+			const shown = slides.find((s) => s.number === (slideId || 1));
+			if (shown) this.mark(`${checkId}:${slideId}`, shown, "slide");
+		}
+		/**
+		* Records a finding and says whether the caller should change the file.
+		* `reviewed` overrides the default review state for checks whose changes
+		* need a person to confirm them. `changes` is how many of the things found
+		* the caller will change, when that is not all of them. `chosen` marks what
+		* a person asked for themselves, which is done even if the check is off. `left` is how many are
+		* left to check, when that can be more than one.
+		*/
+		report(checkId, slide, finding) {
+			const check = this.checks.get(checkId);
+			if (!check) return false;
+			const id = `${checkId}:${slide}`;
+			const { behaviour } = check;
+			const severity = finding.severity === "suggestion" && check.standard === "wcag" ? behaviour === "auto" ? "fail" : "review" : finding.severity;
+			const canFix = finding.canFix ?? behaviour !== "flag";
+			let status;
+			let fix = false;
+			if (this.mode === "analyse") status = "found";
+			else if (!finding.chosen && !this.enabled(checkId)) status = "off";
+			else if (this.options.excluded?.includes(id)) status = "excluded";
+			else if (!canFix) status = "flag";
+			else {
+				fix = true;
+				status = finding.reviewed ?? (behaviour !== "review" || !!this.options.reviewed?.includes(id)) ? "fixed" : "needs-review";
+			}
+			const changed = fix ? finding.changes ?? finding.count : 0;
+			const left = this.isLeft({
+				id,
+				checkId,
+				status
+			}) ? finding.left ?? 1 : 0;
+			const existing = this.items.find((i) => i.id === id);
+			if (existing) {
+				existing.count += finding.count;
+				existing.changed += changed;
+				if (!existing.detail.includes(finding.detail)) existing.detail += ` ${finding.detail}`;
+				if ([existing.status, status].sort().join() === "fixed,flag") existing.status = this.options.reviewed?.includes(id) ? "fixed" : "needs-review";
+				else if (existing.status === "flag" || status === "needs-review") existing.status = status;
+				if (finding.offer) existing.offer = finding.offer;
+				existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
+			} else this.items.push({
+				id,
+				checkId,
+				slide,
+				count: finding.count,
+				changed,
+				left,
+				severity,
+				detail: finding.detail,
+				status,
+				...finding.suggestion !== void 0 ? { suggestion: finding.suggestion } : {},
+				...finding.offer ? { offer: finding.offer } : {}
+			});
+			return fix;
+		}
+	};
+	/** The shape an element belongs to, or the element itself when it is one. */
+	function enclosingShape(el) {
+		let node = el ?? null;
+		while (node && ![
+			"sp",
+			"pic",
+			"graphicFrame",
+			"cxnSp",
+			"grpSp"
+		].includes(node.localName ?? "")) node = node.parentNode;
+		return node;
+	}
+	function plural(n, one, many = `${one}s`) {
+		return `${n} ${n === 1 ? one : many}`;
 	}
 	// engine/src/report.ts
 	/**
@@ -10837,1178 +12500,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (name === "eqArr") return kids(el, NS.m, "e").map(inside).join("; ");
 		return inside(el);
 	}
-	// engine/src/geometry.ts
-	var EMU_PER_POINT$1 = 12700;
-	function xfrmOf(el) {
-		if (!el) return null;
-		const spPr = kid(el, NS.p, "spPr") ?? kid(el, NS.p, "grpSpPr");
-		return (spPr ? kid(spPr, NS.a, "xfrm") : kid(el, NS.p, "xfrm")) ?? null;
-	}
-	function boxOf(xfrm) {
-		const off = xfrm ? kid(xfrm, NS.a, "off") : null;
-		const ext = xfrm ? kid(xfrm, NS.a, "ext") : null;
-		if (!off || !ext) return null;
-		const box = {
-			x: Number(off.getAttribute("x") ?? 0),
-			y: Number(off.getAttribute("y") ?? 0),
-			cx: Number(ext.getAttribute("cx") ?? 0),
-			cy: Number(ext.getAttribute("cy") ?? 0)
-		};
-		return [
-			box.x,
-			box.y,
-			box.cx,
-			box.cy
-		].every(Number.isFinite) ? box : null;
-	}
-	/**
-	* True when the shape sits inside a group, whose coordinates are scaled,
-	* including inside a group's mc:AlternateContent.
-	*/
-	function inGroup(el) {
-		for (let node = el.parentNode; node; node = node.parentNode) {
-			if (node.localName === "grpSp") return true;
-			if (node.localName === "spTree") return false;
-		}
-		return false;
-	}
-	/**
-	* True when the shape's text runs across the slide the ordinary way: the box
-	* is not rotated (rot) and the text is not vertical or turned (bodyPr vert or
-	* rot). Room for text is only measured for upright text.
-	*/
-	function isUpright(shape) {
-		if (Number(xfrmOf(shape.el)?.getAttribute("rot") ?? 0) % 216e5 !== 0) return false;
-		const bodyPr = kid(kid(shape.el, NS.p, "txBody"), NS.a, "bodyPr");
-		const vert = bodyPr?.getAttribute("vert");
-		if (vert && vert !== "horz") return false;
-		return Number(bodyPr?.getAttribute("rot") ?? 0) % 216e5 === 0;
-	}
-	/** The a:xfrm that places the shape: its own, or that of its layout or master placeholder. */
-	function placedBy(shape, slide) {
-		const own = xfrmOf(shape.el);
-		if (boxOf(own) || !shape.placeholder) return own;
-		const fromLayout = xfrmOf(findPlaceholder(slide.layout, shape.placeholder)?.el);
-		if (boxOf(fromLayout)) return fromLayout;
-		return xfrmOf(findMasterPlaceholder(slide.master, shape.placeholder)?.el);
-	}
-	/** The shape's position on the slide, inherited from its placeholder if needed. Null if unknown. */
-	function shapeBox(shape, slide) {
-		return inGroup(shape.el) ? null : boxOf(placedBy(shape, slide));
-	}
-	/** The box a turned shape takes up. Its position and size are stored as they were before turning. */
-	function turned(box, rot) {
-		const angle = rot / 6e4 % 180 * (Math.PI / 180);
-		if (!angle) return {
-			...box,
-			exact: true
-		};
-		const cos = Math.abs(Math.cos(angle));
-		const sin = Math.abs(Math.sin(angle));
-		const cx = box.cx * cos + box.cy * sin;
-		const cy = box.cx * sin + box.cy * cos;
-		return {
-			x: box.x + (box.cx - cx) / 2,
-			y: box.y + (box.cy - cy) / 2,
-			cx,
-			cy,
-			exact: rot % 54e5 === 0
-		};
-	}
-	/**
-	* Where the shape is drawn on the slide, with its rotation and the scaling of
-	* any groups it is in worked out. Null if unknown, including inside a group
-	* that is itself turned. For seeing what lies behind what; text is only ever
-	* resized using shapeBox().
-	*/
-	function drawnBox(shape, slide) {
-		const xfrm = placedBy(shape, slide);
-		const box = boxOf(xfrm);
-		if (!box) return null;
-		let out = turned(box, Number(xfrm?.getAttribute("rot") ?? 0));
-		for (let node = shape.el.parentNode; node && node.localName !== "spTree"; node = node.parentNode) {
-			if (node.localName !== "grpSp") continue;
-			const group = xfrmOf(node);
-			if (!group) continue;
-			const at = boxOf(group);
-			const chOff = kid(group, NS.a, "chOff");
-			const chExt = kid(group, NS.a, "chExt");
-			if (!at || !chOff || !chExt || Number(group.getAttribute("rot") ?? 0) || ["1", "true"].includes(group.getAttribute("flipH") ?? "") || ["1", "true"].includes(group.getAttribute("flipV") ?? "")) return null;
-			const scale = (size, inside) => inside > 0 ? size / inside : 1;
-			const sx = scale(at.cx, Number(chExt.getAttribute("cx")));
-			const sy = scale(at.cy, Number(chExt.getAttribute("cy")));
-			out = {
-				x: at.x + (out.x - Number(chOff.getAttribute("x"))) * sx,
-				y: at.y + (out.y - Number(chOff.getAttribute("y"))) * sy,
-				cx: out.cx * sx,
-				cy: out.cy * sy,
-				exact: out.exact
-			};
-		}
-		return out;
-	}
-	var overlaps = (a, b) => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
-	function overlapShare(inner, outer) {
-		const w = Math.min(inner.x + inner.cx, outer.x + outer.cx) - Math.max(inner.x, outer.x);
-		const h = Math.min(inner.y + inner.cy, outer.y + outer.cy) - Math.max(inner.y, outer.y);
-		if (w <= 0 || h <= 0 || inner.cx <= 0 || inner.cy <= 0) return 0;
-		return w * h / (inner.cx * inner.cy);
-	}
-	var DRAWN = [
-		"sp",
-		"pic",
-		"graphicFrame",
-		"cxnSp"
-	];
-	/**
-	* Every shape in the order it is drawn, with the shapes in groups and in
-	* mc:AlternateContent (whose first choice PowerPoint draws) in their place.
-	*/
-	function drawingOrder(parent, out = []) {
-		for (const el of kids(parent)) if (el.namespaceURI === NS.mc && el.localName === "AlternateContent") {
-			const choice = kid(el, NS.mc, "Choice") ?? kid(el, NS.mc, "Fallback");
-			if (choice) drawingOrder(choice, out);
-		} else if (el.localName === "grpSp") drawingOrder(el, out);
-		else if (DRAWN.includes(el.localName ?? "")) out.push(el);
-		return out;
-	}
-	function drawingOf(slide) {
-		const drawn = (doc) => {
-			const tree = doc ? spTree(doc) : null;
-			return tree ? drawingOrder(tree).map(shapeInfo) : [];
-		};
-		const showMaster = (doc) => doc?.documentElement?.getAttribute("showMasterSp") !== "0";
-		const artwork = (doc) => drawn(doc).filter((info) => !info.placeholder);
-		const layout = showMaster(slide.doc) ? artwork(slide.layout) : [];
-		const master = showMaster(slide.doc) && showMaster(slide.layout) ? artwork(slide.master) : [];
-		const shapes = [
-			...master,
-			...layout,
-			...drawn(slide.doc)
-		].map((info) => ({
-			info,
-			box: drawnBox(info, slide)
-		}));
-		return {
-			shapes,
-			place: new Map(shapes.map(({ info }, i) => [info.el, i])),
-			own: master.length + layout.length
-		};
-	}
-	var kept = null;
-	/**
-	* Runs `read` with the slide's drawing worked out once, not again for each
-	* text box. `read` must not change the slide.
-	*/
-	function withDrawing(slide, read) {
-		kept = {
-			slide,
-			drawing: drawingOf(slide)
-		};
-		try {
-			return read();
-		} finally {
-			kept = null;
-		}
-	}
-	/**
-	* What is drawn directly behind the text box: a solid shape colour, 'complex'
-	* for a photo, chart, gradient or anything that cannot be measured, or null
-	* when nothing covers it (so the slide background shows).
-	*/
-	/** Share of a text box a shape must cover to count as the whole background. */
-	var FULLY_BEHIND = .9;
-	function whatIsBehind(shape, slide, fillKind) {
-		const drawn = drawnBox(shape, slide);
-		if (!drawn) return { kind: "complex" };
-		const box = {
-			...drawn,
-			cx: Math.max(1, drawn.cx),
-			cy: Math.max(1, drawn.cy)
-		};
-		const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
-		for (let i = (place.get(shape.el) ?? own) - 1; i >= 0; i--) {
-			const { info, box: other } = shapes[i];
-			if (!other) {
-				if (info.kind === "cxnSp") continue;
-				if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
-				if (fillKind(info.el) === "none") continue;
-				return { kind: "complex" };
-			}
-			const share = overlapShare(box, other);
-			if (share < .25) continue;
-			if (info.kind === "pic" || info.kind === "graphicFrame") return { kind: "complex" };
-			if (info.kind === "cxnSp") continue;
-			const kind = fillKind(info.el);
-			if (kind === "none") continue;
-			if (kind === "complex") return { kind: "complex" };
-			if (share < FULLY_BEHIND || !other.exact) return { kind: "complex" };
-			return {
-				kind: "solid",
-				el: info.el
-			};
-		}
-		return null;
-	}
-	/** Shapes that overlap this one, nearest first, and how much of it each covers. One with no known place may cover it all. */
-	function overlapping(shape, slide) {
-		const box = drawnBox(shape, slide);
-		const { shapes, place } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
-		const at = place.get(shape.el);
-		if (!box || at === void 0) return {
-			behind: [],
-			inFront: []
-		};
-		const overlap = ({ info, box: other }) => ({
-			info,
-			share: other ? overlapShare(box, other) : 1,
-			exact: !!other?.exact
-		});
-		const covers = (list) => list.map(overlap).filter((o) => o.share > 0);
-		return {
-			behind: covers(shapes.slice(0, at)).reverse(),
-			inFront: covers(shapes.slice(at + 1))
-		};
-	}
-	/**
-	* Average advance width of English text, in em, measured from the font files
-	* (or from a metric-compatible font with the same widths). Used so a change
-	* of font (Calibri to Atkinson Hyperlegible Next is about 8% wider) counts
-	* when deciding whether text still fits. Fonts not listed use 0.6 em, which
-	* is wider than any listed font but OpenDyslexic, so unknown fonts are
-	* measured cautiously.
-	*/
-	var AVERAGE_WIDTH = {
-		"atkinson hyperlegible next": .441,
-		"atkinson hyperlegible": .441,
-		calibri: .408,
-		"calibri light": .408,
-		arial: .443,
-		helvetica: .443,
-		"helvetica neue": .443,
-		"times new roman": .406,
-		verdana: .506,
-		"open sans": .465,
-		lexend: .486,
-		lato: .44,
-		"comic neue": .429,
-		opendyslexic: .776
-	};
-	/** True when the font's width has been measured, so an estimate can rely on it. */
-	var isMeasuredFont = (font) => !!font && font.trim().toLowerCase() in AVERAGE_WIDTH;
-	/** The width used for unlisted fonts when a low estimate is the cautious one: that of the narrowest listed font. */
-	var NARROWEST_WIDTH = Math.min(...Object.values(AVERAGE_WIDTH));
-	/** Average glyph width in em for a font name (theme font names resolved first). */
-	function averageGlyphWidth(font, unlisted = .6) {
-		return font && AVERAGE_WIDTH[font.trim().toLowerCase()] || unlisted;
-	}
-	/**
-	* Height of a line of single-spaced text, in em, read from the font files
-	* (or from a metric-compatible font). Fonts not listed use 1.2 em.
-	*/
-	var LINE_HEIGHT = {
-		"atkinson hyperlegible next": 1.3,
-		"atkinson hyperlegible": 1.24,
-		calibri: 1.22,
-		arial: 1.15,
-		"times new roman": 1.15,
-		verdana: 1.16,
-		"open sans": 1.36,
-		lexend: 1.25,
-		"comic neue": 1.15,
-		opendyslexic: 1.82
-	};
-	/** Height of a single-spaced line in em for a font name (theme font names resolved first). */
-	function lineHeight(font) {
-		return font && LINE_HEIGHT[font.trim().toLowerCase()] || 1.2;
-	}
-	/**
-	* The line spacing to aim for, in percent, for text with this line height.
-	* 1.5 lines of a font with the usual 1.2 em is 1.8 em. OpenDyslexic has that
-	* at single spacing, and at 1.5 its lines would be 2.7 em apart.
-	*/
-	var wantedSpacing = (lineEm) => lineEm >= 1.8 ? 100 : 150;
-	/** Chinese, Japanese and Korean characters and punctuation, which are one em wide in every font. */
-	var FULL_WIDTH = /[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
-	/**
-	* An estimate of the height the text needs. Each run's characters are given
-	* the average width of its font (bold 6% wider) with a 5% margin for
-	* caution, and lines break between words, as PowerPoint does, so a long word
-	* that does not fit on a line starts the next one. Lines are 1.2 em, or the
-	* height `lineOf` gives, times the line spacing. Paragraph indents and the space before and after
-	* paragraphs are counted when `roomOf` is given.
-	*/
-	function estimateText(txBody, width, sizeOf, spacingOf, glyphOf = () => .6, roomOf = () => ({
-		indent: 0,
-		before: 0,
-		after: 0
-	}), lineOf = () => 1.2) {
-		const bodyPr = kid(txBody, NS.a, "bodyPr");
-		const wrap = bodyPr?.getAttribute("wrap") !== "none";
-		const lIns = Number(bodyPr?.getAttribute("lIns") ?? 91440);
-		const rIns = Number(bodyPr?.getAttribute("rIns") ?? 91440);
-		let height = Number(bodyPr?.getAttribute("tIns") ?? 45720) + Number(bodyPr?.getAttribute("bIns") ?? 45720);
-		let widest = 0;
-		const widths = /* @__PURE__ */ new Map();
-		paragraphs(txBody).forEach((paragraph, index) => {
-			const room = roomOf(paragraph, index);
-			const usable = Math.max(1, width - lIns - rIns - room.indent);
-			const sizes = kids(paragraph, NS.a).filter((k) => k.localName === "r" || k.localName === "fld").map((r) => sizeOf(r, paragraph));
-			const size = sizes.length ? Math.max(...sizes) : sizeOf(kid(paragraph, NS.a, "endParaRPr") ?? paragraph, paragraph);
-			const stretches = [{
-				words: [0],
-				spaces: [0]
-			}];
-			let i = 0;
-			for (const child of kids(paragraph, NS.a)) if (child.localName === "br") stretches.push({
-				words: [0],
-				spaces: [0]
-			});
-			else if (child.localName === "r" || child.localName === "fld") {
-				const t = textOf(kid(child, NS.a, "t"));
-				const rPr = kid(child, NS.a, "rPr");
-				const bold = rPr?.getAttribute("b") === "1" || rPr?.getAttribute("b") === "true";
-				const em = sizes[i] * EMU_PER_POINT$1;
-				const glyph = glyphOf(child, paragraph) * (bold ? 1.06 : 1) * 1.05 * em;
-				const stretch = stretches[stretches.length - 1];
-				for (const ch of t) if (ch === " " || ch === "	") {
-					stretch.spaces[stretch.spaces.length - 1] += glyph;
-					if (stretch.words[stretch.words.length - 1] > 0) {
-						stretch.words.push(0);
-						stretch.spaces.push(0);
-					}
-				} else stretch.words[stretch.words.length - 1] += FULL_WIDTH.test(ch) ? em : glyph;
-				i++;
-			}
-			let lines = 0;
-			for (const { words, spaces } of stretches) {
-				const unwrapped = words.reduce((a, b) => a + b, 0) + spaces.reduce((a, b) => a + b, 0) + lIns + rIns + room.indent;
-				widest = Math.max(widest, unwrapped);
-				widths.set(paragraph, Math.max(widths.get(paragraph) ?? 0, unwrapped));
-				if (!wrap) {
-					lines += 1;
-					continue;
-				}
-				let count = 1;
-				let line = 0;
-				words.forEach((word, n) => {
-					if (line > 0 && line + word > usable) {
-						count++;
-						line = 0;
-					}
-					if (word > usable) {
-						count += Math.ceil(word / usable) - 1;
-						line = word % usable;
-					} else line += word;
-					line += spaces[n];
-				});
-				lines += count;
-			}
-			height += room.before + lines * size * lineOf(paragraph) * spacingOf(paragraph) * EMU_PER_POINT$1 + room.after;
-		});
-		return {
-			height,
-			widest,
-			widths
-		};
-	}
-	/** Gives the shape its own position (copied from its placeholder if inherited) and sets its height. */
-	function setShapeBox(shape, box) {
-		const spPr = kid(shape.el, NS.p, "spPr");
-		if (!spPr) return;
-		let xfrm = kid(spPr, NS.a, "xfrm");
-		if (!xfrm) {
-			xfrm = make(spPr.ownerDocument, NS.a, "a:xfrm");
-			insertOrdered(spPr, xfrm, SPPR_ORDER);
-		}
-		let off = kid(xfrm, NS.a, "off");
-		let ext = kid(xfrm, NS.a, "ext");
-		if (!off) {
-			off = make(xfrm.ownerDocument, NS.a, "a:off");
-			xfrm.insertBefore(off, xfrm.firstChild);
-		}
-		if (!ext) {
-			ext = make(xfrm.ownerDocument, NS.a, "a:ext");
-			xfrm.appendChild(ext);
-		}
-		off.setAttribute("x", String(Math.round(box.x)));
-		off.setAttribute("y", String(Math.round(box.y)));
-		ext.setAttribute("cx", String(Math.round(box.cx)));
-		ext.setAttribute("cy", String(Math.round(box.cy)));
-	}
-	// engine/src/style.ts
-	function hexToRgb(hex) {
-		const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-		if (!m) return null;
-		const n = parseInt(m[1], 16);
-		return [
-			n >> 16 & 255,
-			n >> 8 & 255,
-			n & 255
-		];
-	}
-	function rgbToHex([r, g, b]) {
-		return [
-			r,
-			g,
-			b
-		].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("").toUpperCase();
-	}
-	function channel(v) {
-		const s = v / 255;
-		return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
-	}
-	/** The reverse of channel(): linear light (0 to 1) back to an sRGB value (0 to 255). */
-	function fromLinear(v) {
-		return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
-	}
-	function luminance([r, g, b]) {
-		return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
-	}
-	function contrast(a, b) {
-		const la = luminance(a);
-		const lb = luminance(b);
-		return (Math.max(la, lb) + .05) / (Math.min(la, lb) + .05);
-	}
-	/** Dark text from the shared design tokens, and white. */
-	var DARK_TEXT = [
-		29,
-		31,
-		35
-	];
-	var LIGHT_TEXT = [
-		255,
-		255,
-		255
-	];
-	var BLACK = [
-		0,
-		0,
-		0
-	];
-	var SOFT_BACKGROUND = [
-		250,
-		248,
-		243
-	];
-	/**
-	* Dark text or white, whichever stands out more. On a mid-tone neither may
-	* reach `needed`; pure black is used there if it stands out more still. (One
-	* of black and white always reaches 4.5:1, but not 7:1.)
-	*/
-	function bestTextColour(background, needed = 4.5) {
-		const best = contrast(DARK_TEXT, background) >= contrast(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT;
-		return contrast(best, background) < needed && contrast(BLACK, background) > contrast(best, background) ? BLACK : best;
-	}
-	/** `background` lightened or darkened just far enough for black or white text to reach `needed`. */
-	function panelColour(background, needed) {
-		for (let step = 0; step <= 100; step++) for (const towards of [LIGHT_TEXT, BLACK]) {
-			const colour = blend(towards, step / 100, background);
-			if (contrast(bestTextColour(colour, needed), colour) >= needed) return colour;
-		}
-		return LIGHT_TEXT;
-	}
-	function rgbToHsl([r, g, b]) {
-		const rr = r / 255, gg = g / 255, bb = b / 255;
-		const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
-		const l = (max + min) / 2;
-		if (max === min) return [
-			0,
-			0,
-			l
-		];
-		const d = max - min;
-		const s = l > .5 ? d / (2 - max - min) : d / (max + min);
-		let h = 0;
-		if (max === rr) h = (gg - bb) / d + (gg < bb ? 6 : 0);
-		else if (max === gg) h = (bb - rr) / d + 2;
-		else h = (rr - gg) / d + 4;
-		return [
-			h / 6,
-			s,
-			l
-		];
-	}
-	function hslToRgb([h, s, l]) {
-		if (s === 0) return [
-			l * 255,
-			l * 255,
-			l * 255
-		];
-		const hue = (p, q, t) => {
-			if (t < 0) t += 1;
-			if (t > 1) t -= 1;
-			if (t < 1 / 6) return p + (q - p) * 6 * t;
-			if (t < .5) return q;
-			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-			return p;
-		};
-		const q = l < .5 ? l * (1 + s) : l + s - l * s;
-		const p = 2 * l - q;
-		return [
-			hue(p, q, h + 1 / 3) * 255,
-			hue(p, q, h) * 255,
-			hue(p, q, h - 1 / 3) * 255
-		];
-	}
-	function applyModifiers(rgb, colourEl) {
-		let out = rgb;
-		for (const mod of kids(colourEl, NS.a)) {
-			const val = Number(mod.getAttribute("val") ?? 0) / 1e5;
-			switch (mod.localName) {
-				case "lumMod": {
-					const [h, s, l] = rgbToHsl(out);
-					out = hslToRgb([
-						h,
-						s,
-						Math.min(1, l * val)
-					]);
-					break;
-				}
-				case "lumOff": {
-					const [h, s, l] = rgbToHsl(out);
-					out = hslToRgb([
-						h,
-						s,
-						Math.min(1, Math.max(0, l + val))
-					]);
-					break;
-				}
-				case "satMod": {
-					const [h, s, l] = rgbToHsl(out);
-					out = hslToRgb([
-						h,
-						Math.min(1, s * val),
-						l
-					]);
-					break;
-				}
-				case "shade":
-					out = out.map((c) => fromLinear(channel(c) * val));
-					break;
-				case "tint": out = out.map((c) => fromLinear(channel(c) * val + (1 - val)));
-			}
-		}
-		return out.map((c) => Math.round(c));
-	}
-	var PRESET = {
-		black: [
-			0,
-			0,
-			0
-		],
-		white: [
-			255,
-			255,
-			255
-		],
-		red: [
-			255,
-			0,
-			0
-		],
-		blue: [
-			0,
-			0,
-			255
-		],
-		green: [
-			0,
-			128,
-			0
-		],
-		yellow: [
-			255,
-			255,
-			0
-		]
-	};
-	function colourMap(slide) {
-		const map = {
-			bg1: "lt1",
-			tx1: "dk1",
-			bg2: "lt2",
-			tx2: "dk2"
-		};
-		const masterMap = path(slide.master?.documentElement, NS.p, "clrMap");
-		const apply = (el) => {
-			if (!el) return;
-			for (let i = 0; i < el.attributes.length; i++) {
-				const attr = el.attributes.item(i);
-				if (attr) map[attr.localName ?? attr.name] = attr.value;
-			}
-		};
-		apply(masterMap);
-		for (const doc of [slide.layout, slide.doc]) apply(firstDesc(path(doc?.documentElement, NS.p, "clrMapOvr"), NS.a, "overrideClrMapping"));
-		return map;
-	}
-	function themeColour(slide, name) {
-		const scheme = firstDesc(slide.theme, NS.a, "clrScheme");
-		if (!scheme) return null;
-		const mapped = colourMap(slide)[name] ?? name;
-		const el = kid(scheme, NS.a, mapped);
-		const choice = el ? kids(el, NS.a)[0] : null;
-		if (!choice) return null;
-		if (choice.localName === "srgbClr") return hexToRgb(choice.getAttribute("val") ?? "");
-		if (choice.localName === "sysClr") return hexToRgb(choice.getAttribute("lastClr") ?? "");
-		return null;
-	}
-	/** Resolves a colour choice element (a:srgbClr, a:schemeClr and so on). */
-	function resolveColour(el, slide, placeholderColour) {
-		if (!el) return null;
-		let base = null;
-		switch (el.localName) {
-			case "srgbClr":
-				base = hexToRgb(el.getAttribute("val") ?? "");
-				break;
-			case "sysClr":
-				base = hexToRgb(el.getAttribute("lastClr") ?? "");
-				break;
-			case "prstClr":
-				base = PRESET[el.getAttribute("val") ?? ""] ?? null;
-				break;
-			case "schemeClr": {
-				const val = el.getAttribute("val") ?? "";
-				base = val === "phClr" ? placeholderColour ?? null : themeColour(slide, val);
-				break;
-			}
-			default: base = null;
-		}
-		return base ? applyModifiers(base, el) : null;
-	}
-	/** Opacity of a colour choice element, from 0 to 1 (a:alpha, a:alphaMod, a:alphaOff). */
-	function opacity(colourEl) {
-		if (!colourEl) return 1;
-		let value = 1;
-		for (const mod of kids(colourEl, NS.a)) {
-			const val = Number(mod.getAttribute("val") ?? 1e5) / 1e5;
-			if (mod.localName === "alpha") value = val;
-			else if (mod.localName === "alphaMod") value *= val;
-			else if (mod.localName === "alphaOff") value += val;
-		}
-		return Math.min(1, Math.max(0, value));
-	}
-	/** The colour seen when `top` is drawn at `alpha` over `under`. */
-	function blend(top, alpha, under) {
-		return top.map((c, i) => Math.round(c * alpha + under[i] * (1 - alpha)));
-	}
-	/**
-	* Reads the fill choice of an element such as p:spPr, p:bgPr or a:rPr. A
-	* see-through solid colour lets whatever is underneath show through, so it is
-	* 'complex' unless the caller asks for its opacity (`withAlpha`), as text
-	* colours do so that they can be blended with a known background.
-	*/
-	function fillOf(parent, slide, withAlpha = false) {
-		if (!parent) return void 0;
-		for (const child of kids(parent, NS.a)) {
-			if (!FILL.includes(child.localName ?? "")) continue;
-			if (child.localName === "noFill") return { kind: "none" };
-			if (child.localName === "solidFill") {
-				const choice = kids(child, NS.a)[0];
-				const rgb = resolveColour(choice, slide);
-				if (!rgb) return {
-					kind: "complex",
-					type: "unresolved"
-				};
-				const alpha = opacity(choice);
-				if (alpha >= 1) return {
-					kind: "solid",
-					rgb
-				};
-				if (alpha <= 0) return { kind: "none" };
-				return withAlpha ? {
-					kind: "solid",
-					rgb,
-					alpha
-				} : {
-					kind: "complex",
-					type: "transparent"
-				};
-			}
-			if (child.localName === "grpFill") return void 0;
-			return {
-				kind: "complex",
-				type: child.localName ?? "unknown"
-			};
-		}
-	}
-	function backgroundOf(doc, slide) {
-		const bg = path(doc?.documentElement, NS.p, "cSld", "bg");
-		if (!bg) return void 0;
-		const bgPr = kid(bg, NS.p, "bgPr");
-		if (bgPr) return fillOf(bgPr, slide);
-		const bgRef = kid(bg, NS.p, "bgRef");
-		if (bgRef) {
-			const idx = Number(bgRef.getAttribute("idx") ?? 0);
-			const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
-			const list = firstDesc(slide.theme, NS.a, "bgFillStyleLst");
-			const style = list && idx > 1e3 ? kids(list, NS.a)[idx - 1001] : null;
-			if (style?.localName === "solidFill") {
-				const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
-				return rgb ? {
-					kind: "solid",
-					rgb
-				} : {
-					kind: "complex",
-					type: "unresolved"
-				};
-			}
-			return {
-				kind: "complex",
-				type: style?.localName ?? "bgRef"
-			};
-		}
-	}
-	/** Where the effective background is defined, and what it is. */
-	function slideBackground(slide) {
-		for (const [doc, source] of [
-			[slide.doc, "slide"],
-			[slide.layout, "layout"],
-			[slide.master, "master"]
-		]) {
-			const fill = backgroundOf(doc, slide);
-			if (fill) return {
-				fill,
-				source
-			};
-		}
-		const lt1 = themeColour(slide, "bg1");
-		return {
-			fill: lt1 ? {
-				kind: "solid",
-				rgb: lt1
-			} : {
-				kind: "solid",
-				rgb: [
-					255,
-					255,
-					255
-				]
-			},
-			source: "default"
-		};
-	}
-	/** The fill a shape takes from its group (a:grpFill). A gradient or picture is spread over the whole group. */
-	function groupFill(el, slide) {
-		for (let node = el.parentNode; node; node = node.parentNode) {
-			if (node.localName !== "grpSp") continue;
-			const props = kid(node, NS.p, "grpSpPr");
-			if (!kid(props, NS.a, "grpFill")) return fillOf(props, slide);
-		}
-	}
-	/** A shape's own fill, from its properties or its theme style. Undefined if it sets none. */
-	function ownFill(el, slide) {
-		const own = fillOf(kid(el, NS.p, "spPr"), slide);
-		if (own) return own;
-		if (kid(kid(el, NS.p, "spPr"), NS.a, "grpFill")) return groupFill(el, slide);
-		const fillRef = path(el, NS.p, "style", "fillRef");
-		if (fillRef && Number(fillRef.getAttribute("idx") ?? 0) > 0) {
-			const rgb = resolveColour(kids(fillRef, NS.a)[0], slide);
-			return rgb ? {
-				kind: "solid",
-				rgb
-			} : {
-				kind: "complex",
-				type: "style"
-			};
-		}
-	}
-	/**
-	* Fill behind a shape's text: its own fill, else whatever is drawn under it
-	* (a coloured band, a photo), else the slide background. A photo, gradient or
-	* anything that cannot be measured comes back as 'complex', so contrast fixes
-	* leave that text alone rather than guess.
-	*/
-	function shapeBackground(shape, slide) {
-		let own = ownFill(shape.el, slide);
-		if (!own && shape.placeholder) {
-			const onLayout = findPlaceholder(slide.layout, shape.placeholder);
-			own = onLayout ? ownFill(onLayout.el, slide) : void 0;
-			if (!own) {
-				const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
-				own = onMaster ? ownFill(onMaster.el, slide) : void 0;
-			}
-		}
-		if (own && own.kind !== "none") return own;
-		return fillBehind(shape, slide);
-	}
-	/** What shows behind a shape with no fill of its own: whatever is drawn under it, else the slide background. */
-	function fillBehind(shape, slide) {
-		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
-		if (behind?.kind === "complex") return {
-			kind: "complex",
-			type: "behind"
-		};
-		if (behind?.kind === "solid") return ownFill(behind.el, slide);
-		return slideBackground(slide).fill;
-	}
-	/** The shape itself and the layout and master placeholders it takes its look from. */
-	function lookFrom(shape, slide) {
-		const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
-		return [shape.el, ...inherited].filter((el) => !!el);
-	}
-	/**
-	* Changes the colour text sits on: a table cell, the text's own shape, a
-	* shape behind it, or the slide's background. The same places as
-	* textBackground(), in the same order. Returns null, for the caller to leave
-	* alone, when the colour comes from the layout or master, which other slides share.
-	*/
-	function backgroundPainter(body, shape, slide) {
-		const cell = shape.kind === "graphicFrame" ? kid(body.parentNode, NS.a, "tcPr") : null;
-		if (cell && fillOf(cell, slide)?.kind === "solid") return (rgb) => setFill(cell, rgb, TCPR_ORDER);
-		const paint = (el) => {
-			const spPr = kid(el, NS.p, "spPr");
-			return spPr && el.ownerDocument === slide.doc ? (rgb) => setFill(spPr, rgb, SPPR_ORDER) : null;
-		};
-		if (shape.kind === "sp" && lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f)?.kind === "solid") return paint(shape.el);
-		const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? "none");
-		if (behind) return behind.kind === "solid" ? paint(behind.el) : null;
-		return (rgb) => setBackground(slide.doc, rgb);
-	}
-	/** True when the text box shows only its text: no fill and no outline, so its edges cannot be seen. */
-	function hasInvisibleEdges(shape, slide) {
-		const looks = lookFrom(shape, slide);
-		const outline = (el) => {
-			const own = fillOf(path(el, NS.p, "spPr") && kid(path(el, NS.p, "spPr"), NS.a, "ln"), slide);
-			if (own) return own;
-			return Number(path(el, NS.p, "style", "lnRef")?.getAttribute("idx") ?? 0) > 0 ? {
-				kind: "complex",
-				type: "style"
-			} : void 0;
-		};
-		const shown = (read) => (looks.map(read).find((f) => f !== void 0)?.kind ?? "none") !== "none";
-		return !shown((el) => ownFill(el, slide)) && !shown(outline);
-	}
-	var TCPR_ORDER = [
-		"lnL",
-		"lnR",
-		"lnT",
-		"lnB",
-		"lnTlToBr",
-		"lnBlToTr",
-		"cell3D",
-		FILL,
-		"headers",
-		"extLst"
-	];
-	/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
-	var NO_TABLE_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
-	/**
-	* Fill behind one text body. Text in a table cell sits on the cell's own fill
-	* (a:tcPr). A cell with no fill of its own usually takes one from the table
-	* style (header row, banded rows), and table styles are not read here, so
-	* that background is 'complex' and contrast fixes leave the text alone.
-	*/
-	function textBackground(body, shape, slide) {
-		if (shape.kind !== "graphicFrame") return shapeBackground(shape, slide);
-		const cell = body.parentNode;
-		if (!cell || cell.localName !== "tc") return {
-			kind: "complex",
-			type: "table"
-		};
-		const own = fillOf(kid(cell, NS.a, "tcPr"), slide);
-		if (own && own.kind !== "none") return own;
-		if (!own) {
-			let table = cell;
-			while (table && table.localName !== "tbl") table = table.parentNode;
-			if ((table ? path(table, NS.a, "tblPr", "tableStyleId")?.textContent?.trim() : void 0) !== NO_TABLE_STYLE) return {
-				kind: "complex",
-				type: "table style"
-			};
-		}
-		return shapeBackground(shape, slide);
-	}
-	function levelStyle(container, level) {
-		return container ? kid(container, NS.a, `lvl${level + 1}pPr`) : null;
-	}
-	/** A shape's own list style. Its text body is in the p: namespace, the list style inside it in a:. */
-	var listStyle = (el) => path(path(el, NS.p, "txBody"), NS.a, "lstStyle");
-	/**
-	* The paragraph-level styles that apply to text in this shape, most specific
-	* first. Each entry is an a:lvlNpPr element and where it came from.
-	*/
-	function levelChain(shape, slide, presentation, level) {
-		const chain = [];
-		chain.push({
-			el: levelStyle(listStyle(shape.el), level),
-			origin: "shape"
-		});
-		if (shape.placeholder) {
-			for (const [ph, origin] of [[findPlaceholder(slide.layout, shape.placeholder), "layout"], [findMasterPlaceholder(slide.master, shape.placeholder), "master"]]) chain.push({
-				el: levelStyle(ph ? listStyle(ph.el) : null, level),
-				origin
-			});
-			const styles = path(slide.master?.documentElement, NS.p, "txStyles");
-			const which = shape.role === "title" ? "titleStyle" : shape.role === "footer" ? "otherStyle" : "bodyStyle";
-			chain.push({
-				el: levelStyle(kid(styles, NS.p, which), level),
-				origin: "txStyles"
-			});
-		} else chain.push({
-			el: levelStyle(path(presentation?.documentElement, NS.p, "defaultTextStyle"), level),
-			origin: "presentation"
-		});
-		return chain.filter((e) => !!e.el);
-	}
-	var DEFAULT_TEXT = parseXml(`<a:schemeClr xmlns:a="${NS.a}" val="tx1"/>`).documentElement;
-	function runStyle(run, paragraph, shape, slide, presentation) {
-		const pPr = kid(paragraph, NS.a, "pPr");
-		const level = Number(pPr?.getAttribute("lvl") ?? 0);
-		const rPr = run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr");
-		const props = [];
-		if (rPr) props.push({
-			el: rPr,
-			origin: "run"
-		});
-		const pDef = kid(pPr, NS.a, "defRPr");
-		if (pDef) props.push({
-			el: pDef,
-			origin: "paragraph"
-		});
-		for (const entry of levelChain(shape, slide, presentation, level)) {
-			const def = kid(entry.el, NS.a, "defRPr");
-			if (def) props.push({
-				el: def,
-				origin: entry.origin
-			});
-		}
-		let size = null;
-		let template = null;
-		let bold = null;
-		for (const { el, origin } of props) {
-			if (size === null && el.getAttribute("sz")) size = Number(el.getAttribute("sz"));
-			if (template === null && origin !== "paragraph" && el.getAttribute("sz")) template = Number(el.getAttribute("sz"));
-			if (bold === null && el.getAttribute("b")) bold = el.getAttribute("b") === "1" || el.getAttribute("b") === "true";
-		}
-		const scale = path(path(shape.el, NS.p, "txBody"), NS.a, "bodyPr", "normAutofit")?.getAttribute("fontScale");
-		const scaled = (value) => scale ? Math.round(value * Number(scale) / 1e5) : value;
-		const sizeToWrite = size === null ? null : scaled(Math.max(size, template ?? 0));
-		if (size !== null) size = scaled(size);
-		const near = props.filter((p) => p.origin === "run" || p.origin === "paragraph" || p.origin === "shape");
-		const far = props.filter((p) => !near.includes(p));
-		const fontRef = path(shape.el, NS.p, "style", "fontRef");
-		const fontRefColour = fontRef ? kids(fontRef, NS.a)[0] : void 0;
-		let colour;
-		let alpha = 1;
-		const take = (fill) => {
-			colour = fill.kind === "solid" ? fill.rgb : null;
-			alpha = fill.kind === "solid" ? fill.alpha ?? 1 : 1;
-		};
-		for (const { el } of near) {
-			const fill = fillOf(el, slide, true);
-			if (fill) {
-				take(fill);
-				break;
-			}
-		}
-		if (colour === void 0 && fontRefColour) {
-			colour = resolveColour(fontRefColour, slide);
-			alpha = opacity(fontRefColour);
-		}
-		if (colour === void 0) for (const { el } of far) {
-			const fill = fillOf(el, slide, true);
-			if (fill) {
-				take(fill);
-				break;
-			}
-		}
-		if (colour === void 0) colour = resolveColour(DEFAULT_TEXT, slide);
-		return {
-			sizeHundredths: size,
-			sizeToWrite,
-			bold: bold ?? false,
-			colour,
-			alpha
-		};
-	}
-	/** WCAG's large text, 18 pt or 14 pt bold, judged by how large it looks: `scale` is the size of the slides (Package.scale). */
-	function isLargeText(style, scale) {
-		const pt = (style.sizeHundredths ?? 1800) / 100 / scale;
-		return pt >= 18 || style.bold && pt >= 14;
-	}
-	/**
-	* The Latin font a run is drawn in: its own, else the paragraph's, shape's,
-	* layout's or master's, else the theme's heading or body font. Null when
-	* none is named anywhere.
-	*/
-	function runFont(run, paragraph, shape, slide, presentation) {
-		const pPr = kid(paragraph, NS.a, "pPr");
-		const level = Number(pPr?.getAttribute("lvl") ?? 0);
-		const candidates = [
-			run.localName === "endParaRPr" ? run : kid(run, NS.a, "rPr"),
-			kid(pPr, NS.a, "defRPr"),
-			...levelChain(shape, slide, presentation, level).map((e) => kid(e.el, NS.a, "defRPr"))
-		];
-		let face = null;
-		for (const el of candidates) {
-			const named = kid(el, NS.a, "latin")?.getAttribute("typeface");
-			if (named) {
-				face = named;
-				break;
-			}
-		}
-		if (face && !face.startsWith("+")) return face;
-		const heading = face ? face.startsWith("+mj") : shape.role === "title";
-		return kid(firstDesc(slide.theme, NS.a, heading ? "majorFont" : "minorFont"), NS.a, "latin")?.getAttribute("typeface") || null;
-	}
-	// engine/src/edit.ts
-	/** a:rPr must be the first child of a:r, a:fld and a:br. */
-	function ensureRunProps(run) {
-		const existing = kid(run, NS.a, "rPr");
-		if (existing) return existing;
-		const rPr = make(run.ownerDocument, NS.a, "a:rPr");
-		run.insertBefore(rPr, run.firstChild);
-		return rPr;
-	}
-	/** a:pPr must be the first child of a:p. */
-	function ensureParagraphProps(p) {
-		const existing = kid(p, NS.a, "pPr");
-		if (existing) return existing;
-		const pPr = make(p.ownerDocument, NS.a, "a:pPr");
-		p.insertBefore(pPr, p.firstChild);
-		return pPr;
-	}
-	function solidFill(doc, rgb) {
-		const fill = make(doc, NS.a, "a:solidFill");
-		fill.appendChild(make(doc, NS.a, "a:srgbClr", { val: rgbToHex(rgb) }));
-		return fill;
-	}
-	/** Replaces whatever fill an a:rPr, p:spPr or a:ln has with a solid colour. */
-	function setFill(parent, rgb, order) {
-		for (const child of kids(parent, NS.a)) if (FILL.includes(child.localName ?? "")) remove(child);
-		insertOrdered(parent, solidFill(parent.ownerDocument, rgb), order);
-	}
-	var LINK_COLOUR_URI = "{A12FA001-AC4F-418D-AE19-62706E023703}";
-	/**
-	* True when a link is drawn in its text's own colour. PowerPoint draws links
-	* in the theme's link colour, whatever colour the text has, unless the link
-	* has this setting (PowerPoint 2019 and later).
-	*/
-	function linkUsesTextColour(link) {
-		return kids(kid(link, NS.a, "extLst") ?? link, NS.a, "ext").some((ext) => kids(ext, NS.ahyp, "hlinkClr").some((c) => c.getAttribute("val") === "tx"));
-	}
-	function useTextColour(link) {
-		if (linkUsesTextColour(link)) return;
-		const doc = link.ownerDocument;
-		let extLst = kid(link, NS.a, "extLst");
-		if (!extLst) {
-			extLst = make(doc, NS.a, "a:extLst");
-			link.appendChild(extLst);
-		}
-		for (const old of kids(extLst, NS.a, "ext")) if (old.getAttribute("uri") === LINK_COLOUR_URI) remove(old);
-		const ext = make(doc, NS.a, "a:ext", { uri: LINK_COLOUR_URI });
-		ext.appendChild(make(doc, NS.ahyp, "ahyp:hlinkClr", { val: "tx" }));
-		extLst.appendChild(ext);
-	}
-	function setRunColour(run, rgb) {
-		const rPr = ensureRunProps(run);
-		setFill(rPr, rgb, RPR_ORDER);
-		const link = kid(rPr, NS.a, "hlinkClick");
-		if (link) useTextColour(link);
-	}
-	function setLatinFont(rPr, typeface) {
-		const latin = kid(rPr, NS.a, "latin") ?? insertOrdered(rPr, make(rPr.ownerDocument, NS.a, "a:latin"), RPR_ORDER);
-		latin.setAttribute("typeface", typeface);
-		latin.removeAttribute("panose");
-		latin.removeAttribute("pitchFamily");
-		latin.removeAttribute("charset");
-	}
-	function setLineSpacing(pPr, percent) {
-		const old = kid(pPr, NS.a, "lnSpc");
-		if (old) remove(old);
-		const doc = pPr.ownerDocument;
-		const lnSpc = make(doc, NS.a, "a:lnSpc");
-		lnSpc.appendChild(make(doc, NS.a, "a:spcPct", { val: String(percent * 1e3) }));
-		insertOrdered(pPr, lnSpc, PPR_ORDER);
-	}
-	/** Hanging indent of a first-level bullet, as PowerPoint sets it (0.375 inch). */
-	var BULLET_INDENT = 342900;
-	/**
-	* Gives a paragraph a real bullet of its own, in place of any other bullet
-	* settings (a second choice of either kind would make the file invalid).
-	* Turning bullets off in PowerPoint leaves an indent of 0, which would draw
-	* the bullet against the first letter, so an indent with no room is replaced.
-	*/
-	function setBullet(pPr, number) {
-		const doc = pPr.ownerDocument;
-		for (const old of kids(pPr, NS.a)) if ([
-			"buNone",
-			"buAutoNum",
-			"buChar",
-			"buBlip",
-			"buFontTx"
-		].includes(old.localName ?? "")) remove(old);
-		const margin = Number(pPr.getAttribute("marL") ?? 0);
-		const left = margin > 0 ? margin : BULLET_INDENT;
-		if (left !== margin) pPr.setAttribute("marL", String(left));
-		if (!(Number(pPr.getAttribute("indent") ?? 0) < 0)) pPr.setAttribute("indent", String(-Math.min(left, BULLET_INDENT)));
-		if (number) {
-			insertOrdered(pPr, make(doc, NS.a, "a:buAutoNum", number), PPR_ORDER);
-			return;
-		}
-		if (!kid(pPr, NS.a, "buFont")) insertOrdered(pPr, make(doc, NS.a, "a:buFont", { typeface: "Arial" }), PPR_ORDER);
-		insertOrdered(pPr, make(doc, NS.a, "a:buChar", { char: "•" }), PPR_ORDER);
-	}
-	/** Replaces the slide, layout or master background with a solid colour. */
-	function setBackground(doc, rgb) {
-		const cSld = kid(doc.documentElement, NS.p, "cSld");
-		if (!cSld) return;
-		const old = kid(cSld, NS.p, "bg");
-		if (old) remove(old);
-		const bg = make(doc, NS.p, "p:bg");
-		const bgPr = make(doc, NS.p, "p:bgPr");
-		bgPr.appendChild(solidFill(doc, rgb));
-		bgPr.appendChild(make(doc, NS.a, "a:effectLst"));
-		bg.appendChild(bgPr);
-		cSld.insertBefore(bg, cSld.firstChild);
-	}
-	var DECORATIVE_URI = "{C183D7F6-B498-43B3-948B-1728B52AA6E4}";
-	function isDecorative(cNvPr) {
-		const extLst = kid(cNvPr, NS.a, "extLst");
-		if (!extLst) return false;
-		return kids(extLst, NS.a, "ext").some((ext) => {
-			if (ext.getAttribute("uri") !== DECORATIVE_URI) return false;
-			return kids(ext).find((k) => k.localName === "decorative")?.getAttribute("val") === "1";
-		});
-	}
-	/** Marks an image as decorative the way PowerPoint 365 does. */
-	function setDecorative(cNvPr, decorative) {
-		const doc = cNvPr.ownerDocument;
-		let extLst = kid(cNvPr, NS.a, "extLst");
-		const existing = extLst ? kids(extLst, NS.a, "ext").find((e) => e.getAttribute("uri") === DECORATIVE_URI) : void 0;
-		if (existing) remove(existing);
-		if (!decorative) {
-			if (extLst && kids(extLst).length === 0) remove(extLst);
-			return;
-		}
-		if (!extLst) {
-			extLst = make(doc, NS.a, "a:extLst");
-			cNvPr.appendChild(extLst);
-		}
-		const ext = make(doc, NS.a, "a:ext", { uri: DECORATIVE_URI });
-		const flag = make(doc, NS.adec, "adec:decorative", { val: "1" });
-		ext.appendChild(flag);
-		extLst.appendChild(ext);
-	}
-	/** Replaces the text of a text body with one paragraph. */
-	function setBodyText(txBody, text, lang) {
-		const doc = txBody.ownerDocument;
-		const existing = kids(txBody, NS.a, "p");
-		const keepPPr = existing[0] ? kid(existing[0], NS.a, "pPr") : null;
-		for (const p of existing) remove(p);
-		const p = make(doc, NS.a, "a:p");
-		if (keepPPr) p.appendChild(keepPPr);
-		const r = make(doc, NS.a, "a:r");
-		r.appendChild(make(doc, NS.a, "a:rPr", lang ? {
-			lang,
-			dirty: "0"
-		} : { dirty: "0" }));
-		const t = make(doc, NS.a, "a:t");
-		t.appendChild(doc.createTextNode(text));
-		r.appendChild(t);
-		p.appendChild(r);
-		txBody.appendChild(p);
-	}
 	// engine/src/reading.ts
 	/** The objects directly on a slide, in file order, which is the reading order. */
 	function topLevel(doc) {
@@ -12275,7 +12766,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					masterPath,
 					layout: this.template(layoutPath),
 					master: this.template(masterPath),
-					theme: this.template(related(masterPath, "theme"))
+					theme: this.template(related(masterPath, "theme")),
+					tableStyles: null
 				};
 				const themed = (which) => slide.theme && kid(desc(slide.theme, NS.a, which + "Font")[0], NS.a, "latin")?.getAttribute("typeface");
 				const major = themed("major"), minor = themed("minor");
@@ -13433,7 +13925,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (xfrm) remove(xfrm);
 		return copy;
 	}
-	var GENERIC_SECTION = /^(default|untitled)\s+section$/i;
+	/** PowerPoint's own names for a new section. shortcut: English only, add the other languages' names when a deck needs them. */
+	var GENERIC_SECTION = /^((default|untitled)\s+section|section\s*\d+)$/i;
 	function titleOf(slide) {
 		const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
 		return title ? shapeText(title.el).replace(/\s+/g, " ").trim() : "";
@@ -13468,6 +13961,48 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (entries.length < 2) return { reason: "The presentation has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again." };
 		if (entries.length > 8) return { reason: `The presentation has ${entries.length} sections, more than fit on one slide (8). Consider grouping them, or add an overview slide yourself.` };
 		return { entries };
+	}
+	/** Names a section that still has PowerPoint's own name after its first slide, and lists names used twice. */
+	function checkSectionNames(ctx) {
+		const list = path(ctx.presentation?.documentElement, NS.p, "sldIdLst");
+		if (!ctx.presentation || !list) return;
+		const targets = new Map(ctx.pkg.rels("ppt/presentation.xml").map((r) => [r.id, r.target]));
+		const slideOf = new Map(kids(list, NS.p, "sldId").map((el) => [el.getAttribute("id"), ctx.pkg.slides.find((s) => s.path === targets.get(el.getAttributeNS(NS.r, "id") ?? ""))]));
+		const sections = desc(ctx.presentation, NS.p14, "section").map((el) => {
+			const first = desc(el, NS.p14, "sldId")[0];
+			return {
+				el,
+				name: (el.getAttribute("name") ?? "").trim(),
+				first: first && slideOf.get(first.getAttribute("id"))
+			};
+		});
+		const used = new Set(sections.filter((s) => !GENERIC_SECTION.test(s.name)).map((s) => s.name.toLowerCase()));
+		const repeated = [...new Set(sections.map((s) => s.name).filter((name, i, all) => !GENERIC_SECTION.test(name) && all.findIndex((n) => n.toLowerCase() === name.toLowerCase()) < i))];
+		const unnamed = sections.filter((s) => GENERIC_SECTION.test(s.name)).map((s) => {
+			const title = s.first ? titleOf(s.first) : "";
+			const better = title && !used.has(title.toLowerCase()) && !/^slide \d+$/i.test(title) ? title : "";
+			if (better) used.add(better.toLowerCase());
+			return {
+				...s,
+				better
+			};
+		});
+		const count = unnamed.length + repeated.length;
+		if (!count) return;
+		const better = unnamed.filter((s) => s.better);
+		const parts = better.map((s) => `“${s.name}” becomes ${quote(s.better, 60)}, the title of its first slide.`);
+		if (unnamed.length > better.length) parts.push(`${plural(unnamed.length - better.length, "section")} with no name of ${unnamed.length - better.length === 1 ? "its" : "their"} own, and no title to take one from. Rename in PowerPoint.`);
+		if (repeated.length) parts.push(`Used for more than one section: ${repeated.map((n) => quote(n, 60)).join(", ")}. Give each its own name.`);
+		if (!ctx.report("section-names", 0, {
+			count,
+			severity: "suggestion",
+			canFix: better.length > 0,
+			changes: better.length,
+			...count > better.length ? { reviewed: !!ctx.options.reviewed?.includes("section-names:0") } : {},
+			detail: parts.join(" ")
+		})) return;
+		for (const s of better) s.el.setAttribute("name", s.better);
+		ctx.pkg.touch("ppt/presentation.xml");
 	}
 	function checkOverviewSlide(ctx) {
 		if (ctx.pkg.slides.some(isOverviewSlide)) return;
@@ -13828,21 +14363,45 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		for (const slide of ctx.slides()) {
 			const fixable = [];
 			const unclear = [];
-			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
+			desc(slide.doc, NS.a, "tbl").forEach((tbl, index) => {
 				const firstRow = kid(tbl, NS.a, "tblPr")?.getAttribute("firstRow");
-				if (firstRow === "1" || firstRow === "true") continue;
-				const rows = kids(tbl, NS.a, "tr");
-				if (rows.length < 2) continue;
-				const cells = kids(rows[0], NS.a, "tc").filter((tc) => tc.getAttribute("hMerge") !== "1" && tc.getAttribute("vMerge") !== "1");
-				if (cells.length > 0 && cells.every((tc) => desc(tc, NS.a, "t").some((t) => (t.textContent ?? "").trim()))) fixable.push(tbl);
+				if (firstRow === "1" || firstRow === "true") return;
+				const rows = kids(tbl, NS.a, "tr").map((tr) => kids(tr, NS.a, "tc"));
+				if (rows.length < 2) return;
+				const cells = rows[0].map((cell, column) => ({
+					cell,
+					column,
+					text: cellText(cell)
+				})).filter(({ cell }) => !isCovered(cell));
+				const others = cells.map((c) => c.text).filter(Boolean);
+				const gaps = cells.filter((c) => !c.text).map(({ cell, column }) => ({
+					cell,
+					column,
+					key: `s${slide.number}:${index}:${column}`
+				}));
+				const written = gaps.map(({ cell, key }) => ({
+					cell,
+					text: plainText(ctx.options.headings?.[key] ?? "").replace(/\s+/g, " ").trim()
+				}));
+				if (cells.length && (!gaps.length || written.every((g) => g.text))) fixable.push({
+					tbl,
+					gaps: written
+				});
 				else unclear.push(tbl);
-			}
+				if (others.length) for (const { key, column } of gaps) ctx.headings.push({
+					key,
+					slide: slide.number,
+					column: column + 1,
+					values: rows.slice(1).map((row) => cellText(row[column])).filter(Boolean).slice(0, 8),
+					others
+				});
+			});
 			const total = fixable.length + unclear.length;
 			if (!total) continue;
 			const parts = [];
 			if (fixable.length) parts.push(`${plural(fixable.length, "table")} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
-			if (unclear.length) parts.push(`${plural(unclear.length, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
-			ctx.mark(`table-headers:${slide.number}`, slide, [...fixable, ...unclear]);
+			if (unclear.length) parts.push(`${plural(unclear.length, "table")} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, name every column and turn on Header Row in PowerPoint.`);
+			ctx.mark(`table-headers:${slide.number}`, slide, [...fixable.map((f) => f.tbl), ...unclear]);
 			if (ctx.report("table-headers", slide.number, {
 				count: total,
 				severity: "fail",
@@ -13850,7 +14409,17 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				changes: fixable.length,
 				detail: parts.join(" ")
 			})) {
-				for (const tbl of fixable) {
+				for (const { tbl, gaps } of fixable) {
+					const like = desc(kids(tbl, NS.a, "tr")[0], NS.a, "r").map((run) => kid(run, NS.a, "rPr")).find(Boolean);
+					for (const { cell, text } of gaps) {
+						const body = kid(cell, NS.a, "txBody");
+						if (!body) continue;
+						setBodyText(body, text, "");
+						const rPr = firstDesc(body, NS.a, "rPr");
+						const copy = like?.cloneNode(true);
+						for (const link of copy ? kids(copy, NS.a).filter((k) => /^hlink/.test(k.localName ?? "")) : []) remove(link);
+						if (rPr && copy) rPr.parentNode.replaceChild(copy, rPr);
+					}
 					let tblPr = kid(tbl, NS.a, "tblPr");
 					if (!tblPr) {
 						tblPr = make(slide.doc, NS.a, "a:tblPr");
@@ -13860,6 +14429,73 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				}
 				ctx.pkg.touch(slide.path);
 			}
+		}
+	}
+	var isSet = (cell, name) => ["1", "true"].includes(cell.getAttribute(name) ?? "");
+	/** True for a cell that a merged one lies over. */
+	var isCovered = (cell) => isSet(cell, "hMerge") || isSet(cell, "vMerge");
+	var cellText = (cell) => cell ? desc(cell, NS.a, "p").map(paragraphText).join(" ").replace(/\s+/g, " ").trim() : "";
+	/**
+	* Merged cells can lose a screen reader user's place, but may be right as they
+	* are, so they are listed, never counted as a failure. A label that covers
+	* several rows can be written in each of them instead, if a person chooses it.
+	*/
+	function checkMergedCells(ctx) {
+		for (const slide of ctx.slides()) {
+			const labels = [];
+			const headings = [];
+			let others = 0;
+			const marked = [];
+			for (const tbl of desc(slide.doc, NS.a, "tbl")) {
+				const rows = kids(tbl, NS.a, "tr").map((tr) => kids(tr, NS.a, "tc"));
+				rows.forEach((cells, row) => cells.forEach((cell, column) => {
+					const down = Number(cell.getAttribute("rowSpan") ?? 1);
+					const across = Number(cell.getAttribute("gridSpan") ?? 1);
+					if (isCovered(cell) || down < 2 && across < 2) return;
+					marked.push(cell);
+					const text = cellText(cell);
+					if (text && across < 2) labels.push({
+						rows,
+						row,
+						column,
+						span: down
+					});
+					else if (text && down < 2) headings.push(text);
+					else others++;
+				}));
+			}
+			if (!marked.length) continue;
+			const id = `merged-cells:${slide.number}`;
+			const repeat = labels.length > 0 && ctx.took(id);
+			const rest = headings.length + others;
+			const parts = [`${plural(marked.length, "merged cell")}. Some screen readers lose their place in tables with merged cells.`];
+			if (labels.length) {
+				const names = labels.slice(0, 3).map((l) => `“${cellText(l.rows[l.row][l.column])}”`).join(", ");
+				parts.push(repeat ? `Now repeated in each row: ${names}. Check that the table still fits on the slide.` : `${names} ${labels.length === 1 ? "covers" : "cover"} several rows. You can repeat ${labels.length === 1 ? "it" : "them"} in each row instead.`);
+			}
+			if (headings.length) parts.push(`${headings.slice(0, 3).map((h) => `“${h}”`).join(", ")} ${headings.length === 1 ? "covers" : "cover"} several columns. Make two simpler tables, or put the group’s name in each column heading.`);
+			if (others) parts.push("Check that the table can be followed one cell at a time.");
+			ctx.mark(id, slide, marked);
+			if (!ctx.report("merged-cells", slide.number, {
+				count: marked.length,
+				severity: "review",
+				canFix: repeat,
+				chosen: repeat,
+				changes: labels.length,
+				...rest ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {},
+				...labels.length ? { offer: "repeat" } : {},
+				detail: parts.join(" ")
+			})) continue;
+			for (const { rows, row, column, span } of labels) {
+				const label = rows[row][column];
+				label.removeAttribute("rowSpan");
+				for (const covered of rows.slice(row + 1, row + span).map((cells) => cells[column])) {
+					if (!covered) continue;
+					const copy = label.cloneNode(true);
+					covered.parentNode.replaceChild(copy, covered);
+				}
+			}
+			ctx.pkg.touch(slide.path);
 		}
 	}
 	var TYPED_BULLET = /^(\s*)([•◦▪▫‣●○■□–\-*])\s+/u;
@@ -14080,42 +14716,108 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			type: "highlight"
 		};
 	}
+	var lowestContrast = (colour, behind) => Math.min(...behind.map((b) => contrast(colour, b)));
+	/** Contrast aimed for when new text goes on a picture or pattern. Our own choice, see the README. */
+	var BUSY_CONTRAST = 7;
+	/** The colour whose lowest contrast is the highest, with dark text and white before pure black. */
+	function bestOver(colours, needed) {
+		if (colours.length === 1) return bestTextColour(colours[0], needed);
+		const higher = (a, b) => lowestContrast(b, colours) > lowestContrast(a, colours) ? b : a;
+		const best = higher(DARK_TEXT, LIGHT_TEXT);
+		return lowestContrast(best, colours) >= needed ? best : higher(best, BLACK);
+	}
+	/** Where the words of a text box are, by the estimate used to fit text, and turned with it. */
+	function wordsArea(ctx, slide, shape, body) {
+		const place = shape.kind === "sp" && !inGroup(shape.el) ? placeOf(shape, slide) : null;
+		const setting = (name) => boxSetting(shape, slide, name);
+		if (!place || place.flipV || !["horz", null].includes(setting("vert")) || Number(setting("rot") ?? 0) || Number(setting("numCol") ?? 1) > 1) return wholeShape(shape, slide);
+		const { box } = place;
+		const needs = measure(ctx, slide, shape, body, box.cx, void 0, true);
+		const each = kids(body, NS.a, "p").filter((p) => paragraphText(p).trim());
+		const reads = (name) => [...new Set(each.map((p) => inheritedParagraph(ctx, slide, shape, p, (pPr) => pPr.getAttribute(name))))];
+		const sides = reads("algn");
+		const known = sides.length === 1 && !reads("rtl").some((v) => v === "1" || v === "true") && [
+			"l",
+			"ctr",
+			"r",
+			null
+		].includes(sides[0]);
+		const wrapped = setting("wrap") !== "none";
+		const cx = known || !wrapped ? wrapped ? Math.min(box.cx, needs.widest) : needs.widest : box.cx;
+		const along = (at, room) => at === "start" ? 0 : at === "middle" ? room / 2 : room;
+		const anchor = setting("anchor");
+		return {
+			box: {
+				x: box.x + along(!known || sides[0] === "ctr" ? "middle" : sides[0] === "r" ? "end" : "start", box.cx - cx),
+				y: box.y + along(anchor === "ctr" ? "middle" : anchor === "b" ? "end" : "start", box.cy - needs.height),
+				cx,
+				cy: needs.height
+			},
+			rot: place.rot,
+			about: {
+				x: box.x + box.cx / 2,
+				y: box.y + box.cy / 2
+			}
+		};
+	}
 	/**
 	* Text on the slide below the contrast the chosen WCAG level needs, against
-	* what is really behind it. Only solid colours can be measured: other text is
+	* what is really behind it. Text whose background cannot be worked out is
 	* added to `unmeasured`, when given, so that it is never passed in silence.
 	*/
 	function contrastFailures(ctx, slide, unmeasured = []) {
 		return withDrawing(slide, () => findContrastFailures(ctx, slide, unmeasured));
 	}
+	/** Remembers the text that is hard to read now, and later says whether any other text has become so. */
+	function watchContrast(ctx, slide) {
+		const before = new Set(contrastFailures(ctx, slide).map((f) => f.run));
+		return () => contrastFailures(ctx, slide).some((f) => !before.has(f.run));
+	}
 	function findContrastFailures(ctx, slide, unmeasured) {
 		const failures = [];
-		for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-			if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
-			const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
-			if (background.kind !== "solid") {
-				unmeasured.push(run);
-				continue;
+		const backdrops = /* @__PURE__ */ new Map();
+		/** Every colour behind the words of a text box, worked out once for all its runs. */
+		const backdrop = (body, shape) => {
+			if (!backdrops.has(body)) {
+				const area = wordsArea(ctx, slide, shape, body);
+				const own = shape.kind === "graphicFrame" ? cellFill(body.parentNode, slide) : shownFill(shape, slide);
+				backdrops.set(body, area && backdropOf(ctx, area, own, shape, slide));
 			}
+			return backdrops.get(body);
+		};
+		for (const found of slideRuns(slide)) {
+			const { run, paragraph, shape, body } = found;
+			if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
+			const highlight = highlightOf(run, slide);
+			const background = highlight ?? textBackground(body, shape, slide);
+			const behind = background.kind === "solid" ? {
+				colours: [background.rgb],
+				busy: false
+			} : highlight ? null : backdrop(body, shape);
 			const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
 			const own = hyperlinkColour(run, slide) ?? style.colour;
-			if (!own) {
-				unmeasured.push(run);
+			if (!behind || !own) {
+				unmeasured.push(found);
 				continue;
 			}
-			const ratio = contrast(style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own, background.rgb);
+			const { colours, busy } = behind;
+			const ratios = colours.map((rgb) => contrast(style.alpha < 1 ? blend(own, style.alpha, rgb) : own, rgb));
+			const ratio = Math.min(...ratios);
 			const needed = ctx.contrastNeeded(isLargeText(style, ctx.pkg.scale));
 			if (ratio >= needed) continue;
-			const best = bestTextColour(background.rgb, needed);
+			const best = bestOver(colours, busy ? Math.max(needed, BUSY_CONTRAST) : needed);
+			const bestRatio = lowestContrast(best, colours);
 			failures.push({
 				run,
 				shape,
 				body,
-				background: background.rgb,
+				colours,
 				ratio,
+				highest: Math.max(...ratios),
 				needed,
 				best,
-				reachable: contrast(best, background.rgb) >= needed
+				bestRatio,
+				reachable: bestRatio >= needed
 			});
 		}
 		return failures;
@@ -14128,10 +14830,10 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	*/
 	function checkPanelColour(ctx) {
 		for (const slide of ctx.slides()) {
-			const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && !highlightOf(f.run, slide));
+			const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && f.colours.length === 1 && !highlightOf(f.run, slide));
 			const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
 			if (!stuck.length) continue;
-			const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(", ");
+			const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.colours[0])}`))].join(", ");
 			ctx.mark(`panel-colour:${slide.number}`, slide, stuck.map((f) => f.run));
 			if (!ctx.report("panel-colour", slide.number, {
 				count: stuck.length,
@@ -14149,19 +14851,47 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	}
 	function checkTextContrast(ctx) {
 		for (const slide of ctx.slides()) {
-			const unmeasured = [];
-			fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
+			const id = `text-contrast:${slide.number}`;
+			let unmeasured = [];
+			let failures = contrastFailures(ctx, slide, unmeasured);
+			const panels = [...new Map([...failures.filter(isUneven), ...unmeasured.filter(({ run }) => !highlightOf(run, slide))].map((t) => [t.body, t])).values()].filter(({ shape, body }) => shape.kind === "sp" ? kid(shape.el, NS.p, "spPr") : body.parentNode.localName === "tc");
+			const offer = panels.length ? "panel" : void 0;
+			if (offer && ctx.took(id)) {
+				ctx.mark(id, slide, panels.map((t) => t.body));
+				if (ctx.report("text-contrast", slide.number, {
+					count: panels.length,
+					severity: "review",
+					canFix: true,
+					chosen: true,
+					offer,
+					detail: `A plain panel is behind the words of ${plural(panels.length, "text box", "text boxes")}, because what was there made them hard to read.`
+				})) {
+					for (const { shape, body, run } of panels) {
+						const colour = runStyle(run, run.parentNode, shape, slide, ctx.presentation).colour;
+						const panel = colour && contrast(colour, DARK_TEXT) > contrast(colour, LIGHT_TEXT) ? DARK_TEXT : LIGHT_TEXT;
+						if (shape.kind === "sp") setFill(kid(shape.el, NS.p, "spPr"), panel, SPPR_ORDER);
+						else paintCell(body.parentNode, panel);
+					}
+					ctx.pkg.touch(slide.path);
+					unmeasured = [];
+					failures = contrastFailures(ctx, slide, unmeasured);
+				}
+			}
+			fixContrast(ctx, slide, failures, offer);
 			if (unmeasured.length) {
-				ctx.mark(`text-contrast:${slide.number}`, slide, unmeasured);
+				ctx.mark(id, slide, unmeasured.map((t) => t.run));
 				ctx.report("text-contrast", slide.number, {
 					count: unmeasured.length,
 					severity: "review",
 					canFix: false,
-					detail: `Contrast not measured for ${plural(unmeasured.length, "text run")}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? "it is" : "they are"} easy to read.`
+					offer,
+					detail: `Contrast not measured for ${plural(unmeasured.length, "text run")}, because the colour of the text or of what is behind it cannot be worked out (for example a video, a recoloured picture or a table style that is not in the file). Check by eye that ${unmeasured.length === 1 ? "it is" : "they are"} easy to read.`
 				});
 			}
 		}
 	}
+	/** True when what is behind the text varies so much that no text colour stands out on all of it. */
+	var isUneven = (f) => f.colours.length > 1 && !f.reachable;
 	/**
 	* Text that no longer fits goes back to its first size, which may be too
 	* small to count as large text, so it can need more contrast than it did.
@@ -14173,23 +14903,44 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			fixContrast(ctx, slide, contrastFailures(ctx, slide).filter((f) => f.reachable));
 		}
 	}
-	function fixContrast(ctx, slide, failures) {
+	function fixContrast(ctx, slide, failures, offer) {
 		if (!failures.length) return;
-		const lowest = Math.min(...failures.map((f) => f.ratio));
-		const reachable = failures.filter((f) => f.reachable);
-		const stuck = failures.length - reachable.length;
-		const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
-		ctx.mark(`text-contrast:${slide.number}`, slide, failures.map((f) => f.run));
-		if (ctx.report("text-contrast", slide.number, {
-			count: failures.length,
-			severity: "fail",
-			canFix: toChange.length > 0,
-			changes: reachable.length,
-			...stuck ? { reviewed: !!ctx.options.reviewed?.includes(`text-contrast:${slide.number}`) } : {},
-			detail: `${plural(failures.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` + (stuck ? ` ${stuck === 1 ? "1 is" : `${stuck} are`} on a colour where no text colour reaches ${failures.find((f) => !f.reachable).needed}:1. Make the panel or background lighter or darker.` : "")
-		})) {
+		const id = `text-contrast:${slide.number}`;
+		const uneven = failures.filter(isUneven);
+		const plain = failures.filter((f) => !isUneven(f));
+		ctx.mark(id, slide, failures.map((f) => f.run));
+		const reviewed = { reviewed: !!ctx.options.reviewed?.includes(id) };
+		const change = (toChange) => {
 			for (const { run, best } of toChange) setRunColour(run, best);
 			ctx.pkg.touch(slide.path);
+		};
+		if (plain.length) {
+			const lowest = Math.min(...plain.map((f) => f.ratio));
+			const reachable = plain.filter((f) => f.reachable);
+			const stuck = plain.length - reachable.length;
+			const toChange = plain.filter((f) => f.reachable || f.ratio < Math.min(4.5, f.bestRatio));
+			if (ctx.report("text-contrast", slide.number, {
+				count: plain.length,
+				severity: "fail",
+				canFix: toChange.length > 0,
+				changes: reachable.length,
+				...stuck ? reviewed : {},
+				detail: `${plural(plain.length, "text run")} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` + (stuck ? ` ${stuck === 1 ? "1 is" : `${stuck} are`} on a colour where no text colour reaches ${plain.find((f) => !f.reachable).needed}:1. Make the panel or background lighter or darker.` : "")
+			})) change(toChange);
+		}
+		if (uneven.length) {
+			const better = uneven.filter((f) => f.bestRatio > f.ratio);
+			const from = Math.min(...uneven.map((f) => f.ratio)).toFixed(1);
+			const to = Math.max(...uneven.map((f) => f.highest)).toFixed(1);
+			if (ctx.report("text-contrast", slide.number, {
+				count: uneven.length,
+				severity: uneven.some((f) => f.highest < f.needed) ? "fail" : "review",
+				canFix: better.length > 0,
+				changes: better.length,
+				...reviewed,
+				offer,
+				detail: `${plural(uneven.length, "text run")} on a picture, pattern or gradient, where contrast is from ${from}:1 to ${to}:1 and no text colour reaches ${Math.max(...uneven.map((f) => f.needed))}:1 all over.${better.length ? " The text gets the colour that stands out most." : ""} Check by eye that ${uneven.length === 1 ? "it is" : "they are"} easy to read, or put a plain panel behind the words.`
+			})) change(better);
 		}
 	}
 	/** The space before or after a paragraph, in EMU, from its own or inherited settings. */
@@ -14910,67 +15661,6 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		return out;
 	}
-	// engine/src/base64.ts
-	var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-	var LOOKUP = /* @__PURE__ */ new Uint8Array(128);
-	for (let i = 0; i < 64; i++) LOOKUP[ALPHABET.charCodeAt(i)] = i;
-	var native = Uint8Array;
-	/** Two characters for every 12 bits, so three bytes take two look-ups. Made on first use. */
-	var pairs;
-	function encodeBase64(bytes) {
-		if (native.prototype.toBase64) return native.prototype.toBase64.call(bytes);
-		return encodeInScript(bytes);
-	}
-	function decodeBase64(text) {
-		if (native.fromBase64) try {
-			return native.fromBase64(text);
-		} catch {}
-		return decodeInScript(text);
-	}
-	function encodeInScript(bytes) {
-		if (!pairs) {
-			pairs = [];
-			for (const a of ALPHABET) for (const b of ALPHABET) pairs.push(a + b);
-		}
-		const parts = [];
-		let chunk = "";
-		const whole = bytes.length - bytes.length % 3;
-		for (let i = 0; i < whole; i += 3) {
-			const n = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
-			chunk += pairs[n >> 12] + pairs[n & 4095];
-			if (chunk.length > 8192) {
-				parts.push(chunk);
-				chunk = "";
-			}
-		}
-		if (whole < bytes.length) {
-			const two = whole + 1 < bytes.length;
-			const n = bytes[whole] << 16 | (two ? bytes[whole + 1] << 8 : 0);
-			chunk += pairs[n >> 12] + (two ? ALPHABET[n >> 6 & 63] : "=") + "=";
-		}
-		parts.push(chunk);
-		return parts.join("");
-	}
-	function decodeInScript(text) {
-		const clean = /[^A-Za-z0-9+/]/.test(text) ? text.replace(/[^A-Za-z0-9+/]+/g, "") : text;
-		const out = new Uint8Array(Math.floor(clean.length * 3 / 4));
-		const whole = clean.length - clean.length % 4;
-		let o = 0;
-		let i = 0;
-		for (; i < whole; i += 4) {
-			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | LOOKUP[clean.charCodeAt(i + 2)] << 6 | LOOKUP[clean.charCodeAt(i + 3)];
-			out[o] = n >> 16;
-			out[o + 1] = n >> 8;
-			out[o + 2] = n;
-			o += 3;
-		}
-		if (o < out.length) {
-			const n = LOOKUP[clean.charCodeAt(i)] << 18 | LOOKUP[clean.charCodeAt(i + 1)] << 12 | (i + 2 < clean.length ? LOOKUP[clean.charCodeAt(i + 2)] << 6 : 0);
-			out[o++] = n >> 16;
-			if (o < out.length) out[o] = n >> 8;
-		}
-		return out;
-	}
 	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.slides()) {
@@ -15106,13 +15796,13 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				detail: `Text sits on ${kind} on ${slideNumbers(group.slides)}.`
 			})) for (const slide of group.slides) {
 				const old = path(slide.doc.documentElement, NS.p, "cSld", "bg")?.cloneNode(true);
-				const failing = contrastFailures(ctx, slide).length;
+				const harderToRead = watchContrast(ctx, slide);
 				setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled("soft-background") ? SOFT_BACKGROUND : [
 					255,
 					255,
 					255
 				]));
-				if (!ctx.enabled("text-contrast") && contrastFailures(ctx, slide).length > failing) {
+				if (!ctx.enabled("text-contrast") && harderToRead()) {
 					const cSld = kid(slide.doc.documentElement, NS.p, "cSld");
 					remove(kid(cSld, NS.p, "bg"));
 					if (old) cSld.insertBefore(old, cSld.firstChild);
@@ -15952,9 +16642,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				const cSld = kid(slide.doc.documentElement, NS.p, "cSld");
 				const before = cSld ? kid(cSld, NS.p, "bg") : null;
 				const saved = before ? before.cloneNode(true) : null;
-				const failingBefore = contrastFailures(ctx, slide).length;
+				const harderToRead = watchContrast(ctx, slide);
 				setBackground(slide.doc, rgb);
-				if (!ctx.enabled("text-contrast") && contrastFailures(ctx, slide).length > failingBefore) {
+				if (!ctx.enabled("text-contrast") && harderToRead()) {
 					const added = cSld ? kid(cSld, NS.p, "bg") : null;
 					if (added) remove(added);
 					if (saved && cSld) cSld.insertBefore(saved, cSld.firstChild);
@@ -16611,9 +17301,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		checkAlignment,
 		checkTypedBullets,
 		checkTableHeaders,
+		checkMergedCells,
 		checkTextSize,
 		checkLineSpacing,
 		checkTitles,
+		checkSectionNames,
 		checkConsistentLayout,
 		checkReadingOrder,
 		checkAltText,
@@ -16686,6 +17378,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			images,
 			titles,
 			slides,
+			headings: ctx.headings,
+			backdrops: [...ctx.backdrops],
 			summary: summarise(ctx)
 		};
 	}
