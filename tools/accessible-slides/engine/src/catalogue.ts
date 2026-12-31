@@ -54,6 +54,7 @@ export type CheckId =
   | 'leftover-text'
   | 'hidden-text'
   | 'speaker-notes'
+  | 'speaking-prompts'
   | 'media-alternatives'
   | 'text-pictures'
   | 'target-size'
@@ -341,8 +342,13 @@ const DEFINITIONS: Omit<CheckDefinition, 'helps'>[] = [
   },
   {
     id: 'speaker-notes', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Speaker notes',
-    description: 'Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you.',
+    description: 'Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Your own notes are never changed.',
     reference: WAI_EVENTS, behaviour: 'flag', defaultOn: true,
+  },
+  {
+    id: 'speaking-prompts', standard: 'neurodivergent', group: 'Focus and orientation', title: 'Speaking prompts',
+    description: 'Adds reminders at the top of the speaker notes to say aloud what each picture, chart, table and video shows, for people who cannot see the slides. Uses alt text you have checked. Your own notes stay as they are below.',
+    reference: WAI_EVENTS, behaviour: 'auto', defaultOn: false,
   },
 ];
 

@@ -383,6 +383,8 @@ struct RunOptions: Codable {
     var newWording: [String: [String: String]]? = nil
     /// Captions for videos in the deck, by `ImageInfo.key`.
     var captions: [String: CaptionDecision]? = nil
+    /// Speaking prompts a person rewrote, by slide number, one on each line.
+    var speakingPrompts: [String: String]? = nil
 
     /// A time in the form PowerPoint uses for comment dates.
     static func commentDate(_ date: Date) -> String {

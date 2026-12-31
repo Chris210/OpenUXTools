@@ -51,6 +51,12 @@ test('images count as having no alt text until they are described or decorative,
   assert.equal(withoutAltText(some), 3);
 });
 
+test('speaking prompts the person rewrote are sent, and go into another profile’s copy', () => {
+  const some = deck([]);
+  some.speakingPrompts[3] = 'Say what the chart shows';
+  assert.deepEqual(runOptions(deckFor(some, presetFor('Low vision', ''))).speakingPrompts, { 3: 'Say what the chart shows' });
+});
+
 test('file names', () => {
   assert.equal(outputName('Week 3.v2.pptx'), 'Week 3.v2 (accessible).pptx');
   assert.equal(outputName('Week 3.pptx', 'Low vision'), 'Week 3 (accessible, Low vision).pptx');

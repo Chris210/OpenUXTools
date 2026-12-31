@@ -19,6 +19,7 @@ answers.titles["2"] = TitleDecision(text: "Results", reviewed: true)
 answers.captions["b"] = CaptionDecision(text: "00:01.000 --> 00:02.000\nHello", lang: "en-GB", reviewed: true)
 answers.readingOrder["1"] = ["x", "y"]
 answers.newWording["1"] = ["Long words": "Short words"]
+answers.speakingPrompts["1"] = "Say what the chart shows and its main point."
 
 check(store.load("deck") == nil, "a deck never opened before has no answers")
 store.save(answers, for: "deck")

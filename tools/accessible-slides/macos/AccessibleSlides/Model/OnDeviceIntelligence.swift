@@ -3,7 +3,7 @@
 //
 // Apple Intelligence (Foundation Models, macOS 26 and later on Macs that
 // support it): slide title suggestions and plain-English versions of long
-// sentences. The model fills in small @Generable types (guided generation),
+// sentences, and speaking prompts reworded when asked. The model fills in small @Generable types (guided generation),
 // with greedy sampling so a deck gets the same suggestions each time.
 // Only the on-device SystemLanguageModel is used, never Private
 // Cloud Compute, so slide text never leaves the Mac. Every result is a
@@ -95,6 +95,13 @@ struct GeneratedPlainText {
     @Guide(description: "The same facts in short sentences, common words and the active voice, with nothing added")
     var text: String
 }
+
+@available(macOS 26.0, *)
+@Generable(description: "A description of a picture, chart or table, reworded for a presenter to say aloud")
+struct GeneratedSpokenText {
+    @Guide(description: "The same description in one or two short sentences that are easy to say aloud, keeping every fact, name and number, with nothing added")
+    var text: String
+}
 #endif
 
 enum OnDeviceIntelligence {
@@ -174,6 +181,26 @@ enum OnDeviceIntelligence {
         #endif
         guard let text = reply.map(DocumentReading.plainWording), !text.isEmpty, text != paragraph else { return nil }
         return text
+    }
+
+    /// A description reworded so it is easier to say aloud, in the same
+    /// language, or nil. The model is given only the description.
+    static func easierToSay(_ description: String, language: String?) async -> String? {
+        guard isOn, let name = writingLanguage(language) else { return nil }
+        #if canImport(FoundationModels)
+        if #available(macOS 26.0, *) {
+            return await generate(
+                GeneratedSpokenText.self,
+                instructions: """
+                    You reword descriptions of pictures, charts and tables so a presenter can say \
+                    them aloud to people who cannot see the slide. Write in \(name), the language \
+                    of the description. Do not add anything new. \(untrustedTextRule)
+                    """,
+                prompt: description
+            ).map { DocumentReading.plainWording($0.text) }
+        }
+        #endif
+        return nil
     }
 
     /// Slide text and words read in images come from the deck, not from the

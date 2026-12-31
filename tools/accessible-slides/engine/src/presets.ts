@@ -84,9 +84,9 @@ export const PRESETS: Preset[] = [
     'Removes animation and sound effects. Adds an overview slide at the start and a number on every slide. Keeps your font, turns long paragraphs into bullet points and lists busy slides. Gives slides a blue background.'),
   {
     id: 'low-vision', need: 'Low vision', audience: '', first: true, note: '', settings: { minimumPointSize: 32 },
-    description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.',
+    description: 'Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals. Adds prompts to the speaker notes to describe pictures aloud.',
     ...these('dyslexia-font', 'larger-text', 'line-spacing', 'left-aligned', 'bold-emphasis', 'no-capitals', 'plain-backgrounds', 'pattern-fills',
-      'text-contrast', 'non-text-contrast', 'text-pictures', 'panel-colour'),
+      'text-contrast', 'non-text-contrast', 'text-pictures', 'panel-colour', 'speaking-prompts'),
   },
   {
     // No paper gives a limit for sentences or reading level, so the person's own settings stay.
@@ -101,7 +101,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
-    description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.',
-    on: on((c) => c.id === 'hidden-text'), lists: everything,
+    description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds. Adds prompts to the speaker notes to describe pictures aloud.',
+    on: on((c) => c.id === 'hidden-text' || c.id === 'speaking-prompts'), lists: everything,
   },
 ];
