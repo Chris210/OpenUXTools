@@ -47,7 +47,7 @@ const FIRST_AUDIENCE = 'university';
 const LANGUAGE: CheckId[] = ['long-sentences', 'reading-level'];
 
 /** Useful to anyone, or set by the person or the need: a background colour does nothing until there is one. */
-const ALWAYS: CheckId[] = ['leftover-text', 'hidden-text', 'background-colour'];
+const ALWAYS: CheckId[] = ['leftover-text', 'hidden-text', 'section-names', 'background-colour'];
 
 /** The changes that are on: every WCAG check, and the ones `wanted` picks. */
 const on = (wanted: (check: CheckDefinition) => boolean): Preset['on'] =>
@@ -102,6 +102,6 @@ export const PRESETS: Preset[] = [
   {
     id: 'accessibility', need: 'Accessibility only', audience: '', first: true, note: '', settings: {},
     description: 'Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds. Adds prompts to the speaker notes to describe pictures aloud.',
-    on: on((c) => c.id === 'hidden-text' || c.id === 'speaking-prompts'), lists: everything,
+    on: on((c) => ['hidden-text', 'section-names', 'speaking-prompts'].includes(c.id)), lists: everything,
   },
 ];

@@ -3226,432 +3226,432 @@
         }
       }
     },
-    "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check." : {
+    "Changes text colour so text reaches at least 4.5:1, or 3:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يغيّر لون النص ليصل إلى 4.5:1 على الأقل، أو 3:1 للنص الكبير، مقابل ما يوجد فعلًا خلفه. النص فوق الصور والتدرجات وأنماط الجداول متروك لك للتحقق منه."
+            "value" : "يغيّر لون النص ليصل إلى 4.5:1 على الأقل، أو 3:1 للنص الكبير، مقابل ما يوجد فعلًا خلفه. ويشمل ذلك النص فوق التدرجات والنقوش والصور. يُسرد النص الذي لا يجعله أي لون سهل القراءة لتتحقق منه."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Canvia el color del text perquè arribi com a mínim a 4,5:1, o a 3:1 en text gran, respecte al que hi ha realment al darrere. El text sobre fotos, degradats i estils de taula queda perquè el comproveu."
+            "value" : "Canvia el color del text perquè arribi com a mínim a 4,5:1, o a 3:1 en text gran, respecte al que hi ha realment al darrere. Inclou el text sobre degradats, trames i imatges. El text que cap color no fa fàcil de llegir es llista perquè el comproveu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Změní barvu textu tak, aby dosáhl alespoň 4,5:1, u velkého textu 3:1, vůči tomu, co je za ním doopravdy. Text na fotografiích, přechodech a stylech tabulek je na vaší kontrole."
+            "value" : "Změní barvu textu tak, aby dosáhl alespoň 4,5:1, u velkého textu 3:1, vůči tomu, co je za ním doopravdy. Platí to i pro text na přechodech, vzorcích a obrázcích. Text, který žádná barva neudělá snadno čitelným, je vypsán ke kontrole."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn newid lliw testun fel ei fod yn cyrraedd o leiaf 4.5:1, neu 3:1 ar gyfer testun mawr, yn erbyn yr hyn sydd y tu ôl iddo mewn gwirionedd. Mae testun ar luniau, graddiannau ac arddulliau tabl yn cael ei adael i chi ei wirio."
+            "value" : "Yn newid lliw testun fel ei fod yn cyrraedd o leiaf 4.5:1, neu 3:1 ar gyfer testun mawr, yn erbyn yr hyn sydd y tu ôl iddo mewn gwirionedd. Mae hyn yn cynnwys testun ar raddiannau, patrymau a lluniau. Mae testun na all unrhyw liw ei wneud yn hawdd ei ddarllen yn cael ei restru i chi ei wirio."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ændrer tekstfarven, så teksten når mindst 4,5:1, eller 3:1 for stor tekst, mod det, der faktisk er bag den. Tekst på fotos, farveovergange og tabeltypografier er overladt til dig at tjekke."
+            "value" : "Ændrer tekstfarven, så teksten når mindst 4,5:1, eller 3:1 for stor tekst, mod det, der faktisk er bag den. Det gælder også tekst på farveovergange, mønstre og billeder. Tekst, som ingen farve gør let at læse, vises på en liste, så du kan tjekke den."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändert die Textfarbe, damit Text gegenüber dem, was wirklich dahinter liegt, mindestens 4,5:1 erreicht, bei großem Text 3:1. Text auf Fotos, Verläufen und Tabellenformatvorlagen bleibt Ihnen zur Prüfung überlassen."
+            "value" : "Ändert die Textfarbe, damit Text gegenüber dem, was wirklich dahinter liegt, mindestens 4,5:1 erreicht, bei großem Text 3:1. Das gilt auch für Text auf Verläufen, Mustern und Bildern. Text, den keine Farbe gut lesbar macht, wird Ihnen zur Prüfung aufgelistet."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αλλάζει το χρώμα του κειμένου ώστε να φτάνει τουλάχιστον 4,5:1, ή 3:1 για μεγάλο κείμενο, ως προς αυτό που βρίσκεται πραγματικά πίσω του. Το κείμενο πάνω σε φωτογραφίες, διαβαθμίσεις και στιλ πινάκων μένει να το ελέγξετε εσείς."
+            "value" : "Αλλάζει το χρώμα του κειμένου ώστε να φτάνει τουλάχιστον 4,5:1, ή 3:1 για μεγάλο κείμενο, ως προς αυτό που βρίσκεται πραγματικά πίσω του. Αυτό περιλαμβάνει κείμενο πάνω σε διαβαθμίσεις, μοτίβα και εικόνες. Το κείμενο που κανένα χρώμα δεν κάνει ευανάγνωστο παρατίθεται για να το ελέγξετε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el color del texto para que alcance al menos 4,5:1, o 3:1 en texto grande, respecto a lo que realmente hay detrás. El texto sobre fotos, degradados y estilos de tabla queda para que lo compruebe."
+            "value" : "Cambia el color del texto para que alcance al menos 4,5:1, o 3:1 en texto grande, respecto a lo que realmente hay detrás. Esto incluye el texto sobre degradados, tramas e imágenes. El texto que ningún color hace fácil de leer aparece en la lista para que lo compruebe."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muuttaa tekstin väriä niin, että kontrasti on vähintään 4,5:1 tai suurella tekstillä 3:1 siihen nähden, mitä tekstin takana todella on. Valokuvien, liukuvärien ja taulukkotyylien päällä oleva teksti jää sinun tarkistettavaksesi."
+            "value" : "Muuttaa tekstin väriä niin, että kontrasti on vähintään 4,5:1 tai suurella tekstillä 3:1 siihen nähden, mitä tekstin takana todella on. Tämä koskee myös liukuvärien, kuvioiden ja kuvien päällä olevaa tekstiä. Teksti, jota mikään väri ei tee helppolukuiseksi, luetellaan tarkistettavaksesi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change la couleur du texte pour qu’il atteigne au moins 4,5:1, ou 3:1 pour le grand texte, par rapport à ce qui se trouve réellement derrière. Le texte sur des photos, des dégradés et des styles de tableau vous est laissé à vérifier."
+            "value" : "Change la couleur du texte pour qu’il atteigne au moins 4,5:1, ou 3:1 pour le grand texte, par rapport à ce qui se trouve réellement derrière. Cela comprend le texte sur des dégradés, des motifs et des images. Le texte qu’aucune couleur ne rend facile à lire est répertorié pour que vous le vérifiiez."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "משנה את צבע הטקסט כך שיגיע ל־4.5:1 לפחות, או ל־3:1 בטקסט גדול, מול מה שבאמת נמצא מאחוריו. טקסט על תמונות, מעברי צבע וסגנונות טבלה נשאר לבדיקתכם."
+            "value" : "משנה את צבע הטקסט כך שיגיע ל־4.5:1 לפחות, או ל־3:1 בטקסט גדול, מול מה שבאמת נמצא מאחוריו. זה כולל טקסט על מעברי צבע, דוגמאות ותמונות. טקסט שאף צבע לא הופך לקל לקריאה מוצג ברשימה לבדיקתכם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "टेक्स्ट का रंग बदलता है ताकि उसके पीछे जो वास्तव में है उसके मुकाबले कम से कम 4.5:1, या बड़े टेक्स्ट के लिए 3:1, कंट्रास्ट मिले। फ़ोटो, ग्रेडिएंट और टेबल स्टाइल पर मौजूद टेक्स्ट आपके जाँचने के लिए छोड़ा जाता है।"
+            "value" : "टेक्स्ट का रंग बदलता है ताकि उसके पीछे जो वास्तव में है उसके मुकाबले कम से कम 4.5:1, या बड़े टेक्स्ट के लिए 3:1, कंट्रास्ट मिले। इसमें ग्रेडिएंट, पैटर्न और तस्वीरों पर मौजूद टेक्स्ट शामिल है। जिस टेक्स्ट को कोई भी रंग पढ़ने में आसान नहीं बनाता, वह आपके जाँचने के लिए सूची में दिखाया जाता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mijenja boju teksta tako da dosegne najmanje 4,5:1, ili 3:1 za veliki tekst, u odnosu na ono što je stvarno iza njega. Tekst na fotografijama, gradijentima i stilovima tablica ostaje vama za provjeru."
+            "value" : "Mijenja boju teksta tako da dosegne najmanje 4,5:1, ili 3:1 za veliki tekst, u odnosu na ono što je stvarno iza njega. To uključuje tekst na gradijentima, uzorcima i slikama. Tekst koji nijedna boja ne čini lakim za čitanje navodi se kako biste ga provjerili."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Úgy módosítja a szöveg színét, hogy legalább 4,5:1, nagy szövegnél 3:1 legyen a kontraszt ahhoz képest, ami valóban mögötte van. A fényképeken, színátmeneteken és táblázatstílusokon lévő szöveget Önnek kell ellenőriznie."
+            "value" : "Úgy módosítja a szöveg színét, hogy legalább 4,5:1, nagy szövegnél 3:1 legyen a kontraszt ahhoz képest, ami valóban mögötte van. Ez a színátmeneteken, mintákon és képeken lévő szövegre is vonatkozik. Azt a szöveget, amelyet semmilyen szín nem tesz jól olvashatóvá, felsorolja, hogy Ön ellenőrizhesse."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengubah warna teks agar mencapai sedikitnya 4,5:1, atau 3:1 untuk teks besar, terhadap apa yang benar-benar ada di belakangnya. Teks di atas foto, gradien, dan gaya tabel diserahkan kepada Anda untuk diperiksa."
+            "value" : "Mengubah warna teks agar mencapai sedikitnya 4,5:1, atau 3:1 untuk teks besar, terhadap apa yang benar-benar ada di belakangnya. Ini termasuk teks di atas gradien, pola, dan gambar. Teks yang tidak menjadi mudah dibaca dengan warna apa pun dicantumkan untuk Anda periksa."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia il colore del testo perché raggiunga almeno 4,5:1, o 3:1 per il testo grande, rispetto a ciò che c’è davvero dietro. Il testo su foto, sfumature e stili di tabella resta da controllare a te."
+            "value" : "Cambia il colore del testo perché raggiunga almeno 4,5:1, o 3:1 per il testo grande, rispetto a ciò che c’è davvero dietro. Questo comprende il testo su sfumature, motivi e immagini. Il testo che nessun colore rende facile da leggere viene elencato perché tu lo controlli."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "テキストの色を変え、実際に背後にあるものに対して4.5:1以上、大きなテキストでは3:1以上のコントラストにします。写真、グラデーション、表のスタイルの上にあるテキストは、ご自身で確認してください。"
+            "value" : "テキストの色を変え、実際に背後にあるものに対して4.5:1以上、大きなテキストでは3:1以上のコントラストにします。グラデーション、模様、画像の上のテキストも対象です。どの色でも読みやすくならないテキストは、ご自身で確認できるよう一覧にします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "텍스트가 실제로 뒤에 있는 것에 대해 4.5:1 이상, 큰 텍스트는 3:1 이상이 되도록 텍스트 색상을 바꿉니다. 사진, 그라데이션, 표 스타일 위의 텍스트는 직접 확인해야 합니다."
+            "value" : "텍스트가 실제로 뒤에 있는 것에 대해 4.5:1 이상, 큰 텍스트는 3:1 이상이 되도록 텍스트 색상을 바꿉니다. 그라데이션, 무늬, 그림 위의 텍스트도 포함됩니다. 어떤 색상으로도 읽기 쉬워지지 않는 텍스트는 직접 확인할 수 있도록 나열됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menukar warna teks supaya mencapai sekurang-kurangnya 4.5:1, atau 3:1 untuk teks besar, berbanding apa yang sebenarnya berada di belakangnya. Teks pada foto, gradien dan gaya jadual ditinggalkan untuk anda semak."
+            "value" : "Menukar warna teks supaya mencapai sekurang-kurangnya 4.5:1, atau 3:1 untuk teks besar, berbanding apa yang sebenarnya berada di belakangnya. Ini termasuk teks pada gradien, corak dan gambar. Teks yang tidak menjadi mudah dibaca dengan apa-apa warna disenaraikan untuk anda semak."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Endrer tekstfargen slik at teksten når minst 4,5:1, eller 3:1 for stor tekst, mot det som faktisk er bak. Tekst på bilder, fargeoverganger og tabellstiler er overlatt til deg å sjekke."
+            "value" : "Endrer tekstfargen slik at teksten når minst 4,5:1, eller 3:1 for stor tekst, mot det som faktisk er bak. Dette gjelder også tekst på fargeoverganger, mønstre og bilder. Tekst som ingen farge gjør lett å lese, vises i en liste så du kan sjekke den."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verandert de tekstkleur zodat tekst minstens 4,5:1 haalt, of 3:1 bij grote tekst, tegen wat er echt achter staat. Tekst op foto’s, verlopen en tabelstijlen moet je zelf controleren."
+            "value" : "Verandert de tekstkleur zodat tekst minstens 4,5:1 haalt, of 3:1 bij grote tekst, tegen wat er echt achter staat. Dit geldt ook voor tekst op verlopen, patronen en afbeeldingen. Tekst die met geen enkele kleur goed leesbaar wordt, wordt getoond zodat je die kunt controleren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmienia kolor tekstu tak, by osiągał co najmniej 4,5:1, a duży tekst 3:1, względem tego, co naprawdę jest za nim. Tekst na zdjęciach, gradientach i stylach tabel pozostaje do sprawdzenia przez Ciebie."
+            "value" : "Zmienia kolor tekstu tak, by osiągał co najmniej 4,5:1, a duży tekst 3:1, względem tego, co naprawdę jest za nim. Dotyczy to także tekstu na gradientach, wzorach i obrazach. Tekst, którego żaden kolor nie czyni łatwym do przeczytania, jest wymieniony do sprawdzenia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda a cor do texto para que ele atinja pelo menos 4,5:1, ou 3:1 em texto grande, em relação ao que realmente está atrás dele. Texto sobre fotos, gradientes e estilos de tabela fica para você verificar."
+            "value" : "Muda a cor do texto para que ele atinja pelo menos 4,5:1, ou 3:1 em texto grande, em relação ao que realmente está atrás dele. Isso inclui texto sobre gradientes, padrões e imagens. O texto que nenhuma cor torna fácil de ler é listado para você verificar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda a cor do texto para que atinja, pelo menos, 4,5:1, ou 3:1 em texto grande, em relação ao que está realmente por trás. O texto sobre fotografias, gradientes e estilos de tabela fica para verificar."
+            "value" : "Muda a cor do texto para que atinja, pelo menos, 4,5:1, ou 3:1 em texto grande, em relação ao que está realmente por trás. Isto inclui texto sobre gradientes, padrões e imagens. O texto que nenhuma cor torna fácil de ler é listado para verificar."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schimbă culoarea textului astfel încât să atingă cel puțin 4,5:1, sau 3:1 pentru text mare, față de ceea ce se află de fapt în spate. Textul de pe fotografii, gradienți și stiluri de tabel rămâne de verificat de dvs."
+            "value" : "Schimbă culoarea textului astfel încât să atingă cel puțin 4,5:1, sau 3:1 pentru text mare, față de ceea ce se află de fapt în spate. Aceasta include textul de pe gradienți, modele și imagini. Textul pe care nicio culoare nu îl face ușor de citit este listat pentru a fi verificat de dvs."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Меняет цвет текста так, чтобы контраст с тем, что действительно находится за ним, был не меньше 4,5:1, а для крупного текста — 3:1. Текст на фотографиях, градиентах и стилях таблиц остаётся вам на проверку."
+            "value" : "Меняет цвет текста так, чтобы контраст с тем, что действительно находится за ним, был не меньше 4,5:1, а для крупного текста — 3:1. Это относится и к тексту на градиентах, узорах и изображениях. Текст, который ни один цвет не делает удобным для чтения, попадает в список для проверки."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmení farbu textu tak, aby dosiahol aspoň 4,5:1, pri veľkom texte 3:1, voči tomu, čo je za ním naozaj. Text na fotografiách, prechodoch a štýloch tabuliek je na vašej kontrole."
+            "value" : "Zmení farbu textu tak, aby dosiahol aspoň 4,5:1, pri veľkom texte 3:1, voči tomu, čo je za ním naozaj. Platí to aj pre text na prechodoch, vzoroch a obrázkoch. Text, ktorý žiadna farba neurobí ľahko čitateľným, je vypísaný na kontrolu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spremeni barvo besedila, da doseže vsaj 4,5:1, pri velikem besedilu 3:1, glede na to, kar je v resnici za njim. Besedilo na fotografijah, prelivih in slogih tabel morate preveriti sami."
+            "value" : "Spremeni barvo besedila, da doseže vsaj 4,5:1, pri velikem besedilu 3:1, glede na to, kar je v resnici za njim. To vključuje besedilo na prelivih, vzorcih in slikah. Besedilo, ki ga nobena barva ne naredi lahko berljivega, je navedeno, da ga preverite."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändrar textfärgen så att texten når minst 4,5:1, eller 3:1 för stor text, mot det som faktiskt finns bakom. Text på foton, toningar och tabellformat lämnas åt dig att kontrollera."
+            "value" : "Ändrar textfärgen så att texten når minst 4,5:1, eller 3:1 för stor text, mot det som faktiskt finns bakom. Det gäller även text på toningar, mönster och bildobjekt. Text som ingen färg gör lätt att läsa listas så att du kan kontrollera den."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เปลี่ยนสีข้อความให้ได้อย่างน้อย 4.5:1 หรือ 3:1 สำหรับข้อความขนาดใหญ่ เมื่อเทียบกับสิ่งที่อยู่ด้านหลังจริง ข้อความบนรูปถ่าย การไล่สี และสไตล์ตารางจะปล่อยไว้ให้คุณตรวจ"
+            "value" : "เปลี่ยนสีข้อความให้ได้อย่างน้อย 4.5:1 หรือ 3:1 สำหรับข้อความขนาดใหญ่ เมื่อเทียบกับสิ่งที่อยู่ด้านหลังจริง รวมถึงข้อความบนการไล่สี ลวดลาย และรูปภาพ ข้อความที่ไม่มีสีใดทำให้อ่านง่ายจะแสดงในรายการให้คุณตรวจ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Metin rengini, arkasında gerçekte bulunana karşı en az 4,5:1, büyük metinde 3:1 oranına ulaşacak şekilde değiştirir. Fotoğraf, renk geçişi ve tablo stili üzerindeki metinleri denetlemek size kalır."
+            "value" : "Metin rengini, arkasında gerçekte bulunana karşı en az 4,5:1, büyük metinde 3:1 oranına ulaşacak şekilde değiştirir. Buna renk geçişleri, desenler ve resimler üzerindeki metinler de dahildir. Hiçbir rengin kolay okunur yapmadığı metinler, denetlemeniz için listelenir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Змінює колір тексту так, щоб контраст із тим, що справді є за ним, був не менший ніж 4,5:1, а для великого тексту — 3:1. Текст на фотографіях, градієнтах і стилях таблиць залишається вам на перевірку."
+            "value" : "Змінює колір тексту так, щоб контраст із тим, що справді є за ним, був не менший ніж 4,5:1, а для великого тексту — 3:1. Це стосується й тексту на градієнтах, візерунках і зображеннях. Текст, який жоден колір не робить легким для читання, потрапляє до списку для перевірки."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Đổi màu văn bản để đạt ít nhất 4,5:1, hoặc 3:1 với văn bản lớn, so với những gì thực sự ở phía sau. Văn bản trên ảnh, màu chuyển và kiểu bảng được để lại cho bạn kiểm tra."
+            "value" : "Đổi màu văn bản để đạt ít nhất 4,5:1, hoặc 3:1 với văn bản lớn, so với những gì thực sự ở phía sau. Điều này gồm cả văn bản trên màu chuyển, họa tiết và hình ảnh. Văn bản mà không màu nào làm cho dễ đọc được liệt kê để bạn kiểm tra."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "更改文字颜色，使其与背后的实际内容对比度至少达到 4.5:1，大号文字至少 3:1。照片、渐变和表格样式上的文字留给你检查。"
+            "value" : "更改文字颜色，使其与背后的实际内容对比度至少达到 4.5:1，大号文字至少 3:1。这包括渐变、图案和图片上的文字。任何颜色都无法使其易读的文字会列出，供你检查。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "更改文字顏色，讓文字與後方實際內容的對比至少達到 4.5:1，大型文字至少 3:1。照片、漸層和表格樣式上的文字留給你檢查。"
+            "value" : "更改文字顏色，讓文字與後方實際內容的對比至少達到 4.5:1，大型文字至少 3:1。這包括漸層、圖樣和圖片上的文字。任何顏色都無法使其易讀的文字會列出，供你檢查。"
           }
         }
       }
     },
-    "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it. Text on photos, gradients and table styles is left for you to check." : {
+    "Changes text colour so text reaches at least 7:1, or 4.5:1 for large text, against what is really behind it, including gradients, patterns and pictures. Text that no colour makes easy to read is listed for you to check." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يغيّر لون النص ليصل إلى 7:1 على الأقل، أو 4.5:1 للنص الكبير، مقابل ما يوجد فعلًا خلفه. النص فوق الصور والتدرجات وأنماط الجداول متروك لك للتحقق منه."
+            "value" : "يغيّر لون النص ليصل إلى 7:1 على الأقل، أو 4.5:1 للنص الكبير، مقابل ما يوجد فعلًا خلفه. ويشمل ذلك النص فوق التدرجات والنقوش والصور. يُسرد النص الذي لا يجعله أي لون سهل القراءة لتتحقق منه."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Canvia el color del text perquè arribi com a mínim a 7:1, o a 4,5:1 en text gran, respecte al que hi ha realment al darrere. El text sobre fotos, degradats i estils de taula queda perquè el comproveu."
+            "value" : "Canvia el color del text perquè arribi com a mínim a 7:1, o a 4,5:1 en text gran, respecte al que hi ha realment al darrere. Inclou el text sobre degradats, trames i imatges. El text que cap color no fa fàcil de llegir es llista perquè el comproveu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Změní barvu textu tak, aby dosáhl alespoň 7:1, u velkého textu 4,5:1, vůči tomu, co je za ním doopravdy. Text na fotografiích, přechodech a stylech tabulek je na vaší kontrole."
+            "value" : "Změní barvu textu tak, aby dosáhl alespoň 7:1, u velkého textu 4,5:1, vůči tomu, co je za ním doopravdy. Platí to i pro text na přechodech, vzorcích a obrázcích. Text, který žádná barva neudělá snadno čitelným, je vypsán ke kontrole."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn newid lliw testun fel ei fod yn cyrraedd o leiaf 7:1, neu 4.5:1 ar gyfer testun mawr, yn erbyn yr hyn sydd y tu ôl iddo mewn gwirionedd. Mae testun ar luniau, graddiannau ac arddulliau tabl yn cael ei adael i chi ei wirio."
+            "value" : "Yn newid lliw testun fel ei fod yn cyrraedd o leiaf 7:1, neu 4.5:1 ar gyfer testun mawr, yn erbyn yr hyn sydd y tu ôl iddo mewn gwirionedd. Mae hyn yn cynnwys testun ar raddiannau, patrymau a lluniau. Mae testun na all unrhyw liw ei wneud yn hawdd ei ddarllen yn cael ei restru i chi ei wirio."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ændrer tekstfarven, så teksten når mindst 7:1, eller 4,5:1 for stor tekst, mod det, der faktisk er bag den. Tekst på fotos, farveovergange og tabeltypografier er overladt til dig at tjekke."
+            "value" : "Ændrer tekstfarven, så teksten når mindst 7:1, eller 4,5:1 for stor tekst, mod det, der faktisk er bag den. Det gælder også tekst på farveovergange, mønstre og billeder. Tekst, som ingen farve gør let at læse, vises på en liste, så du kan tjekke den."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändert die Textfarbe, damit Text gegenüber dem, was wirklich dahinter liegt, mindestens 7:1 erreicht, bei großem Text 4,5:1. Text auf Fotos, Verläufen und Tabellenformatvorlagen bleibt Ihnen zur Prüfung überlassen."
+            "value" : "Ändert die Textfarbe, damit Text gegenüber dem, was wirklich dahinter liegt, mindestens 7:1 erreicht, bei großem Text 4,5:1. Das gilt auch für Text auf Verläufen, Mustern und Bildern. Text, den keine Farbe gut lesbar macht, wird Ihnen zur Prüfung aufgelistet."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Αλλάζει το χρώμα του κειμένου ώστε να φτάνει τουλάχιστον 7:1, ή 4,5:1 για μεγάλο κείμενο, ως προς αυτό που βρίσκεται πραγματικά πίσω του. Το κείμενο πάνω σε φωτογραφίες, διαβαθμίσεις και στιλ πινάκων μένει να το ελέγξετε εσείς."
+            "value" : "Αλλάζει το χρώμα του κειμένου ώστε να φτάνει τουλάχιστον 7:1, ή 4,5:1 για μεγάλο κείμενο, ως προς αυτό που βρίσκεται πραγματικά πίσω του. Αυτό περιλαμβάνει κείμενο πάνω σε διαβαθμίσεις, μοτίβα και εικόνες. Το κείμενο που κανένα χρώμα δεν κάνει ευανάγνωστο παρατίθεται για να το ελέγξετε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el color del texto para que alcance al menos 7:1, o 4,5:1 en texto grande, respecto a lo que realmente hay detrás. El texto sobre fotos, degradados y estilos de tabla queda para que lo compruebe."
+            "value" : "Cambia el color del texto para que alcance al menos 7:1, o 4,5:1 en texto grande, respecto a lo que realmente hay detrás. Esto incluye el texto sobre degradados, tramas e imágenes. El texto que ningún color hace fácil de leer aparece en la lista para que lo compruebe."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muuttaa tekstin väriä niin, että kontrasti on vähintään 7:1 tai suurella tekstillä 4,5:1 siihen nähden, mitä tekstin takana todella on. Valokuvien, liukuvärien ja taulukkotyylien päällä oleva teksti jää sinun tarkistettavaksesi."
+            "value" : "Muuttaa tekstin väriä niin, että kontrasti on vähintään 7:1 tai suurella tekstillä 4,5:1 siihen nähden, mitä tekstin takana todella on. Tämä koskee myös liukuvärien, kuvioiden ja kuvien päällä olevaa tekstiä. Teksti, jota mikään väri ei tee helppolukuiseksi, luetellaan tarkistettavaksesi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change la couleur du texte pour qu’il atteigne au moins 7:1, ou 4,5:1 pour le grand texte, par rapport à ce qui se trouve réellement derrière. Le texte sur des photos, des dégradés et des styles de tableau vous est laissé à vérifier."
+            "value" : "Change la couleur du texte pour qu’il atteigne au moins 7:1, ou 4,5:1 pour le grand texte, par rapport à ce qui se trouve réellement derrière. Cela comprend le texte sur des dégradés, des motifs et des images. Le texte qu’aucune couleur ne rend facile à lire est répertorié pour que vous le vérifiiez."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "משנה את צבע הטקסט כך שיגיע ל־7:1 לפחות, או ל־4.5:1 בטקסט גדול, מול מה שבאמת נמצא מאחוריו. טקסט על תמונות, מעברי צבע וסגנונות טבלה נשאר לבדיקתכם."
+            "value" : "משנה את צבע הטקסט כך שיגיע ל־7:1 לפחות, או ל־4.5:1 בטקסט גדול, מול מה שבאמת נמצא מאחוריו. זה כולל טקסט על מעברי צבע, דוגמאות ותמונות. טקסט שאף צבע לא הופך לקל לקריאה מוצג ברשימה לבדיקתכם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "टेक्स्ट का रंग बदलता है ताकि उसके पीछे जो वास्तव में है उसके मुकाबले कम से कम 7:1, या बड़े टेक्स्ट के लिए 4.5:1, कंट्रास्ट मिले। फ़ोटो, ग्रेडिएंट और टेबल स्टाइल पर मौजूद टेक्स्ट आपके जाँचने के लिए छोड़ा जाता है।"
+            "value" : "टेक्स्ट का रंग बदलता है ताकि उसके पीछे जो वास्तव में है उसके मुकाबले कम से कम 7:1, या बड़े टेक्स्ट के लिए 4.5:1, कंट्रास्ट मिले। इसमें ग्रेडिएंट, पैटर्न और तस्वीरों पर मौजूद टेक्स्ट शामिल है। जिस टेक्स्ट को कोई भी रंग पढ़ने में आसान नहीं बनाता, वह आपके जाँचने के लिए सूची में दिखाया जाता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mijenja boju teksta tako da dosegne najmanje 7:1, ili 4,5:1 za veliki tekst, u odnosu na ono što je stvarno iza njega. Tekst na fotografijama, gradijentima i stilovima tablica ostaje vama za provjeru."
+            "value" : "Mijenja boju teksta tako da dosegne najmanje 7:1, ili 4,5:1 za veliki tekst, u odnosu na ono što je stvarno iza njega. To uključuje tekst na gradijentima, uzorcima i slikama. Tekst koji nijedna boja ne čini lakim za čitanje navodi se kako biste ga provjerili."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Úgy módosítja a szöveg színét, hogy legalább 7:1, nagy szövegnél 4,5:1 legyen a kontraszt ahhoz képest, ami valóban mögötte van. A fényképeken, színátmeneteken és táblázatstílusokon lévő szöveget Önnek kell ellenőriznie."
+            "value" : "Úgy módosítja a szöveg színét, hogy legalább 7:1, nagy szövegnél 4,5:1 legyen a kontraszt ahhoz képest, ami valóban mögötte van. Ez a színátmeneteken, mintákon és képeken lévő szövegre is vonatkozik. Azt a szöveget, amelyet semmilyen szín nem tesz jól olvashatóvá, felsorolja, hogy Ön ellenőrizhesse."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengubah warna teks agar mencapai sedikitnya 7:1, atau 4,5:1 untuk teks besar, terhadap apa yang benar-benar ada di belakangnya. Teks di atas foto, gradien, dan gaya tabel diserahkan kepada Anda untuk diperiksa."
+            "value" : "Mengubah warna teks agar mencapai sedikitnya 7:1, atau 4,5:1 untuk teks besar, terhadap apa yang benar-benar ada di belakangnya. Ini termasuk teks di atas gradien, pola, dan gambar. Teks yang tidak menjadi mudah dibaca dengan warna apa pun dicantumkan untuk Anda periksa."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia il colore del testo perché raggiunga almeno 7:1, o 4,5:1 per il testo grande, rispetto a ciò che c’è davvero dietro. Il testo su foto, sfumature e stili di tabella resta da controllare a te."
+            "value" : "Cambia il colore del testo perché raggiunga almeno 7:1, o 4,5:1 per il testo grande, rispetto a ciò che c’è davvero dietro. Questo comprende il testo su sfumature, motivi e immagini. Il testo che nessun colore rende facile da leggere viene elencato perché tu lo controlli."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "テキストの色を変え、実際に背後にあるものに対して7:1以上、大きなテキストでは4.5:1以上のコントラストにします。写真、グラデーション、表のスタイルの上にあるテキストは、ご自身で確認してください。"
+            "value" : "テキストの色を変え、実際に背後にあるものに対して7:1以上、大きなテキストでは4.5:1以上のコントラストにします。グラデーション、模様、画像の上のテキストも対象です。どの色でも読みやすくならないテキストは、ご自身で確認できるよう一覧にします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "텍스트가 실제로 뒤에 있는 것에 대해 7:1 이상, 큰 텍스트는 4.5:1 이상이 되도록 텍스트 색상을 바꿉니다. 사진, 그라데이션, 표 스타일 위의 텍스트는 직접 확인해야 합니다."
+            "value" : "텍스트가 실제로 뒤에 있는 것에 대해 7:1 이상, 큰 텍스트는 4.5:1 이상이 되도록 텍스트 색상을 바꿉니다. 그라데이션, 무늬, 그림 위의 텍스트도 포함됩니다. 어떤 색상으로도 읽기 쉬워지지 않는 텍스트는 직접 확인할 수 있도록 나열됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menukar warna teks supaya mencapai sekurang-kurangnya 7:1, atau 4.5:1 untuk teks besar, berbanding apa yang sebenarnya berada di belakangnya. Teks pada foto, gradien dan gaya jadual ditinggalkan untuk anda semak."
+            "value" : "Menukar warna teks supaya mencapai sekurang-kurangnya 7:1, atau 4.5:1 untuk teks besar, berbanding apa yang sebenarnya berada di belakangnya. Ini termasuk teks pada gradien, corak dan gambar. Teks yang tidak menjadi mudah dibaca dengan apa-apa warna disenaraikan untuk anda semak."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Endrer tekstfargen slik at teksten når minst 7:1, eller 4,5:1 for stor tekst, mot det som faktisk er bak. Tekst på bilder, fargeoverganger og tabellstiler er overlatt til deg å sjekke."
+            "value" : "Endrer tekstfargen slik at teksten når minst 7:1, eller 4,5:1 for stor tekst, mot det som faktisk er bak. Dette gjelder også tekst på fargeoverganger, mønstre og bilder. Tekst som ingen farge gjør lett å lese, vises i en liste så du kan sjekke den."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verandert de tekstkleur zodat tekst minstens 7:1 haalt, of 4,5:1 bij grote tekst, tegen wat er echt achter staat. Tekst op foto’s, verlopen en tabelstijlen moet je zelf controleren."
+            "value" : "Verandert de tekstkleur zodat tekst minstens 7:1 haalt, of 4,5:1 bij grote tekst, tegen wat er echt achter staat. Dit geldt ook voor tekst op verlopen, patronen en afbeeldingen. Tekst die met geen enkele kleur goed leesbaar wordt, wordt getoond zodat je die kunt controleren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmienia kolor tekstu tak, by osiągał co najmniej 7:1, a duży tekst 4,5:1, względem tego, co naprawdę jest za nim. Tekst na zdjęciach, gradientach i stylach tabel pozostaje do sprawdzenia przez Ciebie."
+            "value" : "Zmienia kolor tekstu tak, by osiągał co najmniej 7:1, a duży tekst 4,5:1, względem tego, co naprawdę jest za nim. Dotyczy to także tekstu na gradientach, wzorach i obrazach. Tekst, którego żaden kolor nie czyni łatwym do przeczytania, jest wymieniony do sprawdzenia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda a cor do texto para que ele atinja pelo menos 7:1, ou 4,5:1 em texto grande, em relação ao que realmente está atrás dele. Texto sobre fotos, gradientes e estilos de tabela fica para você verificar."
+            "value" : "Muda a cor do texto para que ele atinja pelo menos 7:1, ou 4,5:1 em texto grande, em relação ao que realmente está atrás dele. Isso inclui texto sobre gradientes, padrões e imagens. O texto que nenhuma cor torna fácil de ler é listado para você verificar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda a cor do texto para que atinja, pelo menos, 7:1, ou 4,5:1 em texto grande, em relação ao que está realmente por trás. O texto sobre fotografias, gradientes e estilos de tabela fica para verificar."
+            "value" : "Muda a cor do texto para que atinja, pelo menos, 7:1, ou 4,5:1 em texto grande, em relação ao que está realmente por trás. Isto inclui texto sobre gradientes, padrões e imagens. O texto que nenhuma cor torna fácil de ler é listado para verificar."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schimbă culoarea textului astfel încât să atingă cel puțin 7:1, sau 4,5:1 pentru text mare, față de ceea ce se află de fapt în spate. Textul de pe fotografii, gradienți și stiluri de tabel rămâne de verificat de dvs."
+            "value" : "Schimbă culoarea textului astfel încât să atingă cel puțin 7:1, sau 4,5:1 pentru text mare, față de ceea ce se află de fapt în spate. Aceasta include textul de pe gradienți, modele și imagini. Textul pe care nicio culoare nu îl face ușor de citit este listat pentru a fi verificat de dvs."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Меняет цвет текста так, чтобы контраст с тем, что действительно находится за ним, был не меньше 7:1, а для крупного текста — 4,5:1. Текст на фотографиях, градиентах и стилях таблиц остаётся вам на проверку."
+            "value" : "Меняет цвет текста так, чтобы контраст с тем, что действительно находится за ним, был не меньше 7:1, а для крупного текста — 4,5:1. Это относится и к тексту на градиентах, узорах и изображениях. Текст, который ни один цвет не делает удобным для чтения, попадает в список для проверки."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmení farbu textu tak, aby dosiahol aspoň 7:1, pri veľkom texte 4,5:1, voči tomu, čo je za ním naozaj. Text na fotografiách, prechodoch a štýloch tabuliek je na vašej kontrole."
+            "value" : "Zmení farbu textu tak, aby dosiahol aspoň 7:1, pri veľkom texte 4,5:1, voči tomu, čo je za ním naozaj. Platí to aj pre text na prechodoch, vzoroch a obrázkoch. Text, ktorý žiadna farba neurobí ľahko čitateľným, je vypísaný na kontrolu."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spremeni barvo besedila, da doseže vsaj 7:1, pri velikem besedilu 4,5:1, glede na to, kar je v resnici za njim. Besedilo na fotografijah, prelivih in slogih tabel morate preveriti sami."
+            "value" : "Spremeni barvo besedila, da doseže vsaj 7:1, pri velikem besedilu 4,5:1, glede na to, kar je v resnici za njim. To vključuje besedilo na prelivih, vzorcih in slikah. Besedilo, ki ga nobena barva ne naredi lahko berljivega, je navedeno, da ga preverite."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändrar textfärgen så att texten når minst 7:1, eller 4,5:1 för stor text, mot det som faktiskt finns bakom. Text på foton, toningar och tabellformat lämnas åt dig att kontrollera."
+            "value" : "Ändrar textfärgen så att texten når minst 7:1, eller 4,5:1 för stor text, mot det som faktiskt finns bakom. Det gäller även text på toningar, mönster och bildobjekt. Text som ingen färg gör lätt att läsa listas så att du kan kontrollera den."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เปลี่ยนสีข้อความให้ได้อย่างน้อย 7:1 หรือ 4.5:1 สำหรับข้อความขนาดใหญ่ เมื่อเทียบกับสิ่งที่อยู่ด้านหลังจริง ข้อความบนรูปถ่าย การไล่สี และสไตล์ตารางจะปล่อยไว้ให้คุณตรวจ"
+            "value" : "เปลี่ยนสีข้อความให้ได้อย่างน้อย 7:1 หรือ 4.5:1 สำหรับข้อความขนาดใหญ่ เมื่อเทียบกับสิ่งที่อยู่ด้านหลังจริง รวมถึงข้อความบนการไล่สี ลวดลาย และรูปภาพ ข้อความที่ไม่มีสีใดทำให้อ่านง่ายจะแสดงในรายการให้คุณตรวจ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Metin rengini, arkasında gerçekte bulunana karşı en az 7:1, büyük metinde 4,5:1 oranına ulaşacak şekilde değiştirir. Fotoğraf, renk geçişi ve tablo stili üzerindeki metinleri denetlemek size kalır."
+            "value" : "Metin rengini, arkasında gerçekte bulunana karşı en az 7:1, büyük metinde 4,5:1 oranına ulaşacak şekilde değiştirir. Buna renk geçişleri, desenler ve resimler üzerindeki metinler de dahildir. Hiçbir rengin kolay okunur yapmadığı metinler, denetlemeniz için listelenir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Змінює колір тексту так, щоб контраст із тим, що справді є за ним, був не менший ніж 7:1, а для великого тексту — 4,5:1. Текст на фотографіях, градієнтах і стилях таблиць залишається вам на перевірку."
+            "value" : "Змінює колір тексту так, щоб контраст із тим, що справді є за ним, був не менший ніж 7:1, а для великого тексту — 4,5:1. Це стосується й тексту на градієнтах, візерунках і зображеннях. Текст, який жоден колір не робить легким для читання, потрапляє до списку для перевірки."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Đổi màu văn bản để đạt ít nhất 7:1, hoặc 4,5:1 với văn bản lớn, so với những gì thực sự ở phía sau. Văn bản trên ảnh, màu chuyển và kiểu bảng được để lại cho bạn kiểm tra."
+            "value" : "Đổi màu văn bản để đạt ít nhất 7:1, hoặc 4,5:1 với văn bản lớn, so với những gì thực sự ở phía sau. Điều này gồm cả văn bản trên màu chuyển, họa tiết và hình ảnh. Văn bản mà không màu nào làm cho dễ đọc được liệt kê để bạn kiểm tra."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "更改文字颜色，使其与背后的实际内容对比度至少达到 7:1，大号文字至少 4.5:1。照片、渐变和表格样式上的文字留给你检查。"
+            "value" : "更改文字颜色，使其与背后的实际内容对比度至少达到 7:1，大号文字至少 4.5:1。这包括渐变、图案和图片上的文字。任何颜色都无法使其易读的文字会列出，供你检查。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "更改文字顏色，讓文字與後方實際內容的對比至少達到 7:1，大型文字至少 4.5:1。照片、漸層和表格樣式上的文字留給你檢查。"
+            "value" : "更改文字顏色，讓文字與後方實際內容的對比至少達到 7:1，大型文字至少 4.5:1。這包括漸層、圖樣和圖片上的文字。任何顏色都無法使其易讀的文字會列出，供你檢查。"
           }
         }
       }
@@ -14191,6 +14191,221 @@
         }
       }
     },
+    "Lists tables with merged cells, because some screen readers lose their place in them. A label that covers several rows can be repeated in each row, if you choose." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسرد الجداول التي تحتوي على خلايا مدمجة، لأن بعض قارئات الشاشة تفقد موضعها فيها. يمكن تكرار التسمية التي تغطي عدة صفوف في كل صف إذا اخترت ذلك."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llista les taules amb cel·les combinades, perquè alguns lectors de pantalla s’hi perden. Una etiqueta que ocupa diverses files es pot repetir a cada fila, si ho tries."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše tabulky se sloučenými buňkami, protože některé čtečky obrazovky v nich ztrácejí místo. Popisek přes několik řádků lze zopakovat v každém řádku, pokud si to zvolíte."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn rhestru tablau â chelloedd wedi’u cyfuno, am fod rhai darllenwyr sgrin yn colli eu lle ynddynt. Gellir ailadrodd label sy’n cwmpasu sawl rhes ym mhob rhes, os dewiswch hynny."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser tabeller med flettede celler, fordi nogle skærmlæsere mister stedet i dem. En etiket, der dækker flere rækker, kan gentages i hver række, hvis du vælger det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listet Tabellen mit verbundenen Zellen auf, weil manche Screenreader darin die Position verlieren. Eine Beschriftung über mehrere Zeilen kann auf Wunsch in jeder Zeile wiederholt werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Παραθέτει πίνακες με συγχωνευμένα κελιά, επειδή ορισμένοι αναγνώστες οθόνης χάνουν τη θέση τους σε αυτούς. Μια ετικέτα που καλύπτει πολλές γραμμές μπορεί να επαναληφθεί σε κάθε γραμμή, αν το επιλέξετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muestra las tablas con celdas combinadas, porque algunos lectores de pantalla se pierden en ellas. Una etiqueta que abarca varias filas se puede repetir en cada fila, si lo eliges."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luettelee taulukot, joissa on yhdistettyjä soluja, koska jotkin ruudunlukijat kadottavat niissä paikkansa. Usean rivin kattava otsake voidaan toistaa jokaisella rivillä, jos haluat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Répertorie les tableaux avec des cellules fusionnées, car certains lecteurs d’écran s’y perdent. Un libellé qui couvre plusieurs lignes peut être répété dans chaque ligne, si vous le choisissez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מציג טבלאות עם תאים ממוזגים, כי יש קוראי מסך שמאבדים בהן את המקום. אפשר לחזור בכל שורה על תווית שמכסה כמה שורות, לפי בחירתכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मर्ज की गई सेल वाली टेबल की सूची दिखाता है, क्योंकि कुछ स्क्रीन रीडर उनमें अपनी जगह खो देते हैं। कई पंक्तियों वाला लेबल, आपके चुनने पर, हर पंक्ति में दोहराया जा सकता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navodi tablice sa spojenim ćelijama jer neki čitači zaslona u njima gube mjesto. Oznaka koja pokriva više redaka može se ponoviti u svakom retku, ako to odaberete."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Felsorolja az egyesített cellákat tartalmazó táblázatokat, mert egyes képernyőolvasók elvesztik bennük a helyüket. A több sort átfogó címke minden sorban megismételhető, ha ezt választja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencantumkan tabel dengan sel yang digabungkan, karena sebagian pembaca layar kehilangan posisinya di sana. Label yang mencakup beberapa baris dapat diulang di setiap baris, jika Anda memilihnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elenca le tabelle con celle unite, perché alcuni lettori di schermo vi perdono il segno. Un’etichetta che copre più righe può essere ripetuta in ogni riga, se lo scegli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "結合されたセルのある表を一覧にします。スクリーンリーダーによっては、その中で位置がわからなくなるためです。複数の行にまたがるラベルは、選択すれば各行に繰り返せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "병합된 셀이 있는 표를 나열합니다. 일부 화면 낭독기가 그 안에서 위치를 잃기 때문입니다. 여러 행에 걸친 레이블은 원하는 경우 각 행에 반복할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyenaraikan jadual dengan sel yang digabungkan, kerana sesetengah pembaca skrin hilang kedudukan di dalamnya. Label yang meliputi beberapa baris boleh diulang dalam setiap baris, jika anda memilihnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viser tabeller med sammenslåtte celler, fordi noen skjermlesere mister plassen i dem. En etikett som dekker flere rader, kan gjentas i hver rad hvis du velger det."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toont tabellen met samengevoegde cellen, omdat sommige schermlezers daarin de plaats kwijtraken. Een label over meerdere rijen kan in elke rij worden herhaald, als je dat kiest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymienia tabele ze scalonymi komórkami, ponieważ niektóre czytniki ekranu gubią w nich miejsce. Etykietę obejmującą kilka wierszy można powtórzyć w każdym wierszu, jeśli tak wybierzesz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista tabelas com células mescladas, porque alguns leitores de tela se perdem nelas. Um rótulo que cobre várias linhas pode ser repetido em cada linha, se você escolher."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista tabelas com células unidas, porque alguns leitores de ecrã se perdem nelas. Uma etiqueta que abrange várias linhas pode ser repetida em cada linha, se assim escolher."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listează tabelele cu celule îmbinate, deoarece unele cititoare de ecran își pierd locul în ele. O etichetă care acoperă mai multe rânduri poate fi repetată pe fiecare rând, dacă alegeți asta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перечисляет таблицы с объединёнными ячейками, потому что некоторые программы чтения с экрана теряют в них место. Подпись, охватывающую несколько строк, можно повторить в каждой строке, если вы это выберете."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypíše tabuľky so zlúčenými bunkami, pretože niektoré čítačky obrazovky v nich strácajú miesto. Popis cez viacero riadkov možno zopakovať v každom riadku, ak si to zvolíte."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navede tabele z združenimi celicami, ker nekateri bralniki zaslona v njih izgubijo mesto. Oznaka, ki pokriva več vrstic, se lahko ponovi v vsaki vrstici, če tako izberete."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listar tabeller med sammanfogade celler, eftersom vissa skärmläsare tappar sin plats i dem. En etikett som täcker flera rader kan upprepas på varje rad, om du väljer det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แสดงรายการตารางที่มีเซลล์ผสานกัน เพราะโปรแกรมอ่านหน้าจอบางตัวหลงตำแหน่งในตารางเหล่านี้ ป้ายกำกับที่ครอบคลุมหลายแถวสามารถทำซ้ำในแต่ละแถวได้หากคุณเลือก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Birleştirilmiş hücreleri olan tabloları listeler, çünkü bazı ekran okuyucular bunlarda yerini kaybeder. Birkaç satırı kaplayan bir etiket, isterseniz her satırda tekrarlanabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перелічує таблиці з об’єднаними клітинками, бо деякі програми зчитування з екрана гублять у них місце. Підпис, що охоплює кілька рядків, можна повторити в кожному рядку, якщо ви це виберете."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liệt kê các bảng có ô đã gộp, vì một số trình đọc màn hình bị mất vị trí trong đó. Nhãn bao nhiều hàng có thể được lặp lại ở mỗi hàng, nếu bạn chọn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出含有合并单元格的表格，因为有些屏幕阅读器会在其中迷失位置。跨多行的标签可以在每一行中重复，由你选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "列出含有合併儲存格的表格，因為有些螢幕閱讀器會在其中迷失位置。跨多列的標籤可以在每一列中重複，由你選擇。"
+          }
+        }
+      }
+    },
     "Lists text left over from a template, such as “Lorem ipsum” or “Click to add text”, so you can replace or delete it. Nothing is changed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15051,6 +15266,221 @@
         }
       }
     },
+    "Merged table cells" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خلايا الجدول المدمجة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cel·les de taula combinades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sloučené buňky tabulek"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Celloedd tabl wedi’u cyfuno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Flettede tabelceller"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verbundene Tabellenzellen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Συγχωνευμένα κελιά πινάκων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Celdas de tabla combinadas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yhdistetyt taulukon solut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cellules de tableau fusionnées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "תאי טבלה ממוזגים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेबल की मर्ज की गई सेल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spojene ćelije tablica"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyesített táblázatcellák"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sel tabel yang digabungkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Celle di tabella unite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "表の結合されたセル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "병합된 표 셀"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sel jadual yang digabungkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sammenslåtte tabellceller"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samengevoegde tabelcellen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scalone komórki tabel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Células de tabela mescladas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Células de tabela unidas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Celule de tabel îmbinate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Объединённые ячейки таблиц"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zlúčené bunky tabuliek"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Združene celice tabel"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sammanfogade tabellceller"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เซลล์ตารางที่ผสานกัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Birleştirilmiş tablo hücreleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Об’єднані клітинки таблиць"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ô bảng đã gộp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "合并的表格单元格"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "合併的表格儲存格"
+          }
+        }
+      }
+    },
     "Motion and sound" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15262,6 +15692,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "動態與聲音"
+          }
+        }
+      }
+    },
+    "Names sections still called “Default Section” or “Untitled Section” after the title of their first slide. Names used more than once are listed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسمّي الأقسام التي ما زالت تحمل الاسم “Default Section” أو “Untitled Section” بعنوان أول شريحة فيها. تُسرد الأسماء المستخدمة أكثر من مرة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Posa a les seccions que encara es diuen “Default Section” o “Untitled Section” el títol de la primera diapositiva. Els noms usats més d’una vegada es llisten."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pojmenuje sekce, které se stále jmenují „Default Section“ nebo „Untitled Section“, podle názvu jejich prvního snímku. Názvy použité víckrát vypíše."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn enwi adrannau sy’n dal i gael eu galw’n “Default Section” neu “Untitled Section” ar ôl teitl eu sleid gyntaf. Mae enwau a ddefnyddir fwy nag unwaith yn cael eu rhestru."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giver sektioner, der stadig hedder “Default Section” eller “Untitled Section”, navn efter titlen på deres første dias. Navne, der bruges mere end én gang, vises på en liste."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Benennt Abschnitte, die noch „Default Section“ oder „Untitled Section“ heißen, nach dem Titel ihrer ersten Folie. Mehrfach verwendete Namen werden aufgelistet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Δίνει στις ενότητες που ακόμη λέγονται «Default Section» ή «Untitled Section» τον τίτλο της πρώτης τους διαφάνειας. Παρατίθενται τα ονόματα που χρησιμοποιούνται πάνω από μία φορά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pone a las secciones que aún se llaman «Default Section» o «Untitled Section» el título de su primera diapositiva. Los nombres usados más de una vez se muestran en la lista."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nimeää osiot, joiden nimi on yhä ”Default Section” tai ”Untitled Section”, niiden ensimmäisen dian otsikon mukaan. Useammin kuin kerran käytetyt nimet luetellaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Donne aux sections encore appelées « Default Section » ou « Untitled Section » le titre de leur première diapositive. Les noms utilisés plusieurs fois sont répertoriés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "נותן למקטעים שעדיין נקראים “Default Section” או “Untitled Section” את כותרת השקופית הראשונה שלהם. שמות שמופיעים יותר מפעם אחת מוצגים ברשימה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जिन सेक्शन का नाम अब भी “Default Section” या “Untitled Section” है, उन्हें उनकी पहली स्लाइड के शीर्षक का नाम देता है। एक से ज़्यादा बार इस्तेमाल हुए नामों की सूची दिखाई जाती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odjeljcima koji se još zovu „Default Section” ili „Untitled Section” daje naslov njihova prvog slajda. Nazivi upotrijebljeni više puta navode se na popisu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A még „Default Section” vagy „Untitled Section” nevű szakaszoknak az első diájuk címét adja. A többször használt neveket felsorolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menamai bagian yang masih bernama “Default Section” atau “Untitled Section” dengan judul slide pertamanya. Nama yang dipakai lebih dari sekali dicantumkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dà alle sezioni che si chiamano ancora “Default Section” o “Untitled Section” il titolo della loro prima slide. I nomi usati più di una volta vengono elencati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "名前が「Default Section」または「Untitled Section」のままのセクションに、最初のスライドのタイトルを付けます。2回以上使われている名前は一覧にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "아직 “Default Section” 또는 “Untitled Section”인 구역에 첫 슬라이드의 제목을 이름으로 붙입니다. 두 번 이상 쓰인 이름은 나열됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menamakan bahagian yang masih dipanggil “Default Section” atau “Untitled Section” dengan tajuk slaid pertamanya. Nama yang digunakan lebih daripada sekali disenaraikan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gir deler som fortsatt heter «Default Section» eller «Untitled Section», navn etter tittelen på det første lysbildet. Navn som er brukt mer enn én gang, vises i en liste."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geeft secties die nog ‘Default Section’ of ‘Untitled Section’ heten de titel van hun eerste dia. Namen die meer dan eens voorkomen, worden getoond."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nadaje sekcjom, które nadal nazywają się „Default Section” lub „Untitled Section”, tytuł ich pierwszego slajdu. Nazwy użyte więcej niż raz są wymienione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dá às seções que ainda se chamam “Default Section” ou “Untitled Section” o título do primeiro slide. Nomes usados mais de uma vez são listados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dá às secções que ainda se chamam “Default Section” ou “Untitled Section” o título do primeiro diapositivo. Os nomes usados mais do que uma vez são listados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dă secțiunilor numite încă „Default Section” sau „Untitled Section” titlul primului lor diapozitiv. Numele folosite de mai multe ori sunt listate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Даёт разделам, которые всё ещё называются «Default Section» или «Untitled Section», заголовок их первого слайда. Названия, использованные более одного раза, перечисляются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomenuje sekcie, ktoré sa stále volajú „Default Section“ alebo „Untitled Section“, podľa názvu ich prvej snímky. Názvy použité viackrát vypíše."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odseke, ki se še vedno imenujejo »Default Section« ali »Untitled Section«, poimenuje po naslovu njihovega prvega diapozitiva. Imena, uporabljena večkrat, so navedena."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ger avsnitt som fortfarande heter ”Default Section” eller ”Untitled Section” namn efter rubriken på deras första bild. Namn som används mer än en gång listas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ตั้งชื่อส่วนที่ยังใช้ชื่อ “Default Section” หรือ “Untitled Section” ตามชื่อสไลด์แรกของส่วนนั้น ชื่อที่ใช้มากกว่าหนึ่งครั้งจะแสดงในรายการ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adı hâlâ “Default Section” veya “Untitled Section” olan bölümlere ilk slaytlarının başlığını verir. Birden fazla kullanılan adlar listelenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дає розділам, які досі називаються «Default Section» або «Untitled Section», заголовок їхнього першого слайда. Назви, використані більше одного разу, перелічуються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đặt tên cho các phần vẫn có tên “Default Section” hoặc “Untitled Section” theo tiêu đề trang chiếu đầu tiên của phần. Các tên được dùng nhiều lần sẽ được liệt kê."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将仍名为“Default Section”或“Untitled Section”的节改用其第一张幻灯片的标题命名。使用多次的名称会被列出。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "將仍名為「Default Section」或「Untitled Section」的章節，改用其第一張投影片的標題命名。使用多次的名稱會列出。"
           }
         }
       }
@@ -22142,6 +22787,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "中學"
+          }
+        }
+      }
+    },
+    "Section names" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أسماء الأقسام"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noms de seccions"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Názvy sekcí"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enwau adrannau"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sektionsnavne"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abschnittsnamen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ονόματα ενοτήτων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nombres de secciones"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osioiden nimet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noms de sections"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שמות מקטעים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेक्शन के नाम"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nazivi odjeljaka"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szakasznevek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama bagian"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nomi delle sezioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "セクション名"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "구역 이름"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama bahagian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navn på deler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sectienamen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nazwy sekcji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nomes de seções"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nomes de secções"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numele secțiunilor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Названия разделов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Názvy sekcií"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imena odsekov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avsnittsnamn"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ชื่อส่วน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bölüm adları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Назви розділів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tên phần"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "节名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "章節名稱"
           }
         }
       }

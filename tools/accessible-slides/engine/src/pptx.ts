@@ -24,6 +24,8 @@ export interface Slide {
   master: Document | null;
   masterPath: string | null;
   theme: Document | null;
+  /** The table styles the file holds. PowerPoint often leaves out the ones a table uses. */
+  tableStyles: Document | null;
 }
 
 export class OpenError extends Error {
@@ -187,6 +189,8 @@ export class Package {
 
   private loadSlides(pres: Document): void {
     const presRels = this.rels('ppt/presentation.xml');
+    const stylesPath = presRels.find((r) => r.type.endsWith('/tableStyles'))?.target;
+    const tableStyles = stylesPath ? this.xml(stylesPath) : null;
     const list = path(pres.documentElement, NS.p, 'sldIdLst');
     const ids = list ? kids(list, NS.p, 'sldId') : [];
     ids.forEach((sldId) => {
@@ -209,6 +213,7 @@ export class Package {
         master: masterPath ? this.xml(masterPath) : null,
         masterPath,
         theme: themePath ? this.xml(themePath) : null,
+        tableStyles,
       });
     });
   }

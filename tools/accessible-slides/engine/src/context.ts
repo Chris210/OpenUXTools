@@ -4,6 +4,8 @@
 import { DEFAULT_SETTINGS, LEVELS, checksAt } from './catalogue.ts';
 import type { CheckDefinition, CheckId, Settings } from './catalogue.ts';
 import type { Package, Slide } from './pptx.ts';
+import { decodePicture } from './backdrop.ts';
+import type { PictureColours } from './backdrop.ts';
 import { plainText } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 
@@ -70,8 +72,27 @@ export interface RunOptions {
   listed?: string[];
   /** Plainer wording a person chose, by slide number: each paragraph as written, and its new words. */
   newWording?: Record<string, Record<string, string>>;
+  /** The colours of the pictures behind text (AnalysisResult.backdrops), by path in the deck. */
+  pictureColours?: Record<string, PictureColours>;
+  /** Item ids (checkId:slide) whose offer the person took up (see Item.offer). */
+  offers?: string[];
+  /** Column headings a person wrote for tables with a gap in the first row, by TableHeading key. */
+  headings?: Record<string, string>;
   /** Speaking prompts a person rewrote, by slide number, one on each line. Slides not named get the engine's own. */
   speakingPrompts?: Record<string, string>;
+}
+
+/** A gap in the first row of a table, for a person to fill. */
+export interface TableHeading {
+  /** s{slide}:{table on the slide, from 0}:{column, from 0} */
+  key: string;
+  slide: number;
+  /** Counted from 1. */
+  column: number;
+  /** What is in the column, for a suggestion on the Mac. */
+  values: string[];
+  /** The headings the table has. */
+  others: string[];
 }
 
 /**
@@ -93,6 +114,9 @@ export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
   readingOrder: true,
   listed: true,
   newWording: true,
+  pictureColours: true,
+  offers: true,
+  headings: true,
   speakingPrompts: true,
 };
 
@@ -124,7 +148,11 @@ export interface Item {
   detail: string;
   status: ItemStatus;
   suggestion?: string;
+  /** A bigger change than EverySlide makes by itself, for a person to choose: a plain panel behind the words, or a merged label repeated in each row. */
+  offer?: Offer;
 }
+
+export type Offer = 'panel' | 'repeat';
 
 declare const reportSlide: undefined | ((slide: number, total: number, pass: string, done: number) => void);
 
@@ -146,6 +174,18 @@ export class Context {
   }
 
   readonly items: Item[] = [];
+  /** Gaps in the first rows of tables. */
+  readonly headings: TableHeading[] = [];
+  /** Pictures behind text, by path in the deck, whose colours are needed to measure contrast. */
+  readonly backdrops = new Set<string>();
+  private readonly decoded = new Map<string, ReturnType<typeof decodePicture>>();
+
+  /** A picture's colours, or null when they were not sent. */
+  pictureColours(path: string): ReturnType<typeof decodePicture> {
+    const sent = this.options.pictureColours?.[path];
+    if (sent && !this.decoded.has(path)) this.decoded.set(path, decodePicture(sent));
+    return this.decoded.get(path) ?? null;
+  }
   /** Entries for the overview slide, set when one will be added at the end of the run. */
   overview: string[] | null = null;
   readonly options: RunOptions;
@@ -196,6 +236,11 @@ export class Context {
   contrastNeeded(large: boolean): number {
     if (this.settings.wcagLevel === 'AAA') return large ? 4.5 : 7;
     return large ? 3 : 4.5;
+  }
+
+  /** True when the person took up the offer made with this item. */
+  took(id: string): boolean {
+    return !!this.options.offers?.includes(id);
   }
 
   enabled(checkId: CheckId): boolean {
@@ -264,7 +309,7 @@ export class Context {
   report(
     checkId: CheckId,
     slide: number,
-    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean; left?: number },
+    finding: { count: number; detail: string; severity: Severity; canFix?: boolean; changes?: number; suggestion?: string; reviewed?: boolean; chosen?: boolean; left?: number; offer?: Offer },
   ): boolean {
     const check = this.checks.get(checkId);
     if (!check) return false;
@@ -301,6 +346,7 @@ export class Context {
         // Part was fixed and part needs a person, so it is asked about until it is ticked.
         existing.status = this.options.reviewed?.includes(id) ? 'fixed' : 'needs-review';
       } else if (existing.status === 'flag' || status === 'needs-review') existing.status = status;
+      if (finding.offer) existing.offer = finding.offer;
       existing.left = this.isLeft(existing) ? Math.max(existing.left, left, 1) : 0;
     } else {
       this.items.push({
@@ -314,6 +360,7 @@ export class Context {
         detail: finding.detail,
         status,
         ...(finding.suggestion !== undefined ? { suggestion: finding.suggestion } : {}),
+        ...(finding.offer ? { offer: finding.offer } : {}),
       });
     }
     return fix;

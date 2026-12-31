@@ -10,17 +10,25 @@ import { addedSlidesNote, growthNote } from '@openuxtools/accessible-slides/engi
 import { SlideCopier } from '@openuxtools/accessible-slides/engine/slidecopy.ts';
 import type { ApplyNames } from '@openuxtools/accessible-slides/engine/index.ts';
 import { DeckFile, FileChanged, zipFiles } from './deck-file.ts';
+import { pictureColours } from './picture-colours.ts';
 
 const post = (message: unknown, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(message, transfer);
 
 /** What the page can ask for. The answer to each has the same key. */
 const tasks = {
-  check: ({ light }: DeckFile, options: RunOptions) => analyse(light, options),
+  /** What is wrong with the deck, and the colours of the pictures behind its text, which every later task needs too. */
+  check: async (deck: DeckFile, options: RunOptions) => {
+    const result = analyse(deck.light, options);
+    const known = options.pictureColours ?? {};
+    const read = await pictureColours(result.backdrops.filter((path) => !(path in known)), (path) => deck.part(path));
+    const colours = { ...known, ...read };
+    return { colours, result: Object.keys(read).length ? analyse(deck.light, { ...options, pictureColours: colours }) : result };
+  },
   /** What the copy would hold, without the file: the reading order, how much is left to check, how many slides were added, and what was found and changed where. `found` holds what is about the whole deck first, then each slide. */
   preview: ({ light }: DeckFile, options: RunOptions) => {
     const { reading, counts, slideMap, slideParts, items, areas, ...copy } = trialCopy(light, options);
     const found = [...Array(slideParts.length + 1).keys()].map((slide) => items.filter((item) => item.slide === slide && item.status !== 'off')
-      .map(({ id, checkId, status, changed, left, detail, suggestion }) => ({ id, checkId, status, changed, left, detail, suggestion, areas: areas[id] })));
+      .map(({ id, checkId, status, changed, left, detail, offer, suggestion }) => ({ id, checkId, status, changed, left, detail, offer, suggestion, areas: areas[id] })));
     return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, found };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {

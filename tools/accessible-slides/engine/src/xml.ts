@@ -17,6 +17,7 @@ export const NS = {
   cx: 'http://schemas.microsoft.com/office/drawing/2014/chartex',
   m: 'http://schemas.openxmlformats.org/officeDocument/2006/math',
   mc: 'http://schemas.openxmlformats.org/markup-compatibility/2006',
+  a14: 'http://schemas.microsoft.com/office/drawing/2010/main',
   p14: 'http://schemas.microsoft.com/office/powerpoint/2010/main',
   p173: 'http://schemas.microsoft.com/office/powerpoint/2017/3/main',
   ahyp: 'http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor',

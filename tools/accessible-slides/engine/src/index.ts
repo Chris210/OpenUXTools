@@ -16,7 +16,7 @@ import { CHECKS, DEFAULT_SETTINGS, FONT_CHOICES, GROUPS, IELTS_LIMITS, LEVELS, S
 import type { CheckId } from './catalogue.ts';
 import { PRESETS } from './presets.ts';
 import { Context } from './context.ts';
-import type { Item, RunOptions } from './context.ts';
+import type { Item, RunOptions, TableHeading } from './context.ts';
 import { isAddedSlideNumber, OpenError, Package, paragraphText, textBodies } from './pptx.ts';
 import { NS, kids } from './xml.ts';
 import { buildCsv, buildReport, leftToCheck } from './report.ts';
@@ -35,6 +35,7 @@ import {
   checkLongSentences,
   checkOverviewSlide,
   checkPatternFills,
+  checkSectionNames,
   checkSoundEffects,
 } from './checks-calm.ts';
 import { checkHiddenText } from './checks-hidden.ts';
@@ -56,6 +57,7 @@ import {
   checkTextSize,
   checkTypedBullets,
   checkTableHeaders,
+  checkMergedCells,
   keepTextOnSlide,
   recheckContrast,
   replaceWording,
@@ -113,9 +115,11 @@ const PIPELINE: ((ctx: Context) => void)[] = [
   checkAlignment,
   checkTypedBullets,
   checkTableHeaders,
+  checkMergedCells,
   checkTextSize,
   checkLineSpacing, // After the size, which spacing set in points depends on.
   checkTitles,
+  checkSectionNames, // After the titles, which it uses.
   checkConsistentLayout,
   checkReadingOrder,
   checkAltText,
@@ -158,6 +162,10 @@ export interface AnalysisResult {
   titles: { slide: number; current: string; suggestion: string }[];
   /** Each slide's paragraphs, for on-device suggestions and language detection on the Mac. */
   slides: SlideText[];
+  /** Gaps in the first rows of tables, which a person can fill (RunOptions.headings). */
+  headings: TableHeading[];
+  /** Pictures behind text, by path in the deck. Sent back as RunOptions.pictureColours, their contrast is measured. */
+  backdrops: string[];
   summary: Summary;
 }
 
@@ -217,7 +225,7 @@ export function analyse(bytes: Uint8Array, options: RunOptions = {}): AnalysisRe
       .map((t) => t.trim())
       .filter(Boolean),
   }));
-  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, summary: summarise(ctx) };
+  return { slideCount: pkg.slides.length, items: ctx.items, images, titles, slides, headings: ctx.headings, backdrops: [...ctx.backdrops], summary: summarise(ctx) };
 }
 
 export interface ApplyResult {

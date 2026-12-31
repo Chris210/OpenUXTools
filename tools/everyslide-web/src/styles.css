@@ -310,6 +310,9 @@ progress::-moz-progress-bar { background: var(--oux-color-accent-fill); }
 .changed__row .changed__one { flex: 1; min-width: 0; }
 .changed__row .button, .changed__check .button { flex: none; margin-right: calc(-0.75rem - 2px); }
 .changed__check { padding-block: var(--oux-space-2); }
+/* In line with the words beside the tick. */
+.changed__more { display: grid; gap: var(--oux-space-3); justify-items: start; padding: var(--oux-space-2) 0 var(--oux-space-3) 2rem; }
+.changed__more .describe__field { width: 100%; }
 .others__chosen { display: flex; gap: var(--oux-space-3); padding-block: var(--oux-space-2); }
 .others__chosen .icon { margin-top: 0.3rem; }
 .others__chosen .muted { display: block; }

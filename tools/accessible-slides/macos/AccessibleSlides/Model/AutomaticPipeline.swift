@@ -90,7 +90,9 @@ enum AutomaticPipeline {
         }
         let words = await AltTextSuggester.textInPictures(data, images: analysis.images)
         if !words.isEmpty { options.pictureText = words }
-        if !words.isEmpty || SlideLanguage.canChange(analysis, hints: hints) {
+        let colours = await Thumbnail.colours(of: analysis.backdrops, in: data)
+        if !colours.isEmpty { options.pictureColours = colours }
+        if !words.isEmpty || !colours.isEmpty || SlideLanguage.canChange(analysis, hints: hints) {
             analysis = try await Engine.shared.analyse(data, options: options)
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })

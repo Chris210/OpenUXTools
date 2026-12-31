@@ -5,19 +5,21 @@
 // functions return null, and the checks leave that text alone rather than
 // guess.
 
-import { NS, FILL, SPPR_ORDER, firstDesc, kid, kids, parseXml, path } from './xml.ts';
+import { NS, FILL, SPPR_ORDER, firstDesc, insertOrdered, kid, kids, make, parseXml, path } from './xml.ts';
 import type { Document, Element } from './xml.ts';
 import { findMasterPlaceholder, findPlaceholder } from './pptx.ts';
 import { whatIsBehind } from './geometry.ts';
 import { setBackground, setFill } from './edit.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
+import { styleParts, tableOf } from './table-style.ts';
 
 export type RGB = [number, number, number];
 
 export type Fill =
   | { kind: 'solid'; rgb: RGB; alpha?: number } // alpha only when asked for, below 1
   | { kind: 'none' }
-  | { kind: 'complex'; type: string }; // gradient, picture, pattern
+  /** A gradient, picture or pattern. `el` is the fill itself, when there is one, and `colour` what it gives a theme's phClr. */
+  | { kind: 'complex'; type: string; el?: Element; colour?: RGB | null };
 
 // --- colour maths (WCAG 2.2 definitions) ----------------------------------
 
@@ -55,7 +57,7 @@ export function contrast(a: RGB, b: RGB): number {
 /** Dark text from the shared design tokens, and white. */
 export const DARK_TEXT: RGB = [0x1d, 0x1f, 0x23];
 export const LIGHT_TEXT: RGB = [0xff, 0xff, 0xff];
-const BLACK: RGB = [0, 0, 0];
+export const BLACK: RGB = [0, 0, 0];
 export const SOFT_BACKGROUND: RGB = [0xfa, 0xf8, 0xf3];
 
 /**
@@ -238,10 +240,10 @@ export function fillOf(parent: Element | null | undefined, slide: Slide, withAlp
       const alpha = opacity(choice);
       if (alpha >= 1) return { kind: 'solid', rgb };
       if (alpha <= 0) return { kind: 'none' };
-      return withAlpha ? { kind: 'solid', rgb, alpha } : { kind: 'complex', type: 'transparent' };
+      return withAlpha ? { kind: 'solid', rgb, alpha } : { kind: 'complex', type: 'transparent', el: child };
     }
     if (child.localName === 'grpFill') return undefined;
-    return { kind: 'complex', type: child.localName ?? 'unknown' };
+    return { kind: 'complex', type: child.localName ?? 'unknown', el: child };
   }
   return undefined;
 }
@@ -255,15 +257,20 @@ function backgroundOf(doc: Document | null, slide: Slide): Fill | undefined {
   if (bgRef) {
     const idx = Number(bgRef.getAttribute('idx') ?? 0);
     const colour = resolveColour(kids(bgRef, NS.a)[0], slide);
-    const list = firstDesc(slide.theme, NS.a, 'bgFillStyleLst');
-    const style = list && idx > 1000 ? kids(list, NS.a)[idx - 1001] : null;
-    if (style?.localName === 'solidFill') {
-      const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
-      return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'unresolved' };
-    }
-    return { kind: 'complex', type: style?.localName ?? 'bgRef' };
+    return themeFill(slide, 'bgFillStyleLst', idx - 1000, colour);
   }
   return undefined;
+}
+
+/** A fill from one of the theme's lists, counted from 1, in the colour given. */
+function themeFill(slide: Slide, name: 'fillStyleLst' | 'bgFillStyleLst', index: number, colour: RGB | null): Fill {
+  const list = firstDesc(slide.theme, NS.a, name);
+  const style = list && index > 0 ? kids(list, NS.a)[index - 1] : null;
+  if (style?.localName === 'solidFill') {
+    const rgb = resolveColour(kids(style, NS.a)[0], slide, colour);
+    return rgb ? { kind: 'solid', rgb } : { kind: 'complex', type: 'unresolved' };
+  }
+  return { kind: 'complex', type: style?.localName ?? 'theme', ...(style ? { el: style, colour } : {}) };
 }
 
 /** Where the effective background is defined, and what it is. */
@@ -304,23 +311,19 @@ export function ownFill(el: Element, slide: Slide): Fill | undefined {
 }
 
 /**
+ * The fill a shape shows. A placeholder with none of its own takes that of its
+ * layout or master placeholder (for example a title box coloured in the template).
+ */
+export const shownFill = (shape: ShapeInfo, slide: Slide): Fill | undefined => lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f);
+
+/**
  * Fill behind a shape's text: its own fill, else whatever is drawn under it
  * (a coloured band, a photo), else the slide background. A photo, gradient or
  * anything that cannot be measured comes back as 'complex', so contrast fixes
  * leave that text alone rather than guess.
  */
 export function shapeBackground(shape: ShapeInfo, slide: Slide): Fill {
-  let own = ownFill(shape.el, slide);
-  // A placeholder with no fill of its own takes the fill of its layout or
-  // master placeholder (for example a title box coloured in the template).
-  if (!own && shape.placeholder) {
-    const onLayout = findPlaceholder(slide.layout, shape.placeholder);
-    own = onLayout ? ownFill(onLayout.el, slide) : undefined;
-    if (!own) {
-      const onMaster = findMasterPlaceholder(slide.master, shape.placeholder);
-      own = onMaster ? ownFill(onMaster.el, slide) : undefined;
-    }
-  }
+  const own = shownFill(shape, slide);
   if (own && own.kind !== 'none') return own;
   return fillBehind(shape, slide);
 }
@@ -334,7 +337,7 @@ export function fillBehind(shape: ShapeInfo, slide: Slide): Fill {
 }
 
 /** The shape itself and the layout and master placeholders it takes its look from. */
-function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
+export function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
   const inherited = shape.placeholder ? [findPlaceholder(slide.layout, shape.placeholder)?.el, findMasterPlaceholder(slide.master, shape.placeholder)?.el] : [];
   return [shape.el, ...inherited].filter((el): el is Element => !!el);
 }
@@ -346,13 +349,13 @@ function lookFrom(shape: ShapeInfo, slide: Slide): Element[] {
  * alone, when the colour comes from the layout or master, which other slides share.
  */
 export function backgroundPainter(body: Element, shape: ShapeInfo, slide: Slide): ((rgb: RGB) => void) | null {
-  const cell = shape.kind === 'graphicFrame' ? kid(body.parentNode as Element, NS.a, 'tcPr') : null;
-  if (cell && fillOf(cell, slide)?.kind === 'solid') return (rgb) => setFill(cell, rgb, TCPR_ORDER);
+  const cell = shape.kind === 'graphicFrame' ? (body.parentNode as Element) : null;
+  if (cell && cellFill(cell, slide)?.kind === 'solid') return (rgb) => paintCell(cell, rgb);
   const paint = (el: Element) => {
     const spPr = kid(el, NS.p, 'spPr');
     return spPr && el.ownerDocument === slide.doc ? (rgb: RGB) => setFill(spPr, rgb, SPPR_ORDER) : null;
   };
-  if (shape.kind === 'sp' && lookFrom(shape, slide).map((el) => ownFill(el, slide)).find((f) => f)?.kind === 'solid') return paint(shape.el);
+  if (shape.kind === 'sp' && shownFill(shape, slide)?.kind === 'solid') return paint(shape.el);
   const behind = whatIsBehind(shape, slide, (el) => ownFill(el, slide)?.kind ?? 'none');
   if (behind) return behind.kind === 'solid' ? paint(behind.el) : null;
   return (rgb) => setBackground(slide.doc, rgb);
@@ -373,28 +376,45 @@ export function hasInvisibleEdges(shape: ShapeInfo, slide: Slide): boolean {
 
 const TCPR_ORDER: (string | string[])[] = ['lnL', 'lnR', 'lnT', 'lnB', 'lnTlToBr', 'lnBlToTr', 'cell3D', FILL, 'headers', 'extLst'];
 
-/** PowerPoint's "No Style, No Grid" table style: a table with this style colours no cells. */
-const NO_TABLE_STYLE = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}';
+/** Gives a table cell a plain colour of its own. */
+export function paintCell(cell: Element, rgb: RGB): void {
+  let tcPr = kid(cell, NS.a, 'tcPr');
+  if (!tcPr) {
+    tcPr = make(cell.ownerDocument!, NS.a, 'a:tcPr');
+    insertOrdered(cell, tcPr, ['txBody', 'tcPr', 'extLst']);
+  }
+  setFill(tcPr, rgb, TCPR_ORDER);
+}
+
+/** A table cell's own fill, else the one its table style gives it. */
+export const cellFill = (cell: Element, slide: Slide): Fill | undefined => (cell.localName === 'tc' ? fillOf(kid(cell, NS.a, 'tcPr'), slide) ?? styleFill(cell, slide) : undefined);
+
+/** The fill the table style gives a cell that sets none. Undefined when the style leaves the cell unfilled. */
+function styleFill(cell: Element, slide: Slide): Fill | undefined {
+  const parts = styleParts(cell, slide);
+  if (!parts) return { kind: 'complex', type: 'table style' };
+  for (const part of parts) {
+    const tcStyle = kid(part, NS.a, 'tcStyle');
+    const fill = fillOf(kid(tcStyle, NS.a, 'fill'), slide);
+    if (fill) return fill;
+    const ref = kid(tcStyle, NS.a, 'fillRef');
+    if (ref) return Number(ref.getAttribute('idx') ?? 0) > 0 ? themeFill(slide, 'fillStyleLst', Number(ref.getAttribute('idx')), resolveColour(kids(ref, NS.a)[0], slide)) : { kind: 'none' };
+  }
+  return undefined;
+}
 
 /**
  * Fill behind one text body. Text in a table cell sits on the cell's own fill
- * (a:tcPr). A cell with no fill of its own usually takes one from the table
- * style (header row, banded rows), and table styles are not read here, so
- * that background is 'complex' and contrast fixes leave the text alone.
+ * (a:tcPr), else on the one its table style gives it (header row, banded
+ * rows). A style that is not in the file is 'complex', so contrast fixes leave
+ * the text alone.
  */
 export function textBackground(body: Element, shape: ShapeInfo, slide: Slide): Fill {
   if (shape.kind !== 'graphicFrame') return shapeBackground(shape, slide);
   const cell = body.parentNode as Element | null;
   if (!cell || cell.localName !== 'tc') return { kind: 'complex', type: 'table' };
-  const own = fillOf(kid(cell, NS.a, 'tcPr'), slide);
-  if (own && own.kind !== 'none') return own;
-  if (!own) {
-    let table: Element | null = cell;
-    while (table && table.localName !== 'tbl') table = table.parentNode as Element | null;
-    const styleId = table ? path(table, NS.a, 'tblPr', 'tableStyleId')?.textContent?.trim() : undefined;
-    if (styleId !== NO_TABLE_STYLE) return { kind: 'complex', type: 'table style' };
-  }
-  return shapeBackground(shape, slide);
+  const fill = cellFill(cell, slide);
+  return fill && fill.kind !== 'none' ? fill : shapeBackground(shape, slide);
 }
 
 // --- text formatting inheritance -------------------------------------------
@@ -483,6 +503,14 @@ export function runStyle(run: Element, paragraph: Element, shape: ShapeInfo, sli
   if (colour === undefined && fontRefColour) {
     colour = resolveColour(fontRefColour, slide);
     alpha = opacity(fontRefColour);
+  }
+  // A table style colours its header row, first column and so on, and can make them bold.
+  const cell = paragraph.parentNode?.parentNode as Element | null;
+  const styles = tableOf(cell) ? (styleParts(cell!, slide) ?? []).map((part) => kid(part, NS.a, 'tcTxStyle')) : [];
+  for (const style of styles) {
+    if (bold === null && ['on', 'off'].includes(style?.getAttribute('b') ?? '')) bold = style!.getAttribute('b') === 'on';
+    const choice = style && kids(style, NS.a).find((k) => /Clr$/.test(k.localName ?? ''));
+    if (colour === undefined && choice) colour = resolveColour(choice, slide);
   }
   if (colour === undefined) {
     for (const { el } of far) {

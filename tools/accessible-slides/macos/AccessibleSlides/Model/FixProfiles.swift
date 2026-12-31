@@ -15,8 +15,9 @@ enum BuiltInProfile: String, CaseIterable, Identifiable {
     func isOn(_ check: CheckDefinition) -> Bool {
         switch self {
         case .both: check.standard == .wcag || check.defaultOn
-        // The engine's "accessibility" preset (presets.ts) has these two as well. Hidden text left alone could be revealed by contrast fixes.
-        case .accessibleOnly: check.standard == .wcag || check.id == "hidden-text" || check.id == "speaking-prompts"
+        // Removing hidden text is also in the engine's "accessibility" preset (presets.ts): left alone, contrast fixes could reveal it.
+        // PowerPoint's own checker calls a default section name an error.
+        case .accessibleOnly: check.standard == .wcag || ["hidden-text", "section-names", "speaking-prompts"].contains(check.id)
         case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
         }
     }

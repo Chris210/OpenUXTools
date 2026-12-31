@@ -127,6 +127,27 @@ export function drawnBox(shape: ShapeInfo, slide: Slide): DrawnBox | null {
   return out;
 }
 
+/** Where a shape is, before turning, and how it is turned and flipped. */
+export interface Place {
+  box: Box;
+  /** 60000ths of a degree. */
+  rot: number;
+  flipH: boolean;
+  flipV: boolean;
+  /** False when `box` is only the room a turned shape in a group takes up. */
+  sure: boolean;
+}
+
+export function placeOf(shape: ShapeInfo, slide: Slide): Place | null {
+  const xfrm = placedBy(shape, slide);
+  const grouped = inGroup(shape.el);
+  const box = grouped ? drawnBox(shape, slide) : boxOf(xfrm);
+  if (!box || box.cx <= 0 || box.cy <= 0) return null;
+  const rot = Number(xfrm?.getAttribute('rot') ?? 0);
+  const flipped = (name: string) => ['1', 'true'].includes(xfrm?.getAttribute(name) ?? '');
+  return { box, rot: grouped ? 0 : rot, flipH: flipped('flipH'), flipV: flipped('flipV'), sure: !grouped || rot % 21600000 === 0 };
+}
+
 export const overlaps = (a: Box, b: Box): boolean => a.x < b.x + b.cx && b.x < a.x + a.cx && a.y < b.y + b.cy && b.y < a.y + a.cy;
 
 function overlapShare(inner: Box, outer: Box): number {
@@ -231,6 +252,16 @@ export function whatIsBehind(shape: ShapeInfo, slide: Slide, fillKind: (el: Elem
     return { kind: 'solid', el: info.el };
   }
   return null;
+}
+
+/** Everything drawn under a shape that touches it, the furthest back first, and whether it lies under all of it. */
+export function shapesUnder(shape: ShapeInfo, slide: Slide): { info: ShapeInfo; fully: boolean }[] {
+  const box = drawnBox(shape, slide);
+  const { shapes, place, own } = kept?.slide === slide ? kept.drawing : drawingOf(slide);
+  return shapes.slice(0, place.get(shape.el) ?? own).flatMap(({ info, box: other }) => {
+    const share = box && other ? overlapShare(box, other) : 1;
+    return share > 0 ? [{ info, fully: !!other?.exact && share >= FULLY_BEHIND }] : [];
+  });
 }
 
 /** Shapes that overlap this one, nearest first, and how much of it each covers. One with no known place may cover it all. */

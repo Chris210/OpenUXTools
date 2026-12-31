@@ -65,6 +65,9 @@ result = steps(start, change: { $0.enabled["no-capitals"] = false; $0.settings.m
 check(result.undone.enabled == start.enabled && result.undone.settings.minimumPointSize == start.settings.minimumPointSize, "switches and numbers go back together")
 check(result.undone.settings.font == "Verdana" && result.undone.settings.wcagLevel == .aaa, "settings changed elsewhere are left alone")
 
+result = steps(start, change: { $0.offers.insert("text-contrast:2"); $0.headings["s4:0:0"] = "Skill" })
+check(result.undone.offers.isEmpty && result.undone.headings.isEmpty && result.redone.offers == ["text-contrast:2"] && result.redone.headings == ["s4:0:0": "Skill"], "a panel and a heading can be undone and redone")
+
 check(start.isSame(as: start) && !result.redone.isSame(as: start), "a step that changed nothing is not one to undo")
 
 if failures > 0 { print("\(failures) failed"); exit(1) }

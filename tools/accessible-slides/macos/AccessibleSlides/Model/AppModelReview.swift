@@ -174,6 +174,60 @@ extension AppModel {
         }
     }
 
+    // MARK: Bigger changes, only when a person chooses them
+
+    /// Takes up the offer made with an item, or takes it back.
+    func toggleOffer(_ item: Item) {
+        undoable(name(of: item.checkId)) { offers.formSymmetricDifference([item.id]) }
+        announce(String(localized: "Done"))
+        buildPreviewSoon()
+    }
+
+    /// The columns with no name in tables on a slide.
+    func missingHeadings(on slide: Int) -> [TableHeading] { (analysis?.headings ?? []).filter { $0.slide == slide } }
+
+    func heading(_ gap: TableHeading) -> String { headingDrafts[gap.key] ?? headings[gap.key] ?? "" }
+
+    func typeHeading(_ text: String, for gap: TableHeading) {
+        guard text != heading(gap) else { return }
+        headingDrafts[gap.key] = text
+        writtenHeadings.remove(gap.key)
+    }
+
+    /// A row only becomes a header row when every column of its table has a
+    /// name. Another table can be left as it is.
+    func canUseHeadings(on slide: Int) -> Bool {
+        let tables = Dictionary(grouping: missingHeadings(on: slide), by: \.table).values.map { $0.map { !heading($0).isBlank } }
+        return tables.contains { $0.contains(true) } && tables.allSatisfy { Set($0).count == 1 }
+    }
+
+    func useHeadings(on slide: Int) {
+        guard canUseHeadings(on: slide) else { return }
+        undoable(name(of: "table-headers")) {
+            for gap in missingHeadings(on: slide) { headings[gap.key] = heading(gap).isBlank ? nil : heading(gap) }
+        }
+        for gap in missingHeadings(on: slide) { headingDrafts[gap.key] = nil }
+        writtenHeadings.subtract(missingHeadings(on: slide).map(\.key))
+        announce(String(localized: "Done"))
+        buildPreviewSoon()
+    }
+
+    /// Drafts the missing headings with Apple Intelligence, if the person has
+    /// turned it on. They wait in the boxes until the person uses them.
+    func draftHeadings(_ result: AnalysisResult) async {
+        guard OnDeviceIntelligence.isOn else { return }
+        let slides = SlideContext.all(result.slides ?? [], hints: languageHints)
+        for gap in result.headings where heading(gap).isEmpty {
+            let text = await OnDeviceIntelligence.suggestHeading(for: gap, language: slides[gap.slide]?.language)
+            // Another file may have been opened, or the person may have written one, meanwhile.
+            if Task.isCancelled { return }
+            if let text, heading(gap).isEmpty {
+                headingDrafts[gap.key] = text
+                writtenHeadings.insert(gap.key)
+            }
+        }
+    }
+
     // MARK: Names
 
     func title(of row: ReviewRow) -> String {

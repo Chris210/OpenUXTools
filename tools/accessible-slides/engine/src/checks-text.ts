@@ -2,16 +2,19 @@
 // Checks that look at text: fonts, size, spacing, alignment, emphasis,
 // capitals, lists, language and contrast.
 
-import { NS, PPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, plainText, remove, textOf } from './xml.ts';
+import { NS, PPR_ORDER, SPPR_ORDER, desc, firstDesc, insertOrdered, kid, kids, make, path, plainText, remove, textOf } from './xml.ts';
 import type { Element } from './xml.ts';
 import { isAddedSlideNumber, isContinuedLabel, paragraphText, runs, shapes, textBodies, wordCount } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
-import { backgroundPainter, bestTextColour, blend, panelColour, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, rgbToHex, runFont, runStyle, textBackground } from './style.ts';
+import { BLACK, DARK_TEXT, LIGHT_TEXT, backgroundPainter, bestTextColour, blend, cellFill, paintCell, panelColour, shownFill, contrast, hasInvisibleEdges, isLargeText, levelChain, opacity, resolveColour, rgbToHex, runFont, runStyle, textBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
-import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBullet, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
+import { ensureParagraphProps, ensureRunProps, linkUsesTextColour, setBodyText, setBullet, setFill, setLatinFont, setLineSpacing, setRunColour } from './edit.ts';
 import { Context, plural } from './context.ts';
+import type { Offer } from './context.ts';
+import { backdropOf, boxSetting, wholeShape } from './backdrop.ts';
+import type { Backdrop, WordsArea } from './backdrop.ts';
 import { isFontChoice } from './catalogue.ts';
-import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, setShapeBox, shapeBox, wantedSpacing, withDrawing } from './geometry.ts';
+import { NARROWEST_WIDTH, averageGlyphWidth, estimateText, inGroup, isMeasuredFont, isUpright, lineHeight, placeOf, setShapeBox, shapeBox, wantedSpacing, withDrawing } from './geometry.ts';
 import type { Box } from './geometry.ts';
 import { addSlideComment, isAddedSlide } from './review-notes.ts';
 import { applyFirstPage, canCopySlide, planSplit, sizeHolder, sizedParts, writeOutSizes, writeOutSpacing } from './split.ts';
@@ -388,27 +391,43 @@ export function checkCapitals(ctx: Context): void {
  */
 export function checkTableHeaders(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const fixable: Element[] = [];
+    const fixable: { tbl: Element; gaps: { cell: Element; text: string }[] }[] = [];
     const unclear: Element[] = [];
-    for (const tbl of desc(slide.doc, NS.a, 'tbl')) {
+    desc(slide.doc, NS.a, 'tbl').forEach((tbl, index) => {
       const tblPr = kid(tbl, NS.a, 'tblPr');
       const firstRow = tblPr?.getAttribute('firstRow');
-      if (firstRow === '1' || firstRow === 'true') continue;
-      const rows = kids(tbl, NS.a, 'tr');
-      if (rows.length < 2) continue;
-      const cells = kids(rows[0]!, NS.a, 'tc').filter((tc) => tc.getAttribute('hMerge') !== '1' && tc.getAttribute('vMerge') !== '1');
-      const filled = cells.length > 0 && cells.every((tc) => desc(tc, NS.a, 't').some((t) => (t.textContent ?? '').trim()));
-      if (filled) fixable.push(tbl);
+      if (firstRow === '1' || firstRow === 'true') return;
+      const rows = kids(tbl, NS.a, 'tr').map((tr) => kids(tr, NS.a, 'tc'));
+      if (rows.length < 2) return;
+      const cells = rows[0]!.map((cell, column) => ({ cell, column, text: cellText(cell) })).filter(({ cell }) => !isCovered(cell));
+      const others = cells.map((c) => c.text).filter(Boolean);
+      const gaps = cells.filter((c) => !c.text).map(({ cell, column }) => ({ cell, column, key: `s${slide.number}:${index}:${column}` }));
+      const written = gaps.map(({ cell, key }) => ({ cell, text: plainText(ctx.options.headings?.[key] ?? '').replace(/\s+/g, ' ').trim() }));
+      // A person who names every gap says that the row holds headings.
+      if (cells.length && (!gaps.length || written.every((g) => g.text))) fixable.push({ tbl, gaps: written });
       else unclear.push(tbl);
-    }
+      // A first row with no words at all is hardly a row of headings.
+      if (others.length) for (const { key, column } of gaps) ctx.headings.push({ key, slide: slide.number, column: column + 1, values: rows.slice(1).map((row) => cellText(row[column])).filter(Boolean).slice(0, 8), others });
+    });
     const total = fixable.length + unclear.length;
     if (!total) continue;
     const parts: string[] = [];
     if (fixable.length) parts.push(`${plural(fixable.length, 'table')} with no header row, so screen readers do not announce the column headings. The first row will be marked as the header row.`);
-    if (unclear.length) parts.push(`${plural(unclear.length, 'table')} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, turn on Header Row in PowerPoint.`);
-    ctx.mark(`table-headers:${slide.number}`, slide, [...fixable, ...unclear]);
+    if (unclear.length) parts.push(`${plural(unclear.length, 'table')} with no header row and an empty cell in the first row. Check whether the first row holds headings and, if so, name every column and turn on Header Row in PowerPoint.`);
+    ctx.mark(`table-headers:${slide.number}`, slide, [...fixable.map((f) => f.tbl), ...unclear]);
     if (ctx.report('table-headers', slide.number, { count: total, severity: 'fail', canFix: fixable.length > 0, changes: fixable.length, detail: parts.join(' ') })) {
-      for (const tbl of fixable) {
+      for (const { tbl, gaps } of fixable) {
+        // Written like the headings beside them.
+        const like = desc(kids(tbl, NS.a, 'tr')[0]!, NS.a, 'r').map((run) => kid(run, NS.a, 'rPr')).find(Boolean);
+        for (const { cell, text } of gaps) {
+          const body = kid(cell, NS.a, 'txBody');
+          if (!body) continue;
+          setBodyText(body, text, '');
+          const rPr = firstDesc(body, NS.a, 'rPr');
+          const copy = like?.cloneNode(true) as Element | undefined;
+          for (const link of copy ? kids(copy, NS.a).filter((k) => /^hlink/.test(k.localName ?? '')) : []) remove(link);
+          if (rPr && copy) rPr.parentNode!.replaceChild(copy, rPr);
+        }
         let tblPr = kid(tbl, NS.a, 'tblPr');
         if (!tblPr) {
           tblPr = make(slide.doc, NS.a, 'a:tblPr');
@@ -418,6 +437,70 @@ export function checkTableHeaders(ctx: Context): void {
       }
       ctx.pkg.touch(slide.path);
     }
+  }
+}
+
+const isSet = (cell: Element, name: string) => ['1', 'true'].includes(cell.getAttribute(name) ?? '');
+/** True for a cell that a merged one lies over. */
+const isCovered = (cell: Element) => isSet(cell, 'hMerge') || isSet(cell, 'vMerge');
+const cellText = (cell: Element | undefined) => (cell ? desc(cell, NS.a, 'p').map(paragraphText).join(' ').replace(/\s+/g, ' ').trim() : '');
+
+/**
+ * Merged cells can lose a screen reader user's place, but may be right as they
+ * are, so they are listed, never counted as a failure. A label that covers
+ * several rows can be written in each of them instead, if a person chooses it.
+ */
+export function checkMergedCells(ctx: Context): void {
+  for (const slide of ctx.slides()) {
+    const labels: { rows: Element[][]; row: number; column: number; span: number }[] = [];
+    const headings: string[] = [];
+    let others = 0;
+    const marked: Element[] = [];
+    for (const tbl of desc(slide.doc, NS.a, 'tbl')) {
+      const rows = kids(tbl, NS.a, 'tr').map((tr) => kids(tr, NS.a, 'tc'));
+      rows.forEach((cells, row) => cells.forEach((cell, column) => {
+        const down = Number(cell.getAttribute('rowSpan') ?? 1);
+        const across = Number(cell.getAttribute('gridSpan') ?? 1);
+        if (isCovered(cell) || (down < 2 && across < 2)) return;
+        marked.push(cell);
+        const text = cellText(cell);
+        if (text && across < 2) labels.push({ rows, row, column, span: down });
+        else if (text && down < 2) headings.push(text);
+        else others++;
+      }));
+    }
+    if (!marked.length) continue;
+    const id = `merged-cells:${slide.number}`;
+    const repeat = labels.length > 0 && ctx.took(id);
+    const rest = headings.length + others;
+    const parts = [`${plural(marked.length, 'merged cell')}. Some screen readers lose their place in tables with merged cells.`];
+    if (labels.length) {
+      const names = labels.slice(0, 3).map((l) => `“${cellText(l.rows[l.row]![l.column])}”`).join(', ');
+      parts.push(repeat ? `Now repeated in each row: ${names}. Check that the table still fits on the slide.` : `${names} ${labels.length === 1 ? 'covers' : 'cover'} several rows. You can repeat ${labels.length === 1 ? 'it' : 'them'} in each row instead.`);
+    }
+    if (headings.length) parts.push(`${headings.slice(0, 3).map((h) => `“${h}”`).join(', ')} ${headings.length === 1 ? 'covers' : 'cover'} several columns. Make two simpler tables, or put the group’s name in each column heading.`);
+    if (others) parts.push('Check that the table can be followed one cell at a time.');
+    ctx.mark(id, slide, marked);
+    if (!ctx.report('merged-cells', slide.number, {
+      count: marked.length,
+      severity: 'review',
+      canFix: repeat,
+      chosen: repeat,
+      changes: labels.length,
+      ...(rest ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}),
+      ...(labels.length ? { offer: 'repeat' as const } : {}),
+      detail: parts.join(' '),
+    })) continue;
+    for (const { rows, row, column, span } of labels) {
+      const label = rows[row]![column]!;
+      label.removeAttribute('rowSpan');
+      for (const covered of rows.slice(row + 1, row + span).map((cells) => cells[column])) {
+        if (!covered) continue;
+        const copy = label.cloneNode(true) as Element;
+        covered.parentNode!.replaceChild(copy, covered);
+      }
+    }
+    ctx.pkg.touch(slide.path);
   }
 }
 
@@ -640,45 +723,106 @@ interface ContrastFailure {
   run: Element;
   shape: ShapeInfo;
   body: Element;
-  background: RGB;
+  /** What is behind the words: one plain colour, or every colour of a gradient, pattern or picture. */
+  colours: RGB[];
+  /** The lowest contrast anywhere behind the words, and the highest. */
   ratio: number;
+  highest: number;
   needed: number;
-  /** The best colour for the text, and whether it reaches the contrast needed. */
+  /** The best colour for the text, its lowest contrast, and whether that is enough. */
   best: RGB;
+  bestRatio: number;
   reachable: boolean;
+}
+
+const lowestContrast = (colour: RGB, behind: RGB[]) => Math.min(...behind.map((b) => contrast(colour, b)));
+
+/** Contrast aimed for when new text goes on a picture or pattern. Our own choice, see the README. */
+const BUSY_CONTRAST = 7;
+
+/** The colour whose lowest contrast is the highest, with dark text and white before pure black. */
+function bestOver(colours: RGB[], needed: number): RGB {
+  if (colours.length === 1) return bestTextColour(colours[0]!, needed);
+  const higher = (a: RGB, b: RGB) => (lowestContrast(b, colours) > lowestContrast(a, colours) ? b : a);
+  const best = higher(DARK_TEXT, LIGHT_TEXT);
+  return lowestContrast(best, colours) >= needed ? best : higher(best, BLACK);
+}
+
+/** Where the words of a text box are, by the estimate used to fit text, and turned with it. */
+function wordsArea(ctx: Context, slide: Slide, shape: ShapeInfo, body: Element): WordsArea | null {
+  const place = shape.kind === 'sp' && !inGroup(shape.el) ? placeOf(shape, slide) : null;
+  const setting = (name: string) => boxSetting(shape, slide, name);
+  if (!place || place.flipV || !['horz', null].includes(setting('vert')) || Number(setting('rot') ?? 0) || Number(setting('numCol') ?? 1) > 1) return wholeShape(shape, slide);
+  const { box } = place;
+  const needs = measure(ctx, slide, shape, body, box.cx, undefined, true);
+  const each = kids(body, NS.a, 'p').filter((p) => paragraphText(p).trim());
+  const reads = (name: string) => [...new Set(each.map((p) => inheritedParagraph(ctx, slide, shape, p, (pPr) => pPr.getAttribute(name))))];
+  const sides = reads('algn');
+  const known = sides.length === 1 && !reads('rtl').some((v) => v === '1' || v === 'true') && ['l', 'ctr', 'r', null].includes(sides[0]!);
+  const wrapped = setting('wrap') !== 'none';
+  const cx = known || !wrapped ? (wrapped ? Math.min(box.cx, needs.widest) : needs.widest) : box.cx;
+  const along = (at: 'start' | 'middle' | 'end', room: number) => (at === 'start' ? 0 : at === 'middle' ? room / 2 : room);
+  const anchor = setting('anchor');
+  return {
+    box: {
+      x: box.x + along(!known || sides[0] === 'ctr' ? 'middle' : sides[0] === 'r' ? 'end' : 'start', box.cx - cx),
+      y: box.y + along(anchor === 'ctr' ? 'middle' : anchor === 'b' ? 'end' : 'start', box.cy - needs.height),
+      cx,
+      cy: needs.height,
+    },
+    rot: place.rot,
+    about: { x: box.x + box.cx / 2, y: box.y + box.cy / 2 },
+  };
 }
 
 /**
  * Text on the slide below the contrast the chosen WCAG level needs, against
- * what is really behind it. Only solid colours can be measured: other text is
+ * what is really behind it. Text whose background cannot be worked out is
  * added to `unmeasured`, when given, so that it is never passed in silence.
  */
-export function contrastFailures(ctx: Context, slide: Slide, unmeasured: Element[] = []): ContrastFailure[] {
+export function contrastFailures(ctx: Context, slide: Slide, unmeasured: TextRun[] = []): ContrastFailure[] {
   return withDrawing(slide, () => findContrastFailures(ctx, slide, unmeasured));
 }
 
-function findContrastFailures(ctx: Context, slide: Slide, unmeasured: Element[]): ContrastFailure[] {
+/** Remembers the text that is hard to read now, and later says whether any other text has become so. */
+export function watchContrast(ctx: Context, slide: Slide): () => boolean {
+  const before = new Set(contrastFailures(ctx, slide).map((f) => f.run));
+  return () => contrastFailures(ctx, slide).some((f) => !before.has(f.run));
+}
+
+function findContrastFailures(ctx: Context, slide: Slide, unmeasured: TextRun[]): ContrastFailure[] {
   const failures: ContrastFailure[] = [];
-  for (const { run, paragraph, shape, body } of slideRuns(slide)) {
-    if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
-    const background = highlightOf(run, slide) ?? textBackground(body, shape, slide);
-    if (background.kind !== 'solid') {
-      unmeasured.push(run);
-      continue;
+  const backdrops = new Map<Element, Backdrop | null>();
+  /** Every colour behind the words of a text box, worked out once for all its runs. */
+  const backdrop = (body: Element, shape: ShapeInfo): Backdrop | null => {
+    if (!backdrops.has(body)) {
+      const area = wordsArea(ctx, slide, shape, body);
+      const own = shape.kind === 'graphicFrame' ? cellFill(body.parentNode as Element, slide) : shownFill(shape, slide);
+      backdrops.set(body, area && backdropOf(ctx, area, own, shape, slide));
     }
+    return backdrops.get(body)!;
+  };
+  for (const found of slideRuns(slide)) {
+    const { run, paragraph, shape, body } = found;
+    if (!runText(run).trim() || ctx.hiddenText.has(run)) continue;
+    const highlight = highlightOf(run, slide);
+    const background = highlight ?? textBackground(body, shape, slide);
+    const behind = background.kind === 'solid' ? { colours: [background.rgb], busy: false } : highlight ? null : backdrop(body, shape);
     const style = runStyle(run, paragraph, shape, slide, ctx.presentation);
     const own = hyperlinkColour(run, slide) ?? style.colour;
-    if (!own) {
-      unmeasured.push(run);
+    if (!behind || !own) {
+      unmeasured.push(found);
       continue;
     }
+    const { colours, busy } = behind;
     // See-through text looks like its colour blended with what is behind.
-    const colour = style.alpha < 1 ? blend(own, style.alpha, background.rgb) : own;
-    const ratio = contrast(colour, background.rgb);
+    const ratios = colours.map((rgb) => contrast(style.alpha < 1 ? blend(own, style.alpha, rgb) : own, rgb));
+    const ratio = Math.min(...ratios);
     const needed = ctx.contrastNeeded(isLargeText(style, ctx.pkg.scale));
     if (ratio >= needed) continue;
-    const best = bestTextColour(background.rgb, needed);
-    failures.push({ run, shape, body, background: background.rgb, ratio, needed, best, reachable: contrast(best, background.rgb) >= needed });
+    const best = bestOver(colours, busy ? Math.max(needed, BUSY_CONTRAST) : needed);
+    const bestRatio = lowestContrast(best, colours);
+    failures.push({ run, shape, body, colours, ratio, highest: Math.max(...ratios), needed, best, bestRatio, reachable: bestRatio >= needed });
   }
   return failures;
 }
@@ -691,10 +835,10 @@ function findContrastFailures(ctx: Context, slide: Slide, unmeasured: Element[])
  */
 export function checkPanelColour(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && !highlightOf(f.run, slide));
+    const stuck = contrastFailures(ctx, slide).filter((f) => !f.reachable && f.colours.length === 1 && !highlightOf(f.run, slide));
     const panels = stuck.filter((f) => backgroundPainter(f.body, f.shape, slide));
     if (!stuck.length) continue;
-    const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.background)}`))].join(', ');
+    const colours = [...new Set(stuck.map((f) => `#${rgbToHex(f.colours[0]!)}`))].join(', ');
     ctx.mark(`panel-colour:${slide.number}`, slide, stuck.map((f) => f.run));
     if (!ctx.report('panel-colour', slide.number, {
       count: stuck.length,
@@ -715,19 +859,48 @@ export function checkPanelColour(ctx: Context): void {
 
 export function checkTextContrast(ctx: Context): void {
   for (const slide of ctx.slides()) {
-    const unmeasured: Element[] = [];
-    fixContrast(ctx, slide, contrastFailures(ctx, slide, unmeasured));
+    const id = `text-contrast:${slide.number}`;
+    let unmeasured: TextRun[] = [];
+    let failures = contrastFailures(ctx, slide, unmeasured);
+    // No text colour stands out on all of these, but a plain panel behind the words helps.
+    const boxes = new Map([...failures.filter(isUneven), ...unmeasured.filter(({ run }) => !highlightOf(run, slide))].map((t) => [t.body, t]));
+    const panels = [...boxes.values()].filter(({ shape, body }) => (shape.kind === 'sp' ? kid(shape.el, NS.p, 'spPr') : (body.parentNode as Element).localName === 'tc'));
+    const offer = panels.length ? ('panel' as const) : undefined;
+    if (offer && ctx.took(id)) {
+      ctx.mark(id, slide, panels.map((t) => t.body));
+      if (ctx.report('text-contrast', slide.number, {
+        count: panels.length, severity: 'review', canFix: true, chosen: true, offer,
+        detail: `A plain panel is behind the words of ${plural(panels.length, 'text box', 'text boxes')}, because what was there made them hard to read.`,
+      })) {
+        for (const { shape, body, run } of panels) {
+          const paragraph = run.parentNode as Element;
+          const colour = runStyle(run, paragraph, shape, slide, ctx.presentation).colour;
+          // The panel that suits the text as it is, so its colour can stay.
+          const panel = colour && contrast(colour, DARK_TEXT) > contrast(colour, LIGHT_TEXT) ? DARK_TEXT : LIGHT_TEXT;
+          if (shape.kind === 'sp') setFill(kid(shape.el, NS.p, 'spPr')!, panel, SPPR_ORDER);
+          else paintCell(body.parentNode as Element, panel);
+        }
+        ctx.pkg.touch(slide.path);
+        unmeasured = [];
+        failures = contrastFailures(ctx, slide, unmeasured);
+      }
+    }
+    fixContrast(ctx, slide, failures, offer);
     if (unmeasured.length) {
-      ctx.mark(`text-contrast:${slide.number}`, slide, unmeasured);
+      ctx.mark(id, slide, unmeasured.map((t) => t.run));
       ctx.report('text-contrast', slide.number, {
         count: unmeasured.length,
         severity: 'review',
         canFix: false,
-        detail: `Contrast not measured for ${plural(unmeasured.length, 'text run')}, because the colour of the text or of what is behind it cannot be worked out (for example a picture, a gradient or a table style). Check by eye that ${unmeasured.length === 1 ? 'it is' : 'they are'} easy to read.`,
+        offer,
+        detail: `Contrast not measured for ${plural(unmeasured.length, 'text run')}, because the colour of the text or of what is behind it cannot be worked out (for example a video, a recoloured picture or a table style that is not in the file). Check by eye that ${unmeasured.length === 1 ? 'it is' : 'they are'} easy to read.`,
       });
     }
   }
 }
+
+/** True when what is behind the text varies so much that no text colour stands out on all of it. */
+const isUneven = (f: ContrastFailure) => f.colours.length > 1 && !f.reachable;
 
 /**
  * Text that no longer fits goes back to its first size, which may be too
@@ -741,25 +914,48 @@ export function recheckContrast(ctx: Context): void {
   }
 }
 
-function fixContrast(ctx: Context, slide: Slide, failures: ContrastFailure[]): void {
+function fixContrast(ctx: Context, slide: Slide, failures: ContrastFailure[], offer?: Offer): void {
   if (!failures.length) return;
-  const lowest = Math.min(...failures.map((f) => f.ratio));
-  const reachable = failures.filter((f) => f.reachable);
-  const stuck = failures.length - reachable.length;
-  // Even where 7:1 is out of reach, text below the AA minimum is brought up to it.
-  const toChange = failures.filter((f) => f.reachable || f.ratio < Math.min(4.5, contrast(f.best, f.background)));
-  ctx.mark(`text-contrast:${slide.number}`, slide, failures.map((f) => f.run));
-  if (ctx.report('text-contrast', slide.number, {
-    count: failures.length,
-    severity: 'fail',
-    canFix: toChange.length > 0,
-    changes: reachable.length,
-    ...(stuck ? { reviewed: !!ctx.options.reviewed?.includes(`text-contrast:${slide.number}`) } : {}),
-    detail: `${plural(failures.length, 'text run')} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` +
-      (stuck ? ` ${stuck === 1 ? '1 is' : `${stuck} are`} on a colour where no text colour reaches ${failures.find((f) => !f.reachable)!.needed}:1. Make the panel or background lighter or darker.` : ''),
-  })) {
+  const id = `text-contrast:${slide.number}`;
+  const uneven = failures.filter(isUneven);
+  const plain = failures.filter((f) => !isUneven(f));
+  ctx.mark(id, slide, failures.map((f) => f.run));
+  const reviewed = { reviewed: !!ctx.options.reviewed?.includes(id) };
+  const change = (toChange: ContrastFailure[]) => {
     for (const { run, best } of toChange) setRunColour(run, best);
     ctx.pkg.touch(slide.path);
+  };
+  if (plain.length) {
+    const lowest = Math.min(...plain.map((f) => f.ratio));
+    const reachable = plain.filter((f) => f.reachable);
+    const stuck = plain.length - reachable.length;
+    // Even where 7:1 is out of reach, text below the AA minimum is brought up to it.
+    const toChange = plain.filter((f) => f.reachable || f.ratio < Math.min(4.5, f.bestRatio));
+    if (ctx.report('text-contrast', slide.number, {
+      count: plain.length,
+      severity: 'fail',
+      canFix: toChange.length > 0,
+      changes: reachable.length,
+      ...(stuck ? reviewed : {}),
+      detail: `${plural(plain.length, 'text run')} below the required contrast. Lowest ratio ${lowest.toFixed(1)}:1.` +
+        (stuck ? ` ${stuck === 1 ? '1 is' : `${stuck} are`} on a colour where no text colour reaches ${plain.find((f) => !f.reachable)!.needed}:1. Make the panel or background lighter or darker.` : ''),
+    })) change(toChange);
+  }
+  if (uneven.length) {
+    const better = uneven.filter((f) => f.bestRatio > f.ratio);
+    const from = Math.min(...uneven.map((f) => f.ratio)).toFixed(1);
+    const to = Math.max(...uneven.map((f) => f.highest)).toFixed(1);
+    if (ctx.report('text-contrast', slide.number, {
+      count: uneven.length,
+      // Certain only when it is too low everywhere behind the words.
+      severity: uneven.some((f) => f.highest < f.needed) ? 'fail' : 'review',
+      canFix: better.length > 0,
+      changes: better.length,
+      ...reviewed,
+      offer,
+      detail: `${plural(uneven.length, 'text run')} on a picture, pattern or gradient, where contrast is from ${from}:1 to ${to}:1 and no text colour reaches ${Math.max(...uneven.map((f) => f.needed))}:1 all over.` +
+        `${better.length ? ' The text gets the colour that stands out most.' : ''} Check by eye that ${uneven.length === 1 ? 'it is' : 'they are'} easy to read, or put a plain panel behind the words.`,
+    })) change(better);
   }
 }
 

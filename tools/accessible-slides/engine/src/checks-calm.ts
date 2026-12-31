@@ -326,7 +326,8 @@ function stripped(el: Element): Element {
 /** Most entries an overview slide lists, so it stays readable at the minimum text size. */
 export const OVERVIEW_MAX_ENTRIES = 8;
 
-const GENERIC_SECTION = /^(default|untitled)\s+section$/i;
+/** PowerPoint's own names for a new section. shortcut: English only, add the other languages' names when a deck needs them. */
+const GENERIC_SECTION = /^((default|untitled)\s+section|section\s*\d+)$/i;
 
 function titleOf(slide: Slide): string {
   const title = shapes(slide.doc, { intoGroups: false }).find((s) => s.role === 'title');
@@ -377,6 +378,43 @@ export function planOverview(ctx: Context): { entries: string[] } | { reason: st
   if (entries.length < 2) return { reason: 'The presentation has no sections or section header slides to list, so no overview slide is added. In PowerPoint, add sections (Home > Section > Add Section) to group the slides, then run this again.' };
   if (entries.length > OVERVIEW_MAX_ENTRIES) return { reason: `The presentation has ${entries.length} sections, more than fit on one slide (${OVERVIEW_MAX_ENTRIES}). Consider grouping them, or add an overview slide yourself.` };
   return { entries };
+}
+
+/** Names a section that still has PowerPoint's own name after its first slide, and lists names used twice. */
+export function checkSectionNames(ctx: Context): void {
+  const list = path(ctx.presentation?.documentElement, NS.p, 'sldIdLst');
+  if (!ctx.presentation || !list) return;
+  const targets = new Map(ctx.pkg.rels('ppt/presentation.xml').map((r) => [r.id, r.target]));
+  const slideOf = new Map(kids(list, NS.p, 'sldId').map((el) => [el.getAttribute('id'), ctx.pkg.slides.find((s) => s.path === targets.get(el.getAttributeNS(NS.r, 'id') ?? ''))]));
+  const sections = desc(ctx.presentation, NS.p14, 'section').map((el) => {
+    const first = desc(el, NS.p14, 'sldId')[0];
+    return { el, name: (el.getAttribute('name') ?? '').trim(), first: first && slideOf.get(first.getAttribute('id')) };
+  });
+  const used = new Set(sections.filter((s) => !GENERIC_SECTION.test(s.name)).map((s) => s.name.toLowerCase()));
+  const repeated = [...new Set(sections.map((s) => s.name).filter((name, i, all) => !GENERIC_SECTION.test(name) && all.findIndex((n) => n.toLowerCase() === name.toLowerCase()) < i))];
+  const unnamed = sections.filter((s) => GENERIC_SECTION.test(s.name)).map((s) => {
+    const title = s.first ? titleOf(s.first) : '';
+    const better = title && !used.has(title.toLowerCase()) && !/^slide \d+$/i.test(title) ? title : '';
+    if (better) used.add(better.toLowerCase());
+    return { ...s, better };
+  });
+  const count = unnamed.length + repeated.length;
+  if (!count) return;
+  const better = unnamed.filter((s) => s.better);
+  const parts = better.map((s) => `“${s.name}” becomes ${quote(s.better, 60)}, the title of its first slide.`);
+  if (unnamed.length > better.length) parts.push(`${plural(unnamed.length - better.length, 'section')} with no name of ${unnamed.length - better.length === 1 ? 'its' : 'their'} own, and no title to take one from. Rename in PowerPoint.`);
+  if (repeated.length) parts.push(`Used for more than one section: ${repeated.map((n) => quote(n, 60)).join(', ')}. Give each its own name.`);
+  const id = 'section-names:0';
+  if (!ctx.report('section-names', 0, {
+    count,
+    severity: 'suggestion',
+    canFix: better.length > 0,
+    changes: better.length,
+    ...(count > better.length ? { reviewed: !!ctx.options.reviewed?.includes(id) } : {}),
+    detail: parts.join(' '),
+  })) return;
+  for (const s of better) s.el.setAttribute('name', s.better);
+  ctx.pkg.touch('ppt/presentation.xml');
 }
 
 export function checkOverviewSlide(ctx: Context): void {

@@ -121,7 +121,7 @@ export class SlideCopier {
       const layoutPath = related(selected.target, 'slideLayout');
       const masterPath = related(layoutPath, 'slideMaster');
       const slide: Slide = { number, path: selected.target, doc: parseXmlBytes(deck.get(selected.target)!), rels: relationships(selected.target),
-        layoutPath, masterPath, layout: this.template(layoutPath), master: this.template(masterPath), theme: this.template(related(masterPath, 'theme')) };
+        layoutPath, masterPath, layout: this.template(layoutPath), master: this.template(masterPath), theme: this.template(related(masterPath, 'theme')), tableStyles: null };
       const themed = (which: string) => slide.theme && kid(desc(slide.theme, NS.a, which + 'Font')[0], NS.a, 'latin')?.getAttribute('typeface');
       const major = themed('major'), minor = themed('minor');
       for (const { body, shape } of textBodies(slide.doc)) {

@@ -7,7 +7,7 @@ import type { CheckDefinition, CheckId, Level, Settings, Standard } from '@openu
 import type { Area } from '@openuxtools/accessible-slides/engine/areas.ts';
 import { PRESETS, presetFor } from '@openuxtools/accessible-slides/engine/presets.ts';
 import type { Preset } from '@openuxtools/accessible-slides/engine/presets.ts';
-import type { AltTextDecision, CaptionDecision, Item, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
+import type { AltTextDecision, CaptionDecision, Item, Offer, RunOptions, TitleDecision } from '@openuxtools/accessible-slides/engine/context.ts';
 import type { AnalysisResult } from '@openuxtools/accessible-slides/engine/index.ts';
 
 /**
@@ -30,6 +30,9 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   suggestAsComments: 'not offered',
   listed: 'not offered', // the person picks each fix here, so everything found is listed
   newWording: 'needs the Mac', // Apple Intelligence writes it
+  pictureColours: 'used',
+  offers: 'used',
+  headings: 'used', // Apple Intelligence drafts them on the Mac; here the person writes them
   speakingPrompts: 'used',
 };
 
@@ -57,6 +60,12 @@ export interface Deck {
   titles: Record<string, TitleDecision>;
   readingOrder: Record<string, string[]>;
   captions: Record<string, CaptionDecision>;
+  /** Bigger changes the person chose, by item id. */
+  offers: string[];
+  /** Headings the person wrote for gaps in the first rows of tables. */
+  headings: Record<string, string>;
+  /** The colours of the pictures behind text. */
+  colours: NonNullable<RunOptions['pictureColours']>;
   /** Speaking prompts the person rewrote, by slide number, one on each line. */
   speakingPrompts: Record<string, string>;
   /** Changes the person took back, by item id. */
@@ -71,12 +80,12 @@ const switches = (on: On): Deck['enabled'] => Object.fromEntries(checksOf(on).ma
 const drafts = ({ images = [] }: AnalysisResult): Deck['altText'] =>
   Object.fromEntries(images.filter((i) => i.needsAltText && i.suggestion).map((i) => [i.key, { text: i.suggestion!, decorative: false, reviewed: false }]));
 
-export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult, preset = PRESETS[0]!): Deck {
+export function newDeck(id: number, name: string, file: Blob, result: AnalysisResult, preset = PRESETS[0]!, colours: Deck['colours'] = {}): Deck {
   const { settings } = preset;
   return {
     id, name, file, result, preset, settings, size: file.size,
     enabled: switches({ preset, settings }),
-    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, speakingPrompts: {}, excluded: [], reviewed: [],
+    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, speakingPrompts: {}, offers: [], headings: {}, colours, excluded: [], reviewed: [],
   };
 }
 
@@ -153,6 +162,9 @@ export function runOptions(deck: Deck, now = new Date()): RunOptions {
     titles: deck.titles,
     readingOrder: deck.readingOrder,
     captions: deck.captions,
+    offers: deck.offers,
+    headings: deck.headings,
+    pictureColours: deck.colours,
     speakingPrompts: deck.speakingPrompts,
     excluded: deck.excluded,
     reviewed: deck.reviewed,
@@ -273,6 +285,12 @@ export function joined(areas: Area[]): Area[] {
   }
   return out;
 }
+
+/** The bigger change offered with an item, and how to take it back. */
+export const OFFERS: Record<Offer, { take: string; undo: string }> = {
+  panel: { take: 'Put a Panel Behind the Words', undo: 'Remove the Panel' },
+  repeat: { take: 'Repeat in Each Row', undo: 'Merge the Cells Again' },
+};
 
 // --- Words ----------------------------------------------------------------------
 

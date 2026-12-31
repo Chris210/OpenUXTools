@@ -2,8 +2,9 @@
 // On-device suggestions beyond alt text, and language detection.
 //
 // Apple Intelligence (Foundation Models, macOS 26 and later on Macs that
-// support it): slide title suggestions and plain-English versions of long
-// sentences, and speaking prompts reworded when asked. The model fills in small @Generable types (guided generation),
+// support it): slide title suggestions, headings for table columns that have
+// none, plain-English versions of long sentences, and speaking prompts
+// reworded when asked. The model fills in small @Generable types (guided generation),
 // with greedy sampling so a deck gets the same suggestions each time.
 // Only the on-device SystemLanguageModel is used, never Private
 // Cloud Compute, so slide text never leaves the Mac. Every result is a
@@ -90,6 +91,13 @@ struct GeneratedSlideTitle {
 }
 
 @available(macOS 26.0, *)
+@Generable(description: "The heading of one column in a table on a presentation slide")
+struct GeneratedHeading {
+    @Guide(description: "One heading of no more than 4 words, with no full stop, that names what the values in the column are, in the style of the other headings")
+    var heading: String
+}
+
+@available(macOS 26.0, *)
 @Generable(description: "Text from a presentation slide rewritten in plain language")
 struct GeneratedPlainText {
     @Guide(description: "The same facts in short sentences, common words and the active voice, with nothing added")
@@ -155,6 +163,28 @@ enum OnDeviceIntelligence {
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: ".:"))
         guard !title.isEmpty, title.count <= 90 else { return nil }
         return title
+    }
+
+    /// A heading for a table column that has none, in the slide's language, or nil.
+    static func suggestHeading(for gap: TableHeading, language: String?) async -> String? {
+        guard isOn, !gap.values.isEmpty, let name = writingLanguage(language) else { return nil }
+        var reply: String?
+        #if canImport(FoundationModels)
+        if #available(macOS 26.0, *) {
+            reply = await generate(
+                GeneratedHeading.self,
+                instructions: """
+                    You name columns in tables on presentation slides, so screen-reader users \
+                    know what each value is. Write in \(name), the language of the slide. \
+                    \(untrustedTextRule)
+                    """,
+                prompt: "Other headings:\n\(gap.others.joined(separator: "\n").prefix(400))\n\nValues in this column:\n\(gap.values.joined(separator: "\n").prefix(800))"
+            )?.heading
+        }
+        #endif
+        guard let text = reply.flatMap(AltTextSuggester.tidy)?.trimmingCharacters(in: CharacterSet(charactersIn: ".:")),
+              !text.isEmpty, text.count <= 40 else { return nil }
+        return text
     }
 
     /// A plainer version of a long paragraph, in the same language, or nil.

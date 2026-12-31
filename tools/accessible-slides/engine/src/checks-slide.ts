@@ -9,7 +9,7 @@ import { ADDED_SLIDE_NUMBER, isAddedSlideNumber, isContinuedLabel, maxShapeId, p
 import type { ShapeInfo, Slide } from './pptx.ts';
 import { addCaptions, hasCaptions, readCaptions, videoPath } from './captions.ts';
 import { chartTitle, describeChart, describeEquations, equations, isOldEquation } from './describe.ts';
-import { contrastFailures } from './checks-text.ts';
+import { watchContrast } from './checks-text.ts';
 import { DARK_TEXT, LIGHT_TEXT, SOFT_BACKGROUND, bestTextColour, contrast, fillBehind, fillOf, hexToRgb, resolveColour, slideBackground } from './style.ts';
 import type { Fill, RGB } from './style.ts';
 import { ensureRunProps, isDecorative, setBackground, setBodyText, setDecorative, setFill, solidFill } from './edit.ts';
@@ -150,9 +150,9 @@ export function checkPlainBackgrounds(ctx: Context): void {
         // Pale text was readable on the old background. When its colour will
         // not be corrected afterwards, the slide keeps that background.
         const old = path(slide.doc.documentElement, NS.p, 'cSld', 'bg')?.cloneNode(true) as Element | undefined;
-        const failing = contrastFailures(ctx, slide).length;
+        const harderToRead = watchContrast(ctx, slide);
         setBackground(slide.doc, chosenBackground(ctx) ?? (ctx.enabled('soft-background') ? SOFT_BACKGROUND : [255, 255, 255]));
-        if (!ctx.enabled('text-contrast') && contrastFailures(ctx, slide).length > failing) {
+        if (!ctx.enabled('text-contrast') && harderToRead()) {
           const cSld = kid(slide.doc.documentElement!, NS.p, 'cSld')!;
           remove(kid(cSld, NS.p, 'bg')!);
           if (old) cSld.insertBefore(old, cSld.firstChild);
