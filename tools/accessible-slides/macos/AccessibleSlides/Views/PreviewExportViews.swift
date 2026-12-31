@@ -775,12 +775,6 @@ struct SavedSheet: View {
         }
         .frame(width: 600 * min(scale, 1.3))
         .onExitCommand(perform: finish)
-        .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
-            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([saved.file]) }
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(openFailureMessage)
-        }
     }
 
     private var result: some View {
@@ -827,8 +821,7 @@ struct SavedSheet: View {
                 Button { NSWorkspace.shared.open(report) } label: { Text("Open Report").controlText() }
             }
             if !isSeveral {
-                Button(action: openCopy) { Text("Open").controlText() }
-                    .accessibilityLabel(Text("Open the accessible copy"))
+                OpenCopyButton(file: saved.file, label: Text("Open the accessible copy"))
             }
             Button(action: finish) { Text("Done").controlText() }
                 .accessibilityIdentifier("saved-done")
@@ -894,13 +887,29 @@ struct SavedSheet: View {
         dismiss()
         model.finishSaved(saved)
     }
+}
 
+/// Opens a saved copy in the app macOS uses for its format (PowerPoint, Keynote, Preview…).
+struct OpenCopyButton: View {
+    let file: URL
+    /// Which copy, where there are several.
+    let label: Text
     @State private var openFailed = false
     @State private var openFailureMessage = ""
 
-    /// Opens the saved copy in the app macOS uses for its format (PowerPoint, Keynote, Preview…).
+    var body: some View {
+        Button(action: openCopy) { Text("Open").controlText() }
+            .accessibilityLabel(label)
+            .accessibilityIdentifier("open-copy")
+            .alert(Text("The accessible copy can’t be opened"), isPresented: $openFailed) {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file]) }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(openFailureMessage)
+            }
+    }
+
     private func openCopy() {
-        let file = saved.file
         let name = file.lastPathComponent
         guard NSWorkspace.shared.urlForApplication(toOpen: file) != nil else {
             openFailureMessage = String(localized: "No app on this Mac opens \(name). Install an app that opens this format, or use Show in Finder to find the file.")

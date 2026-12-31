@@ -83,7 +83,8 @@ struct ConvertedFromPDFNote: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.convertedFromPDF {
+        // In the list of copies, and then in the presentation itself.
+        if model.convertedFromPDF || model.batch?.items.contains(where: { DeckOpening.route(for: $0.file.url) == .pdf }) == true {
             Callout(symbol: "exclamationmark.triangle",
                     title: String(localized: "Converted from a PDF"),
                     text: String(localized: "This presentation was made from a PDF, so its slide titles, reading order and structure were guessed. Text may be in separate boxes and the layout may have changed. Check every slide carefully before you share the copy. The report says so too."))

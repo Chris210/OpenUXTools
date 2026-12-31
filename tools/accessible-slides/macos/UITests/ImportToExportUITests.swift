@@ -36,7 +36,7 @@ final class ImportToExportUITests: XCTestCase {
         return (deck, URL(fileURLWithPath: "/private/tmp/EverySlideUITests-\(UUID().uuidString)", isDirectory: true))
     }
 
-    private func launch(mode: String, deck: URL, saveIn saved: URL, reports: String = "()") -> XCUIApplication {
+    private func launch(mode: String, deck: URL, saveIn saved: URL, reports: String = "()", profiles: String = "[]") -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += [
             // UserDefaults read these before anything saved on the Mac.
@@ -44,8 +44,8 @@ final class ImportToExportUITests: XCTestCase {
             "-useAppleIntelligence", "NO",
             "-reportFormats", reports,
             "-setupDone", "YES",
-            // One profile, whatever is chosen on this Mac ("[]" as data).
-            "-chosenProfiles", "<5b5d>",
+            // Whatever is chosen on this Mac. None means one profile.
+            "-chosenProfiles", "<\(Data(profiles.utf8).map { String(format: "%02x", $0) }.joined())>",
             "-ApplePersistenceIgnoreState", "YES",
         ]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
@@ -203,6 +203,26 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(app.buttons["choose-one"].firstMatch.waitForExistence(timeout: 10), "Done did not go back to the start page.")
     }
 
+    /// Automatic: each profile in Settings gets a copy of its own, to open or preview, and none is for them all.
+    func testAutomaticForSeveralProfiles() throws {
+        let (deck, saved) = try makeWorkFolder()
+        let originalBytes = try Data(contentsOf: deck)
+        let ids = ["low-vision", "dyslexia-university", "autism-university"]
+        let app = launch(mode: "automatic", deck: deck, saveIn: saved, profiles: "[\(ids.map { #"{"preset":{"_0":"\#($0)"}}"# }.joined(separator: ","))]")
+        defer { app.terminate() }
+
+        let done = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label == 'Done'")).firstMatch
+        XCTAssert(done.waitForExistence(timeout: Self.workTimeout), "The copies were not finished.")
+        let folders = try FileManager.default.contentsOfDirectory(at: saved.appendingPathComponent("EverySlide copies"), includingPropertiesForKeys: nil)
+        XCTAssert(folders.count == ids.count, "There is not one folder for each profile: \(folders.map(\.lastPathComponent))")
+        let copies = try folders.flatMap { try FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil) }
+        XCTAssert(copies.count == ids.count, "There is not one copy for each profile: \(copies.map(\.lastPathComponent))")
+        XCTAssert(Set(try copies.map { try Data(contentsOf: $0) }).count == ids.count, "Two copies are the same.")
+        XCTAssert(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
+        XCTAssert(app.buttons.matching(identifier: "open-copy").count == ids.count, "Not every copy has an Open button.")
+        XCTAssert(app.buttons.matching(identifier: "preview-copy").count == ids.count, "Not every copy has a Preview button.")
+    }
+
     /// Automatic: a saved copy opens in Preview and leads back to the list. Review Items
     /// opens Review Each Change, its list works, and the checklist on Export leads back to it.
     func testReviewFromAutomatic() throws {
@@ -214,11 +234,11 @@ final class ImportToExportUITests: XCTestCase {
         let preview = app.buttons["preview-copy"].firstMatch
         XCTAssert(preview.waitForExistence(timeout: Self.workTimeout), "The saved copy has no Preview button.")
         preview.click()
-        let back = app.buttons["step-back"].firstMatch
-        XCTAssert(app.buttons["review-items"].firstMatch.waitForExistence(timeout: Self.workTimeout), "The copy did not open.")
+        // The copy is made already, so nothing is checked or made again.
+        XCTAssert(app.buttons["review-items"].firstMatch.waitForExistence(timeout: 5), "The finished copy did not open straight away.")
         // The sidebar opened with the file, and has Start Again.
         XCTAssert(app.descendants(matching: .any)["sidebar-start-again"].firstMatch.exists, "The sidebar does not name the presentation.")
-        back.click()
+        pressNext(in: app, expecting: ["Back to Copies"], "An unchanged copy was offered for export again.")
         XCTAssert(preview.waitForExistence(timeout: 10), "Back did not return to the list of copies.")
         preview.click()
 

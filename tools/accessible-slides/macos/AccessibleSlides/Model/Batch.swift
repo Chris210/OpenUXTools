@@ -7,6 +7,23 @@
 import Foundation
 import Observation
 
+/// What a copy was made from and what came out, so that Preview shows it
+/// without making it again.
+struct FinishedCopy {
+    let data: Data
+    let analysis: AnalysisResult
+    /// What was found in the presentation itself: languages, words in pictures and their colours.
+    let options: RunOptions
+    /// Where the answers are kept (`SavedAnswers`).
+    let answersKey: String?
+    var answers: DeckAnswers
+    var result: ApplyResult
+    /// The answers have changed since the copy was saved.
+    var isChanged = false
+    /// `result` was made before the last change.
+    var isOutOfDate = false
+}
+
 @MainActor
 @Observable
 final class Batch {
@@ -23,6 +40,9 @@ final class Batch {
         /// The profile's name in file and folder names. Nil when all copies are for one profile.
         let label: String?
         var state = CopyState.waiting
+        /// Where it was saved.
+        var file: URL?
+        var finished: FinishedCopy?
         var id: [ProfileChoice] { profile.id }
     }
 
@@ -36,8 +56,8 @@ final class Batch {
         }
     }
 
-    /// Makes one copy of a presentation that has been read, in `folder`. Returns how many items are left to check.
-    typealias MakeCopy = @MainActor (_ copy: Copy, _ folder: URL) async throws -> Int
+    /// Makes one copy of a presentation that has been read, in `folder`. Returns it and how many items are left to check.
+    typealias MakeCopy = @MainActor (_ copy: Copy, _ folder: URL) async throws -> (file: URL, toCheck: Int, finished: FinishedCopy?)
 
     private(set) var stage = Stage.setUp
 
@@ -100,10 +120,16 @@ final class Batch {
         return task
     }
 
+    /// A file that `look` would leave out: a PDF, chosen after the warning.
+    func use(_ file: URL) {
+        chosen = [file]
+        found = .init(files: [.init(url: file)])
+    }
+
     /// The kinds of file found, in the order a person knows them, and how many of each.
     var types: [(type: String, count: Int, canOpen: Bool)] {
         let counts = Dictionary(grouping: found.files, by: \.type)
-        return ["pptx", "ppsx", "potx", "ppt", "key", "odp", "dps", "dpt"].compactMap { type in
+        return ["pptx", "ppsx", "potx", "ppt", "key", "odp", "dps", "dpt", "pdf"].compactMap { type in
             guard let files = counts[type] else { return nil }
             return (type, files.count, canOpen(DeckOpening.route(for: files[0].url)))
         }
@@ -159,6 +185,12 @@ final class Batch {
         let end = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
         // It can be on another disk, which takes time.
         try await Task.detached(priority: .userInitiated) { try FileManager.default.moveItem(at: made, to: end) }.value
+        for item in items.indices {
+            for copy in items[item].copies.indices {
+                guard let file = items[item].copies[copy].file else { continue }
+                items[item].copies[copy].file = end.appendingPathComponent(String(file.path.dropFirst(made.path.count + 1)))
+            }
+        }
         folder = end
         asksAtEnd = false
         whenSaved?()
@@ -180,6 +212,16 @@ final class Batch {
         guard stage == .running else { return }
         isStopping = true
         work?.cancel()
+    }
+
+    /// One copy of the presentation at `file`.
+    subscript(file: URL, profile: [ProfileChoice]) -> Copy? {
+        get { items.first { $0.id == file }?.copies.first { $0.id == profile } }
+        set {
+            guard let newValue, let item = items.firstIndex(where: { $0.id == file }),
+                  let copy = items[item].copies.firstIndex(where: { $0.id == profile }) else { return }
+            items[item].copies[copy] = newValue
+        }
     }
 
     var allCopies: [Copy] { items.flatMap(\.copies) }
@@ -234,7 +276,10 @@ final class Batch {
                 let place = [items[item].copies[copy].label ?? "", file.folder].filter { !$0.isEmpty }
                     .reduce(folder) { $0.appendingPathComponent($1, isDirectory: true) }
                 try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
-                items[item].copies[copy].state = .saved(toCheck: try await make(items[item].copies[copy], place))
+                let made = try await make(items[item].copies[copy], place)
+                items[item].copies[copy].file = made.file
+                items[item].copies[copy].finished = made.finished
+                items[item].copies[copy].state = .saved(toCheck: made.toCheck)
                 progress.finishCopy()
             } catch {
                 fail([copy], error)

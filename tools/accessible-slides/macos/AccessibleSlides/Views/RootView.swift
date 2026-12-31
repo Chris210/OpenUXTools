@@ -76,7 +76,7 @@ struct RootView: View {
                         // Every new step or screen starts at the top, wherever the
                         // last one was scrolled to.
                         .onChange(of: model.step) { proxy.scrollTo(Self.top, anchor: .top) }
-                        .onChange(of: model.automaticStage) { proxy.scrollTo(Self.top, anchor: .top) }
+                        .onChange(of: model.fileURL) { proxy.scrollTo(Self.top, anchor: .top) }
                         .onChange(of: model.batch?.stage) { proxy.scrollTo(Self.top, anchor: .top) }
                         .onChange(of: model.mode) { proxy.scrollTo(Self.top, anchor: .top) }
                     }
@@ -101,7 +101,7 @@ struct RootView: View {
             .overlay(alignment: .top) {
                 // One bar for all work in both modes (Chris, 27 December
                 // 2026). It fills where the app knows how far it has got.
-                if model.isBusy || (model.mode == .pro && model.writing != nil) {
+                if model.isBusy || model.batch?.stage == .running || (model.mode == .pro && model.writing != nil) {
                     ProgressView(value: barProgress)
                         .progressViewStyle(.linear)
                         .animation(OUXMotion.glide, value: barProgress)
@@ -159,7 +159,7 @@ struct RootView: View {
 
     /// How far the work has got, from 0 to 1. Nil when that is not known.
     private var barProgress: Double? {
-        if case .working = model.automaticStage { return model.automaticProgress.fraction }
+        if let batch = model.batch, batch.stage == .running { return batch.progress.fraction }
         guard model.mode == .pro else { return nil }
         if model.isBusy { return model.conversionProgress }
         return model.writing.map { Double($0.done) / Double(max($0.total, 1)) }
