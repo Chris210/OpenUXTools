@@ -224,10 +224,12 @@ struct BatchCopiesView: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(title: title, intro: intro)
             if isRunning {
-                // One copy has no steps to count, so its bar only shows that work goes on.
-                ProgressView(value: isOneCopy ? nil : Double(batch.savedCount + batch.failedCount), total: Double(max(batch.allCopies.count, 1)))
+                ProgressView(value: batch.progress.fraction)
                     .progressViewStyle(.linear)
-                    .accessibilityLabel(title)
+                    .animation(OUXMotion.glide, value: batch.progress.fraction)
+                    // The words below say how far already.
+                    .accessibilityHidden(true)
+                TimeLeft(progress: batch.progress)
             } else if batch.failedCount > 0 {
                 Button(action: batch.tryAgain) { Text("Try Again").controlText() }.controlSize(.large).disabled(model.isExporting)
             }

@@ -128,9 +128,9 @@ private struct AutomaticWorkingView: View {
                 title: String(localized: "Making your presentation accessible"),
                 intro: automaticIntro
             )
-            // Progress is shown once, as the list of stages: each says in
-            // words whether it is done, in progress or waiting (the bar that
-            // repeated it has gone).
+            // The bar is along the top of the window.
+            TimeLeft(progress: model.automaticProgress)
+            // Each stage says in words whether it is done, in progress or waiting.
             Card {
                 ForEach(stages.indices, id: \.self) { index in
                     let number = index + 1

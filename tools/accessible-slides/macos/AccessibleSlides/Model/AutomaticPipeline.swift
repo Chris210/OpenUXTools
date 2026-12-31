@@ -50,7 +50,7 @@ enum AutomaticPipeline {
     /// Reads the presentation and writes the suggestions, once for all its copies.
     /// Checking finds the same things whatever is switched on, so any copy's `changes` will do.
     @MainActor
-    static func prepare(_ url: URL, with changes: Changes) async throws -> Prepared {
+    static func prepare(_ url: URL, with changes: Changes, copies: Int = 1, progress: AutomaticProgress = AutomaticProgress()) async throws -> Prepared {
         let name = url.lastPathComponent
 
         // 1. Get a .pptx to work on, converting other formats on this Mac.
@@ -97,22 +97,27 @@ enum AutomaticPipeline {
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
         let slides = SlideContext.all(analysis.slides ?? [], hints: options.languageHints ?? [:])
-        for title in analysis.titles {
-            var text = title.suggestion
-            if let paragraphs = slideText[title.slide], let better = await OnDeviceIntelligence.suggestTitle(paragraphs: paragraphs, language: slides[title.slide]?.language) {
-                text = better
-            }
-            options.titles[String(title.slide)] = TitleDecision(text: text, reviewed: false)
-        }
         let images = analysis.images.filter(\.needsAltText)
+        let (perTitle, perImage) = (OnDeviceIntelligence.titleSeconds, AltTextSuggester.seconds)
+        progress.plan(writing: Double(analysis.titles.count) * perTitle + Double(images.count) * perImage, slides: analysis.slideCount, copies: copies)
+        await fewAtATime(analysis.titles) { title in
+            await OnDeviceIntelligence.suggestTitle(paragraphs: slideText[title.slide] ?? [], language: slides[title.slide]?.language)
+        } done: { title, better in
+            options.titles[String(title.slide)] = TitleDecision(text: better ?? title.suggestion, reviewed: false)
+            progress.add(perTitle)
+            return true
+        }
         let pictures = await Engine.shared.pictures(data, paths: images.compactMap(\.mediaPath))
-        for image in images {
-            let text = await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
+        await fewAtATime(images) { image in
+            await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
+        } done: { image, text in
+            progress.add(perImage)
             // With no one to check them here, label-only guesses ("may show
             // indoor, furniture") are left out; the image is listed for review.
             if let text, !AltTextSuggester.isLabelGuess(text) {
                 options.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false)
             }
+            return true
         }
 
         return Prepared(original: url, data: data, options: options)
