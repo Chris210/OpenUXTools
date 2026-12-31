@@ -207,7 +207,7 @@ final class ImportToExportUITests: XCTestCase {
     func testAutomaticForSeveralProfiles() throws {
         let (deck, saved) = try makeWorkFolder()
         let originalBytes = try Data(contentsOf: deck)
-        let ids = ["low-vision", "dyslexia-university", "autism"]
+        let ids = ["low-vision", "dyslexia-university", "autism-university"]
         let app = launch(mode: "automatic", deck: deck, saveIn: saved, profiles: "[\(ids.map { #"{"preset":{"_0":"\#($0)"}}"# }.joined(separator: ","))]")
         defer { app.terminate() }
 
