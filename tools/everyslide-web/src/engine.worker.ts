@@ -28,7 +28,7 @@ const tasks = {
   preview: ({ light }: DeckFile, options: RunOptions) => {
     const { reading, counts, slideMap, slideParts, items, areas, ...copy } = trialCopy(light, options);
     const found = [...Array(slideParts.length + 1).keys()].map((slide) => items.filter((item) => item.slide === slide && item.status !== 'off')
-      .map(({ id, checkId, status, changed, left, detail, offer }) => ({ id, checkId, status, changed, left, detail, offer, areas: areas[id] })));
+      .map(({ id, checkId, status, changed, left, detail, offer, suggestion }) => ({ id, checkId, status, changed, left, detail, offer, suggestion, areas: areas[id] })));
     return { reading, needsReview: counts.needsReview, growth: growthNote({ slideParts, ...copy }), slideMap, slideParts, found };
   },
   fix: async (deck: DeckFile, options: RunOptions, names: ApplyNames) => {

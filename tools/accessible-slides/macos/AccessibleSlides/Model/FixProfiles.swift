@@ -17,7 +17,7 @@ enum BuiltInProfile: String, CaseIterable, Identifiable {
         case .both: check.standard == .wcag || check.defaultOn
         // Removing hidden text is also in the engine's "accessibility" preset (presets.ts): left alone, contrast fixes could reveal it.
         // PowerPoint's own checker calls a default section name an error.
-        case .accessibleOnly: check.standard == .wcag || ["hidden-text", "section-names"].contains(check.id)
+        case .accessibleOnly: check.standard == .wcag || ["hidden-text", "section-names", "speaking-prompts"].contains(check.id)
         case .neurodivergentOnly: (check.standard == .neurodivergent || !check.helps.isEmpty) && check.defaultOn
         }
     }

@@ -319,6 +319,7 @@ private struct ReviewEditor: View {
                     let videos = model.videosToCaption(on: item.slide)
                     ForEach(videos) { CaptionsField(video: $0, number: videos.firstIndex(of: $0)! + 1, focus: focus) }
                 }
+                if item.checkId == "speaking-prompts", state != .undone { SpeakingPromptsField(item: item, focus: focus) }
             case .wording(let wording):
                 Text("Made on this Mac by Apple Intelligence. Replace Text puts one into your accessible copy. Your original file does not change.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted)
@@ -603,6 +604,42 @@ private struct TitleField: View {
             .onChange(of: focus.wrappedValue) { if focus.wrappedValue != .field { model.finishTyping() } }
         Text("Added titles sit just above the slide, so screen readers find them but the layout does not change.")
             .ouxFont(.small).foregroundStyle(OUX.textMuted)
+    }
+}
+
+/// The prompts for one slide, one on each line.
+private struct SpeakingPromptsField: View {
+    @Environment(AppModel.self) private var model
+    let item: Item
+    var focus: FocusState<ReviewFocus?>.Binding
+
+    private var isWorking: Bool { model.promptTask != nil }
+
+    var body: some View {
+        TextField("Speaking prompts for slide \(item.slide)", text: Binding(get: { model.prompts(for: item) }, set: { model.typePrompts($0, for: item) }),
+                  prompt: Text(verbatim: item.suggestion ?? ""), axis: .vertical)
+            .lineLimit(3...10)
+            .textFieldStyle(.roundedBorder)
+            .returnAddsLine()
+            .focused(focus, equals: .field)
+            .onChange(of: focus.wrappedValue) { if focus.wrappedValue != .field { model.finishTyping() } }
+            // Alt text checked since the copy was made changes the prompts.
+            .onAppear { model.buildPreviewSoon() }
+            .accessibilityIdentifier("speaking-prompts")
+        Text("Write each prompt on its own line. They go at the top of this slide’s speaker notes, above your own.")
+            .ouxFont(.small).foregroundStyle(OUX.textMuted)
+        // Only a description can be reworded. A plain reminder has no colon.
+        if OnDeviceIntelligence.isOn, model.prompts(for: item).contains(": ") {
+            Button { model.rewordPrompts(for: item) } label: {
+                WorkingLabel(title: String(localized: "Make Easier to Say"), workingTitle: String(localized: "Rewording…"), isWorking: isWorking)
+            }
+            .controlSize(.large)
+            .disabled(isWorking)
+            .accessibilityIdentifier("reword-prompts")
+            Text(model.promptProblem == item.id ? AppModel.promptFailure
+                 : String(localized: "Apple Intelligence rewords your descriptions on this Mac. Check that each one still says what the slide shows."))
+                .ouxFont(.small).foregroundStyle(model.promptProblem == item.id ? OUX.danger : OUX.textMuted)
+        }
     }
 }
 

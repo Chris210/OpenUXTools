@@ -1930,6 +1930,648 @@
         }
       }
     },
+    "Apple Intelligence could not reword these prompts." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر على Apple Intelligence إعادة صياغة هذه التلميحات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence no ha pogut reformular aquestes indicacions."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tyto nápovědy nedokázala přeformulovat."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ni allai Apple Intelligence aralleirio’r cymhellion hyn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence kunne ikke omformulere disse stikord."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence konnte diese Hinweise nicht umformulieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Apple Intelligence δεν μπόρεσε να αναδιατυπώσει αυτές τις υποδείξεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence no ha podido reformular estas indicaciones."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ei voinut muotoilla näitä vihjeitä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence n’a pas pu reformuler ces rappels."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence לא הצליח לנסח מחדש את ההנחיות האלה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence इन संकेतों को दूसरे शब्दों में नहीं लिख सका।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nije mogao preformulirati ove podsjetnike."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence nem tudta átfogalmazni ezeket az emlékeztetőket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tidak dapat menyusun ulang kata-kata petunjuk ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence non è riuscita a riformulare questi promemoria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligenceでこれらのメモを言い換えられませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence가 이 안내의 문구를 바꿀 수 없었습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tidak dapat mengubah ayat petunjuk ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence kunne ikke omformulere disse stikkordene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence kon deze aanwijzingen niet anders formuleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nie udało się zmienić sformułowań tych podpowiedzi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Apple Intelligence não conseguiu reformular estes lembretes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Apple Intelligence não conseguiu reformular estes lembretes."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence nu a putut reformula aceste indicații."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence не удалось переформулировать эти подсказки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence tieto pomôcky nedokázala preformulovať."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence teh iztočnic ni mogel preoblikovati."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence kunde inte formulera om de här påminnelserna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ไม่สามารถเรียบเรียงคำแนะนำเหล่านี้ใหม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence bu ipuçlarını yeniden ifade edemedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence не вдалося переформулювати ці підказки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence không thể diễn đạt lại các lời nhắc này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple 智能无法改写这些提示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence 無法改寫這些提示。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence rewords your descriptions on this Mac. Check that each one still says what the slide shows." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعيد Apple Intelligence صياغة أوصافك على جهاز Mac هذا. تأكد من أن كل وصف ما زال يذكر ما تعرضه الشريحة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence reformula les vostres descripcions en aquest Mac. Comproveu que cadascuna encara digui el que mostra la diapositiva."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence přeformuluje vaše popisy na tomto Macu. Zkontrolujte, zda každý z nich stále říká, co snímek ukazuje."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae Apple Intelligence yn aralleirio eich disgrifiadau ar y Mac hwn. Gwiriwch fod pob un yn dal i ddweud beth mae’r sleid yn ei ddangos."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence omformulerer dine beskrivelser på denne Mac. Kontrollér, at hver af dem stadig siger, hvad diasset viser."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence formuliert Ihre Beschreibungen auf diesem Mac um. Prüfen Sie, ob jede noch sagt, was die Folie zeigt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το Apple Intelligence αναδιατυπώνει τις περιγραφές σας σε αυτό το Mac. Ελέγξτε ότι κάθε μία εξακολουθεί να λέει τι δείχνει η διαφάνεια."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence reformula sus descripciones en este Mac. Compruebe que cada una siga diciendo lo que muestra la diapositiva."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence muotoilee kuvauksesi uudelleen tällä Macilla. Tarkista, että jokainen kertoo edelleen, mitä dia esittää."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence reformule vos descriptions sur ce Mac. Vérifiez que chacune dit toujours ce que montre la diapositive."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence מנסח מחדש את התיאורים שלכם ב-Mac הזה. ודאו שכל תיאור עדיין אומר מה מוצג בשקופית."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence इस Mac पर आपके विवरणों को दूसरे शब्दों में लिखता है। जाँचें कि हर विवरण अब भी वही बताता है जो स्लाइड दिखाती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence preformulira vaše opise na ovom Macu. Provjerite govori li svaki i dalje ono što slajd prikazuje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence ezen a Macen fogalmazza át a leírásait. Ellenőrizze, hogy mindegyik továbbra is azt mondja-e el, amit a dia mutat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence menyusun ulang kata-kata deskripsi Anda di Mac ini. Periksa apakah setiap deskripsi masih menyebutkan apa yang ditampilkan slide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence riformula le tue descrizioni su questo Mac. Controlla che ognuna dica ancora che cosa mostra la slide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple IntelligenceがこのMac上で説明文を言い換えます。どの説明文も、スライドの内容を正しく伝えているか確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence가 이 Mac에서 설명의 문구를 바꿉니다. 각 설명이 여전히 슬라이드의 내용을 말하는지 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence mengubah ayat penerangan anda pada Mac ini. Semak sama ada setiap satu masih menyatakan apa yang ditunjukkan oleh slaid."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence omformulerer beskrivelsene dine på denne Mac-en. Kontroller at hver av dem fortsatt sier hva lysbildet viser."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence formuleert je beschrijvingen anders op deze Mac. Controleer of elke beschrijving nog steeds zegt wat de dia laat zien."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence zmienia sformułowania Twoich opisów na tym Macu. Sprawdź, czy każdy z nich nadal mówi, co pokazuje slajd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Apple Intelligence reformula suas descrições neste Mac. Verifique se cada uma ainda diz o que o slide mostra."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Apple Intelligence reformula as suas descrições neste Mac. Verifique se cada uma continua a dizer o que o diapositivo mostra."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence reformulează descrierile dumneavoastră pe acest Mac. Verificați dacă fiecare spune în continuare ce arată diapozitivul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence переформулирует ваши описания на этом Mac. Проверьте, что каждое по-прежнему говорит, что показано на слайде."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence preformuluje vaše opisy na tomto Macu. Skontrolujte, či každý z nich stále hovorí, čo snímka ukazuje."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence preoblikuje vaše opise v tem Macu. Preverite, ali vsak še vedno pove, kaj prikazuje diapozitiv."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence formulerar om dina beskrivningar på den här Mac-datorn. Kontrollera att var och en fortfarande säger vad bilden visar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence เรียบเรียงคำอธิบายของคุณใหม่บน Mac เครื่องนี้ ตรวจสอบว่าแต่ละข้อยังคงบอกสิ่งที่สไลด์แสดง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence, açıklamalarınızı bu Mac’te yeniden ifade eder. Her birinin hâlâ slaytın gösterdiğini söylediğini kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence переформульовує ваші описи на цьому Mac. Перевірте, чи кожен і далі каже, що показано на слайді."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence diễn đạt lại các mô tả của bạn trên máy Mac này. Hãy kiểm tra xem mỗi mô tả có còn nói đúng nội dung trang chiếu thể hiện hay không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple 智能会在这台 Mac 上改写你的描述。请检查每条描述是否仍然说明了幻灯片展示的内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence 會在這台 Mac 上改寫你的描述。請檢查每則描述是否仍然說明了投影片呈現的內容。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence’s on-device model also rewords speaking prompts, but only when you choose Make Easier to Say." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعيد نموذج Apple Intelligence الموجود على الجهاز أيضًا صياغة تلميحات التحدث، ولكن فقط عندما تختار «تسهيل النطق»."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El model d’Apple Intelligence al dispositiu també reformula les indicacions per parlar, però només quan trieu «Fer més fàcil de dir»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence v zařízení také přeformuluje nápovědy k mluvení, ale jen když zvolíte „Usnadnit vyslovení“."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae model Apple Intelligence ar y ddyfais hefyd yn aralleirio cymhellion siarad, ond dim ond pan fyddwch yn dewis “Gwneud yn Haws i’w Ddweud”."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligences model på enheden omformulerer også talestikord, men kun når du vælger »Gør nemmere at sige«."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Modell von Apple Intelligence auf dem Gerät formuliert auch Sprechhinweise um, aber nur, wenn Sie „Leichter sprechbar machen“ wählen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Το μοντέλο του Apple Intelligence στη συσκευή αναδιατυπώνει επίσης υποδείξεις ομιλίας, αλλά μόνο όταν επιλέγετε «Διευκόλυνση εκφώνησης»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El modelo de Apple Intelligence en el dispositivo también reformula las indicaciones para hablar, pero solo cuando elige «Hacer más fácil de decir»."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligencen laitteessa toimiva malli muotoilee uudelleen myös puhevihjeitä, mutta vain kun valitset ”Tee helpommaksi sanoa”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le modèle d’Apple Intelligence sur l’appareil reformule aussi les rappels de description orale, mais uniquement quand vous choisissez « Rendre plus facile à dire »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "המודל של Apple Intelligence שפועל במכשיר מנסח מחדש גם הנחיות לדיבור, אבל רק כשבוחרים ב״ניסוח קל יותר לאמירה״."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence का ऑन-डिवाइस मॉडल बोलने के संकेतों को भी दूसरे शब्दों में लिखता है, लेकिन केवल तब जब आप “बोलने में आसान बनाएँ” चुनते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligencea na uređaju preformulira i podsjetnike za govor, ali samo kada odaberete „Učini lakšim za izgovor”."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az Apple Intelligence eszközön futó modellje a beszédhez készült emlékeztetőket is átfogalmazza, de csak akkor, ha a „Könnyebben kimondhatóvá tétel” lehetőséget választja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence di perangkat juga menyusun ulang kata-kata petunjuk bicara, tetapi hanya saat Anda memilih “Buat Lebih Mudah Diucapkan”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il modello di Apple Intelligence sul dispositivo riformula anche i promemoria per parlare, ma solo quando scegli “Rendi più facile da dire”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligenceのデバイス上のモデルは読み上げメモも言い換えますが、「言いやすくする」を選んだときだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence의 온디바이스 모델은 말하기 안내의 문구도 바꾸지만, ‘말하기 쉽게 만들기’를 선택할 때만 그렇게 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence pada peranti juga mengubah ayat petunjuk bercakap, tetapi hanya apabila anda memilih “Jadikan Lebih Mudah Disebut”."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligences modell på enheten omformulerer også talestikkord, men bare når du velger «Gjør lettere å si»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het model van Apple Intelligence op het apparaat formuleert ook spreekaanwijzingen anders, maar alleen als je “Makkelijker te zeggen maken” kiest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence na urządzeniu zmienia też sformułowania podpowiedzi do mówienia, ale tylko gdy wybierzesz „Ułatw wypowiedzenie”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modelo da Apple Intelligence no dispositivo também reformula os lembretes de fala, mas somente quando você escolhe “Facilitar a fala”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O modelo do Apple Intelligence no dispositivo também reformula os lembretes de fala, mas apenas quando escolhe «Tornar mais fácil de dizer»."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelul Apple Intelligence de pe dispozitiv reformulează și indicațiile de vorbire, dar numai când alegeți „Fă mai ușor de spus”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Модель Apple Intelligence на устройстве также переформулирует подсказки для речи, но только когда вы выбираете «Упростить для речи»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence v zariadení preformuluje aj pomôcky na hovorenie, ale len keď zvolíte „Uľahčiť vyslovenie“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Model Apple Intelligence v napravi preoblikuje tudi iztočnice za govor, vendar le, ko izberete »Olajšaj izgovorjavo«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligences modell på enheten formulerar också om talstöd, men bara när du väljer ”Gör lättare att säga”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โมเดลบนอุปกรณ์ของ Apple Intelligence ยังเรียบเรียงคำแนะนำสำหรับการพูดใหม่ด้วย แต่เฉพาะเมื่อคุณเลือก “ทำให้พูดง่ายขึ้น” เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence’ın aygıttaki modeli konuşma ipuçlarını da yeniden ifade eder, ancak yalnızca “Söylemesini Kolaylaştır” seçeneğini belirlediğinizde."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Модель Apple Intelligence на пристрої також переформульовує підказки для мовлення, але лише коли ви вибираєте «Спростити для мовлення»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mô hình trên thiết bị của Apple Intelligence cũng diễn đạt lại lời nhắc khi nói, nhưng chỉ khi bạn chọn “Làm cho dễ nói hơn”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple 智能的设备端模型也会改写口述提示，但仅在你选择“改得更易说出口”时才会这样做。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence 的裝置端模型也會改寫口述提示，但只有在你選擇「改得更容易說出口」時才會這樣做。"
+          }
+        }
+      }
+    },
     "Ask you to confirm" : {
       "localizations" : {
         "ar" : {
@@ -14140,6 +14782,220 @@
         }
       }
     },
+    "Make Easier to Say" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسهيل النطق"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fer més fàcil de dir"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usnadnit vyslovení"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gwneud yn Haws i’w Ddweud"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gør nemmere at sige"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leichter sprechbar machen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Διευκόλυνση εκφώνησης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer más fácil de decir"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tee helpommaksi sanoa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendre plus facile à dire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ניסוח קל יותר לאמירה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बोलने में आसान बनाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Učini lakšim za izgovor"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Könnyebben kimondhatóvá tétel"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buat Lebih Mudah Diucapkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rendi più facile da dire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "言いやすくする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "말하기 쉽게 만들기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadikan Lebih Mudah Disebut"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gjør lettere å si"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Makkelijker te zeggen maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ułatw wypowiedzenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facilitar a fala"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tornar mais fácil de dizer"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fă mai ușor de spus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Упростить для речи"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uľahčiť vyslovenie"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olajšaj izgovorjavo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gör lättare att säga"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ทำให้พูดง่ายขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Söylemesini Kolaylaştır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спростити для мовлення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Làm cho dễ nói hơn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "改得更易说出口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "改得更容易說出口"
+          }
+        }
+      }
+    },
     "Making your copy" : {
       "localizations" : {
         "ar" : {
@@ -22488,6 +23344,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "回復每個標籤頁中的每項設定，包括「選擇修正」中的字體、字級和背景顏色。"
+          }
+        }
+      }
+    },
+    "Rewording…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ إعادة الصياغة…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’està reformulant…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přeformulování…"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn aralleirio…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Omformulerer…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wird umformuliert…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Γίνεται αναδιατύπωση…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reformulando…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muotoillaan uudelleen…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reformulation…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הניסוח מחדש מתבצע…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शब्द बदले जा रहे हैं…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preformuliranje…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Átfogalmazás folyamatban…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyusun ulang kata…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riformulazione…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "言い換え中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "문구 수정 중…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayat sedang diubah…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Omformulerer…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wordt anders geformuleerd…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trwa zmiana sformułowań…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reformulando…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A reformular…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se reformulează…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Переформулирование…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preformulovanie…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preoblikovanje besedila…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulerar om…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "กำลังเรียบเรียงใหม่…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeniden ifade ediliyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Переформулювання…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đang diễn đạt lại…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在改写…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在改寫…"
           }
         }
       }
@@ -39688,6 +40758,220 @@
         }
       }
     },
+    "Speaking prompts for slide %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تلميحات التحدث للشريحة %lld"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicacions per parlar de la diapositiva %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nápovědy k mluvení pro snímek %lld"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymhellion siarad ar gyfer sleid %lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talestikord til dias %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprechhinweise für Folie %lld"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υποδείξεις ομιλίας για τη διαφάνεια %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicaciones para hablar de la diapositiva %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puhevihjeet, dia %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rappels de description orale pour la diapositive %lld"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הנחיות לדיבור לשקופית %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लाइड %lld के लिए बोलने के संकेत"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podsjetnici za govor za slajd %lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emlékeztetők a beszédhez, %lld. dia"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Petunjuk bicara untuk slide %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Promemoria per parlare della slide %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライド %lld の読み上げメモ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드 %lld의 말하기 안내"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Petunjuk bercakap untuk slaid %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talestikkord for lysbilde %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spreekaanwijzingen voor dia %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podpowiedzi do mówienia dla slajdu %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembretes de fala do slide %lld"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembretes de fala do diapositivo %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicații de vorbire pentru diapozitivul %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Подсказки для речи к слайду %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomôcky na hovorenie pre snímku %lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iztočnice za govor za diapozitiv %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talstöd för bild %lld"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำแนะนำสำหรับการพูดของสไลด์ %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slayt %lld için konuşma ipuçları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підказки для мовлення до слайда %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lời nhắc khi nói cho trang chiếu %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 张幻灯片的口述提示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %lld 張投影片的口述提示"
+          }
+        }
+      }
+    },
     "Start again?" : {
       "localizations" : {
         "ar" : {
@@ -40112,6 +41396,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "開始使用 EverySlide"
+          }
+        }
+      }
+    },
+    "Suggest alt text, slide titles and easier speaking prompts with Apple Intelligence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اقتراح النص البديل وعناوين الشرائح وتلميحات تحدث أسهل باستخدام Apple Intelligence"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerir text alternatiu, títols de diapositiva i indicacions per parlar més senzilles amb Apple Intelligence"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovat alternativní text, nadpisy snímků a snazší nápovědy k mluvení pomocí Apple Intelligence"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Awgrymu testun amgen, teitlau sleidiau a chymhellion siarad haws gydag Apple Intelligence"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå alternativ tekst, diastitler og nemmere talestikord med Apple Intelligence"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternativtexte, Folientitel und einfachere Sprechhinweise mit Apple Intelligence vorschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προτάσεις εναλλακτικού κειμένου, τίτλων διαφανειών και ευκολότερων υποδείξεων ομιλίας με το Apple Intelligence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo, títulos de diapositiva e indicaciones para hablar más sencillas con Apple Intelligence"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehdota vaihtoehtoista tekstiä, diojen otsikoita ja helpompia puhevihjeitä Apple Intelligencellä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggérer le texte alternatif, les titres des diapositives et des rappels de description orale plus simples avec Apple Intelligence"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הצעת טקסט חלופי, כותרות שקופיות והנחיות דיבור קלות יותר בעזרת Apple Intelligence"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence से वैकल्पिक टेक्स्ट, स्लाइड शीर्षक और बोलने के आसान संकेत सुझाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlaži alternativni tekst, naslove slajdova i jednostavnije podsjetnike za govor pomoću Apple Intelligencea"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Helyettesítő szöveg, diacímek és könnyebben kimondható emlékeztetők javaslása az Apple Intelligence segítségével"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarankan teks alternatif, judul slide, dan petunjuk bicara yang lebih mudah dengan Apple Intelligence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggerisci testo alternativo, titoli delle slide e promemoria per parlare più semplici con Apple Intelligence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligenceで代替テキスト、スライドタイトル、言いやすい読み上げメモを提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence로 대체 텍스트, 슬라이드 제목, 더 말하기 쉬운 안내 제안"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadangkan teks alternatif, tajuk slaid dan petunjuk bercakap yang lebih mudah dengan Apple Intelligence"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foreslå alternativ tekst, lysbildetitler og enklere talestikkord med Apple Intelligence"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alternatieve tekst, diatitels en eenvoudigere spreekaanwijzingen voorstellen met Apple Intelligence"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proponuj tekst alternatywny, tytuły slajdów i łatwiejsze podpowiedzi do mówienia za pomocą Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo, títulos de slides e lembretes de fala mais fáceis com a Apple Intelligence"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir texto alternativo, títulos de diapositivos e lembretes de fala mais fáceis com o Apple Intelligence"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerează text alternativ, titluri de diapozitive și indicații de vorbire mai ușoare cu Apple Intelligence"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предлагать альтернативный текст, заголовки слайдов и более простые подсказки для речи с помощью Apple Intelligence"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navrhovať alternatívny text, nadpisy snímok a ľahšie pomôcky na hovorenie pomocou Apple Intelligence"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predlagaj nadomestno besedilo, naslove diapozitivov in lažje iztočnice za govor z Apple Intelligence"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Föreslå alternativ text, bildrubriker och enklare talstöd med Apple Intelligence"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แนะนำข้อความแสดงแทน ชื่อสไลด์ และคำแนะนำสำหรับการพูดที่พูดง่ายขึ้นด้วย Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Intelligence ile alternatif metin, slayt başlıkları ve daha kolay konuşma ipuçları öner"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пропонувати альтернативний текст, заголовки слайдів і простіші підказки для мовлення за допомогою Apple Intelligence"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gợi ý văn bản thay thế, tiêu đề trang chiếu và lời nhắc khi nói dễ hơn bằng Apple Intelligence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用 Apple 智能建议替代文本、幻灯片标题和更易说出口的口述提示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用 Apple Intelligence 建議替代文字、投影片標題和更容易說出口的口述提示"
           }
         }
       }
@@ -46104,6 +47602,220 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "撰寫字幕"
+          }
+        }
+      }
+    },
+    "Write each prompt on its own line. They go at the top of this slide’s speaker notes, above your own." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اكتب كل تلميح في سطر منفصل. توضع التلميحات في أعلى ملاحظات المتحدث لهذه الشريحة، فوق ملاحظاتك الخاصة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escriviu cada indicació en una línia separada. Van a la part superior de les notes de l’orador d’aquesta diapositiva, per sobre de les vostres."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každou nápovědu napište na samostatný řádek. Umístí se na začátek poznámek řečníka k tomuto snímku, nad vaše vlastní poznámky."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ysgrifennwch bob cymhelliad ar ei linell ei hun. Maent yn mynd ar frig nodiadau siaradwr y sleid hon, uwchben eich rhai chi."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv hvert stikord på sin egen linje. De placeres øverst i talernoterne til dette dias, over dine egne."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schreiben Sie jeden Hinweis in eine eigene Zeile. Die Hinweise stehen oben in den Vortragsnotizen dieser Folie, über Ihren eigenen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Γράψτε κάθε υπόδειξη σε ξεχωριστή γραμμή. Μπαίνουν στην κορυφή των σημειώσεων ομιλητή αυτής της διαφάνειας, πάνω από τις δικές σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escriba cada indicación en una línea aparte. Van al principio de las notas del orador de esta diapositiva, encima de las suyas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirjoita kukin vihje omalle rivilleen. Ne tulevat tämän dian puhujan muistiinpanojen alkuun, omien muistiinpanojesi yläpuolelle."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Écrivez chaque rappel sur une ligne distincte. Ils se placent en haut des commentaires du présentateur de cette diapositive, au-dessus des vôtres."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "כתבו כל הנחיה בשורה נפרדת. ההנחיות נכנסות בראש הערות הדובר של שקופית זו, מעל ההערות שלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर संकेत अलग पंक्ति में लिखें। ये इस स्लाइड के वक्ता नोट्स में सबसे ऊपर, आपके अपने नोट्स से पहले आते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svaki podsjetnik napišite u zaseban redak. Nalaze se na vrhu bilješki govornika za ovaj slajd, iznad vaših vlastitih."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minden emlékeztetőt külön sorba írjon. Ezek a dia előadói jegyzetének elejére kerülnek, a saját jegyzetei fölé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tulis setiap petunjuk pada barisnya sendiri. Petunjuk ditempatkan di bagian atas catatan pembicara slide ini, di atas catatan Anda sendiri."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrivi ogni promemoria su una riga a parte. Vanno all’inizio delle note del relatore di questa slide, sopra le tue."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "メモは1行に1つずつ書いてください。このスライドの発表者ノートの先頭、ご自身のノートの上に入ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "안내를 한 줄에 하나씩 쓰세요. 이 슬라이드의 발표자 노트 맨 위, 직접 쓴 노트 위에 들어갑니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tulis setiap petunjuk pada barisnya sendiri. Petunjuk diletakkan di bahagian atas nota penceramah slaid ini, di atas nota anda sendiri."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv hvert stikkord på sin egen linje. De plasseres øverst i talernotatene til dette lysbildet, over dine egne."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schrijf elke aanwijzing op een eigen regel. Ze komen bovenaan de sprekersnotities van deze dia, boven je eigen notities."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Każdą podpowiedź wpisz w osobnym wierszu. Trafiają one na początek notatek prelegenta tego slajdu, nad Twoje własne."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escreva cada lembrete em uma linha separada. Eles ficam no início das anotações do orador deste slide, acima das suas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escreva cada lembrete numa linha separada. Ficam no início das notas do orador deste diapositivo, acima das suas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrieți fiecare indicație pe un rând separat. Acestea apar la începutul notelor vorbitorului pentru acest diapozitiv, deasupra notelor dumneavoastră."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пишите каждую подсказку в отдельной строке. Они помещаются в начало заметок докладчика к этому слайду, над вашими собственными."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každú pomôcku napíšte na samostatný riadok. Umiestnia sa na začiatok poznámok rečníka k tejto snímke, nad vaše vlastné poznámky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vsako iztočnico napišite v svojo vrstico. Dodajo se na vrh govornikovih opomb tega diapozitiva, nad vaše lastne."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skriv varje påminnelse på en egen rad. De hamnar överst i talaranteckningarna för den här bilden, ovanför dina egna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เขียนคำแนะนำแต่ละข้อในบรรทัดของตัวเอง คำแนะนำจะอยู่ด้านบนของบันทึกย่อของผู้บรรยายในสไลด์นี้ เหนือบันทึกย่อของคุณเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her ipucunu ayrı bir satıra yazın. Bunlar bu slaydın konuşmacı notlarının en üstüne, kendi notlarınızın üzerine eklenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пишіть кожну підказку в окремому рядку. Вони розміщуються на початку нотаток доповідача до цього слайда, над вашими власними."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viết mỗi lời nhắc trên một dòng riêng. Các lời nhắc nằm ở đầu ghi chú của diễn giả của trang chiếu này, phía trên ghi chú của riêng bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每条提示单独写一行。这些提示会放在这张幻灯片演讲者备注的顶部，位于你自己的备注上方。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每則提示單獨寫一行。這些提示會放在這張投影片演講者備忘稿的頂端，位於你自己的備忘稿上方。"
           }
         }
       }
@@ -93693,220 +95405,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "仍需你審閱"
-          }
-        }
-      }
-    },
-    "Suggest alt text and slide titles with Apple Intelligence" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اقتراح النص البديل وعناوين الشرائح باستخدام Apple Intelligence"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggerir text alternatiu i títols de diapositiva amb Apple Intelligence"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Navrhovat alternativní text a nadpisy snímků pomocí Apple Intelligence"
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Awgrymu testun amgen a theitlau sleidiau gydag Apple Intelligence"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Foreslå alternativ tekst og diastitler med Apple Intelligence"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alternativtexte und Folientitel mit Apple Intelligence vorschlagen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Προτάσεις εναλλακτικού κειμένου και τίτλων διαφανειών με το Apple Intelligence"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerir texto alternativo y títulos de diapositiva con Apple Intelligence"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ehdota vaihtoehtoista tekstiä ja diojen otsikoita Apple Intelligencellä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggérer le texte alternatif et les titres des diapositives avec Apple Intelligence"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "הצעת טקסט חלופי וכותרות שקופיות בעזרת Apple Intelligence"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apple Intelligence से वैकल्पिक टेक्स्ट और स्लाइड शीर्षक सुझाएँ"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Predlaži alternativni tekst i naslove slajdova pomoću Apple Intelligencea"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Helyettesítő szöveg és diacímek javaslása az Apple Intelligence segítségével"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sarankan teks alternatif dan judul slide dengan Apple Intelligence"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggerisci testo alternativo e titoli delle slide con Apple Intelligence"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apple Intelligenceで代替テキストとスライドタイトルを提案"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apple Intelligence로 대체 텍스트와 슬라이드 제목 제안"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cadangkan teks alternatif dan tajuk slaid dengan Apple Intelligence"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Foreslå alternativ tekst og lysbildetitler med Apple Intelligence"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alternatieve tekst en diatitels voorstellen met Apple Intelligence"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Proponuj tekst alternatywny i tytuły slajdów za pomocą Apple Intelligence"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerir texto alternativo e títulos de slides com a Apple Intelligence"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerir texto alternativo e títulos de diapositivos com o Apple Intelligence"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerează text alternativ și titluri de diapozitive cu Apple Intelligence"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Предлагать альтернативный текст и заголовки слайдов с помощью Apple Intelligence"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Navrhovať alternatívny text a nadpisy snímok pomocou Apple Intelligence"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Predlagaj nadomestno besedilo in naslove diapozitivov z Apple Intelligence"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Föreslå alternativ text och bildrubriker med Apple Intelligence"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "แนะนำข้อความแสดงแทนและชื่อสไลด์ด้วย Apple Intelligence"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apple Intelligence ile alternatif metin ve slayt başlıkları öner"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Пропонувати альтернативний текст і заголовки слайдів за допомогою Apple Intelligence"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gợi ý văn bản thay thế và tiêu đề trang chiếu bằng Apple Intelligence"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Apple 智能建议替代文本和幻灯片标题"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Apple Intelligence 建議替代文字和投影片標題"
           }
         }
       }

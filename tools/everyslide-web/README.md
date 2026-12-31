@@ -12,12 +12,12 @@ Use it at **[everyslide.co.uk/check](https://everyslide.co.uk/check/)**.
 4. **Caption videos.** Type captions beside the video as it plays, or choose a .vtt or .srt file. They are saved with the video.
 5. **Add missing slide titles.**
 6. **Check the reading order**, and move items that are out of place.
-7. **See each slide before and after**, starting with the one that changed most, or pick a slide. Choose a change from the list to outline it on the After slide, undo it, or tick it as checked. Some items offer more: a plain panel behind words on a picture, a label repeated in each row it covers, or a name for each table column that has none.
+7. **See each slide before and after**, starting with the one that changed most, or pick a slide. Choose a change from the list to outline it on the After slide, undo it, tick it as checked, or edit its speaking prompts. Some items offer more: a plain panel behind words on a picture, a label repeated in each row it covers, or a name for each table column that has none.
 8. **Download** the fixed copy, an accessibility report (HTML) and a list of issues (CSV).
 
 **Several profiles at once.** Before you download, tick anyone else the deck is for. Each profile gets its own copy, and they download together as one ZIP file.
 
-- Every copy gets your image descriptions, captions, titles, table headings, reading order, font, WCAG level, undone changes and any panels or repeated labels you chose.
+- Every copy gets your image descriptions, speaking prompts, captions, titles, table headings, reading order, font, WCAG level, undone changes and any panels or repeated labels you chose.
 - Fixes you turned on or off yourself, and items you ticked as checked, count only for the profile chosen in step 1 or 2. The before and after pictures show that profile too.
 - Copies that come to 4 GB or more together are downloaded one at a time.
 

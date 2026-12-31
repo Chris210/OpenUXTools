@@ -421,6 +421,8 @@ struct RunOptions: Codable {
     var offers: [String]? = nil
     /// Headings the person wrote, by `TableHeading.key`.
     var headings: [String: String]? = nil
+    /// Speaking prompts a person rewrote, by slide number, one on each line.
+    var speakingPrompts: [String: String]? = nil
 
     /// A time in the form PowerPoint uses for comment dates.
     static func commentDate(_ date: Date) -> String {

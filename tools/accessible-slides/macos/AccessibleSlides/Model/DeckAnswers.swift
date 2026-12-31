@@ -20,6 +20,8 @@ struct DeckAnswers: Codable {
     /// Bigger changes the person chose, by item id, and the table headings they wrote.
     var offers: Set<String> = []
     var headings: [String: String] = [:]
+    /// Speaking prompts the person rewrote, by slide number.
+    var speakingPrompts: [String: String] = [:]
     /// The switches on Choose fixes, and the numbers and menus beside them.
     var enabled: [String: Bool] = [:]
     var settings: EngineSettings = .defaults
@@ -27,7 +29,7 @@ struct DeckAnswers: Codable {
 
     /// What `SavedAnswers` keeps: not the switches and settings, which are
     /// remembered for every deck.
-    private enum CodingKeys: CodingKey { case undone, kept, altText, titles, captions, readingOrder, newWording, offers, headings }
+    private enum CodingKeys: CodingKey { case undone, kept, altText, titles, captions, readingOrder, newWording, speakingPrompts, offers, headings }
 
     /// Puts back what one step changed, from `after` to `before`, and nothing
     /// else: suggestions still being written may have arrived since, and
@@ -42,6 +44,7 @@ struct DeckAnswers: Codable {
         Self.putBack(&newWording, before.newWording, after.newWording)
         Self.putBack(&offers, before.offers, after.offers)
         Self.putBack(&headings, before.headings, after.headings)
+        Self.putBack(&speakingPrompts, before.speakingPrompts, after.speakingPrompts)
         Self.putBack(&enabled, before.enabled, after.enabled)
         if before.limits != after.limits { limits = before.limits }
         func setting<Value: Equatable>(_ path: WritableKeyPath<EngineSettings, Value>) {
@@ -60,7 +63,7 @@ struct DeckAnswers: Codable {
     /// True when a step changed nothing, so there is nothing to undo.
     func isSame(as other: DeckAnswers) -> Bool {
         undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles && captions == other.captions
-            && readingOrder == other.readingOrder && newWording == other.newWording && offers == other.offers && headings == other.headings && enabled == other.enabled && settings == other.settings && limits == other.limits
+            && readingOrder == other.readingOrder && newWording == other.newWording && speakingPrompts == other.speakingPrompts && offers == other.offers && headings == other.headings && enabled == other.enabled && settings == other.settings && limits == other.limits
     }
 
     private static func putBack(_ now: inout Set<String>, _ before: Set<String>, _ after: Set<String>) {
@@ -87,5 +90,6 @@ extension DeckAnswers {
         newWording = try c.decode([String: [String: String]].self, forKey: .newWording)
         offers = try c.decodeIfPresent(Set<String>.self, forKey: .offers) ?? []
         headings = try c.decodeIfPresent([String: String].self, forKey: .headings) ?? [:]
+        speakingPrompts = try c.decodeIfPresent([String: String].self, forKey: .speakingPrompts) ?? [:]
     }
 }

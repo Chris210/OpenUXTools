@@ -33,6 +33,7 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   pictureColours: 'used',
   offers: 'used',
   headings: 'used', // Apple Intelligence drafts them on the Mac; here the person writes them
+  speakingPrompts: 'used',
 };
 
 /** Checks that need the Mac. They are reported as not made. */
@@ -65,6 +66,8 @@ export interface Deck {
   headings: Record<string, string>;
   /** The colours of the pictures behind text. */
   colours: NonNullable<RunOptions['pictureColours']>;
+  /** Speaking prompts the person rewrote, by slide number, one on each line. */
+  speakingPrompts: Record<string, string>;
   /** Changes the person took back, by item id. */
   excluded: string[];
   /** What the person has checked, as `tickOf` names it. */
@@ -82,7 +85,7 @@ export function newDeck(id: number, name: string, file: Blob, result: AnalysisRe
   return {
     id, name, file, result, preset, settings, size: file.size,
     enabled: switches({ preset, settings }),
-    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, offers: [], headings: {}, colours, excluded: [], reviewed: [],
+    altText: drafts(result), titles: {}, readingOrder: {}, captions: {}, speakingPrompts: {}, offers: [], headings: {}, colours, excluded: [], reviewed: [],
   };
 }
 
@@ -162,6 +165,7 @@ export function runOptions(deck: Deck, now = new Date()): RunOptions {
     offers: deck.offers,
     headings: deck.headings,
     pictureColours: deck.colours,
+    speakingPrompts: deck.speakingPrompts,
     excluded: deck.excluded,
     reviewed: deck.reviewed,
     commentDate: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}.000`,

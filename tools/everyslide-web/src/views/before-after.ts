@@ -141,6 +141,23 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
     return list.length ? h('fieldset', { class: 'plain changed' }, h('legend', { class: 'h3' }, legend), h('p', { class: 'small muted' }, 'Tick each one when you have looked at it.'), ...list.map(tick)) : null;
   };
 
+  /** The speaking prompts for the slide shown, to edit. */
+  const prompts = ({ suggestion = '' }: Found) => {
+    const n = slide;
+    const box = h('textarea', { id: 'prompts', rows: 4, 'aria-describedby': 'prompts-help', oninput: () => {
+      if (box.value.trim()) deck.speakingPrompts[n] = box.value;
+      else delete deck.speakingPrompts[n];
+      changed();
+    }, onchange: () => void preview().then((made) => {
+      // With none written, EverySlide's own come back. The rest of the slide looks the same, so it is not drawn again.
+      answer = made;
+      if (!deck.speakingPrompts[n]) box.value = made.found[n]!.find((item) => item.checkId === 'speaking-prompts')?.suggestion ?? '';
+    }, () => undefined) });
+    box.value = deck.speakingPrompts[n] ?? suggestion;
+    return h('div', { class: 'preset__field' }, h('label', { class: 'small strong', for: 'prompts' }, `Speaking prompts for slide ${n}`), box,
+      h('p', { id: 'prompts-help', class: 'small muted' }, 'Write each prompt on its own line. They go at the top of this slide’s speaker notes, above your own.'));
+  };
+
   /** The changes made to a slide. The chosen one is outlined on `after`, the pictures of that slide in the copy. */
   const whatChanged = (items: Found[], after: HTMLElement[]) => {
     const list = items.filter((item) => item.changed > 0 || isUndone(item));
@@ -154,18 +171,19 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
     return h('fieldset', { class: 'plain changed' },
       h('legend', { class: 'h3' }, 'What changed on this slide'),
       h('p', { class: 'small muted' }, 'Choose a change to outline it on the After slide.'),
-      ...list.map((item) => {
+      ...list.flatMap((item) => {
         const undone = isUndone(item);
         const take: HTMLButtonElement = button('quiet', undone ? 'Redo' : 'Undo', () => void undo(item, take));
         take.id = `undo-${item.id}`;
         take.append(h('span', { class: 'oux-visually-hidden' }, `: ${checkTitle(item.checkId)}`));
         const where = undone ? ' Undone.' : item.areas?.length ? '' : item.areas ? ' Its place on the slide is not known.' : ' It is not visible on the slide.';
         // One that is also left to check has its other choices there.
-        return h('div', {}, h('div', { class: 'changed__row' },
+        const row = h('div', {}, h('div', { class: 'changed__row' },
           h('label', { class: 'changed__one' },
             h('input', { type: 'radio', name: 'changed', checked: item === start, onchange: () => mark(item) }),
             h('span', {}, h('span', { class: 'strong' }, checkTitle(item.checkId)), h('span', { class: 'small muted' }, `${item.detail}${where}`))),
           take), leftOf(item) > 0 || ticked(item) ? null : more(item));
+        return item.checkId === 'speaking-prompts' && !undone ? [row, prompts(item)] : [row];
       }));
   };
 

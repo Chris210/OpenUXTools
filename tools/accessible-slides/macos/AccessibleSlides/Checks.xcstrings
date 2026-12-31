@@ -646,6 +646,221 @@
         }
       }
     },
+    "Adds reminders at the top of the speaker notes to say aloud what each picture, chart, table and video shows, for people who cannot see the slides. Uses alt text you have checked. Your own notes stay as they are below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يضيف تذكيرات في أعلى ملاحظات المتحدث لتقول بصوت مسموع ما تعرضه كل صورة ومخطط وجدول ومقطع فيديو، من أجل من لا يستطيعون رؤية الشرائح. يستخدم النص البديل الذي راجعته. تبقى ملاحظاتك الخاصة كما هي في الأسفل."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afegeix recordatoris a la part superior de les notes de l’orador per dir en veu alta què mostra cada imatge, gràfic, taula i vídeo, per a les persones que no poden veure les diapositives. Utilitza el text alternatiu que heu revisat. Les vostres notes es mantenen tal com estan a sota."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na začátek poznámek řečníka přidá připomínky, abyste nahlas řekli, co ukazuje každý obrázek, graf, tabulka a video, pro lidi, kteří snímky nevidí. Použije alternativní text, který jste zkontrolovali. Vaše vlastní poznámky zůstanou pod nimi beze změny."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yn ychwanegu nodiadau atgoffa ar frig nodiadau’r siaradwr i ddweud yn uchel beth mae pob llun, siart, tabl a fideo yn ei ddangos, ar gyfer pobl na allant weld y sleidiau. Yn defnyddio testun amgen rydych wedi’i wirio. Mae eich nodiadau eich hun yn aros fel y maent oddi tanynt."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tilføjer påmindelser øverst i talernoterne om at sige højt, hvad hvert billede, diagram, tabel og video viser, til personer, der ikke kan se dias. Bruger alternativ tekst, du har kontrolleret. Dine egne noter forbliver uændrede nedenunder."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fügt oben in den Vortragsnotizen Hinweise hinzu, damit Sie laut sagen, was jedes Bild, Diagramm, jede Tabelle und jedes Video zeigt – für Menschen, die die Folien nicht sehen können. Verwendet Alternativtexte, die Sie geprüft haben. Ihre eigenen Notizen bleiben darunter unverändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Προσθέτει υπενθυμίσεις στην κορυφή των σημειώσεων ομιλητή για να λέτε φωναχτά τι δείχνει κάθε εικόνα, γράφημα, πίνακας και βίντεο, για όσους δεν μπορούν να δουν τις διαφάνειες. Χρησιμοποιεί εναλλακτικό κείμενο που έχετε ελέγξει. Οι δικές σας σημειώσεις παραμένουν ως έχουν από κάτω."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añade recordatorios al principio de las notas del orador para decir en voz alta lo que muestra cada imagen, gráfico, tabla y vídeo, para las personas que no pueden ver las diapositivas. Utiliza el texto alternativo que usted ha revisado. Sus propias notas se mantienen igual debajo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lisää puhujan muistiinpanojen alkuun muistutuksia kertoa ääneen, mitä kukin kuva, kaavio, taulukko ja video esittää, niitä varten, jotka eivät näe dioja. Käyttää tarkistamaasi vaihtoehtoista tekstiä. Omat muistiinpanosi säilyvät ennallaan alla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajoute des rappels en haut des commentaires du présentateur pour dire à voix haute ce que montre chaque image, graphique, tableau et vidéo, pour les personnes qui ne peuvent pas voir les diapositives. Utilise le texte alternatif que vous avez vérifié. Vos propres commentaires restent tels quels en dessous."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מוסיף תזכורות בראש הערות הדובר לומר בקול מה מוצג בכל תמונה, תרשים, טבלה וסרטון, עבור אנשים שאינם יכולים לראות את השקופיות. משתמש בטקסט חלופי שבדקתם. ההערות שלכם נשארות כפי שהן מתחת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वक्ता नोट्स में सबसे ऊपर अनुस्मारक जोड़ता है, ताकि आप बोलकर बताएँ कि हर चित्र, चार्ट, तालिका और वीडियो क्या दिखाता है, उन लोगों के लिए जो स्लाइडें नहीं देख सकते। आपके जाँचे हुए वैकल्पिक टेक्स्ट का उपयोग करता है। आपके अपने नोट्स नीचे वैसे ही रहते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na vrh bilješki govornika dodaje podsjetnike da naglas kažete što prikazuje svaka slika, grafikon, tablica i videozapis, za osobe koje ne mogu vidjeti slajdove. Koristi alternativni tekst koji ste provjerili. Vaše vlastite bilješke ostaju nepromijenjene ispod."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emlékeztetőket ad az előadói jegyzet elejére, hogy hangosan elmondja, mit mutatnak az egyes képek, diagramok, táblázatok és videók, azoknak, akik nem látják a diákat. Az Ön által ellenőrzött helyettesítő szöveget használja. A saját jegyzetei változatlanul alatta maradnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menambahkan pengingat di bagian atas catatan pembicara untuk menyebutkan dengan lisan apa yang ditampilkan setiap gambar, bagan, tabel, dan video, bagi orang yang tidak dapat melihat slide. Menggunakan teks alternatif yang telah Anda periksa. Catatan Anda sendiri tetap seperti semula di bawahnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiunge promemoria all’inizio delle note del relatore per dire ad alta voce che cosa mostra ogni immagine, grafico, tabella e video, per le persone che non possono vedere le slide. Usa il testo alternativo che hai controllato. Le tue note restano invariate sotto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スライドを見ることができない人のために、画像、グラフ、表、動画の内容を声に出して伝えるためのメモを、発表者ノートの先頭に追加します。確認済みの代替テキストを使います。ご自身のノートはその下にそのまま残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "슬라이드를 볼 수 없는 사람들을 위해 그림, 차트, 표, 비디오에 무엇이 있는지 소리 내어 말하도록 발표자 노트 맨 위에 알림을 추가합니다. 사용자가 확인한 대체 텍스트를 사용합니다. 직접 쓴 노트는 그 아래에 그대로 남습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menambah peringatan di bahagian atas nota penceramah untuk menyebut dengan lisan apa yang ditunjukkan oleh setiap gambar, carta, jadual dan video, bagi orang yang tidak dapat melihat slaid. Menggunakan teks alternatif yang telah anda semak. Nota anda sendiri kekal seperti sedia ada di bawahnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Legger til påminnelser øverst i talernotatene om å si høyt hva hvert bilde, diagram, hver tabell og video viser, for personer som ikke kan se lysbildene. Bruker alternativ tekst du har kontrollert. Dine egne notater blir stående uendret under."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voegt bovenaan de sprekersnotities herinneringen toe om hardop te zeggen wat elke afbeelding, grafiek, tabel en video laat zien, voor mensen die de dia’s niet kunnen zien. Gebruikt alternatieve tekst die je hebt gecontroleerd. Je eigen notities blijven daaronder ongewijzigd staan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaje na początku notatek prelegenta przypomnienia, aby powiedzieć na głos, co przedstawia każdy obraz, wykres, tabela i film, dla osób, które nie widzą slajdów. Używa sprawdzonego przez Ciebie tekstu alternatywnego. Twoje własne notatki pozostają poniżej bez zmian."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adiciona lembretes no início das anotações do orador para dizer em voz alta o que cada imagem, gráfico, tabela e vídeo mostra, para as pessoas que não podem ver os slides. Usa o texto alternativo que você verificou. Suas próprias anotações continuam como estão logo abaixo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adiciona lembretes no início das notas do orador para dizer em voz alta o que cada imagem, gráfico, tabela e vídeo mostra, para as pessoas que não conseguem ver os diapositivos. Utiliza o texto alternativo que verificou. As suas próprias notas permanecem inalteradas por baixo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă mementouri la începutul notelor vorbitorului pentru a spune cu voce tare ce arată fiecare imagine, diagramă, tabel și videoclip, pentru persoanele care nu pot vedea diapozitivele. Folosește textul alternativ pe care l-ați verificat. Notele dumneavoastră rămân neschimbate dedesubt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Добавляет в начало заметок докладчика напоминания сказать вслух, что показано на каждом изображении, диаграмме, в таблице и видео, для тех, кто не видит слайды. Использует проверенный вами замещающий текст. Ваши собственные заметки остаются ниже без изменений."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na začiatok poznámok rečníka pridá pripomienky, aby ste nahlas povedali, čo ukazuje každý obrázok, graf, tabuľka a video, pre ľudí, ktorí snímky nevidia. Použije alternatívny text, ktorý ste skontrolovali. Vaše vlastné poznámky zostanú pod nimi bez zmeny."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na vrh govornikovih opomb doda opomnike, da na glas poveste, kaj prikazuje vsaka slika, grafikon, tabela in videoposnetek, za ljudi, ki ne vidijo diapozitivov. Uporabi nadomestno besedilo, ki ste ga preverili. Vaše lastne opombe ostanejo spodaj nespremenjene."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lägger till påminnelser överst i talaranteckningarna om att säga högt vad varje bild, diagram, tabell och video visar, för personer som inte kan se bilderna. Använder alternativ text som du har kontrollerat. Dina egna anteckningar ligger kvar oförändrade under."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "เพิ่มข้อความเตือนไว้ด้านบนของบันทึกย่อของผู้บรรยาย เพื่อให้พูดออกเสียงว่ารูปภาพ แผนภูมิ ตาราง และวิดีโอแต่ละรายการแสดงอะไร สำหรับผู้ที่มองไม่เห็นสไลด์ ใช้ข้อความแสดงแทนที่คุณตรวจสอบแล้ว บันทึกย่อของคุณเองยังคงอยู่ด้านล่างตามเดิม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Slaytları göremeyen kişiler için, her resmin, grafiğin, tablonun ve videonun ne gösterdiğini sesli söylemenizi hatırlatan notları konuşmacı notlarının en üstüne ekler. Kontrol ettiğiniz alternatif metni kullanır. Kendi notlarınız altta olduğu gibi kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додає на початок нотаток доповідача нагадування сказати вголос, що показано на кожному зображенні, діаграмі, у таблиці та відео, для людей, які не бачать слайдів. Використовує перевірений вами альтернативний текст. Ваші власні нотатки залишаються нижче без змін."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thêm lời nhắc ở đầu ghi chú của diễn giả để nói thành lời nội dung mà mỗi hình ảnh, biểu đồ, bảng và video thể hiện, dành cho những người không nhìn thấy trang chiếu. Sử dụng văn bản thay thế mà bạn đã kiểm tra. Ghi chú của riêng bạn vẫn giữ nguyên ở bên dưới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在演讲者备注顶部添加提醒，让你口头说明每张图片、图表、表格和每段视频展示的内容，方便看不到幻灯片的人。使用你已检查过的替代文本。你自己的备注会原样保留在下方。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在演講者備忘稿頂端加入提醒，讓你口頭說明每張圖片、圖表、表格和每段影片呈現的內容，方便看不到投影片的人。使用你已檢查過的替代文字。你自己的備忘稿會原樣保留在下方。"
+          }
+        }
+      }
+    },
     "Adds “Slide 3 of 24” to every slide to help people keep their place." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6451,217 +6666,217 @@
         }
       }
     },
-    "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds." : {
+    "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds. Adds prompts to the speaker notes to describe pictures aloud." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يصلح مشكلات إتاحة الوصول، مثل التباين وترتيب القراءة. ويحافظ على خطوطك وأحجام النص والخلفيات."
+            "value" : "يصلح مشكلات إتاحة الوصول، مثل التباين وترتيب القراءة. ويحافظ على خطوطك وأحجام النص والخلفيات. يضيف تلميحات إلى ملاحظات المتحدث لوصف الصور بصوت مسموع."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corregeix problemes d’accessibilitat, com ara el contrast i l’ordre de lectura. Manté els teus tipus de lletra, mides de text i fons."
+            "value" : "Corregeix problemes d’accessibilitat, com ara el contrast i l’ordre de lectura. Manté els teus tipus de lletra, mides de text i fons. Afegeix indicacions a les notes de l’orador per descriure les imatges en veu alta."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opravuje problémy s přístupností, jako je kontrast a pořadí čtení. Zachovává vaše písma, velikosti textu a pozadí."
+            "value" : "Opravuje problémy s přístupností, jako je kontrast a pořadí čtení. Zachovává vaše písma, velikosti textu a pozadí. Do poznámek řečníka přidá nápovědy k popisu obrázků nahlas."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn trwsio problemau hygyrchedd, fel cyferbyniad a threfn darllen. Yn cadw eich ffontiau, meintiau testun a chefndiroedd."
+            "value" : "Yn trwsio problemau hygyrchedd, fel cyferbyniad a threfn darllen. Yn cadw eich ffontiau, meintiau testun a chefndiroedd. Yn ychwanegu cymhellion at nodiadau’r siaradwr i ddisgrifio lluniau’n uchel."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retter tilgængelighedsproblemer som kontrast og læserækkefølge. Beholder dine skrifttyper, tekststørrelser og baggrunde."
+            "value" : "Retter tilgængelighedsproblemer som kontrast og læserækkefølge. Beholder dine skrifttyper, tekststørrelser og baggrunde. Tilføjer stikord i talernoterne til at beskrive billeder højt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Behebt Probleme bei der Barrierefreiheit, etwa bei Kontrast und Lesereihenfolge. Behält Ihre Schriften, Textgrößen und Hintergründe bei."
+            "value" : "Behebt Probleme bei der Barrierefreiheit, etwa bei Kontrast und Lesereihenfolge. Behält Ihre Schriften, Textgrößen und Hintergründe bei. Fügt den Vortragsnotizen Hinweise hinzu, Bilder laut zu beschreiben."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Διορθώνει προβλήματα προσβασιμότητας, όπως η αντίθεση και η σειρά ανάγνωσης. Διατηρεί τις γραμματοσειρές, τα μεγέθη κειμένου και τα φόντα σας."
+            "value" : "Διορθώνει προβλήματα προσβασιμότητας, όπως η αντίθεση και η σειρά ανάγνωσης. Διατηρεί τις γραμματοσειρές, τα μεγέθη κειμένου και τα φόντα σας. Προσθέτει υποδείξεις στις σημειώσεις ομιλητή για να περιγράφετε τις εικόνες φωναχτά."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corrige problemas de accesibilidad, como el contraste y el orden de lectura. Mantiene tus tipos de letra, tamaños de texto y fondos."
+            "value" : "Corrige problemas de accesibilidad, como el contraste y el orden de lectura. Mantiene tus tipos de letra, tamaños de texto y fondos. Añade indicaciones a las notas del orador para describir las imágenes en voz alta."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Korjaa saavutettavuusongelmia, kuten kontrastin ja lukemisjärjestyksen. Säilyttää fontit, tekstikoot ja taustat."
+            "value" : "Korjaa saavutettavuusongelmia, kuten kontrastin ja lukemisjärjestyksen. Säilyttää fontit, tekstikoot ja taustat. Lisää puhujan muistiinpanoihin vihjeitä kuvien kuvailemiseen ääneen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corrige les problèmes d’accessibilité, comme le contraste et l’ordre de lecture. Conserve vos polices, tailles de texte et arrière-plans."
+            "value" : "Corrige les problèmes d’accessibilité, comme le contraste et l’ordre de lecture. Conserve vos polices, tailles de texte et arrière-plans. Ajoute aux commentaires du présentateur des rappels pour décrire les images à voix haute."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מתקן בעיות נגישות, כמו ניגודיות וסדר קריאה. שומר על הגופנים, על גודלי הטקסט ועל הרקעים."
+            "value" : "מתקן בעיות נגישות, כמו ניגודיות וסדר קריאה. שומר על הגופנים, על גודלי הטקסט ועל הרקעים. מוסיף להערות הדובר הנחיות לתאר תמונות בקול."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कंट्रास्ट और पढ़ने के क्रम जैसी सुलभता की समस्याएँ ठीक करता है। आपके फ़ॉन्ट, टेक्स्ट के आकार और बैकग्राउंड वैसे ही रखता है।"
+            "value" : "कंट्रास्ट और पढ़ने के क्रम जैसी सुलभता की समस्याएँ ठीक करता है। आपके फ़ॉन्ट, टेक्स्ट के आकार और बैकग्राउंड वैसे ही रखता है। चित्रों का बोलकर वर्णन करने के लिए वक्ता नोट्स में संकेत जोड़ता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ispravlja probleme s pristupačnošću, kao što su kontrast i redoslijed čitanja. Zadržava vaše fontove, veličine teksta i pozadine."
+            "value" : "Ispravlja probleme s pristupačnošću, kao što su kontrast i redoslijed čitanja. Zadržava vaše fontove, veličine teksta i pozadine. U bilješke govornika dodaje podsjetnike za opisivanje slika naglas."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kijavítja az akadálymentességi hibákat, például a kontrasztot és az olvasási sorrendet. Megtartja a betűtípusokat, a szövegméreteket és a háttereket."
+            "value" : "Kijavítja az akadálymentességi hibákat, például a kontrasztot és az olvasási sorrendet. Megtartja a betűtípusokat, a szövegméreteket és a háttereket. Emlékeztetőket ad az előadói jegyzethez a képek hangos leírásához."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Memperbaiki masalah aksesibilitas, seperti kontras dan urutan baca. Mempertahankan font, ukuran teks, dan latar belakang Anda."
+            "value" : "Memperbaiki masalah aksesibilitas, seperti kontras dan urutan baca. Mempertahankan font, ukuran teks, dan latar belakang Anda. Menambahkan petunjuk ke catatan pembicara untuk mendeskripsikan gambar secara lisan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corregge i problemi di accessibilità, come il contrasto e l’ordine di lettura. Mantiene font, dimensioni del testo e sfondi."
+            "value" : "Corregge i problemi di accessibilità, come il contrasto e l’ordine di lettura. Mantiene font, dimensioni del testo e sfondi. Aggiunge alle note del relatore promemoria per descrivere le immagini ad alta voce."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "コントラストや読み上げ順序など、アクセシビリティの問題を修正します。フォント、文字サイズ、背景はそのままです。"
+            "value" : "コントラストや読み上げ順序など、アクセシビリティの問題を修正します。フォント、文字サイズ、背景はそのままです。画像を声に出して説明するためのメモを発表者ノートに追加します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "대비와 읽기 순서 같은 접근성 문제를 수정합니다. 서체, 텍스트 크기, 배경은 그대로 유지합니다."
+            "value" : "대비와 읽기 순서 같은 접근성 문제를 수정합니다. 서체, 텍스트 크기, 배경은 그대로 유지합니다. 그림을 소리 내어 설명하도록 발표자 노트에 안내를 추가합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membetulkan masalah kebolehcapaian, seperti kontras dan susunan bacaan. Mengekalkan fon, saiz teks dan latar belakang anda."
+            "value" : "Membetulkan masalah kebolehcapaian, seperti kontras dan susunan bacaan. Mengekalkan fon, saiz teks dan latar belakang anda. Menambah petunjuk pada nota penceramah untuk menerangkan gambar secara lisan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retter tilgjengelighetsproblemer, som kontrast og leserekkefølge. Beholder skrifttypene, tekststørrelsene og bakgrunnene dine."
+            "value" : "Retter tilgjengelighetsproblemer, som kontrast og leserekkefølge. Beholder skrifttypene, tekststørrelsene og bakgrunnene dine. Legger til stikkord i talernotatene for å beskrive bilder høyt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lost toegankelijkheidsproblemen op, zoals contrast en leesvolgorde. Behoudt je lettertypen, tekstgroottes en achtergronden."
+            "value" : "Lost toegankelijkheidsproblemen op, zoals contrast en leesvolgorde. Behoudt je lettertypen, tekstgroottes en achtergronden. Voegt aanwijzingen toe aan de sprekersnotities om afbeeldingen hardop te beschrijven."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Naprawia problemy z dostępnością, takie jak kontrast i kolejność czytania. Zachowuje kroje pisma, rozmiary tekstu i tła."
+            "value" : "Naprawia problemy z dostępnością, takie jak kontrast i kolejność czytania. Zachowuje kroje pisma, rozmiary tekstu i tła. Dodaje do notatek prelegenta podpowiedzi, aby opisywać obrazy na głos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corrige problemas de acessibilidade, como contraste e ordem de leitura. Mantém suas fontes, tamanhos de texto e fundos."
+            "value" : "Corrige problemas de acessibilidade, como contraste e ordem de leitura. Mantém suas fontes, tamanhos de texto e fundos. Adiciona às anotações do orador lembretes para descrever as imagens em voz alta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corrige problemas de acessibilidade, como o contraste e a ordem de leitura. Mantém os seus tipos de letra, tamanhos de texto e fundos."
+            "value" : "Corrige problemas de acessibilidade, como o contraste e a ordem de leitura. Mantém os seus tipos de letra, tamanhos de texto e fundos. Adiciona às notas do orador lembretes para descrever as imagens em voz alta."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Corectează probleme de accesibilitate, precum contrastul și ordinea de citire. Păstrează fonturile, dimensiunile textului și fundalurile."
+            "value" : "Corectează probleme de accesibilitate, precum contrastul și ordinea de citire. Păstrează fonturile, dimensiunile textului și fundalurile. Adaugă indicații în notele vorbitorului pentru descrierea imaginilor cu voce tare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Исправляет проблемы доступности, например контраст и порядок чтения. Сохраняет ваши шрифты, размеры текста и фоны."
+            "value" : "Исправляет проблемы доступности, например контраст и порядок чтения. Сохраняет ваши шрифты, размеры текста и фоны. Добавляет в заметки докладчика подсказки, чтобы описывать изображения вслух."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opravuje problémy s prístupnosťou, ako je kontrast a poradie čítania. Zachováva vaše písma, veľkosti textu a pozadia."
+            "value" : "Opravuje problémy s prístupnosťou, ako je kontrast a poradie čítania. Zachováva vaše písma, veľkosti textu a pozadia. Do poznámok rečníka pridá pomôcky na opis obrázkov nahlas."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odpravi težave z dostopnostjo, kot sta kontrast in vrstni red branja. Ohrani vaše pisave, velikosti besedila in ozadja."
+            "value" : "Odpravi težave z dostopnostjo, kot sta kontrast in vrstni red branja. Ohrani vaše pisave, velikosti besedila in ozadja. V govornikove opombe doda iztočnice za opisovanje slik na glas."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Åtgärdar tillgänglighetsproblem, som kontrast och läsordning. Behåller dina typsnitt, textstorlekar och bakgrunder."
+            "value" : "Åtgärdar tillgänglighetsproblem, som kontrast och läsordning. Behåller dina typsnitt, textstorlekar och bakgrunder. Lägger till talstöd i talaranteckningarna för att beskriva bilder högt."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "แก้ปัญหาการช่วยการเข้าถึง เช่น คอนทราสต์และลำดับการอ่าน โดยคงแบบอักษร ขนาดข้อความ และพื้นหลังของคุณไว้"
+            "value" : "แก้ปัญหาการช่วยการเข้าถึง เช่น คอนทราสต์และลำดับการอ่าน โดยคงแบบอักษร ขนาดข้อความ และพื้นหลังของคุณไว้ เพิ่มคำแนะนำในบันทึกย่อของผู้บรรยายเพื่อให้อธิบายรูปภาพด้วยเสียงพูด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontrast ve okuma sırası gibi erişilebilirlik sorunlarını düzeltir. Yazı tiplerinizi, metin boyutlarınızı ve arka planlarınızı korur."
+            "value" : "Kontrast ve okuma sırası gibi erişilebilirlik sorunlarını düzeltir. Yazı tiplerinizi, metin boyutlarınızı ve arka planlarınızı korur. Resimleri sesli betimlemeniz için konuşmacı notlarına ipuçları ekler."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Виправляє проблеми доступності, як-от контраст і порядок читання. Зберігає ваші шрифти, розміри тексту й тло."
+            "value" : "Виправляє проблеми доступності, як-от контраст і порядок читання. Зберігає ваші шрифти, розміри тексту й тло. Додає до нотаток доповідача підказки, щоб описувати зображення вголос."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sửa các vấn đề trợ năng, như độ tương phản và thứ tự đọc. Giữ nguyên phông chữ, cỡ chữ và nền của bạn."
+            "value" : "Sửa các vấn đề trợ năng, như độ tương phản và thứ tự đọc. Giữ nguyên phông chữ, cỡ chữ và nền của bạn. Thêm lời nhắc vào ghi chú của diễn giả để mô tả hình ảnh thành lời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "修复对比度和阅读顺序等无障碍问题。保留你的字体、文字大小和背景。"
+            "value" : "修复对比度和阅读顺序等无障碍问题。保留你的字体、文字大小和背景。在演讲者备注中添加提示，提醒你口头描述图片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "修正對比度和閱讀順序等無障礙問題。保留你的字體、文字大小和背景。"
+            "value" : "修正對比度和閱讀順序等無障礙問題。保留你的字體、文字大小和背景。在演講者備忘稿中加入提示，提醒你口頭描述圖片。"
           }
         }
       }
@@ -13761,217 +13976,217 @@
         }
       }
     },
-    "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you." : {
+    "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Your own notes are never changed." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يسرد الشرائح التي لا تحتوي على ملاحظات المتحدث. عند مشاركة العرض، تتيح الملاحظات للناس قراءة ما تقوله. يتم تخطي شرائح العنوان. لا تُكتب الملاحظات نيابةً عنك أبدًا."
+            "value" : "يسرد الشرائح التي لا تحتوي على ملاحظات المتحدث. عند مشاركة العرض، تتيح الملاحظات للناس قراءة ما تقوله. يتم تخطي شرائح العنوان. لا تتغير ملاحظاتك الخاصة أبدًا."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llista les diapositives sense notes de l’orador. Quan compartiu la presentació, les notes donen a la gent les paraules que dieu. S’ometen les diapositives de títol. Les notes no s’escriuen mai per vós."
+            "value" : "Llista les diapositives sense notes de l’orador. Quan compartiu la presentació, les notes donen a la gent les paraules que dieu. S’ometen les diapositives de títol. Les vostres notes no es modifiquen mai."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vypíše snímky bez poznámek řečníka. Když prezentaci sdílíte, poznámky lidem předají slova, která říkáte. Úvodní snímky se přeskakují. Poznámky se nikdy nepíšou za vás."
+            "value" : "Vypíše snímky bez poznámek řečníka. Když prezentaci sdílíte, poznámky lidem předají slova, která říkáte. Úvodní snímky se přeskakují. Vaše vlastní poznámky se nikdy nemění."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn rhestru sleidiau heb nodiadau’r siaradwr. Pan fyddwch yn rhannu’r cyflwyniad, mae nodiadau’n rhoi i bobl y geiriau rydych yn eu dweud. Caiff sleidiau teitl eu hepgor. Ni chaiff nodiadau byth eu hysgrifennu ar eich rhan."
+            "value" : "Yn rhestru sleidiau heb nodiadau’r siaradwr. Pan fyddwch yn rhannu’r cyflwyniad, mae nodiadau’n rhoi i bobl y geiriau rydych yn eu dweud. Caiff sleidiau teitl eu hepgor. Ni chaiff eich nodiadau eich hun byth eu newid."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viser en liste over dias uden talernoter. Når du deler præsentationen, giver noterne folk de ord, du siger. Titeldias springes over. Noter skrives aldrig for dig."
+            "value" : "Viser en liste over dias uden talernoter. Når du deler præsentationen, giver noterne folk de ord, du siger. Titeldias springes over. Dine egne noter ændres aldrig."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listet Folien ohne Vortragsnotizen auf. Wenn Sie die Präsentation weitergeben, können andere in den Notizen lesen, was Sie sagen. Titelfolien werden übersprungen. Notizen werden nie für Sie geschrieben."
+            "value" : "Listet Folien ohne Vortragsnotizen auf. Wenn Sie die Präsentation weitergeben, können andere in den Notizen lesen, was Sie sagen. Titelfolien werden übersprungen. Ihre eigenen Notizen werden nie geändert."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Παραθέτει τις διαφάνειες χωρίς σημειώσεις ομιλητή. Όταν μοιράζεστε την παρουσίαση, οι σημειώσεις δίνουν στους άλλους τα λόγια που λέτε. Οι διαφάνειες τίτλου παραλείπονται. Οι σημειώσεις δεν γράφονται ποτέ για εσάς."
+            "value" : "Παραθέτει τις διαφάνειες χωρίς σημειώσεις ομιλητή. Όταν μοιράζεστε την παρουσίαση, οι σημειώσεις δίνουν στους άλλους τα λόγια που λέτε. Οι διαφάνειες τίτλου παραλείπονται. Οι δικές σας σημειώσεις δεν αλλάζουν ποτέ."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enumera las diapositivas sin notas del orador. Cuando comparte la presentación, las notas dan a los demás las palabras que usted dice. Se omiten las diapositivas de título. Las notas nunca se escriben por usted."
+            "value" : "Enumera las diapositivas sin notas del orador. Cuando comparte la presentación, las notas dan a los demás las palabras que usted dice. Se omiten las diapositivas de título. Sus propias notas nunca se modifican."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Luettelee diat, joilla ei ole puhujan muistiinpanoja. Kun jaat esityksen, muistiinpanoista voi lukea, mitä sanot. Otsikkodiat ohitetaan. Muistiinpanoja ei koskaan kirjoiteta puolestasi."
+            "value" : "Luettelee diat, joilla ei ole puhujan muistiinpanoja. Kun jaat esityksen, muistiinpanoista voi lukea, mitä sanot. Otsikkodiat ohitetaan. Omia muistiinpanojasi ei koskaan muuteta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Liste les diapositives sans commentaires du présentateur. Quand vous partagez la présentation, les commentaires donnent à lire ce que vous dites. Les diapositives de titre sont ignorées. Les commentaires ne sont jamais écrits à votre place."
+            "value" : "Liste les diapositives sans commentaires du présentateur. Quand vous partagez la présentation, les commentaires donnent à lire ce que vous dites. Les diapositives de titre sont ignorées. Vos propres commentaires ne sont jamais modifiés."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מציג רשימה של שקופיות ללא הערות דובר. כשמשתפים את המצגת, ההערות נותנות לאנשים את המילים שאתם אומרים. מדלג על שקופיות כותרת. הערות לעולם אינן נכתבות במקומכם."
+            "value" : "מציג רשימה של שקופיות ללא הערות דובר. כשמשתפים את המצגת, ההערות נותנות לאנשים את המילים שאתם אומרים. מדלג על שקופיות כותרת. ההערות שלכם לעולם אינן משתנות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बिना वक्ता नोट्स वाली स्लाइडों की सूची देता है। जब आप प्रस्तुति साझा करते हैं, तो नोट्स से लोग पढ़ सकते हैं कि आप क्या कहते हैं। शीर्षक स्लाइडें छोड़ दी जाती हैं। नोट्स कभी आपकी ओर से नहीं लिखे जाते।"
+            "value" : "बिना वक्ता नोट्स वाली स्लाइडों की सूची देता है। जब आप प्रस्तुति साझा करते हैं, तो नोट्स से लोग पढ़ सकते हैं कि आप क्या कहते हैं। शीर्षक स्लाइडें छोड़ दी जाती हैं। आपके अपने नोट्स कभी नहीं बदले जाते।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Navodi slajdove bez bilješki govornika. Kada podijelite prezentaciju, bilješke ljudima daju riječi koje izgovarate. Naslovni slajdovi se preskaču. Bilješke se nikada ne pišu umjesto vas."
+            "value" : "Navodi slajdove bez bilješki govornika. Kada podijelite prezentaciju, bilješke ljudima daju riječi koje izgovarate. Naslovni slajdovi se preskaču. Vaše vlastite bilješke nikada se ne mijenjaju."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Felsorolja az előadói jegyzet nélküli diákat. Amikor megosztja a bemutatót, a jegyzetekből mások elolvashatják, amit Ön elmond. A címdiák kimaradnak. A jegyzeteket soha nem írjuk meg Ön helyett."
+            "value" : "Felsorolja az előadói jegyzet nélküli diákat. Amikor megosztja a bemutatót, a jegyzetekből mások elolvashatják, amit Ön elmond. A címdiák kimaradnak. A saját jegyzetei soha nem változnak."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mencantumkan slide tanpa catatan pembicara. Saat Anda membagikan presentasi, catatan memberi orang kata-kata yang Anda ucapkan. Slide judul dilewati. Catatan tidak pernah ditulis untuk Anda."
+            "value" : "Mencantumkan slide tanpa catatan pembicara. Saat Anda membagikan presentasi, catatan memberi orang kata-kata yang Anda ucapkan. Slide judul dilewati. Catatan Anda sendiri tidak pernah diubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elenca le slide senza note del relatore. Quando condividi la presentazione, le note danno alle persone le parole che dici. Le slide del titolo vengono saltate. Le note non vengono mai scritte al posto tuo."
+            "value" : "Elenca le slide senza note del relatore. Quando condividi la presentazione, le note danno alle persone le parole che dici. Le slide del titolo vengono saltate. Le tue note non vengono mai modificate."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "発表者ノートのないスライドを一覧に載せます。資料を共有したとき、話す内容をノートで読めるようになります。タイトルスライドは対象外です。ノートを代わりに書くことはありません。"
+            "value" : "発表者ノートのないスライドを一覧に載せます。資料を共有したとき、話す内容をノートで読めるようになります。タイトルスライドは対象外です。ご自身のノートが変更されることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "발표자 노트가 없는 슬라이드를 목록에 넣습니다. 프레젠테이션을 공유하면 사람들이 노트에서 발표 내용을 읽을 수 있습니다. 제목 슬라이드는 건너뜁니다. 노트를 대신 작성하지는 않습니다."
+            "value" : "발표자 노트가 없는 슬라이드를 목록에 넣습니다. 프레젠테이션을 공유하면 사람들이 노트에서 발표 내용을 읽을 수 있습니다. 제목 슬라이드는 건너뜁니다. 직접 쓴 노트는 절대 변경되지 않습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menyenaraikan slaid tanpa nota penceramah. Apabila anda berkongsi pembentangan, nota memberi orang kata-kata yang anda sebut. Slaid tajuk dilangkau. Nota tidak sekali-kali ditulis untuk anda."
+            "value" : "Menyenaraikan slaid tanpa nota penceramah. Apabila anda berkongsi pembentangan, nota memberi orang kata-kata yang anda sebut. Slaid tajuk dilangkau. Nota anda sendiri tidak sekali-kali diubah."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lister opp lysbilder uten talernotater. Når du deler presentasjonen, gir notatene folk ordene du sier. Tittellysbilder hoppes over. Notater skrives aldri for deg."
+            "value" : "Lister opp lysbilder uten talernotater. Når du deler presentasjonen, gir notatene folk ordene du sier. Tittellysbilder hoppes over. Dine egne notater endres aldri."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noemt dia’s zonder sprekersnotities. Als je de presentatie deelt, geven notities mensen de woorden die je uitspreekt. Titeldia’s worden overgeslagen. Notities worden nooit voor je geschreven."
+            "value" : "Noemt dia’s zonder sprekersnotities. Als je de presentatie deelt, geven notities mensen de woorden die je uitspreekt. Titeldia’s worden overgeslagen. Je eigen notities worden nooit gewijzigd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wymienia slajdy bez notatek prelegenta. Gdy udostępniasz prezentację, notatki pozwalają przeczytać to, co mówisz. Slajdy tytułowe są pomijane. Notatki nigdy nie są pisane za Ciebie."
+            "value" : "Wymienia slajdy bez notatek prelegenta. Gdy udostępniasz prezentację, notatki pozwalają przeczytać to, co mówisz. Slajdy tytułowe są pomijane. Twoje własne notatki nigdy nie są zmieniane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista os slides sem anotações do orador. Quando você compartilha a apresentação, as anotações dão às pessoas as palavras que você diz. Os slides de título são ignorados. As anotações nunca são escritas por você."
+            "value" : "Lista os slides sem anotações do orador. Quando você compartilha a apresentação, as anotações dão às pessoas as palavras que você diz. Os slides de título são ignorados. Suas próprias anotações nunca são alteradas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista os diapositivos sem notas do orador. Quando partilha a apresentação, as notas dão às pessoas as palavras que diz. Os diapositivos de título são ignorados. As notas nunca são escritas por si."
+            "value" : "Lista os diapositivos sem notas do orador. Quando partilha a apresentação, as notas dão às pessoas as palavras que diz. Os diapositivos de título são ignorados. As suas próprias notas nunca são alteradas."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listează diapozitivele fără note ale vorbitorului. Când partajați prezentarea, notele le oferă oamenilor cuvintele pe care le rostiți. Diapozitivele de titlu sunt omise. Notele nu sunt scrise niciodată în locul dumneavoastră."
+            "value" : "Listează diapozitivele fără note ale vorbitorului. Când partajați prezentarea, notele le oferă oamenilor cuvintele pe care le rostiți. Diapozitivele de titlu sunt omise. Notele dumneavoastră nu sunt modificate niciodată."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Перечисляет слайды без заметок докладчика. Когда вы делитесь презентацией, по заметкам можно прочитать то, что вы говорите. Титульные слайды пропускаются. Заметки никогда не пишутся за вас."
+            "value" : "Перечисляет слайды без заметок докладчика. Когда вы делитесь презентацией, по заметкам можно прочитать то, что вы говорите. Титульные слайды пропускаются. Ваши собственные заметки никогда не изменяются."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vypíše snímky bez poznámok rečníka. Keď prezentáciu zdieľate, poznámky ľuďom odovzdajú slová, ktoré hovoríte. Titulné snímky sa preskakujú. Poznámky sa nikdy nepíšu za vás."
+            "value" : "Vypíše snímky bez poznámok rečníka. Keď prezentáciu zdieľate, poznámky ľuďom odovzdajú slová, ktoré hovoríte. Titulné snímky sa preskakujú. Vaše vlastné poznámky sa nikdy nemenia."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Navede diapozitive brez govornikovih opomb. Ko predstavitev delite, opombe ljudem dajo besede, ki jih izgovorite. Naslovni diapozitivi se preskočijo. Opombe se nikoli ne napišejo namesto vas."
+            "value" : "Navede diapozitive brez govornikovih opomb. Ko predstavitev delite, opombe ljudem dajo besede, ki jih izgovorite. Naslovni diapozitivi se preskočijo. Vaše lastne opombe se nikoli ne spremenijo."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listar bilder utan talaranteckningar. När du delar presentationen ger anteckningarna andra orden du säger. Rubrikbilder hoppas över. Anteckningar skrivs aldrig åt dig."
+            "value" : "Listar bilder utan talaranteckningar. När du delar presentationen ger anteckningarna andra orden du säger. Rubrikbilder hoppas över. Dina egna anteckningar ändras aldrig."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "แสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย เมื่อคุณแชร์งานนำเสนอ บันทึกย่อช่วยให้ผู้อื่นอ่านสิ่งที่คุณพูดได้ ข้ามสไลด์ชื่อเรื่อง และจะไม่เขียนบันทึกย่อแทนคุณ"
+            "value" : "แสดงรายการสไลด์ที่ไม่มีบันทึกย่อของผู้บรรยาย เมื่อคุณแชร์งานนำเสนอ บันทึกย่อช่วยให้ผู้อื่นอ่านสิ่งที่คุณพูดได้ ข้ามสไลด์ชื่อเรื่อง บันทึกย่อของคุณเองจะไม่ถูกเปลี่ยนแปลง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konuşmacı notu olmayan slaytları listeler. Sunuyu paylaştığınızda notlar, söylediklerinizi insanlara yazılı olarak verir. Başlık slaytları atlanır. Notlar hiçbir zaman sizin yerinize yazılmaz."
+            "value" : "Konuşmacı notu olmayan slaytları listeler. Sunuyu paylaştığınızda notlar, söylediklerinizi insanlara yazılı olarak verir. Başlık slaytları atlanır. Kendi notlarınız hiçbir zaman değiştirilmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Перелічує слайди без нотаток доповідача. Коли ви ділитеся презентацією, з нотаток можна прочитати те, що ви говорите. Титульні слайди пропускаються. Нотатки ніколи не пишуться за вас."
+            "value" : "Перелічує слайди без нотаток доповідача. Коли ви ділитеся презентацією, з нотаток можна прочитати те, що ви говорите. Титульні слайди пропускаються. Ваші власні нотатки ніколи не змінюються."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Liệt kê các trang chiếu không có ghi chú của diễn giả. Khi bạn chia sẻ bài trình chiếu, ghi chú cho mọi người đọc được những lời bạn nói. Bỏ qua trang chiếu tiêu đề. Ghi chú không bao giờ được viết thay bạn."
+            "value" : "Liệt kê các trang chiếu không có ghi chú của diễn giả. Khi bạn chia sẻ bài trình chiếu, ghi chú cho mọi người đọc được những lời bạn nói. Bỏ qua trang chiếu tiêu đề. Ghi chú của riêng bạn không bao giờ bị thay đổi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "列出没有演讲者备注的幻灯片。分享演示文稿时，备注能让大家读到你讲的内容。标题幻灯片会跳过。绝不会替你撰写备注。"
+            "value" : "列出没有演讲者备注的幻灯片。分享演示文稿时，备注能让大家读到你讲的内容。标题幻灯片会跳过。绝不会更改你自己的备注。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "列出沒有演講者備忘稿的投影片。分享簡報時，備忘稿能讓大家讀到你講的內容。標題投影片會略過。絕不會替你撰寫備忘稿。"
+            "value" : "列出沒有演講者備忘稿的投影片。分享簡報時，備忘稿能讓大家讀到你講的內容。標題投影片會略過。絕不會更改你自己的備忘稿。"
           }
         }
       }
@@ -18706,217 +18921,217 @@
         }
       }
     },
-    "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals." : {
+    "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals. Adds prompts to the speaker notes to describe pictures aloud." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يكبّر النص الأساسي إلى 32 نقطة على الأقل حيث تتسع المساحة، بخط واضح وتباعد أكبر بين الأسطر. ويجعل الخلفيات بسيطة، ويزيل الخط المائل والتسطير والأحرف الكبيرة."
+            "value" : "يكبّر النص الأساسي إلى 32 نقطة على الأقل حيث تتسع المساحة، بخط واضح وتباعد أكبر بين الأسطر. ويجعل الخلفيات بسيطة، ويزيل الخط المائل والتسطير والأحرف الكبيرة. يضيف تلميحات إلى ملاحظات المتحدث لوصف الصور بصوت مسموع."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Augmenta el text principal fins a 32 pt com a mínim on hi cap, amb un tipus de lletra clar i més espai entre línies. Deixa els fons llisos i elimina la cursiva, el subratllat i les majúscules."
+            "value" : "Augmenta el text principal fins a 32 pt com a mínim on hi cap, amb un tipus de lletra clar i més espai entre línies. Deixa els fons llisos i elimina la cursiva, el subratllat i les majúscules. Afegeix indicacions a les notes de l’orador per descriure les imatges en veu alta."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zvětší základní text alespoň na 32 pt tam, kde se vejde, čitelným písmem s větším řádkováním. Zjednodušuje pozadí a odstraňuje kurzívu, podtržení a velká písmena."
+            "value" : "Zvětší základní text alespoň na 32 pt tam, kde se vejde, čitelným písmem s větším řádkováním. Zjednodušuje pozadí a odstraňuje kurzívu, podtržení a velká písmena. Do poznámek řečníka přidá nápovědy k popisu obrázků nahlas."
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yn codi’r prif destun i 32 pt o leiaf lle mae’n ffitio, mewn ffont clir gyda mwy o fwlch rhwng llinellau. Yn gwneud cefndiroedd yn blaen, ac yn tynnu italig, tanlinellu a phriflythrennau."
+            "value" : "Yn codi’r prif destun i 32 pt o leiaf lle mae’n ffitio, mewn ffont clir gyda mwy o fwlch rhwng llinellau. Yn gwneud cefndiroedd yn blaen, ac yn tynnu italig, tanlinellu a phriflythrennau. Yn ychwanegu cymhellion at nodiadau’r siaradwr i ddisgrifio lluniau’n uchel."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gør brødteksten mindst 32 pt, hvor der er plads, i en tydelig skrifttype med større linjeafstand. Gør baggrunde ensfarvede og fjerner kursiv, understregning og store bogstaver."
+            "value" : "Gør brødteksten mindst 32 pt, hvor der er plads, i en tydelig skrifttype med større linjeafstand. Gør baggrunde ensfarvede og fjerner kursiv, understregning og store bogstaver. Tilføjer stikord i talernoterne til at beskrive billeder højt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vergrößert Fließtext auf mindestens 32 pt, wo er passt, in einer klaren Schrift mit mehr Zeilenabstand. Macht Hintergründe einfarbig und entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter."
+            "value" : "Vergrößert Fließtext auf mindestens 32 pt, wo er passt, in einer klaren Schrift mit mehr Zeilenabstand. Macht Hintergründe einfarbig und entfernt Kursivschrift, Unterstreichungen und Großschreibung ganzer Wörter. Fügt den Vortragsnotizen Hinweise hinzu, Bilder laut zu beschreiben."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Μεγαλώνει το κύριο κείμενο σε τουλάχιστον 32 pt όπου χωράει, με ευανάγνωστη γραμματοσειρά και μεγαλύτερο διάστιχο. Κάνει τα φόντα απλά και αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία."
+            "value" : "Μεγαλώνει το κύριο κείμενο σε τουλάχιστον 32 pt όπου χωράει, με ευανάγνωστη γραμματοσειρά και μεγαλύτερο διάστιχο. Κάνει τα φόντα απλά και αφαιρεί τα πλάγια, τις υπογραμμίσεις και τα κεφαλαία. Προσθέτει υποδείξεις στις σημειώσεις ομιλητή για να περιγράφετε τις εικόνες φωναχτά."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aumenta el texto principal a 32 pt como mínimo donde cabe, con un tipo de letra claro y más interlineado. Deja los fondos lisos y quita la cursiva, el subrayado y las mayúsculas."
+            "value" : "Aumenta el texto principal a 32 pt como mínimo donde cabe, con un tipo de letra claro y más interlineado. Deja los fondos lisos y quita la cursiva, el subrayado y las mayúsculas. Añade indicaciones a las notas del orador para describir las imágenes en voz alta."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suurentaa leipätekstin vähintään 32 pisteeseen, kun se mahtuu, selkeällä fontilla ja väljemmällä rivivälillä. Yksinkertaistaa taustat ja poistaa kursiivin, alleviivaukset ja suuraakkoset."
+            "value" : "Suurentaa leipätekstin vähintään 32 pisteeseen, kun se mahtuu, selkeällä fontilla ja väljemmällä rivivälillä. Yksinkertaistaa taustat ja poistaa kursiivin, alleviivaukset ja suuraakkoset. Lisää puhujan muistiinpanoihin vihjeitä kuvien kuvailemiseen ääneen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrandit le texte principal à 32 pt au moins là où il tient, dans une police claire avec un interligne plus large. Rend les arrière-plans unis et retire l’italique, le soulignement et les majuscules."
+            "value" : "Agrandit le texte principal à 32 pt au moins là où il tient, dans une police claire avec un interligne plus large. Rend les arrière-plans unis et retire l’italique, le soulignement et les majuscules. Ajoute aux commentaires du présentateur des rappels pour décrire les images à voix haute."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "מגדיל את הטקסט הראשי ל־32 נקודות לפחות היכן שיש מקום, בגופן ברור ובמרווח שורות גדול יותר. הופך רקעים לחלקים ומסיר הטיה, קו תחתון ואותיות גדולות."
+            "value" : "מגדיל את הטקסט הראשי ל־32 נקודות לפחות היכן שיש מקום, בגופן ברור ובמרווח שורות גדול יותר. הופך רקעים לחלקים ומסיר הטיה, קו תחתון ואותיות גדולות. מוסיף להערות הדובר הנחיות לתאר תמונות בקול."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जहाँ जगह हो, मुख्य टेक्स्ट को कम से कम 32 pt करता है, साफ़ फ़ॉन्ट और पंक्तियों के बीच ज़्यादा जगह के साथ। बैकग्राउंड सादा बनाता है, और इटैलिक, रेखांकन और बड़े अक्षर हटाता है।"
+            "value" : "जहाँ जगह हो, मुख्य टेक्स्ट को कम से कम 32 pt करता है, साफ़ फ़ॉन्ट और पंक्तियों के बीच ज़्यादा जगह के साथ। बैकग्राउंड सादा बनाता है, और इटैलिक, रेखांकन और बड़े अक्षर हटाता है। चित्रों का बोलकर वर्णन करने के लिए वक्ता नोट्स में संकेत जोड़ता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Povećava osnovni tekst na najmanje 32 pt gdje stane, u jasnom fontu s većim proredom. Pojednostavljuje pozadine te uklanja kurziv, podcrtavanje i velika slova."
+            "value" : "Povećava osnovni tekst na najmanje 32 pt gdje stane, u jasnom fontu s većim proredom. Pojednostavljuje pozadine te uklanja kurziv, podcrtavanje i velika slova. U bilješke govornika dodaje podsjetnike za opisivanje slika naglas."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Legalább 32 pontosra növeli a törzsszöveget, ahol elfér, jól olvasható betűtípussal és nagyobb sorközzel. Egyszerűvé teszi a háttereket, és eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt."
+            "value" : "Legalább 32 pontosra növeli a törzsszöveget, ahol elfér, jól olvasható betűtípussal és nagyobb sorközzel. Egyszerűvé teszi a háttereket, és eltávolítja a dőlt betűt, az aláhúzást és a csupa nagybetűt. Emlékeztetőket ad az előadói jegyzethez a képek hangos leírásához."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Memperbesar teks isi menjadi minimal 32 pt jika muat, dengan font yang jelas dan spasi baris lebih lebar. Membuat latar belakang polos, serta menghapus huruf miring, garis bawah, dan huruf kapital semua."
+            "value" : "Memperbesar teks isi menjadi minimal 32 pt jika muat, dengan font yang jelas dan spasi baris lebih lebar. Membuat latar belakang polos, serta menghapus huruf miring, garis bawah, dan huruf kapital semua. Menambahkan petunjuk ke catatan pembicara untuk mendeskripsikan gambar secara lisan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Porta il testo principale ad almeno 32 pt dove c’è spazio, con un font chiaro e un’interlinea più ampia. Rende gli sfondi semplici ed elimina corsivo, sottolineature e maiuscole."
+            "value" : "Porta il testo principale ad almeno 32 pt dove c’è spazio, con un font chiaro e un’interlinea più ampia. Rende gli sfondi semplici ed elimina corsivo, sottolineature e maiuscole. Aggiunge alle note del relatore promemoria per descrivere le immagini ad alta voce."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "本文を、収まる場合は32 pt以上にし、読みやすいフォントと広めの行間を使用します。背景を無地にし、斜体、下線、すべて大文字の表記を取り除きます。"
+            "value" : "本文を、収まる場合は32 pt以上にし、読みやすいフォントと広めの行間を使用します。背景を無地にし、斜体、下線、すべて大文字の表記を取り除きます。画像を声に出して説明するためのメモを発表者ノートに追加します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "공간이 있으면 본문을 32pt 이상으로 키우고, 읽기 쉬운 서체와 더 넓은 줄 간격을 사용합니다. 배경을 단순하게 만들고 기울임꼴, 밑줄, 전체 대문자를 없앱니다."
+            "value" : "공간이 있으면 본문을 32pt 이상으로 키우고, 읽기 쉬운 서체와 더 넓은 줄 간격을 사용합니다. 배경을 단순하게 만들고 기울임꼴, 밑줄, 전체 대문자를 없앱니다. 그림을 소리 내어 설명하도록 발표자 노트에 안내를 추가합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membesarkan teks isi kepada sekurang-kurangnya 32 pt jika muat, dalam fon yang jelas dengan jarak baris yang lebih luas. Menjadikan latar belakang kosong, serta membuang huruf condong, garis bawah dan huruf besar semua."
+            "value" : "Membesarkan teks isi kepada sekurang-kurangnya 32 pt jika muat, dalam fon yang jelas dengan jarak baris yang lebih luas. Menjadikan latar belakang kosong, serta membuang huruf condong, garis bawah dan huruf besar semua. Menambah petunjuk pada nota penceramah untuk menerangkan gambar secara lisan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gjør brødteksten minst 32 pt der den får plass, i en tydelig skrifttype med større linjeavstand. Gjør bakgrunner ensfargede og fjerner kursiv, understreking og store bokstaver."
+            "value" : "Gjør brødteksten minst 32 pt der den får plass, i en tydelig skrifttype med større linjeavstand. Gjør bakgrunner ensfargede og fjerner kursiv, understreking og store bokstaver. Legger til stikkord i talernotatene for å beskrive bilder høyt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vergroot de hoofdtekst tot minstens 32 pt waar dat past, in een duidelijk lettertype met meer regelafstand. Maakt achtergronden effen en verwijdert cursief, onderstreping en hoofdletters."
+            "value" : "Vergroot de hoofdtekst tot minstens 32 pt waar dat past, in een duidelijk lettertype met meer regelafstand. Maakt achtergronden effen en verwijdert cursief, onderstreping en hoofdletters. Voegt aanwijzingen toe aan de sprekersnotities om afbeeldingen hardop te beschrijven."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Powiększa tekst główny do co najmniej 32 pt tam, gdzie się mieści, czytelnym krojem pisma z większymi odstępami między wierszami. Upraszcza tła oraz usuwa kursywę, podkreślenia i wielkie litery."
+            "value" : "Powiększa tekst główny do co najmniej 32 pt tam, gdzie się mieści, czytelnym krojem pisma z większymi odstępami między wierszami. Upraszcza tła oraz usuwa kursywę, podkreślenia i wielkie litery. Dodaje do notatek prelegenta podpowiedzi, aby opisywać obrazy na głos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aumenta o texto principal para pelo menos 32 pt onde couber, em uma fonte clara com mais espaço entre linhas. Deixa os fundos lisos e remove itálico, sublinhado e maiúsculas."
+            "value" : "Aumenta o texto principal para pelo menos 32 pt onde couber, em uma fonte clara com mais espaço entre linhas. Deixa os fundos lisos e remove itálico, sublinhado e maiúsculas. Adiciona às anotações do orador lembretes para descrever as imagens em voz alta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aumenta o texto principal para, pelo menos, 32 pt onde couber, num tipo de letra claro com mais espaço entre linhas. Torna os fundos lisos e remove o itálico, o sublinhado e as maiúsculas."
+            "value" : "Aumenta o texto principal para, pelo menos, 32 pt onde couber, num tipo de letra claro com mais espaço entre linhas. Torna os fundos lisos e remove o itálico, o sublinhado e as maiúsculas. Adiciona às notas do orador lembretes para descrever as imagens em voz alta."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mărește textul principal la cel puțin 32 pt unde încape, cu un font clar și spațiere mai mare între rânduri. Simplifică fundalurile și elimină cursivele, sublinierile și majusculele."
+            "value" : "Mărește textul principal la cel puțin 32 pt unde încape, cu un font clar și spațiere mai mare între rânduri. Simplifică fundalurile și elimină cursivele, sublinierile și majusculele. Adaugă indicații în notele vorbitorului pentru descrierea imaginilor cu voce tare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Увеличивает основной текст минимум до 32 пт там, где он помещается, чётким шрифтом с большим межстрочным интервалом. Делает фоны простыми, убирает курсив, подчёркивание и прописные буквы."
+            "value" : "Увеличивает основной текст минимум до 32 пт там, где он помещается, чётким шрифтом с большим межстрочным интервалом. Делает фоны простыми, убирает курсив, подчёркивание и прописные буквы. Добавляет в заметки докладчика подсказки, чтобы описывать изображения вслух."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zväčší základný text aspoň na 32 pt tam, kde sa zmestí, čitateľným písmom s väčším riadkovaním. Zjednodušuje pozadia a odstraňuje kurzívu, podčiarknutie a veľké písmená."
+            "value" : "Zväčší základný text aspoň na 32 pt tam, kde sa zmestí, čitateľným písmom s väčším riadkovaním. Zjednodušuje pozadia a odstraňuje kurzívu, podčiarknutie a veľké písmená. Do poznámok rečníka pridá pomôcky na opis obrázkov nahlas."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Osnovno besedilo poveča na vsaj 32 pt, kjer je dovolj prostora, v jasni pisavi z večjim razmikom med vrsticami. Poenostavi ozadja ter odstrani ležeči tisk, podčrtavanje in velike črke."
+            "value" : "Osnovno besedilo poveča na vsaj 32 pt, kjer je dovolj prostora, v jasni pisavi z večjim razmikom med vrsticami. Poenostavi ozadja ter odstrani ležeči tisk, podčrtavanje in velike črke. V govornikove opombe doda iztočnice za opisovanje slik na glas."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gör brödtexten minst 32 pt där den får plats, i ett tydligt typsnitt med större radavstånd. Gör bakgrunder enfärgade och tar bort kursiv stil, understrykningar och versaler."
+            "value" : "Gör brödtexten minst 32 pt där den får plats, i ett tydligt typsnitt med större radavstånd. Gör bakgrunder enfärgade och tar bort kursiv stil, understrykningar och versaler. Lägger till talstöd i talaranteckningarna för att beskriva bilder högt."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เพิ่มขนาดข้อความหลักเป็นอย่างน้อย 32 pt ในที่ที่มีพื้นที่พอ ด้วยแบบอักษรที่ชัดเจนและระยะห่างระหว่างบรรทัดมากขึ้น ทำพื้นหลังให้เรียบ และเอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก"
+            "value" : "เพิ่มขนาดข้อความหลักเป็นอย่างน้อย 32 pt ในที่ที่มีพื้นที่พอ ด้วยแบบอักษรที่ชัดเจนและระยะห่างระหว่างบรรทัดมากขึ้น ทำพื้นหลังให้เรียบ และเอาตัวเอียง ขีดเส้นใต้ และตัวพิมพ์ใหญ่ทั้งหมดออก เพิ่มคำแนะนำในบันทึกย่อของผู้บรรยายเพื่อให้อธิบายรูปภาพด้วยเสียงพูด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gövde metnini, sığdığı yerlerde net bir yazı tipi ve daha geniş satır aralığıyla en az 32 pt yapar. Arka planları sadeleştirir; italikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır."
+            "value" : "Gövde metnini, sığdığı yerlerde net bir yazı tipi ve daha geniş satır aralığıyla en az 32 pt yapar. Arka planları sadeleştirir; italikleri, altı çizili metinleri ve tümü büyük harfleri kaldırır. Resimleri sesli betimlemeniz için konuşmacı notlarına ipuçları ekler."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Збільшує основний текст щонайменше до 32 пт там, де він уміщується, чітким шрифтом із більшим міжрядковим інтервалом. Робить тло простим, прибирає курсив, підкреслення й великі літери."
+            "value" : "Збільшує основний текст щонайменше до 32 пт там, де він уміщується, чітким шрифтом із більшим міжрядковим інтервалом. Робить тло простим, прибирає курсив, підкреслення й великі літери. Додає до нотаток доповідача підказки, щоб описувати зображення вголос."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tăng chữ nội dung lên ít nhất 32 pt ở nơi đủ chỗ, bằng phông chữ rõ ràng với giãn dòng rộng hơn. Làm nền đơn giản, bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ."
+            "value" : "Tăng chữ nội dung lên ít nhất 32 pt ở nơi đủ chỗ, bằng phông chữ rõ ràng với giãn dòng rộng hơn. Làm nền đơn giản, bỏ chữ nghiêng, gạch chân và chữ in hoa toàn bộ. Thêm lời nhắc vào ghi chú của diễn giả để mô tả hình ảnh thành lời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在空间允许时将正文放大到至少 32 pt，使用清晰的字体和更宽的行距。将背景改为纯色，并去除斜体、下划线和全大写。"
+            "value" : "在空间允许时将正文放大到至少 32 pt，使用清晰的字体和更宽的行距。将背景改为纯色，并去除斜体、下划线和全大写。在演讲者备注中添加提示，提醒你口头描述图片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在空間允許時將內文放大到至少 32 pt，使用清晰的字體和較寬的行距。將背景改為純色，並移除斜體、底線和全大寫。"
+            "value" : "在空間允許時將內文放大到至少 32 pt，使用清晰的字體和較寬的行距。將背景改為純色，並移除斜體、底線和全大寫。在演講者備忘稿中加入提示，提醒你口頭描述圖片。"
           }
         }
       }
@@ -24507,6 +24722,221 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "演講者備忘稿"
+          }
+        }
+      }
+    },
+    "Speaking prompts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تلميحات التحدث"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicacions per parlar"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nápovědy k mluvení"
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cymhellion siarad"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talestikord"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprechhinweise"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Υποδείξεις ομιλίας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicaciones para hablar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puhevihjeet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rappels de description orale"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "הנחיות לדיבור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बोलने के संकेत"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podsjetnici za govor"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emlékeztetők a beszédhez"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Petunjuk bicara"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Promemoria per parlare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読み上げメモ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "말하기 안내"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Petunjuk bercakap"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talestikkord"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spreekaanwijzingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podpowiedzi do mówienia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembretes de fala"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembretes de fala"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indicații de vorbire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Подсказки для речи"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomôcky na hovorenie"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iztočnice za govor"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Talstöd"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คำแนะนำสำหรับการพูด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konuşma ipuçları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підказки для мовлення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lời nhắc khi nói"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "口述提示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "口述提示"
           }
         }
       }

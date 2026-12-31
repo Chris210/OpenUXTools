@@ -70,6 +70,7 @@ var AccessibleSlidesEngine = (function(exports) {
 	var COGA = "W3C Making Content Usable (2021)";
 	var HOME_OFFICE = "Home Office accessibility posters (2016)";
 	var OTERMANS = "Otermans et al. (2026)";
+	var WAI_EVENTS = "W3C Making Events Accessible (2022)";
 	var DEFINITIONS = [
 		{
 			id: "text-contrast",
@@ -536,8 +537,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			standard: "neurodivergent",
 			group: "Focus and orientation",
 			title: "Speaker notes",
-			description: "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Notes are never written for you.",
-			reference: "W3C Making Events Accessible (2022)",
+			description: "Lists slides with no speaker notes. When you share the presentation, notes give people the words you say. Title slides are skipped. Your own notes are never changed.",
+			reference: WAI_EVENTS,
 			behaviour: "flag",
 			defaultOn: true
 		},
@@ -550,6 +551,16 @@ var AccessibleSlidesEngine = (function(exports) {
 			reference: "Microsoft Accessibility Checker rules (2026)",
 			behaviour: "auto",
 			defaultOn: true
+		},
+		{
+			id: "speaking-prompts",
+			standard: "neurodivergent",
+			group: "Focus and orientation",
+			title: "Speaking prompts",
+			description: "Adds reminders at the top of the speaker notes to say aloud what each picture, chart, table and video shows, for people who cannot see the slides. Uses alt text you have checked. Your own notes stay as they are below.",
+			reference: WAI_EVENTS,
+			behaviour: "auto",
+			defaultOn: false
 		}
 	];
 	/** Who each change mainly helps. Sources for each tag are listed in the README. */
@@ -1129,8 +1140,8 @@ var AccessibleSlidesEngine = (function(exports) {
 			first: true,
 			note: "",
 			settings: { minimumPointSize: 32 },
-			description: "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals.",
-			...these("dyslexia-font", "larger-text", "line-spacing", "left-aligned", "bold-emphasis", "no-capitals", "plain-backgrounds", "pattern-fills", "text-contrast", "non-text-contrast", "text-pictures", "panel-colour")
+			description: "Raises body text to at least 32 pt where it fits, in a clear font with more line spacing. Makes backgrounds plain, and removes italics, underlining and capitals. Adds prompts to the speaker notes to describe pictures aloud.",
+			...these("dyslexia-font", "larger-text", "line-spacing", "left-aligned", "bold-emphasis", "no-capitals", "plain-backgrounds", "pattern-fills", "text-contrast", "non-text-contrast", "text-pictures", "panel-colour", "speaking-prompts")
 		},
 		{
 			id: "deaf-hard-of-hearing",
@@ -1162,8 +1173,12 @@ var AccessibleSlidesEngine = (function(exports) {
 			first: true,
 			note: "",
 			settings: {},
-			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds.",
-			on: on$1((c) => ["hidden-text", "section-names"].includes(c.id)),
+			description: "Fixes accessibility problems, such as contrast and reading order. Keeps your fonts, text sizes and backgrounds. Adds prompts to the speaker notes to describe pictures aloud.",
+			on: on$1((c) => [
+				"hidden-text",
+				"section-names",
+				"speaking-prompts"
+			].includes(c.id)),
 			lists: everything
 		}
 	];
@@ -11660,7 +11675,8 @@ var AccessibleSlidesEngine = (function(exports) {
 		newWording: true,
 		pictureColours: true,
 		offers: true,
-		headings: true
+		headings: true,
+		speakingPrompts: true
 	};
 	var Context = class {
 		*slides() {
@@ -11757,7 +11773,8 @@ var AccessibleSlidesEngine = (function(exports) {
 				...options.titles ? { titles: Object.fromEntries(Object.entries(options.titles).map(([key, d]) => [key, {
 					...d,
 					text: plainText(d.text ?? "").replace(/\s+/g, " ")
-				}])) } : {}
+				}])) } : {},
+				...options.speakingPrompts ? { speakingPrompts: Object.fromEntries(Object.entries(options.speakingPrompts).map(([slide, text]) => [slide, plainText(text)])) } : {}
 			};
 			this.settings = {
 				...DEFAULT_SETTINGS,
@@ -12834,8 +12851,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 	};
 	// engine/src/review-notes.ts
-	var REL$1 = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-	var CT$1 = "application/vnd.openxmlformats-officedocument.presentationml";
+	var REL$2 = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+	var CT$2 = "application/vnd.openxmlformats-officedocument.presentationml";
 	var AUTHOR = "EverySlide";
 	/** The author name used before the app was called EverySlide. */
 	var OLD_AUTHOR = "Accessible Slides";
@@ -12862,8 +12879,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			authorsPath = "ppt/commentAuthors.xml";
 			doc = parseXml(`<p:cmAuthorLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
 			pkg.putXml(authorsPath, doc);
-			pkg.addRelationship("ppt/presentation.xml", `${REL$1}/commentAuthors`, "commentAuthors.xml");
-			pkg.addContentType(authorsPath, `${CT$1}.commentAuthors+xml`);
+			pkg.addRelationship("ppt/presentation.xml", `${REL$2}/commentAuthors`, "commentAuthors.xml");
+			pkg.addContentType(authorsPath, `${CT$2}.commentAuthors+xml`);
 		}
 		const root = doc.documentElement;
 		const authors = kids(root, NS.p, "cmAuthor");
@@ -12997,8 +13014,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			commentsPath = nextFreePath(pkg, (n) => `ppt/comments/comment${n}.xml`);
 			doc = parseXml(`<p:cmLst xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"/>`);
 			pkg.putXml(commentsPath, doc);
-			pkg.addRelationship(slide.path, `${REL$1}/comments`, relative("ppt/slides", commentsPath));
-			pkg.addContentType(commentsPath, `${CT$1}.comments+xml`);
+			pkg.addRelationship(slide.path, `${REL$2}/comments`, relative("ppt/slides", commentsPath));
+			pkg.addContentType(commentsPath, `${CT$2}.comments+xml`);
 		}
 		const cm = doc.createElementNS(NS.p, "p:cm");
 		cm.setAttribute("authorId", author);
@@ -13087,9 +13104,9 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (!presDoc || !list) return false;
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, parseXml(xml));
-		pkg.addRelationship(slidePath, `${REL$1}/slideLayout`, relative("ppt/slides", layoutPath));
-		pkg.addContentType(slidePath, `${CT$1}.slide+xml`);
-		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$1}/slide`, relative("ppt", slidePath));
+		pkg.addRelationship(slidePath, `${REL$2}/slideLayout`, relative("ppt/slides", layoutPath));
+		pkg.addContentType(slidePath, `${CT$2}.slide+xml`);
+		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$2}/slide`, relative("ppt", slidePath));
 		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
@@ -13197,8 +13214,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		return kids(kid(timing, NS.p, "tnLst") ?? timing).length > 0;
 	}
 	// engine/src/split.ts
-	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-	var CT = "application/vnd.openxmlformats-officedocument.presentationml";
+	var REL$1 = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+	var CT$1 = "application/vnd.openxmlformats-officedocument.presentationml";
 	/** Relationship types a copied slide can share with the slide it copies (a "slide" one is a link to another slide). */
 	var SHAREABLE = /\/(slide|slideLayout|image|hyperlink|media|audio|video)$/;
 	/** Relationship types that belong to one slide and are not copied. */
@@ -13458,7 +13475,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function addSlideAfter(pkg, presDoc, list, after, doc, source) {
 		const slidePath = nextFreePath(pkg, (n) => `ppt/slides/slide${n}.xml`);
 		pkg.putXml(slidePath, doc);
-		pkg.addContentType(slidePath, `${CT}.slide+xml`);
+		pkg.addContentType(slidePath, `${CT$1}.slide+xml`);
 		const slash = source.path.lastIndexOf("/");
 		const sourceRels = pkg.xml(`${source.path.slice(0, slash)}/_rels/${source.path.slice(slash + 1)}.rels`);
 		if (sourceRels?.documentElement) {
@@ -13466,7 +13483,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 			for (const rel of kids(rels.documentElement, NS.rel, "Relationship")) if (NOT_COPIED.test(rel.getAttribute("Type") ?? "")) remove(rel);
 			pkg.putXml(`ppt/slides/_rels/${slidePath.slice(11)}.rels`, rels);
 		}
-		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL}/slide`, relative("ppt", slidePath));
+		const rid = pkg.addRelationship("ppt/presentation.xml", `${REL$1}/slide`, relative("ppt", slidePath));
 		const id = nextSlideId(list);
 		const sldId = presDoc.createElementNS(NS.p, "p:sldId");
 		sldId.setAttribute("id", String(id));
@@ -15661,6 +15678,199 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		}
 		return out;
 	}
+	// engine/src/speaking-prompts.ts
+	/** The first line of the prompts. It is how a later run knows them, so it never changes. */
+	var PROMPTS_HEADING = "Speaking prompts (EverySlide)";
+	var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+	var CT = "application/vnd.openxmlformats-officedocument";
+	var notesPath = (slide, pkg) => pkg.rels(slide.path).find((r) => r.type.endsWith("/notesSlide"))?.target;
+	var paragraphsIn = (el) => kids(kid(el, NS.p, "txBody") ?? el, NS.a, "p").map((p) => paragraphText(p).trim());
+	/** The presenter's own words in a slide's notes, without the prompts, and whether prompts are there. */
+	function readNotes(pkg, slide) {
+		const part = notesPath(slide, pkg);
+		const doc = part ? pkg.xml(part) : null;
+		let prompted = false;
+		return {
+			own: (doc ? shapes(doc) : []).filter((s) => s.role !== "footer" && shapeText(s.el)).flatMap(({ el }) => {
+				const lines = paragraphsIn(el);
+				const from = lines.indexOf(PROMPTS_HEADING);
+				if (from < 0) return lines;
+				prompted = true;
+				const to = lines.indexOf("", from);
+				return [...lines.slice(0, from), ...to < 0 ? [] : lines.slice(to)];
+			}).join("\n").trim(),
+			prompted
+		};
+	}
+	var NOTES_ROOT = `xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"`;
+	var TREE_START = "<p:spTree><p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>";
+	var slidePicture = (place = "") => `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Slide Image Placeholder 1"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg"${place && " idx=\"2\""}/></p:nvPr></p:nvSpPr><p:spPr>${place}</p:spPr></p:sp>`;
+	var notesBox = (id, place = "") => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Notes Placeholder ${id - 1}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body"${place && " sz=\"quarter\""} idx="${place ? 3 : 1}"/></p:nvPr></p:nvSpPr><p:spPr>${place}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>`;
+	/** The presentation's notes master, added if there is none, as every notes page needs one. Null when there is no theme to give it. */
+	function notesMaster(pkg) {
+		const pres = "ppt/presentation.xml";
+		const known = pkg.rels(pres).find((r) => r.type.endsWith("/notesMaster"))?.target;
+		if (known) return known;
+		const theme = pkg.templateParts().find((p) => p.kind === "theme");
+		const root = pkg.xml(pres)?.documentElement;
+		if (!theme || !root) return null;
+		const themePath = nextFreePath(pkg, (n) => `ppt/theme/theme${n}.xml`);
+		pkg.putXml(themePath, parseXml(serializeXml(theme.doc)));
+		pkg.addContentType(themePath, `${CT}.theme+xml`);
+		const links = (part) => part.replace(/([^/]+)$/, "_rels/$1.rels");
+		const themeLinks = pkg.xml(links(theme.path));
+		if (themeLinks) pkg.putXml(links(themePath), parseXml(serializeXml(themeLinks)));
+		const size = kid(root, NS.p, "notesSz");
+		const [cx, cy] = [Number(size?.getAttribute("cx")) || 6858e3, Number(size?.getAttribute("cy")) || 9144e3];
+		const at = (x, y, w, h) => `<a:xfrm><a:off x="${Math.round(x)}" y="${Math.round(y)}"/><a:ext cx="${Math.round(w)}" cy="${Math.round(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`;
+		const width = Math.min(cx * .8, cy * .34 * pkg.slideWidth / pkg.slideHeight);
+		const height = width * pkg.slideHeight / pkg.slideWidth;
+		const master = nextFreePath(pkg, (n) => `ppt/notesMasters/notesMaster${n}.xml`);
+		pkg.putXml(master, parseXml(`<p:notesMaster ${NOTES_ROOT}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>${TREE_START}` + slidePicture(at((cx - width) / 2, cy * .125, width, height)) + notesBox(3, at(cx * .1, cy * .48, cx * .8, cy * .4)) + "</p:spTree></p:cSld><p:clrMap bg1=\"lt1\" tx1=\"dk1\" bg2=\"lt2\" tx2=\"dk2\" accent1=\"accent1\" accent2=\"accent2\" accent3=\"accent3\" accent4=\"accent4\" accent5=\"accent5\" accent6=\"accent6\" hlink=\"hlink\" folHlink=\"folHlink\"/><p:notesStyle><a:lvl1pPr marL=\"0\" algn=\"l\"><a:defRPr sz=\"1200\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill><a:latin typeface=\"+mn-lt\"/><a:ea typeface=\"+mn-ea\"/><a:cs typeface=\"+mn-cs\"/></a:defRPr></a:lvl1pPr></p:notesStyle></p:notesMaster>"));
+		pkg.addContentType(master, `${CT}.presentationml.notesMaster+xml`);
+		pkg.addRelationship(master, `${REL}/theme`, relative("ppt/notesMasters", themePath));
+		const list = make(root.ownerDocument, NS.p, "p:notesMasterIdLst");
+		const entry = make(root.ownerDocument, NS.p, "p:notesMasterId");
+		entry.setAttributeNS(NS.r, "r:id", pkg.addRelationship(pres, `${REL}/notesMaster`, relative("ppt", master)));
+		list.appendChild(entry);
+		insertOrdered(root, list, [
+			"sldMasterIdLst",
+			"notesMasterIdLst",
+			"handoutMasterIdLst",
+			"sldIdLst",
+			"sldSz",
+			"notesSz"
+		]);
+		pkg.touch(pres);
+		return master;
+	}
+	/** The slide's notes page, added if there is none. */
+	function notesPage(pkg, slide) {
+		const known = notesPath(slide, pkg);
+		const doc = known ? pkg.xml(known) : null;
+		if (known) return doc && {
+			part: known,
+			doc
+		};
+		const master = notesMaster(pkg);
+		if (!master) return null;
+		const part = nextFreePath(pkg, (n) => `ppt/notesSlides/notesSlide${n}.xml`);
+		const page = parseXml(`<p:notes ${NOTES_ROOT}><p:cSld>${TREE_START}${slidePicture()}${notesBox(3)}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`);
+		pkg.putXml(part, page);
+		pkg.addContentType(part, `${CT}.presentationml.notesSlide+xml`);
+		pkg.addRelationship(part, `${REL}/notesMaster`, relative("ppt/notesSlides", master));
+		pkg.addRelationship(part, `${REL}/slide`, relative("ppt/notesSlides", slide.path));
+		pkg.addRelationship(slide.path, `${REL}/notesSlide`, relative(slide.path.slice(0, slide.path.lastIndexOf("/")), part));
+		return {
+			part,
+			doc: page
+		};
+	}
+	/** Puts the prompts above the presenter's own notes, which are not changed. False when the notes cannot be written. */
+	function writePrompts(pkg, slide, lines) {
+		const page = notesPage(pkg, slide);
+		const tree = page && spTree(page.doc);
+		if (!page || !tree) return false;
+		const notes = () => shapes(page.doc).find((s) => s.placeholder?.type === "body" && kid(s.el, NS.p, "txBody"));
+		if (!notes()) tree.appendChild(page.doc.importNode(parseXml(notesBox(maxShapeId(page.doc) + 1).replace("<p:sp>", `<p:sp ${NOTES_ROOT}>`)).documentElement, true));
+		const body = kid(notes().el, NS.p, "txBody");
+		const first = kid(body, NS.a, "p");
+		const paragraph = (text, bold = false) => `<a:p>${text && `<a:r>${bold ? "<a:rPr b=\"1\"/>" : ""}<a:t>${escapeXml(text)}</a:t></a:r>`}</a:p>`;
+		const own = paragraphsIn(notes().el).some(Boolean);
+		const added = parseXml(`<a:x xmlns:a="${NS.a}">${paragraph(PROMPTS_HEADING, true)}${lines.map((line) => paragraph(line)).join("")}${own ? paragraph("") : ""}</a:x>`);
+		for (const p of kids(added.documentElement)) body.insertBefore(page.doc.importNode(p, true), first);
+		if (!own && first) body.removeChild(first);
+		pkg.touch(page.part);
+		return true;
+	}
+	/** What to say when the alt text has been checked by a person. */
+	var DESCRIBE = {
+		picture: "Describe the picture",
+		chart: "Describe the chart",
+		diagram: "Describe the diagram",
+		table: "Describe the table",
+		equation: "Read the equation aloud",
+		video: "Before you play the video, describe it"
+	};
+	/** What to say when it has not, for one or for several. An unchecked guess is never given to someone to read out. */
+	var REMIND = {
+		picture: ["Say what the picture shows and why it is here.", (n) => `Say what the ${n} pictures show and why they are here.`],
+		chart: ["Say what the chart shows and its main point.", (n) => `Say what the ${n} charts show and their main points.`],
+		diagram: ["Say what the diagram shows and its main point.", (n) => `Say what the ${n} diagrams show and their main points.`],
+		table: ["Say what the table compares and its main point.", (n) => `Say what the ${n} tables compare and their main points.`],
+		equation: ["Read the equation aloud.", (n) => `Read the ${n} equations aloud.`],
+		video: ["Say what happens on screen before you play the video.", (n) => `Say what happens on screen before you play each of the ${n} videos.`]
+	};
+	/** What a listener would miss on a slide, in reading order, with its alt text ('' when nobody has checked it). */
+	function visuals(ctx, slide) {
+		const images = new Map(slideImages(ctx, slide).map(({ info, shape }) => [shape.el, info]));
+		const diagrams = undescribedDiagrams(slide);
+		const described = /* @__PURE__ */ new Set();
+		const out = [];
+		for (const { el, kind, cNvPr } of shapes(slide.doc)) {
+			if (described.has(el.parentNode)) {
+				described.add(el);
+				continue;
+			}
+			const info = images.get(el);
+			if (info) {
+				const draft = ctx.options.altText?.[info.key];
+				if (!info.decorative) out.push({
+					el,
+					kind: info.kind,
+					alt: info.needsAltText || draft && !draft.reviewed ? "" : info.altText
+				});
+				continue;
+			}
+			const isTable = kind === "graphicFrame" && desc(el, NS.a, "tbl").length > 0;
+			if (!cNvPr || !isTable && kind !== "grpSp") continue;
+			const text = (cNvPr.getAttribute("descr") ?? "").trim();
+			const decorative = isDecorative(cNvPr);
+			const alt = isPoorAlt(text) ? "" : text;
+			if (kind === "grpSp" && (alt || decorative)) described.add(el);
+			if (!decorative && (alt || isTable || diagrams.has(el))) out.push({
+				el,
+				kind: isTable ? "table" : "diagram",
+				alt
+			});
+		}
+		return out;
+	}
+	function promptLines(found) {
+		const unchecked = found.filter((v) => !v.alt).map((v) => v.kind);
+		const lines = found.map(({ kind, alt }) => {
+			const [one, several] = REMIND[kind];
+			const n = unchecked.filter((k) => k === kind).length;
+			return alt ? `${DESCRIBE[kind]}: ${alt.replace(/\s+/g, " ")}` : n > 1 ? several(n) : one;
+		});
+		return [...new Set(lines)];
+	}
+	function checkSpeakingPrompts(ctx) {
+		for (const slide of ctx.slides()) {
+			if (isAddedSlide(slide) || isContinued(slide)) continue;
+			const { own, prompted } = readNotes(ctx.pkg, slide);
+			if (prompted) continue;
+			const said = squash(own);
+			const found = visuals(ctx, slide).filter(({ alt }) => {
+				const words = squash(alt);
+				return !(words.split(" ").length >= 3 && said.includes(words));
+			});
+			if (!found.length) continue;
+			const written = (ctx.options.speakingPrompts?.[slide.number] ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
+			const lines = written.length ? written : promptLines(found);
+			ctx.mark(`speaking-prompts:${slide.number}`, slide, found.map((v) => v.el));
+			if (ctx.report("speaking-prompts", slide.number, {
+				count: lines.length,
+				severity: "suggestion",
+				suggestion: lines.join("\n"),
+				detail: `${plural(found.length, "visual")} to describe aloud for people who cannot see ${found.length === 1 ? "it" : "them"}. The prompts go at the top of the speaker notes.`
+			}) && !writePrompts(ctx.pkg, slide, lines)) {
+				const item = ctx.items.at(-1);
+				item.changed = 0;
+				ctx.flag(item);
+			}
+		}
+	}
 	// engine/src/checks-slide.ts
 	function checkTiming(ctx) {
 		for (const slide of ctx.slides()) {
@@ -15834,6 +16044,11 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 	function titleShape(slide) {
 		return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === "title");
 	}
+	/** True for a slide that carries on from the one before, made by an earlier run. */
+	function isContinued(slide) {
+		const title = titleShape(slide);
+		return !!title && desc(title.el, NS.a, "r").some(isContinuedLabel);
+	}
 	function suggestTitle(ctx, slide) {
 		for (const shape of shapes(slide.doc)) {
 			if (shape.role !== "body" && shape.role !== "subtitle") continue;
@@ -15906,11 +16121,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		const first = ctx.pkg.slides.find((s) => !isAddedSlide(s));
 		for (const slide of ctx.slides()) {
 			if (isAddedSlide(slide) || slide === first || slide.layout?.documentElement?.getAttribute("type") === "title") continue;
-			const title = titleShape(slide);
-			if (title?.placeholder?.type === "ctrTitle" || title && desc(title.el, NS.a, "r").some(isContinuedLabel)) continue;
-			const part = slide.rels.find((r) => r.type.endsWith("/notesSlide"))?.target;
-			const notes = part ? ctx.pkg.xml(part) : null;
-			if (!notes || !shapes(notes).some((s) => s.role !== "footer" && shapeText(s.el))) missing.push(slide.number);
+			if (titleShape(slide)?.placeholder?.type === "ctrTitle" || isContinued(slide)) continue;
+			if (!readNotes(ctx.pkg, slide).own) missing.push(slide.number);
 		}
 		if (!missing.length) return;
 		ctx.report("speaker-notes", 0, {
@@ -16137,6 +16349,8 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		/^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i,
 		/\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i
 	];
+	/** True for alt text that an app made up or that only names the file. */
+	var isPoorAlt = (altText) => POOR_ALT.some((re) => re.test(altText));
 	function graphicKind(el) {
 		if (el.localName === "pic") return desc(el, NS.a, "videoFile").length > 0 ? "video" : "picture";
 		if (el.localName === "graphicFrame") {
@@ -16190,7 +16404,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 				mediaPath,
 				altText,
 				decorative,
-				needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText)))
+				needsAltText: !decorative && (!altText || isPoorAlt(altText))
 			};
 			if (kind === "chart") {
 				const part = chartPart(slide, shape.el);
@@ -17323,6 +17537,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		checkRewardSymbols,
 		checkLeftoverText,
 		checkSpeakerNotes,
+		checkSpeakingPrompts,
 		checkOverviewSlide,
 		checkSlideNumbers,
 		checkLanguage,

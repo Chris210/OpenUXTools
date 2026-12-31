@@ -233,6 +233,11 @@ final class AppModel {
     var captionsBeingWritten: String?
     /// Why captions could not be written or read, and for which video.
     var captionNote: (key: String, text: String)?
+    /// Speaking prompts the person rewrote, by slide number (see AppModelPrompts.swift).
+    var speakingPrompts: [String: String] = [:]
+    var promptTask: Task<Void, Never>?
+    /// The item whose prompts could not be reworded.
+    var promptProblem: String?
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
     /// Plain-English wording to use, by slide number, then the paragraph as written.
@@ -879,6 +884,7 @@ final class AppModel {
             newWording = kept.newWording
             offers = kept.offers
             headings = kept.headings
+            speakingPrompts = kept.speakingPrompts
         }
         beforeDeck = DeckVersion(slot: "before", data: data)
         exportFormat = startingFormat
@@ -967,6 +973,10 @@ final class AppModel {
         headings = [:]
         headingDrafts = [:]
         writtenHeadings = []
+        speakingPrompts = [:]
+        promptTask?.cancel()
+        promptTask = nil
+        promptProblem = nil
         previewRebuild.cancel()
         copyTask?.cancel()
         suggestionTask?.cancel()
@@ -1049,6 +1059,7 @@ final class AppModel {
         if !offers.isEmpty { options.offers = Array(offers) }
         if !headings.isEmpty { options.headings = headings }
         if !pictureColours.isEmpty { options.pictureColours = pictureColours }
+        if !speakingPrompts.isEmpty { options.speakingPrompts = speakingPrompts }
         return options
     }
 
@@ -1510,7 +1521,7 @@ final class AppModel {
 
     private var answers: DeckAnswers {
         get {
-            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording, speakingPrompts: speakingPrompts,
                         offers: offers, headings: headings, enabled: enabled, settings: settings, limits: reviewLimits)
         }
         set {
@@ -1523,6 +1534,7 @@ final class AppModel {
             newWording = newValue.newWording
             offers = newValue.offers
             headings = newValue.headings
+            speakingPrompts = newValue.speakingPrompts
             // Together, so a half-set profile is never kept as Custom.
             isSettingProfile = true
             if enabled != newValue.enabled { enabled = newValue.enabled }

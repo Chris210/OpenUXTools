@@ -18,6 +18,7 @@ import type { AltTextDecision } from './context.ts';
 import { drawnBox, overlaps } from './geometry.ts';
 import { BACKGROUND_COLOURS, ENGINE_TEXT_LANGUAGE } from './catalogue.ts';
 import { addSlideComment, isAddedSlide, isReviewSlide } from './review-notes.ts';
+import { readNotes } from './speaking-prompts.ts';
 
 // --- Timing (WCAG 2.2.2) ------------------------------------------------------
 
@@ -194,6 +195,12 @@ function titleShape(slide: Slide): ShapeInfo | undefined {
   return shapes(slide.doc, { intoGroups: false }).find((s) => s.role === 'title');
 }
 
+/** True for a slide that carries on from the one before, made by an earlier run. */
+export function isContinued(slide: Slide): boolean {
+  const title = titleShape(slide);
+  return !!title && desc(title.el, NS.a, 'r').some(isContinuedLabel);
+}
+
 export function suggestTitle(ctx: Context, slide: Slide): string {
   for (const shape of shapes(slide.doc)) {
     if (shape.role !== 'body' && shape.role !== 'subtitle') continue;
@@ -284,11 +291,8 @@ export function checkSpeakerNotes(ctx: Context): void {
   for (const slide of ctx.slides()) {
     // Slides EverySlide added, including those that carry on from the one before, and title slides.
     if (isAddedSlide(slide) || slide === first || slide.layout?.documentElement?.getAttribute('type') === 'title') continue;
-    const title = titleShape(slide);
-    if (title?.placeholder?.type === 'ctrTitle' || (title && desc(title.el, NS.a, 'r').some(isContinuedLabel))) continue;
-    const part = slide.rels.find((r) => r.type.endsWith('/notesSlide'))?.target;
-    const notes = part ? ctx.pkg.xml(part) : null;
-    if (!notes || !shapes(notes).some((s) => s.role !== 'footer' && shapeText(s.el))) missing.push(slide.number);
+    if (titleShape(slide)?.placeholder?.type === 'ctrTitle' || isContinued(slide)) continue;
+    if (!readNotes(ctx.pkg, slide).own) missing.push(slide.number);
   }
   if (!missing.length) return;
   ctx.report('speaker-notes', 0, {
@@ -569,6 +573,9 @@ export interface ImageInfo {
 
 const POOR_ALT = [/description automatically generated/i, /AI[- ]generated content may be incorrect/i, /^(picture|image|graphic|photo|chart|diagram)\s*\d*$/i, /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf)$/i];
 
+/** True for alt text that an app made up or that only names the file. */
+export const isPoorAlt = (altText: string): boolean => POOR_ALT.some((re) => re.test(altText));
+
 function graphicKind(el: Element): ImageInfo['kind'] | null {
   if (el.localName === 'pic') return desc(el, NS.a, 'videoFile').length > 0 ? 'video' : 'picture';
   if (el.localName === 'graphicFrame') {
@@ -624,7 +631,7 @@ export function slideImages(ctx: Context, slide: Slide): { info: ImageInfo; shap
       mediaPath,
       altText,
       decorative,
-      needsAltText: !decorative && (!altText || POOR_ALT.some((re) => re.test(altText))),
+      needsAltText: !decorative && (!altText || isPoorAlt(altText)),
     };
     if (kind === 'chart') {
       const part = chartPart(slide, shape.el);
@@ -654,7 +661,7 @@ export function rememberImageKeys(ctx: Context): void {
 /** Longest alt text that is still a short description, in characters. */
 export const LONG_ALT_TEXT = 250;
 
-const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 /**
  * Notes on alt text that is already there but may not help: too long, or a
@@ -712,7 +719,7 @@ function isDrawn({ el }: ShapeInfo): boolean {
  * is not listed again. Groups with a picture, chart or table are left out:
  * most are a picture with marks on it, and the picture needs its own alt text.
  */
-function undescribedDiagrams(slide: Slide): Set<Element> {
+export function undescribedDiagrams(slide: Slide): Set<Element> {
   const found = new Set<Element>();
   for (const group of shapes(slide.doc)) {
     if (group.kind !== 'grpSp' || spokenFor(group, found)) continue;
