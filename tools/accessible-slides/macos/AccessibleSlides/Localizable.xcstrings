@@ -19918,220 +19918,6 @@
         }
       }
     },
-    "One copy for all of them has every change that any of them needs, with the largest text and the strictest limits." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إذا قمت بإنشاء نسخة واحدة لجميع ملفات التعريف، فستتضمن هذه النسخة كل التغييرات التي يحتاجها أي ملف تعريف، وأكبر حجم للنص، والقيود الأكثر صرامة."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si fas una sola còpia per a tots els perfils, inclou tots els canvis que qualsevol perfil necessita, la mida de text més gran i els límits més estrictes."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pokud vytvoříte jednu kopii pro všechny profily, bude obsahovat všechny změny, které kterýkoli profil vyžaduje, největší velikost textu i nejpřísnější omezení."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os gwnewch chi un copi ar gyfer pob proffil, mae'n cynnwys pob newid sydd ei angen ar unrhyw broffil, y maint testun mwyaf a'r terfynau llymaf."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hvis du opretter én kopi til alle profiler, indeholder den alle de ændringer, som enhver profil har brug for, den største tekststørrelse og de strengeste begrænsninger."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wenn Sie eine Kopie für alle Profile erstellen, enthält diese alle Änderungen, die mindestens ein Profil benötigt, die größte Textgröße und die strengsten Beschränkungen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Αν δημιουργήσετε ένα αντίγραφο για όλα τα προφίλ, αυτό θα περιλαμβάνει κάθε αλλαγή που απαιτείται για οποιοδήποτε προφίλ, το μεγαλύτερο μέγεθος κειμένου και τα αυστηρότερα όρια."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si creas una única copia para todos los perfiles, esta incluirá todos los cambios que requiera cualquiera de ellos, el tamaño de letra más grande y los límites más estrictos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jos luot yhden kopion kaikille profiileille, se sisältää kaikki muutokset, joita kukin profiili tarvitsee, suurimman tekstikoon ja tiukimmat rajoitukset."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si vous créez une seule copie pour tous les profils, celle-ci inclura toutes les modifications requises par l'un d'entre eux, la plus grande taille de texte et les limites les plus strictes."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "אם תיצור עותק אחד לכל הפרופילים, הוא יכלול את כל השינויים הנדרשים לכל פרופיל, את גודל הטקסט הגדול ביותר ואת המגבלות המחמירות ביותר."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "यदि आप सभी प्रोफ़ाइल के लिए एक ही कॉपी बनाते हैं, तो उसमें हर प्रोफ़ाइल को आवश्यक प्रत्येक परिवर्तन, सबसे बड़ा टेक्स्ट आकार और सबसे सख्त सीमाएँ शामिल होती हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ako napravite jednu kopiju za sve profile, ona uključuje svaku promjenu koju bilo koji profil treba, najveću veličinu teksta i najstroža ograničenja."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ha egyetlen másolatot készít az összes profilhoz, az tartalmazza minden olyan módosítást, amelyre bármelyik profilnak szüksége van, a legnagyobb betűméretet és a legszigorúbb korlátozásokat."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jika Anda membuat satu salinan untuk semua profil, salinan tersebut akan mencakup setiap perubahan yang diperlukan oleh profil mana pun, ukuran teks terbesar, dan batasan yang paling ketat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se si crea un'unica copia per tutti i profili, questa includerà tutte le modifiche necessarie per ciascun profilo, la dimensione del testo massima e i limiti più rigidi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "すべてのプロファイル用に1つのコピーを作成する場合、そのコピーには、いずれかのプロファイルに必要なすべての変更、最大の文字サイズ、および最も厳しい制限が含まれます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "모든 프로필에 대해 하나의 사본을 만들면, 어느 프로필에든 필요한 모든 변경 사항과 가장 큰 글자 크기, 그리고 가장 엄격한 제한 사항이 모두 포함됩니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jika anda membuat satu salinan untuk semua profil, ia merangkumi setiap perubahan yang diperlukan oleh mana-mana profil, saiz teks terbesar dan had paling ketat."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hvis du lager én kopi for alle profilene, vil den inneholde alle endringene som noen av profilene trenger, den største tekststørrelsen og de strengeste begrensningene."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Als je één kopie voor alle profielen maakt, bevat deze alle wijzigingen die een van de profielen nodig heeft, de grootste tekstgrootte en de strengste limieten."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jeśli utworzysz jedną kopię dla wszystkich profili, będzie ona zawierała wszystkie zmiany wymagane przez dowolny profil, największy rozmiar tekstu oraz najsurowsze ograniczenia."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se você criar uma única cópia para todos os perfis, ela incluirá todas as alterações necessárias para qualquer perfil, o maior tamanho de fonte e os limites mais rígidos."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se criar uma única cópia para todos os perfis, esta incluirá todas as alterações necessárias para qualquer perfil, o tamanho de texto maior e os limites mais rigorosos."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dacă creați o singură copie pentru toate profilurile, aceasta va include toate modificările necesare pentru orice profil, dimensiunea maximă a textului și limitele cele mai stricte."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Если вы создадите одну копию для всех профилей, она будет содержать все изменения, необходимые для любого профиля, максимальный размер текста и самые строгие ограничения."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ak vytvoríte jednu kópiu pre všetky profily, bude obsahovať všetky zmeny, ktoré ktorýkoľvek profil vyžaduje, najväčšiu veľkosť textu a najprísnejšie obmedzenia."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Če ustvarite eno kopijo za vse profile, ta vključuje vse spremembe, ki jih kateri koli profil potrebuje, največjo velikost besedila in najstrožje omejitve."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Om du skapar en enda kopia för alla profiler innehåller den alla ändringar som någon av profilerna behöver, den största textstorleken och de strängaste begränsningarna."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "สำเนาเดียวสำหรับทุกโปรไฟล์มีการเปลี่ยนแปลงทุกรายการที่โปรไฟล์ใดโปรไฟล์หนึ่งต้องการ พร้อมข้อความขนาดใหญ่ที่สุดและขีดจำกัดที่เข้มงวดที่สุด"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tüm profiller için tek bir kopya oluşturursanız, bu kopya herhangi bir profilin ihtiyaç duyduğu tüm değişiklikleri, en büyük metin boyutunu ve en katı sınırlamaları içerir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Якщо ви створите одну копію для всіх профілів, вона міститиме всі зміни, необхідні для будь-якого профілю, найбільший розмір тексту та найсуворіші обмеження."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nếu bạn tạo một bản sao duy nhất cho tất cả các hồ sơ, bản sao đó sẽ bao gồm mọi thay đổi mà bất kỳ hồ sơ nào cũng cần, kích thước chữ lớn nhất và các giới hạn nghiêm ngặt nhất."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "如果你为所有配置创建一份副本，该副本将包含所有配置所需的各项更改、最大的文本大小以及最严格的限制。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "如果你為所有設定檔建立一份副本，該副本將包含所有設定檔所需的變更、最大的文字大小以及最嚴格的限制。"
-          }
-        }
-      }
-    },
     "OpenDyslexic also comes with EverySlide and is copied in the same way." : {
       "localizations" : {
         "ar" : {
@@ -46104,226 +45890,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "這些是你的選擇。可以在這裡更改，也可以以後在設定中更改。"
-          }
-        }
-      }
-    },
-    "They bring different background colours, and a slide can have only one. That copy uses the colour for %@." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تتميز ملفات التعريف بألوان خلفية مختلفة، لكن كل شريحة يمكن أن تحتوي على لون واحد فقط. وتستخدم النسخة المدمجة لون الخلفية الخاص بملف التعريف «%@»."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Els perfils tenen colors de fons diferents, però una diapositiva només en pot tenir un. La còpia combinada utilitza el color de fons del perfil \"%@\"."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profily mají různé barvy pozadí, ale jeden snímek může mít pouze jednu. V kombinované kopii se použije barva pozadí profilu „%@“."
-          }
-        },
-        "cy" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mae gan y proffiliau liwiau cefndir gwahanol, ond dim ond un all fod gan sleid. Mae'r copi cyfunol yn defnyddio lliw cefndir y proffil \"%@\"."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profilerne har forskellige baggrundsfarver, men et dias kan kun have én. Den kombinerede kopi bruger baggrundsfarven fra profilen »%@«."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die Profile haben unterschiedliche Hintergrundfarben, eine Folie kann jedoch nur eine haben. In der kombinierten Kopie wird die Hintergrundfarbe des Profils „%@“ verwendet."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Τα προφίλ έχουν διαφορετικά χρώματα φόντου, αλλά μια διαφάνεια μπορεί να έχει μόνο ένα. Το συνδυασμένο αντίγραφο χρησιμοποιεί το χρώμα φόντου του προφίλ «%@»."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "They bring different background colors, and a slide can have only one. That copy uses the color for %@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los perfiles tienen diferentes colores de fondo, pero una diapositiva solo puede tener uno. La copia combinada utiliza el color de fondo del perfil «%@»."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profiileilla on eri taustavärit, mutta diassa voi olla vain yksi. Yhdistetyssä kopiossa käytetään profiilin ”%@” taustaväriä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les profils ont des couleurs d'arrière-plan différentes, mais une diapositive ne peut en avoir qu'une seule. La copie combinée utilise la couleur d'arrière-plan du profil « %@ »."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "לפרופילים יש צבעי רקע שונים, אך לכל שקופית יכול להיות צבע רקע אחד בלבד. העותק המשולב משתמש בצבע הרקע של הפרופיל “%@”."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "प्रोफ़ाइलों के पृष्ठभूमि रंग अलग-अलग होते हैं, लेकिन एक स्लाइड में केवल एक ही हो सकता है। संयुक्त प्रति \"%@\" प्रोफ़ाइल का पृष्ठभूमि रंग उपयोग करती है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profili imaju različite boje pozadine, ali slajd može imati samo jednu. Kombinirana kopija koristi boju pozadine profila \"%@\"."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A profilok háttérszíne eltérő, de egy diának csak egy háttérszíne lehet. Az összevont másolat a „%@” profil háttérszínét veszi át."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Setiap profil memiliki warna latar belakang yang berbeda, tetapi sebuah slide hanya dapat memiliki satu warna latar belakang. Salinan gabungan tersebut menggunakan warna latar belakang dari profil “%@”."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I profili hanno colori di sfondo diversi, ma una diapositiva può averne solo uno. La copia combinata utilizza il colore di sfondo del profilo “%@”."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロファイルごとに背景色が異なりますが、スライドに設定できる背景色は1つだけです。まとめたコピーでは、プロファイル「%@」の背景色が使用されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "프로필마다 배경색이 다르지만, 슬라이드 하나에는 하나의 배경색만 사용할 수 있습니다. 병합된 사본은 “%@” 프로필의 배경색을 사용합니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profil mempunyai warna latar belakang yang berbeza, tetapi satu slaid hanya boleh mempunyai satu. Salinan gabungan menggunakan warna latar belakang profil \"%@\"."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profilene har forskjellige bakgrunnsfarger, men et lysbilde kan bare ha én. Den kombinerte kopien bruker bakgrunnsfargen til profilen «%@»."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "De profielen hebben verschillende achtergrondkleuren, maar een dia kan er slechts één hebben. In de gecombineerde kopie wordt de achtergrondkleur van het profiel “%@” gebruikt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profile mają różne kolory tła, ale slajd może mieć tylko jeden. W połączonej kopii wykorzystywany jest kolor tła profilu „%@”."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os perfis têm cores de fundo diferentes, mas um slide pode ter apenas uma. A cópia combinada usa a cor de fundo do perfil “%@”."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os perfis têm cores de fundo diferentes, mas um diapositivo só pode ter uma. A cópia combinada utiliza a cor de fundo do perfil «%@»."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profilurile au culori de fundal diferite, dar un diapozitiv poate avea doar una. Copia combinată utilizează culoarea de fundal a profilului „%@”."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Профили имеют разные цвета фона, но слайд может иметь только один. В объединенной копии используется цвет фона профиля «%@»."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profily majú rôzne farby pozadia, avšak jedna snímka môže mať len jednu. V kombinovanej kópii sa používa farba pozadia profilu „%@“."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profilom so dodeljene različne barve ozadja, vendar lahko posamezen diapozitiv vsebuje le eno. V združeni kopiji se uporabi barva ozadja profila »%@«."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profilerna har olika bakgrundsfärger, men en bild kan bara ha en. Den kombinerade kopian använder bakgrundsfärgen för profilen ”%@”."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "โปรไฟล์มีสีพื้นหลังต่างกัน แต่สไลด์หนึ่งมีได้เพียงสีเดียว สำเนารวมใช้สีพื้นหลังของโปรไฟล์ “%@”"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profillerin arka plan renkleri farklıdır, ancak bir slaytta yalnızca bir tane bulunabilir. Birleştirilmiş kopya, “%@” profilinin arka plan rengini kullanır."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Профілі мають різні кольори фону, але слайд може мати лише один. У комбінованій копії використовується колір фону профілю «%@»."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Các hồ sơ có màu nền khác nhau, nhưng mỗi trang chiếu chỉ có thể có một màu nền. Bản sao kết hợp sử dụng màu nền của hồ sơ “%@”."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "不同配置的背景色各不相同，但一个幻灯片只能使用一种。合并后的副本将采用配置“%@”的背景色。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "各設定檔的背景顏色各不相同，但每張投影片只能使用一種。合併後的副本將採用設定檔「%@」的背景顏色。"
           }
         }
       }
@@ -142844,6 +142410,654 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "EverySlide 會自動為每份簡報製作修正後的副本。你可以先檢查清單。"
+          }
+        }
+      }
+    },
+    "One copy for all the profiles has every change that any of them needs, with the largest text and the strictest limits." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إذا قمت بإنشاء نسخة واحدة لجميع ملفات التعريف، فستتضمن هذه النسخة كل التغييرات التي يحتاجها أي ملف تعريف، وأكبر حجم للنص، والقيود الأكثر صرامة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si fas una sola còpia per a tots els perfils, inclou tots els canvis que qualsevol perfil necessita, la mida de text més gran i els límits més estrictes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokud vytvoříte jednu kopii pro všechny profily, bude obsahovat všechny změny, které kterýkoli profil vyžaduje, největší velikost textu i nejpřísnější omezení."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os gwnewch chi un copi ar gyfer pob proffil, mae'n cynnwys pob newid sydd ei angen ar unrhyw broffil, y maint testun mwyaf a'r terfynau llymaf."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du opretter én kopi til alle profiler, indeholder den alle de ændringer, som enhver profil har brug for, den største tekststørrelse og de strengeste begrænsninger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn Sie eine Kopie für alle Profile erstellen, enthält diese alle Änderungen, die mindestens ein Profil benötigt, die größte Textgröße und die strengsten Beschränkungen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αν δημιουργήσετε ένα αντίγραφο για όλα τα προφίλ, αυτό θα περιλαμβάνει κάθε αλλαγή που απαιτείται για οποιοδήποτε προφίλ, το μεγαλύτερο μέγεθος κειμένου και τα αυστηρότερα όρια."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si creas una única copia para todos los perfiles, esta incluirá todos los cambios que requiera cualquiera de ellos, el tamaño de letra más grande y los límites más estrictos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jos luot yhden kopion kaikille profiileille, se sisältää kaikki muutokset, joita kukin profiili tarvitsee, suurimman tekstikoon ja tiukimmat rajoitukset."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si vous créez une seule copie pour tous les profils, celle-ci inclura toutes les modifications requises par l'un d'entre eux, la plus grande taille de texte et les limites les plus strictes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "אם תיצור עותק אחד לכל הפרופילים, הוא יכלול את כל השינויים הנדרשים לכל פרופיל, את גודל הטקסט הגדול ביותר ואת המגבלות המחמירות ביותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यदि आप सभी प्रोफ़ाइल के लिए एक ही कॉपी बनाते हैं, तो उसमें हर प्रोफ़ाइल को आवश्यक प्रत्येक परिवर्तन, सबसे बड़ा टेक्स्ट आकार और सबसे सख्त सीमाएँ शामिल होती हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ako napravite jednu kopiju za sve profile, ona uključuje svaku promjenu koju bilo koji profil treba, najveću veličinu teksta i najstroža ograničenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ha egyetlen másolatot készít az összes profilhoz, az tartalmazza minden olyan módosítást, amelyre bármelyik profilnak szüksége van, a legnagyobb betűméretet és a legszigorúbb korlátozásokat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika Anda membuat satu salinan untuk semua profil, salinan tersebut akan mencakup setiap perubahan yang diperlukan oleh profil mana pun, ukuran teks terbesar, dan batasan yang paling ketat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se si crea un'unica copia per tutti i profili, questa includerà tutte le modifiche necessarie per ciascun profilo, la dimensione del testo massima e i limiti più rigidi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべてのプロファイル用に1つのコピーを作成する場合、そのコピーには、いずれかのプロファイルに必要なすべての変更、最大の文字サイズ、および最も厳しい制限が含まれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "모든 프로필에 대해 하나의 사본을 만들면, 어느 프로필에든 필요한 모든 변경 사항과 가장 큰 글자 크기, 그리고 가장 엄격한 제한 사항이 모두 포함됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika anda membuat satu salinan untuk semua profil, ia merangkumi setiap perubahan yang diperlukan oleh mana-mana profil, saiz teks terbesar dan had paling ketat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvis du lager én kopi for alle profilene, vil den inneholde alle endringene som noen av profilene trenger, den største tekststørrelsen og de strengeste begrensningene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als je één kopie voor alle profielen maakt, bevat deze alle wijzigingen die een van de profielen nodig heeft, de grootste tekstgrootte en de strengste limieten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeśli utworzysz jedną kopię dla wszystkich profili, będzie ona zawierała wszystkie zmiany wymagane przez dowolny profil, największy rozmiar tekstu oraz najsurowsze ograniczenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se você criar uma única cópia para todos os perfis, ela incluirá todas as alterações necessárias para qualquer perfil, o maior tamanho de fonte e os limites mais rígidos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se criar uma única cópia para todos os perfis, esta incluirá todas as alterações necessárias para qualquer perfil, o tamanho de texto maior e os limites mais rigorosos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dacă creați o singură copie pentru toate profilurile, aceasta va include toate modificările necesare pentru orice profil, dimensiunea maximă a textului și limitele cele mai stricte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Если вы создадите одну копию для всех профилей, она будет содержать все изменения, необходимые для любого профиля, максимальный размер текста и самые строгие ограничения."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak vytvoríte jednu kópiu pre všetky profily, bude obsahovať všetky zmeny, ktoré ktorýkoľvek profil vyžaduje, najväčšiu veľkosť textu a najprísnejšie obmedzenia."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Če ustvarite eno kopijo za vse profile, ta vključuje vse spremembe, ki jih kateri koli profil potrebuje, največjo velikost besedila in najstrožje omejitve."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Om du skapar en enda kopia för alla profiler innehåller den alla ändringar som någon av profilerna behöver, den största textstorleken och de strängaste begränsningarna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สำเนาเดียวสำหรับทุกโปรไฟล์มีการเปลี่ยนแปลงทุกรายการที่โปรไฟล์ใดโปรไฟล์หนึ่งต้องการ พร้อมข้อความขนาดใหญ่ที่สุดและขีดจำกัดที่เข้มงวดที่สุด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tüm profiller için tek bir kopya oluşturursanız, bu kopya herhangi bir profilin ihtiyaç duyduğu tüm değişiklikleri, en büyük metin boyutunu ve en katı sınırlamaları içerir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Якщо ви створите одну копію для всіх профілів, вона міститиме всі зміни, необхідні для будь-якого профілю, найбільший розмір тексту та найсуворіші обмеження."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nếu bạn tạo một bản sao duy nhất cho tất cả các hồ sơ, bản sao đó sẽ bao gồm mọi thay đổi mà bất kỳ hồ sơ nào cũng cần, kích thước chữ lớn nhất và các giới hạn nghiêm ngặt nhất."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果你为所有配置创建一份副本，该副本将包含所有配置所需的各项更改、最大的文本大小以及最严格的限制。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果你為所有設定檔建立一份副本，該副本將包含所有設定檔所需的變更、最大的文字大小以及最嚴格的限制。"
+          }
+        }
+      }
+    },
+    "The profiles have different background colours, and a slide can have only one. The combined copy uses the colour for %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تتميز ملفات التعريف بألوان خلفية مختلفة، لكن كل شريحة يمكن أن تحتوي على لون واحد فقط. وتستخدم النسخة المدمجة لون الخلفية الخاص بملف التعريف «%@»."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Els perfils tenen colors de fons diferents, però una diapositiva només en pot tenir un. La còpia combinada utilitza el color de fons del perfil \"%@\"."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profily mají různé barvy pozadí, ale jeden snímek může mít pouze jednu. V kombinované kopii se použije barva pozadí profilu „%@“."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mae gan y proffiliau liwiau cefndir gwahanol, ond dim ond un all fod gan sleid. Mae'r copi cyfunol yn defnyddio lliw cefndir y proffil \"%@\"."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilerne har forskellige baggrundsfarver, men et dias kan kun have én. Den kombinerede kopi bruger baggrundsfarven fra profilen »%@«."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Profile haben unterschiedliche Hintergrundfarben, eine Folie kann jedoch nur eine haben. In der kombinierten Kopie wird die Hintergrundfarbe des Profils „%@“ verwendet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Τα προφίλ έχουν διαφορετικά χρώματα φόντου, αλλά μια διαφάνεια μπορεί να έχει μόνο ένα. Το συνδυασμένο αντίγραφο χρησιμοποιεί το χρώμα φόντου του προφίλ «%@»."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The profiles have different background colors, and a slide can have only one. The combined copy uses the color for %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los perfiles tienen diferentes colores de fondo, pero una diapositiva solo puede tener uno. La copia combinada utiliza el color de fondo del perfil «%@»."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profiileilla on eri taustavärit, mutta diassa voi olla vain yksi. Yhdistetyssä kopiossa käytetään profiilin ”%@” taustaväriä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les profils ont des couleurs d'arrière-plan différentes, mais une diapositive ne peut en avoir qu'une seule. La copie combinée utilise la couleur d'arrière-plan du profil « %@ »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "לפרופילים יש צבעי רקע שונים, אך לכל שקופית יכול להיות צבע רקע אחד בלבד. העותק המשולב משתמש בצבע הרקע של הפרופיל “%@”."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रोफ़ाइलों के पृष्ठभूमि रंग अलग-अलग होते हैं, लेकिन एक स्लाइड में केवल एक ही हो सकता है। संयुक्त प्रति \"%@\" प्रोफ़ाइल का पृष्ठभूमि रंग उपयोग करती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profili imaju različite boje pozadine, ali slajd može imati samo jednu. Kombinirana kopija koristi boju pozadine profila \"%@\"."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A profilok háttérszíne eltérő, de egy diának csak egy háttérszíne lehet. Az összevont másolat a „%@” profil háttérszínét veszi át."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setiap profil memiliki warna latar belakang yang berbeda, tetapi sebuah slide hanya dapat memiliki satu warna latar belakang. Salinan gabungan tersebut menggunakan warna latar belakang dari profil “%@”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I profili hanno colori di sfondo diversi, ma una diapositiva può averne solo uno. La copia combinata utilizza il colore di sfondo del profilo “%@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プロファイルごとに背景色が異なりますが、スライドに設定できる背景色は1つだけです。まとめたコピーでは、プロファイル「%@」の背景色が使用されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "프로필마다 배경색이 다르지만, 슬라이드 하나에는 하나의 배경색만 사용할 수 있습니다. 병합된 사본은 “%@” 프로필의 배경색을 사용합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profil mempunyai warna latar belakang yang berbeza, tetapi satu slaid hanya boleh mempunyai satu. Salinan gabungan menggunakan warna latar belakang profil \"%@\"."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilene har forskjellige bakgrunnsfarger, men et lysbilde kan bare ha én. Den kombinerte kopien bruker bakgrunnsfargen til profilen «%@»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De profielen hebben verschillende achtergrondkleuren, maar een dia kan er slechts één hebben. In de gecombineerde kopie wordt de achtergrondkleur van het profiel “%@” gebruikt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profile mają różne kolory tła, ale slajd może mieć tylko jeden. W połączonej kopii wykorzystywany jest kolor tła profilu „%@”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os perfis têm cores de fundo diferentes, mas um slide pode ter apenas uma. A cópia combinada usa a cor de fundo do perfil “%@”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os perfis têm cores de fundo diferentes, mas um diapositivo só pode ter uma. A cópia combinada utiliza a cor de fundo do perfil «%@»."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilurile au culori de fundal diferite, dar un diapozitiv poate avea doar una. Copia combinată utilizează culoarea de fundal a profilului „%@”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Профили имеют разные цвета фона, но слайд может иметь только один. В объединенной копии используется цвет фона профиля «%@»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profily majú rôzne farby pozadia, avšak jedna snímka môže mať len jednu. V kombinovanej kópii sa používa farba pozadia profilu „%@“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilom so dodeljene različne barve ozadja, vendar lahko posamezen diapozitiv vsebuje le eno. V združeni kopiji se uporabi barva ozadja profila »%@«."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profilerna har olika bakgrundsfärger, men en bild kan bara ha en. Den kombinerade kopian använder bakgrundsfärgen för profilen ”%@”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โปรไฟล์มีสีพื้นหลังต่างกัน แต่สไลด์หนึ่งมีได้เพียงสีเดียว สำเนารวมใช้สีพื้นหลังของโปรไฟล์ “%@”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Profillerin arka plan renkleri farklıdır, ancak bir slaytta yalnızca bir tane bulunabilir. Birleştirilmiş kopya, “%@” profilinin arka plan rengini kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Профілі мають різні кольори фону, але слайд може мати лише один. У комбінованій копії використовується колір фону профілю «%@»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Các hồ sơ có màu nền khác nhau, nhưng mỗi trang chiếu chỉ có thể có một màu nền. Bản sao kết hợp sử dụng màu nền của hồ sơ “%@”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不同配置的背景色各不相同，但一个幻灯片只能使用一种。合并后的副本将采用配置“%@”的背景色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "各設定檔的背景顏色各不相同，但每張投影片只能使用一種。合併後的副本將採用設定檔「%@」的背景顏色。"
+          }
+        }
+      }
+    },
+    "Save your accessible copies. Your original file is not changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احفظ نسخك الميسّرة. لا يتغير ملفك الأصلي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desa les teves còpies accessibles. El fitxer original no es modifica."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložte přístupné kopie. Původní soubor se nemění."
+          }
+        },
+        "cy" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cadwch eich copïau hygyrch. Dydy’ch ffeil wreiddiol ddim yn newid."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gem dine tilgængelige kopier. Din originale fil ændres ikke."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sichern Sie Ihre barrierefreien Kopien. Ihre Originaldatei wird nicht geändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Αποθηκεύστε τα προσβάσιμα αντίγραφά σας. Το αρχικό σας αρχείο δεν αλλάζει."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda tus copias accesibles. El archivo original no cambia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tallenna saavutettavat kopiot. Alkuperäistä tiedostoa ei muuteta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrez vos copies accessibles. Votre fichier original n’est pas modifié."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "שמירת העותקים הנגישים שלך. הקובץ המקורי שלך לא משתנה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपनी ऐक्सेसिबल कॉपी सेव करें। आपकी मूल फ़ाइल नहीं बदलती।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spremite svoje pristupačne kopije. Izvorna datoteka se ne mijenja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mentse az akadálymentes másolatokat. Az eredeti fájl nem változik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan salinan aksesibel. File asli Anda tidak diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva le tue copie accessibili. Il file originale non viene modificato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アクセシブルなコピーを保存します。元のファイルは変更されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "접근 가능한 사본을 저장하십시오. 원본 파일은 변경되지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan salinan boleh capai. Fail asal anda tidak diubah."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lagre de tilgjengelige kopiene dine. Originalfilen endres ikke."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bewaar je toegankelijke kopieën. Je originele bestand wordt niet gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisz dostępne kopie. Oryginalny plik nie jest zmieniany."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salve suas cópias acessíveis. Seu arquivo original não é alterado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarde as suas cópias acessíveis. O seu ficheiro original não é alterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvați copiile accesibile. Fișierul original nu se modifică."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сохраните доступные копии. Исходный файл не изменяется."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložte prístupné kópie. Pôvodný súbor sa nemení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shranite svoje dostopne kopije. Izvirna datoteka se ne spremeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spara dina tillgängliga kopior. Originalfilen ändras inte."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "บันทึกสำเนาที่เข้าถึงได้ ไฟล์ต้นฉบับของคุณจะไม่เปลี่ยนแปลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erişilebilir kopyalarınızı kaydedin. Özgün dosyanız değiştirilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Збережіть свої доступні копії. Оригінальний файл не змінюється."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lưu một bản sao dễ tiếp cận. Tệp gốc của bạn không bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "存储一份无障碍副本。原始文件不会被更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "儲存一份無障礙副本。原始檔案不會被變更。"
           }
         }
       }

@@ -105,9 +105,9 @@ struct ProfileNotes: View {
         if ticked.count > 1 {
             let colours = model.copyProfiles(with: ticked).filter { ticked.isSuperset(of: $0.choices) && $0.background != nil }
             VStack(alignment: .leading, spacing: OUX.space2) {
-                Text("One copy for all of them has every change that any of them needs, with the largest text and the strictest limits.")
+                Text("One copy for all the profiles has every change that any of them needs, with the largest text and the strictest limits.")
                 if let first = colours.first, Set(colours.map(\.background)).count > 1 {
-                    Text("They bring different background colours, and a slide can have only one. That copy uses the colour for \(first.name).")
+                    Text("The profiles have different background colours, and a slide can have only one. The combined copy uses the colour for \(first.name.replacing(" ", with: "\u{A0}")).")
                 }
             }
             .ouxFont(.body)

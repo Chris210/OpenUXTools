@@ -21,7 +21,7 @@ enum SandboxMigration {
         // Still sandboxed (for example a build with the sandbox switched back
         // on): the container is already where settings live.
         guard ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] == nil,
-              !defaults.bool(forKey: doneKey),
+              !defaults.bool(forKey: doneKey), !UITestSupport.isActive,
               let bundleID = Bundle.main.bundleIdentifier else { return false }
         let old = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Containers/\(bundleID)/Data/Library/Preferences/\(bundleID).plist")

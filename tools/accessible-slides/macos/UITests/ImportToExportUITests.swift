@@ -10,7 +10,8 @@
 // only), because a UI test cannot use Finder or the folder picker. Buttons
 // are found by accessibility identifiers, which are not translated, so the
 // tests pass whatever language the Mac uses. Apple Intelligence is turned
-// off for the run so results do not depend on the Mac.
+// off, and the run has empty settings of its own, so results do not depend on
+// the Mac and nobody's settings are changed.
 //
 // Run in Xcode with Product › Test (⌘U), or from Terminal in
 // tools/accessible-slides/macos:
@@ -301,8 +302,8 @@ final class ImportToExportUITests: XCTestCase {
 
         let folder = saved.appendingPathComponent("EverySlide copies")
         let profiles = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        // Nine come with EverySlide, and one is for them all. A Mac that has been used can have Custom and saved ones too.
-        XCTAssert(profiles.count >= 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
+        // Nine come with EverySlide, and one is for them all.
+        XCTAssert(profiles.count == 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
         for profile in profiles {
             let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
             XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
@@ -313,7 +314,6 @@ final class ImportToExportUITests: XCTestCase {
     /// Setup: the questions run in order, a choice can be changed, and it closes.
     func testSetup() {
         let app = XCUIApplication()
-        // The answers shown are the ones already in use, and none is changed.
         app.launchArguments += ["-setupDone", "NO", "-ApplePersistenceIgnoreState", "YES"]
         app.launchEnvironment["EVERYSLIDE_UI_TESTING"] = "1"
         app.launch()

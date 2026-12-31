@@ -22,7 +22,8 @@ struct CopiesSetupView: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                stepLabel: ProStep.profiles.label,
+                // A folder has no more steps: its copies are made next.
+                stepLabel: batch == nil ? ProStep.profiles.label : nil,
                 title: String(localized: "Make accessible copies"),
                 intro: batch == nil
                     ? String(localized: "Choose who the copies are for. You then review every change they need, and export a copy for each profile.")
@@ -69,7 +70,8 @@ struct CopiesSetupView: View {
 
     /// Named before they are made, so the copy for everyone is no surprise at the end.
     @ViewBuilder private var copyList: some View {
-        VStack(alignment: .leading, spacing: OUX.space2) {
+        // The same gap as the ticks beside it, so the two lists keep in line.
+        VStack(alignment: .leading, spacing: OUX.space3) {
             ForEach(copies) { copy in
                 Label { Text(verbatim: copy.name) } icon: { Image(systemName: "doc").foregroundStyle(OUX.textMuted).accessibilityHidden(true) }
             }

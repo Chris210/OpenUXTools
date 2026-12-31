@@ -476,7 +476,9 @@ struct ExportView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
-            PageHeading(stepLabel: ProStep.export.label, title: String(localized: "Export"), intro: String(localized: "Save an accessible copy. Your original file is not changed."))
+            PageHeading(stepLabel: ProStep.export.label, title: String(localized: "Export"), intro: isSeveral
+                ? String(localized: "Save your accessible copies. Your original file is not changed.")
+                : String(localized: "Save an accessible copy. Your original file is not changed."))
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .cardTop, spacing: OUX.space6) {
@@ -774,7 +776,9 @@ struct SavedSheet: View {
                 SavedTick()
                 VStack(alignment: .leading, spacing: OUX.space1) {
                     if isSeveral {
-                        ForEach(saved.profiles, id: \.self) { Text(verbatim: $0).ouxFont(.body, weight: .semibold) }
+                        Text("Copies saved: \(saved.profiles.count) of \(saved.profiles.count). Your originals have not changed.").ouxFont(.body, weight: .semibold)
+                        // One sentence, so ten names do not push the checks out of sight.
+                        Text(verbatim: saved.profiles.formatted(.list(type: .and))).ouxFont(.body)
                     } else {
                         Text(savedMessage).ouxFont(.body, weight: .semibold)
                     }
