@@ -22,7 +22,7 @@ extension AppModel {
         promptProblem = nil
         announce(String(localized: "Rewording…"))
         promptTask = Task {
-            let text = await SpeakingPrompts.reworded(before) { await OnDeviceIntelligence.easierToSay($0, language: language) }
+            let text = await SpeakingPrompts.reworded(before) { @Sendable words in await OnDeviceIntelligence.easierToSay(words, language: language) }
             // Stopped, or another file was opened.
             guard !Task.isCancelled, generation == fileGeneration else { return }
             promptTask = nil
