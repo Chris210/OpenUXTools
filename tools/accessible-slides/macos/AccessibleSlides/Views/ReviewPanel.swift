@@ -314,6 +314,7 @@ private struct ReviewEditor: View {
                 if item.status == .flag, let check = model.catalogue?.check(item.checkId) {
                     Text(check.displayDescription).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
+                if item.checkId == "table-headers", state != .undone { HeadingFields(slide: item.slide, focus: focus) }
                 if item.checkId == "captions", state != .undone {
                     let videos = model.videosToCaption(on: item.slide)
                     ForEach(videos) { CaptionsField(video: $0, number: videos.firstIndex(of: $0)! + 1, focus: focus) }
@@ -355,6 +356,7 @@ private struct ReviewEditor: View {
                 case .fixed, .undone:
                     undo(item).focused(focus, equals: .main)
                 }
+                if let offer = item.offer, state != .undone { take(offer, item) }
             case .wording(let wording):
                 Button { model.replaceText(wording) } label: {
                     // One button that changes its name, so focus stays on it.
@@ -393,6 +395,18 @@ private struct ReviewEditor: View {
     private var checked: some View {
         CheckedToggle(isChecked: true, canCheck: true, what: "\(model.title(of: row)), \(model.place(of: row))") { model.setChecked(row, $0) }
             .focused(focus, equals: .main)
+    }
+
+    /// One button that changes its name, so focus stays on it.
+    private func take(_ offer: Offer, _ item: Item) -> some View {
+        let isTaken = model.offers.contains(item.id)
+        let name = switch offer {
+        case .panel: isTaken ? String(localized: "Remove the Panel") : String(localized: "Put a Panel Behind the Words")
+        case .repeat: isTaken ? String(localized: "Merge the Cells Again") : String(localized: "Repeat in Each Row")
+        }
+        return Button { model.toggleOffer(item) } label: { Text(verbatim: name).controlText() }
+            .accessibilityLabel(label(name))
+            .accessibilityIdentifier("review-offer")
     }
 
     private func undo(_ item: Item) -> some View {
@@ -466,6 +480,46 @@ private struct CaptionsField: View {
             Text("Captions written on this Mac can be wrong. Play the video and correct them before you mark them as checked. The first time, macOS may download a speech model from Apple. The video stays on this Mac.")
                 .ouxFont(.small).foregroundStyle(OUX.textMuted)
         }
+    }
+}
+
+/// Names for the columns that have none, in the tables on one slide.
+private struct HeadingFields: View {
+    @Environment(AppModel.self) private var model
+    let slide: Int
+    var focus: FocusState<ReviewFocus?>.Binding
+
+    var body: some View {
+        let gaps = model.missingHeadings(on: slide)
+        if let first = gaps.first {
+            let isOneTable = gaps.allSatisfy { $0.table == first.table }
+            ForEach(gaps, id: \.key) { gap in
+                let name = isOneTable ? String(localized: "Heading for column \(gap.column)") : String(localized: "Heading for column \(gap.column) of table \(gap.table)")
+                let help = gap.values.isEmpty ? String(localized: "This column is empty.") : String(localized: "In this column: \(gap.values.prefix(3).formatted(.list(type: .and, width: .narrow)))")
+                VStack(alignment: .leading, spacing: OUX.space1) {
+                    Text(verbatim: name).ouxFont(.body, weight: .semibold).accessibilityHidden(true)
+                    field(gap, name, help, isFirst: gap == first)
+                    Text(verbatim: help).ouxFont(.small).foregroundStyle(OUX.textMuted).accessibilityHidden(true)
+                }
+            }
+            if gaps.contains(where: { model.writtenHeadings.contains($0.key) }) {
+                Text("Written on this Mac by Apple Intelligence. Check each heading before you use it.").ouxFont(.small).foregroundStyle(OUX.textMuted)
+            }
+            Button { model.useHeadings(on: slide) } label: { Text("Use These Headings").controlText() }
+                .controlSize(.large)
+                .disabled(!model.canUseHeadings(on: slide))
+                .accessibilityHint(model.canUseHeadings(on: slide) ? "" : String(localized: "Write a heading for each column listed here."))
+                .accessibilityIdentifier("use-headings")
+        }
+    }
+
+    @ViewBuilder private func field(_ gap: TableHeading, _ name: String, _ help: String, isFirst: Bool) -> some View {
+        let field = TextField(text: Binding(get: { model.heading(gap) }, set: { model.typeHeading($0, for: gap) })) { Text(verbatim: name) }
+            .labelsHidden()
+            .textFieldStyle(.roundedBorder)
+            .accessibilityHint(Text(verbatim: help))
+            .accessibilityIdentifier("heading-\(gap.column)")
+        if isFirst { field.focused(focus, equals: .field) } else { field }
     }
 }
 

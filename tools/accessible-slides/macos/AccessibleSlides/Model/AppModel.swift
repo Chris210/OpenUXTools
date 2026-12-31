@@ -237,10 +237,21 @@ final class AppModel {
     private var readingOrder: [String: [String]] = [:]
     /// Plain-English wording to use, by slide number, then the paragraph as written.
     private var newWording: [String: [String: String]] = [:]
+    /// Bigger changes the person chose, by item id (see `Item.offer`).
+    var offers: Set<String> = []
+    /// Table headings the person used, by `TableHeading.key`.
+    var headings: [String: String] = [:]
+    /// What is in the heading boxes: typed, or written by Apple Intelligence. Not in the copy until it is used.
+    /// shortcut: typed headings that were never used are not kept after quitting, add them to `DeckAnswers` if people lose any.
+    var headingDrafts: [String: String] = [:]
+    /// The drafts Apple Intelligence wrote and nobody has changed.
+    var writtenHeadings: Set<String> = []
     /// Language detected from each slide's text (Natural Language), sent to the engine.
     var languageHints: [String: String] = [:]
     /// The words Vision reads in each picture, sent to the engine.
     private var pictureText: [String: String] = [:]
+    /// The colours of the pictures behind text, sent to the engine.
+    private var pictureColours: [String: PictureColours] = [:]
     /// Plainer versions of long paragraphs from Apple Intelligence. Never applied.
     var plainEnglish: [PlainEnglishSuggestion] = []
     private var suggestionTask: Task<Void, Never>?
@@ -866,6 +877,8 @@ final class AppModel {
             captions = kept.captions
             readingOrder = kept.readingOrder
             newWording = kept.newWording
+            offers = kept.offers
+            headings = kept.headings
         }
         beforeDeck = DeckVersion(slot: "before", data: data)
         exportFormat = startingFormat
@@ -950,6 +963,10 @@ final class AppModel {
         captionNote = nil
         readingOrder = [:]
         newWording = [:]
+        offers = []
+        headings = [:]
+        headingDrafts = [:]
+        writtenHeadings = []
         previewRebuild.cancel()
         copyTask?.cancel()
         suggestionTask?.cancel()
@@ -959,6 +976,7 @@ final class AppModel {
         stopWritingCaptions()
         languageHints = [:]
         pictureText = [:]
+        pictureColours = [:]
         plainEnglish = []
         saved = nil
     }
@@ -1028,12 +1046,16 @@ final class AppModel {
         options.listed = switches?.listed(answer: ProfileAnswer.last)
         if !newWording.isEmpty { options.newWording = newWording }
         if !captions.isEmpty { options.captions = captions }
+        if !offers.isEmpty { options.offers = Array(offers) }
+        if !headings.isEmpty { options.headings = headings }
+        if !pictureColours.isEmpty { options.pictureColours = pictureColours }
         return options
     }
 
     /// Checks the deck. When Natural Language finds slides clearly in one
-    /// language, or Vision finds words in pictures, checks once more with
-    /// those, so untagged text can be tagged and pictures of text listed.
+    /// language, Vision finds words in pictures, or there are pictures behind
+    /// text, checks once more with those, so untagged text can be tagged,
+    /// pictures of text listed and contrast measured.
     private func analyseWithLanguages(_ data: Data) async throws -> AnalysisResult {
         await catalogueTask?.value
         let generation = fileGeneration
@@ -1042,10 +1064,13 @@ final class AppModel {
         let hints = SlideLanguage.hints(for: first.slides ?? [])
         // Read once for each file, whatever the level, as the level can change later.
         let words = await pictureText.isEmpty ? AltTextSuggester.textInPictures(data, images: first.images) : [:]
+        let known = pictureColours
+        let colours = await Thumbnail.colours(of: first.backdrops.filter { known[$0] == nil }, in: data)
         guard generation == fileGeneration else { return first }
+        pictureColours.merge(colours) { $1 }
         languageHints = hints
         if !words.isEmpty { pictureText = words }
-        guard !words.isEmpty || SlideLanguage.canChange(first, hints: hints) else { return first }
+        guard !words.isEmpty || !colours.isEmpty || SlideLanguage.canChange(first, hints: hints) else { return first }
         return try await Engine.shared.analyse(data, options: options, progress: progressHandler())
     }
 
@@ -1143,9 +1168,10 @@ final class AppModel {
         }
         titleTask = titles
         // Plain-English suggestions are only shown, never applied, so the
-        // copy does not wait for them. They follow the titles, as before.
+        // copy does not wait for them, and nor are heading drafts. They follow the titles, as before.
         suggestionTask = Task {
             await titles.value
+            await draftHeadings(result)
             await suggestPlainEnglish(result)
         }
     }
@@ -1485,7 +1511,7 @@ final class AppModel {
     private var answers: DeckAnswers {
         get {
             DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
-                        enabled: enabled, settings: settings, limits: reviewLimits)
+                        offers: offers, headings: headings, enabled: enabled, settings: settings, limits: reviewLimits)
         }
         set {
             excluded = newValue.undone
@@ -1495,6 +1521,8 @@ final class AppModel {
             captions = newValue.captions
             readingOrder = newValue.readingOrder
             newWording = newValue.newWording
+            offers = newValue.offers
+            headings = newValue.headings
             // Together, so a half-set profile is never kept as Custom.
             isSettingProfile = true
             if enabled != newValue.enabled { enabled = newValue.enabled }

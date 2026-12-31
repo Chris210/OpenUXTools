@@ -277,6 +277,35 @@ struct Item: Codable, Identifiable, Hashable {
     let detail: String
     let status: ItemStatus
     let suggestion: String?
+    /// A bigger change made here only when a person chooses it.
+    var offer: Offer? = nil
+}
+
+/// A plain panel behind words, or a merged cell's label written in each row.
+enum Offer: String, Codable { case panel, `repeat` }
+
+/// A picture as a few coloured squares, by rows from the top left: red, green,
+/// blue and how solid it is, a byte each.
+struct PictureColours: Codable {
+    let width: Int
+    let height: Int
+    /// Written as base64 text, as the engine reads it.
+    let rgba: Data
+}
+
+/// A column with no name in a first row that may hold headings.
+struct TableHeading: Codable, Hashable {
+    /// The slide, the table on it from 0, and the column.
+    let key: String
+    let slide: Int
+    /// From 1.
+    let column: Int
+    /// What is in the column.
+    let values: [String]
+    /// The headings beside it.
+    let others: [String]
+    /// Which table on the slide, from 1.
+    var table: Int { (key.split(separator: ":").dropFirst().first.flatMap { Int($0) } ?? 0) + 1 }
 }
 
 struct ImageInfo: Codable, Identifiable, Hashable {
@@ -328,6 +357,9 @@ struct AnalysisResult: Codable {
     let titles: [TitleSuggestion]
     /// Each slide's paragraphs, for on-device suggestions and language detection.
     let slides: [SlideText]?
+    let headings: [TableHeading]
+    /// The pictures behind text, by package path, whose colours the engine asks for.
+    let backdrops: [String]
     let summary: Summary
 }
 
@@ -383,6 +415,12 @@ struct RunOptions: Codable {
     var newWording: [String: [String: String]]? = nil
     /// Captions for videos in the deck, by `ImageInfo.key`.
     var captions: [String: CaptionDecision]? = nil
+    /// The colours of `AnalysisResult.backdrops`, by package path.
+    var pictureColours: [String: PictureColours]? = nil
+    /// The items whose `offer` the person took up, by id.
+    var offers: [String]? = nil
+    /// Headings the person wrote, by `TableHeading.key`.
+    var headings: [String: String]? = nil
 
     /// A time in the form PowerPoint uses for comment dates.
     static func commentDate(_ date: Date) -> String {

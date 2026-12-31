@@ -10,7 +10,7 @@ const SQUARES = 64;
 
 async function coloursOf(bytes: Uint8Array<ArrayBuffer>): Promise<PictureColours> {
   const whole = await createImageBitmap(new Blob([bytes]));
-  const scale = SQUARES / Math.max(whole.width, whole.height);
+  const scale = Math.min(1, SQUARES / Math.max(whole.width, whole.height)); // a small one stays as it is
   const [width, height] = [Math.max(1, Math.round(whole.width * scale)), Math.max(1, Math.round(whole.height * scale))];
   // Halved until it is small, so every part of the picture counts in its square.
   let from: ImageBitmap | OffscreenCanvas = whole;

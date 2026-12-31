@@ -67,7 +67,10 @@ let options = RunOptions(enabled: ["a": true], settings: .defaults, excluded: ["
                          altText: ["a": AltTextDecision(text: "a", decorative: false, reviewed: false)],
                          titles: ["1": TitleDecision(text: "a", reviewed: false)], commentDate: RunOptions.commentDate(Date(timeIntervalSince1970: 0)),
                          languageHints: ["1": "en"], pictureText: ["a": "a"], suggestAsComments: true, readingOrder: ["1": ["a"]], listed: ["a"], newWording: ["1": ["a": "b"]],
-                         captions: ["a": CaptionDecision(text: "a", lang: "en", reviewed: false)])
+                         captions: ["a": CaptionDecision(text: "a", lang: "en", reviewed: false)],
+                         pictureColours: ["a": PictureColours(width: 1, height: 1, rgba: Data([0, 0, 0, 255]))], offers: ["a"], headings: ["a": "a"])
+let squares = try JSONSerialization.jsonObject(with: JSONEncoder().encode(options.pictureColours)) as? [String: [String: Any]]
+check(squares?["a"]?["rgba"] as? String == "AAAA/w==", "picture colours are sent as base64 text")
 let sent = try JSONSerialization.jsonObject(with: JSONEncoder().encode(options)) as! [String: Any]
 let accepted = try JSONDecoder().decode([String].self, from: sample("options"))
 check(Set(sent.keys) == Set(accepted), "the options the app sends are the ones the engine reads: \(Set(sent.keys).symmetricDifference(accepted).sorted())")
