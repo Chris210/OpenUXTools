@@ -70,3 +70,17 @@ await second.work?.value
 check(second.folder?.lastPathComponent == "EverySlide copies 2", "an earlier folder of copies is never added to")
 check(second.stage == .finished && second.savedCount == 0 && second.failedCount == 0, "Cancel stops the rest, and is not a failure")
 check(!FileManager.default.fileExists(atPath: second.folder!.path), "an empty folder of copies is removed")
+
+onCopy = {}
+let third = makeBatch()
+await third.look(in: [course]).value
+third.asksAtEnd = true
+third.start(for: [autism])
+await third.work?.value
+let waiting = third.folder!
+check(third.needsPlace && !waiting.path.hasPrefix(course.path), "copies wait in a temporary folder until a place is chosen")
+do { try await third.save(in: root.appendingPathComponent("Missing")); check(false, "a place that is not there fails") } catch {}
+check(third.needsPlace && saved(third).count == 4, "copies that could not be put in place are kept")
+try await third.save(in: course)
+check(!third.needsPlace && third.folder!.path.hasPrefix(course.path) && saved(third).count == 4, "the copies go where a person chose")
+check(!FileManager.default.fileExists(atPath: waiting.path), "nothing is left in the temporary folder")
