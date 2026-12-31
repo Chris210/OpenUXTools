@@ -125,7 +125,7 @@ enum OnDeviceIntelligence {
     static var isOn: Bool { isSupported && IntelligenceSettings.useAppleIntelligence }
 
     /// About how long a title takes to write, for AutomaticProgress.
-    static var titleSeconds: Double { isOn ? 0.25 : 0 }
+    static var titleSeconds: Double { isOn ? 0.3 : 0 }
 
     /// The language to write in, named in English for the model, or nil when
     /// the language is unclear or the model on this Mac cannot write it. Then

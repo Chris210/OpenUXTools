@@ -15,7 +15,7 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
     // 100 pictures of 1 second each, on a Mac at the expected pace.
     var one = AutomaticProgress(now: start)
     check(one.fraction == 0 && one.endsAt == nil, "nothing is claimed before the slides are checked")
-    one.plan(writing: 100, slides: 25, now: at(2))
+    one.plan(writing: 100, slides: 50, now: at(2))
     check(one.fraction == 0 && near(one.endsAt, 103, 0.01), "the first estimate comes from the plan")
     var last = 0.0
     for n in 1...100 {
@@ -30,7 +30,7 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
 
     // The same on a Mac three times slower: 303 seconds from the plan.
     one = AutomaticProgress(now: start)
-    one.plan(writing: 100, slides: 25, now: start)
+    one.plan(writing: 100, slides: 50, now: start)
     for n in 1...50 { one.add(1, now: at(Double(n) * 3)) }
     check(near(one.endsAt, 303, 40), "half way, a slow Mac is mostly allowed for")
     for n in 51...95 { one.add(1, now: at(Double(n) * 3)) }
@@ -38,7 +38,7 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
 
     // Four presentations of 10 seconds; the second one fails before it is planned.
     let four = AutomaticProgress(files: 4, now: start)
-    four.plan(writing: 8.5, slides: 25, copies: 1, now: at(0.5))
+    four.plan(writing: 8.5, slides: 50, copies: 1, now: at(0.5))
     check(near(four.endsAt, 40, 1), "the others are expected to take as long as the first: \(String(describing: four.endsAt))")
     four.add(8.5, now: at(9))
     four.finishCopy(now: at(10))
@@ -46,7 +46,7 @@ func near(_ a: Date?, _ b: Double, _ margin: Double) -> Bool { a.map { abs($0.ti
     check(four.fraction == 0.25 && near(four.endsAt, 40, 5), "a quarter done")
     four.finishFile(now: at(10))
     check(four.fraction == 0.5 && near(four.endsAt, 20, 5), "one that fails counts as done")
-    four.plan(writing: 0, slides: 25, copies: 2, now: at(11))
+    four.plan(writing: 0, slides: 50, copies: 2, now: at(11))
     four.finishCopy(now: at(12))
     check(four.fraction == 0.625, "each copy is part of its presentation")
 

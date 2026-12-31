@@ -37,7 +37,7 @@ final class AutomaticProgress {
 
     /// The presentation has been checked: the seconds its titles and alt text should take, and its copies.
     func plan(writing: Double, slides: Int, copies: Int = 1, now: Date = Date()) {
-        perCopy = 0.5 + 0.02 * Double(slides)
+        perCopy = 0.5 + 0.01 * Double(slides)
         work = writing + perCopy * Double(copies)
         done = 0
         planned = now

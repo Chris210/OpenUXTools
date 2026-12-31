@@ -16,7 +16,7 @@ actor Counter {
 }
 
 let counter = Counter()
-let work: @Sendable (Int) async -> Int = { number in
+@Sendable func work(_ number: Int) async -> Int {
     await counter.start()
     try? await Task.sleep(for: .milliseconds(20))
     await counter.stop()
