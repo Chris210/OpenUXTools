@@ -306,7 +306,7 @@ final class ImportToExportUITests: XCTestCase {
         XCTAssert(profiles.count == 10, "There is not a folder for each profile: \(profiles.map(\.lastPathComponent))")
         for profile in profiles {
             let copies = try FileManager.default.contentsOfDirectory(at: profile, includingPropertiesForKeys: nil)
-            XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible-") }, "\(profile.lastPathComponent) has no copy.")
+            XCTAssert(copies.contains { $0.lastPathComponent.hasPrefix("problem-deck-accessible") }, "\(profile.lastPathComponent) has no copy.")
         }
         XCTAssert(try Data(contentsOf: deck) == originalBytes, "The original deck was changed.")
     }

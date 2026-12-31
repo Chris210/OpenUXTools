@@ -64,6 +64,8 @@ export interface RunOptions {
   suggestAsComments?: boolean;
   /** The reading order a person chose, by slide number: object keys from the reading list. Slides not named keep the automatic order. */
   readingOrder?: Record<string, string[]>;
+  /** Objects a person does not want read out, by slide number: keys from the reading list. They are marked as decorative. */
+  readingSkipped?: Record<string, string[]>;
   /**
    * The checks whose findings a person is asked about, such as those of the
    * profile a person chose. The others are still made, and the report
@@ -112,6 +114,7 @@ export const RUN_OPTIONS: Record<keyof RunOptions, true> = {
   pictureText: true,
   suggestAsComments: true,
   readingOrder: true,
+  readingSkipped: true,
   listed: true,
   newWording: true,
   pictureColours: true,

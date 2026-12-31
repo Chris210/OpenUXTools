@@ -234,6 +234,30 @@ struct CopyProfile: Identifiable {
 }
 
 extension CopyProfile {
+    /// The words in brackets in the copy's file name. Nil for anyone.
+    var fileTag: String? {
+        let tags = choices.compactMap { choice -> String? in
+            if let id = choice.presetID, let preset = catalogue.presets.first(where: { $0.id == id }) {
+                if id == Preset.recommended { return nil }
+                if id.hasPrefix("dyslexia") { return String(localized: "dyslexic") }
+                if id.hasPrefix("adhd") { return String(localized: "ADHD") }
+                if id.hasPrefix("autism") { return String(localized: "autistic") }
+                if id == "low-vision" { return String(localized: "low vision") }
+                if id == "deaf-hard-of-hearing" { return String(localized: "deaf and hard of hearing") }
+                if id == "international-students" { return String(localized: "English as a second language") }
+                if id == Preset.accessibility { return String(localized: "accessibility only") }
+                return preset.need
+            }
+            switch choice {
+            case .builtIn(.neurodivergentOnly): return String(localized: "neurodivergent")
+            // A saved profile goes by the name the person gave it.
+            case .saved: return name
+            default: return String(localized: "custom")
+            }
+        }
+        return tags.isEmpty ? nil : tags.formatted(.list(type: .and))
+    }
+
     /// The profiles together: every change that any of them makes, the largest
     /// text and the strictest limits. A slide has one background, so the first
     /// profile that brings a colour decides it. `own` is the person's settings

@@ -80,6 +80,9 @@ struct SettingsView: View {
             ProfilesSettingsPane()
                 .tabItem { Label("Profiles", systemImage: "slider.horizontal.3") }
                 .tag("profiles")
+            SupportSettingsPane()
+                .tabItem { Label("Support", systemImage: "heart") }
+                .tag("support")
         }
         // Every switch in Settings, saved profiles included, squashes when pressed.
         .toggleStyle(.squashSwitch())
@@ -200,6 +203,29 @@ private struct SavingSettingsPane: View {
     }
 }
 
+/// Why support matters, and where to give it. Plain facts, and no pressure.
+private struct SupportSettingsPane: View {
+    var body: some View {
+        Form {
+            Section("Keep EverySlide free") {
+                Text("EverySlide is free and open source, with no adverts, tracking or locked features. Keeping it working takes time: each new version of macOS and PowerPoint needs testing, and each new accessibility check needs research.")
+                    .ouxFont(.body).readableWidth()
+                Text("If it has saved you an evening of fixing slides, or helped one student read them, please consider paying something towards it. People who can pay keep it free for people who cannot.")
+                    .ouxFont(.body).readableWidth()
+                Button { AppInfo.openSupportPage() } label: {
+                    Label("Support EverySlide on Gumroad", systemImage: "heart.fill").controlLabel()
+                }
+                .controlSize(.large)
+                .buttonStyle(.borderedProminent)
+                Text("This opens Gumroad in your web browser. Everything keeps working whether you pay or not.")
+                    .noteStyle()
+            }
+        }
+        .formStyle(.grouped)
+        .modifier(PaneHeight())
+    }
+}
+
 /// The app itself: its text size and menus, and restoring every default.
 private struct GeneralSettingsPane: View {
     @Environment(AppModel.self) private var model
@@ -210,6 +236,7 @@ private struct GeneralSettingsPane: View {
     @AppStorage(IntelligenceSettings.readSlideTextKey) private var readSlideText = true
     @AppStorage(MenuIcons.showKey) private var showMenuIcons = false
     @AppStorage(SlideSpeaker.voiceKey) private var voice = ""
+    @State private var speaker = SlideSpeaker()
 
     var body: some View {
         @Bindable var model = model
@@ -240,7 +267,8 @@ private struct GeneralSettingsPane: View {
                 .accessibilityValue(Text(textScale, format: .percent))
             }
             Section(model.name(of: "reading-order")) {
-                Picker("Voice for Listen", selection: $voice) {
+                // Heard as it is chosen. Restoring defaults stays silent.
+                Picker("Voice for Listen", selection: Binding(get: { voice }, set: { voice = $0; speaker.sample($0) })) {
                     Text("Mac’s own voice").menuText().tag("")
                     ForEach(Self.voices, id: \.language) { group in
                         Section(group.language) {
@@ -249,6 +277,8 @@ private struct GeneralSettingsPane: View {
                     }
                 }
                 .menuTextSize()
+                Button { speaker.sample(voice) } label: { Label("Hear This Voice", systemImage: "speaker.wave.2").controlLabel() }
+                    .controlSize(.large)
                 Text("Reads slides in the voice’s own language. Other languages, and VoiceOver, use their own voices.")
                     .noteStyle()
             }
@@ -257,6 +287,8 @@ private struct GeneralSettingsPane: View {
             // menu groups shows an icon.
             Section("Menus") {
                 Toggle("Show menu icons", isOn: $showMenuIcons)
+                Text("Off is recommended. macOS 27 removed most icons from its own menus, so menus without them match the rest of your Mac. Turn this on if icons help you find commands.")
+                    .noteStyle()
             }
             Section {
                 Button {
@@ -274,7 +306,7 @@ private struct GeneralSettingsPane: View {
                     allowWritingTools = false
                     readSlideText = true
                     showMenuIcons = false
-                    voice = ""
+                    voice = SlideSpeaker.countryVoice
                 } label: {
                     Text("Restore Defaults").controlText()
                 }
@@ -284,6 +316,7 @@ private struct GeneralSettingsPane: View {
         }
         .formStyle(.grouped)
         .modifier(PaneHeight())
+        .onDisappear { speaker.stop() }
     }
 
     /// The voices on this Mac by language, the person's own languages first.

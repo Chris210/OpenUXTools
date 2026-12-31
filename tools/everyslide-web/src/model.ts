@@ -20,6 +20,7 @@ export const OPTION_USE: Record<keyof RunOptions, 'used' | 'needs the Mac' | 'no
   altText: 'used',
   titles: 'used',
   readingOrder: 'used',
+  readingSkipped: 'not offered', // the web version has no reading order list
   commentDate: 'used',
   pictureText: 'needs the Mac', // Apple's Vision reads the words
   languageHints: 'needs the Mac', // Apple's Natural Language guesses the language

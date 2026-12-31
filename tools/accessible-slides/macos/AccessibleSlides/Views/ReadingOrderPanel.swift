@@ -39,6 +39,37 @@ final class SlideSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     /// The identifier of the voice chosen in Settings › General, "" for the Mac's own.
     static let voiceKey = "listenVoice"
 
+    /// On first run, the voice of the country in System Settings › Language & Region.
+    static func chooseFirstVoice() {
+        guard UserDefaults.standard.object(forKey: voiceKey) == nil else { return }
+        UserDefaults.standard.set(countryVoice, forKey: voiceKey)
+    }
+
+    /// The first voice of the Mac's region, in the person's own language where
+    /// there is one. "" (the Mac's own voice) when the region has no voice.
+    static var countryVoice: String {
+        guard let region = Locale.current.region?.identifier else { return "" }
+        let own = Locale.preferredLanguages.map { $0.prefix(2) }
+        func rank(_ voice: AVSpeechSynthesisVoice) -> (Int, String, String) {
+            (own.firstIndex(of: voice.language.prefix(2)) ?? own.count, voice.language, voice.name)
+        }
+        // Not the joke voices, nor the robotic ones that sort before real names.
+        let voices = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language.hasSuffix("-" + region) && !$0.voiceTraits.contains(.isNoveltyVoice)
+                && !$0.voiceTraits.contains(.isPersonalVoice) && !$0.identifier.contains("eloquence")
+        }
+        return voices.min { rank($0) < rank($1) }?.identifier ?? ""
+    }
+
+    /// Says the chosen voice's name and language, in its own language.
+    func sample(_ identifier: String) {
+        guard let voice = AVSpeechSynthesisVoice(identifier: identifier) else {
+            return speak([(String(localized: "Mac’s own voice"), nil)])
+        }
+        let language = Locale(identifier: voice.language).localizedString(forIdentifier: voice.language) ?? ""
+        speak([("\(voice.name). \(language)", voice.language)])
+    }
+
     /// The chosen voice reads its own language. Any other needs one of its own.
     private static func voice(for language: String?) -> AVSpeechSynthesisVoice? {
         let chosen = UserDefaults.standard.string(forKey: voiceKey).flatMap { AVSpeechSynthesisVoice(identifier: $0) }
@@ -93,8 +124,10 @@ struct ReadingOrderPanel: View {
 
     var body: some View {
         if model.preview?.reading != nil {
-            let rows = model.readingItems.filter { !$0.skipped }
-            let skipped = model.readingItems.filter(\.skipped)
+            let items = model.readingItems
+            let unread = items.filter { model.isUnread($0.key) }
+            let rows = items.filter { !$0.skipped && !model.isUnread($0.key) }
+            let skipped = items.filter { $0.skipped && !model.isUnread($0.key) }
             VStack(alignment: .leading, spacing: OUX.space3) {
                 Text("This is what screen readers find on the After slide, from first to last. Listen uses VoiceOver when it is on, and the Mac’s own voice when it is off. PowerPoint and Keynote may word things differently.")
                     .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
@@ -123,6 +156,15 @@ struct ReadingOrderPanel: View {
                         }
                     }
                 }
+                if canMove, !unread.isEmpty {
+                    Text("Not read out, as you chose").ouxFont(.body, weight: .semibold)
+                    ForEach(unread, id: \.key) { item in
+                        Button { model.setUnread(item.key, false) } label: {
+                            Label("Read \(item.name) again", systemImage: "pin.slash.fill").controlLabel()
+                        }
+                        .controlSize(.large)
+                    }
+                }
                 if !skipped.isEmpty {
                     Text("Skipped, because they are marked as decorative: \(skipped.map(\.name).formatted(.list(type: .and)))")
                         .ouxFont(.small).foregroundStyle(OUX.textMuted).readableWidth()
@@ -143,10 +185,21 @@ struct ReadingOrderPanel: View {
                         if canMove, index > 0 { Button("Move Up") { move(item, from: index, by: -1, of: count) } }
                         if canMove, index < count - 1 { Button("Move Down") { move(item, from: index, by: 1, of: count) } }
                     }
-                if canMove, count > 1 {
+                if canMove {
                     HStack(spacing: OUX.space2) {
-                        button(item, index, -1, count)
-                        button(item, index, 1, count)
+                        if count > 1 {
+                            button(item, index, -1, count)
+                            button(item, index, 1, count)
+                        }
+                        // The title stays: screen reader users move between slides by it.
+                        if item.kind != "title" {
+                            Button { speaker.stop(); model.setUnread(item.key, true) } label: {
+                                Label("Do not read out", systemImage: "pin.slash").labelStyle(.iconOnly).controlLabel()
+                            }
+                            .controlSize(.large)
+                            .help("Do not read this out. It stays on the slide, marked as decorative.")
+                            .accessibilityLabel(Text(verbatim: "\(String(localized: "Do not read out")), \(index + 1), \(item.kindLabel), \(item.text.prefix(60))"))
+                        }
                     }
                 }
             }

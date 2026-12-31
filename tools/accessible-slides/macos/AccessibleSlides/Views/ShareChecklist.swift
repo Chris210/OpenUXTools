@@ -121,7 +121,10 @@ struct ShareSummary: View {
             .ouxFont(.body)
             .fixedSize(horizontal: false, vertical: true)
             if review.total > 0 {
-                Button { model.reviewItems() } label: { Text("Review Items: \(review.total)").controlText() }
+                Button { model.reviewItems() } label: {
+                    Label("Review Items: \(review.total)", systemImage: "arrow.right.circle")
+                        .labelStyle(.titleAndIcon).controlLabel().foregroundStyle(OUX.accentText)
+                }
                     .controlSize(.large)
                     .disabled(model.isBusy || model.isExporting)
                     .accessibilityHint(Text("Review Each Change"))

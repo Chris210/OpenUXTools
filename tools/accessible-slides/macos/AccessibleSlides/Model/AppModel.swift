@@ -232,6 +232,7 @@ final class AppModel {
     var finishedReviews = 0
     /// Goes up with Next Item and Previous Item: the keyboard goes to the item.
     var rowSteps = 0
+    var rowOpens = 0
     var altText: [String: AltTextDecision] = [:]
     var titles: [String: TitleDecision] = [:]
     // Captions for videos (see AppModelCaptions.swift).
@@ -250,6 +251,7 @@ final class AppModel {
     var promptProblem: String?
     /// The reading order chosen in Preview, by slide number (see ReadingOrderPanel).
     private var readingOrder: [String: [String]] = [:]
+    private var readingSkipped: [String: [String]] = [:]
     /// Plain-English wording to use, by slide number, then the paragraph as written.
     private var newWording: [String: [String: String]] = [:]
     /// Bigger changes the person chose, by item id (see `Item.offer`).
@@ -312,11 +314,13 @@ final class AppModel {
         }
     }
     var exportFormat = ExportFormat.pptx {
-        didSet { outputName = CopyNames.base(outputName) + "." + exportFormat.fileExtension }
+        didSet { if !outputName.isEmpty { outputName = CopyNames.base(outputName) + "." + exportFormat.fileExtension } }
     }
     var reportFormats: Set<ReportFormat> = ReportFormat.saved
     var includeProfile = false
     var outputName = ""
+    /// The file the copy is named after, until the person types a name.
+    private var namedAfter: URL?
 
     // MARK: Status
 
@@ -946,8 +950,7 @@ final class AppModel {
             let isOnlyOne = self?.batch?.items.count == 1
             if isOnlyOne { self?.noteRecentDocument(url) }
             return { [weak self] copy, folder in
-                let name = copy.label.map { CopyNames.suggested(for: url, profile: $0, ending: format.fileExtension) }
-                    ?? CopyNames.suggested(for: url, ending: format.fileExtension)
+                let name = CopyNames.suggested(for: url, profile: copy.profile.fileTag, ending: format.fileExtension)
                 let made = try await AutomaticPipeline.makeCopy(of: prepared, with: changes(copy.profile), format: format,
                                                                 at: folder.appendingPathComponent(name))
                 if isOnlyOne {
@@ -1146,6 +1149,7 @@ final class AppModel {
             titles = kept.titles
             captions = kept.captions
             readingOrder = kept.readingOrder
+            readingSkipped = kept.readingSkipped
             newWording = kept.newWording
             offers = kept.offers
             headings = kept.headings
@@ -1154,7 +1158,8 @@ final class AppModel {
         beforeDeck = DeckVersion(slot: "before", data: data)
         exportFormat = startingFormat
         reportFormats = defaultReportFormats
-        outputName = CopyNames.suggested(for: original ?? url, ending: exportFormat.fileExtension)
+        outputName = ""
+        namedAfter = original ?? url
         if finishedCopies != nil, let profilesToOpenWith { choose(Set(profilesToOpenWith), forThisFile: true) }
         profilesToOpenWith = nil
         forgetUndo()
@@ -1238,6 +1243,7 @@ final class AppModel {
         captionProblems = [:]
         captionNote = nil
         readingOrder = [:]
+        readingSkipped = [:]
         newWording = [:]
         offers = []
         headings = [:]
@@ -1269,7 +1275,11 @@ final class AppModel {
         listedRows = [:]
     }
 
-    private var safeBaseName: String { CopyNames.safeBase(outputName, original: fileURL) }
+    private var safeBaseName: String {
+        guard outputName.isEmpty, let original = namedAfter ?? fileURL else { return CopyNames.safeBase(outputName, original: fileURL) }
+        // Worked out when it is used, as profiles can be changed until then.
+        return CopyNames.safeBase(CopyNames.suggested(for: original, profile: current?.fileTag), original: fileURL)
+    }
 
     /// The PowerPoint name, used for the preview and the report.
     private var pptxName: String { safeBaseName + ".pptx" }
@@ -1343,6 +1353,7 @@ final class AppModel {
             pictureText: pictureText.isEmpty ? nil : pictureText
         )
         if !readingOrder.isEmpty { options.readingOrder = readingOrder }
+        if !readingSkipped.isEmpty { options.readingSkipped = readingSkipped }
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
         if AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
@@ -1825,7 +1836,7 @@ final class AppModel {
 
     private var answers: DeckAnswers {
         get {
-            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
+            DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, readingSkipped: readingSkipped, newWording: newWording,
                         offers: offers, headings: headings, speakingPrompts: speakingPrompts, enabled: enabled, settings: settings, limits: reviewLimits, profiles: chosen)
         }
         set {
@@ -1835,6 +1846,7 @@ final class AppModel {
             titles = newValue.titles
             captions = newValue.captions
             readingOrder = newValue.readingOrder
+            readingSkipped = newValue.readingSkipped
             newWording = newValue.newWording
             offers = newValue.offers
             headings = newValue.headings
@@ -1949,10 +1961,27 @@ final class AppModel {
     }
 
     func moveInReadingOrder(_ key: String, by step: Int) {
-        var keys = readingItems.filter { !$0.skipped }.map(\.key)
+        var keys = readingItems.filter { !$0.skipped && !isUnread($0.key) }.map(\.key)
         guard let from = keys.firstIndex(of: key), keys.indices.contains(from + step) else { return }
         keys.swapAt(from, from + step)
         setReadingOrder(keys)
+    }
+
+    /// True when the person chose not to have this object on the slide read out.
+    func isUnread(_ key: String) -> Bool {
+        !excluded.contains(readingOrderItem) && readingSkipped["\(previewSlide)"]?.contains(key) == true
+    }
+
+    /// Takes an object out of screen reading, or puts it back.
+    func setUnread(_ key: String, _ unread: Bool) {
+        undoable(name(of: "reading-order")) {
+            var keys = readingSkipped["\(previewSlide)", default: []].filter { $0 != key }
+            if unread { keys.append(key) }
+            readingSkipped["\(previewSlide)"] = keys.isEmpty ? nil : keys
+            excluded.remove(readingOrderItem)
+            reviewed.remove(readingOrderItem)
+        }
+        buildPreviewSoon()
     }
 
     func useAutomaticReadingOrder() {
@@ -2100,7 +2129,7 @@ final class AppModel {
                 for (copy, label) in zip(copies, Batch.labels(for: copies)) {
                     // Cancel Export, or another file opened meanwhile.
                     guard generation == fileGeneration else { throw CancellationError() }
-                    let name = CopyNames.suggested(for: original, profile: label)
+                    let name = CopyNames.suggested(for: original, profile: copy.fileTag == nil ? nil : label == copy.name ? copy.fileTag : label)
                     var result = preview
                     if copy.choices != everyProfile {
                         var options = answers
@@ -2109,7 +2138,7 @@ final class AppModel {
                         options.listed = copy.listed
                         result = try await Engine.shared.apply(data, options: options, fileName: original.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progressHandler())
                     }
-                    let file = made.appendingPathComponent(CopyNames.base(name) + "." + format.fileExtension)
+                    let file = CopyNames.unused(made.appendingPathComponent(CopyNames.base(name) + "." + format.fileExtension))
                     if format.needsLibreOffice || format.needsKeynote {
                         let bytes = result.fileData
                         try await TemporaryFiles.withExportFolder { inner in

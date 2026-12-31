@@ -5,7 +5,7 @@
 
 import type { Context } from './context.ts';
 import { equations } from './describe.ts';
-import { isDecorative } from './edit.ts';
+import { isDecorative, setDecorative } from './edit.ts';
 import { drawnBox, overlaps } from './geometry.ts';
 import { paragraphText, shapeInfo, spTree } from './pptx.ts';
 import type { ShapeInfo, Slide } from './pptx.ts';
@@ -128,21 +128,27 @@ export function readingList(ctx: Context, slide: Slide): ReadingItem[] {
  */
 export function applyChosenOrder(ctx: Context): void {
   for (const slide of ctx.pkg.slides) {
-    const chosen = ctx.options.readingOrder?.[String(slide.number)];
-    if (!chosen) continue;
+    const chosen = ctx.options.readingOrder?.[String(slide.number)] ?? [];
+    const skip = ctx.options.readingSkipped?.[String(slide.number)] ?? [];
+    if (!chosen.length && !skip.length) continue;
     const keys = readingKeys(ctx, slide);
     const all = topLevel(slide.doc).map((el, index) => {
       const item = read(el);
       const shape = shapeInfo(unwrapped(el));
       const at = chosen.indexOf(keys.get(el)!);
+      // A slide keeps its title: screen reader users move between slides by it.
+      const skipped = skip.includes(keys.get(el)!) && shape.role !== 'title' && !!shape.cNvPr && !item?.skipped;
       return {
+        skipped,
+        cNvPr: shape.cNvPr,
         el,
         index,
         name: shape.name,
         box: drawnBox(shape, slide),
-        read: !!item && !item.skipped,
+        read: !!item && !item.skipped && !skipped,
         // Something added since the order was chosen: a title goes first, anything else last.
-        rank: at >= 0 ? at : shape.role === 'title' ? -1 : chosen.length + index,
+        // Without a chosen order, the file's own is kept.
+        rank: !chosen.length ? index : at >= 0 ? at : shape.role === 'title' ? -1 : chosen.length + index,
       };
     });
     type Entry = (typeof all)[number];
@@ -163,12 +169,19 @@ export function applyChosenOrder(ctx: Context): void {
       for (const u of unread) if (next.index > u.index && overlap(u, next)) inFront.set(u, inFront.get(u)! - 1);
       order.unshift(next);
     }
-    if (order.every((e, i) => e.index === i)) continue;
+    const silenced = all.filter((e) => e.skipped);
+    const moved = !order.every((e, i) => e.index === i);
+    if (!moved && !silenced.length) continue;
     const swapped = order.some((a, i) => order.slice(i + 1).some((b) => a.index > b.index && a.box && b.box && overlap(a, b)));
-    const detail = `Screen readers will read this slide in the order you chose.${swapped ? ' Some objects that overlap have swapped places, so check that nothing is hidden.' : ''}`;
+    const detail = [
+      moved ? 'Screen readers will read this slide in the order you chose.' : '',
+      silenced.length ? `Marked as decorative, so screen readers skip it: ${silenced.map((e) => e.name).join(', ')}.` : '',
+      swapped ? 'Some objects that overlap have swapped places, so check that nothing is hidden.' : '',
+    ].filter(Boolean).join(' ');
     if (ctx.report('reading-order', slide.number, { count: 1, severity: 'fail', chosen: true, detail, reviewed: !swapped || !!ctx.options.reviewed?.includes(`reading-order:${slide.number}`) })) {
       const tree = spTree(slide.doc)!;
       const anchor = kids(tree).find((k) => k.localName === 'extLst') ?? null;
+      for (const e of silenced) setDecorative(e.cNvPr!, true);
       for (const e of order) tree.insertBefore(e.el, anchor);
       ctx.pkg.touch(slide.path);
     }
