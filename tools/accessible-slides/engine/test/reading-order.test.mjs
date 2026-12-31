@@ -91,3 +91,12 @@ test('an object the person does not want read is marked decorative, never the ti
   assert.equal(slide.match(/adec:decorative/g).length, 1);
   assert.match(result.items.find((i) => i.id === 'reading-order:1').detail, /screen readers skip it: Lh/);
 });
+
+test('an object that is not read out stays where it is when no order was chosen', () => {
+  const files = deckFiles();
+  files['ppt/slides/slide1.xml'] = slideXml(TITLE + text(place('Lh'), 0) + photo(place('Lb'), 1) + text(WIDE.end, 2));
+  const { key } = apply(files, only, 1).result.reading[0][0].find((item) => item.name === 'Lb');
+  const { result, slide } = apply(files, { ...only, readingSkipped: { 1: [key] } }, 1);
+  assert.deepEqual([...slide.matchAll(/<p:cNvPr id="\d+" name="([^"]+)"/g)].map((m) => m[1]), ['Title', 'Lh', 'Lb', 'end']);
+  assert.equal(result.items.find((i) => i.id === 'reading-order:1').detail, 'Marked as decorative, so screen readers skip it: Lb.');
+});

@@ -12645,14 +12645,14 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 					name: shape.name,
 					box: drawnBox(shape, slide),
 					read: !!item && !item.skipped && !skipped,
-					rank: !chosen.length ? index : at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
+					rank: at >= 0 ? at : shape.role === "title" ? -1 : chosen.length + index
 				};
 			});
 			const overlap = (a, b) => !a.box || !b.box || overlaps(a.box, b.box);
 			const waiting = all.filter((e) => e.read).sort((a, b) => a.rank - b.rank);
 			const unread = all.filter((e) => !e.read);
 			const inFront = new Map(unread.map((u) => [u, all.filter((e) => e.index > u.index && overlap(u, e)).length]));
-			const order = [];
+			const order = chosen.length ? [] : all;
 			while (order.length < all.length) {
 				const free = unread.filter((u) => inFront.get(u) === 0).pop();
 				const next = free ?? waiting.pop();
