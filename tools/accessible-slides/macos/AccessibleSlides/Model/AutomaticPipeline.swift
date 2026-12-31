@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Automatic mode with no one checking each copy: used by the Make Slides
 // Accessible action in Shortcuts, Siri, Spotlight and Finder Quick Actions, and
-// for several presentations or profiles at once (BatchRun). It applies every fix,
+// for every copy that Automatic makes in the window (Batch). It applies every fix,
 // writes suggested alt text and slide titles marked "needs your review", and
 // saves the accessible copy next to the original in the same format that
 // Automatic mode uses. The original is never changed. Nothing leaves the Mac.
@@ -15,6 +15,7 @@ enum AutomaticPipeline {
         let needsReview: Int
         /// Set when the copy has more slides than the deck.
         let growth: SlideGrowth?
+        let result: ApplyResult
     }
 
     struct Failure: LocalizedError {
@@ -36,7 +37,11 @@ enum AutomaticPipeline {
     struct Prepared {
         let original: URL
         let data: Data
+        let analysis: AnalysisResult
         let options: RunOptions
+        let answers: DeckAnswers
+        let answersKey: String?
+        var isFromPDF: Bool { DeckOpening.route(for: original) == .pdf }
     }
 
     /// Makes an accessible copy of the presentation at `url`, beside it.
@@ -51,9 +56,12 @@ enum AutomaticPipeline {
 
     /// Reads the presentation and writes the suggestions, once for all its copies.
     /// Checking finds the same things whatever is switched on, so any copy's `changes` will do.
+    /// `inWindow` uses the answers a person has given for this presentation, and
+    /// converts a PDF, as the window warns about that first.
     @MainActor
-    static func prepare(_ url: URL, with changes: Changes, copies: Int = 1, progress: AutomaticProgress = AutomaticProgress()) async throws -> Prepared {
+    static func prepare(_ url: URL, with changes: Changes, copies: Int = 1, inWindow: Bool = false, progress: AutomaticProgress = AutomaticProgress()) async throws -> Prepared {
         let name = url.lastPathComponent
+        progress.stage = String(localized: "Checking slides")
 
         // 1. Get a .pptx to work on, converting other formats on this Mac.
         let pptxURL: URL
@@ -61,6 +69,7 @@ enum AutomaticPipeline {
         case .read: pptxURL = url
         case .convertWithKeynote: pptxURL = try await KeynoteConverter.convertToPowerPoint(url)
         case .convertWithLibreOffice: pptxURL = try await OfficeConverter.convertToPowerPoint(url)
+        case .pdf where inWindow: pptxURL = try await OfficeConverter.convertPDFToPowerPoint(url)
         case .pdf: throw Failure(message: DeckOpening.Problem.pdf.message(for: name))
         case .macros: throw Failure(message: DeckOpening.Problem.macros.message(for: name))
         case .notAPresentation: throw Failure(message: DeckOpening.Problem.notAPresentation.message(for: name))
@@ -76,11 +85,21 @@ enum AutomaticPipeline {
         if let problem = DeckOpening.problem(with: read) { throw Failure(message: problem.message(for: name)) }
         guard let data = read else { throw Failure(message: DeckOpening.Problem.unreadable.message(for: name)) }
 
+        // The UI tests open the same deck again and expect a fresh one.
+        var answersKey: String?
+        if inWindow, !UITestSupport.isActive {
+            // A converted copy differs each time it is made, so the file the person chose is used.
+            let chosen = pptxURL == url ? data : await DeckOpening.read(url)
+            answersKey = await Task.detached { chosen.map(SavedAnswers.key) }.value
+        }
+        var answers = answersKey.flatMap(SavedAnswers.standard.load) ?? DeckAnswers()
+
         // No one reviews this copy before it is saved, so suggested alt text and
         // titles go into slide comments, never into the file as if checked.
         var options = RunOptions(enabled: changes.enabled, settings: changes.settings, excluded: [], reviewed: [],
                                  altText: [:], titles: [:], commentDate: RunOptions.commentDate(Date()))
         options.suggestAsComments = true
+        options.use(answers)
 
         // 2. Check, then suggest titles and alt text (all unreviewed). Where
         // Natural Language finds slides clearly in one language, check again
@@ -99,16 +118,28 @@ enum AutomaticPipeline {
         }
         let slideText = Dictionary((analysis.slides ?? []).map { ($0.slide, $0.paragraphs) }, uniquingKeysWith: { first, _ in first })
         let slides = SlideContext.all(analysis.slides ?? [], hints: options.languageHints ?? [:])
-        let images = analysis.images.filter(\.needsAltText)
+        // The engine's titles, or better ones, for slides that have no answer yet.
+        let isFromPDF = DeckOpening.route(for: url) == .pdf
+        let printed = isFromPDF ? await DocumentReader.titles(inPDF: url, slides: analysis.slideCount) : [:]
+        var titles: [TitleSuggestion] = []
+        for title in analysis.titles {
+            let kept = answers.titles[String(title.slide)]
+            guard kept == nil || kept == TitleDecision(text: title.suggestion, reviewed: false) else { continue }
+            answers.titles[String(title.slide)] = TitleDecision(text: printed[title.slide] ?? title.suggestion, reviewed: false)
+            if printed[title.slide] == nil { titles.append(title) }
+        }
+        let images = analysis.images.filter { $0.needsAltText && answers.altText[$0.key] == nil }
         let (perTitle, perImage) = (OnDeviceIntelligence.titleSeconds, AltTextSuggester.seconds)
-        progress.plan(writing: Double(analysis.titles.count) * perTitle + Double(images.count) * perImage, slides: analysis.slideCount, copies: copies)
-        await fewAtATime(analysis.titles) { title in
+        progress.plan(writing: Double(titles.count) * perTitle + Double(images.count) * perImage, slides: analysis.slideCount, copies: copies)
+        progress.stage = String(localized: "Preparing slide titles")
+        await fewAtATime(titles) { title in
             await OnDeviceIntelligence.suggestTitle(paragraphs: slideText[title.slide] ?? [], language: slides[title.slide]?.language)
         } done: { title, better in
-            options.titles[String(title.slide)] = TitleDecision(text: better ?? title.suggestion, reviewed: false)
+            if let better { answers.titles[String(title.slide)] = TitleDecision(text: better, reviewed: false) }
             progress.add(perTitle)
             return true
         }
+        progress.stage = String(localized: "Writing alt text")
         let pictures = await Engine.shared.pictures(data, paths: images.compactMap(\.mediaPath))
         await fewAtATime(images) { image in
             await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
@@ -117,12 +148,15 @@ enum AutomaticPipeline {
             // With no one to check them here, label-only guesses ("may show
             // indoor, furniture") are left out; the image is listed for review.
             if let text, !AltTextSuggester.isLabelGuess(text) {
-                options.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false)
+                answers.altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false)
             }
             return true
         }
 
-        return Prepared(original: url, data: data, options: options)
+        for (key, kept) in answers.altText where !kept.reviewed && AltTextSuggester.isLabelGuess(kept.text) { answers.altText[key] = nil }
+        options.use(answers)
+        progress.stage = String(localized: "Making your copy")
+        return Prepared(original: url, data: data, analysis: analysis, options: options, answers: answers, answersKey: answersKey)
     }
 
     /// The Automatic mode fixes, with the person's own settings and the same profile as in the window.
@@ -165,7 +199,7 @@ enum AutomaticPipeline {
         options.listed = changes.listed
         let name = prepared.original.lastPathComponent
         let pptxName = CopyNames.base(place.lastPathComponent) + ".pptx"
-        let result = try await Engine.shared.apply(prepared.data, options: options, fileName: name, outputName: pptxName, date: AppModel.today)
+        let result = try await Engine.shared.apply(prepared.data, options: options, fileName: name, outputName: pptxName, date: AppModel.today, convertedFrom: prepared.isFromPDF ? "pdf" : nil)
         let fixed = result.fileData
         guard !fixed.isEmpty else {
             let detail = String(localized: "The fixed file was empty.")
@@ -186,6 +220,6 @@ enum AutomaticPipeline {
             saved = destination()
             try fixed.write(to: saved, options: .atomic)
         }
-        return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview, growth: SlideGrowth(result))
+        return Output(file: saved, changes: result.counts.changesApplied, needsReview: result.counts.needsReview, growth: SlideGrowth(result), result: result)
     }
 }

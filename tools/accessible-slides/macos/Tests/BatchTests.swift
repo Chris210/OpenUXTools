@@ -31,8 +31,9 @@ var onCopy: () -> Void = {}
         return { copy, folder in
             onCopy()
             try Task.checkCancellation()
-            try Data().write(to: folder.appendingPathComponent(CopyNames.suggested(for: url, profile: copy.label)))
-            return 3
+            let file = folder.appendingPathComponent(CopyNames.suggested(for: url, profile: copy.label))
+            try Data().write(to: file)
+            return (file, 3, nil)
         }
     }
 }
@@ -76,12 +77,14 @@ onCopy = {}
 let third = makeBatch()
 await third.look(in: [course]).value
 third.asksAtEnd = true
-third.start(for: [autism])
+third.start(for: [autism, dyslexia])
 await third.work?.value
 let waiting = third.folder!
 check(third.needsPlace && !waiting.path.hasPrefix(course.path), "copies wait in a temporary folder until a place is chosen")
 do { try await third.save(in: root.appendingPathComponent("Missing")); check(false, "a place that is not there fails") } catch {}
-check(third.needsPlace && saved(third).count == 4, "copies that could not be put in place are kept")
+check(third.needsPlace && saved(third).count == 8, "copies that could not be put in place are kept")
 try await third.save(in: course)
-check(!third.needsPlace && third.folder!.path.hasPrefix(course.path) && saved(third).count == 4, "the copies go where a person chose")
+check(!third.needsPlace && third.folder!.path.hasPrefix(course.path) && saved(third).count == 8, "the copies go where a person chose")
+let files = Set(third.allCopies.compactMap(\.file))
+check(files.count == 8 && files.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }, "each copy knows where its own file went, so Open finds it")
 check(!FileManager.default.fileExists(atPath: waiting.path), "nothing is left in the temporary folder")

@@ -64,6 +64,13 @@ enum DocumentReader {
 
     // MARK: Pages of a PDF
 
+    /// The titles printed in a PDF, for the slides LibreOffice made from it. It
+    /// makes one from each page, so none are used when the counts differ.
+    static func titles(inPDF url: URL, slides: Int) async -> [Int: String] {
+        guard CGPDFDocument(url as CFURL)?.numberOfPages == slides else { return [:] }
+        return await pageTitles(of: url, pages: slides)
+    }
+
     /// The title Vision reads on each page of a PDF, by page number (from 1),
     /// for pages where it finds one. Empty on macOS 14 and 15, or when the
     /// PDF cannot be opened (for example, when it is password-protected).

@@ -142,6 +142,7 @@ struct ShareSummary: View {
 
 /// What saving now would do, and what no app can promise.
 private struct ShareNotes: View {
+    @Environment(AppModel.self) private var model
     let review: ReviewList
     /// Read so that the note changes with Settings › Automatic.
     @AppStorage(AutomaticChoices.uncheckedKey) private var unchecked = "write"
@@ -149,7 +150,7 @@ private struct ShareNotes: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space1) {
             if review.suggestions > 0 {
-                Text(unchecked == "comments"
+                Text(unchecked == "comments" || model.leavesSuggestionsAsComments
                      ? String(localized: "If you save now, unchecked suggestions are left as comments on their slides, not written into the file.")
                      : String(localized: "If you save now, unchecked suggestions are saved in the file as they are, with nothing to mark them."))
             }

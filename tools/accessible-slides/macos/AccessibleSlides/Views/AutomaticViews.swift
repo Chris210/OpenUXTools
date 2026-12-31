@@ -7,28 +7,18 @@ import SwiftUI
 struct AutomaticScreens: View {
     @Environment(AppModel.self) private var model
 
-    /// Which screen is showing, ignoring progress within the working screen,
-    /// so only a move to a different screen animates.
-    private var screen: Int {
-        if model.batch != nil { return 3 }
-        return switch model.automaticStage {
-        case .upload: 0
-        case .working: 1
-        case .ready: 2
-        }
-    }
+    /// Which screen is showing, so only a move to a different one animates.
+    private var screen: Int { model.batch != nil ? 1 : model.fileURL != nil ? 2 : 0 }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             Group {
                 if let batch = model.batch {
                     BatchCopiesView(batch: batch)
+                } else if model.fileURL != nil {
+                    AutomaticReadyView()
                 } else {
-                    switch model.automaticStage {
-                    case .upload: AutomaticUploadView()
-                    case let .working(step, detail): AutomaticWorkingView(step: step, detail: detail)
-                    case .ready: AutomaticReadyView()
-                    }
+                    AutomaticUploadView()
                 }
             }
             .id(screen)
@@ -101,65 +91,7 @@ struct PresetNotes: View {
     }
 }
 
-private struct AutomaticWorkingView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.ouxTextScale) private var scale
-    let step: Int
-    let detail: String
-
-    private let stages = [
-        String(localized: "Checking slides"),
-        String(localized: "Preparing slide titles"),
-        String(localized: "Writing alt text"),
-        String(localized: "Making your copy"),
-    ]
-
-    private var automaticIntro: String {
-        let name = model.fileURL?.lastPathComponent ?? String(localized: "Your file")
-        if let count = model.analysis?.slideCount {
-            return String(localized: "\(name) · \(count) slides. Your original file is not changed.")
-        }
-        return String(localized: "\(name). Your original file is not changed.")
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: OUX.space5) {
-            PageHeading(
-                title: String(localized: "Making your presentation accessible"),
-                intro: automaticIntro
-            )
-            // The bar is along the top of the window.
-            TimeLeft(progress: model.automaticProgress)
-            // Each stage says in words whether it is done, in progress or waiting.
-            Card {
-                ForEach(stages.indices, id: \.self) { index in
-                    let number = index + 1
-                    TextWithControls(scale: scale, centred: true) {
-                        VStack(alignment: .leading, spacing: OUX.space1) {
-                            Text(number == step ? detail : stages[index]).ouxFont(.body)
-                            if number == step, let progress = model.slideProgress {
-                                Text(progress).ouxFont(.small, weight: .semibold)
-                                    .monospacedDigit().foregroundStyle(OUX.accentText)
-                            }
-                        }
-                        Badge(kind: number < step ? .done : number == step ? .inProgress : .waiting)
-                    }
-                    .padding(OUX.space4)
-                    if index < stages.count - 1 { CardDivider() }
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(Text("Stage \(step) of \(stages.count): \(detail)"))
-            // Each stage is said as it starts, as nothing else moves the
-            // VoiceOver cursor while the deck is worked on (SC 4.1.3).
-            .onChange(of: step, initial: true) {
-                model.announce(String(localized: "Stage \(step) of \(stages.count): \(detail)"))
-            }
-        }
-    }
-}
-
+/// One finished copy, opened from the list with Preview.
 private struct AutomaticReadyView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AutomaticChoices.asksWhereKey) private var asksWhere = true
@@ -195,17 +127,21 @@ private struct AutomaticReadyView: View {
                 Text(note).ouxFont(.small).foregroundStyle(OUX.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            // One next step, whatever is left on the list. Start Again is in
-            // the sidebar, as in Review Each Change.
-            StepActions(
-                // An ellipsis only when a dialogue follows (HIG).
-                nextTitle: asksWhere ? String(localized: "Export Accessible Copy…") : String(localized: "Export Accessible Copy"),
-                nextDisabled: model.isBusy && !model.isExporting,
-                isWorking: model.isExporting,
-                workingTitle: String(localized: "Exporting…"),
-                back: model.finishedCopies == nil || model.isExporting ? nil : model.backToCopies,
-                next: { Task { await model.export() } }
-            )
+            // The copy is saved already, so exporting is only for a changed one.
+            if model.hasChangedCopy {
+                StepActions(
+                    backTitle: String(localized: "Back to Copies"),
+                    // An ellipsis only when a dialogue follows (HIG).
+                    nextTitle: asksWhere ? String(localized: "Export Accessible Copy…") : String(localized: "Export Accessible Copy"),
+                    nextDisabled: model.isBusy && !model.isExporting,
+                    isWorking: model.isExporting,
+                    workingTitle: String(localized: "Exporting…"),
+                    back: model.isExporting ? nil : model.backToCopies,
+                    next: { Task { await model.export() } }
+                )
+            } else {
+                StepActions(nextTitle: String(localized: "Back to Copies"), next: model.backToCopies)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

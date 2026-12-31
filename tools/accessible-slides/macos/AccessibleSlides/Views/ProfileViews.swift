@@ -30,7 +30,7 @@ struct AudienceControl: View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             ProfileTicks(ticked: ticked)
             PlaceMenu(ticked: ticked)
-            ProfileNotes(ticked: ticked.wrappedValue)
+            ProfileNotes(ticked: ticked.wrappedValue, isForBothModes: true)
             Text("A preset is a starting point. What helps differs from person to person, so ask your audience where you can.")
                 .ouxFont(.small)
                 .foregroundStyle(OUX.textMuted)
@@ -100,11 +100,14 @@ struct PlaceMenu: View {
 struct ProfileNotes: View {
     @Environment(AppModel.self) private var model
     let ticked: Set<ProfileChoice>
+    /// In setup and Settings, where Automatic, which makes no copy for them all, is meant too.
+    var isForBothModes = false
 
     var body: some View {
         if ticked.count > 1 {
             let colours = model.copyProfiles(with: ticked).filter { ticked.isSuperset(of: $0.choices) && $0.background != nil }
             VStack(alignment: .leading, spacing: OUX.space2) {
+                if isForBothModes { Text("Automatic makes a copy for each profile. Review Each Change can also make one for them all, and Shortcuts always does.") }
                 Text("One copy for all the profiles has every change that any of them needs, with the largest text and the strictest limits.")
                 if let first = colours.first, Set(colours.map(\.background)).count > 1 {
                     Text("The profiles have different background colours, and a slide can have only one. The combined copy uses the colour for \(first.name.replacing(" ", with: "\u{A0}")).")

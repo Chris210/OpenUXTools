@@ -21,6 +21,9 @@ final class AutomaticProgress {
     /// Nil until the first presentation has been checked.
     private(set) var endsAt: Date?
 
+    /// What is being done to the presentation, in words.
+    var stage = ""
+
     @ObservationIgnored private let files: Int
     @ObservationIgnored private var filesDone = 0
     @ObservationIgnored private let started: Date

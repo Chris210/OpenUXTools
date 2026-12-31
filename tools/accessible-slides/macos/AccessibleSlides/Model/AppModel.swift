@@ -31,12 +31,6 @@ enum ProStep: Int, CaseIterable, Identifiable, Comparable {
     var label: String { String(localized: "Step \(rawValue + 1) of \(Self.allCases.count)") }
 }
 
-enum AutomaticStage: Equatable {
-    case upload
-    case working(step: Int, detail: String) // step 1 to 4
-    case ready
-}
-
 /// Suggestions being written in the background, and how many are done.
 struct SuggestionsBeingWritten: Equatable {
     let title: String
@@ -89,10 +83,6 @@ final class AppModel {
     var furthestStep: ProStep = .importFile
     var slideProgress: String?
     private var progressToken = UUID()
-    private(set) var automaticProgress = AutomaticProgress()
-    var automaticStage: AutomaticStage = .upload {
-        didSet { slideProgress = nil; progressToken = UUID() }
-    }
 
     /// How much of the current conversion is done, from 0 to 1, while the
     /// engine works in Review Each Change. Nil when nothing is converting or
@@ -109,10 +99,8 @@ final class AppModel {
     private static let isInEnglish = Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? true
 
     private func progressHandler() -> Engine.ProgressHandler? {
-        let automatic: Bool
-        if case .working = automaticStage { automatic = true } else { automatic = false }
-        guard automatic || mode == .pro else { return nil }
-        if mode == .pro { conversionProgress = 0 }
+        guard mode == .pro else { return nil }
+        conversionProgress = 0
         // Each run has its own token, so a slide count still on its way from an
         // older run, or an older file, never moves this run's bar.
         let token = UUID()
@@ -595,10 +583,15 @@ final class AppModel {
         }
     }
 
+    /// One copy for each of these profiles.
+    private func eachCopy(for choices: Set<ProfileChoice>) -> [CopyProfile] {
+        copyProfiles(with: choices).filter { choices.isSuperset(of: $0.choices) }
+    }
+
     /// One copy for each of these profiles and, when there are several, one
     /// with the changes for all of them.
     func copies(for choices: Set<ProfileChoice>) -> [CopyProfile] {
-        let each = copyProfiles(with: choices).filter { choices.isSuperset(of: $0.choices) }
+        let each = eachCopy(for: choices)
         guard each.count > 1 else { return each }
         // The profiles in use together are what Preview shows.
         let all = each.flatMap(\.choices) == profileChoices ? current : nil
@@ -826,8 +819,16 @@ final class AppModel {
     private(set) var finishedCopies: Batch?
     /// The mode they were made in.
     private var copiesMode = Mode.automatic
-    /// The profiles of the copy being opened, when others are in use.
-    private var profilesToOpenWith: [ProfileChoice]?
+    /// The finished copy that is open, and its answers when it was opened.
+    private var openCopy: (file: URL, profile: [ProfileChoice], answers: DeckAnswers)?
+    /// True for a copy from the list, which was made that way.
+    private var keepsSuggestionsAsComments = false
+    var leavesSuggestionsAsComments: Bool { keepsSuggestionsAsComments || AutomaticChoices.leavesSuggestionsAsComments }
+    /// The open copy is no longer what was saved.
+    var hasChangedCopy: Bool {
+        guard let openCopy else { return false }
+        return finishedCopies?[openCopy.file, openCopy.profile]?.finished?.isChanged == true || !openCopy.answers.isSame(as: answers)
+    }
 
     /// The profiles ticked on the screen that sets up copies.
     var ticked: Set<ProfileChoice> = []
@@ -879,26 +880,29 @@ final class AppModel {
     }
 
     /// Automatic: finds the presentations and makes the copies, with nothing to
-    /// set up (Chris, 31 December 2026). The start page stays until they are found.
-    private func makeCopies(of urls: [URL]) {
+    /// set up (Chris, 31 December 2026), each for one profile. The start page
+    /// stays until they are found. `profiles` are those in Settings unless given.
+    private func makeCopies(of urls: [URL], for profiles: [CopyProfile] = []) {
         leaveFile()
         startOpening { request in
             self.beginBusy()
             self.announce(String(localized: "Looking for presentations…"))
             await self.catalogueTask?.value
             let batch = self.newBatch()
-            await batch.look(in: urls).value
+            // Only one that a person chose to convert, after the warning.
+            if let pdf = urls.first, urls.count == 1, DeckOpening.route(for: pdf) == .pdf { batch.use(pdf) } else { await batch.look(in: urls).value }
             self.endBusy()
-            guard request == self.openRequest, self.mode == .automatic, let profile = self.current else { return }
+            guard request == self.openRequest, self.mode == .automatic else { return }
+            let profiles = profiles.isEmpty ? self.eachCopy(for: Set(self.profileChoices)) : profiles
             guard !batch.files.isEmpty else {
                 return self.fail(String(localized: "EverySlide found no presentations that it can use. PDFs, files with macros and earlier copies are left out."))
             }
             batch.asksAtEnd = AutomaticChoices.asksWhereToSave
-            batch.start(for: [profile])
+            batch.start(for: profiles)
             // The originals may be in a folder that cannot be written to.
             if batch.stage == .setUp, let place = Self.choosePlace(near: batch.place, message: batch.problem) {
                 batch.savePlace = place
-                batch.start(for: [profile])
+                batch.start(for: profiles)
             }
             if batch.stage == .setUp { self.fail(batch.problem ?? "") } else { self.batch = batch }
         }
@@ -940,11 +944,15 @@ final class AppModel {
     }
 
     private func newBatch() -> Batch {
+        let own = ownSettings
         let batch = Batch(profileNames: copyProfiles(with: Set(profileChoices)).map(\.name) + [Self.allProfiles], canOpen: Self.hasApp, read: { [weak self] url, profile, progress in
             func changes(_ profile: CopyProfile) -> AutomaticPipeline.Changes {
                 .init(enabled: profile.enabled, settings: profile.settings, listed: profile.listed)
             }
-            let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile), copies: self?.batch?.items.first?.copies.count ?? 1, progress: progress)
+            let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile), copies: self?.batch?.items.first?.copies.count ?? 1, inWindow: true, progress: progress)
+            // Kept for Preview. Small ones are moved to disk too, as a folder can hold very many.
+            func onDisk(_ data: Data) -> Data { data.count < DeckFile.largeSize ? DeckFile.movedToDisk(data, largeSize: 0) : data }
+            let data = onDisk(prepared.data)
             let format = ExportFormat.starting(for: url)
             // A whole folder would push everything else out of the short list.
             let isOnlyOne = self?.batch?.items.count == 1
@@ -957,7 +965,14 @@ final class AppModel {
                     let note: () -> Void = { self?.addRecent(note: String(localized: "Exported \(Self.displayDate) · \(made.changes) changes"), for: url) }
                     if let batch = self?.batch, batch.asksAtEnd { batch.whenSaved = note } else { note() }
                 }
-                return made.needsReview
+                var (answers, result) = (prepared.answers, made.result)
+                answers.enabled = copy.profile.enabled
+                answers.settings = copy.profile.settings
+                answers.limits = copy.profile.limits.map { ReviewLimits(before: own, limits: $0) }
+                answers.profiles = copy.profile.choices
+                result.fileData = onDisk(result.fileData)
+                return (made.file, made.needsReview, FinishedCopy(data: data, analysis: prepared.analysis, options: prepared.options,
+                                                                  answersKey: prepared.answersKey, answers: answers, result: result))
             }
         })
         batch.savePlace = UITestSupport.exportFolder
@@ -970,22 +985,64 @@ final class AppModel {
         if fileURL == nil { step = .importFile }
     }
 
-    /// Opens a presentation from the finished copies, to see what a profile
-    /// changes in it and check what is left. The copies stay in the list.
-    func previewCopy(of url: URL, for profiles: [ProfileChoice]) {
-        guard let batch, batch.stage == .finished else { return }
+    /// Shows a finished copy as it was made, to see what a profile changes and
+    /// check what is left. Nothing is checked or made again.
+    func previewCopy(of file: URL, for profile: [ProfileChoice]) {
+        guard let batch, batch.stage == .finished, let copy = batch[file, profile]?.finished else { return }
+        openRequest += 1
+        openTask?.cancel()
+        clearFile()
+        openProblem = nil
+        self.batch = nil
         finishedCopies = batch
         copiesMode = mode
-        self.batch = nil
-        // Choosing them again would undo switches changed by hand.
-        profilesToOpenWith = profiles == profileChoices ? nil : profiles
-        automaticProgress = AutomaticProgress()
-        if mode == .automatic { automaticStage = .working(step: 1, detail: String(localized: "Checking slides")) }
-        openFile(url)
+        fileURL = file
+        namedAfter = file
+        outputName = ""
+        fileData = copy.data
+        analysis = copy.analysis
+        answersKey = copy.answersKey
+        convertedFromPDF = DeckOpening.route(for: file) == .pdf
+        exportFormat = startingFormat
+        reportFormats = defaultReportFormats
+        languageHints = copy.options.languageHints ?? [:]
+        pictureText = copy.options.pictureText ?? [:]
+        pictureColours = copy.options.pictureColours ?? [:]
+        keepsSuggestionsAsComments = true
+        var kept = copy.answers
+        // The level is set in Settings, not for one presentation.
+        kept.settings.wcagLevel = settings.wcagLevel
+        if kept.profiles == profileChoices, kept.enabled == enabled, kept.settings == settings {
+            kept.profiles = chosen
+            kept.limits = reviewLimits
+        } else {
+            inSettings = InSettings(chosen: chosen, enabled: enabled, settings: settings, limits: reviewLimits)
+        }
+        answers = kept
+        openCopy = (file, profile, answers)
+        preview = copy.result
+        beforeDeck = DeckVersion(slot: "before", data: copy.data)
+        afterDeck = DeckVersion(slot: "after", data: copy.result.fileData)
+        builtFingerprint = copy.isOutOfDate ? nil : buildFingerprint
+        previewSlide = copy.result.mostChangedSlide
+        if mode == .pro { startReview() } else { announce(copyHeading) }
+        Task {
+            await showSlide(previewSlide, announcing: false)
+            await ensurePreview()
+        }
     }
 
     /// Back from Preview, keeping the answers given there.
     func backToCopies() {
+        finishTyping()
+        if let openCopy, let preview, var copy = finishedCopies?[openCopy.file, openCopy.profile] {
+            copy.finished?.isChanged = hasChangedCopy
+            copy.finished?.answers = answers
+            copy.finished?.answers.profiles = openCopy.profile
+            copy.finished?.result = preview
+            copy.finished?.isOutOfDate = builtFingerprint != buildFingerprint
+            finishedCopies?[openCopy.file, openCopy.profile] = copy
+        }
         openRequest += 1
         openTask?.cancel()
         clearFile()
@@ -997,7 +1054,6 @@ final class AppModel {
     private func showFinishedCopies() -> Bool {
         guard let finishedCopies else { return false }
         self.finishedCopies = nil
-        automaticStage = .upload
         mode = copiesMode
         batch = finishedCopies
         if mode == .pro { step = .profiles }
@@ -1019,7 +1075,7 @@ final class AppModel {
     /// says it. Otherwise an alert does, because the open file's screens stay
     /// as they are and may have nowhere to show it.
     private func failToOpen(_ message: String, pdf: URL? = nil) {
-        if fileURL == nil, !showFinishedCopies() {
+        if fileURL == nil {
             fail(message)
             pdfToConvert = pdf
         } else {
@@ -1058,6 +1114,7 @@ final class AppModel {
 
     /// The same, for the alert shown when another file is open.
     func convertPDF(_ url: URL) {
+        if mode == .automatic { return makeCopies(of: [url]) }
         if fileURL == nil { errorMessage = nil }
         openRequest += 1
         startOpening { await self.convertAndLoad(url, fromPDF: true, request: $0) }
@@ -1132,7 +1189,10 @@ final class AppModel {
             return
         }
         guard let data = read else { return }
+        // It could not be copied when it was chosen, but can be now.
+        if mode == .automatic { return makeCopies(of: [original ?? url]) }
         resetFileState()
+        finishedCopies = nil
         errorMessage = nil
         // The last file's step has nothing to show for this one yet.
         step = .importFile
@@ -1160,15 +1220,8 @@ final class AppModel {
         reportFormats = defaultReportFormats
         outputName = ""
         namedAfter = original ?? url
-        if finishedCopies != nil, let profilesToOpenWith { choose(Set(profilesToOpenWith), forThisFile: true) }
-        profilesToOpenWith = nil
         forgetUndo()
-        switch mode {
-        // A copy from the list has its profiles already.
-        case .pro where finishedCopies != nil: Task { await analyse() }
-        case .pro: Task { await askForProfiles() }
-        case .automatic: Task { await runAutomatic() }
-        }
+        Task { await askForProfiles() }
     }
 
     private func fail(_ message: String) {
@@ -1211,13 +1264,14 @@ final class AppModel {
         fileData = nil
         step = .importFile
         furthestStep = .importFile
-        automaticStage = .upload
     }
 
     private func resetFileState() {
         // Work still running for the previous file must not change this one.
         fileGeneration += 1
         answersKey = nil
+        openCopy = nil
+        keepsSuggestionsAsComments = false
         forgetUndo()
         isAskingToStartAgain = false
         slideRequest += 1
@@ -1344,27 +1398,21 @@ final class AppModel {
         var options = RunOptions(
             enabled: enabled,
             settings: settings,
-            excluded: Array(excluded),
-            reviewed: Array(reviewed),
-            altText: altText,
-            titles: titles,
+            excluded: [],
+            reviewed: [],
+            altText: [:],
+            titles: [:],
             commentDate: RunOptions.commentDate(Date()),
             languageHints: languageHints.isEmpty ? nil : languageHints,
             pictureText: pictureText.isEmpty ? nil : pictureText
         )
-        if !readingOrder.isEmpty { options.readingOrder = readingOrder }
-        if !readingSkipped.isEmpty { options.readingSkipped = readingSkipped }
+        options.use(answers)
         // Settings › Automatic can leave unchecked alt text and titles as
         // slide comments instead of writing them into the file (the default).
-        if AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
+        if leavesSuggestionsAsComments { options.suggestAsComments = true }
         // A person is asked only about what belongs to the profile in use.
         options.listed = switches?.listed(answer: answer)
-        if !newWording.isEmpty { options.newWording = newWording }
-        if !captions.isEmpty { options.captions = captions }
-        if !offers.isEmpty { options.offers = Array(offers) }
-        if !headings.isEmpty { options.headings = headings }
         if !pictureColours.isEmpty { options.pictureColours = pictureColours }
-        if !speakingPrompts.isEmpty { options.speakingPrompts = speakingPrompts }
         return options
     }
 
@@ -1398,11 +1446,9 @@ final class AppModel {
     /// changed or checked. Runs before improveTitles, so a title printed on
     /// the page is kept rather than replaced by a written one.
     func readTitlesFromPDF(_ result: AnalysisResult) async {
-        guard convertedFromPDF, DocumentReader.isAvailable, result.titles.contains(where: { isUnchanged($0) }),
-              let url = fileURL, url.pathExtension.lowercased() == "pdf",
-              let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == result.slideCount else { return }
+        guard convertedFromPDF, DocumentReader.isAvailable, result.titles.contains(where: { isUnchanged($0) }), let url = fileURL else { return }
         let titleGeneration = fileGeneration
-        let read = await DocumentReader.pageTitles(of: url, pages: result.slideCount)
+        let read = await DocumentReader.titles(inPDF: url, slides: result.slideCount)
         // Another file may have been opened while Vision was reading.
         guard !Task.isCancelled, titleGeneration == fileGeneration else { return }
         for title in result.titles {
@@ -1433,11 +1479,6 @@ final class AppModel {
         } done: { title, better in
             // Another file may have been opened while the model was writing.
             guard titleGeneration == fileGeneration else { return false }
-            // Titles are not finished in slide order, but the slide number shown only goes up.
-            if case .working(step: 2, detail: _) = automaticStage {
-                reportSlide(toWrite[written].slide, result.slideCount)
-                automaticProgress.add(OnDeviceIntelligence.titleSeconds)
-            }
             written += 1
             // Only set (and so only counted) for Review Each Change's task.
             if let progress = titleProgress { titleProgress = (progress.total - toWrite.count + written, progress.total) }
@@ -1644,11 +1685,6 @@ final class AppModel {
             await AltTextSuggester.suggestion(for: image, data: pictures.data(image.mediaPath), context: slides[image.slide])
         } done: { image, text in
             guard generation == fileGeneration else { return false }
-            // Pictures are not finished in slide order, but the slide number shown only goes up.
-            if case .working(step: 3, detail: _) = automaticStage {
-                reportSlide(toSuggest[suggested].slide, analysis.slideCount)
-                automaticProgress.add(AltTextSuggester.seconds)
-            }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
             suggested += 1
             if showProgress { altTextProgress = (suggested, toSuggest.count) }
@@ -2049,7 +2085,14 @@ final class AppModel {
                 try await Self.save(to: destination) { try data.write(to: $0, options: .withoutOverwriting) }
             }
             let reportURL = await saveExtras(of: preview, beside: destination, reports: reports, profile: profile)
-            saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, growth: SlideGrowth(preview), generation: generation)
+            // The list then opens the newer copy. Another file may be open by now.
+            if generation == fileGeneration, let copy = openCopy {
+                openCopy?.answers = answers
+                finishedCopies?[copy.file, copy.profile]?.file = destination
+                finishedCopies?[copy.file, copy.profile]?.state = .saved(toCheck: preview.counts.needsReview)
+                finishedCopies?[copy.file, copy.profile]?.finished?.isChanged = false
+            }
+            if mode == .automatic, generation == fileGeneration { backToCopies() } else { saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, growth: SlideGrowth(preview), generation: generation) }
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
         } catch {
@@ -2199,7 +2242,7 @@ final class AppModel {
         if let folder = UITestSupport.exportFolder {
             return folder.appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension)
         }
-        let folder = original.deletingLastPathComponent()
+        let folder = (openCopy.flatMap { finishedCopies?[$0.file, $0.profile]?.file } ?? original).deletingLastPathComponent()
         if mode == .automatic, !AutomaticChoices.asksWhereToSave, FileManager.default.isWritableFile(atPath: folder.path) {
             return CopyNames.unused(folder.appendingPathComponent(safeBaseName + "." + exportFormat.fileExtension))
         }
@@ -2220,53 +2263,6 @@ final class AppModel {
 
     // MARK: Automatic flow
 
-    func runAutomatic() async {
-        guard let fileData else { return }
-        beginBusy()
-        defer { endBusy() }
-        let generation = fileGeneration
-        automaticProgress = AutomaticProgress()
-        do {
-            automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
-            let result = try await analyseWithLanguages(fileData)
-            guard generation == fileGeneration else { return }
-            analysis = result
-            addRecent(checked: result)
-            automaticStage = .working(step: 2, detail: String(localized: "Preparing slide titles"))
-            addTitleSuggestions(result)
-            await readTitlesFromPDF(result)
-            guard generation == fileGeneration else { return }
-            let images = result.images.filter(\.needsAltText)
-            // Only what is still to be written: answers are kept when the mode changes.
-            automaticProgress.plan(writing: Double(result.titles.filter { isUnchanged($0) }.count) * OnDeviceIntelligence.titleSeconds
-                                       + Double(images.filter { altText[$0.key] == nil }.count) * AltTextSuggester.seconds, slides: result.slideCount)
-            await improveTitles(result)
-            guard generation == fileGeneration else { return }
-            automaticStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) images"))
-            await loadImages(suggest: true)
-            guard generation == fileGeneration else { return }
-            automaticStage = .working(step: 4, detail: String(localized: "Making your copy"))
-            // Keep generated text unreviewed and omit speculative descriptions before rendering.
-            for (key, decision) in altText where !decision.reviewed && AltTextSuggester.isLabelGuess(decision.text) {
-                altText[key] = nil
-            }
-            // If the copy could not be made, the error is already shown: go
-            // back to the start rather than say the copy is ready.
-            guard await buildPreview() else {
-                if generation == fileGeneration { automaticStage = .upload }
-                return
-            }
-            // The ready screen opens on the slide with the most to see.
-            await showSlide(preview?.mostChangedSlide ?? 1, announcing: false)
-            guard generation == fileGeneration else { return }
-            automaticStage = .ready
-            announce(copyHeading)
-        } catch {
-            guard generation == fileGeneration else { return }
-            abandonFile(error.localizedDescription)
-        }
-    }
-
     /// Explains why the format the copy starts with is not the original's.
     var automaticFormatNote: String? {
         guard defaultExportFormat == nil, let fileURL else { return nil }
@@ -2286,12 +2282,16 @@ final class AppModel {
     /// Every choice about the deck is kept, so switching does not ask first.
     func requestMode(_ newMode: Mode) {
         guard newMode != mode, !isMakingCopies else { return }
+        // One presentation on its own stays open.
+        let only = batch?.items.count == 1 ? batch?.items[0].file.url : nil
         closeBatch()
         mode = newMode
-        guard fileURL != nil else { return }
+        guard let fileURL else {
+            if newMode == .pro, let only { if DeckOpening.route(for: only) == .pdf { convertPDF(only) } else { openFile(only) } }
+            return
+        }
         stopWorkOnFile()
         if newMode == .pro {
-            automaticStage = .upload
             step = .importFile
             furthestStep = .importFile
             preview = nil
@@ -2300,18 +2300,24 @@ final class AppModel {
             forgetList()
             analysis = nil
             Task { await askForProfiles() }
+        } else if openCopy != nil, analysis != nil {
+            Task { await ensurePreview() }
         } else {
-            Task { await runAutomatic() }
+            makeCopies(of: [fileURL], for: eachCopy(for: Set(profileChoices)))
         }
     }
 
     /// From Automatic's results to Preview in Review Each Change, with the
     /// copy already made, on the first thing to review.
     func reviewItems() {
-        guard mode == .automatic, !isBusy, preview != nil, let analysis else { return }
+        guard mode == .automatic, !isBusy, preview != nil else { return }
         mode = .pro
         stopWorkOnFile()
-        automaticStage = .upload
+        startReview()
+    }
+
+    private func startReview() {
+        guard let analysis else { return }
         step = .preview
         furthestStep = .preview
         startOnDeviceSuggestions(analysis)
@@ -2323,8 +2329,7 @@ final class AppModel {
 
     /// A check, title or alt text pass still running for the other mode or
     /// WCAG level must stop, or it would finish later and change this one's
-    /// screens (Automatic's run setting its stage to ready inside Review Each
-    /// Change, or an older preview replacing a newer one).
+    /// screens (an older preview replacing a newer one, for example).
     private func stopWorkOnFile() {
         forgetUndo()
         fileGeneration += 1

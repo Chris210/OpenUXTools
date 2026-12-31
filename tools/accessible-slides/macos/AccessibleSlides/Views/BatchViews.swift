@@ -223,12 +223,9 @@ struct BatchCopiesView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(title: title, intro: intro)
+            ConvertedFromPDFNote()
             if isRunning {
-                ProgressView(value: batch.progress.fraction)
-                    .progressViewStyle(.linear)
-                    .animation(OUXMotion.glide, value: batch.progress.fraction)
-                    // The words below say how far already.
-                    .accessibilityHidden(true)
+                // The bar is along the top of the window.
                 TimeLeft(progress: batch.progress)
             } else if batch.failedCount > 0 {
                 Button(action: batch.tryAgain) { Text("Try Again").controlText() }.controlSize(.large).disabled(model.isExporting)
@@ -270,6 +267,8 @@ struct BatchCopiesView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         // Said as it happens, as nothing moves the VoiceOver cursor (SC 4.1.3).
         .onChange(of: batch.current, initial: true) { if isRunning { model.announce(intro) } }
+        // For a folder, each presentation is said instead.
+        .onChange(of: batch.progress.stage) { if isRunning, batch.items.count == 1 { model.announce(batch.progress.stage) } }
         .onChange(of: batch.stage) {
             model.announce(isRunning ? title : "\(title). \(intro)")
             // Asked straight away when all went well. The button is there for a second try.
@@ -282,76 +281,63 @@ struct BatchCopiesView: View {
         if let folder = batch.folder { NSWorkspace.shared.activateFileViewerSelecting([folder]) }
     }
 
-    @ViewBuilder private func row(_ item: Batch.Item) -> some View {
-        let saved = isRunning || batch.needsPlace ? [] : item.copies.filter { if case .saved = $0.state { true } else { false } }
-        Group {
-            if saved.isEmpty {
-                details(item)
-            } else {
-                TextWithControls(scale: scale, centred: true) {
-                    details(item)
-                    preview(saved, of: item.file.url)
+    private func row(_ item: Batch.Item) -> some View {
+        VStack(alignment: .leading, spacing: OUX.space3) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: item.file.url.lastPathComponent).ouxFont(.body, weight: .semibold)
+                if !item.file.folder.isEmpty {
+                    Text(verbatim: item.file.folder).ouxFont(.small).foregroundStyle(OUX.textMuted)
                 }
+                if isRunning, item.copies.contains(where: { $0.state == .working }) {
+                    Text(verbatim: batch.progress.stage).ouxFont(.small, weight: .semibold).foregroundStyle(OUX.accentText)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            ForEach(item.copies) { copy in line(copy, of: item.file.url) }
+            ForEach(item.problems, id: \.self) { problem in
+                Text(LibreOfficeLink.text(problem)).ouxFont(.small).readableLinks()
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(OUX.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Several profiles change the slides differently, so the button asks which one to see.
-    private func preview(_ copies: [Batch.Copy], of file: URL) -> some View {
-        Group {
-            if copies.count == 1 {
-                Button { model.previewCopy(of: file, for: copies[0].id) } label: { Text("Preview").controlText() }
-            } else {
-                Menu {
-                    ForEach(copies) { copy in
-                        Button { model.previewCopy(of: file, for: copy.id) } label: { Text(verbatim: copy.profile.name).menuText() }
-                    }
-                } label: {
-                    Text("Preview").controlText()
+    /// One copy: who it is for, how it is going and, once it is in its place, what can be done with it.
+    @ViewBuilder private func line(_ copy: Batch.Copy, of original: URL) -> some View {
+        if !isRunning, !batch.needsPlace, case .saved = copy.state, let file = copy.file {
+            let name = ([original.lastPathComponent] + (copy.label == nil ? [] : [copy.profile.name])).joined(separator: ", ")
+            TextWithControls(scale: scale, centred: true) {
+                state(of: copy)
+                HStack(spacing: OUX.space3) {
+                    OpenCopyButton(file: file, label: Text(verbatim: "\(String(localized: "Open")), \(name)"))
+                    Button { model.previewCopy(of: original, for: copy.id) } label: { Text("Preview").controlText() }
+                        .accessibilityLabel(Text(verbatim: "\(String(localized: "Preview")), \(name)"))
+                        .accessibilityIdentifier("preview-copy")
                 }
+                .controlSize(.large)
+                .fixedSize()
             }
+        } else {
+            state(of: copy)
         }
-        .controlSize(.large)
-        .fixedSize()
-        .accessibilityLabel(Text(verbatim: "\(String(localized: "Preview")), \(file.lastPathComponent)"))
-        .accessibilityIdentifier("preview-copy")
     }
 
-    private func details(_ item: Batch.Item) -> some View {
-        VStack(alignment: .leading, spacing: OUX.space2) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: item.file.url.lastPathComponent).ouxFont(.body, weight: .semibold)
-                if !item.file.folder.isEmpty {
-                    Text(verbatim: item.file.folder).ouxFont(.small).foregroundStyle(OUX.textMuted)
-                }
-            }
-            WrapRow(spacing: OUX.space5) {
-                ForEach(item.copies) { copy in state(of: copy) }
-            }
-            ForEach(item.problems, id: \.self) { problem in
-                Text(LibreOfficeLink.text(problem)).ouxFont(.small).readableLinks()
-                    .fixedSize(horizontal: false, vertical: true)
+    private func state(of copy: Batch.Copy) -> some View {
+        let kind: BadgeKind = switch copy.state {
+        // One that Cancel stopped is not waiting any more.
+        case .waiting: isRunning ? .waiting : .notSaved
+        case .working: .inProgress
+        case .saved: .done
+        case .failed: .notSaved
+        }
+        return WrapRow(spacing: OUX.space3) {
+            if copy.label != nil { Text(verbatim: copy.profile.name).ouxFont(.body) }
+            Badge(kind: kind)
+            if case .saved(let toCheck) = copy.state {
+                Text(verbatim: "\(String(localized: "Items to check")): \(toCheck.formatted())").ouxFont(.body)
             }
         }
         .accessibilityElement(children: .combine)
-    }
-
-    /// In words as well as a symbol and colour.
-    private func state(of copy: Batch.Copy) -> some View {
-        let (words, symbol, colour): (String, String, Color) = switch copy.state {
-        case .waiting: isRunning ? (String(localized: "Waiting"), "clock", OUX.textMuted) : (String(localized: "Not made"), "minus.circle", OUX.textMuted)
-        case .working: (String(localized: "In progress"), "arrow.triangle.2.circlepath", OUX.accentText)
-        case .saved(let toCheck) where batch.asksAtEnd: ("\(String(localized: "Items to check")): \(toCheck.formatted())", "checkmark.circle", OUX.success)
-        case .saved(let toCheck): (String(localized: "Saved. Items to check: \(toCheck)"), "checkmark.circle", OUX.success)
-        case .failed: (String(localized: "Not saved"), "xmark.circle", OUX.danger)
-        }
-        return Label {
-            Text(verbatim: copy.label == nil ? words : "\(copy.profile.name): \(words)").foregroundStyle(OUX.text)
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(colour).accessibilityHidden(true)
-        }
-        .ouxFont(.body)
     }
 }

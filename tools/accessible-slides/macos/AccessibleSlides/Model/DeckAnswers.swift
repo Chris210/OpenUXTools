@@ -100,3 +100,21 @@ extension DeckAnswers {
         speakingPrompts = try c.decodeIfPresent([String: String].self, forKey: .speakingPrompts) ?? [:]
     }
 }
+
+extension RunOptions {
+    /// Makes the copy with these answers. The switches and settings are set apart, as each profile has its own.
+    mutating func use(_ answers: DeckAnswers) {
+        func some<Value: Collection>(_ value: Value) -> Value? { value.isEmpty ? nil : value }
+        excluded = Array(answers.undone)
+        reviewed = Array(answers.kept)
+        altText = answers.altText
+        titles = answers.titles
+        captions = some(answers.captions)
+        readingOrder = some(answers.readingOrder)
+        readingSkipped = some(answers.readingSkipped)
+        newWording = some(answers.newWording)
+        offers = some(Array(answers.offers))
+        headings = some(answers.headings)
+        speakingPrompts = some(answers.speakingPrompts)
+    }
+}
