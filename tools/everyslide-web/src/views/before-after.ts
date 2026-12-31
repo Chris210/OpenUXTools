@@ -5,7 +5,7 @@
 import { announce } from '@openuxtools/common';
 import { changed, fixedSlide, go, path, preview } from '../app.ts';
 import type { Screen } from '../app.ts';
-import { checkTitle, count, tickOf } from '../model.ts';
+import { OFFERS, checkTitle, count, tickOf } from '../model.ts';
 import type { Deck } from '../model.ts';
 import { button, h, working } from '../dom.ts';
 import type { Answer } from '../engine.ts';
@@ -15,6 +15,8 @@ type Found = Answer<'preview'>['found'][number][number];
 
 /** Where these are answered. A tick here would not say what an image shows. */
 const ANSWERED: Record<string, Screen> = { 'alt-text': 'images', 'slide-titles': 'titles', captions: 'captions' };
+/** Which table on its slide a missing heading is in, from 0. */
+const tableIn = ({ key }: { key: string }) => Number(key.split(':')[1]);
 const isUndone = ({ status }: Found) => status === 'excluded';
 
 /** Opens on the slide with the most changes. `update` gets each new answer, and how many items are left to check. */
@@ -49,21 +51,20 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
     update(answer, answer.found.reduce((n, items) => n + leftIn(items), 0));
   };
 
-  /** Takes a change back, or makes it again. The After slide is drawn again to show it. */
-  const undo = async (item: Found, from: HTMLButtonElement) => {
+  /** Makes the copy again with another choice, and draws the After slide again to show it. `from` is the button that was pressed. */
+  const remake = async (item: Found, from: HTMLButtonElement, doing: string, said: string, choice: Partial<Pick<Deck, 'excluded' | 'offers' | 'headings'>>) => {
     if (pictures.hasAttribute('aria-busy')) return;
-    const undone = isUndone(item);
     const label = [...from.childNodes];
-    from.replaceChildren(...working(undone ? 'Redoing' : 'Undoing'));
+    from.replaceChildren(...working(doing));
     pictures.setAttribute('aria-busy', 'true');
-    const before = deck.excluded;
-    deck.excluded = undone ? before.filter((id) => id !== item.id) : [...before, item.id];
+    const { excluded, offers, headings } = deck;
+    Object.assign(deck, choice);
     changed();
     try {
       answer = await preview();
       tickedAtFirst = new Set(deck.reviewed);
     } catch {
-      deck.excluded = before;
+      Object.assign(deck, { excluded, offers, headings });
       from.replaceChildren(...label);
       announce('That did not work. Nothing has changed.');
       return;
@@ -72,8 +73,54 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
     }
     open = item.id;
     show();
-    document.getElementById(`undo-${item.id}`)?.focus({ preventScroll: true });
-    announce(`${undone ? 'Made again' : 'Undone'}: ${checkTitle(item.checkId)}.`);
+    (document.getElementById(from.id) ?? document.getElementById(`undo-${item.id}`))?.focus({ preventScroll: true });
+    announce(`${said}: ${checkTitle(item.checkId)}.`);
+  };
+
+  const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter((other) => other !== id) : [...list, id]);
+  const undo = (item: Found, from: HTMLButtonElement) =>
+    remake(item, from, isUndone(item) ? 'Redoing' : 'Undoing', isUndone(item) ? 'Made again' : 'Undone', { excluded: toggled(deck.excluded, item.id) });
+
+  /** The bigger change offered with an item, or the headings its table needs. */
+  const more = (item: Found): HTMLElement | null => {
+    if (isUndone(item)) return null;
+    if (item.offer) {
+      const taken = deck.offers.includes(item.id);
+      const words = OFFERS[item.offer];
+      const take: HTMLButtonElement = button('secondary', taken ? words.undo : words.take, () => void remake(item, take, 'Working', taken ? 'Taken back' : 'Done', { offers: toggled(deck.offers, item.id) }));
+      take.id = `offer-${item.id}`;
+      return h('div', { class: 'changed__more' }, take);
+    }
+    const gaps = item.checkId === 'table-headers' ? deck.result.headings.filter((g) => g.slide === slide) : [];
+    if (!gaps.length) return null;
+    const written = { ...deck.headings };
+    const use: HTMLButtonElement = button('secondary', 'Use These Headings', () => {
+      const named = gaps.map((g) => !!written[g.key]?.trim());
+      // A row only becomes a header row when every column of its table has a name. Another table can be left as it is.
+      const empty = gaps.findIndex((g, i) => !named[i] && (named.every((n) => !n) || gaps.some((other, j) => named[j] && tableIn(other) === tableIn(g))));
+      if (empty >= 0) {
+        problem.textContent = 'Write a heading for each column listed here.';
+        inputs[empty]!.setAttribute('aria-invalid', 'true');
+        inputs[empty]!.focus();
+      } else void remake(item, use, 'Working', 'Headings added', { headings: written });
+    });
+    use.id = `headings-${item.id}`;
+    const problem = h('p', { class: 'small danger strong', role: 'alert', id: `problem-${item.id}` });
+    const inputs = gaps.map((gap) => {
+      const input: HTMLInputElement = h('input', { type: 'text', class: 'field', id: `heading-${gap.key}`, 'aria-describedby': `about-${gap.key} ${problem.id}`, oninput: () => {
+        written[gap.key] = input.value;
+        input.removeAttribute('aria-invalid');
+        problem.textContent = '';
+      } });
+      input.value = written[gap.key] ?? '';
+      return input;
+    });
+    return h('div', { class: 'changed__more' },
+      ...gaps.map((gap, i) => h('div', { class: 'describe__field' },
+        h('label', { class: 'strong', for: inputs[i]!.id }, `Heading for column ${gap.column}${new Set(gaps.map(tableIn)).size > 1 ? ` of table ${tableIn(gap) + 1}` : ''}`),
+        inputs[i],
+        h('p', { class: 'small muted', id: `about-${gap.key}` }, gap.values.length ? `In this column: ${gap.values.slice(0, 3).join(', ')}` : 'This column is empty.'))),
+      problem, use);
   };
 
   const tick = (item: Found) => {
@@ -87,7 +134,7 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
       changed();
       recount();
     } });
-    return h('label', { class: 'changed__one' }, input, h('span', {}, h('span', { class: 'strong' }, checkTitle(item.checkId)), h('span', { class: 'small muted' }, item.detail)));
+    return h('div', {}, h('label', { class: 'changed__one' }, input, h('span', {}, h('span', { class: 'strong' }, checkTitle(item.checkId)), h('span', { class: 'small muted' }, item.detail))), more(item));
   };
   const toCheck = (items: Found[], legend: string) => {
     const list = items.filter((item) => leftOf(item) > 0 || ticked(item));
@@ -113,11 +160,12 @@ export function beforeAfter(deck: Deck, first: Answer<'preview'>, update: (answe
         take.id = `undo-${item.id}`;
         take.append(h('span', { class: 'oux-visually-hidden' }, `: ${checkTitle(item.checkId)}`));
         const where = undone ? ' Undone.' : item.areas?.length ? '' : item.areas ? ' Its place on the slide is not known.' : ' It is not visible on the slide.';
-        return h('div', { class: 'changed__row' },
+        // One that is also left to check has its other choices there.
+        return h('div', {}, h('div', { class: 'changed__row' },
           h('label', { class: 'changed__one' },
             h('input', { type: 'radio', name: 'changed', checked: item === start, onchange: () => mark(item) }),
             h('span', {}, h('span', { class: 'strong' }, checkTitle(item.checkId)), h('span', { class: 'small muted' }, `${item.detail}${where}`))),
-          take);
+          take), leftOf(item) > 0 || ticked(item) ? null : more(item));
       }));
   };
 

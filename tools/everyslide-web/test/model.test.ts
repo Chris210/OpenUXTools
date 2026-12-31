@@ -160,7 +160,7 @@ test('another profile’s copy keeps what the person wrote, not their switches o
   set(mine, 'font', 'Verdana');
   set(mine, 'minimumPointSize', 40);
   mine.enabled['text-contrast'] = false;
-  Object.assign(mine, { titles: { 2: { text: 'Aims', reviewed: true } }, excluded: ['no-capitals:3'], reviewed: ['captions:4'] });
+  Object.assign(mine, { titles: { 2: { text: 'Aims', reviewed: true } }, excluded: ['no-capitals:3'], reviewed: ['captions:4'], offers: ['text-contrast:2'], headings: { 's4:0:0': 'Skill' }, colours: { 'ppt/media/a.png': { width: 1, height: 1, rgba: 'AAAA/w==' } } });
   const before = structuredClone(runOptions(mine, new Date(0)));
 
   const others = otherPresets(mine);
@@ -170,5 +170,6 @@ test('another profile’s copy keeps what the person wrote, not their switches o
   assert.equal(adhd.enabled['text-contrast'], true);
   assert.deepEqual(adhd.settings, { ...adhd.preset.settings, font: 'Verdana' });
   assert.deepEqual([adhd.titles, adhd.excluded, adhd.reviewed], [mine.titles, ['no-capitals:3'], []]);
+  assert.deepEqual([adhd.offers, adhd.headings, adhd.colours], [mine.offers, mine.headings, mine.colours]);
   assert.deepEqual(runOptions(mine, new Date(0)), before, 'the chosen profile is left as it was');
 });

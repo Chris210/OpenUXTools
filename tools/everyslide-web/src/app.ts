@@ -86,13 +86,13 @@ export async function openFile(file: File): Promise<void> {
     // The page's own copy, so nothing breaks if the file is moved or saved while the page is open.
     // A large deck is read from the disk as it is needed instead, and the engine checks it is still the same file.
     const blob = file.size > COPY_UP_TO ? file : new Blob([await file.arrayBuffer()]);
-    const [result] = await Promise.all([
+    const [{ result, colours }] = await Promise.all([
       ask({ id, file: blob }, 'check', [{ settings: preset.settings }], (progress) => dispatchEvent(new CustomEvent('checking', { detail: progress }))),
       // Most decks take a fraction of a second. A screen that flashes past is hard to follow.
       new Promise((done) => setTimeout(done, CHECKING_AT_LEAST)),
     ]);
     if (id !== lastDeck) return;
-    app.deck = newDeck(id, file.name, blob, result, preset);
+    app.deck = newDeck(id, file.name, blob, result, preset, colours);
     announce('Your slides are checked.');
     go('fixes', 'replace');
   } catch (error) {

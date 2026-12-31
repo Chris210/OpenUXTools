@@ -50,9 +50,9 @@ export function fixesView(): View {
   const check = async () => {
     changed();
     const { settings } = deck;
-    const result = await ask(deck, 'check', [{ settings }]).catch(() => null);
+    const answer = await ask(deck, 'check', [{ settings, pictureColours: deck.colours }]).catch(() => null);
     if (deck !== app.deck || deck.settings !== settings) return; // something else was chosen meanwhile
-    if (result) deck.result = result;
+    if (answer) Object.assign(deck, answer);
     draw();
     const { found, on } = changeCounts(deck);
     announce(`${count(found, 'change')} found, ${on} on.`);

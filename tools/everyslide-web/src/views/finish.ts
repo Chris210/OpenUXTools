@@ -69,7 +69,7 @@ export function downloadView(): View {
   const others = otherPresets(deck);
   const ticked = () => others.filter(({ need }) => app.others.includes(need));
   const profiles = h('fieldset', { class: 'plain stack' }, h('legend', { class: 'h2' }, 'Who else is this for?'),
-    h('p', { class: 'muted' }, 'Each profile you tick gets its own copy. Your descriptions, captions, titles and reading order go into every copy. Fixes you turned on or off yourself, and items you ticked as checked, count only for your first choice.'),
+    h('p', { class: 'muted' }, 'Each profile you tick gets its own copy. Your descriptions, captions, titles, table headings and reading order go into every copy. Fixes you turned on or off yourself, and items you ticked as checked, count only for your first choice.'),
     h('div', { class: 'card changed others' },
       h('p', { class: 'others__chosen' }, icon('check', 'success'), h('span', {}, h('span', { class: 'strong' }, presetName(deck.preset)), h('span', { class: 'small muted' }, 'Your first choice, shown in the slides above'))),
       ...others.map((preset) => {
