@@ -523,7 +523,7 @@ struct ExportView: View {
                                 .toggleStyle(.squashCheckbox)
                                 .accessibilityIdentifier(copy.choices.count > 1 ? "export-all-profiles" : "export-profile")
                         }
-                        Text("The copy for each profile has only the changes that it needs. All selected profiles has every change, in one copy.")
+                        Text("The copy for each profile has only the changes that it needs. The last copy has all the changes.")
                             .ouxFont(.small).foregroundStyle(OUX.textMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {

@@ -72,7 +72,7 @@ struct ProfileTicks: View {
     }
 }
 
-func tick<Value: Hashable>(_ value: Value, in set: Binding<Set<Value>>, inverted: Bool = false) -> Binding<Bool> {
+func tick<Value: Hashable & Sendable>(_ value: Value, in set: Binding<Set<Value>>, inverted: Bool = false) -> Binding<Bool> {
     Binding(get: { set.wrappedValue.contains(value) != inverted },
             set: { if $0 != inverted { set.wrappedValue.insert(value) } else { set.wrappedValue.remove(value) } })
 }
@@ -135,7 +135,7 @@ struct AudienceLine<Extra: View>: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: title).ouxFont(.small).foregroundStyle(OUX.textMuted)
                     Text(verbatim: model.profileLabel).ouxFont(.bodyLarge, weight: .bold)
-                    if model.hasOwnChanges { Text("With changes you made yourself").ouxFont(.small).foregroundStyle(OUX.textMuted) }
+                    if model.hasOwnChanges { Text("With your own changes").ouxFont(.small).foregroundStyle(OUX.textMuted) }
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading)

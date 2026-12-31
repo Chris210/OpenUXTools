@@ -44,12 +44,12 @@ To stop the app, press **⌘Q** in the app, or the square Stop button in Xcode.
 
 ## What it does
 
-Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time. Both start with one question, **Who is this for?**, and share everything a person chooses: the answer, every switch, and what they checked, undid, reordered or reworded in the open presentation. Switching mode loses nothing.
+Two modes, named by what they do: **Automatic** and **Review Each Change**, switched at the top right. The app remembers your last choice; Automatic is the default the first time. The first-run setup and Settings ask one question, **Who is this for?**, where several profiles can be ticked. Both modes share everything a person chooses: the answer, every switch, and what they checked, undid, reordered or reworded in the open presentation. Switching mode loses nothing.
 
-- **Automatic:** answer the question (each answer is a [preset](#presets)), add a deck or a [whole folder](#one-presentation-or-a-whole-folder), choose **Make Copies**, and the app makes that preset's changes. **Preview** beside a saved copy shows the slides before and after, starting with the slide that changed most, names any missing alt text, and has one button for everything left to check, **Review Items**, which opens Preview in Review Each Change. There one list holds everything left to check, and its **Show** menu narrows it to missing alt text, suggested alt text, slide titles, other items or items outside the profile. The checklist on Export opens the same list with those items. **Other items** are only those of the chosen preset, plus any change you switched on yourself; what the other checks found is in the accessibility report, under its own heading. Automatic asks as little as it can: the place, the format, the reports and whether it asks where to save are all in Settings › Automatic. **Export Accessible Copy…** works whether or not everything is checked. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
-- **Review Each Change:** four steps. Import, Choose fixes, Preview (before and after, with undo per change), Export. **⌘Z** undoes the last choice made for the deck and **⇧⌘Z** redoes it, in both modes. Choose fixes shows only the fixes the deck needs; **Show all changes** lists the rest. Preview opens while alt text is still being written, and each description is added when it is ready. An export waits for the last one, and can be cancelled.
+- **Automatic:** the start page says who copies are made for, with **Change…** to open Settings. Add a deck or a [whole folder](#one-presentation-or-a-whole-folder), and the app makes one copy with the changes for the [profiles](#fix-profiles) in Settings, with nothing else to choose. **Preview** beside a saved copy shows the slides before and after, starting with the slide that changed most, names any missing alt text, and has one button for everything left to check, **Review Items**, which opens Preview in Review Each Change. There one list holds everything left to check, and its **Show** menu narrows it to missing alt text, suggested alt text, slide titles, other items or items outside the profile. The checklist on Export opens the same list with those items. **Other items** are only those of the chosen preset, plus any change you switched on yourself; what the other checks found is in the accessibility report, under its own heading. Automatic asks as little as it can: the place, the format, the reports and whether it asks where to save are all in Settings › Automatic. **Export Accessible Copy…** works whether or not everything is checked. Screen readers read written alt text as fact, so label-only guesses such as "Image that may show indoor, furniture" are never saved unless you check them. Issues the app cannot fix are listed for you.
+- **Review Each Change:** five steps. Import, Choose profiles (tick everyone the copies are for), Choose fixes, Preview (before and after, with undo per change), Export (a copy for each profile, and one for them all). **⌘Z** undoes the last choice made for the deck and **⇧⌘Z** redoes it, in both modes. Choose fixes shows only the fixes the deck needs; **Show all changes** lists the rest. Preview opens while alt text is still being written, and each description is added when it is ready. An export waits for the last one, and can be cancelled.
 
-Alt text and slide titles written by the app are marked **Needs your review** in the app and in the report until a person checks them. The saved presentation is different: if you export without checking, they are written into it as they are, with nothing to mark them. To leave them as comments on their slides instead, change Settings › Automatic. Copies made with **Make Copies** always have them as comments.
+Alt text and slide titles written by the app are marked **Needs your review** in the app and in the report until a person checks them. The saved presentation is different: if you export without checking, they are written into it as they are, with nothing to mark them. To leave them as comments on their slides instead, change Settings › Automatic. Copies made in Automatic, and copies of a whole folder, always have them as comments.
 
 The export saves, next to the original:
 
@@ -181,7 +181,7 @@ OpenDyslexic is offered because some people prefer it, not because it is proven 
 
 ### Presets
 
-A preset is the answer to **Who is this for?**: one choice that decides which changes are made. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
+A preset is an answer to **Who is this for?**: a choice that decides which changes are made. The Mac app can combine several. Automatic and Review Each Change in the Mac app, the Make Slides Accessible action and the [web version](../everyslide-web/README.md) share one list, `engine/src/presets.ts`.
 
 A preset is a starting point, not a claim that it suits everyone in that audience. People with the same diagnosis differ, and what helps one reader can hinder another. The page says so beside the menu, as does the app in Review Each Change and in Settings › Automatic, and every switch can still be changed.
 
@@ -260,13 +260,18 @@ The code is `Model/Setup.swift` (who is asked, and the order) and `Views/SetupVi
 
 ## One presentation or a whole folder
 
-In Automatic, one presentation, several files and a folder all take the same steps. Drop them on the window, choose them on the start page or press ⌘O. EverySlide names the one file, or lists what it can convert by file type, and asks who the copies are for. **Several Profiles…** under "Who is this for?" opens the same screen. Only the profile you already use is ticked at the start; Select All ticks the rest. Nothing is copied until you choose Make Copies.
+Drop one presentation, several files or a folder on the window, choose them on the start page or press ⌘O.
 
-- Copies go in a new folder named `EverySlide copies`, with a folder for each profile when there are several. The originals are never changed.
+- **Automatic** copies them straight away, one copy of each, for the profiles in Settings.
+- **Review Each Change** first asks who the copies are for. The profiles in Settings are ticked at the start; Select All ticks the rest. One presentation then goes on to Choose fixes. For a folder or several files, EverySlide lists what it can convert by file type, and copies them when you choose **Make Copies**.
+
+What happens to the copies:
+
+- Copies go in a new folder named `EverySlide copies`, with a folder for each profile when there are several, and one named All selected profiles. The originals are never changed.
 - Each presentation is read once and copied once for each profile. One file that fails does not stop the others, and Try Again repeats only what failed.
-- Nobody checks these copies before they are saved, so suggested alt text and slide titles are left as comments on their slides.
-- **Preview** beside a saved copy opens that presentation for that profile, to compare the slides, check what is left with **Review Items** and export a new copy. **Back** and **Done** return to the list. If the profile is not the one in use, it becomes the one in use.
-- One PDF on its own is still offered for conversion on the start page. A file that cannot be opened is explained there too. In Review Each Change, one presentation opens straight away.
+- Nobody checks copies made in Automatic, or of a whole folder, before they are saved, so suggested alt text and slide titles are left as comments on their slides.
+- **Preview** beside a saved copy opens that presentation for that profile, to compare the slides, check what is left with **Review Items** and export a new copy. **Back** and **Done** return to the list. That profile is used for that presentation only.
+- One PDF on its own is still offered for conversion on the start page. A file that cannot be opened is explained there too.
 - PDFs, files with macros and earlier copies are left out. No accessibility report is saved with these copies.
 - This is in the Mac app only. The web version still takes one presentation at a time.
 
@@ -465,7 +470,15 @@ When the app opens, the sidebar is shown in Review Each Change. In Automatic it 
 
 ## Fix profiles
 
-**Who is this for?** is asked above the box where a presentation is added. In Review Each Change one line at the top of Choose fixes shows the answer, with a **Change…** button. The answer sets which fixes are on. Changing any switch except Dyslexia-friendly font sets it to **Custom**. The menu has the [presets](#presets), then **Neurodivergent only** (the recommended neurodivergent changes, with a blue background to start with), then your saved profiles under **My profiles**. A preset's limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another answer brings back your own. In the **Profile** menu on Choose fixes, choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to My profiles by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
+**Who is this for?** is asked in the first-run setup and in Settings › Automatic, and any number of profiles can be ticked. The list has the [presets](#presets), then **Neurodivergent only** (the recommended neurodivergent changes, with a blue background to start with), then your saved profiles. **Anyone** already covers everybody, so there it is ticked alone, as is **Custom**. With one profile, changing any switch except Dyslexia-friendly font sets it to **Custom**.
+
+In Review Each Change, the Choose profiles step starts with those ticks. Ticks changed there count for the open presentation only. Choose fixes and Preview then cover every change that any ticked profile needs, and Export lists a copy for each profile, all ticked:
+
+- The copy for one profile has only its own changes and limits.
+- **All selected profiles** has every change, with the largest text and the strictest limits. A slide can have one background colour, so it takes the one from the first ticked profile that brings one.
+- A switch you turn off is off in every copy. A limit you change goes to the copies that had the old value. What you undo in Preview is undone in every copy.
+
+A preset's limits show in the controls for Larger text, Long sentences and Reading level, where you can change them. They are not kept: choosing another answer brings back your own. In the **Profile** menu on Choose fixes, choose **Save as Profile…** to add the current switches, and the preset’s limits if one is in use, to the list by name. Saved profiles can be renamed, edited or removed in Settings › Saved fix profiles. Profiles are stored on this Mac only. On the Export step, **View Report** shows the accessibility report (the same content as the report files) without saving anything.
 
 ## Languages
 
@@ -475,7 +488,7 @@ When the app opens, the sidebar is shown in Review Each Change. In Automatic it 
 ## Tests
 
 - **Rules** (`macos/Tests`): the parts of the Mac app that use Foundation only, such as file opening, copy names, fix profiles, alt text rules and the one-slide previews. `EngineTypesTests` also compares the app's Swift copy of the engine's data (`Model/EngineTypes.swift`) with what `engine.js` really sends, so the two cannot drift apart unnoticed. Run `sh Tests/run.sh` from `macos`, on a Mac or on Linux (with Node.js).
-- **UI tests** (`macos/UITests`, Xcode 27.3 or later): XCTest with XCUIAutomation. They open `UITests/Fixtures/problem-deck.pptx` (a copy of the engine's test deck) and go all the way to a saved copy, once in Review Each Change (import, choose fixes, preview, export, with the report) and once in Automatic, where the saved copy is also opened in Preview and reviewed. Another drops a folder and makes a copy for every profile. They check that the copy is a real .pptx file, that it differs from the original, and that the original is unchanged. Run them in Xcode with Product › Test (⌘U), or from `macos`:
+- **UI tests** (`macos/UITests`, Xcode 27.3 or later): XCTest with XCUIAutomation. They open `UITests/Fixtures/problem-deck.pptx` (a copy of the engine's test deck) and go all the way to a saved copy, once in Review Each Change (import, choose profiles and fixes, preview, export, with the report), once with every profile ticked, and once in Automatic, where the saved copy is also opened in Preview and reviewed. Another drops a folder in Review Each Change and makes a copy for every profile. They check that the copy is a real .pptx file, that it differs from the original, and that the original is unchanged. Run them in Xcode with Product › Test (⌘U), or from `macos`:
   `xcodebuild test -project EverySlide.xcodeproj -scheme AccessibleSlides -destination 'platform=macOS' -only-testing:EverySlideUITests`
   macOS asks once for permission for Xcode to control the computer (Accessibility). Debug builds read the test deck and the save folder from environment variables (`UITestSupport.swift`), because a UI test cannot use the folder picker; Release builds contain none of this.
 
