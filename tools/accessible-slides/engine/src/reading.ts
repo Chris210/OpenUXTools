@@ -147,8 +147,7 @@ export function applyChosenOrder(ctx: Context): void {
         box: drawnBox(shape, slide),
         read: !!item && !item.skipped && !skipped,
         // Something added since the order was chosen: a title goes first, anything else last.
-        // Without a chosen order, the file's own is kept.
-        rank: !chosen.length ? index : at >= 0 ? at : shape.role === 'title' ? -1 : chosen.length + index,
+        rank: at >= 0 ? at : shape.role === 'title' ? -1 : chosen.length + index,
       };
     });
     type Entry = (typeof all)[number];
@@ -161,7 +160,8 @@ export function applyChosenOrder(ctx: Context): void {
     // Each unread object waits for everything it is behind; counting them
     // once keeps a slide with thousands of shapes quick.
     const inFront = new Map(unread.map((u) => [u, all.filter((e) => e.index > u.index && overlap(u, e)).length]));
-    const order: Entry[] = [];
+    // With no chosen order, only what is read out changes: nothing moves.
+    const order: Entry[] = chosen.length ? [] : all;
     while (order.length < all.length) {
       const free = unread.filter((u) => inFront.get(u) === 0).pop();
       const next = free ?? waiting.pop()!;

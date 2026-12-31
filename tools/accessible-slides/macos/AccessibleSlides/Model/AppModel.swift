@@ -2063,7 +2063,7 @@ final class AppModel {
         let format = exportFormat
         let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
-        guard let preview = await finishedPreview(generation) else { return }
+        guard let (preview, exported) = await finishedPreview(generation) else { return }
         let data = preview.fileData
         do {
             let profile = includeProfile ? try ProfileFile.data(enabled: enabled, settings: settings) : nil
@@ -2087,7 +2087,7 @@ final class AppModel {
             let reportURL = await saveExtras(of: preview, beside: destination, reports: reports, profile: profile)
             // The list then opens the newer copy. Another file may be open by now.
             if generation == fileGeneration, let copy = openCopy {
-                openCopy?.answers = answers
+                openCopy?.answers = exported
                 finishedCopies?[copy.file, copy.profile]?.file = destination
                 finishedCopies?[copy.file, copy.profile]?.state = .saved(toCheck: preview.counts.needsReview)
                 finishedCopies?[copy.file, copy.profile]?.finished?.isChanged = false
@@ -2101,10 +2101,12 @@ final class AppModel {
     }
 
     /// The copy in Preview, once the suggestions are written. It is made again
-    /// only if something has changed. Nil when there is nothing to save.
-    private func finishedPreview(_ generation: Int) async -> ApplyResult? {
+    /// only if something has changed. Nil when there is nothing to save. The
+    /// answers are the ones it was made with, as they can change while it is made.
+    private func finishedPreview(_ generation: Int) async -> (ApplyResult, DeckAnswers)? {
         let isFinished = await finishSuggestions()
-        if isFinished, await ensurePreview(), generation == fileGeneration, let preview { return preview }
+        let used = answers
+        if isFinished, await ensurePreview(), generation == fileGeneration, let preview { return (preview, used) }
         // Cancel Export needs no message, and a copy that failed has said why.
         if generation != fileGeneration || (isFinished && errorMessage == nil) {
             failToSave(String(localized: "Your copy was not saved. Try again."), generation: generation)
@@ -2161,7 +2163,7 @@ final class AppModel {
         // Taken now, as for one copy.
         let format = exportFormat, reports = reportFormats.filter(\.isAvailable), includesProfile = includeProfile
         let source = convertedFromPDF ? "pdf" : nil, everyProfile = profileChoices
-        guard let preview = await finishedPreview(generation) else { return }
+        guard let (preview, _) = await finishedPreview(generation) else { return }
         let answers = options
         beginBusy()
         defer { endBusy() }
@@ -2170,8 +2172,6 @@ final class AppModel {
                 let made = work.appendingPathComponent(CopyNames.folder, isDirectory: true)
                 try FileManager.default.createDirectory(at: made, withIntermediateDirectories: false)
                 for (copy, label) in zip(copies, Batch.labels(for: copies)) {
-                    // Cancel Export, or another file opened meanwhile.
-                    guard generation == fileGeneration else { throw CancellationError() }
                     let name = CopyNames.suggested(for: original, profile: copy.fileTag == nil ? nil : label == copy.name ? copy.fileTag : label)
                     var result = preview
                     if copy.choices != everyProfile {
@@ -2179,7 +2179,9 @@ final class AppModel {
                         options.enabled = copy.enabled
                         options.settings = copy.settings
                         options.listed = copy.listed
-                        result = try await Engine.shared.apply(data, options: options, fileName: original.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progressHandler())
+                        // The bar belongs to another file if one has been opened meanwhile.
+                        let progress = generation == fileGeneration ? progressHandler() : nil
+                        result = try await Engine.shared.apply(data, options: options, fileName: original.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progress)
                     }
                     let file = CopyNames.unused(made.appendingPathComponent(CopyNames.base(name) + "." + format.fileExtension))
                     if format.needsLibreOffice || format.needsKeynote {
