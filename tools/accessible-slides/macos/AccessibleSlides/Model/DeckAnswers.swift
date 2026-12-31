@@ -26,6 +26,8 @@ struct DeckAnswers: Codable {
     var enabled: [String: Bool] = [:]
     var settings: EngineSettings = .defaults
     var limits: ReviewLimits?
+    /// The profiles they came from.
+    var profiles: [ProfileChoice] = []
 
     /// What `SavedAnswers` keeps: not the switches and settings, which are
     /// remembered for every deck.
@@ -47,6 +49,7 @@ struct DeckAnswers: Codable {
         Self.putBack(&speakingPrompts, before.speakingPrompts, after.speakingPrompts)
         Self.putBack(&enabled, before.enabled, after.enabled)
         if before.limits != after.limits { limits = before.limits }
+        if before.profiles != after.profiles { profiles = before.profiles }
         func setting<Value: Equatable>(_ path: WritableKeyPath<EngineSettings, Value>) {
             if before.settings[keyPath: path] != after.settings[keyPath: path] { settings[keyPath: path] = before.settings[keyPath: path] }
         }
@@ -63,7 +66,7 @@ struct DeckAnswers: Codable {
     /// True when a step changed nothing, so there is nothing to undo.
     func isSame(as other: DeckAnswers) -> Bool {
         undone == other.undone && kept == other.kept && altText == other.altText && titles == other.titles && captions == other.captions
-            && readingOrder == other.readingOrder && newWording == other.newWording && speakingPrompts == other.speakingPrompts && offers == other.offers && headings == other.headings && enabled == other.enabled && settings == other.settings && limits == other.limits
+            && readingOrder == other.readingOrder && newWording == other.newWording && speakingPrompts == other.speakingPrompts && offers == other.offers && headings == other.headings && enabled == other.enabled && settings == other.settings && limits == other.limits && profiles == other.profiles
     }
 
     private static func putBack(_ now: inout Set<String>, _ before: Set<String>, _ after: Set<String>) {

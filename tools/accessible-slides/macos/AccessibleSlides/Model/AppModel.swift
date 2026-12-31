@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// App state. Pro mode is the four-step flow (Import, Choose
+// App state. Pro mode is the five-step flow (Import, Choose profiles, Choose
 // fixes, Preview, Export). Automatic mode applies every fix with no decisions.
 // The original file is never overwritten.
 
@@ -15,17 +15,20 @@ enum Mode: String, CaseIterable, Identifiable {
 }
 
 enum ProStep: Int, CaseIterable, Identifiable, Comparable {
-    case importFile, chooseFixes, preview, export
+    case importFile, profiles, chooseFixes, preview, export
     var id: Int { rawValue }
     static func < (a: ProStep, b: ProStep) -> Bool { a.rawValue < b.rawValue }
     var title: String {
         switch self {
         case .importFile: String(localized: "Import")
+        case .profiles: String(localized: "Choose profiles")
         case .chooseFixes: String(localized: "Choose fixes")
         case .preview: String(localized: "Preview")
         case .export: String(localized: "Export")
         }
     }
+    /// For the line above a page's heading.
+    var label: String { String(localized: "Step \(rawValue + 1) of \(Self.allCases.count)") }
 }
 
 enum AutomaticStage: Equatable {
@@ -43,7 +46,10 @@ struct SuggestionsBeingWritten: Equatable {
 
 struct SavedCopy: Identifiable {
     let id = UUID()
+    /// The copy, or the folder of copies when there are several.
     let file: URL
+    /// The profiles that the copies in the folder are for. Empty for one copy.
+    var profiles: [String] = []
     let report: URL?
     let counts: ApplyCounts
     /// What a person still has to look at, for the list on the saved sheet.
@@ -185,7 +191,10 @@ final class AppModel {
     }
     /// Set while a preset's limits are in `settings`.
     private var reviewLimits = ReviewLimits.load() {
-        didSet { UserDefaults.standard.set(reviewLimits.flatMap { try? JSONEncoder().encode($0) }, forKey: ReviewLimits.key) }
+        didSet {
+            let kept = if let inSettings { inSettings.limits } else { reviewLimits }
+            UserDefaults.standard.set(kept.flatMap { try? JSONEncoder().encode($0) }, forKey: ReviewLimits.key)
+        }
     }
     /// The settings without those limits, for the next profile and Settings.
     var ownSettings: EngineSettings { reviewLimits?.own(settings) ?? settings }
@@ -384,15 +393,21 @@ final class AppModel {
                 }
                 UserDefaults.standard.set(true, forKey: ProfileAnswer.hasColourKey)
             }
-            enabled = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
+            var values = ProfileSwitches(catalogue: catalogue, enabled: stored, settings: settings).completed()
+            // A change added since follows the profiles chosen.
+            if profileChoices.count > 1, let together {
+                for (id, on) in together.enabled where stored[id] == nil { values[id] = on }
+            }
+            enabled = values
             if !OldAutomaticChoices.isDone {
                 if let old = OldAutomaticChoices.saved(in: catalogue) {
                     setProfile(old.enabled, settings: ownSettings, limits: old.limits)
                 } else {
-                    ProfileAnswer.last = profileChoice.presetID
+                    ProfileAnswer.last = profileChoices[0].presetID
                 }
                 OldAutomaticChoices.forget()
             }
+            rememberAudience(of: profileChoices)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -400,12 +415,27 @@ final class AppModel {
 
     /// Moves to the WCAG level chosen in Settings, and checks the open deck again.
     private func changeLevel() {
-        guard let switches else { return }
-        let moved = switches.moved(to: settings.wcagLevel, choice: profileChoice)
-        catalogue = moved.catalogue
-        enabled = moved.enabled
+        guard let old = catalogue else { return }
+        var new = old
+        new.level = settings.wcagLevel
+        let choices = profileChoices
+        func moved(_ enabled: [String: Bool], _ settings: EngineSettings, _ choices: [ProfileChoice]) -> [String: Bool] {
+            let switches = ProfileSwitches(catalogue: old, enabled: enabled, settings: settings)
+            guard choices.count > 1, let before = profile(choices, in: old, own: settings), let after = profile(choices, in: new, own: settings) else {
+                return switches.moved(to: new.level, choice: choices.count == 1 ? choices[0] : switches.choice(saved: savedProfiles)).enabled
+            }
+            return after.adjusted(from: before, to: enabled, settings).enabled
+        }
+        if let kept = inSettings {
+            inSettings?.enabled = moved(kept.enabled, kept.settings, kept.chosen.count > 1 ? kept.chosen : [])
+            inSettings?.settings.wcagLevel = new.level
+        }
+        let values = moved(enabled, settings, choices)
+        catalogue = new
+        enabled = values
         // Automatic makes its copy again when it is saved, as for any setting.
-        guard mode == .pro, fileData != nil else { return }
+        // Before the profiles are chosen, nothing has been checked.
+        guard mode == .pro, fileData != nil, analysis != nil || isBusy else { return }
         stopWorkOnFile()
         Task { await analyse() }
     }
@@ -438,11 +468,70 @@ final class AppModel {
 
     private var switches: ProfileSwitches? { catalogue.map { ProfileSwitches(catalogue: $0, enabled: enabled, settings: settings) } }
 
-    /// Which profile the switches match now.
-    var profileChoice: ProfileChoice { switches?.choice(saved: savedProfiles) ?? .builtIn(.both) }
+    /// The profiles last chosen, in the order they are listed. Empty until one is.
+    private var chosen = UserDefaults.standard.data(forKey: AutomaticChoices.profilesKey).flatMap({ try? JSONDecoder().decode([ProfileChoice].self, from: $0) }) ?? [] {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(inSettings?.chosen ?? chosen), forKey: AutomaticChoices.profilesKey) }
+    }
+
+    /// What Settings had, while other profiles are ticked for the open
+    /// presentation. They come back when it is closed (`returnProfiles`), and
+    /// they are what is kept on disk, for Shortcuts and the next launch.
+    private struct InSettings {
+        let chosen: [ProfileChoice]
+        var enabled: [String: Bool]
+        var settings: EngineSettings
+        let limits: ReviewLimits?
+    }
+    @ObservationIgnored private var inSettings: InSettings?
+
+    /// The switches and settings to keep. A change made by hand counts for
+    /// Settings too, unless it is to something that only the ticked profiles brought.
+    private var kept: (enabled: [String: Bool], settings: EngineSettings) {
+        guard let inSettings, let catalogue, let together else { return (enabled, settings) }
+        let before = CopyProfile(choices: inSettings.chosen, name: "", catalogue: catalogue, enabled: inSettings.enabled, settings: inSettings.settings, answer: nil)
+        let after = before.adjusted(from: together, to: enabled, settings)
+        return (after.enabled, after.settings)
+    }
+
+    /// Puts back the profiles in Settings, once the presentation they were changed for is closed.
+    private func returnProfiles() {
+        guard let before = inSettings else { return }
+        let now = kept
+        inSettings = nil
+        isSettingProfile = true
+        chosen = before.chosen
+        reviewLimits = before.limits
+        enabled = now.enabled
+        settings = now.settings
+        isSettingProfile = false
+        keepCustom()
+    }
+
+    /// The profiles in use: those chosen or, for one, the one the switches
+    /// match now. Several stay as they are when a switch is changed by hand,
+    /// as each of their copies takes the change (see `CopyProfile.adjusted`).
+    var profileChoices: [ProfileChoice] {
+        if chosen.count > 1, let catalogue {
+            let several = chosen.filter { $0.values(in: catalogue, saved: savedProfiles, custom: customProfile) != nil }
+            if several.count > 1 { return several }
+        }
+        return [switches?.choice(saved: savedProfiles) ?? .builtIn(.both)]
+    }
+
+    /// True when several profiles are in use and a switch or limit has been
+    /// changed since. One profile becomes Custom instead.
+    var hasOwnChanges: Bool { profileChoices.count > 1 && together?.isChanged(in: enabled, settings) == true }
 
     /// The answer to "Who is this for?", in words.
-    var profileLabel: String { label(for: profileChoice) }
+    var profileLabel: String { label(for: profileChoices) }
+
+    private func label(for choices: [ProfileChoice]) -> String {
+        guard choices.count > 1 else { return label(for: choices[0]) }
+        // The audience is the same for all of them, so it is left out.
+        return choices.map { choice in
+            catalogue?.presets.first { $0.id == choice.presetID }?.need.fromCatalogue ?? label(for: choice)
+        }.formatted(.list(type: .and))
+    }
 
     private func label(for choice: ProfileChoice) -> String {
         if let id = choice.presetID, let preset = catalogue?.presets.first(where: { $0.id == id }) {
@@ -455,37 +544,128 @@ final class AppModel {
         }
     }
 
-    /// The profiles that copies can be made for in one go, as in the "Who is
-    /// this for?" menu: one for each need, for the audience last chosen.
-    var copyProfiles: [CopyProfile] {
+    /// Where the slides will be used, for every need that asks. Remembered
+    /// across needs that do not, such as Low vision.
+    var audience = UserDefaults.standard.string(forKey: AutomaticChoices.audienceKey) ?? "" {
+        didSet { UserDefaults.standard.set(audience, forKey: AutomaticChoices.audienceKey) }
+    }
+
+    private func rememberAudience(of choices: [ProfileChoice]) {
+        let ids = choices.compactMap(\.presetID)
+        if let preset = catalogue?.presets.first(where: { ids.contains($0.id) && !$0.audience.isEmpty }), preset.audience != audience { audience = preset.audience }
+    }
+
+    /// The same profiles for another audience.
+    func moving(_ choices: Set<ProfileChoice>, to audience: String) -> Set<ProfileChoice> {
+        Set(choices.map { choice in
+            guard let need = catalogue?.presets.first(where: { $0.id == choice.presetID })?.need,
+                  let preset = catalogue?.preset(need: need, audience: audience) else { return choice }
+            return ProfileChoice(presetID: preset.id)
+        })
+    }
+
+    /// The profiles that can be ticked: one for each need, then a person's own.
+    /// Needs that ask where the slides will be used all have the same answer.
+    private func offered(with ticks: Set<ProfileChoice>) -> [ProfileChoice] {
         guard let catalogue else { return [] }
-        let audience = UserDefaults.standard.string(forKey: AutomaticChoices.audienceKey) ?? ""
-        let current = profileChoice
+        let inUse = catalogue.presets.filter { ticks.contains(ProfileChoice(presetID: $0.id)) }
+        let place = inUse.first { !$0.audience.isEmpty }?.audience ?? audience
         let needs = catalogue.presets.filter(\.first).map { first in
-            // The one in use, whatever its audience, so it is there to be ticked.
-            let inUse = catalogue.presets.first { $0.id == current.presetID && $0.need == first.need }
-            return ProfileChoice(presetID: (inUse ?? catalogue.preset(need: first.need, audience: audience) ?? first).id)
+            ProfileChoice(presetID: (inUse.first { $0.need == first.need } ?? catalogue.preset(need: first.need, audience: place) ?? first).id)
         }
-        var choices = needs + [.builtIn(.neurodivergentOnly)] + savedProfiles.map { .saved($0.id) }
-        if hasCustomProfile || current == .custom { choices.append(.custom) }
-        return choices.compactMap { choice in
-            // The one in use as it is now: its font or colour may have been changed by hand.
-            if choice == current {
-                return CopyProfile(choice: choice, name: label(for: choice), catalogue: catalogue, enabled: enabled, settings: settings, answer: ProfileAnswer.last)
-            }
-            guard let (values, limits) = choice.values(in: catalogue, saved: savedProfiles, custom: customProfile) else { return nil }
-            return CopyProfile(choice: choice, name: label(for: choice), catalogue: catalogue, enabled: values,
-                               settings: limits.map { ownSettings.applying($0) } ?? ownSettings, answer: choice.presetID)
+        let own: [ProfileChoice] = hasCustomProfile || ticks.contains(.custom) ? [.custom] : []
+        return needs + [.builtIn(.neurodivergentOnly)] + savedProfiles.map { .saved($0.id) } + own
+    }
+
+    /// Those profiles, each with what a copy for it needs. One in use has the
+    /// changes made by hand since it was chosen.
+    func copyProfiles(with ticks: Set<ProfileChoice>) -> [CopyProfile] {
+        guard let catalogue else { return [] }
+        let inUse = profileChoices, together = together
+        return offered(with: ticks).compactMap { choice in
+            // One profile on its own is the switches as they are.
+            if inUse == [choice] { return current }
+            guard inUse.contains(choice), let together else { return profile([choice], in: catalogue, own: ownSettings) }
+            return profile([choice], in: catalogue, own: settingsBefore)?.adjusted(from: together, to: enabled, settings)
         }
     }
 
-    /// Sets the switches, for both modes and Shortcuts.
-    func choose(_ choice: ProfileChoice) {
-        guard let catalogue, let (values, limits) = choice.values(in: catalogue, saved: savedProfiles, custom: customProfile) else { return }
-        // First, as the copy made next asks about this profile's items.
-        ProfileAnswer.last = choice.presetID
-        undoable(String(localized: "Profile")) { setProfile(values, settings: ownSettings, limits: limits) }
+    /// One copy for each of these profiles and, when there are several, one
+    /// with the changes for all of them.
+    func copies(for choices: Set<ProfileChoice>) -> [CopyProfile] {
+        let each = copyProfiles(with: choices).filter { choices.isSuperset(of: $0.choices) }
+        guard each.count > 1 else { return each }
+        // The profiles in use together are what Preview shows.
+        let all = each.flatMap(\.choices) == profileChoices ? current : nil
+        return each + [all ?? CopyProfile(all: each, name: Self.allProfiles, own: ownSettings)]
+    }
+
+    /// The copies on Export (see `ExportView`).
+    var exportCopies: [CopyProfile] { copies(for: Set(profileChoices)) }
+
+    private static var allProfiles: String { String(localized: "All selected profiles") }
+
+    /// The switches and settings in use, for one copy that suits every profile in use.
+    private var current: CopyProfile? {
+        guard let catalogue else { return nil }
+        let choices = profileChoices
+        return CopyProfile(choices: choices, name: choices.count > 1 ? Self.allProfiles : profileLabel, catalogue: catalogue,
+                           enabled: enabled, settings: settings, limits: currentLimits, answer: answer)
+    }
+
+    /// What the profiles last chosen bring, before any change by hand.
+    private var together: CopyProfile? { catalogue.flatMap { profile(chosen, in: $0, own: settingsBefore) } }
+
+    /// The settings the profiles in use were added to, so a number changed by
+    /// hand since still counts as a change to them.
+    private var settingsBefore: EngineSettings {
+        var before = reviewLimits?.before ?? settings
+        before.wcagLevel = settings.wcagLevel
+        return before
+    }
+
+    /// Profiles as they come, over a person's own settings.
+    private func profile(_ choices: [ProfileChoice], in catalogue: Catalogue, own: EngineSettings) -> CopyProfile? {
+        let each = choices.compactMap { choice -> CopyProfile? in
+            guard let (values, limits) = choice.values(in: catalogue, saved: savedProfiles, custom: customProfile) else { return nil }
+            return CopyProfile(choices: [choice], name: label(for: choice), catalogue: catalogue, enabled: values,
+                               settings: limits.map { own.applying($0) } ?? own, limits: limits, answer: choice.presetID)
+        }
+        return each.count > 1 ? CopyProfile(all: each, name: Self.allProfiles, own: own) : each.first
+    }
+
+    /// The presets that the switches came from (see `ProfileAnswer`).
+    private var answer: String? { inSettings == nil ? ProfileAnswer.last : together?.answer }
+
+    /// Sets the switches from one profile or several, for both modes and
+    /// Shortcuts or, with `forThisFile`, for the open presentation only.
+    func choose(_ choices: Set<ProfileChoice>, forThisFile: Bool = false) {
+        guard let catalogue else { return }
+        let all = catalogue.presets.map { ProfileChoice(presetID: $0.id) } + [.builtIn(.neurodivergentOnly)] + savedProfiles.map { .saved($0.id) } + [.custom]
+        let ordered = all.filter(choices.contains), own = ownSettings
+        guard let new = profile(ordered, in: catalogue, own: own) else { return }
+        var values = new.enabled
+        // The font is asked for apart from the profile, so an answer outlasts it.
+        let font = ProfileSwitches.ownChoice
+        if let before = profile(profileChoices, in: catalogue, own: own), let now = enabled[font], now != before.enabled[font] { values[font] = now }
+        undoable(String(localized: "Profile")) {
+            if !forThisFile {
+                inSettings = nil
+                ProfileAnswer.last = new.answer
+            } else if inSettings == nil {
+                inSettings = InSettings(chosen: chosen, enabled: enabled, settings: settings, limits: reviewLimits)
+            }
+            chosen = ordered
+            setProfile(values, settings: own, limits: new.limits)
+        }
+        rememberAudience(of: ordered)
         announce(String(localized: "For: \(profileLabel)"))
+    }
+
+    /// Back to the profile that EverySlide starts with, its font change included.
+    func restoreDefaultProfile() {
+        choose([.builtIn(.both)])
+        if let check = catalogue?.check(ProfileSwitches.ownChoice) { enabled[check.id] = check.defaultOn }
     }
 
     /// Sets the switches and the settings together.
@@ -495,7 +675,7 @@ final class AppModel {
         reviewLimits = limits.map { ReviewLimits(before: own, limits: $0) }
         settings = limits.map { own.applying($0) } ?? own
         isSettingProfile = false
-        keepCustom()
+        saveProfile()
     }
 
     /// The limits of the preset the switches came from, as they are now.
@@ -533,8 +713,12 @@ final class AppModel {
         if SlideBackground(rawValue: loaded.backgroundColour) == nil { loaded.backgroundColour = settings.backgroundColour }
         // A profile is about which changes to make. The level is this person's own setting.
         loaded.wcagLevel = settings.wcagLevel
-        undoable(String(localized: "Profile")) { setProfile(values, settings: loaded, limits: nil) }
-        ProfileAnswer.last = profileChoice.presetID
+        undoable(String(localized: "Profile")) {
+            inSettings = nil
+            chosen = []
+            setProfile(values, settings: loaded, limits: nil)
+        }
+        ProfileAnswer.last = profileChoices[0].presetID
     }
 
     /// One saved profile for Settings, found by its id each time, so removing
@@ -556,12 +740,12 @@ final class AppModel {
     }
 
     private func saveProfile() {
-        UserDefaults.standard.set(enabled, forKey: "profile")
+        UserDefaults.standard.set(kept.enabled, forKey: "profile")
         keepCustom()
     }
 
     private func keepCustom() {
-        if !isSettingProfile, catalogue != nil, profileChoice == .custom {
+        if !isSettingProfile, catalogue != nil, profileChoices == [.custom] {
             customEnabled = enabled
             customLimits = currentLimits
         }
@@ -569,7 +753,7 @@ final class AppModel {
 
     private func saveSettings() {
         keepCustom()
-        if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "settings") }
+        if let data = try? JSONEncoder().encode(kept.settings) { UserDefaults.standard.set(data, forKey: "settings") }
     }
 
     /// The fonts for the font menus: the engine's list, and the saved font
@@ -634,21 +818,30 @@ final class AppModel {
 
     /// The finished copies, while one of their presentations is open in Preview.
     private(set) var finishedCopies: Batch?
+    /// The mode they were made in.
+    private var copiesMode = Mode.automatic
+    /// The profiles of the copy being opened, when others are in use.
+    private var profilesToOpenWith: [ProfileChoice]?
 
-    /// In Automatic, one presentation and a folder both go to the screen that
-    /// sets up copies (Chris, 31 December 2026). Review Each Change opens one
-    /// presentation itself, as does a file that cannot be copied, to say why.
+    /// The profiles ticked on the screen that sets up copies.
+    var ticked: Set<ProfileChoice> = []
+
+    /// Automatic copies one presentation or a folder at once, for the profiles
+    /// in Settings. Review Each Change asks who the copies are for first. A
+    /// file that cannot be copied is opened, to say why.
     func open(_ urls: [URL]) {
         guard let first = urls.first else { return }
+        let isOnlyOne = urls.count == 1 && !FolderScan.isFolder(first)
         if isMakingCopies {
             openProblem = OpenProblem(message: String(localized: "Copies are being made. Wait until they are finished or choose Cancel, then open the file again."))
-        } else if urls.count == 1, !FolderScan.isFolder(first), batch?.stage != .setUp, mode == .pro || !Self.canCopy(first) {
-            batch = nil
+        } else if isOnlyOne, mode == .pro || !Self.canCopy(first) {
+            closeBatch()
             finishedCopies = nil
             openFile(first)
+        } else if mode == .automatic {
+            makeCopies(of: urls)
         } else {
-            setUpCopies()
-            batch?.look(in: urls)
+            setUpCopies(of: urls)
         }
     }
 
@@ -668,18 +861,67 @@ final class AppModel {
         }
     }
 
-    /// Shows the screen that sets up copies, with the profile in use ticked.
-    func setUpCopies() {
-        guard batch?.stage != .setUp else { return }
-        // Closes the open file as opening another would: its answers are kept.
+    /// Closes the open file as opening another would: its answers are kept.
+    private func leaveFile() {
         openRequest += 1
         openTask?.cancel()
         clearFile()
         isSettingUp = false
         openProblem = nil
         finishedCopies = nil
-        mode = .automatic
-        batch = Batch(profile: profileChoice, profileNames: copyProfiles.map(\.name), canOpen: Self.hasApp, read: { [weak self] url, profile in
+        batch = nil
+    }
+
+    /// Automatic: finds the presentations and makes the copies, with nothing to
+    /// set up (Chris, 31 December 2026). The start page stays until they are found.
+    private func makeCopies(of urls: [URL]) {
+        leaveFile()
+        startOpening { request in
+            self.beginBusy()
+            self.announce(String(localized: "Looking for presentations…"))
+            await self.catalogueTask?.value
+            let batch = self.newBatch()
+            await batch.look(in: urls).value
+            self.endBusy()
+            guard request == self.openRequest, self.mode == .automatic, let profile = self.current else { return }
+            guard !batch.files.isEmpty else {
+                return self.fail(String(localized: "EverySlide found no presentations that it can use. PDFs, files with macros and earlier copies are left out."))
+            }
+            batch.start(for: [profile])
+            // The originals may be in a folder that cannot be written to.
+            if batch.stage == .setUp, let place = Self.choosePlace(near: batch.place, message: batch.problem) {
+                batch.savePlace = place
+                batch.start(for: [profile])
+            }
+            if batch.stage == .setUp { self.fail(batch.problem ?? "") } else { self.batch = batch }
+        }
+    }
+
+    /// Review Each Change: a folder or several files, on the screen that sets up copies.
+    private func setUpCopies(of urls: [URL]) {
+        if batch?.stage != .setUp {
+            leaveFile()
+            ticked = Set(profileChoices)
+            batch = newBatch()
+            step = .profiles
+        }
+        batch?.look(in: urls)
+    }
+
+    /// Asks for the folder that the folder of copies goes in.
+    static func choosePlace(near folder: URL?, message: String? = nil) -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.directoryURL = folder
+        if let message { panel.message = message }
+        panel.prompt = String(localized: "Choose")
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+
+    private func newBatch() -> Batch {
+        let batch = Batch(profileNames: copyProfiles(with: Set(profileChoices)).map(\.name) + [Self.allProfiles], canOpen: Self.hasApp, read: { [weak self] url, profile in
             func changes(_ profile: CopyProfile) -> AutomaticPipeline.Changes {
                 .init(enabled: profile.enabled, settings: profile.settings, listed: profile.listed)
             }
@@ -697,23 +939,26 @@ final class AppModel {
                 return made.needsReview
             }
         })
-        batch?.savePlace = UITestSupport.exportFolder
+        batch.savePlace = UITestSupport.exportFolder
+        return batch
     }
 
     func closeBatch() {
         batch?.cancel()
         batch = nil
+        if fileURL == nil { step = .importFile }
     }
 
     /// Opens a presentation from the finished copies, to see what a profile
     /// changes in it and check what is left. The copies stay in the list.
-    func previewCopy(of url: URL, for profile: ProfileChoice) {
+    func previewCopy(of url: URL, for profiles: [ProfileChoice]) {
         guard let batch, batch.stage == .finished else { return }
         finishedCopies = batch
+        copiesMode = mode
         self.batch = nil
-        // Choosing it again would undo switches changed by hand.
-        if profile != profileChoice { choose(profile) }
-        automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
+        // Choosing them again would undo switches changed by hand.
+        profilesToOpenWith = profiles == profileChoices ? nil : profiles
+        if mode == .automatic { automaticStage = .working(step: 1, detail: String(localized: "Checking slides")) }
         openFile(url)
     }
 
@@ -731,8 +976,9 @@ final class AppModel {
         guard let finishedCopies else { return false }
         self.finishedCopies = nil
         automaticStage = .upload
-        mode = .automatic
+        mode = copiesMode
         batch = finishedCopies
+        if mode == .pro { step = .profiles }
         return true
     }
 
@@ -890,8 +1136,13 @@ final class AppModel {
         exportFormat = startingFormat
         reportFormats = defaultReportFormats
         outputName = CopyNames.suggested(for: original ?? url, ending: exportFormat.fileExtension)
+        if finishedCopies != nil, let profilesToOpenWith { choose(Set(profilesToOpenWith), forThisFile: true) }
+        profilesToOpenWith = nil
+        forgetUndo()
         switch mode {
-        case .pro: Task { await analyse() }
+        // A copy from the list has its profiles already.
+        case .pro where finishedCopies != nil: Task { await analyse() }
+        case .pro: Task { await askForProfiles() }
         case .automatic: Task { await runAutomatic() }
         }
     }
@@ -988,7 +1239,9 @@ final class AppModel {
         pictureText = [:]
         pictureColours = [:]
         plainEnglish = []
+        copiesLeftOut = []
         saved = nil
+        returnProfiles()
     }
 
     private func forgetList() {
@@ -1015,6 +1268,7 @@ final class AppModel {
         if isNew, self.step != .importFile, step != .importFile { announce(String(localized: "Step \(step.rawValue + 1), \(step.title)")) }
         self.step = step
         furthestStep = max(furthestStep, step)
+        if isNew, step == .profiles { ticked = Set(profileChoices) }
         if isNew, step == .preview { startList() }
         // The fixes are applied once, on the way into Preview. Moving on to
         // Export, or back and forth, reuses that copy unless a choice has
@@ -1025,6 +1279,27 @@ final class AppModel {
                 if self.step == .preview { openFirstRow() }
             }
         }
+    }
+
+    /// The deck is open: next, who the copies are for.
+    private func askForProfiles() async {
+        let generation = fileGeneration
+        // A file opened from Finder can be read before the profiles are known.
+        await catalogueTask?.value
+        guard generation == fileGeneration else { return }
+        go(to: .profiles)
+        announce(String(localized: "Step \(step.rawValue + 1), \(step.title)"))
+    }
+
+    /// Uses the profiles ticked, for this presentation, and goes on to the changes they need.
+    func reviewTickedProfiles() {
+        guard !isBusy, !ticked.isEmpty else { return }
+        // Choosing them again would undo switches changed by hand.
+        if ticked != Set(profileChoices) {
+            choose(ticked, forThisFile: true)
+            copiesLeftOut = []
+        }
+        if analysis == nil { Task { await analyse() } } else { go(to: .chooseFixes) }
     }
 
     func next() {
@@ -1053,7 +1328,7 @@ final class AppModel {
         // slide comments instead of writing them into the file (the default).
         if AutomaticChoices.leavesSuggestionsAsComments { options.suggestAsComments = true }
         // A person is asked only about what belongs to the profile in use.
-        options.listed = switches?.listed(answer: ProfileAnswer.last)
+        options.listed = switches?.listed(answer: answer)
         if !newWording.isEmpty { options.newWording = newWording }
         if !captions.isEmpty { options.captions = captions }
         if !offers.isEmpty { options.offers = Array(offers) }
@@ -1522,7 +1797,7 @@ final class AppModel {
     private var answers: DeckAnswers {
         get {
             DeckAnswers(undone: excluded, kept: reviewed, altText: altText, titles: titles, captions: captions, readingOrder: readingOrder, newWording: newWording,
-                        offers: offers, headings: headings, speakingPrompts: speakingPrompts, enabled: enabled, settings: settings, limits: reviewLimits)
+                        offers: offers, headings: headings, speakingPrompts: speakingPrompts, enabled: enabled, settings: settings, limits: reviewLimits, profiles: chosen)
         }
         set {
             excluded = newValue.undone
@@ -1537,6 +1812,7 @@ final class AppModel {
             speakingPrompts = newValue.speakingPrompts
             // Together, so a half-set profile is never kept as Custom.
             isSettingProfile = true
+            if chosen != newValue.profiles { chosen = newValue.profiles }
             if enabled != newValue.enabled { enabled = newValue.enabled }
             if reviewLimits != newValue.limits { reviewLimits = newValue.limits }
             if settings != newValue.settings { settings = newValue.settings }
@@ -1596,7 +1872,10 @@ final class AppModel {
         let isRedo = undoManager?.isRedoing == true
         answers.putBack(before, from: after)
         // Custom keeps the answer it was changed from.
-        if before.enabled != after.enabled, profileChoice != .custom { ProfileAnswer.last = profileChoice.presetID }
+        if inSettings == nil, before.enabled != after.enabled || before.profiles != after.profiles, profileChoices != [.custom] {
+            ProfileAnswer.last = profileChoices.count > 1 ? together?.answer : profileChoices[0].presetID
+        }
+        ticked = Set(profileChoices)
         // Registered while undoing, this is the step that Redo takes.
         remember(name, before: after, after: before, step: step, slide: slide, row: row)
         announce("\(isRedo ? String(localized: "Redo") : String(localized: "Undo")), \(name)")
@@ -1606,7 +1885,7 @@ final class AppModel {
             if self.step != step { go(to: step) }
             if step == .preview, previewSlide != slide { Task { await showSlide(slide) } }
         }
-        if preview != nil, mode == .automatic || step != .chooseFixes { buildPreviewSoon() }
+        if preview != nil, mode == .automatic || step > .chooseFixes { buildPreviewSoon() }
     }
 
     /// The steps belong to the deck and mode they were made in.
@@ -1667,11 +1946,15 @@ final class AppModel {
     /// True from the moment a file is chosen until the copy is saved, so
     /// the Export button can show its progress (button to progress).
     var isExporting = false
+    /// Copies on Export that are not ticked.
+    var copiesLeftOut: Set<[ProfileChoice]> = []
+    var copiesToExport: [CopyProfile] { exportCopies.filter { !copiesLeftOut.contains($0.id) } }
 
     /// Saves the accessible copy through the Mac's own Save dialog. The
     /// format and reports come from the Export step or, in Automatic, Settings.
     func export() async {
         guard !isBusy, !isExporting, let fileURL else { return }
+        if mode == .pro, profileChoices.count > 1 { return await exportEach(copiesToExport, of: fileURL) }
         errorMessage = nil
         let generation = fileGeneration
         guard let destination = chooseDestination(for: fileURL), generation == fileGeneration else { return }
@@ -1686,15 +1969,7 @@ final class AppModel {
         let format = exportFormat
         let reports = reportFormats.filter(\.isAvailable)
         let name = pptxName
-        // Reuses the preview's copy when nothing has changed since it was made.
-        let isFinished = await finishSuggestions()
-        guard isFinished, await ensurePreview(), generation == fileGeneration, let preview else {
-            // Cancel Export needs no message, and a copy that failed has said why.
-            if generation != fileGeneration || (isFinished && errorMessage == nil) {
-                failToSave(String(localized: "Your copy was not saved. Try again."), generation: generation)
-            }
-            return
-        }
+        guard let preview = await finishedPreview(generation) else { return }
         let data = preview.fileData
         do {
             let profile = includeProfile ? try ProfileFile.data(enabled: enabled, settings: settings) : nil
@@ -1715,39 +1990,115 @@ final class AppModel {
             } else {
                 try await Self.save(to: destination) { try data.write(to: $0, options: .withoutOverwriting) }
             }
-            var reportURL: URL?
-            do {
-                func unused(_ ending: String) -> URL {
-                    CopyNames.unused(destination.deletingPathExtension().appendingPathExtension(ending))
-                }
-                for (format, text) in [(ReportFormat.html, preview.reportHtml), (.csv, preview.reportCsv)] where reports.contains(format) {
-                    let url = unused("report.\(format.rawValue)")
-                    try Data(text.utf8).write(to: url, options: .withoutOverwriting)
-                    reportURL = reportURL ?? url
-                }
-                if let profile {
-                    try profile.write(to: unused("profile.json"), options: .withoutOverwriting)
-                }
-                // Last, as LibreOffice can fail and the others must not be lost.
-                if reports.contains(.pdf) {
-                    beginBusy()
-                    defer { endBusy() }
-                    let url = try await TemporaryFiles.withExportFolder { work in
-                        let made = try await OfficeConverter.reportPDF(from: preview.reportHtml, named: "report", in: work)
-                        let url = unused("report.pdf")
-                        try FileManager.default.moveItem(at: made, to: url)
-                        return url
-                    }
-                    reportURL = reportURL ?? url
-                }
-            } catch {
-                let alert = NSAlert(error: error)
-                alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
-                alert.runModal()
-            }
+            let reportURL = await saveExtras(of: preview, beside: destination, reports: reports, profile: profile)
             saved = SavedCopy(file: destination, report: reportURL, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, growth: SlideGrowth(preview), generation: generation)
             announce(String(localized: "Accessible copy saved as \(destination.lastPathComponent)."))
             addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: fileURL)
+        } catch {
+            failToSave(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"), generation: generation)
+        }
+    }
+
+    /// The copy in Preview, once the suggestions are written. It is made again
+    /// only if something has changed. Nil when there is nothing to save.
+    private func finishedPreview(_ generation: Int) async -> ApplyResult? {
+        let isFinished = await finishSuggestions()
+        if isFinished, await ensurePreview(), generation == fileGeneration, let preview { return preview }
+        // Cancel Export needs no message, and a copy that failed has said why.
+        if generation != fileGeneration || (isFinished && errorMessage == nil) {
+            failToSave(String(localized: "Your copy was not saved. Try again."), generation: generation)
+        }
+        return nil
+    }
+
+    /// Saves the reports and the profile beside a copy. Returns the first report.
+    private func saveExtras(of result: ApplyResult, beside copy: URL, reports: Set<ReportFormat>, profile: Data?) async -> URL? {
+        var reportURL: URL?
+        do {
+            func unused(_ ending: String) -> URL {
+                CopyNames.unused(copy.deletingPathExtension().appendingPathExtension(ending))
+            }
+            for (format, text) in [(ReportFormat.html, result.reportHtml), (.csv, result.reportCsv)] where reports.contains(format) {
+                let url = unused("report.\(format.rawValue)")
+                try Data(text.utf8).write(to: url, options: .withoutOverwriting)
+                reportURL = reportURL ?? url
+            }
+            if let profile {
+                try profile.write(to: unused("profile.json"), options: .withoutOverwriting)
+            }
+            // Last, as LibreOffice can fail and the others must not be lost.
+            if reports.contains(.pdf) {
+                beginBusy()
+                defer { endBusy() }
+                let url = try await TemporaryFiles.withExportFolder { work in
+                    let made = try await OfficeConverter.reportPDF(from: result.reportHtml, named: "report", in: work)
+                    let url = unused("report.pdf")
+                    try FileManager.default.moveItem(at: made, to: url)
+                    return url
+                }
+                reportURL = reportURL ?? url
+            }
+        } catch {
+            let alert = NSAlert(error: error)
+            alert.messageText = String(localized: "The presentation was saved, but an extra file could not be saved.")
+            alert.runModal()
+        }
+        return reportURL
+    }
+
+    /// Saves a copy for each profile ticked on Export, in a new folder, from
+    /// the same answers. Only the changes and limits differ. The folder is put
+    /// in place when every copy is in it, so a failure leaves nothing half done.
+    private func exportEach(_ copies: [CopyProfile], of original: URL) async {
+        errorMessage = nil
+        let generation = fileGeneration
+        guard !copies.isEmpty, let data = fileData,
+              let place = UITestSupport.exportFolder ?? Self.choosePlace(near: original.deletingLastPathComponent(), message: String(localized: "Choose where to save the folder of copies.")),
+              generation == fileGeneration else { return }
+        isExporting = true
+        defer { isExporting = false }
+        // Taken now, as for one copy.
+        let format = exportFormat, reports = reportFormats.filter(\.isAvailable), includesProfile = includeProfile
+        let source = convertedFromPDF ? "pdf" : nil, everyProfile = profileChoices
+        guard let preview = await finishedPreview(generation) else { return }
+        let answers = options
+        beginBusy()
+        defer { endBusy() }
+        do {
+            let folder = try await TemporaryFiles.withExportFolder { work in
+                let made = work.appendingPathComponent(CopyNames.folder, isDirectory: true)
+                try FileManager.default.createDirectory(at: made, withIntermediateDirectories: false)
+                for (copy, label) in zip(copies, Batch.labels(for: copies)) {
+                    // Cancel Export, or another file opened meanwhile.
+                    guard generation == fileGeneration else { throw CancellationError() }
+                    let name = CopyNames.suggested(for: original, profile: label)
+                    var result = preview
+                    if copy.choices != everyProfile {
+                        var options = answers
+                        options.enabled = copy.enabled
+                        options.settings = copy.settings
+                        options.listed = copy.listed
+                        result = try await Engine.shared.apply(data, options: options, fileName: original.lastPathComponent, outputName: name, date: Self.today, convertedFrom: source, progress: progressHandler())
+                    }
+                    let file = made.appendingPathComponent(CopyNames.base(name) + "." + format.fileExtension)
+                    if format.needsLibreOffice || format.needsKeynote {
+                        let bytes = result.fileData
+                        try await TemporaryFiles.withExportFolder { inner in
+                            try FileManager.default.moveItem(at: try await format.convert(bytes, named: name, in: inner), to: file)
+                        }
+                    } else {
+                        try result.fileData.write(to: file, options: .withoutOverwriting)
+                    }
+                    let profile = includesProfile ? try ProfileFile.data(enabled: copy.enabled, settings: copy.settings) : nil
+                    _ = await saveExtras(of: result, beside: file, reports: reports, profile: profile)
+                }
+                let folder = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
+                try FileManager.default.moveItem(at: made, to: folder)
+                return folder
+            }
+            saved = SavedCopy(file: folder, profiles: copies.map(\.name), report: nil, counts: preview.counts, toCheck: preview.items.filter { $0.left > 0 }, growth: nil, generation: generation)
+            announce(String(localized: "Your copies are saved"))
+            addRecent(note: String(localized: "Exported \(Self.displayDate) · \(preview.counts.changesApplied) changes"), for: original)
         } catch {
             failToSave(String(localized: "The accessible copy could not be saved: \(error.localizedDescription)"), generation: generation)
         }
@@ -1873,11 +2224,8 @@ final class AppModel {
     /// Every choice about the deck is kept, so switching does not ask first.
     func requestMode(_ newMode: Mode) {
         guard newMode != mode, !isMakingCopies else { return }
-        // One presentation being set up goes along to the other mode.
-        let only = batch?.stage == .setUp && batch?.chosen.count == 1 ? batch?.chosen.first : nil
         closeBatch()
         mode = newMode
-        if let only, !FolderScan.isFolder(only) { return openFile(only) }
         guard fileURL != nil else { return }
         stopWorkOnFile()
         if newMode == .pro {
@@ -1888,7 +2236,8 @@ final class AppModel {
             previewSlide = 1
             previewPart = 1
             forgetList()
-            Task { await analyse() }
+            analysis = nil
+            Task { await askForProfiles() }
         } else {
             Task { await runAutomatic() }
         }

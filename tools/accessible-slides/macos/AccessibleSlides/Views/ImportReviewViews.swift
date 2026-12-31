@@ -18,6 +18,8 @@ struct ProScreens: View {
             Group {
                 switch step {
                 case .importFile: ImportView()
+                case .profiles:
+                    if let batch = model.batch, batch.stage != .setUp { BatchCopiesView(batch: batch) } else { CopiesSetupView(batch: model.batch) }
                 case .chooseFixes: ChooseFixesView()
                 // Fills the window instead (see RootView).
                 case .preview: EmptyView()
@@ -42,17 +44,13 @@ struct ImportView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: OUX.space5) {
             PageHeading(
-                stepLabel: String(localized: "Step 1 of 4"),
+                stepLabel: ProStep.importFile.label,
                 title: String(localized: "Make your presentation accessible"),
                 intro: String(localized: "Add a presentation. EverySlide checks its accessibility and suggests neurodivergent-friendly changes. Nothing changes until you preview and export.")
             )
-            Card {
-                AudienceControl()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(OUX.space4)
-            }
             DropZone(error: model.errorMessage,
                      oneDetail: String(localized: "You review each change before you export."),
+                     severalDetail: String(localized: "EverySlide makes a fixed copy of each one automatically. You check the list first."),
                      onChooseOne: model.chooseOneFile, onChooseSeveral: model.chooseFile, onDrop: model.open)
             PDFConversionOffer()
             RecentFiles()

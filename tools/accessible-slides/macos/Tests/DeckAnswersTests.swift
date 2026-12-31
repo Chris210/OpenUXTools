@@ -55,6 +55,9 @@ check(result.undone.readingOrder.isEmpty && result.redone.readingOrder["1"] == [
 result = steps(start, change: { $0.newWording["1", default: [:]]["Long words"] = "Short words" })
 check(result.undone.newWording.isEmpty && result.redone.newWording["1"] == ["Long words": "Short words"], "Replace Text can be undone and redone")
 
+result = steps(start, change: { $0.profiles = [.builtIn(.both), .preset("autism")] })
+check(result.undone.profiles.isEmpty && result.redone.profiles.count == 2, "the profiles chosen can be undone and redone")
+
 result = steps(start, change: { $0.speakingPrompts["1"] = "Describe the chart: Sales rose" })
 check(result.undone.speakingPrompts.isEmpty && result.redone.speakingPrompts["1"] != nil, "speaking prompts can be undone and redone")
 

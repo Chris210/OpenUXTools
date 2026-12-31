@@ -108,7 +108,7 @@ private struct AutomaticSettingsPane: View {
         @Bindable var model = model
         Form {
             // First, because it sets the switches at the end.
-            Section { AudienceControl() }
+            Section("Who is this for?") { AudienceControl() }
             Section {
                 Picker("Unchecked alt text and titles", selection: $unchecked) {
                     Text("Write them into the file").menuText().tag("write")
@@ -146,7 +146,7 @@ private struct AutomaticSettingsPane: View {
             }
             Section {
                 Button {
-                    model.choose(.builtIn(.both))
+                    model.restoreDefaultProfile()
                     model.settings.font = EngineSettings.defaults.font
                     model.ownMinimumPointSize = EngineSettings.defaults.minimumPointSize
                     model.settings.backgroundColour = EngineSettings.defaults.backgroundColour
@@ -263,8 +263,9 @@ private struct GeneralSettingsPane: View {
                     model.restoreDefaultSettings()
                     model.defaultExportFormat = nil
                     model.defaultReportFormats = []
-                    model.choose(.builtIn(.both))
-                    for key in [AutomaticChoices.uncheckedKey, AutomaticChoices.asksWhereKey, AutomaticChoices.audienceKey] {
+                    model.restoreDefaultProfile()
+                    model.audience = ""
+                    for key in [AutomaticChoices.uncheckedKey, AutomaticChoices.asksWhereKey] {
                         UserDefaults.standard.removeObject(forKey: key)
                     }
                     textScale = 1
@@ -413,8 +414,8 @@ struct HelpTopic: Identifiable {
     @MainActor static var all: [HelpTopic] {
         [
             HelpTopic(id: "what", title: String(localized: "What EverySlide does"), text: String(localized: "EverySlide checks a PowerPoint presentation against WCAG 2.2 and applies changes that help dyslexic, autistic and other neurodivergent people. Choose where to save the new copy. The original file stays unchanged.")),
-            HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes a copy for each profile you tick. Suggested alt text and slide titles are left as comments on their slides for you to check. Choose Preview beside a copy to compare the slides, check what is left and export a new copy. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. EverySlide remembers your choice.")),
-            HelpTopic(id: "several", title: String(localized: "Make accessible copies"), text: String(localized: "In Automatic, drop one presentation, several files or a whole folder on the window, or press ⌘O to choose them. Then tick who the copies are for. Nothing is copied until you choose “Make Copies”. The copies go in a new folder named EverySlide copies, with a folder for each profile. PDFs, files with macros and earlier copies are left out, and no accessibility reports are saved.")),
+            HelpTopic(id: "modes", title: String(localized: "Automatic and Review Each Change"), text: String(localized: "Automatic makes one copy of each presentation, with the changes for the profiles chosen in Settings. Suggested alt text and slide titles are left as comments on their slides for you to check. Choose Preview beside a copy to compare the slides, check what is left and export a new copy. Review Each Change lets you check issues, choose changes, preview them and confirm alt text and titles before you export. EverySlide remembers your choice.")),
+            HelpTopic(id: "several", title: String(localized: "Make accessible copies"), text: String(localized: "In Automatic, drop one presentation, several files or a whole folder on the window, or press ⌘O to choose them. EverySlide makes the copies straight away, for the profiles chosen in Settings. If you review each change, tick who the copies are for first. You get a copy for each profile and, if you tick several, one with the changes for all of them. The copies go in a new folder named EverySlide copies. When you copy a folder, PDFs, files with macros and earlier copies are left out, and no accessibility reports are saved.")),
             HelpTopic(id: "limits", title: String(localized: "What automatic checks cannot do"), text: String(localized: "No automatic tool can prove that a presentation meets WCAG 2.2. Alt text and titles suggested by EverySlide may be wrong. Unless Settings › Automatic leaves them as comments, nothing in a file saved by Automatic marks them as unchecked. Charts, video and links are listed for you to check.")),
             HelpTopic(id: "formats", title: String(localized: "Keynote and OpenDocument"), text: String(localized: "EverySlide reads PowerPoint (.pptx and .ppt), Keynote (.key), OpenDocument (.odp) and WPS Presentation (.dps and .dpt) files. Keynote files are converted to .pptx by Keynote, which must be installed; macOS asks once for permission. Old .ppt, .odp and WPS files are converted to .pptx on this Mac with LibreOffice, which is free and must be installed separately. When you export, you choose the format: PowerPoint, Keynote, PDF or OpenDocument. Each conversion between Keynote and PowerPoint can change some animations, effects and reading order, so check the result before you share it.")),
             HelpTopic(id: "backgrounds", title: String(localized: "Background colours"), text: String(localized: "Choose fixes can give every slide one background colour, under Background colour, applied before contrast is checked. It shows each colour and the evidence for it. The colours come from one survey of preferences (Otermans et al., 2026), so check with your audience.")),

@@ -98,10 +98,10 @@ build ReviewRow ReviewList EngineTypes
 build MarkLayout EngineTypes
 "$out/MarkLayout/tests"
 
-build DeckAnswers EngineTypes
+build DeckAnswers FixProfiles EngineTypes
 "$out/DeckAnswers/tests"
 
-build SavedAnswers DeckAnswers EngineTypes
+build SavedAnswers DeckAnswers FixProfiles EngineTypes
 mkdir "$out/answers"
 "$out/SavedAnswers/tests" "$out/answers"
 

@@ -15,6 +15,19 @@ enum UITestSupport {
     /// True when the app was launched by the UI tests.
     static var isActive: Bool { environment["EVERYSLIDE_UI_TESTING"] == "1" }
 
+    /// Gives the run empty settings of its own, before anything reads them, so
+    /// a test never changes the profiles and choices of the person at the Mac.
+    /// Launch arguments still come first. Everything asks for the standard
+    /// settings, SwiftUI included, so the answer is changed in that one place.
+    static func useOwnSettings() {
+        let name = "org.openuxtools.accessibleslides.uitests"
+        guard isActive, let own = UserDefaults(suiteName: name),
+              let standard = class_getClassMethod(UserDefaults.self, #selector(getter: UserDefaults.standard)) else { return }
+        own.removePersistentDomain(forName: name)
+        let answer: @convention(block) (AnyObject) -> UserDefaults = { _ in own }
+        method_setImplementation(standard, imp_implementationWithBlock(answer))
+    }
+
     /// The deck, or folder of decks, to open at launch, as if it had been dropped on the window.
     static var fileToOpen: URL? {
         guard isActive, let path = environment["EVERYSLIDE_UI_TEST_OPEN"], !path.isEmpty else { return nil }
@@ -48,5 +61,6 @@ enum UITestSupport {
     static let fileToOpen: URL? = nil
     static let exportFolder: URL? = nil
     static func runShortcut() {}
+    static func useOwnSettings() {}
     #endif
 }

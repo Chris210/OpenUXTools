@@ -141,3 +141,39 @@ let mine = ProfileChoice.saved(named.id).values(in: catalogue, saved: [named], c
 check(mine?.enabled["text-contrast"] == false && mine?.enabled.count == catalogue.checks.count && mine?.limits == named.limits, "a saved profile sets every switch and its limits")
 check(ProfileChoice.saved(UUID()).values(in: catalogue, saved: [named], custom: named) == nil, "a removed profile sets nothing")
 check(ProfileChoice.custom.values(in: catalogue, saved: [], custom: nil) == nil && ProfileChoice.custom.values(in: catalogue, saved: [], custom: named) != nil, "Custom needs something to bring back")
+
+// Several profiles at once.
+func copy(_ choice: ProfileChoice, own: EngineSettings = settings) -> CopyProfile {
+    let set = choice.values(in: catalogue, saved: [named], custom: nil)!
+    return CopyProfile(choices: [choice], name: "", catalogue: catalogue, enabled: set.enabled, settings: set.limits.map { own.applying($0) } ?? own,
+                       limits: set.limits, answer: choice.presetID)
+}
+let each = ["dyslexia-university", "adhd-university", "low-vision"].map { copy(ProfileChoice(presetID: $0)) }
+let all = CopyProfile(all: each, name: "", own: settings)
+check(all.choices == each.flatMap(\.choices), "a copy for several profiles names them all")
+check(catalogue.checks.allSatisfy { item in all.enabled[item.id] == each.contains { $0.enabled[item.id] == true } }, "it makes every change that any of them makes, and no other")
+check(all.settings.minimumPointSize == each.map(\.settings.minimumPointSize).max(), "with the largest text")
+check(all.settings.longSentenceWords == each.filter { $0.enabled["long-sentences"] == true }.map(\.settings.longSentenceWords).min(), "and the shortest sentences")
+check(all.background != nil && all.background == each[0].background, "and the first one's background colour")
+check(Set(all.listed) == each.reduce(into: Set<String>()) { $0.formUnion($1.listed) }, "a person is asked about everything that any of them asks about")
+check(Set(CopyProfile(all: [each[0], copy(.saved(named.id))], name: "", own: settings).listed).isSuperset(of: each[0].listed), "a saved profile hides nothing from the list")
+var ownLarge = settings
+ownLarge.minimumPointSize = 60
+check(CopyProfile(all: [copy(.builtIn(.both), own: ownLarge), each[0]], name: "", own: ownLarge).settings.minimumPointSize == 60, "a person's own larger text is kept")
+
+// A change made by hand to the profiles together, then a copy for one of them.
+check(!all.isChanged(in: all.enabled, all.settings), "profiles together are unchanged at first")
+var byHand = all.enabled, larger = all.settings
+byHand["text-contrast"] = false
+larger.minimumPointSize += 4
+var longer = all.settings
+longer.longSentenceWords += 4
+// A larger text size is a person's own minimum, as it is with one profile.
+check(all.isChanged(in: byHand, all.settings) && all.isChanged(in: all.enabled, longer) && !all.isChanged(in: all.enabled, larger), "a switch or a limit counts as a change")
+let after = each.map { $0.adjusted(from: all, to: byHand, larger) }
+check(after.allSatisfy { $0.enabled["text-contrast"] == false }, "a change switched off is off in every copy")
+for (one, now) in zip(each, after) {
+    check(one.enabled.allSatisfy { id, on in id == "text-contrast" || now.enabled[id] == on }, "and nothing else in \(one.answer ?? "it") changes")
+    let brought = one.settings.minimumPointSize == all.settings.minimumPointSize
+    check(now.settings.minimumPointSize == (brought ? larger : one.settings).minimumPointSize, "a new limit reaches the profiles that had the old one")
+}

@@ -220,7 +220,8 @@ struct Sidebar: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: OUX.space2) {
-            if model.mode == .pro {
+            // A folder is copied straight away, so it has no steps to show.
+            if model.mode == .pro, model.batch == nil {
                 Text("Steps").ouxFont(.small, weight: .bold).foregroundStyle(OUX.textMuted)
                     .accessibilityAddTraits(.isHeader)
                     // One line down the sidebar: this heading, the step

@@ -82,6 +82,8 @@ private final class AppUpdater: ObservableObject {
 
 @main
 struct AccessibleSlidesApp: App {
+    // First, before anything reads a setting; see UITestSupport.swift.
+    private let ownTestSettings: Void = UITestSupport.useOwnSettings()
     // Runs before AppModel reads any settings; see SandboxMigration.swift.
     private let importedOldSettings = SandboxMigration.importSandboxedSettings()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate

@@ -11,6 +11,8 @@ enum AutomaticChoices {
 
     /// The last answer to "Where will they use it?".
     static let audienceKey = "audience"
+    /// The profiles chosen in setup or Settings, as JSON.
+    static let profilesKey = "chosenProfiles"
     static let asksWhereKey = "automaticAsksWhereToSave"
 
     /// On unless switched off. Automatic then saves beside the original.
@@ -25,8 +27,8 @@ enum AutomaticChoices {
 }
 
 /// The preset the switches came from. It is kept when a switch is then changed
-/// by hand, so the app still knows which items belong to the profile. Nil for
-/// a person's own profile.
+/// by hand, so the app still knows which items belong to the profile. Several
+/// have commas between them. Nil for a person's own profile.
 enum ProfileAnswer {
     static let key = "automaticPreset"
     /// Set once the preset in use has been given its background colour (see `limitsMissingColour`).
