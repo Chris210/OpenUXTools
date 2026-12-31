@@ -85,7 +85,10 @@ samples=${ENGINE_SAMPLES:-$out/samples}
 build FixProfiles EngineTypes
 "$out/FixProfiles/tests" "$samples"
 
-build Batch FolderScan DeckOpening DeckFile CopyNames FixProfiles EngineTypes
+build AutomaticProgress
+"$out/AutomaticProgress/tests"
+
+build Batch AutomaticProgress FolderScan DeckOpening DeckFile CopyNames FixProfiles EngineTypes
 mkdir "$out/batch-work"
 "$out/Batch/tests" "$out/batch-work" "$samples"
 

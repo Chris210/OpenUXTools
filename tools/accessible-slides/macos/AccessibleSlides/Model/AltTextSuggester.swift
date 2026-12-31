@@ -88,6 +88,9 @@ enum AltTextSuggester {
         return false
     }
 
+    /// About how long one suggestion takes, for AutomaticProgress.
+    static var seconds: Double { usesAppleIntelligence ? 1.1 : 0.1 }
+
     /// Decodes the picture with Image I/O first, which reads more formats
     /// than NSImage alone (TIFF, HEIC, WebP and others), then with NSImage.
     private static func cgImage(from data: Data) -> CGImage? {

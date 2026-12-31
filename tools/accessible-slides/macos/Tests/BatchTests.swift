@@ -25,7 +25,7 @@ var reads: [String] = []
 var isMended = false
 var onCopy: () -> Void = {}
 @MainActor func makeBatch(libreOffice: Bool = true) -> Batch {
-    Batch(canOpen: { $0 != .convertWithLibreOffice || libreOffice }) { url, _ in
+    Batch(canOpen: { $0 != .convertWithLibreOffice || libreOffice }) { url, _, _ in
         reads.append(url.lastPathComponent)
         if url.lastPathComponent == "Bad.pptx", !isMended { throw Broken() }
         return { copy, folder in
@@ -51,6 +51,7 @@ check(saved(batch) == ["Dyslexia/A-accessible-dyslexia.pptx", "dyslexia 2/A-acce
                        "Dyslexia/Week 1/C-accessible-dyslexia.pptx", "dyslexia 2/Week 1/C-accessible-dyslexia-2.pptx", "Autism/Week 1/C-accessible-autism.pptx"],
       "a folder for each profile, with the original folders inside: \(saved(batch).sorted())")
 check(batch.stage == .finished && batch.savedCount == 6 && batch.failedCount == 3, "one that fails does not stop the rest")
+check(batch.progress.fraction == 1, "the bar ends full, also when one fails")
 check(batch.items.map(\.problems) == [[], ["broken"], []], "a reason is given once")
 
 isMended = true

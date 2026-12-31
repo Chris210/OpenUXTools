@@ -89,6 +89,7 @@ final class AppModel {
     var furthestStep: ProStep = .importFile
     var slideProgress: String?
     private var progressToken = UUID()
+    private(set) var automaticProgress = AutomaticProgress()
     var automaticStage: AutomaticStage = .upload {
         didSet { slideProgress = nil; progressToken = UUID() }
     }
@@ -935,11 +936,11 @@ final class AppModel {
     }
 
     private func newBatch() -> Batch {
-        let batch = Batch(profileNames: copyProfiles(with: Set(profileChoices)).map(\.name) + [Self.allProfiles], canOpen: Self.hasApp, read: { [weak self] url, profile in
+        let batch = Batch(profileNames: copyProfiles(with: Set(profileChoices)).map(\.name) + [Self.allProfiles], canOpen: Self.hasApp, read: { [weak self] url, profile, progress in
             func changes(_ profile: CopyProfile) -> AutomaticPipeline.Changes {
                 .init(enabled: profile.enabled, settings: profile.settings, listed: profile.listed)
             }
-            let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile))
+            let prepared = try await AutomaticPipeline.prepare(url, with: changes(profile), copies: self?.batch?.items.first?.copies.count ?? 1, progress: progress)
             let format = ExportFormat.starting(for: url)
             // A whole folder would push everything else out of the short list.
             let isOnlyOne = self?.batch?.items.count == 1
@@ -975,6 +976,7 @@ final class AppModel {
         self.batch = nil
         // Choosing them again would undo switches changed by hand.
         profilesToOpenWith = profiles == profileChoices ? nil : profiles
+        automaticProgress = AutomaticProgress()
         if mode == .automatic { automaticStage = .working(step: 1, detail: String(localized: "Checking slides")) }
         openFile(url)
     }
@@ -1421,7 +1423,10 @@ final class AppModel {
             // Another file may have been opened while the model was writing.
             guard titleGeneration == fileGeneration else { return false }
             // Titles are not finished in slide order, but the slide number shown only goes up.
-            if case .working(step: 2, detail: _) = automaticStage { reportSlide(toWrite[written].slide, result.slideCount) }
+            if case .working(step: 2, detail: _) = automaticStage {
+                reportSlide(toWrite[written].slide, result.slideCount)
+                automaticProgress.add(OnDeviceIntelligence.titleSeconds)
+            }
             written += 1
             // Only set (and so only counted) for Review Each Change's task.
             if let progress = titleProgress { titleProgress = (progress.total - toWrite.count + written, progress.total) }
@@ -1629,7 +1634,10 @@ final class AppModel {
         } done: { image, text in
             guard generation == fileGeneration else { return false }
             // Pictures are not finished in slide order, but the slide number shown only goes up.
-            if case .working(step: 3, detail: _) = automaticStage { reportSlide(toSuggest[suggested].slide, analysis.slideCount) }
+            if case .working(step: 3, detail: _) = automaticStage {
+                reportSlide(toSuggest[suggested].slide, analysis.slideCount)
+                automaticProgress.add(AltTextSuggester.seconds)
+            }
             if let text, altText[image.key] == nil { altText[image.key] = AltTextDecision(text: text, decorative: false, reviewed: false) }
             suggested += 1
             if showProgress { altTextProgress = (suggested, toSuggest.count) }
@@ -2188,6 +2196,7 @@ final class AppModel {
         beginBusy()
         defer { endBusy() }
         let generation = fileGeneration
+        automaticProgress = AutomaticProgress()
         do {
             automaticStage = .working(step: 1, detail: String(localized: "Checking slides"))
             let result = try await analyseWithLanguages(fileData)
@@ -2198,9 +2207,12 @@ final class AppModel {
             addTitleSuggestions(result)
             await readTitlesFromPDF(result)
             guard generation == fileGeneration else { return }
+            let images = result.images.filter(\.needsAltText)
+            // Only what is still to be written: answers are kept when the mode changes.
+            automaticProgress.plan(writing: Double(result.titles.filter { isUnchanged($0) }.count) * OnDeviceIntelligence.titleSeconds
+                                       + Double(images.filter { altText[$0.key] == nil }.count) * AltTextSuggester.seconds, slides: result.slideCount)
             await improveTitles(result)
             guard generation == fileGeneration else { return }
-            let images = result.images.filter(\.needsAltText)
             automaticStage = .working(step: 3, detail: String(localized: "Writing alt text for \(images.count) images"))
             await loadImages(suggest: true)
             guard generation == fileGeneration else { return }

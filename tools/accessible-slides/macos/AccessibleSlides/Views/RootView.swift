@@ -157,9 +157,9 @@ struct RootView: View {
         }
     }
 
-    /// How far the work in Review Each Change has got, from 0 to 1. Nil when
-    /// that is not known, and in Automatic, whose list says it in words.
+    /// How far the work has got, from 0 to 1. Nil when that is not known.
     private var barProgress: Double? {
+        if case .working = model.automaticStage { return model.automaticProgress.fraction }
         guard model.mode == .pro else { return nil }
         if model.isBusy { return model.conversionProgress }
         return model.writing.map { Double($0.done) / Double(max($0.total, 1)) }
@@ -468,7 +468,7 @@ struct SuggestionProgress: View {
 /// VoiceOver reads the title of the job, with the percentage
 /// and the slide being worked on.
 struct ConversionProgress: View {
-    /// The job being done: checking the deck, or making the copy.
+    /// The job being done, such as checking the deck, or the time left.
     let title: String
     let done: Double
     let detail: String?
@@ -505,5 +505,23 @@ struct ConversionProgress: View {
         // and punctuate them its own way.
         .accessibilityValue(detail.map { String(localized: "\(percentText) complete, \($0)") } ?? String(localized: "\(percentText) complete"))
         .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+
+/// Automatic: about how long is left, counting down, and how much is done.
+struct TimeLeft: View {
+    let progress: AutomaticProgress
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            ConversionProgress(title: words(at: context.date), done: progress.fraction, detail: nil)
+        }
+    }
+
+    private func words(at now: Date) -> String {
+        guard let end = progress.endsAt else { return String(localized: "Working out the time left…") }
+        guard let seconds = AutomaticProgress.secondsLeft(until: end, now: now) else { return String(localized: "A few seconds left") }
+        let time = Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
+        return String(localized: "About \(time) left")
     }
 }

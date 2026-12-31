@@ -62,16 +62,17 @@ final class Batch {
     /// The presentation being worked on, from 1.
     private(set) var current = 0
     private(set) var isStopping = false
+    private(set) var progress = AutomaticProgress()
 
     @ObservationIgnored private let profileNames: [String]
     @ObservationIgnored private let canOpen: (DeckOpening.Route) -> Bool
-    @ObservationIgnored private let read: @MainActor (URL, CopyProfile) async throws -> MakeCopy
+    @ObservationIgnored private let read: @MainActor (URL, CopyProfile, AutomaticProgress) async throws -> MakeCopy
     @ObservationIgnored private var looking: Task<Void, Never>?
     @ObservationIgnored private(set) var work: Task<Void, Never>?
 
     /// `canOpen` is false when the app a kind of file needs is not on this Mac.
     /// `read` reads a presentation once for all its copies.
-    init(profileNames: [String] = [], canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile) async throws -> MakeCopy) {
+    init(profileNames: [String] = [], canOpen: @escaping (DeckOpening.Route) -> Bool, read: @escaping @MainActor (URL, CopyProfile, AutomaticProgress) async throws -> MakeCopy) {
         self.profileNames = profileNames
         self.canOpen = canOpen
         self.read = read
@@ -188,6 +189,7 @@ final class Batch {
     private func run() {
         stage = .running
         isStopping = false
+        progress = AutomaticProgress(files: items.filter { $0.copies.contains { $0.state == .waiting } }.count)
         work = Task {
             #if os(macOS)
             // The Mac may be left alone for this, so it must not fall asleep.
@@ -200,6 +202,7 @@ final class Batch {
                 guard !waiting.isEmpty else { continue }
                 current = item + 1
                 await makeCopies(of: item, waiting)
+                progress.finishFile()
             }
             // rmdir removes only empty folders. Those inside go first.
             if savedCount == 0, let folder {
@@ -220,7 +223,7 @@ final class Batch {
         items[item].copies[waiting[0]].state = .working
         let make: MakeCopy
         do {
-            make = try await read(file.url, items[item].copies[waiting[0]].profile)
+            make = try await read(file.url, items[item].copies[waiting[0]].profile, progress)
         } catch {
             return fail(waiting, error)
         }
@@ -232,6 +235,7 @@ final class Batch {
                     .reduce(folder) { $0.appendingPathComponent($1, isDirectory: true) }
                 try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
                 items[item].copies[copy].state = .saved(toCheck: try await make(items[item].copies[copy], place))
+                progress.finishCopy()
             } catch {
                 fail([copy], error)
             }
